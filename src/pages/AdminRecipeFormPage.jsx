@@ -5,7 +5,8 @@ import {
   ChevronLeft, ChevronRight, Search, Heart, Calendar, Flame, Clock, 
   Users, ChefHat, ShieldCheck, AlertCircle, Save, ArrowLeft, RefreshCw, 
   Moon, Sun, Info, HelpCircle, LogOut, ExternalLink, ArrowUp, ArrowDown, 
-  Bold, Italic, Heading2, Heading3, List, Lightbulb, AlertTriangle, Coins
+  Bold, Italic, Heading2, Heading3, List, Lightbulb, AlertTriangle, Coins,
+  Award
 } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { useAuth } from '../context/AuthContext';

@@ -12,6 +12,7 @@ import CookieConsent from './components/CookieConsent';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute } from './utils/routes';
+import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { ShoppingBag } from 'lucide-react';
 
 // HomePage remains statically imported for instant first paint
@@ -86,6 +87,16 @@ function AppContent() {
       document.documentElement.classList.remove('dark');
     }
   }, [darkMode]);
+
+  // Initialize GA4 & Google Search Console if configured
+  useEffect(() => {
+    initGoogleServices();
+  }, []);
+
+  // Track live page view on route transitions
+  useEffect(() => {
+    recordPageView(currentRoute);
+  }, [currentRoute]);
 
   // Sync both hashchange and popstate events so every link change triggers re-render
   useEffect(() => {

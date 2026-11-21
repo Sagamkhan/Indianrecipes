@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Flame, Heart, ArrowRight, ShieldCheck, Mail, MapPin, 
-  Sparkles, CheckCircle2, Youtube, Instagram, Facebook, Share2 
+  Sparkles, CheckCircle2, Youtube, Instagram, Facebook, Share2, Send
 } from 'lucide-react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
+import { subscribeEmail } from '../utils/analyticsTracker';
 
 export const FOOTER_SECTIONS = [
   {
@@ -78,11 +79,32 @@ export const POPULAR_KEYWORDS = [
 ];
 
 export default function Footer({ onNavigate }) {
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribeStatus, setSubscribeStatus] = useState(null); // { success: boolean, message: string }
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleNav = (path) => {
     if (onNavigate) {
       onNavigate(path);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail || !newsletterEmail.includes('@')) {
+      setSubscribeStatus({ success: false, message: 'Please enter a valid email address.' });
+      return;
+    }
+    setIsSubmitting(true);
+    const result = subscribeEmail(newsletterEmail, 'Footer Newsletter');
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setSubscribeStatus(result);
+      if (result.success) {
+        setNewsletterEmail('');
+      }
+    }, 400);
   };
 
   return (
@@ -196,6 +218,56 @@ export default function Footer({ onNavigate }) {
               </div>
             </div>
 
+          </div>
+        </div>
+
+        {/* =========================================================================
+            NEWSLETTER SUBSCRIPTION BOX ("Get Weekly Indian Recipes")
+           ========================================================================= */}
+        <div className="rounded-3xl bg-gradient-to-br from-[#F97316] via-[#EA580C] to-amber-600 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+          <div className="absolute -right-12 -bottom-12 w-56 h-56 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="relative z-10 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 text-center md:text-left flex-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-black uppercase tracking-wider backdrop-blur-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Zaayka Kitchen Newsletter</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Get Weekly Indian Recipes
+              </h3>
+              <p className="text-xs sm:text-sm text-orange-100 max-w-lg leading-relaxed">
+                Join 12,500+ Indian home cooks receiving secret royal spice ratios, weekend dinner ideas, and kitchen-tested festive tips directly in your inbox.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubscribe} className="w-full md:w-auto flex-1 max-w-md space-y-2">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="Enter your email address..."
+                  required
+                  className="w-full px-4 py-3 rounded-2xl bg-white text-neutral-900 text-xs font-semibold placeholder:text-neutral-400 outline-none shadow-inner focus:ring-2 focus:ring-amber-300"
+                />
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="px-6 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-black shadow-lg transition-transform active:scale-95 shrink-0 cursor-pointer disabled:opacity-75"
+                >
+                  {isSubmitting ? 'Subscribing...' : 'Subscribe Free'}
+                </button>
+              </div>
+              {subscribeStatus && (
+                <div className={`text-xs font-bold px-3 py-1.5 rounded-xl ${
+                  subscribeStatus.success 
+                    ? 'bg-emerald-950/40 text-emerald-100 border border-emerald-400/30' 
+                    : 'bg-rose-950/40 text-rose-100 border border-rose-400/30'
+                }`}>
+                  {subscribeStatus.message}
+                </div>
+              )}
+            </form>
           </div>
         </div>
 
