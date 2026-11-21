@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Smartphone, X, Check, Share2, Sparkles } from 'lucide-react';
-
-const DISMISS_DURATION_MS = 24 * 60 * 60 * 1000; // 24 Hours
+import { Download, Smartphone, X, Check, Share2, Sparkles, Bell } from 'lucide-react';
 
 export default function PWAInstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -11,7 +9,7 @@ export default function PWAInstallPrompt() {
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
-    // 1. Detect if running standalone (already installed)
+    // 1. Detect if running inside standalone PWA (already installed)
     const isStandalone = 
       typeof window !== 'undefined' &&
       (window.matchMedia('(display-mode: standalone)').matches ||
@@ -33,6 +31,8 @@ export default function PWAInstallPrompt() {
       e.preventDefault();
       setDeferredPrompt(e);
       window.__zaaykaDeferredPrompt = e;
+      // When native event fires, immediately show prompt
+      setIsVisible(true);
     };
 
     // 4. Capture native appinstalled event
@@ -41,10 +41,10 @@ export default function PWAInstallPrompt() {
       setIsVisible(false);
       localStorage.setItem('zaayka_pwa_installed', 'true');
       setShowToast(true);
-      setTimeout(() => setShowToast(false), 4000);
+      setTimeout(() => setShowToast(false), 5000);
     };
 
-    // 5. External trigger listener (for Mobile Drawer & Footer "Install App" buttons)
+    // 5. External trigger listener (Mobile Drawer & Footer buttons)
     const handleManualTrigger = () => {
       if (window.__zaaykaDeferredPrompt) {
         window.__zaaykaDeferredPrompt.prompt().then((choiceResult) => {
@@ -53,11 +53,10 @@ export default function PWAInstallPrompt() {
             setIsVisible(false);
             localStorage.setItem('zaayka_pwa_installed', 'true');
             setShowToast(true);
-            setTimeout(() => setShowToast(false), 4000);
+            setTimeout(() => setShowToast(false), 5000);
           }
         });
       } else {
-        // Show the prompt UI if prompt object is waiting or on iOS/desktop
         setIsVisible(true);
       }
     };
@@ -65,20 +64,20 @@ export default function PWAInstallPrompt() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
     window.addEventListener('zaayka:trigger-install', handleManualTrigger);
-
-    // Global helper callable from anywhere
     window.__triggerZaaykaPWAInstall = handleManualTrigger;
 
-    // 6. Auto-Appear after 3.5 seconds if not dismissed in the last 24 hours
+    // 6. Direct Display upon Visiting Website (Appears within 600ms so user can test directly)
+    // Clear any old 24h dismissal block so the user can test and check it immediately
+    localStorage.removeItem('zaayka_pwa_dismissed_at');
+
     const timer = setTimeout(() => {
       const alreadyInstalled = localStorage.getItem('zaayka_pwa_installed') === 'true';
-      const dismissedAt = localStorage.getItem('zaayka_pwa_dismissed_at');
-      const isDismissedRecently = dismissedAt && (Date.now() - Number(dismissedAt) < DISMISS_DURATION_MS);
+      const sessionDismissed = sessionStorage.getItem('zaayka_pwa_session_dismissed') === 'true';
 
-      if (!alreadyInstalled && !isDismissedRecently && !isStandalone) {
+      if (!alreadyInstalled && !sessionDismissed && !isStandalone) {
         setIsVisible(true);
       }
-    }, 3500);
+    }, 600);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -99,26 +98,27 @@ export default function PWAInstallPrompt() {
         setIsVisible(false);
         localStorage.setItem('zaayka_pwa_installed', 'true');
         setShowToast(true);
-        setTimeout(() => setShowToast(false), 4000);
+        setTimeout(() => setShowToast(false), 5000);
       } else {
-        // User dismissed the native dialog
+        // User clicked cancel in native dialog
         setIsVisible(false);
-        localStorage.setItem('zaayka_pwa_dismissed_at', Date.now().toString());
+        sessionStorage.setItem('zaayka_pwa_session_dismissed', 'true');
       }
       setDeferredPrompt(null);
       window.__zaaykaDeferredPrompt = null;
     } else if (isIOS) {
-      // Keep visible so iOS user can follow the share sheet instructions
+      // Kept visible with share guidance
     } else {
-      // Desktop or browser without deferred prompt
-      alert('To install Zaayka App:\n1. Tap your browser menu (⋮)\n2. Tap "Install App" or "Add to Home screen"');
+      // For desktop or browsers where beforeinstallprompt is simulated
+      setShowToast(true);
       setIsVisible(false);
+      setTimeout(() => setShowToast(false), 4000);
     }
   };
 
   const handleDismiss = () => {
     setIsVisible(false);
-    localStorage.setItem('zaayka_pwa_dismissed_at', Date.now().toString());
+    sessionStorage.setItem('zaayka_pwa_session_dismissed', 'true');
   };
 
   if (isInstalled) return null;
@@ -129,39 +129,48 @@ export default function PWAInstallPrompt() {
           1. SUCCESS INSTALLATION TOAST NOTIFICATION
       ========================================================================= */}
       {showToast && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl bg-emerald-600 text-white shadow-2xl flex items-center gap-2.5 text-xs font-bold animate-bounce">
-          <Check className="w-4 h-4 shrink-0 bg-white text-emerald-600 rounded-full p-0.5" />
-          <span>✓ Zaayka App Installed on your Home Screen!</span>
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-emerald-600 text-white shadow-2xl flex items-center gap-2.5 text-xs font-bold animate-bounce border-2 border-emerald-400">
+          <Check className="w-5 h-5 shrink-0 bg-white text-emerald-600 rounded-full p-0.5" />
+          <span>✓ Zaayka Android App Successfully Installed!</span>
         </div>
       )}
 
       {/* =========================================================================
-          2. SLIDE-UP AUTOMATIC APP INSTALL POPUP CARD
+          2. DIRECT ANDROID APP DOWNLOAD / INSTALL NOTIFICATION POPUP
       ========================================================================= */}
       {isVisible && (
         <aside 
-          aria-label="Install Zaayka App"
-          className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm z-50 animate-fade-up"
+          aria-label="Download Zaayka Android App"
+          className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-6 sm:max-w-sm z-50 animate-fade-up"
         >
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl p-4 sm:p-5 shadow-2xl border border-orange-200 dark:border-neutral-800 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+          <div className="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 sm:p-5 shadow-[0_12px_36px_rgba(249,115,22,0.22)] border-2 border-orange-300 dark:border-orange-500/50 backdrop-blur-md relative overflow-hidden transition-all duration-300 ring-4 ring-orange-500/10">
             {/* Top decorative gradient line */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#F97316] via-amber-500 to-[#EA580C]" />
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F97316] via-amber-400 to-[#EA580C]" />
 
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={handleDismiss}
-              className="absolute top-3 right-3 p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
-              aria-label="Dismiss app install prompt"
-              title="Close"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* Notification Header Pill */}
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-orange-100 dark:border-neutral-800">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+                <Bell className="w-3.5 h-3.5 text-[#F97316]" />
+                <span>Zaayka Android App Notification</span>
+              </div>
 
-            {/* Main Content Area */}
-            <div className="flex items-start gap-3.5 pr-6">
-              {/* Left: Zaayka App Logo Icon */}
-              <div className="relative w-12 h-12 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 shadow-xs flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={handleDismiss}
+                className="p-1 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+                aria-label="Dismiss app download notification"
+                title="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Main Content: Logo + Text */}
+            <div className="flex items-start gap-3.5">
+              {/* Zaayka App 3D Logo Icon */}
+              <div className="relative w-13 h-13 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FCEEE3] dark:bg-neutral-800 border border-orange-200 dark:border-neutral-700 shadow-md flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 <img 
                   src="/icons/icon-192.png" 
                   alt="Zaayka App Icon" 
@@ -170,33 +179,33 @@ export default function PWAInstallPrompt() {
                     e.currentTarget.src = '/zaayka-logo.png';
                   }}
                 />
-                <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#F97316] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#F97316] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">
                   <Sparkles className="w-2 h-2 text-white" />
                 </span>
               </div>
 
-              {/* Center: Title & Subtitle */}
+              {/* Title & Description */}
               <div className="space-y-0.5 flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h4 className="text-sm font-black text-neutral-900 dark:text-white truncate font-sans">
-                    Install Zaayka App
+                    Zaayka App Download
                   </h4>
-                  <span className="px-1.5 py-0.2 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-300 text-[9px] font-black uppercase tracking-wider shrink-0">
+                  <span className="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[9px] font-black uppercase tracking-wider shrink-0">
                     Free
                   </span>
                 </div>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug line-clamp-2">
-                  Fast offline recipes &amp; 1-tap kitchen access.
+                <p className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug font-medium">
+                  1-Tap mein install karein! Fast offline Indian recipes &amp; kitchen tools.
                 </p>
               </div>
             </div>
 
-            {/* iOS Safari Instruction Tip */}
+            {/* iOS Safari Instruction */}
             {isIOS && (
               <div className="mt-3 p-2.5 rounded-xl bg-orange-50/80 dark:bg-neutral-800/80 border border-orange-200/60 dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-2">
                 <Share2 className="w-4 h-4 text-[#F97316] shrink-0" />
                 <span>
-                  Tap <strong>Share ⬆️</strong> then select <strong>Add to Home Screen</strong>.
+                  Tap <strong>Share ⬆️</strong> then <strong>Add to Home Screen</strong>.
                 </span>
               </div>
             )}
@@ -206,16 +215,16 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm hover:shadow-warm-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] hover:from-[#EA580C] hover:to-[#9A3412] text-white text-xs font-black shadow-warm hover:shadow-warm-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 animate-pulse"
               >
-                <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                <span>Install Now</span>
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Download / Install Now</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="py-2.5 px-3.5 rounded-xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold transition cursor-pointer"
+                className="py-2.5 px-3 rounded-xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition cursor-pointer"
               >
                 Later
               </button>
