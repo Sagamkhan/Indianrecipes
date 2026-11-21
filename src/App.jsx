@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import SearchModal from './components/SearchModal';
 import GlobalTranslator from './components/GlobalTranslator';
 import CookieConsent from './components/CookieConsent';
+import PWAInstallPrompt from './components/PWAInstallPrompt';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute } from './utils/routes';
@@ -430,6 +431,9 @@ function AppContent() {
 
       {/* Cookie Consent Banner */}
       {!isAdminRoute && <CookieConsent />}
+
+      {/* 1-Tap Android & iOS PWA App Install Prompt */}
+      {!isAdminRoute && <PWAInstallPrompt />}
 
       {/* Professional Google AdSense-Ready Footer */}
       {!isAdminRoute && (

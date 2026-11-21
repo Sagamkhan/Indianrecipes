@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Flame, Heart, ArrowRight, ShieldCheck, Mail, MapPin, 
-  Sparkles, CheckCircle2, Youtube, Instagram, Facebook, Share2, Send
+  Sparkles, CheckCircle2, Youtube, Instagram, Facebook, Share2, Send, Smartphone
 } from 'lucide-react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { subscribeEmail } from '../utils/analyticsTracker';
@@ -15,6 +15,7 @@ export const FOOTER_SECTIONS = [
       { label: "What's in My Fridge", path: '/fridge' },
       { label: 'Festival & Special Days', path: '/festivals' },
       { label: 'Family Favorites', path: '/family-favorites' },
+      { label: '📲 Install Zaayka App', path: 'install' },
       { label: 'Live Cooking Mode', path: '/cook/hyderabadi-chicken-dum-biryani-recipe' },
     ]
   },
@@ -84,6 +85,16 @@ export default function Footer({ onNavigate }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleNav = (path) => {
+    if (path === 'install') {
+      if (typeof window !== 'undefined') {
+        if (window.__triggerZaaykaPWAInstall) {
+          window.__triggerZaaykaPWAInstall();
+        } else {
+          window.dispatchEvent(new CustomEvent('zaayka:trigger-install'));
+        }
+      }
+      return;
+    }
     if (onNavigate) {
       onNavigate(path);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -139,7 +150,7 @@ export default function Footer({ onNavigate }) {
                 Zaayka brings the rich heritage of authentic Indian home cooking to modern rasois. Every recipe is meticulously kitchen-tested with accurate measurements, live cooking timers, cost estimators, and smart fridge ingredient matching.
               </p>
 
-              {/* Trust & Quality Badges */}
+              {/* Trust & Quality Badges & PWA Install Button */}
               <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 border border-orange-200/60 dark:border-amber-900/40 shadow-2xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#F97316]" />
@@ -149,6 +160,15 @@ export default function Footer({ onNavigate }) {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>100% Home Kitchen Tested</span>
                 </span>
+                <button
+                  type="button"
+                  onClick={() => handleNav('install')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white border border-orange-300 shadow-2xs hover:shadow-xs transition-all cursor-pointer active:scale-95"
+                  title="Install Zaayka App on Android & iOS"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-white" />
+                  <span>📲 Install Zaayka App</span>
+                </button>
               </div>
             </div>
 
