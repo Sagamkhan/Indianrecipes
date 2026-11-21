@@ -121,7 +121,7 @@ export default function LanguageSelectorModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer info */}
-        <div className="px-6 py-3 border-t border-brand-border dark:border-neutral-800 bg-[#FDF8F2]/60 dark:bg-neutral-850 text-center">
+        <div className="px-6 py-3 border-t border-brand-border dark:border-neutral-800 bg-[#FDF8F2]/60 dark:bg-neutral-800 text-center">
           <p className="text-[11px] text-brand-warmGray dark:text-neutral-400">
             Selected language applies across all recipes, ingredients, and guides.
           </p>

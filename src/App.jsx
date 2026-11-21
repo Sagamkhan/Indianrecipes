@@ -71,9 +71,12 @@ function AppContent() {
     return isZaaykaAdminAuthenticated();
   });
   const [darkMode, setDarkMode] = useState(() => {
+    // Default to clean White & Warm Cream Light Mode
+    const adminTheme = localStorage.getItem('zaayka_admin_theme');
+    if (adminTheme !== null) return adminTheme === 'dark';
     const saved = localStorage.getItem('zaayka_dark_mode');
     if (saved !== null) return saved === 'true';
-    return true; // Default to dark mode for Prompt #10
+    return false; // Always load in crisp, bright Light Mode by default
   });
 
   const { activeCookingRecipe, closeCookingMode, recipes } = useRecipes();
@@ -81,12 +84,23 @@ function AppContent() {
 
   useEffect(() => {
     localStorage.setItem('zaayka_dark_mode', darkMode);
+    localStorage.setItem('zaayka_admin_theme', darkMode ? 'dark' : 'light');
     if (darkMode) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
   }, [darkMode]);
+
+  // Stealth Route & Bot Blocking: Silently redirect common probe paths to Homepage
+  useEffect(() => {
+    const PROBE_BOT_ROUTES = ['/admin', '/wp-admin', '/login', '/dashboard', '/panel', '/wp-login.php', '/admin.php'];
+    const clean = (currentRoute || '').toLowerCase().trim();
+    if (PROBE_BOT_ROUTES.includes(clean)) {
+      window.location.hash = '/';
+      setCurrentRoute('/');
+    }
+  }, [currentRoute]);
 
   // Initialize GA4 & Google Search Console if configured
   useEffect(() => {

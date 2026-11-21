@@ -6,13 +6,14 @@ import {
   Filter, Sparkles, ShieldCheck, AlertCircle, ExternalLink, FileSpreadsheet, 
   FileCode, Menu, Coins, TrendingUp, Users, CheckSquare, Square, Flame,
   Clock, Award, Image as ImageIcon, Heart, ArrowRight,
-  Mail, Activity, Zap, Smartphone, Laptop, BarChart2, Radio, Send, Gauge
+  Mail, Activity, Zap, Smartphone, Laptop, BarChart2, Radio, Send, Gauge,
+  Sun, Moon
 } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { useAdmin } from '../context/AdminContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout } from '../utils/adminAuth';
+import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout, setupAdminInactivityWatcher } from '../utils/adminAuth';
 import { INDIAN_FESTIVALS } from '../data/festivals';
 import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 import SEOHead from '../components/SEOHead';
@@ -124,6 +125,15 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
   useEffect(() => {
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
+
+  // Layer 4: Auto-Logout Inactivity Timer (15 Minutes of idle time)
+  useEffect(() => {
+    const cleanup = setupAdminInactivityWatcher(() => {
+      if (onNavigate) onNavigate('/');
+      else window.location.hash = '/';
+    });
+    return cleanup;
+  }, [onNavigate]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -454,6 +464,33 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
 
         {/* Top Right Quick Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Light / Dark Theme Mode Toggle (☀️ / 🌙) */}
+          <button
+            type="button"
+            onClick={() => {
+              const next = !darkMode;
+              if (setDarkMode) setDarkMode(next);
+              localStorage.setItem('zaayka_admin_theme', next ? 'dark' : 'light');
+              localStorage.setItem('zaayka_dark_mode', String(next));
+              showToast(next ? 'Switched to Dark Mode 🌙' : 'Switched to Crisp Light Mode ☀️');
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 hover:bg-orange-50 dark:hover:bg-neutral-700 text-xs font-bold transition cursor-pointer shadow-2xs active:scale-95"
+            title={darkMode ? 'Switch to Crisp Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle Light and Dark Theme"
+          >
+            {darkMode ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Light Mode</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-neutral-600" />
+                <span className="hidden sm:inline">Dark Mode</span>
+              </>
+            )}
+          </button>
+
           {/* Live Website Link */}
           <button
             type="button"

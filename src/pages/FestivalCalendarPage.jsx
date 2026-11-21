@@ -468,7 +468,7 @@ export default function FestivalCalendarPage({ onSelectRecipe }) {
                     className={`min-h-[54px] sm:min-h-[60px] p-1 rounded-xl transition text-xs font-semibold flex items-center justify-center cursor-pointer select-none ${
                       isSelected
                         ? 'bg-orange-100 dark:bg-neutral-800 text-[#C2410C] dark:text-orange-300 ring-2 ring-orange-400'
-                        : 'bg-white dark:bg-neutral-850 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300'
+                        : 'bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300'
                     }`}
                   >
                     {cell.day}

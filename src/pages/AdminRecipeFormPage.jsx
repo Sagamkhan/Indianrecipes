@@ -12,7 +12,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useAuth } from '../context/AuthContext';
 import { useAdmin } from '../context/AdminContext';
 import { uploadRecipeImage, saveRecipeToDatabase } from '../lib/supabase';
-import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout } from '../utils/adminAuth';
+import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout, setupAdminInactivityWatcher } from '../utils/adminAuth';
 import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 import { slugify } from '../utils/slugify';
 import { compressImageToWebP } from '../utils/imageCompressor';
@@ -575,8 +575,17 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
     }
   };
 
+  // Layer 4: Auto-Logout Inactivity Timer (15 Minutes)
+  useEffect(() => {
+    const cleanup = setupAdminInactivityWatcher(() => {
+      if (onNavigate) onNavigate('/');
+      else window.location.hash = '/';
+    });
+    return cleanup;
+  }, [onNavigate]);
+
   return (
-    <div className="min-h-screen bg-[#FDF8F2] dark:bg-[#121212] text-[#1F2937] dark:text-neutral-100 font-sans antialiased pb-24">
+    <div className="min-h-screen bg-[#FDF8F2] dark:bg-[#121212] text-[#1F2937] dark:text-neutral-100 font-sans antialiased pb-24 selection:bg-[#F97316] selection:text-white">
       <SEOHead title={`Recipe Studio — ${recipeName || 'Add Recipe'}`} noindex={true} />
 
       {/* Floating Action Notice Toast */}
@@ -590,7 +599,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
       {/* =========================================================================
           TOP STUDIO HEADER (WordPress Gutenberg Style)
       ========================================================================= */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#1A1A1A]/95 border-b border-[#F3E5D8] dark:border-[#2A2A2A] h-16 flex items-center justify-between px-4 sm:px-6 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#1A1A1A]/95 border-b border-[#F3E5D8] dark:border-[#2A2A2A] h-16 flex items-center justify-between px-4 sm:px-6 shadow-xs backdrop-blur-md">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -607,18 +616,45 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
             <span className="px-2.5 py-0.5 rounded-full bg-[#FCEEE3] text-[#C2410C] dark:bg-neutral-800 dark:text-orange-300 text-[10px] font-black uppercase tracking-wider">
               {existingRecipe ? 'Edit Mode' : 'New Recipe Studio'}
             </span>
-            <span className="text-xs text-neutral-400 hidden md:inline truncate max-w-xs font-medium">
+            <span className="text-xs text-neutral-500 dark:text-neutral-400 hidden md:inline truncate max-w-xs font-medium">
               {recipeName}
             </span>
           </div>
         </div>
 
-        {/* Top Right Save & Preview Actions */}
+        {/* Top Right Save, Preview & Theme Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Light / Dark Theme Mode Toggle (☀️ / 🌙) */}
+          <button
+            type="button"
+            onClick={() => {
+              const next = !darkMode;
+              if (setDarkMode) setDarkMode(next);
+              localStorage.setItem('zaayka_admin_theme', next ? 'dark' : 'light');
+              localStorage.setItem('zaayka_dark_mode', String(next));
+              showNotice(next ? 'Switched to Dark Mode 🌙' : 'Switched to Crisp Light Mode ☀️');
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 hover:bg-orange-50 dark:hover:bg-neutral-700 text-xs font-bold transition cursor-pointer shadow-2xs active:scale-95"
+            title={darkMode ? 'Switch to Crisp Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle Theme Mode"
+          >
+            {darkMode ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Light Mode</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-neutral-600" />
+                <span className="hidden sm:inline">Dark Mode</span>
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-neutral-700 dark:text-neutral-200"
           >
             <Eye className="w-3.5 h-3.5 text-neutral-500" />
             <span className="hidden sm:inline">Preview</span>
@@ -628,7 +664,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
             type="button"
             onClick={handleSaveRecipe}
             disabled={isSaving}
-            className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm hover:shadow-warm-lg transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+            className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm hover:shadow-warm-lg transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-50"
           >
             <Save className={`w-3.5 h-3.5 ${isSaving ? 'animate-spin' : ''}`} />
             <span>{isSaving ? 'Saving...' : 'Publish / Save'}</span>
@@ -648,7 +684,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
           <div className="lg:col-span-8 space-y-6">
 
             {/* CARD 1: BASIC DETAILS & PERMALINK */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-orange-100 dark:border-neutral-800 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
                 <h2 className="text-sm font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
                   <ChefHat className="w-4 h-4 text-[#F97316]" />
@@ -658,7 +694,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
               </div>
 
               {/* Title Input */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <label className="text-xs font-bold text-neutral-700 dark:text-neutral-300 block">
                   Recipe Title <span className="text-rose-500">*</span>
                 </label>
@@ -667,15 +703,15 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                   value={recipeName}
                   onChange={(e) => setRecipeName(e.target.value)}
                   placeholder="e.g. Hyderabadi Shahi Dum Biryani"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-sm font-bold text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-sm font-bold text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-950/50 transition-all"
                 />
               </div>
 
               {/* Editable SEO Permalink Slug */}
-              <div className="p-3 rounded-xl bg-orange-50/50 dark:bg-neutral-800/40 border border-orange-200/60 dark:border-neutral-700 space-y-1 text-xs">
+              <div className="p-3 rounded-xl bg-[#FFFDF9] dark:bg-neutral-800/40 border border-orange-200/50 dark:border-neutral-700 space-y-1 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-neutral-500">SEO Permalink Slug:</span>
-                  <span className="text-[10px] text-neutral-400">zaayka.in/recipe/{customSlug}</span>
+                  <span className="text-[10px] text-neutral-400 font-mono">zaayka.in/recipe/{customSlug}</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-mono text-xs">
                   <span className="text-neutral-400 select-none">/recipe/</span>
@@ -686,13 +722,13 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       setCustomSlug(slugify(e.target.value));
                       setIsSlugManuallyEdited(true);
                     }}
-                    className="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-[#F97316] outline-none"
+                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-bold text-[#F97316] outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition-all"
                   />
                 </div>
               </div>
 
               {/* Hero Summary */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <label className="text-xs font-bold text-neutral-700 dark:text-neutral-300 block">
                   Hero Summary Description (2–3 Lines)
                 </label>
@@ -701,7 +737,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="A brief warm introduction highlighting key flavors, aromas, and traditional heritage..."
-                  className="w-full px-4 py-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316] leading-relaxed"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-950/50 leading-relaxed transition-all"
                 />
               </div>
 
@@ -712,7 +748,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none cursor-pointer"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-[#1F2937] dark:text-white outline-none cursor-pointer focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 transition-all"
                   >
                     <option value="Main Course">Main Course</option>
                     <option value="Biryani & Rice">Biryani & Rice</option>
@@ -731,7 +767,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                     value={cuisineRegion}
                     onChange={(e) => setCuisineRegion(e.target.value)}
                     placeholder="e.g. Awadhi / Mughlai"
-                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 transition-all"
                   />
                 </div>
 
@@ -741,7 +777,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                     type="text"
                     value={prepTime}
                     onChange={(e) => setPrepTime(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 transition-all"
                   />
                 </div>
 
@@ -751,7 +787,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                     type="text"
                     value={cookTime}
                     onChange={(e) => setCookTime(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 transition-all"
                   />
                 </div>
               </div>
@@ -867,7 +903,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                 value={detailedArticleText}
                 onChange={(e) => setDetailedArticleText(e.target.value)}
                 placeholder="Write your 500+ word detailed culinary article or click 'Generate 500-Word Draft' above..."
-                className="w-full p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs sm:text-sm font-sans leading-relaxed text-neutral-900 dark:text-neutral-100 outline-none focus:ring-2 focus:ring-[#F97316]"
+                className="w-full p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs sm:text-sm font-sans leading-relaxed text-[#1F2937] dark:text-neutral-100 placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-950/50 transition"
               />
             </div>
 
@@ -910,14 +946,14 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                 {ingredients.map((ing, idx) => (
                   <div 
                     key={ing.id}
-                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-850 border border-orange-200/50 dark:border-neutral-700"
+                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-3 rounded-xl bg-[#FFFDF9] dark:bg-neutral-800/80 border border-orange-200/50 dark:border-neutral-700 shadow-xs"
                   >
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => handleMoveIngredient(idx, -1)}
                         disabled={idx === 0}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 disabled:opacity-30 cursor-pointer"
                         title="Move Up"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -926,7 +962,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                         type="button"
                         onClick={() => handleMoveIngredient(idx, 1)}
                         disabled={idx === ingredients.length - 1}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 disabled:opacity-30 cursor-pointer"
                         title="Move Down"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -938,7 +974,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       value={ing.name}
                       onChange={(e) => handleUpdateIngredient(ing.id, 'name', e.target.value)}
                       placeholder="Ingredient name (e.g. Desi Ghee)"
-                      className="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-neutral-900 dark:text-white outline-none focus:ring-1 focus:ring-[#F97316]"
+                      className="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-bold text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                     />
 
                     <input
@@ -946,13 +982,13 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       value={ing.quantity}
                       onChange={(e) => handleUpdateIngredient(ing.id, 'quantity', e.target.value)}
                       placeholder="Qty"
-                      className="w-16 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-center font-bold outline-none"
+                      className="w-16 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs text-center font-bold text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                     />
 
                     <select
                       value={ing.unit}
                       onChange={(e) => handleUpdateIngredient(ing.id, 'unit', e.target.value)}
-                      className="w-24 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none cursor-pointer"
+                      className="w-24 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-[#1F2937] dark:text-white outline-none cursor-pointer focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                     >
                       <option value="grams">grams</option>
                       <option value="kg">kg</option>
@@ -971,7 +1007,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                         value={ing.priceInr}
                         onChange={(e) => handleUpdateIngredient(ing.id, 'priceInr', e.target.value)}
                         placeholder="Cost"
-                        className="w-18 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-right outline-none"
+                        className="w-20 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-bold text-right text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                       />
                     </div>
 
@@ -1016,7 +1052,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                 {steps.map((st, idx) => (
                   <div
                     key={st.id}
-                    className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-850 border border-orange-200/60 dark:border-neutral-700 space-y-3"
+                    className="p-4 rounded-xl bg-[#FFFDF9] dark:bg-neutral-800/80 border border-orange-200/60 dark:border-neutral-700 space-y-3 shadow-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 flex-1">
@@ -1028,7 +1064,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                           value={st.title}
                           onChange={(e) => handleUpdateStep(st.id, 'title', e.target.value)}
                           placeholder="Step title (e.g. Sautéing Onions)"
-                          className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-neutral-900 dark:text-white outline-none"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-bold text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                         />
                       </div>
 
@@ -1037,7 +1073,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                           type="button"
                           onClick={() => handleMoveStep(idx, -1)}
                           disabled={idx === 0}
-                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 disabled:opacity-30 cursor-pointer"
                           title="Move Step Up"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
@@ -1046,7 +1082,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                           type="button"
                           onClick={() => handleMoveStep(idx, 1)}
                           disabled={idx === steps.length - 1}
-                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 disabled:opacity-30 cursor-pointer"
                           title="Move Step Down"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
@@ -1054,7 +1090,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                         <button
                           type="button"
                           onClick={() => handleDeleteStep(st.id)}
-                          className="p-1.5 text-neutral-400 hover:text-rose-500 rounded cursor-pointer"
+                          className="p-1.5 text-neutral-400 hover:text-rose-500 rounded cursor-pointer transition"
                           title="Delete Step"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1068,7 +1104,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       value={st.instruction}
                       onChange={(e) => handleUpdateStep(st.id, 'instruction', e.target.value)}
                       placeholder="Explain this cooking step clearly with exact visual cues..."
-                      className="w-full p-3 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-neutral-900 dark:text-white outline-none focus:ring-1 focus:ring-[#F97316] leading-relaxed"
+                      className="w-full p-3 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition leading-relaxed"
                     />
 
                     {/* Step Details Row: Time, Flame, Pro Tip, Caution */}
@@ -1079,12 +1115,12 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                           type="number"
                           value={st.time}
                           onChange={(e) => handleUpdateStep(st.id, 'time', e.target.value)}
-                          className="w-20 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 font-bold"
+                          className="w-20 px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-bold text-xs text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200"
                         />
                         <select
                           value={st.flame}
                           onChange={(e) => handleUpdateStep(st.id, 'flame', e.target.value)}
-                          className="px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 font-semibold"
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-semibold text-xs text-[#1F2937] dark:text-white outline-none cursor-pointer focus:border-[#F97316] focus:ring-1 focus:ring-orange-200"
                         >
                           <option value="Low Flame">Low Flame</option>
                           <option value="Medium Flame">Medium Flame</option>
@@ -1100,7 +1136,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                           value={st.tip}
                           onChange={(e) => handleUpdateStep(st.id, 'tip', e.target.value)}
                           placeholder="💡 Chef Pro Tip (e.g. add cold water to stop cooking)"
-                          className="w-full px-2.5 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-[11px]"
+                          className="w-full px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-[11px] text-[#1F2937] dark:text-white placeholder:text-neutral-400 outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200"
                         />
                       </div>
                     </div>
@@ -1137,7 +1173,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold outline-none cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-bold text-xs text-[#1F2937] dark:text-white outline-none cursor-pointer focus:border-[#F97316]"
                   >
                     <option value="Published">Published</option>
                     <option value="Draft">Draft</option>
@@ -1290,7 +1326,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       type="number"
                       value={ingredientsCost}
                       onChange={(e) => setIngredientsCost(e.target.value)}
-                      className="w-20 px-2 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold text-right outline-none"
+                      className="w-20 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-bold text-right text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                     />
                   </div>
                 </div>
@@ -1304,7 +1340,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                       type="number"
                       value={fuelCost}
                       onChange={(e) => setFuelCost(e.target.value)}
-                      className="w-20 px-2 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold text-right outline-none"
+                      className="w-20 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-bold text-right text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                     />
                   </div>
                 </div>
@@ -1358,7 +1394,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-2 px-3 rounded-xl border border-dashed border-orange-300 hover:border-[#F97316] bg-[#FDF8F2] dark:bg-neutral-800 text-xs font-bold text-neutral-700 dark:text-neutral-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 px-3 rounded-xl border border-dashed border-orange-300 hover:border-[#F97316] bg-orange-50/50 dark:bg-neutral-800 text-xs font-bold text-[#1F2937] dark:text-neutral-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <UploadCloud className="w-4 h-4 text-[#F97316]" />
                   <span>{photoUploading ? 'Compressing...' : 'Upload & Compress Photo'}</span>
@@ -1495,12 +1531,12 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
                     value={customFestivalInput}
                     onChange={(e) => setCustomFestivalInput(e.target.value)}
                     placeholder="Add festival (e.g. Diwali)"
-                    className="flex-1 px-2.5 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs outline-none"
+                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-[#1F2937] dark:text-white outline-none focus:border-[#F97316] focus:ring-1 focus:ring-orange-200 transition"
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomFestivalTag}
-                    className="px-2.5 py-1 rounded bg-[#F97316] text-white text-xs font-bold cursor-pointer hover:bg-[#EA580C]"
+                    className="px-3 py-1.5 rounded-lg bg-[#F97316] text-white text-xs font-bold cursor-pointer hover:bg-[#EA580C] transition"
                   >
                     Add
                   </button>
@@ -1595,9 +1631,9 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
               </div>
 
               {detailedArticleText && (
-                <div className="pt-3 border-t border-neutral-200 space-y-2">
+                <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
                   <h4 className="font-bold text-neutral-900 dark:text-white">Editorial Story ({articleWordCount} words)</h4>
-                  <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-850 text-neutral-700 dark:text-neutral-300 whitespace-pre-line leading-relaxed">
+                  <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 whitespace-pre-line leading-relaxed">
                     {detailedArticleText}
                   </div>
                 </div>

@@ -413,7 +413,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                     return (
                       <div
                         key={recipe.id || recipe.slug}
-                        className="bg-white dark:bg-neutral-850 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 hover:border-orange-200 dark:hover:border-neutral-700 p-3 sm:p-4 shadow-xs hover:shadow-warm transition flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4"
+                        className="bg-white dark:bg-neutral-800 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 hover:border-orange-200 dark:hover:border-neutral-700 p-3 sm:p-4 shadow-xs hover:shadow-warm transition flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4"
                       >
                         {/* Left: Square rounded food photo with Zaayka branded fallback */}
                         <RecipeImage
