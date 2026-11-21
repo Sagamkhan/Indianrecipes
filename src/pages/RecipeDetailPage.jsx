@@ -254,9 +254,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       )}
 
       {/* =========================================================================
-          1. PROMINENT TOP BACK BUTTON ACTION BAR (On Every Recipe Page)
+          1. PROMINENT TOP BACK BUTTON ACTION BAR (Desktop Only — Mobile uses Floating Image Buttons)
       ========================================================================= */}
-      <div className="flex items-center justify-between gap-3 bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs">
+      <div className="hidden lg:flex items-center justify-between gap-3 bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs">
         
         {/* Left Side: Crisp, Tappable ← Back Pill Button */}
         <button
@@ -312,36 +312,62 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       </div>
 
       {/* =========================================================================
-          2. COMPLETE RECIPE HERO & QUICK-SPECS OVERVIEW
+          2. COMPLETE RECIPE HERO & QUICK-SPECS OVERVIEW (Edge-to-Edge on Mobile)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm">
+      <div className="bg-white dark:bg-[#1E1E1E] sm:rounded-3xl overflow-hidden border-0 sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm">
         
         {/* Split Grid for Hero: Image on Top/Left, Info on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
           
-          {/* Dish Hero Image (16/9 on mobile, full height cover on desktop) */}
-          <div className="lg:col-span-6 relative aspect-[16/9] lg:aspect-auto min-h-[280px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+          {/* Dish Hero Image (Edge-to-Edge on mobile, full height cover on desktop) */}
+          <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
             <RecipeImage
               src={recipe.image_url}
               alt={recipe.title}
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              containerClassName="w-full h-full min-h-[280px] sm:min-h-[360px]"
+              containerClassName="w-full h-full min-h-[260px] sm:min-h-[360px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent lg:hidden pointer-events-none" />
-            
-            {/* Mobile Title Overlay (Visual banner overlay) */}
-            <div className="absolute bottom-4 left-4 right-4 text-white lg:hidden space-y-1">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F97316] text-[10px] font-bold uppercase tracking-wider">
-                {recipe.category_label || recipe.cuisine_region || 'Indian Classic'}
-              </span>
-              <p className="text-xl sm:text-2xl font-black drop-shadow-md leading-tight">
-                {recipe.title}
-              </p>
+            {/* Top gradient for floating buttons contrast on mobile */}
+            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 via-black/20 to-transparent lg:hidden pointer-events-none" />
+
+            {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style) */}
+            <button
+              onClick={handleSmartBack}
+              className="absolute top-3.5 left-3.5 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform lg:hidden cursor-pointer"
+              title="Back"
+              aria-label="Back"
+            >
+              <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
+            </button>
+
+            <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden">
+              <button
+                onClick={handleShare}
+                className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
+                title="Share Recipe"
+                aria-label="Share Recipe"
+              >
+                <Share2 className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <button
+                onClick={() => {
+                  toggleSaveRecipe(recipe.id);
+                  showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
+                }}
+                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
+                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/50 text-white'
+                }`}
+                title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
+                aria-label="Favorite"
+              >
+                <Heart className={`w-4 h-4 stroke-[2.5] ${isSaved ? 'fill-white' : ''}`} />
+              </button>
             </div>
           </div>
 
           {/* Right Column: Badges, Title, Description, Rating */}
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-4 sm:space-y-5">
             
             <div className="space-y-3.5">
               
@@ -429,9 +455,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       </div>
 
       {/* =========================================================================
-          4-BOX QUICK METADATA STRIP (Prep Time | Cook Time | Difficulty | Servings)
+          4-BOX QUICK METADATA STRIP (2x2 Grid on Mobile/Tablet, 4 Cols on Desktop)
       ========================================================================= */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 px-3 sm:px-0">
         
         {/* Box 1: Prep Time */}
         <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
@@ -482,7 +508,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           NUTRITION FACTS BREAKDOWN CARD (Calories, Protein, Carbs, Fat - No NaN)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-5 sm:p-6 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#F97316]" />
@@ -495,7 +521,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           </span>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {/* Calories */}
           <div className="p-3.5 rounded-2xl bg-[#FCEEE3]/60 dark:bg-neutral-800/60 border border-orange-200/50 dark:border-neutral-700 text-center">
             <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
@@ -541,7 +567,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           FROM OUR KITCHEN: WHY THIS RECIPE WORKS & CULINARY INSIGHTS
       ========================================================================= */}
-      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-5">
+      <section className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-5">
         <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/40 text-[#F97316] flex items-center justify-center font-bold">
@@ -577,7 +603,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             <span>3 Critical Kitchen Mistakes to Avoid</span>
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
             <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
               <span className="text-xs font-bold text-neutral-900 dark:text-white block">
                 1. Never Rush the Bhunai
@@ -611,7 +637,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           3. DETAILED & INTERACTIVE INGREDIENTS SECTION (With Auto-Scaler & Tips)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6">
+      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
         
         {/* Header with Title & Servings Stepper */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
@@ -757,7 +783,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           4. ULTRA-DETAILED STEP-BY-STEP METHOD (5 to 8 Deep Steps with Tips & Cautions)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6">
+      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
         
         {/* Method Header with Progress Bar & Rasoi Mode Action */}
         <div className="space-y-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
@@ -1056,7 +1082,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           6. FREQUENTLY ASKED QUESTIONS (Google FAQPage Schema & People Also Ask)
          ========================================================================= */}
-      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+      <section className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-4">
         <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
           <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#F97316]" />
@@ -1337,6 +1363,42 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
       {/* AdSlot Footer */}
       <AdSlot placement="footer" />
+
+      {/* =========================================================================
+          NATIVE MOBILE FIXED BOTTOM CTA BAR (Zomato / Swiggy / Flipkart Style)
+         ========================================================================= */}
+      <aside 
+        aria-label="Start Cooking Action"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#161616]/95 backdrop-blur-xl border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-8px_25px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 lg:hidden"
+      >
+        <div className="flex flex-col min-w-0 pr-2">
+          <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
+            <Clock className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+            <span>{(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 25)} mins</span>
+            <span>•</span>
+            <span>{servings} {servings === 1 ? 'person' : 'people'}</span>
+          </div>
+          <span className="text-sm font-extrabold text-[#1F2937] dark:text-white truncate">
+            {recipe.title}
+          </span>
+        </div>
+
+        <button
+          onClick={() => {
+            if (openCookingMode) {
+              openCookingMode(recipe);
+            } else if (onNavigate) {
+              onNavigate(`/cooking-mode/${recipe.slug || recipe.id}`);
+            } else {
+              window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
+            }
+          }}
+          className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
+        >
+          <span>👨‍🍳 Start Cooking</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </aside>
 
     </article>
   );

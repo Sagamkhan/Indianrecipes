@@ -51,7 +51,7 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
   return (
     <nav 
       aria-label="Mobile Android App Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden h-16 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] transition-all select-none"
+      className="fixed bottom-0 inset-x-0 z-40 lg:hidden h-16 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] transition-all select-none"
     >
       <div className="flex items-center justify-around w-full max-w-md mx-auto h-full">
         {tabs.map((tab) => {

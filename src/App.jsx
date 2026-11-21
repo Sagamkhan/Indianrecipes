@@ -424,7 +424,13 @@ function AppContent() {
       )}
 
       {/* Main View Router */}
-      <main className={`flex-1 w-full ${isAdminRoute ? '' : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 md:pb-0 box-border'}`}>
+      <main className={`flex-1 w-full ${
+        isAdminRoute 
+          ? '' 
+          : currentRoute.startsWith('/recipe/')
+            ? 'max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
+            : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
+      }`}>
         <Suspense fallback={<LightweightLoader />}>
           {renderRouteContent()}
         </Suspense>
@@ -443,8 +449,8 @@ function AppContent() {
         />
       )}
 
-      {/* Native Android Mobile Bottom Navigation Bar (Hidden on Desktop, Visible on Mobile) */}
-      {!isAdminRoute && (
+      {/* Native Android Mobile Bottom Navigation Bar (Hidden on Desktop & Recipe Detail) */}
+      {!isAdminRoute && !currentRoute.startsWith('/recipe/') && (
         <MobileBottomNav
           currentRoute={currentRoute}
           navigate={navigate}

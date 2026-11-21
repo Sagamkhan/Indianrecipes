@@ -213,34 +213,36 @@ export default function Header({
         </div>
 
         {/* =====================================================================
-            ROW 2 — 3D Festival & Special Day Menu Bar (Pure CSS Tactile 3D Buttons)
+            ROW 2 — 3D Festival & Special Day Menu Bar (Only on Homepage)
            ===================================================================== */}
-        <div className="w-full max-w-full border-t border-[#F3E5D8] dark:border-[#262626] bg-[#FFF8F1]/95 dark:bg-[#1A1A1A]/95 py-2 px-3 sm:px-6 shadow-2xs overflow-hidden">
-          <div className="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none scrollbar-hide py-1 flex-nowrap">
-            <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-orange-400 shrink-0 mr-1 select-none">
-              <Sparkles className="w-3.5 h-3.5 animate-sparkle text-orange-500" />
-              <span>Specials:</span>
-            </span>
-            {FESTIVAL_MENU_ITEMS.map((item) => {
-              const isActive = activeFestival === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleFestivalClick(item.id)}
-                  className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] text-white border border-[#C2410C] border-b-[3px] border-b-[#9A3412] shadow-warm -translate-y-0.5 animate-pulse-glow'
-                      : 'bg-gradient-to-b from-white to-[#FFF5EC] dark:from-neutral-800 dark:to-neutral-900 text-neutral-800 dark:text-neutral-200 border border-orange-200/90 dark:border-neutral-700 border-b-[3px] border-b-orange-300 dark:border-b-neutral-600 shadow-xs hover:-translate-y-1 hover:shadow-warm hover:from-orange-50 hover:to-orange-100 hover:text-[#EA580C] active:translate-y-0.5 active:border-b-0'
-                  }`}
-                >
-                  <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+        {(!currentRoute || currentRoute === '/' || currentRoute === '') && (
+          <div className="w-full max-w-full border-t border-[#F3E5D8] dark:border-[#262626] bg-[#FFF8F1]/95 dark:bg-[#1A1A1A]/95 py-2 px-3 sm:px-6 shadow-2xs overflow-hidden">
+            <div className="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none scrollbar-hide py-1 flex-nowrap">
+              <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-orange-400 shrink-0 mr-1 select-none">
+                <Sparkles className="w-3.5 h-3.5 animate-sparkle text-orange-500" />
+                <span>Specials:</span>
+              </span>
+              {FESTIVAL_MENU_ITEMS.map((item) => {
+                const isActive = activeFestival === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleFestivalClick(item.id)}
+                    className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] text-white border border-[#C2410C] border-b-[3px] border-b-[#9A3412] shadow-warm -translate-y-0.5 animate-pulse-glow'
+                        : 'bg-gradient-to-b from-white to-[#FFF5EC] dark:from-neutral-800 dark:to-neutral-900 text-neutral-800 dark:text-neutral-200 border border-orange-200/90 dark:border-neutral-700 border-b-[3px] border-b-orange-300 dark:border-b-neutral-600 shadow-xs hover:-translate-y-1 hover:shadow-warm hover:from-orange-50 hover:to-orange-100 hover:text-[#EA580C] active:translate-y-0.5 active:border-b-0'
+                    }`}
+                  >
+                    <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </header>
 
       {/* =====================================================================
