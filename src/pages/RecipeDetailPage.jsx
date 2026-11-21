@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  ArrowLeft, Clock, Users, Flame, Heart, Share2, ChefHat, 
+  ArrowLeft, ArrowRight, Clock, Users, Flame, Heart, Share2, ChefHat, 
   CheckCircle2, Circle, Sparkles, Printer, ShieldCheck, 
   Minus, Plus, Lightbulb, AlertTriangle, Check, BookOpen, Utensils,
   HelpCircle, ChevronDown, ChevronUp, Code, Copy
