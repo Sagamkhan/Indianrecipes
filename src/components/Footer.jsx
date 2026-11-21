@@ -1,0 +1,278 @@
+import React from 'react';
+import { 
+  Flame, Heart, ArrowRight, ShieldCheck, Mail, MapPin, 
+  Sparkles, CheckCircle2, Youtube, Instagram, Facebook, Share2 
+} from 'lucide-react';
+import { ZaaykaEmblem } from './ZaaykaLogo';
+
+export const FOOTER_SECTIONS = [
+  {
+    title: 'Explore Zaayka',
+    links: [
+      { label: 'Home', path: '/' },
+      { label: 'All Recipes', path: '/recipes' },
+      { label: "What's in My Fridge", path: '/fridge' },
+      { label: 'Festival & Special Days', path: '/festivals' },
+      { label: 'Family Favorites', path: '/family-favorites' },
+      { label: 'Live Cooking Mode', path: '/cook/hyderabadi-chicken-dum-biryani-recipe' },
+    ]
+  },
+  {
+    title: 'Popular Cuisines',
+    links: [
+      { label: 'Biryani & Royal Pulao', path: '/recipes' },
+      { label: 'Paneer & Dhaba Curries', path: '/recipes' },
+      { label: 'Festive Mithai & Sweets', path: '/festivals' },
+      { label: 'Street Food & Chaat', path: '/recipes' },
+      { label: 'Quick 20-Min Meals', path: '/recipes' },
+      { label: 'Jain & Satvik Dishes', path: '/recipes' },
+    ]
+  },
+  {
+    title: 'About & Support',
+    links: [
+      { label: 'About Zaayka', path: '/about' },
+      { label: 'Contact Us', path: '/contact' },
+      { label: 'Food Safety & FSSAI', path: '/fssai-policy' },
+      { label: 'Kitchen Guidelines', path: '/about' },
+      { label: 'Verified Home Cooks', path: '/about' },
+      { label: 'Sitemap', path: '/sitemap' },
+    ]
+  },
+  {
+    title: 'Legal & Policies',
+    links: [
+      { label: 'Privacy Policy', path: '/privacy-policy' },
+      { label: 'Terms & Conditions', path: '/terms' },
+      { label: 'Disclaimer', path: '/disclaimer' },
+      { label: 'Return & Refund Policy', path: '/return-refund-policy' },
+      { label: 'Cookie Policy', path: '/cookie-policy' },
+      { label: 'DMCA Copyright', path: '/dmca' },
+    ]
+  }
+];
+
+export const POPULAR_KEYWORDS = [
+  { label: 'Hyderabadi Biryani Recipe', path: '/recipe/hyderabadi-chicken-dum-biryani-recipe' },
+  { label: 'Butter Chicken Murgh Makhani', path: '/recipe/butter-chicken' },
+  { label: 'Paneer Butter Masala Restaurant Style', path: '/recipe/paneer-butter-masala' },
+  { label: 'Crispy Punjabi Samosa at Home', path: '/recipe/crispy-samosa' },
+  { label: 'Fragrant Veg Pulao in Cooker', path: '/recipe/veg-pulao' },
+  { label: 'Silver Leaf Kaju Katli Halwai Style', path: '/recipe/kaju-katli' },
+  { label: 'Danedar Besan Ladoo Ghee Roasted', path: '/recipe/besan-ladoo' },
+  { label: 'Mawa Gujiya Diwali & Holi Special', path: '/recipe/mawa-gujiya' },
+  { label: 'Amritsari Chole Bhature Dhaba Style', path: '/recipe/chole-bhature' },
+  { label: 'Dhabewali Aloo Gobhi Matar Sabzi', path: '/recipe/aloo-gobhi-matar' },
+  { label: 'Lehsuni Palak Paneer Recipe', path: '/recipe/palak-paneer' },
+  { label: 'Chatpati Bhindi Do Pyaza', path: '/recipe/bhindi-do-pyaza' },
+  { label: 'Smoky Dhaba Baingan Bharta', path: '/recipe/baingan-bharta' },
+  { label: 'Shahi Matar Paneer Recipe', path: '/recipe/matar-paneer' },
+  { label: 'Restaurant Style Royal Mix Veg', path: '/recipe/mix-veg-sabzi' },
+  { label: 'South Indian Curd Rice (Thayir Sadam)', path: '/recipe/curd-rice' },
+  { label: 'Smart Fridge Ingredient Finder', path: '/fridge' },
+  { label: 'Indian Festival Calendar 2026', path: '/festivals' },
+  { label: 'Dinner me kya banaye veg', path: '/recipes' },
+  { label: 'Bina pyaz lahsun ki sabzi', path: '/recipes' },
+  { label: 'Healthy Indian Recipes', path: '/recipes' },
+  { label: 'Quick 20-Minute Indian Dinners', path: '/recipes' }
+];
+
+export default function Footer({ onNavigate }) {
+  const handleNav = (path) => {
+    if (onNavigate) {
+      onNavigate(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <footer className="w-full max-w-full bg-[#FFF9F2] dark:bg-[#141210] border-t-2 border-orange-200/70 dark:border-neutral-800 pt-12 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border">
+      <div className="max-w-7xl mx-auto space-y-12 w-full">
+        
+        {/* =========================================================================
+            TOP BRAND & TRUST SHOWCASE (Executive Header Block)
+           ========================================================================= */}
+        <div className="rounded-3xl bg-white/90 dark:bg-neutral-900/90 border border-orange-200/80 dark:border-neutral-800 p-6 sm:p-8 shadow-xs backdrop-blur-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            {/* Left: Brand Identity + Mission Statement */}
+            <div className="lg:col-span-7 space-y-3.5">
+              <div 
+                onClick={() => handleNav('/')}
+                className="inline-flex items-center gap-3 cursor-pointer group select-none hover:scale-102 transition-transform duration-200"
+                title="Zaayka — Home"
+              >
+                <ZaaykaEmblem className="h-10 w-10 sm:h-11 sm:w-11 object-contain drop-shadow-sm shrink-0" />
+                <div className="flex flex-col">
+                  <span className="text-2xl sm:text-3xl font-black text-[#F97316] tracking-tight font-sans leading-none">
+                    Zaayka
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#7C2D12] dark:text-orange-400 mt-1">
+                    Authentic Indian Culinary Platform
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-2xl font-normal">
+                Zaayka brings the rich heritage of authentic Indian home cooking to modern rasois. Every recipe is meticulously kitchen-tested with accurate measurements, live cooking timers, cost estimators, and smart fridge ingredient matching.
+              </p>
+
+              {/* Trust & Quality Badges */}
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 border border-orange-200/60 dark:border-amber-900/40 shadow-2xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#F97316]" />
+                  <span>FSSAI & Food Safety Aligned</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-900/40 shadow-2xs">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>100% Home Kitchen Tested</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Contact Card + Social Media Bar */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-800/80 border border-orange-100 dark:border-neutral-700 space-y-2 text-xs shadow-2xs">
+                <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-white">
+                  <Mail className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>Official Support:</span>
+                  <a href="mailto:help@zaayka.in" className="text-[#F97316] hover:underline font-extrabold ml-auto">
+                    help@zaayka.in
+                  </a>
+                </div>
+                <div className="flex items-start gap-2 text-[11px] text-[#6B7280] dark:text-[#A1A1AA] pt-1 border-t border-orange-100 dark:border-neutral-700">
+                  <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                  <span>Ward No. 17, Near Majar Shareef, Kakrala, Budaun, Uttar Pradesh – 243637</span>
+                </div>
+              </div>
+
+              {/* Social Channels */}
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1F2937] dark:text-white">
+                  Follow Us:
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="YouTube"
+                    aria-label="YouTube"
+                  >
+                    <Youtube className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Instagram"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Facebook"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://pinterest.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Share"
+                    aria-label="Share"
+                  >
+                    <Share2 className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* =========================================================================
+            PERFECTLY BALANCED 4-COLUMN LINK DIRECTORY (Zero Asymmetry / Equal Spacing)
+           ========================================================================= */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 sm:gap-8 pt-2">
+          {FOOTER_SECTIONS.map((section, sIdx) => (
+            <div key={sIdx} className="space-y-3.5">
+              <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white border-b-2 border-[#F97316] pb-1.5 inline-block">
+                {section.title}
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-[13px]">
+                {section.links.map((link, lIdx) => (
+                  <li key={lIdx}>
+                    <button
+                      onClick={() => handleNav(link.path)}
+                      className="hover:text-[#F97316] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* =========================================================================
+            POPULAR RECIPE SEARCHES & HIGH-TRAFFIC KEYWORDS (Google SEO Hub)
+           ========================================================================= */}
+        <div className="rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-orange-200/70 dark:border-neutral-800 p-5 sm:p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#F97316]" />
+              <span>Popular Indian Recipe Searches & Trending Dishes</span>
+            </h4>
+            <span className="text-[11px] text-neutral-400 font-semibold hidden sm:inline">
+              100% Tested Authentic Recipes
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+            {POPULAR_KEYWORDS.map((kw, idx) => (
+              <button
+                key={idx}
+                onClick={() => handleNav(kw.path)}
+                className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#F97316] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5"
+              >
+                {kw.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* =========================================================================
+            BOTTOM COPYRIGHT BAR (Clean Professional Divider)
+           ========================================================================= */}
+        <div className="border-t border-orange-200/80 dark:border-neutral-800 pt-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA]">
+            
+            {/* Left: Complete Official Ownership Line */}
+            <p className="font-medium text-xs leading-relaxed">
+              Copyright © 2026 <strong className="text-[#1F2937] dark:text-white font-bold">Zaayka</strong> • <strong className="text-[#F97316] font-bold">Shahroz Aslam Kakrala</strong> (Proprietor: Shahroz Khan). All Rights Reserved.
+            </p>
+
+            {/* Right: Handcrafted for Indian Home Cooks */}
+            <div className="flex items-center gap-1.5 font-semibold text-xs shrink-0">
+              <span>Handcrafted with</span>
+              <span className="text-red-500 animate-pulse text-sm">❤️</span>
+              <span>for Indian Home Cooks</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+}

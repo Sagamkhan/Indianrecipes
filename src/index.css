@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    background-color: #FDF8F2;
+    color: #1F2937;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    background-color: #121212;
+    color: #FFFFFF;
+  }
+
+  input, button, textarea, select {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  }
+}
+
+/* =========================================================================
+   Performance & Lightweight 60fps GPU Animations (CSS Transform & Opacity)
+   ========================================================================= */
+
+/* Hero Floating Biryani (6px up/down over 4s) */
+@keyframes floating-hero {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-floating {
+  animation: floating-hero 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Pulsing Flame */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Heart Pop Bounce */
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.3);
+  }
+  75% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: heart-pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Shimmer Sweep Effect */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.hover-shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.hover-shine-sweep:hover::after {
+  animation: shine-sweep 0.85s ease-out;
+}
+
+/* Fade Up Staggered Entrance */
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Vibrant 3D Pulse Glow (Active Festival Pill & Featured Dish) */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px -2px rgba(249, 115, 22, 0.4), 0 4px 6px -4px rgba(249, 115, 22, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px 3px rgba(249, 115, 22, 0.65), 0 8px 16px -4px rgba(249, 115, 22, 0.35);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+/* Twinkling Festival Sparkle Animation */
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25) rotate(15deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.8));
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle-twinkle 2.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle Micro Floating & Breathing */
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 2.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Aroma Steam Drift Effect */
+@keyframes steam-drift {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  60% {
+    transform: translateY(-12px) scaleX(1.15);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-24px) scaleX(1.3);
+    opacity: 0;
+  }
+}
+
+.animate-steam {
+  animation: steam-drift 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Animated Gradient Flow */
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 4s ease infinite;
+}
+
+/* Drop-Slide Transition for Featured Recipe Carousel */
+@keyframes slide-drop-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-drop {
+  animation: slide-drop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Ticker Badge Shimmer Effect */
+@keyframes badge-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-badge-shimmer {
+  background-size: 200% 200%;
+  animation: badge-shimmer 4s ease infinite;
+}
+
+/* Custom scrollbar hiding utility */
+.scrollbar-none::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none,
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area support for mobile screens */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Print styles for Kitchen Photo Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-photo-card, #printable-photo-card * {
+    visibility: visible;
+  }
+  #printable-photo-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   Ultra-Fast Below-The-Fold Rendering (Zero Pre-Paint Lag)
+   ========================================================================= */
+#trust-section,
+footer,
+#photo-reviews,
+.below-the-fold-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}

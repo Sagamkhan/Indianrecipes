@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <title>Zaayka — Authentic Indian Recipes, Step-by-Step Cooking & Cost</title>
+    <meta name="description" content="Explore 100+ authentic Indian recipes with live cooking timers, ₹ cost calculator, and smart fridge ingredient finder for Biryani, Paneer, Curries & Sweets." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://zaayka.in/" />
+    <meta name="theme-color" content="#F97316" />
+    <link rel="icon" type="image/png" href="/zaayka-logo.png" />
+    <link rel="apple-touch-icon" href="/zaayka-logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph / WhatsApp / Facebook Social Share Meta -->
+    <meta property="og:title" content="Zaayka — Authentic Indian Recipes" />
+    <meta property="og:description" content="Authentic Indian recipes, ingredient-based kitchen matcher, distraction-free step-by-step cooking mode, and festival specials." />
+    <meta property="og:image" content="/zaayka-logo.png" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zaayka — Authentic Indian Recipes" />
+    <meta name="twitter:description" content="Authentic Indian recipes, ingredient-based kitchen matcher, and live cooking mode." />
+    <meta name="twitter:image" content="/zaayka-logo.png" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zaayka" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-spice-cream text-neutral-900 dark:bg-spice-darkBg dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-zaayka-500 selection:text-white pb-20 md:pb-0">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+          navigator.serviceWorker.getRegistrations().then(regs => {
+            regs.forEach(reg => reg.unregister());
+          });
+          if ('caches' in window) {
+            caches.keys().then(names => {
+              names.forEach(name => caches.delete(name));
+            });
+          }
+        } else {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(err => {
+              console.log('SW registration error:', err);
+            });
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

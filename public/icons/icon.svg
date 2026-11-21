@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="zaaykaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E25822" />
+      <stop offset="50%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FDE047" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#zaaykaGrad)" />
+  
+  <!-- Outer Gold Ring -->
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#FEF3C7" stroke-width="6" stroke-dasharray="12,12" opacity="0.6"/>
+  
+  <!-- Steaming Pot / Handi Base -->
+  <path d="M140 280 C140 370 210 400 256 400 C302 400 372 370 372 280 C372 265 365 250 340 245 L172 245 C147 250 140 265 140 280 Z" fill="#FFFDF9" />
+  
+  <!-- Pot Rim / Lid Line -->
+  <rect x="156" y="235" width="200" height="18" rx="9" fill="#FDE047" />
+  
+  <!-- Spices / Aroma Steam Lines -->
+  <path d="M220 220 C210 180 230 150 215 120" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M256 220 C270 175 240 145 256 100" stroke="url(#flameGrad)" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M292 220 C305 180 280 150 295 120" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+  <!-- Star Anise / Spice Motif inside Pot -->
+  <circle cx="256" cy="320" r="22" fill="#E25822" />
+  <circle cx="256" cy="320" r="12" fill="#F59E0B" />
+</svg>

@@ -1,0 +1,378 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Flame, Search, Heart, Moon, Sun, Menu, X, 
+  Utensils, Calendar, Refrigerator, BookOpen, Clock, Globe, Sparkles
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useRecipes } from '../context/RecipeContext';
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSelectorModal from './LanguageSelectorModal';
+import { ZaaykaEmblem } from './ZaaykaLogo';
+
+export const NAV_KEYS = [
+  { id: 'home', key: 'navHome', defaultLabel: 'Home', path: '/', icon: Utensils },
+  { id: 'recipes', key: 'navRecipes', defaultLabel: 'Recipes', path: '/recipes', icon: BookOpen },
+  { id: 'fridge', key: 'navFridge', defaultLabel: 'My Fridge', path: '/fridge', icon: Refrigerator },
+  { id: 'family-favorites', key: 'navFamily', defaultLabel: 'Favorites', path: '/family-favorites', icon: Heart },
+  { id: 'history', key: 'navHistory', defaultLabel: 'History', path: '/history', icon: Clock },
+];
+
+export const FESTIVAL_MENU_ITEMS = [
+  { id: 'all', label: 'All Specials', icon: '✨' },
+  { id: 'diwali', label: 'Diwali', icon: '🪔' },
+  { id: 'eid', label: 'Eid Special', icon: '🌙' },
+  { id: 'holi', label: 'Holi', icon: '🎨' },
+  { id: 'navratri', label: 'Navratri', icon: '🙏' },
+  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕' },
+  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛' },
+  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️' },
+  { id: 'kids_tiffin', label: 'Kids Tiffin', icon: '🎒' },
+];
+
+export default function Header({ 
+  currentRoute, 
+  navigate, 
+  darkMode, 
+  setDarkMode, 
+  onOpenSearch 
+}) {
+  const { user } = useAuth();
+  const { savedRecipeIds } = useRecipes();
+  const { languageObj, t } = useLanguage();
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [languageModalOpen, setLanguageModalOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeFestival, setActiveFestival] = useState('all');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Sync active festival state from custom event or URL
+  useEffect(() => {
+    const handleFestivalChange = (e) => {
+      if (e.detail?.categoryId) {
+        setActiveFestival(e.detail.categoryId);
+      }
+    };
+    window.addEventListener('zaayka:filter-festival', handleFestivalChange);
+    return () => window.removeEventListener('zaayka:filter-festival', handleFestivalChange);
+  }, []);
+
+  const handleFestivalClick = (catId) => {
+    setActiveFestival(catId);
+    window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: catId } }));
+    
+    const isHome = currentRoute === '/' || currentRoute === '';
+    if (!isHome) {
+      navigate('/?festival=' + catId);
+    } else {
+      const el = document.getElementById('festival-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  return (
+    <>
+      {/* =====================================================================
+          Ultra-Professional 2-Row Sticky Animated Header
+          Row 1: Main Header Bar (Logo, Nav Links, Right Action Icons)
+          Row 2: 3D Festival & Special Day Menu Bar
+         ===================================================================== */}
+      <header 
+        className={`sticky top-0 z-40 bg-[#FDF8F2]/98 dark:bg-[#161616]/98 border-b border-[#F3E5D8] dark:border-[#2E2E2E] transition-all duration-300 safe-area-top w-full max-w-full overflow-hidden ${
+          scrolled ? 'shadow-md dark:shadow-neutral-950/40' : 'shadow-none'
+        }`}
+      >
+        {/* ROW 1 — Clean Main Header Bar */}
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
+            
+            {/* Left: Official Zaayka brand lockup — 3D logo emblem + bold orange Poppins wordmark */}
+            <div 
+              onClick={() => { navigate('/'); setMobileDrawerOpen(false); }}
+              className="notranslate flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0 select-none group hover:scale-105 transition-transform duration-200"
+              title="Zaayka — Authentic Indian Recipes"
+            >
+              <ZaaykaEmblem className="h-8 w-8 sm:h-10 sm:w-10 object-contain drop-shadow-sm shrink-0" />
+              <span className="text-xl sm:text-2xl font-black text-[#F97316] tracking-tight font-sans">
+                Zaayka
+              </span>
+            </div>
+
+            {/* Center (Desktop): Clean navigation links (Home, Recipes, My Fridge, Favorites, History) */}
+            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-xs font-semibold overflow-x-auto py-1">
+              {NAV_KEYS.map((link) => {
+                const isActive = (link.path === '/' && (currentRoute === '/' || currentRoute === '')) || 
+                                 (link.path !== '/' && currentRoute.startsWith(link.path));
+                const label = t(link.key, link.defaultLabel);
+                return (
+                  <button
+                    key={link.id}
+                    onClick={() => navigate(link.path)}
+                    className={`relative px-3.5 py-2 whitespace-nowrap transition-colors duration-150 rounded-lg group cursor-pointer ${
+                      isActive 
+                        ? 'text-[#F97316] dark:text-white font-bold' 
+                        : 'text-neutral-700 dark:text-[#A1A1AA] hover:text-[#F97316] dark:hover:text-[#FB923C]'
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {/* Animated Sliding Orange Underline */}
+                    {isActive ? (
+                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-[#F97316] rounded-full transition-all duration-300" />
+                    ) : (
+                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-transparent group-hover:bg-[#F97316]/40 rounded-full transition-all duration-200" />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Right Controls: Search, Language, Hamburger (Mobile compact) + Heart, Dark Mode, Avatar (Desktop) */}
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              
+              {/* Quick Search Icon Button */}
+              <button
+                onClick={onOpenSearch}
+                className="w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
+                title="Search Recipes & Spices"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              </button>
+
+              {/* Dynamic Smart Language Selector Button */}
+              <button
+                onClick={() => setLanguageModalOpen(true)}
+                className="h-8 sm:h-[38px] px-2 sm:px-3 rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] hover:border-orange-300 dark:hover:border-orange-500/50 text-neutral-800 dark:text-neutral-100 flex items-center gap-1 sm:gap-1.5 transition-all duration-200 cursor-pointer border border-[#F3E5D8] dark:border-[#2E2E2E] bg-white/90 dark:bg-neutral-800/90 shadow-2xs hover:shadow-xs hover:scale-102 active:scale-98"
+                title={`Change Language (Current: ${languageObj.name})`}
+                aria-label="Change Language"
+              >
+                <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F97316] shrink-0 animate-gentle-bounce" />
+                <span className="text-xs font-bold whitespace-nowrap truncate max-w-[65px] sm:max-w-none">
+                  {languageObj.btnLabel}
+                </span>
+              </button>
+
+              {/* Favorites Heart Icon (hidden on mobile, visible on tablet & desktop) */}
+              <button
+                onClick={() => navigate('/family-favorites')}
+                className="hidden sm:flex relative w-[38px] h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 items-center justify-center transition-colors cursor-pointer"
+                title="Favorites"
+                aria-label="Favorites"
+              >
+                <Heart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                {savedRecipeIds?.length > 0 && (
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#F97316] text-white rounded-full text-[9px] font-black flex items-center justify-center animate-heart-pop shadow-xs">
+                    {savedRecipeIds.length}
+                  </span>
+                )}
+              </button>
+
+              {/* Dark Mode Toggle Icon (hidden on mobile, visible on tablet & desktop) */}
+              <button
+                onClick={() => setDarkMode(!darkMode)}
+                className="hidden sm:flex w-[38px] h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] items-center justify-center transition-colors cursor-pointer"
+                title="Toggle Dark Mode"
+                aria-label="Dark Mode"
+              >
+                {darkMode ? (
+                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#F97316] fill-[#F97316]" />
+                ) : (
+                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-neutral-600 hover:text-[#F97316]" />
+                )}
+              </button>
+
+              {/* Circular Orange User Avatar (hidden on mobile, visible on tablet & desktop) */}
+              <button
+                onClick={() => navigate('/history')}
+                className="hidden sm:flex w-[38px] h-[38px] rounded-full bg-[#F97316] text-white font-black text-xs sm:text-sm items-center justify-center shadow-xs hover:ring-2 hover:ring-orange-400 transition cursor-pointer select-none"
+                title="User Account"
+              >
+                {user?.avatar_initial || 'A'}
+              </button>
+
+              {/* Mobile: Clean hamburger menu icon */}
+              <button
+                onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
+                className="lg:hidden w-9 h-9 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition cursor-pointer"
+                aria-label="Open Navigation Menu"
+              >
+                {mobileDrawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+        {/* =====================================================================
+            ROW 2 — 3D Festival & Special Day Menu Bar (Pure CSS Tactile 3D Buttons)
+           ===================================================================== */}
+        <div className="w-full max-w-full border-t border-[#F3E5D8] dark:border-[#262626] bg-[#FFF8F1]/95 dark:bg-[#1A1A1A]/95 py-2 px-3 sm:px-6 shadow-2xs overflow-hidden">
+          <div className="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none scrollbar-hide py-1 flex-nowrap">
+            <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-orange-400 shrink-0 mr-1 select-none">
+              <Sparkles className="w-3.5 h-3.5 animate-sparkle text-orange-500" />
+              <span>Specials:</span>
+            </span>
+            {FESTIVAL_MENU_ITEMS.map((item) => {
+              const isActive = activeFestival === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleFestivalClick(item.id)}
+                  className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] text-white border border-[#C2410C] border-b-[3px] border-b-[#9A3412] shadow-warm -translate-y-0.5 animate-pulse-glow'
+                      : 'bg-gradient-to-b from-white to-[#FFF5EC] dark:from-neutral-800 dark:to-neutral-900 text-neutral-800 dark:text-neutral-200 border border-orange-200/90 dark:border-neutral-700 border-b-[3px] border-b-orange-300 dark:border-b-neutral-600 shadow-xs hover:-translate-y-1 hover:shadow-warm hover:from-orange-50 hover:to-orange-100 hover:text-[#EA580C] active:translate-y-0.5 active:border-b-0'
+                  }`}
+                >
+                  <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </header>
+
+      {/* =====================================================================
+          Smooth Slide-over Navigation Drawer (Mobile)
+         ===================================================================== */}
+      {mobileDrawerOpen && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden flex justify-end animate-fade-in"
+          onClick={() => setMobileDrawerOpen(false)}
+        >
+          <div 
+            className="w-4/5 max-w-sm h-full bg-[#FDF8F2] dark:bg-[#161616] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto animate-fade-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              {/* Drawer Header: Official Zaayka Logo next to close (X) button */}
+              <div className="flex items-center justify-between pb-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E]">
+                <div 
+                  onClick={() => { navigate('/'); setMobileDrawerOpen(false); }}
+                  className="notranslate flex items-center gap-2.5 cursor-pointer select-none hover:scale-105 transition-transform"
+                >
+                  <ZaaykaEmblem className="h-8 w-auto object-contain" />
+                  <span className="text-xl font-black text-[#F97316] font-sans">Zaayka</span>
+                </div>
+                <button
+                  onClick={() => setMobileDrawerOpen(false)}
+                  className="p-1.5 rounded-lg text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Mobile Quick Action Pill Grid: Favorites + Dark Mode */}
+              <div className="grid grid-cols-2 gap-2 mt-3 mb-2">
+                {/* Favorites Pill */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/family-favorites');
+                    setMobileDrawerOpen(false);
+                  }}
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-xs font-bold text-neutral-800 dark:text-neutral-100 shadow-2xs hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 transition cursor-pointer"
+                >
+                  <div className="relative">
+                    <Heart className="w-4 h-4 text-[#F97316]" />
+                    {savedRecipeIds?.length > 0 && (
+                      <span className="absolute -top-1.5 -right-2 w-3.5 h-3.5 bg-[#F97316] text-white rounded-full text-[8px] font-black flex items-center justify-center">
+                        {savedRecipeIds.length}
+                      </span>
+                    )}
+                  </div>
+                  <span>Favorites</span>
+                </button>
+
+                {/* Dark Mode Toggle Pill */}
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-xs font-bold text-neutral-800 dark:text-neutral-100 shadow-2xs hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 transition cursor-pointer"
+                >
+                  {darkMode ? (
+                    <>
+                      <Sun className="w-4 h-4 text-amber-500 fill-amber-500" />
+                      <span>Light Mode</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-4 h-4 text-[#F97316]" />
+                      <span>Dark Mode</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Mobile Drawer Language Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileDrawerOpen(false);
+                  setLanguageModalOpen(true);
+                }}
+                className="w-full flex items-center justify-between p-3 mt-3 mb-1 rounded-2xl bg-[#FCEEE3] dark:bg-[#2E2E2E] text-brand-charcoal dark:text-white text-xs font-bold border border-brand-border dark:border-neutral-700 shadow-xs"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 text-[#F97316]" />
+                  <span>Language / भाषा</span>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 text-zaayka-600 dark:text-zaayka-400 font-extrabold text-[11px] shadow-xs flex items-center gap-1.5">
+                  <span>{languageObj.flag}</span>
+                  <span>{languageObj.btnLabel}</span>
+                </span>
+              </button>
+
+              {/* Drawer Links */}
+              <nav className="divide-y divide-[#F3E5D8] dark:divide-[#2E2E2E] pt-2">
+                {NAV_KEYS.map((link) => {
+                  const Icon = link.icon;
+                  const isActive = (link.path === '/' && (currentRoute === '/' || currentRoute === '')) || 
+                                   (link.path !== '/' && currentRoute.startsWith(link.path));
+                  const label = t(link.key, link.defaultLabel);
+                  return (
+                    <button
+                      key={link.id}
+                      onClick={() => { navigate(link.path); setMobileDrawerOpen(false); }}
+                      className={`w-full flex items-center gap-3 py-3 px-2 text-xs font-semibold rounded-xl text-left transition ${
+                        isActive
+                          ? 'text-[#F97316] bg-[#FCEEE3] dark:bg-[#2E2E2E] font-bold'
+                          : 'text-neutral-700 dark:text-neutral-300 hover:bg-white/60 dark:hover:bg-neutral-800/50'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#F97316]' : 'text-neutral-400'}`} />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Drawer Footer Info */}
+            <div className="pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E] text-[11px] text-[#6B7280] dark:text-[#A1A1AA] text-center font-medium">
+              Zaayka • Simple, Fresh & Delicious Indian Recipes
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Language Selector Modal */}
+      <LanguageSelectorModal 
+        isOpen={languageModalOpen} 
+        onClose={() => setLanguageModalOpen(false)} 
+      />
+    </>
+  );
+}
+

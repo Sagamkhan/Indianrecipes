@@ -1,0 +1,21 @@
+# Robots.txt for Zaayka (https://zaayka.in)
+# Google AdSense Crawler
+User-agent: Mediapartners-Google
+Allow: /
+
+# Google Search Crawler
+User-agent: Googlebot
+Allow: /
+
+# All Other Web Crawlers
+User-agent: *
+Allow: /
+
+# Protect and block Hidden Admin Portal routes from indexing
+Disallow: /zaayka-control-786
+Disallow: /zaayka-control-786/
+Disallow: /admin
+Disallow: /admin/
+
+# XML Sitemap location
+Sitemap: https://zaayka.in/sitemap.xml

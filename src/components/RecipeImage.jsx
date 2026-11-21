@@ -1,0 +1,64 @@
+import React, { useState } from 'react';
+import { ZaaykaEmblem } from './ZaaykaLogo';
+
+/**
+ * Reusable RecipeImage Component with Branded Zaayka Fallback
+ * Automatically prevents broken images or collapsed layout cards
+ * by rendering a warm soft-peach card with the official Zaayka emblem.
+ */
+export default function RecipeImage({
+  src,
+  alt = 'Zaayka Recipe',
+  className = 'w-full h-full object-cover',
+  containerClassName = '',
+  aspectRatio = 'aspect-[16/9]',
+  showBadge = true,
+  priority = false,
+  onClick
+}) {
+  const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // If no source or error, render branded soft-peach placeholder
+  if (!src || hasError) {
+    return (
+      <div 
+        onClick={onClick}
+        className={`w-full h-full min-h-[140px] bg-[#FCEEE3] dark:bg-[#251D18] border border-orange-200/50 dark:border-neutral-800 flex flex-col items-center justify-center p-4 text-center select-none overflow-hidden relative ${aspectRatio} ${containerClassName}`}
+      >
+        <div className="flex flex-col items-center justify-center space-y-2 z-10 animate-fade-in">
+          <div className="w-12 h-12 rounded-full bg-white dark:bg-[#1E1E1E] p-1.5 shadow-xs border border-orange-200/80 dark:border-neutral-700 flex items-center justify-center">
+            <ZaaykaEmblem className="w-8 h-8" />
+          </div>
+          <div className="space-y-0.5">
+            <span className="text-xs font-black text-[#F97316] tracking-tight block">
+              Zaayka
+            </span>
+            <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 block line-clamp-1 max-w-[180px]">
+              {alt || 'Authentic Indian Recipe'}
+            </span>
+          </div>
+        </div>
+
+        {/* Decorative subtle background pattern */}
+        <div className="absolute inset-0 bg-radial from-orange-200/20 via-transparent to-transparent pointer-events-none" />
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        // eslint-disable-next-line react/no-unknown-property
+        fetchpriority={priority ? 'high' : 'auto'}
+        onLoad={() => setIsLoaded(true)}
+        onError={() => setHasError(true)}
+        className={`${className} transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-80'}`}
+      />
+    </div>
+  );
+}

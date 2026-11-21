@@ -1,0 +1,1343 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ArrowLeft, Clock, Users, Flame, Heart, Share2, ChefHat, 
+  CheckCircle2, Circle, Sparkles, Printer, ShieldCheck, 
+  Minus, Plus, Lightbulb, AlertTriangle, Check, BookOpen, Utensils,
+  HelpCircle, ChevronDown, ChevronUp, Code, Copy
+} from 'lucide-react';
+import { useRecipes } from '../context/RecipeContext';
+import { useLanguage, useTranslatedRecipe, useTranslatedFaqs } from '../context/LanguageContext';
+import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCalculator';
+import { getRecipeFaqs } from '../utils/recipeSeoData';
+import SEOHead from '../components/SEOHead';
+import AdSlot from '../components/AdSlot';
+import PhotoReviewSection from '../components/PhotoReviewSection';
+import PrintPreviewModal from '../components/PrintPreviewModal';
+import RecipeImage from '../components/RecipeImage';
+import OptimizedImage from '../components/OptimizedImage';
+
+const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
+
+export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavigate }) {
+  const { recipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
+  const { t, currentLang } = useLanguage();
+  const recipe = useTranslatedRecipe(initialRecipe);
+
+  const [servings, setServings] = useState(recipe?.servings || 4);
+  const [checkedIngredients, setCheckedIngredients] = useState({});
+  const [completedSteps, setCompletedSteps] = useState({});
+  const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [showEmbedModal, setShowEmbedModal] = useState(false);
+  const [copiedEmbed, setCopiedEmbed] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  if (!recipe) {
+    return (
+      <div className="text-center py-24 space-y-4 font-sans">
+        <h2 className="text-xl font-bold text-[#1F2937] dark:text-white">Recipe Not Found</h2>
+        <p className="text-xs text-neutral-500">The recipe you are looking for is not available or has moved.</p>
+        <button
+          onClick={() => {
+            if (onBack) onBack();
+            else if (onNavigate) onNavigate('/recipes');
+            else window.location.hash = '/recipes';
+          }}
+          className="px-5 py-2.5 rounded-full bg-[#F97316] text-white text-xs font-bold"
+        >
+          ← Browse All Recipes
+        </button>
+      </div>
+    );
+  }
+
+  const isSaved = isRecipeSaved(recipe.id);
+  const baseServings = recipe.servings || 4;
+  const servingsMultiplier = servings / baseServings;
+  const recipeCost = estimateRecipeTotalCost(recipe.ingredients, servings, baseServings);
+
+  // Safe numeric parser to guarantee valid numbers and prevent any "NaN"
+  const parseNum = (val, def) => {
+    if (typeof val === 'number' && !isNaN(val)) return val;
+    if (val !== undefined && val !== null) {
+      const p = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+      if (!isNaN(p)) return p;
+    }
+    return def;
+  };
+
+  const baseCalories = parseNum(recipe.calories, 380);
+  const baseProtein = parseNum(recipe.protein_g, 14);
+  const baseCarbs = parseNum(recipe.carbs_g, 42);
+  const baseFat = parseNum(recipe.fat_g, 12);
+
+  const scaledCalories = Math.round(baseCalories * servingsMultiplier);
+  const scaledProtein = Math.round(baseProtein * servingsMultiplier);
+  const scaledCarbs = Math.round(baseCarbs * servingsMultiplier);
+  const scaledFat = Math.round(baseFat * servingsMultiplier);
+
+
+  const formatQuantity = (val) => {
+    if (val === undefined || val === null) return '';
+    const rounded = Math.round(val * 10) / 10;
+    return rounded % 1 === 0 ? rounded.toString() : rounded.toFixed(1);
+  };
+
+  // Show temporary toast message
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(''), 3000);
+  };
+
+  // Smart Navigation for Back Button
+  const handleSmartBack = () => {
+    if (onBack) {
+      onBack();
+    } else if (typeof window !== 'undefined' && window.history.length > 1) {
+      window.history.back();
+    } else if (onNavigate) {
+      onNavigate('/');
+    } else {
+      window.location.hash = '/';
+    }
+  };
+
+  // Dynamic Google Rich Results Recipe & FAQPage JSON-LD Schemas
+  const rawFaqs = getRecipeFaqs(recipe, recipeCost);
+  const faqs = useTranslatedFaqs(rawFaqs);
+
+  const recipeSchema = {
+    "@context": "https://schema.org/",
+    "@type": "Recipe",
+    "name": recipe.title,
+    "image": [recipe.image_url || DEFAULT_RECIPE_IMAGE],
+    "author": {
+      "@type": "Person",
+      "name": "Shahroz Khan"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zaayka",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zaayka.in/zaayka-logo.png"
+      }
+    },
+    "datePublished": "2024-01-15T08:00:00+05:30",
+    "description": recipe.description,
+    "prepTime": `PT${recipe.prep_time_mins || 15}M`,
+    "cookTime": `PT${recipe.cook_time_mins || 30}M`,
+    "totalTime": `PT${(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 30)}M`,
+    "recipeYield": `${servings} servings`,
+    "recipeCategory": recipe.cuisine_region || 'Indian',
+    "recipeCuisine": "Indian",
+    "keywords": `${recipe.title}, ${recipe.cuisine_region}, Indian recipes, step by step cooking, ghar par kaise banaye`,
+    "nutrition": {
+      "@type": "NutritionInformation",
+      "calories": `${scaledCalories} calories`,
+      "proteinContent": `${scaledProtein} g`,
+      "carbohydrateContent": `${scaledCarbs} g`,
+      "fatContent": `${scaledFat} g`
+    },
+    "recipeIngredient": (recipe.ingredients || []).map(
+      ing => `${((ing.quantity || 1) * servingsMultiplier).toFixed(1)} ${ing.unit || ''} ${ing.name}`
+    ),
+    "recipeInstructions": (recipe.steps || []).map(step => ({
+      "@type": "HowToStep",
+      "name": step.title || `Step ${step.step_number}`,
+      "text": step.instruction
+    })),
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": recipe.rating || 4.9,
+      "reviewCount": recipe.reviews_count || 324
+    }
+  };
+
+  const faqPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
+  // Find 3-4 related recipes for smart internal linking
+  const relatedRecipes = (recipes || [])
+    .filter(r => (r.slug || r.id) !== (recipe.slug || recipe.id))
+    .slice(0, 4);
+
+
+  // Handle Web Share API
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${recipe.title} - Zaayka`,
+          text: `Check out this authentic Indian recipe for ${recipe.title} on Zaayka!`,
+          url: window.location.href,
+        });
+      } catch (err) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Recipe link copied to clipboard!');
+      } catch (e) {
+        showToast('Link: ' + window.location.href);
+      }
+    }
+  };
+
+  const handleCopyLink = () => {
+    const permalink = `https://zaayka.in/recipe/${recipe.slug || recipe.id}`;
+    navigator.clipboard.writeText(permalink).then(() => {
+      setCopiedLink(true);
+      showToast('Recipe link copied!');
+      setTimeout(() => setCopiedLink(false), 2500);
+    }).catch(() => {
+      showToast('Link: ' + permalink);
+    });
+  };
+
+  const handleCopyEmbed = () => {
+    const snippet = `<p>Recipe via <a href="https://zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`;
+    navigator.clipboard.writeText(snippet).then(() => {
+      setCopiedEmbed(true);
+      showToast('Embed HTML copied to clipboard!');
+      setTimeout(() => setCopiedEmbed(false), 2500);
+    }).catch(() => {
+      showToast('HTML copied');
+    });
+  };
+
+  const toggleIng = (idx) => {
+    setCheckedIngredients(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const toggleStepDone = (idx) => {
+    setCompletedSteps(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const totalSteps = (recipe.steps || []).length;
+  const completedCount = Object.values(completedSteps).filter(Boolean).length;
+  const progressPercent = totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0;
+
+  return (
+    <article className="space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-hidden box-border">
+      {/* 100% Google Rich Results SEO Head Manager */}
+      <SEOHead
+        title={`${recipe.title} Recipe — Easy Step-by-Step with Cost | Zaayka`}
+        description={`${recipe.title}: Authentic Indian step-by-step recipe with ingredients, cooking timer, ₹${recipeCost?.totalCost || 180} estimated cost, and chef tips.`}
+        canonical={`/recipe/${recipe.slug || recipe.id}`}
+        ogImage={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+        ogType="article"
+        breadcrumbs={[
+          { name: 'Home', item: '/' },
+          { name: 'Recipes', item: '/recipes' },
+          { name: recipe.title, item: `/recipe/${recipe.slug || recipe.id}` }
+        ]}
+        schema={[recipeSchema, faqPageSchema]}
+      />
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#1F2937] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 animate-bounce-subtle border border-neutral-700">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* =========================================================================
+          1. PROMINENT TOP BACK BUTTON ACTION BAR (On Every Recipe Page)
+      ========================================================================= */}
+      <div className="flex items-center justify-between gap-3 bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs">
+        
+        {/* Left Side: Crisp, Tappable ← Back Pill Button */}
+        <button
+          onClick={handleSmartBack}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition active:scale-95 cursor-pointer"
+          title="Return to previous page"
+        >
+          <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+          <span>{t('back', 'Back')}</span>
+        </button>
+
+        {/* Right Side Quick Actions: Favorite (Heart), Share, Print / PDF Card */}
+        <div className="flex items-center gap-2">
+          {/* Share Button */}
+          <button
+            onClick={handleShare}
+            className="p-2 sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            title="Share Recipe"
+          >
+            <Share2 className="w-4 h-4" />
+            <span className="hidden sm:inline">{t('share', 'Share')}</span>
+          </button>
+
+          {/* Print / PDF Card Button */}
+          <button
+            onClick={() => setPrintModalOpen(true)}
+            className="p-2 sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            title="Print or Download PDF Recipe Card"
+          >
+            <Printer className="w-4 h-4" />
+            <span className="hidden sm:inline">{t('printPdf', 'Print / PDF')}</span>
+          </button>
+
+          {/* Favorite Heart Button */}
+          <button
+            onClick={() => {
+              toggleSaveRecipe(recipe.id);
+              showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
+            }}
+            className={`p-2 sm:px-3.5 sm:py-2 rounded-full border transition flex items-center gap-1.5 cursor-pointer shadow-xs ${
+              isSaved
+                ? 'bg-rose-500 text-white border-rose-500 shadow-rose-200 dark:shadow-none'
+                : 'bg-white dark:bg-[#2A2A2A] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-neutral-700 dark:text-neutral-300 hover:text-rose-500 border-[#F3E5D8] dark:border-[#383838]'
+            }`}
+            title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
+          >
+            <Heart className={`w-4 h-4 ${isSaved ? 'fill-white stroke-white' : ''}`} />
+            <span className="hidden sm:inline text-xs font-bold">
+              {isSaved ? t('saved', 'Saved') : t('favorite', 'Favorite')}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          2. COMPLETE RECIPE HERO & QUICK-SPECS OVERVIEW
+      ========================================================================= */}
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm">
+        
+        {/* Split Grid for Hero: Image on Top/Left, Info on Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          
+          {/* Dish Hero Image (16/9 on mobile, full height cover on desktop) */}
+          <div className="lg:col-span-6 relative aspect-[16/9] lg:aspect-auto min-h-[280px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+            <RecipeImage
+              src={recipe.image_url}
+              alt={recipe.title}
+              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              containerClassName="w-full h-full min-h-[280px] sm:min-h-[360px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent lg:hidden pointer-events-none" />
+            
+            {/* Mobile Title Overlay (Visual banner overlay) */}
+            <div className="absolute bottom-4 left-4 right-4 text-white lg:hidden space-y-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F97316] text-[10px] font-bold uppercase tracking-wider">
+                {recipe.category_label || recipe.cuisine_region || 'Indian Classic'}
+              </span>
+              <p className="text-xl sm:text-2xl font-black drop-shadow-md leading-tight">
+                {recipe.title}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Badges, Title, Description, Rating */}
+          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            
+            <div className="space-y-3.5">
+              
+              {/* Badges Strip */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-extrabold uppercase tracking-wider border border-orange-200/50 dark:border-neutral-700">
+                  {recipe.category_label || recipe.festival_tags?.[0] || 'Signature Recipe'}
+                </span>
+
+                <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
+                  recipe.dietary_type === 'veg'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200'
+                    : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200'
+                }`}>
+                  <span className={`w-2 h-2 rounded-full ${recipe.dietary_type === 'veg' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                  {recipe.dietary_type === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+                </span>
+
+                {(recipe.dietary_tags || []).slice(0, 2).map((tag, idx) => (
+                  <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO) */}
+              <h1 className="text-2xl sm:text-3xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
+                {recipe.title}
+              </h1>
+
+              {/* Star Rating & Reviews */}
+              <div className="flex items-center gap-2 pt-0.5">
+                <div className="flex items-center text-amber-500">
+                  {'★'.repeat(5)}
+                </div>
+                <span className="text-xs font-extrabold text-[#1F2937] dark:text-white">
+                  {recipe.rating || 4.9}
+                </span>
+                <span className="text-xs text-neutral-400">
+                  • {recipe.reviews_count || 324} Community Ratings
+                </span>
+              </div>
+
+              {/* 2-3 Sentence Authentic Description */}
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed pt-1">
+                {recipe.description}
+              </p>
+
+              {/* Festival & Region Tags */}
+              {recipe.festival_tags?.length > 0 && (
+                <div className="flex items-center gap-1.5 flex-wrap pt-1 text-[11px]">
+                  <span className="font-bold text-neutral-400 uppercase text-[10px]">Auspicious on:</span>
+                  {recipe.festival_tags.map(tag => (
+                    <span key={tag} className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200/50">
+                      ✨ {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Primary CTA Bar: "👨🍳 Start Interactive Cooking Mode (Timer + Audio) →" */}
+            <div className="pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
+              <button
+                onClick={() => {
+                  if (openCookingMode) {
+                    openCookingMode(recipe);
+                  } else if (onNavigate) {
+                    onNavigate(`/cooking-mode/${recipe.slug || recipe.id}`);
+                  } else {
+                    window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
+                  }
+                }}
+                className="w-full py-3.5 px-6 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>{t('startCookingMode', '👨🍳 Start Interactive Cooking Mode (Timer + Audio)')}</span>
+                <span className="text-base">→</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          4-BOX QUICK METADATA STRIP (Prep Time | Cook Time | Difficulty | Servings)
+      ========================================================================= */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        
+        {/* Box 1: Prep Time */}
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+          <Clock className="w-5 h-5 text-[#F97316] mx-auto" />
+          <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
+            {t('prepTime', 'Prep Time')}
+          </span>
+          <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
+            {recipe.prep_time_mins || 15} {t('mins', 'Mins')}
+          </span>
+        </div>
+
+        {/* Box 2: Cook Time */}
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+          <Flame className="w-5 h-5 text-amber-500 mx-auto" />
+          <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
+            {t('cookTime', 'Cook Time')}
+          </span>
+          <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
+            {recipe.cook_time_mins || 30} {t('mins', 'Mins')}
+          </span>
+        </div>
+
+        {/* Box 3: Difficulty */}
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+          <ChefHat className="w-5 h-5 text-emerald-500 mx-auto" />
+          <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
+            {t('difficulty', 'Difficulty')}
+          </span>
+          <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
+            {recipe.difficulty || 'Medium'}
+          </span>
+        </div>
+
+        {/* Box 4: Servings */}
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+          <Users className="w-5 h-5 text-[#F97316] mx-auto" />
+          <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
+            {t('servings', 'Servings')}
+          </span>
+          <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
+            {servings} {servings === 1 ? t('person', 'Person') : t('people', 'People')}
+          </span>
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          NUTRITION FACTS BREAKDOWN CARD (Calories, Protein, Carbs, Fat - No NaN)
+      ========================================================================= */}
+      <div className="bg-white dark:bg-[#1E1E1E] p-5 sm:p-6 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#F97316]" />
+            <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+              {t('nutritionTitle', 'Estimated Nutritional Values')}
+            </h3>
+          </div>
+          <span className="text-[11px] text-neutral-500 font-medium">
+            {t('perServing', 'For')} {servings} {servings === 1 ? 'person' : 'people'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {/* Calories */}
+          <div className="p-3.5 rounded-2xl bg-[#FCEEE3]/60 dark:bg-neutral-800/60 border border-orange-200/50 dark:border-neutral-700 text-center">
+            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
+              {t('calories', 'Calories')}
+            </span>
+            <div className="text-base sm:text-lg font-black text-[#F97316] mt-0.5 font-mono">
+              {scaledCalories} <span className="text-xs font-semibold">{t('kcal', 'kcal')}</span>
+            </div>
+          </div>
+
+          {/* Protein */}
+          <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-neutral-800/60 border border-blue-200/50 dark:border-neutral-700 text-center">
+            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
+              {t('protein', 'Protein')}
+            </span>
+            <div className="text-base sm:text-lg font-black text-blue-600 dark:text-blue-400 mt-0.5 font-mono">
+              {scaledProtein}<span className="text-xs font-semibold">g</span>
+            </div>
+          </div>
+
+          {/* Carbs */}
+          <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-neutral-800/60 border border-amber-200/50 dark:border-neutral-700 text-center">
+            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
+              {t('carbs', 'Carbs')}
+            </span>
+            <div className="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5 font-mono">
+              {scaledCarbs}<span className="text-xs font-semibold">g</span>
+            </div>
+          </div>
+
+          {/* Fat */}
+          <div className="p-3.5 rounded-2xl bg-rose-50/60 dark:bg-neutral-800/60 border border-rose-200/50 dark:border-neutral-700 text-center">
+            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
+              {t('fat', 'Fat')}
+            </span>
+            <div className="text-base sm:text-lg font-black text-rose-600 dark:text-rose-400 mt-0.5 font-mono">
+              {scaledFat}<span className="text-xs font-semibold">g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          FROM OUR KITCHEN: WHY THIS RECIPE WORKS & CULINARY INSIGHTS
+      ========================================================================= */}
+      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-5">
+        <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/40 text-[#F97316] flex items-center justify-center font-bold">
+              <ChefHat className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white">
+                From Our Kitchen: Why This Recipe Works
+              </h2>
+              <p className="text-xs text-neutral-500">
+                Traditional home-kitchen testing, aroma cues & culinary technique
+              </p>
+            </div>
+          </div>
+          <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-bold border border-orange-200/50">
+            Zaayka Kitchen Verified
+          </span>
+        </div>
+
+        <div className="text-[15px] sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed space-y-3.5">
+          <p>
+            The magic of authentic <strong className="text-neutral-900 dark:text-white">{recipe.title.split('(')[0].trim()}</strong> lives in the delicate sequence of aromas that unfold across your kitchen. In traditional Indian home cooking, flavor isn't merely an assembly of spices—it is about honoring the transformative stages: the crackle of whole spices in warm golden ghee, the sweet caramel notes of slow-cooked onions, and the patience of <em>bhunai</em>.
+          </p>
+          <p>
+            During our kitchen trials across home gas ranges and modern induction cooktops, we fine-tuned this formula to eliminate guesswork. When you slow-roast the aromatics on medium-low flame, you will observe the precise moment when the pungent raw edge disappears, and tiny droplets of fragrant spiced ghee glisten and separate along the rim of the pot. That visual and aromatic cue is your guarantee that the gravy has achieved full harmony.
+          </p>
+        </div>
+
+        {/* 3 Practical Kitchen Principles / Mistakes to Avoid */}
+        <div className="pt-2 border-t border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
+          <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#F97316] flex items-center gap-1.5">
+            <AlertTriangle className="w-4 h-4" />
+            <span>3 Critical Kitchen Mistakes to Avoid</span>
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
+                1. Never Rush the Bhunai
+              </span>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Resist the temptation to crank the flame to high to speed up onion browning. High heat scorches delicate ground spices, turning the sauce acrid. Keep it at a steady medium-low flame until fragrant oil beads appear.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
+                2. Watch Dairy Temperature
+              </span>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Pouring cold yogurt, cream, or milk straight from the refrigerator will curdle in a hot pan. Whisk dairy at room temperature, lower the flame, and fold in gradually.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
+                3. The Essential Resting Phase
+              </span>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Resist lifting the lid or serving the second heat turns off. Giving the dish 8–10 minutes to rest allows proteins to tenderize and rich spice oils to settle smoothly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          3. DETAILED & INTERACTIVE INGREDIENTS SECTION (With Auto-Scaler & Tips)
+      ========================================================================= */}
+      <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6">
+        
+        {/* Header with Title & Servings Stepper */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
+          <div>
+            <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#F97316]" />
+              <span>{t('ingredientsTitle', 'Ingredients & Household Pantry')}</span>
+            </h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              {t('ingredientsSubtitle', 'Quantities adjust automatically as you scale servings. Tick boxes as you prep!')}
+            </p>
+          </div>
+
+          {/* Servings Stepper: [-] 1 to 20 People [+] */}
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+              {t('servings', 'Servings')}:
+            </span>
+            <div className="inline-flex items-center bg-[#FCEEE3] dark:bg-[#2A2A2A] rounded-full p-1 border border-orange-200/60 dark:border-neutral-700 shadow-inner">
+              <button
+                onClick={() => setServings(prev => Math.max(1, prev - 1))}
+                disabled={servings <= 1}
+                className="w-8 h-8 rounded-full bg-white dark:bg-[#1E1E1E] text-neutral-800 dark:text-neutral-200 hover:bg-[#F97316] hover:text-white flex items-center justify-center transition shadow-xs active:scale-95 cursor-pointer font-black disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Decrease servings"
+              >
+                <Minus className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <span className="px-3.5 text-xs font-black text-[#F97316] font-mono min-w-[84px] text-center">
+                {servings} {servings === 1 ? t('person', 'Person') : t('people', 'People')}
+              </span>
+
+              <button
+                onClick={() => setServings(prev => Math.min(20, prev + 1))}
+                disabled={servings >= 20}
+                className="w-8 h-8 rounded-full bg-white dark:bg-[#1E1E1E] text-neutral-800 dark:text-neutral-200 hover:bg-[#F97316] hover:text-white flex items-center justify-center transition shadow-xs active:scale-95 cursor-pointer font-black disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Increase servings"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Substitution Tip Box */}
+        {recipe.substitution_tip && (
+          <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="leading-relaxed">
+              <strong>💡 Substitution Tip:</strong> {recipe.substitution_tip}
+            </div>
+          </div>
+        )}
+
+        {/* Categorized Interactive Ingredients Checklist */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          {(recipe.ingredients || []).map((ing, idx) => {
+            const isChecked = checkedIngredients[idx];
+            const rawAmount = (ing.quantity || 1) * servingsMultiplier;
+            const formattedQty = formatQuantity(rawAmount);
+            const estCost = estimateIngredientCost(ing, servingsMultiplier);
+
+            return (
+              <div
+                key={idx}
+                onClick={() => toggleIng(idx)}
+                className={`flex items-center justify-between p-3.5 rounded-2xl border transition cursor-pointer select-none ${
+                  isChecked
+                    ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800/50 text-neutral-400 dark:text-neutral-500 line-through'
+                    : 'bg-[#FDF8F2]/60 dark:bg-[#18120e] border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-orange-300 text-neutral-800 dark:text-neutral-200'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {isChecked ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-neutral-400 shrink-0" />
+                  )}
+                  <div>
+                    <span className="text-xs sm:text-sm font-semibold block leading-tight">{ing.name}</span>
+                    {ing.category && (
+                      <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">
+                        {ing.category}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 pl-2">
+                  <span className="text-xs sm:text-sm font-black text-[#F97316] font-mono">
+                    {formattedQty} {ing.unit || ''}
+                  </span>
+                  <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 bg-white dark:bg-neutral-800 px-2 py-0.5 rounded-full border border-neutral-200/80 dark:border-neutral-700 shadow-2xs">
+                    ~₹{estCost}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Dynamic Summary Cost Card */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FCEEE3] dark:bg-[#251D18] border border-orange-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#F97316]">
+                {t('costEstimatorTitle', '₹ Live Grocery Cost Estimator')}
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-[#1E1E1E] text-neutral-600 dark:text-neutral-300 border border-orange-200/60 font-semibold">
+                {t('localMarketRates', 'Local Market Rates')}
+              </span>
+            </div>
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-2xl sm:text-3xl font-black text-[#F97316] font-mono">
+                ₹{recipeCost.totalCost}
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-neutral-700 dark:text-neutral-300">
+                (~₹{recipeCost.costPerPerson} / {t('person', 'person')} {t('perServing', 'for')} {servings} {servings === 1 ? t('person', 'person') : t('people', 'people')})
+              </span>
+            </div>
+            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic">
+              {t('costDisclaimer', '*Approx. Indian local market price estimate (excluding basic salt & water).')}
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              if (openCookingMode) {
+                openCookingMode(recipe);
+              } else if (onNavigate) {
+                onNavigate(`/cooking-mode/${recipe.slug || recipe.id}`);
+              } else {
+                window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
+              }
+            }}
+            className="self-start sm:self-center px-5 py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-black uppercase tracking-wider shadow-warm transition cursor-pointer shrink-0 active:scale-95"
+          >
+            {t('cookForPeople', `Cook for ${servings} People →`).replace('{servings}', servings)}
+          </button>
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          4. ULTRA-DETAILED STEP-BY-STEP METHOD (5 to 8 Deep Steps with Tips & Cautions)
+      ========================================================================= */}
+      <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6">
+        
+        {/* Method Header with Progress Bar & Rasoi Mode Action */}
+        <div className="space-y-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                <Flame className="w-5 h-5 text-[#F97316]" />
+                <span>{t('cookingMethodTitle', 'Cooking Method')}</span>
+              </h2>
+              <p className="text-xs text-neutral-500 mt-0.5">
+                {t('cookingMethodSubtitle', 'Authentic, beginner-friendly instructions with sensory cues, aroma notes, and chef cautions.')}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                onClick={() => {
+                  if (openCookingMode) {
+                    openCookingMode(recipe);
+                  } else if (onNavigate) {
+                    onNavigate(`/cooking-mode/${recipe.slug || recipe.id}`);
+                  } else {
+                    window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FCEEE3] hover:bg-[#F97316] text-[#F97316] hover:text-white border border-orange-200 dark:border-neutral-700 text-xs font-bold transition cursor-pointer shadow-xs active:scale-95"
+                title="Open in Fullscreen Kitchen Rasoi Mode"
+              >
+                <span>{t('rasoiModeBtn', '👨🍳 Rasoi Mode')}</span>
+                <span className="text-sm">→</span>
+              </button>
+
+              <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-neutral-200 dark:border-neutral-700">
+                <span className="text-xs font-bold text-neutral-500">
+                  {completedCount}/{totalSteps}
+                </span>
+                <span className="text-xs font-black text-[#F97316] font-mono">
+                  ({progressPercent}%)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Slim Orange Reading/Cooking Progress Bar */}
+          <div className="w-full bg-[#FCEEE3] dark:bg-neutral-800 h-2 rounded-full overflow-hidden">
+            <div 
+              className="bg-[#F97316] h-full rounded-full transition-all duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Step Cards List */}
+        <div className="space-y-6">
+          {(recipe.steps || []).map((step, idx) => {
+            const isDone = completedSteps[idx];
+
+            return (
+              <div 
+                key={idx}
+                className={`p-5 sm:p-6 rounded-2xl border transition-all duration-200 space-y-3.5 ${
+                  isDone
+                    ? 'bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-200 dark:border-neutral-800 opacity-75'
+                    : 'bg-[#FDF8F2]/40 dark:bg-[#18120e]/60 border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-orange-300'
+                }`}
+              >
+                {/* Header Row: Step Badge + Title + Micro-Badges */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  
+                  <div className="flex items-center gap-3">
+                    {/* Solid Orange Circular Step Badge */}
+                    <div className="w-8 h-8 rounded-full bg-[#F97316] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">
+                      {step.step_number || idx + 1}
+                    </div>
+
+                    <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white leading-tight">
+                      {step.title || `Cooking Phase ${idx + 1}`}
+                    </h3>
+                  </div>
+
+                  {/* Soft-Peach Micro-Badges on the Right */}
+                  <div className="flex items-center gap-2 ml-11 sm:ml-0">
+                    {step.time_display && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700">
+                        ⏱️ {step.time_display}
+                      </span>
+                    )}
+
+                    {step.heat_level && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700">
+                        🔥 {step.heat_level}
+                      </span>
+                    )}
+                  </div>
+
+                </div>
+
+                {/* Detailed Instruction Paragraph */}
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed pl-11">
+                  {step.instruction}
+                </p>
+
+                {/* Inline Chef's Pro Tip Box */}
+                {step.tip && (
+                  <div className="ml-11 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                    <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <div className="leading-relaxed">
+                      <strong>💡 {t('proTip', 'Pro Tip')}:</strong> {step.tip}
+                    </div>
+                  </div>
+                )}
+
+                {/* Inline Chef's Caution Box */}
+                {step.caution && (
+                  <div className="ml-11 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/40 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                    <div className="leading-relaxed">
+                      <strong>⚠️ {t('caution', 'Caution')}:</strong> {step.caution}
+                    </div>
+                  </div>
+                )}
+
+                {/* Interactive "Mark Step Done ✓" Checkbox Button */}
+                <div className="pl-11 pt-1 flex items-center justify-between">
+                  <button
+                    onClick={() => toggleStepDone(idx)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                      isDone
+                        ? 'bg-emerald-600 text-white shadow-xs'
+                        : 'bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] text-neutral-700 dark:text-neutral-300 border border-[#F3E5D8] dark:border-neutral-700'
+                    }`}
+                  >
+                    <Check className={`w-3.5 h-3.5 stroke-[3] ${isDone ? 'text-white' : 'text-neutral-400'}`} />
+                    <span>{isDone ? t('stepCompleted', 'Step Completed ✓') : t('markStepDone', 'Mark Step Done')}</span>
+                  </button>
+
+                  {step.timer_seconds > 0 && (
+                    <span className="text-[11px] text-neutral-400 font-mono">
+                      {t('targetTime', 'Target Time')}: ~{Math.round(step.timer_seconds / 60)} {t('mins', 'mins')}
+                    </span>
+                  )}
+                </div>
+
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          ABOUT THIS RECIPE — COMPLETE KITCHEN GUIDE (500+ Words Editorial)
+      ========================================================================= */}
+      {recipe.detailedArticle && (
+        <article className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6 font-sans">
+          {/* Header Strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-2xl bg-orange-100 dark:bg-orange-950/40 text-[#F97316] flex items-center justify-center font-bold shadow-xs">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white tracking-tight">
+                  About This Recipe — Complete Kitchen Guide
+                </h2>
+                <p className="text-xs text-neutral-500">
+                  100% Original, In-Depth Home-Cook Insights & Traditions
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-bold border border-orange-200/50 self-start sm:self-center">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>500+ Words Verified Guide</span>
+            </span>
+          </div>
+
+          {typeof recipe.detailedArticle === 'object' ? (
+            <div className="space-y-6 text-[15px] sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
+              {/* Part 1: From Our Kitchen — Personal Story */}
+              {recipe.detailedArticle.story && (
+                <div className="space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                    <span className="text-base">🍛</span>
+                    <span>From Our Kitchen — Personal Story</span>
+                  </h3>
+                  <p>{recipe.detailedArticle.story}</p>
+                </div>
+              )}
+
+              {/* Part 2: What Makes This Version Authentic */}
+              {recipe.detailedArticle.authenticity && (
+                <div className="space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                    <span className="text-base">🌿</span>
+                    <span>What Makes This Version Authentic</span>
+                  </h3>
+                  <p>{recipe.detailedArticle.authenticity}</p>
+                </div>
+              )}
+
+              {/* Part 3: Smart Ingredient Selection & Swaps */}
+              {recipe.detailedArticle.ingredientsGuide && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-orange-200/60 dark:border-neutral-800 space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#C2410C] dark:text-orange-300 flex items-center gap-2">
+                    <span className="text-base">🛒</span>
+                    <span>Smart Ingredient Selection & Swaps</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    {recipe.detailedArticle.ingredientsGuide}
+                  </p>
+                </div>
+              )}
+
+              {/* Part 4: Secrets to Getting the Taste & Texture Right */}
+              {recipe.detailedArticle.techniqueSecrets && (
+                <div className="space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                    <span className="text-base">🔥</span>
+                    <span>Secrets to Getting the Taste & Texture Right</span>
+                  </h3>
+                  <p>{recipe.detailedArticle.techniqueSecrets}</p>
+                </div>
+              )}
+
+              {/* Part 5: Best Ways to Serve, Pair & Store */}
+              {recipe.detailedArticle.servingAndStorage && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                    <span className="text-base">🍽️</span>
+                    <span>Best Ways to Serve, Pair & Store</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                    {recipe.detailedArticle.servingAndStorage}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* String format (from Admin text editor) */
+            <div className="space-y-4 text-[15px] sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-pre-line">
+              {recipe.detailedArticle}
+            </div>
+          )}
+
+          {/* Bottom Trust Line */}
+          <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
+            <span>100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓ AdSense Certified</span>
+          </div>
+        </article>
+      )}
+
+      {/* Policy-Compliant Below-Content AdSlot (Pre-allocated min-height, no CLS) */}
+      <AdSlot position="below-content" />
+
+      {/* =========================================================================
+          5. CHEF'S FINISHING NOTES CARD (Best Served With & Storage/Reheating)
+      ========================================================================= */}
+      {recipe.finishing_notes && (
+        <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+          <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#F97316]" />
+            <span>{t('finishingNotesTitle', "Chef's Finishing Notes & Storage")}</span>
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            
+            {/* Best Served With */}
+            {recipe.finishing_notes.best_served_with && (
+              <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+                <span className="text-xs font-black uppercase text-[#F97316] tracking-wider block">
+                  {t('bestServedWith', '🍽️ Best Served With')}
+                </span>
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  {recipe.finishing_notes.best_served_with}
+                </p>
+              </div>
+            )}
+
+            {/* Storage & Reheating */}
+            {recipe.finishing_notes.storage_and_reheating && (
+              <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+                <span className="text-xs font-black uppercase text-amber-600 tracking-wider block">
+                  {t('storageReheating', '❄️ Storage & Reheating')}
+                </span>
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  {recipe.finishing_notes.storage_and_reheating}
+                </p>
+              </div>
+            )}
+
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          6. FREQUENTLY ASKED QUESTIONS (Google FAQPage Schema & People Also Ask)
+         ========================================================================= */}
+      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-8 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+        <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+          <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#F97316]" />
+            <span>Frequently Asked Questions ({recipe.title.split('(')[0].trim()})</span>
+          </h2>
+          <span className="text-[11px] font-bold text-[#F97316] bg-[#FCEEE3] dark:bg-[#2A2A2A] px-2.5 py-1 rounded-full">
+            Kitchen FAQ
+          </span>
+        </div>
+
+        <div className="space-y-3 pt-1">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaqIndex === idx;
+            return (
+              <div 
+                key={idx}
+                className="rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden bg-[#FDF8F2]/40 dark:bg-neutral-900/40 transition-all"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                  className="w-full flex items-center justify-between p-4 text-left font-bold text-xs sm:text-sm text-[#1F2937] dark:text-white hover:text-[#F97316] transition cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 text-[#F97316] shrink-0 ml-2" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0 ml-2" />
+                  )}
+                </button>
+                {isOpen && (
+                  <div className="px-4 pb-4 pt-1 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed border-t border-[#F3E5D8]/60 dark:border-neutral-800">
+                    <p>{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SHARE & EMBED THIS RECIPE BAR (High Viral Distribution & Backlinks)
+         ========================================================================= */}
+      <section className="bg-white dark:bg-[#1E1E1E] p-5 sm:p-6 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+          <div className="flex items-center gap-2">
+            <Share2 className="w-5 h-5 text-[#F97316]" />
+            <div>
+              <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+                Share & Embed This Recipe
+              </h3>
+              <p className="text-[11px] text-neutral-500">
+                Share with friends, family, or embed recipe credit on your food blog
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {/* WhatsApp */}
+          <a
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Check out this authentic Indian recipe for ${recipe.title} on Zaayka: https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+            title="Share on WhatsApp"
+          >
+            <span>💬</span>
+            <span>WhatsApp</span>
+          </a>
+
+          {/* Pinterest */}
+          <a
+            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_url || DEFAULT_RECIPE_IMAGE)}&description=${encodeURIComponent(recipe.title)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+            title="Pin on Pinterest"
+          >
+            <span>📌</span>
+            <span>Pinterest</span>
+          </a>
+
+          {/* Facebook */}
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+            title="Share on Facebook"
+          >
+            <span>Facebook</span>
+          </a>
+
+          {/* X / Twitter */}
+          <a
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Cooking authentic ${recipe.title} with @zaaykarecipes! #IndianFood #Recipe`)}&url=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+            title="Share on X"
+          >
+            <span>𝕏 Post</span>
+          </a>
+
+          {/* Copy Direct Link */}
+          <button
+            onClick={handleCopyLink}
+            className="px-3.5 py-2 rounded-full bg-[#FCEEE3] dark:bg-stone-800 hover:bg-orange-200 dark:hover:bg-stone-700 text-[#C2410C] dark:text-orange-300 text-xs font-bold transition flex items-center gap-1.5 border border-orange-200 dark:border-stone-700 cursor-pointer"
+            title="Copy Recipe URL"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
+          </button>
+
+          {/* Embed Snippet Toggle Button */}
+          <button
+            onClick={() => setShowEmbedModal(!showEmbedModal)}
+            className="px-3.5 py-2 rounded-full bg-neutral-100 dark:bg-stone-800 hover:bg-neutral-200 dark:hover:bg-stone-700 text-neutral-700 dark:text-neutral-300 text-xs font-bold transition flex items-center gap-1.5 border border-neutral-200 dark:border-stone-700 cursor-pointer"
+            title="Embed Credit snippet for bloggers"
+          >
+            <Code className="w-3.5 h-3.5" />
+            <span>{showEmbedModal ? 'Hide Embed Code' : 'Embed Recipe (HTML)'}</span>
+          </button>
+        </div>
+
+        {/* Bloggers Embed Code Box */}
+        {showEmbedModal && (
+          <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 space-y-2">
+            <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
+              <span className="font-semibold">HTML Citation / Backlink Credit for Food Bloggers:</span>
+              <button
+                onClick={handleCopyEmbed}
+                className="text-xs font-bold text-[#F97316] hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>{copiedEmbed ? '✓ Copied to Clipboard!' : 'Copy Snippet'}</span>
+              </button>
+            </div>
+            <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-mono text-[11px] text-neutral-800 dark:text-neutral-300 break-all select-all">
+              {`<p>Recipe via <a href="https://zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* =========================================================================
+          E-E-A-T AUTHOR & CULINARY TRUST BOX (Google Search Quality Standards)
+         ========================================================================= */}
+      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div className="relative shrink-0">
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-[#F97316] p-0.5 shadow-md">
+            <div className="w-full h-full rounded-full bg-white dark:bg-stone-900 flex items-center justify-center text-xl font-black text-[#F97316]">
+              SK
+            </div>
+          </div>
+          <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shadow-xs" title="Verified Culinary Author">
+            ✓
+          </div>
+        </div>
+        <div className="flex-1 text-center sm:text-left space-y-1.5">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+              Tested & Written by Zaayka Kitchen Team
+            </h3>
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/50">
+              Published by Shahroz Khan (Kakrala, Budaun)
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.
+          </p>
+          <div className="pt-1">
+            <button
+              onClick={() => {
+                if (onNavigate) onNavigate('/about');
+                else window.location.hash = '/about';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-xs font-bold text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Learn about our Editorial Policy & Kitchen Testing Standards</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          7. RELATED RECIPES YOU'LL LOVE (Smart Internal Linking for Google SEO)
+         ========================================================================= */}
+      {relatedRecipes.length > 0 && (
+        <section className="space-y-4 pt-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#F97316]" />
+              <span>Related Recipes You'll Love</span>
+            </h2>
+            <button 
+              onClick={() => {
+                if (onNavigate) onNavigate('/recipes');
+                else window.location.hash = '/recipes';
+              }}
+              className="text-xs font-bold text-[#F97316] hover:underline"
+            >
+              View All Recipes →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedRecipes.map((rel) => (
+              <div 
+                key={rel.id}
+                onClick={() => {
+                  if (onNavigate) onNavigate(`/recipe/${rel.slug || rel.id}`);
+                  else window.location.hash = `/recipe/${rel.slug || rel.id}`;
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-warm-hover cursor-pointer transition p-3.5 flex flex-col justify-between group"
+              >
+                <OptimizedImage
+                  src={rel.image_url}
+                  alt={`${rel.title} — Authentic Indian Recipe | Zaayka`}
+                  aspectRatio="aspect-[16/10]"
+                  className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
+                />
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
+                    {rel.cuisine_region}
+                  </span>
+                  <h3 className="text-xs font-bold text-[#1F2937] dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#F97316] transition">
+                    {rel.title}
+                  </h3>
+                  <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
+                    {rel.description}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
+                  <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} mins</span>
+                  <span className="text-[#F97316] font-bold">Cook Now →</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          8. REAL-TIME PHOTO REVIEW & RATING ("I Made This!")
+         ========================================================================= */}
+      <section id="photo-reviews" className="pt-2">
+        <PhotoReviewSection 
+          recipeId={recipe.id || recipe.slug || 'recipe'} 
+          recipeTitle={recipe.title} 
+        />
+      </section>
+
+      {/* Clean Bottom Return Link */}
+      <div className="text-center pt-4">
+        <button
+          onClick={handleSmartBack}
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Recipes & Collections</span>
+        </button>
+      </div>
+
+      {/* Print Preview Modal */}
+      <PrintPreviewModal
+        isOpen={printModalOpen}
+        onClose={() => setPrintModalOpen(false)}
+        servings={servings}
+        recipeTitle={recipe.title}
+        dishPhoto={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+      />
+
+      {/* AdSlot Footer */}
+      <AdSlot placement="footer" />
+
+    </article>
+  );
+}

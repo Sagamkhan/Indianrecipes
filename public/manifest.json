@@ -1,0 +1,47 @@
+{
+  "name": "Zaayka - Indian Culinary & Recipe Platform",
+  "short_name": "Zaayka",
+  "description": "Authentic Indian recipes, ingredient-based kitchen matcher, distraction-free cooking mode, and festival culinary calendar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120D0A",
+  "theme_color": "#E25822",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/zaayka-logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aaj Ki Recipe",
+      "short_name": "Today's",
+      "description": "View today's featured Indian recipe",
+      "url": "/#today",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Mere Ghar Me Jo Hai",
+      "short_name": "Kitchen",
+      "description": "Find recipes with ingredients available at home",
+      "url": "/#kitchen",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Tyohar Calendar",
+      "short_name": "Festivals",
+      "description": "Traditional recipes for Indian festivals",
+      "url": "/#festivals",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "96x96" }]
+    }
+  ]
+}

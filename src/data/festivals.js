@@ -1,0 +1,93 @@
+export const INDIAN_FESTIVALS = [
+  {
+    id: 'diwali',
+    name: 'Diwali (दीपावली / دیوالی)',
+    slug: 'diwali',
+    month_name: 'October - November',
+    date_display: 'Kartik Amavasya (Autumn)',
+    description: 'The glorious Festival of Lights celebrating victory of light over darkness, celebrated with auspicious sweets, snacks, and royal feasts.',
+    significance: 'Laxmi Puja, sharing mithai with family and neighbors, illuminating homes with clay diyas.',
+    traditional_dishes: ['Kaju Katli', 'Gulab Jamun', 'Besan Ladoo', 'Chakli', 'Namak Pare'],
+    color: 'from-amber-500 to-orange-600',
+    icon: 'Sparkles',
+    featuredRecipeSlug: 'kaju-katli'
+  },
+  {
+    id: 'eid',
+    name: 'Eid-ul-Fitr (عید الفطر / ईद)',
+    slug: 'eid',
+    month_name: 'Shawwal (Lunar Calendar)',
+    date_display: '1st of Shawwal',
+    description: 'The joyous celebration marking the end of holy Ramadan, renowned for royal Dum Biryani, Sheer Khurma, and rich kebabs.',
+    significance: 'Feasting with gratitude, charity (Zakat), and sharing sweet vermicelli with all communities.',
+    traditional_dishes: ['Hyderabadi Dum Biryani', 'Sheer Khurma', 'Awadhi Rogan Josh', 'Shami Kebab', 'Phirni'],
+    color: 'from-emerald-600 to-teal-700',
+    icon: 'Moon',
+    featuredRecipeSlug: 'hyderabadi-dum-biryani'
+  },
+  {
+    id: 'holi',
+    name: 'Holi (होली / ہولی)',
+    slug: 'holi',
+    month_name: 'March',
+    date_display: 'Phalguna Purnima (Spring)',
+    description: 'The joyful Festival of Colors welcoming spring with festive Gujiya, aromatic Thandai, and savory Kachoris.',
+    significance: 'Celebrating brotherhood, vibrant gulal, bonfire of Holika Dahan, and mawa sweets.',
+    traditional_dishes: ['Mawa Gujiya', 'Bhang Thandai', 'Dahi Vada', 'Puran Poli', 'Malpua'],
+    color: 'from-pink-500 to-rose-600',
+    icon: 'Palette',
+    featuredRecipeSlug: 'mawa-gujiya'
+  },
+  {
+    id: 'ganesh-chaturthi',
+    name: 'Ganesh Chaturthi (गणेश चतुर्थी)',
+    slug: 'ganesh-chaturthi',
+    month_name: 'August - September',
+    date_display: 'Bhadrapada Shukla Chaturthi',
+    description: 'Grand 10-day celebration welcoming Lord Ganesha, where freshly steamed Ukadiche Modak is offered as holy Prasad.',
+    significance: 'Auspicious beginnings, community pandals, Aarti, and traditional Maharashtrian delicacies.',
+    traditional_dishes: ['Ukadiche Modak', 'Puran Poli', 'Rava Ladoo', 'Karanji', 'Poha Chivda'],
+    color: 'from-yellow-500 to-amber-600',
+    icon: 'Sun',
+    featuredRecipeSlug: 'ukadiche-modak'
+  },
+  {
+    id: 'navratri-durga-puja',
+    name: 'Navratri & Durga Puja (नवरात्रि व दुर्गा पूजा)',
+    slug: 'navratri-durga-puja',
+    month_name: 'September - October',
+    date_display: 'Ashwin Shukla Paksha (9 Nights)',
+    description: 'Nine sacred nights of devotion, Garba, and divine Bengali Durga Puja feasts featuring Satvik Vrat recipes and Rasgullas.',
+    significance: 'Worship of Shakti, fasting with Sabudana & Kuttu flour, and grand Bengali community feasts (Bhog).',
+    traditional_dishes: ['Kolkata Spongy Rasgulla', 'Sabudana Khichdi', 'Kuttu Puri', 'Singhare Ka Halwa', 'Khichuri Bhog'],
+    color: 'from-red-500 to-orange-600',
+    icon: 'Flame',
+    featuredRecipeSlug: 'kolkata-rasgulla'
+  },
+  {
+    id: 'pongal-makar-sankranti',
+    name: 'Makar Sankranti & Pongal (पोंगल व मकर संक्रांति)',
+    slug: 'pongal-makar-sankranti',
+    month_name: 'January',
+    date_display: '14th - 15th January (Harvest)',
+    description: 'Ancient harvest festival celebrating fresh rice, sesame (til), and sugarcane with sweet jaggery Pongal in earthen pots.',
+    significance: 'Welcoming the Sun God (Uttarayan), kite flying, harvest gratitude, and warm winter foods.',
+    traditional_dishes: ['Chakkara Pongal', 'Ven Pongal', 'Til Gur Ladoo', 'Undhiyu', 'Puran Poli'],
+    color: 'from-orange-500 to-yellow-600',
+    icon: 'Wheat',
+    featuredRecipeSlug: 'masala-dosa'
+  },
+  {
+    id: 'onam',
+    name: 'Onam (ഓണം / ओणम)',
+    slug: 'onam',
+    month_name: 'August - September',
+    date_display: 'Chingam (Harvest of Kerala)',
+    description: 'Kerala’s grand harvest festival celebrated with the legendary Onam Sadya — a 26-dish feast served on fresh banana leaves.',
+    significance: 'Welcoming King Mahabali, flower carpets (Pookkalam), boat races, and divine Ada Pradhaman Payasam.',
+    traditional_dishes: ['Vegetable Stew with Appam', 'Avial', 'Palada Payasam', 'Sambar', 'Parippu Curry'],
+    color: 'from-emerald-500 to-green-600',
+    icon: 'Leaf',
+    featuredRecipeSlug: 'kerala-stew'
+  }
+];

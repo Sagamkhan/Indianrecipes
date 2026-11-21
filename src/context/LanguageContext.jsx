@@ -1,0 +1,230 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { LANGUAGES, TRANSLATIONS } from '../i18n/translations';
+import { 
+  translateBatchWithGemini, 
+  translateTextWithGemini, 
+  translateRecipeWithGemini, 
+  translateFaqsWithGemini 
+} from '../services/geminiTranslate';
+
+const LanguageContext = createContext();
+
+// Simple fast hash for cache keys
+function simpleHash(str) {
+  if (!str) return '0';
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash).toString(36);
+}
+
+// In-memory cache for fast lookups
+const memoryTranslationCache = new Map();
+
+/**
+ * Universal text translation fetcher powered by Gemini with fallback
+ */
+export async function fetchTranslation(text, targetLang) {
+  return translateTextWithGemini(text, targetLang);
+}
+
+/**
+ * Deep Recipe Translator powered by Gemini Batch Translation
+ */
+export async function translateRecipe(recipe, targetLang) {
+  return translateRecipeWithGemini(recipe, targetLang);
+}
+
+export function LanguageProvider({ children }) {
+  const [currentLang, setCurrentLang] = useState(() => {
+    return localStorage.getItem('zaayka_lang') || 'en'; // 100% Pure English default
+  });
+  const [toastMessage, setToastMessage] = useState(null);
+  const [isTranslating, setIsTranslating] = useState(false);
+
+  const languageObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+  const isRtl = languageObj.dir === 'rtl' || currentLang === 'ur';
+
+  useEffect(() => {
+    localStorage.setItem('zaayka_lang', currentLang);
+    document.documentElement.lang = currentLang;
+    // Strict RTL handling: Urdu = 'rtl', all others = 'ltr'
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  }, [currentLang, isRtl]);
+
+  const t = (key, defaultText = '') => {
+    const langDict = TRANSLATIONS[currentLang];
+    if (langDict && langDict[key]) {
+      return langDict[key];
+    }
+    // Fallback to English
+    if (TRANSLATIONS.en && TRANSLATIONS.en[key]) {
+      return TRANSLATIONS.en[key];
+    }
+    return defaultText || key;
+  };
+
+  const changeLanguage = (code) => {
+    if (LANGUAGES.some(l => l.code === code)) {
+      setCurrentLang(code);
+      const msg = TRANSLATIONS[code]?.langSwitched || `Language switched to ${code}`;
+      setToastMessage(msg);
+      setTimeout(() => {
+        setToastMessage((prev) => (prev === msg ? null : prev));
+      }, 2500);
+    }
+  };
+
+  const getRecipeTitle = (recipe) => {
+    if (!recipe) return '';
+    if (currentLang === 'hi' && recipe.title_hi) return recipe.title_hi;
+    if (currentLang === 'ur' && recipe.title_ur) return recipe.title_ur;
+    const cacheKey = `zaayka_tr_str_${currentLang}_${simpleHash(recipe.title || '')}`;
+    if (memoryTranslationCache.has(cacheKey)) return memoryTranslationCache.get(cacheKey);
+    try {
+      const saved = localStorage.getItem(cacheKey);
+      if (saved) return JSON.parse(saved);
+    } catch (_) {}
+    return recipe.title || '';
+  };
+
+  return (
+    <LanguageContext.Provider 
+      value={{ 
+        currentLang, 
+        languageObj, 
+        isRtl, 
+        changeLanguage, 
+        t, 
+        languages: LANGUAGES,
+        getRecipeTitle,
+        isTranslating,
+        setIsTranslating,
+        translateText: translateTextWithGemini,
+        translateRecipe: (rec) => translateRecipeWithGemini(rec, currentLang),
+        translateBatch: translateBatchWithGemini,
+        translateFaqs: (faqs) => translateFaqsWithGemini(faqs, currentLang)
+      }}
+    >
+      {children}
+
+      {/* Sleek Floating Gemini Translation Indicator */}
+      {isTranslating && (
+        <div 
+          role="status" 
+          aria-live="polite"
+          className="fixed top-20 right-4 z-[9999] px-4 py-2 rounded-full bg-neutral-900/95 dark:bg-neutral-800/95 text-white text-xs font-semibold shadow-2xl backdrop-blur-md border border-[#F97316]/40 flex items-center gap-2.5 animate-pulse pointer-events-none"
+        >
+          <span className="w-2 h-2 rounded-full bg-[#F97316] animate-ping" />
+          <span>🌐 Translating...</span>
+        </div>
+      )}
+
+      {/* Sleek Floating Language Switch Toast */}
+      {toastMessage && (
+        <div 
+          role="status" 
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] px-5 py-3 rounded-2xl bg-neutral-900/95 dark:bg-white/95 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md border border-neutral-700/50 dark:border-neutral-200/50 flex items-center gap-2.5 transition-all duration-300 pointer-events-none"
+        >
+          <span className="text-base">{languageObj.flag}</span>
+          <span>{toastMessage}</span>
+        </div>
+      )}
+    </LanguageContext.Provider>
+  );
+}
+
+export const useLanguage = () => useContext(LanguageContext);
+
+/**
+ * React Hook for automatically translating dynamic English strings in components
+ */
+export function useTranslatedText(englishText) {
+  const { currentLang, setIsTranslating } = useLanguage();
+  const [translated, setTranslated] = useState(englishText);
+
+  useEffect(() => {
+    if (!englishText || currentLang === 'en') {
+      setTranslated(englishText);
+      return;
+    }
+    let isMounted = true;
+    translateTextWithGemini(englishText, currentLang).then((res) => {
+      if (isMounted && res) {
+        setTranslated(res);
+      }
+    });
+    return () => { isMounted = false; };
+  }, [englishText, currentLang]);
+
+  return translated;
+}
+
+/**
+ * React Hook for seamlessly translating entire Recipe objects
+ */
+export function useTranslatedRecipe(recipe) {
+  const { currentLang, setIsTranslating } = useLanguage();
+  const [translatedRecipe, setTranslatedRecipe] = useState(recipe);
+
+  useEffect(() => {
+    if (!recipe || currentLang === 'en') {
+      setTranslatedRecipe(recipe);
+      return;
+    }
+    let isMounted = true;
+    if (setIsTranslating) setIsTranslating(true);
+
+    translateRecipeWithGemini(recipe, currentLang)
+      .then((res) => {
+        if (isMounted && res) {
+          setTranslatedRecipe(res);
+        }
+      })
+      .finally(() => {
+        if (isMounted && setIsTranslating) {
+          setIsTranslating(false);
+        }
+      });
+
+    return () => { isMounted = false; };
+  }, [recipe?.id, recipe?.slug, currentLang]);
+
+  return translatedRecipe || recipe;
+}
+
+/**
+ * React Hook for translating Recipe FAQs
+ */
+export function useTranslatedFaqs(faqs) {
+  const { currentLang, setIsTranslating } = useLanguage();
+  const [translatedFaqs, setTranslatedFaqs] = useState(faqs);
+
+  useEffect(() => {
+    if (!Array.isArray(faqs) || faqs.length === 0 || currentLang === 'en') {
+      setTranslatedFaqs(faqs);
+      return;
+    }
+    let isMounted = true;
+    if (setIsTranslating) setIsTranslating(true);
+
+    translateFaqsWithGemini(faqs, currentLang)
+      .then((res) => {
+        if (isMounted && res) {
+          setTranslatedFaqs(res);
+        }
+      })
+      .finally(() => {
+        if (isMounted && setIsTranslating) {
+          setIsTranslating(false);
+        }
+      });
+
+    return () => { isMounted = false; };
+  }, [JSON.stringify(faqs), currentLang]);
+
+  return translatedFaqs || faqs;
+}
