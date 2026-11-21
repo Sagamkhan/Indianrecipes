@@ -10,6 +10,7 @@ import SearchModal from './components/SearchModal';
 import GlobalTranslator from './components/GlobalTranslator';
 import CookieConsent from './components/CookieConsent';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
+import MobileBottomNav from './components/MobileBottomNav';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute } from './utils/routes';
@@ -439,6 +440,15 @@ function AppContent() {
       {!isAdminRoute && (
         <Footer 
           onNavigate={navigate} 
+        />
+      )}
+
+      {/* Native Android Mobile Bottom Navigation Bar (Hidden on Desktop, Visible on Mobile) */}
+      {!isAdminRoute && (
+        <MobileBottomNav
+          currentRoute={currentRoute}
+          navigate={navigate}
+          onOpenSearch={() => setSearchModalOpen(true)}
         />
       )}
 

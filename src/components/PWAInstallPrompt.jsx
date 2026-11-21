@@ -141,7 +141,7 @@ export default function PWAInstallPrompt() {
       {isVisible && (
         <aside 
           aria-label="Install Zaayka App"
-          className="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-fade-up"
+          className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm z-50 animate-fade-up"
         >
           <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl p-4 sm:p-5 shadow-2xl border border-orange-200 dark:border-neutral-800 backdrop-blur-md relative overflow-hidden transition-all duration-300">
             {/* Top decorative gradient line */}
@@ -163,12 +163,11 @@ export default function PWAInstallPrompt() {
               {/* Left: Zaayka App Logo Icon */}
               <div className="relative w-12 h-12 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 shadow-xs flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 <img 
-                  src="/zaayka-logo.png" 
+                  src="/icons/icon-192.png" 
                   alt="Zaayka App Icon" 
                   className="w-full h-full object-contain"
                   onError={(e) => {
-                    // Fallback to favicon if logo path fails
-                    e.currentTarget.src = '/favicon.png';
+                    e.currentTarget.src = '/zaayka-logo.png';
                   }}
                 />
                 <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#F97316] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">
