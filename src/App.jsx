@@ -424,7 +424,7 @@ function AppContent() {
       )}
 
       {/* Main View Router */}
-      <main className={`flex-1 w-full ${isAdminRoute ? '' : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 box-border'}`}>
+      <main className={`flex-1 w-full ${isAdminRoute ? '' : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 md:pb-0 box-border'}`}>
         <Suspense fallback={<LightweightLoader />}>
           {renderRouteContent()}
         </Suspense>

@@ -137,10 +137,10 @@ export default function Header({
             {/* Right Controls: Search, Language, Hamburger (Mobile compact) + Heart, Dark Mode, Avatar (Desktop) */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               
-              {/* Quick Search Icon Button */}
+              {/* Quick Search Icon Button (Desktop/Tablet — Mobile uses dedicated Bottom Nav Search) */}
               <button
                 onClick={onOpenSearch}
-                className="w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
+                className="hidden md:flex w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
                 title="Search Recipes & Spices"
                 aria-label="Search"
               >

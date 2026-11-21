@@ -1380,7 +1380,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
         {/* 23 Complete Indian Vegetables Grid */}
         <div className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {INDIAN_VEGETABLES.slice(0, showAllFridgeVeggies ? INDIAN_VEGETABLES.length : 10).map((veg) => {
               const isSelected = selectedFridgeVegetables.includes(veg.id);
               return (
@@ -1388,7 +1388,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   key={veg.id}
                   type="button"
                   onClick={() => toggleFridgeVegetable(veg.id)}
-                  className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all duration-200 flex items-center justify-between gap-2 border cursor-pointer select-none text-left ${
+                  className={`min-h-[52px] px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all duration-200 flex items-center justify-between gap-2 border cursor-pointer select-none text-left ${
                     isSelected
                       ? 'border-[#F97316] bg-[#FCEEE3] text-[#C2410C] dark:bg-amber-950/60 dark:text-orange-300 shadow-xs ring-1 ring-[#F97316]'
                       : 'border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2]/60 dark:bg-[#161616] text-[#1F2937] dark:text-neutral-300 hover:border-[#F97316]/50'
@@ -1462,7 +1462,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {/* Results Grid */}
           {matchedFridgeRecipes.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {matchedFridgeRecipes.slice(0, fridgeDisplayCount).map((item) => {
                 const r = item.recipe;
                 const isSaved = isRecipeSaved(r.id);
@@ -1661,7 +1661,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         })()}
 
         {/* Dynamic Recipe Cards Grid (Filtered Instantly by Category) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {displayedFestivalRecipes.slice(0, festivalDisplayCount).map((rec) => {
             const isSaved = isRecipeSaved(rec.id);
             const isPopped = poppedHeartId === rec.id;
@@ -1805,7 +1805,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         </div>
 
         {/* 4-Column Card Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {featuredCards.map((card) => {
             const isSaved = isRecipeSaved(card.id);
             const isPopped = poppedHeartId === card.id;
@@ -1903,8 +1903,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </p>
         </div>
 
-        {/* 4 Trust Pillar Cards (2x2 grid on mobile, 4 columns on desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 4 Trust Pillar Cards (1 col mobile, 2 tablet, 4 desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           
           {/* Pillar 1 */}
           <div className="p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900/60 border border-[#F3E5D8] dark:border-neutral-800 space-y-2.5 hover:-translate-y-1.5 transition-transform duration-200">

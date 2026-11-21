@@ -51,9 +51,9 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
   return (
     <nav 
       aria-label="Mobile Android App Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-[#141414]/95 backdrop-blur-lg border-t border-orange-200/60 dark:border-neutral-800 shadow-[0_-4px_24px_rgba(249,115,22,0.08)] px-2 pt-1.5 pb-2 transition-all select-none"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden h-16 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] transition-all select-none"
     >
-      <div className="flex items-center justify-around max-w-md mx-auto">
+      <div className="flex items-center justify-around w-full max-w-md mx-auto h-full">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = tab.isActive;
@@ -69,43 +69,43 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
                   navigate(tab.path);
                 }
               }}
-              className={`relative flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-2xl transition-all duration-200 cursor-pointer active:scale-88 ${
+              className={`relative flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-2xl transition-all duration-150 cursor-pointer active:scale-90 ${
                 active 
                   ? 'text-[#F97316] font-bold' 
                   : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200'
               }`}
             >
-              {/* Active Tab Background Glow */}
-              <div className={`relative flex items-center justify-center w-10 h-7 rounded-xl transition-colors duration-200 ${
-                active ? 'bg-orange-100/80 dark:bg-orange-950/50' : 'bg-transparent'
+              {/* Active Tab Background Pill */}
+              <div className={`relative flex items-center justify-center w-11 h-8 rounded-xl transition-colors duration-150 ${
+                active ? 'bg-orange-100/90 dark:bg-orange-950/60' : 'bg-transparent'
               }`}>
-                <Icon className={`w-5 h-5 transition-transform duration-200 ${
-                  active ? 'scale-110 stroke-[2.4] text-[#F97316]' : 'stroke-[1.8]'
+                <Icon className={`w-6 h-6 transition-transform duration-150 ${
+                  active ? 'scale-105 stroke-[2.4] text-[#F97316]' : 'stroke-[1.9]'
                 }`} />
 
                 {/* Live Badge for Fridge tab */}
                 {tab.badge && !active && (
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-[#141414] animate-pulse" />
+                  <span className="absolute 0 top-0.5 right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-[#161616] animate-pulse" />
                 )}
 
                 {/* Badge Count for Favorites tab */}
                 {tab.badgeCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 bg-[#F97316] text-white rounded-full text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#141414] shadow-xs">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 bg-[#F97316] text-white rounded-full text-[10px] font-black flex items-center justify-center border-2 border-white dark:border-[#161616] shadow-xs">
                     {tab.badgeCount > 99 ? '99+' : tab.badgeCount}
                   </span>
                 )}
               </div>
 
-              {/* Tab Title Label */}
-              <span className={`text-[10px] tracking-tight mt-0.5 whitespace-nowrap transition-all ${
-                active ? 'font-black text-[#F97316]' : 'font-medium'
+              {/* Tab Title Label (text-[11px] font-medium) */}
+              <span className={`text-[11px] tracking-tight mt-0.5 whitespace-nowrap transition-all ${
+                active ? 'font-bold text-[#F97316]' : 'font-medium'
               }`}>
                 {tab.label}
               </span>
 
               {/* Active Animated Micro Dot */}
               {active && (
-                <span className="absolute bottom-0 w-3 h-0.5 bg-[#F97316] rounded-full animate-fade-in" />
+                <span className="absolute bottom-0.5 w-3.5 h-0.5 bg-[#F97316] rounded-full animate-fade-in" />
               )}
             </button>
           );

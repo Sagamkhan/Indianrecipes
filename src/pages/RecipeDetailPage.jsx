@@ -368,7 +368,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               </div>
 
               {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO) */}
-              <h1 className="text-2xl sm:text-3xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1F2937] dark:text-white tracking-tight leading-snug">
                 {recipe.title}
               </h1>
 
@@ -415,7 +415,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                     window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
                   }
                 }}
-                className="w-full py-3.5 px-6 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 px-6 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-base font-semibold shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t('startCookingMode', '👨🍳 Start Interactive Cooking Mode (Timer + Audio)')}</span>
                 <span className="text-base">→</span>
@@ -431,7 +431,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       {/* =========================================================================
           4-BOX QUICK METADATA STRIP (Prep Time | Cook Time | Difficulty | Servings)
       ========================================================================= */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         
         {/* Box 1: Prep Time */}
         <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
@@ -495,7 +495,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {/* Calories */}
           <div className="p-3.5 rounded-2xl bg-[#FCEEE3]/60 dark:bg-neutral-800/60 border border-orange-200/50 dark:border-neutral-700 text-center">
             <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
@@ -1267,7 +1267,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
             {relatedRecipes.map((rel) => (
               <div 
                 key={rel.id}
