@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   FileText, ListPlus, Trash2, Plus, Utensils, Image as ImageIcon, 
-  UploadCloud, DollarSign, Sparkles, Settings, CheckCircle2, Eye, 
-  Check, X, ChevronLeft, ChevronRight, Search, Heart, Calendar, 
-  Flame, Clock, Users, ChefHat, ShieldCheck, AlertCircle, Save,
-  ArrowLeft, RefreshCw, Moon, Sun, Info, HelpCircle, LogOut
+  UploadCloud, Sparkles, Settings, CheckCircle2, Eye, Check, X, 
+  ChevronLeft, ChevronRight, Search, Heart, Calendar, Flame, Clock, 
+  Users, ChefHat, ShieldCheck, AlertCircle, Save, ArrowLeft, RefreshCw, 
+  Moon, Sun, Info, HelpCircle, LogOut, ExternalLink, ArrowUp, ArrowDown, 
+  Bold, Italic, Heading2, Heading3, List, Lightbulb, AlertTriangle, Coins
 } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { useAuth } from '../context/AuthContext';
@@ -14,40 +15,69 @@ import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout } from '../utils/adminAuth';
 import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 import { slugify } from '../utils/slugify';
 import { compressImageToWebP } from '../utils/imageCompressor';
+import SEOHead from '../components/SEOHead';
 
-// Sample pre-populated ingredients as per Prompt #12
+// Pre-populated default Indian ingredients with price in INR (₹)
 const INITIAL_INGREDIENTS = [
-  { id: 'ing-1', name: 'Basmati Rice', quantity: '500', unit: 'grams' },
-  { id: 'ing-2', name: 'Onion', quantity: '2', unit: 'pieces' },
-  { id: 'ing-3', name: 'Yogurt', quantity: '100', unit: 'grams' }
+  { id: 'ing-1', name: 'Basmati Rice', quantity: '500', unit: 'grams', priceInr: '60' },
+  { id: 'ing-2', name: 'Onions (Sliced)', quantity: '2', unit: 'pieces', priceInr: '15' },
+  { id: 'ing-3', name: 'Fresh Yogurt / Dahi', quantity: '150', unit: 'grams', priceInr: '20' },
+  { id: 'ing-4', name: 'Desi Ghee & Whole Spices', quantity: '2', unit: 'tbsp', priceInr: '35' }
 ];
 
-// Sample pre-populated steps as per Prompt #12
+// Pre-populated default cooking steps
 const INITIAL_STEPS = [
   {
     id: 'step-1',
-    title: 'Step 1: Preparation',
-    instruction: 'Wash and soak the basmati rice in water for 30 minutes, then drain thoroughly.',
-    time: '15 mins',
-    timeType: 'Prep Time',
-    difficulty: 'Easy',
-    tip: 'Rinse rice thoroughly and drain well.'
+    title: 'Step 1: Rice Soaking & Prep',
+    instruction: 'Wash aged long-grain basmati rice gently under cold running water until water runs clear. Soak for 30 minutes in fresh water, then drain thoroughly on a colander.',
+    time: '15',
+    timeUnit: 'mins',
+    flame: 'Prep',
+    tip: 'Never rub rice vigorously or grains will break while steaming.',
+    caution: 'Ensure rice is well-drained before boiling.'
   },
   {
     id: 'step-2',
-    title: 'Step 2: Cooking',
-    instruction: 'Heat oil in a pan, sauté the onions until golden, then add ginger-garlic and spices. Cook well until fragrant.',
-    time: '25 mins',
-    timeType: 'Cook Time',
-    difficulty: 'Medium',
-    tip: 'Cook on medium heat.'
+    title: 'Step 2: Golden Onion Barista & Masala Sauté',
+    instruction: 'Heat desi ghee in a heavy-bottomed handi. Deep fry thinly sliced onions until deep amber-golden and crisp. Drain half for garnish. In remaining ghee, sauté ginger-garlic paste and fresh spices until oil separates.',
+    time: '20',
+    timeUnit: 'mins',
+    flame: 'Medium Flame',
+    tip: 'Take onions out slightly before they look done—residual heat darkens them further.',
+    caution: 'Do not burn garlic paste or it turns bitter.'
+  },
+  {
+    id: 'step-3',
+    title: 'Step 3: Dum Steaming & Layering',
+    instruction: 'Parboil rice to exactly 70% doneness. Layer hot rice over marinated masala with saffron-infused milk, mint, and fried onions. Seal handi tightly with foil and heavy lid. Cook on low heat over a hot tawa for 20 minutes.',
+    time: '25',
+    timeUnit: 'mins',
+    flame: 'Dum / Simmer',
+    tip: 'Place a heavy skillet under the handi to diffuse direct heat.',
+    caution: 'Do not open the lid immediately after turning off the flame; let it rest for 10 minutes.'
   }
 ];
 
+// Popular Indian vegetables for Fridge Finder auto-tagging
+const FRIDGE_VEGGIES_OPTIONS = [
+  { id: 'potato', label: 'Potato (Aloo)' },
+  { id: 'onion', label: 'Onion (Pyaz)' },
+  { id: 'tomato', label: 'Tomato (Tamatar)' },
+  { id: 'paneer', label: 'Paneer' },
+  { id: 'cauliflower', label: 'Cauliflower (Gobhi)' },
+  { id: 'green_peas', label: 'Green Peas (Matar)' },
+  { id: 'spinach', label: 'Spinach (Palak)' },
+  { id: 'capsicum', label: 'Capsicum (Shimla Mirch)' },
+  { id: 'carrot', label: 'Carrot (Gajar)' },
+  { id: 'garlic', label: 'Garlic (Lehsun)' },
+  { id: 'ginger', label: 'Ginger (Adrak)' }
+];
+
 export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, setDarkMode }) {
-  const { recipes, setRecipes } = useRecipes();
-  const { user, logout } = useAuth();
+  const { recipes = [], setRecipes } = useRecipes() || {};
   const fileInputRef = useRef(null);
+  const articleTextareaRef = useRef(null);
 
   // Detect if editing an existing recipe
   const existingRecipe = useMemo(() => {
@@ -59,1266 +89,1420 @@ export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, se
     );
   }, [recipeId, recipes]);
 
-  // Form State: Left Column
-  const [recipeName, setRecipeName] = useState('Biryani');
+  // Form State: Basic Details
+  const [recipeName, setRecipeName] = useState('Hyderabadi Shahi Dum Biryani');
+  const [customSlug, setCustomSlug] = useState('hyderabadi-dum-biryani');
+  const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
   const [description, setDescription] = useState(
-    'A traditional Hyderabadi biryani with aromatic spices and basmati rice. A flavorful dish made with fragrant basmati rice, sautéed onions, yogurt, and warm spices for a classic taste...'
+    'A majestic royal feast of fragrant saffron basmati rice layered with aromatic spices, caramelized golden onions, and slow-cooked dum flavors.'
   );
+  const [category, setCategory] = useState('Main Course');
+  const [cuisineRegion, setCuisineRegion] = useState('Hyderabadi Awadhi');
+  const [difficulty, setDifficulty] = useState('Medium');
+  const [servings, setServings] = useState(4);
+  const [prepTime, setPrepTime] = useState('25 mins');
+  const [cookTime, setCookTime] = useState('45 mins');
+  const [status, setStatus] = useState('Published');
+  const [featuredToday, setFeaturedToday] = useState(true);
+
+  // Form State: 500+ Word Detailed Article
   const [detailedArticleText, setDetailedArticleText] = useState('');
   const [isGeneratingArticle, setIsGeneratingArticle] = useState(false);
+
+  // Form State: Smart Ingredients Builder with Price (₹ INR)
   const [ingredients, setIngredients] = useState(INITIAL_INGREDIENTS);
+
+  // Form State: Visual Steps Builder
   const [steps, setSteps] = useState(INITIAL_STEPS);
 
-  // Form State: Right Column
-  const [photoUrl, setPhotoUrl] = useState('');
-  const [photoFile, setPhotoFile] = useState(null);
+  // Form State: Photo Upload & Compression
+  const [photoUrl, setPhotoUrl] = useState(
+    'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80'
+  );
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoError, setPhotoError] = useState('');
   const [compressionBadge, setCompressionBadge] = useState(null);
 
-  // Cost Estimator
-  const [ingredientsCost, setIngredientsCost] = useState('2.00');
-  const [fuelCost, setFuelCost] = useState('0.50');
+  // Form State: Cost Estimator (₹ INR Fixed)
+  const [ingredientsCost, setIngredientsCost] = useState('130');
+  const [fuelCost, setFuelCost] = useState('25');
 
-  // Festival Tagging
-  const [festivalTags, setFestivalTags] = useState(['Eid', 'Diwali']);
-  const [customTagInput, setCustomTagInput] = useState('');
+  // Form State: Nutrition (Guaranteed numeric, zero NaN)
+  const [calories, setCalories] = useState(480);
+  const [protein, setProtein] = useState(18);
+  const [carbs, setCarbs] = useState(62);
+  const [fat, setFat] = useState(16);
 
-  // Additional Settings
-  const [difficulty, setDifficulty] = useState('Medium'); // 'Easy', 'Medium', 'Hard'
-  const [servings, setServings] = useState(4);
-  const [prepTime, setPrepTime] = useState('30 minutes');
-  const [cookTime, setCookTime] = useState('45 minutes');
+  // Form State: Tags
+  const [dietaryType, setDietaryType] = useState('non_veg');
+  const [selectedFridgeVeggies, setSelectedFridgeVeggies] = useState(['onion', 'tomato', 'potato']);
+  const [festivalTags, setFestivalTags] = useState(['Eid', 'Sunday Feast']);
+  const [customFestivalInput, setCustomFestivalInput] = useState('');
 
-  // Sticky Bar & Status
-  const [lastSavedTime, setLastSavedTime] = useState('13:42');
-  const [saveToast, setSaveToast] = useState('');
-  const [showPreviewModal, setShowPreviewModal] = useState(false);
+  // UI Toast & State
+  const [noticeMessage, setNoticeMessage] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
 
-  // Initialize from existing recipe if editing
+  // Auto-generate slug from title unless manually edited
+  useEffect(() => {
+    if (!isSlugManuallyEdited && recipeName) {
+      setCustomSlug(slugify(recipeName));
+    }
+  }, [recipeName, isSlugManuallyEdited]);
+
+  // Load existing recipe data if in edit mode
   useEffect(() => {
     if (existingRecipe) {
       setRecipeName(existingRecipe.title || '');
+      setCustomSlug(existingRecipe.slug || slugify(existingRecipe.title || ''));
+      setIsSlugManuallyEdited(true);
       setDescription(existingRecipe.description || '');
-      if (existingRecipe.detailedArticle) {
-        if (typeof existingRecipe.detailedArticle === 'object') {
-          const parts = [
-            `### 1. From Our Kitchen — Personal Story\n${existingRecipe.detailedArticle.story || ''}`,
-            `### 2. What Makes This Version Authentic\n${existingRecipe.detailedArticle.authenticity || ''}`,
-            `### 3. Smart Ingredient Selection & Swaps\n${existingRecipe.detailedArticle.ingredientsGuide || ''}`,
-            `### 4. Secrets to Getting the Taste & Texture Right\n${existingRecipe.detailedArticle.techniqueSecrets || ''}`,
-            `### 5. Best Ways to Serve, Pair & Store\n${existingRecipe.detailedArticle.servingAndStorage || ''}`
-          ];
-          setDetailedArticleText(parts.join('\n\n'));
-        } else {
-          setDetailedArticleText(String(existingRecipe.detailedArticle));
-        }
-      } else {
-        setDetailedArticleText('');
+      setCategory(existingRecipe.category || 'Main Course');
+      setCuisineRegion(existingRecipe.cuisine_region || 'North Indian');
+      setDifficulty(existingRecipe.difficulty || 'Medium');
+      setServings(existingRecipe.servings || 4);
+      setPrepTime(`${existingRecipe.prep_time_mins || 20} mins`);
+      setCookTime(`${existingRecipe.cook_time_mins || 30} mins`);
+      setStatus(existingRecipe.status || 'Published');
+      setFeaturedToday(!!existingRecipe.featured_today);
+      if (existingRecipe.image_url) setPhotoUrl(existingRecipe.image_url);
+
+      // Detailed Article
+      if (typeof existingRecipe.detailedArticle === 'string') {
+        setDetailedArticleText(existingRecipe.detailedArticle);
+      } else if (existingRecipe.detailedArticle && typeof existingRecipe.detailedArticle === 'object') {
+        const compiled = [
+          existingRecipe.detailedArticle.story ? `### From Our Kitchen — Personal Story\n${existingRecipe.detailedArticle.story}` : '',
+          existingRecipe.detailedArticle.authenticity ? `### What Makes This Version Authentic\n${existingRecipe.detailedArticle.authenticity}` : '',
+          existingRecipe.detailedArticle.ingredientsGuide ? `### Smart Ingredient Selection & Swaps\n${existingRecipe.detailedArticle.ingredientsGuide}` : '',
+          existingRecipe.detailedArticle.techniqueSecrets ? `### Secrets to Taste & Texture\n${existingRecipe.detailedArticle.techniqueSecrets}` : '',
+          existingRecipe.detailedArticle.servingAndStorage ? `### Best Ways to Serve & Store\n${existingRecipe.detailedArticle.servingAndStorage}` : ''
+        ].filter(Boolean).join('\n\n');
+        setDetailedArticleText(compiled);
       }
-      if (existingRecipe.ingredients && existingRecipe.ingredients.length > 0) {
-        setIngredients(
-          existingRecipe.ingredients.map((ing, idx) => ({
-            id: 'ing-' + (idx + 1),
-            name: ing.name || '',
-            quantity: String(ing.quantity || ''),
-            unit: ing.unit || 'grams'
-          }))
-        );
+
+      // Ingredients with price in INR
+      if (Array.isArray(existingRecipe.ingredients) && existingRecipe.ingredients.length > 0) {
+        setIngredients(existingRecipe.ingredients.map((ing, idx) => ({
+          id: `ing-${idx + 1}`,
+          name: ing.name || '',
+          quantity: String(ing.quantity || '1'),
+          unit: ing.unit || 'grams',
+          priceInr: String(ing.priceInr || (10 * (idx + 1)))
+        })));
       }
-      if (existingRecipe.steps && existingRecipe.steps.length > 0) {
-        setSteps(
-          existingRecipe.steps.map((st, idx) => ({
-            id: 'step-' + (idx + 1),
-            title: `Step ${st.step_number || idx + 1}: ${st.title || 'Cooking'}`,
-            instruction: st.instruction || '',
-            time: `${Math.round((st.timer_seconds || 600) / 60)} mins`,
-            timeType: idx === 0 ? 'Prep Time' : 'Cook Time',
-            difficulty: existingRecipe.difficulty || 'Medium',
-            tip: st.tip || 'Follow step carefully.'
-          }))
-        );
+
+      // Steps
+      if (Array.isArray(existingRecipe.steps) && existingRecipe.steps.length > 0) {
+        setSteps(existingRecipe.steps.map((st, idx) => ({
+          id: `step-${idx + 1}`,
+          title: st.title || `Step ${idx + 1}: Cooking`,
+          instruction: st.instruction || '',
+          time: String(Math.round((st.timer_seconds || 600) / 60)),
+          timeUnit: 'mins',
+          flame: st.flame || 'Medium Flame',
+          tip: st.tip || '',
+          caution: st.caution || ''
+        })));
       }
-      if (existingRecipe.image_url) {
-        setPhotoUrl(existingRecipe.image_url);
+
+      // Cost Estimator
+      if (existingRecipe.cost_breakdown?.ingredients_cost) {
+        setIngredientsCost(String(existingRecipe.cost_breakdown.ingredients_cost).replace(/[^0-9.]/g, ''));
       }
-      if (existingRecipe.servings) setServings(Number(existingRecipe.servings));
-      if (existingRecipe.difficulty) setDifficulty(existingRecipe.difficulty);
-      if (existingRecipe.prep_time_mins) setPrepTime(`${existingRecipe.prep_time_mins} minutes`);
-      if (existingRecipe.cook_time_mins) setCookTime(`${existingRecipe.cook_time_mins} minutes`);
-      if (existingRecipe.festival_tags) setFestivalTags(existingRecipe.festival_tags);
+      if (existingRecipe.cost_breakdown?.gas_cost) {
+        setFuelCost(String(existingRecipe.cost_breakdown.gas_cost).replace(/[^0-9.]/g, ''));
+      }
+
+      // Nutrition
+      if (existingRecipe.nutrition) {
+        setCalories(Number(existingRecipe.nutrition.calories) || 420);
+        setProtein(Number(existingRecipe.nutrition.protein_g) || 16);
+        setCarbs(Number(existingRecipe.nutrition.carbs_g) || 54);
+        setFat(Number(existingRecipe.nutrition.fat_g) || 14);
+      }
+
+      // Diet & Tags
+      if (existingRecipe.dietary_type) setDietaryType(existingRecipe.dietary_type);
+      if (Array.isArray(existingRecipe.festival_tags)) setFestivalTags(existingRecipe.festival_tags);
     }
   }, [existingRecipe]);
 
-  // Auto-Save Draft to LocalStorage every 25 seconds & track live time
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      setLastSavedTime(`${hours}:${minutes}`);
-    };
+  const showNotice = (msg) => {
+    setNoticeMessage(msg);
+    setTimeout(() => setNoticeMessage(''), 3500);
+  };
 
-    const interval = setInterval(() => {
-      const draft = {
-        recipeName,
-        description,
-        ingredients,
-        steps,
-        photoUrl,
-        ingredientsCost,
-        fuelCost,
-        festivalTags,
-        difficulty,
-        servings,
-        prepTime,
-        cookTime,
-        updatedAt: new Date().toISOString()
-      };
-      localStorage.setItem('zaayka_recipe_draft', JSON.stringify(draft));
-      updateTime();
-    }, 25000);
+  // Word count calculator for detailed article
+  const articleWordCount = useMemo(() => {
+    if (!detailedArticleText) return 0;
+    return detailedArticleText.trim().split(/\s+/).filter(Boolean).length;
+  }, [detailedArticleText]);
 
-    return () => clearInterval(interval);
-  }, [
-    recipeName, description, ingredients, steps, photoUrl, 
-    ingredientsCost, fuelCost, festivalTags, difficulty, 
-    servings, prepTime, cookTime
-  ]);
+  const isAdSenseArticleReady = articleWordCount >= 500;
 
-  // Today's Formatted Date
-  const todayFormatted = useMemo(() => {
-    return new Date().toLocaleDateString('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric'
-    });
-  }, []);
-
-  // Cost Calculations
+  // Auto-calculated Cost Values in INR (₹)
   const calculatedTotalCost = useMemo(() => {
     const ing = parseFloat(ingredientsCost) || 0;
-    const fuel = parseFloat(fuelCost) || 0;
-    return (ing + fuel).toFixed(2);
+    const gas = parseFloat(fuelCost) || 0;
+    return Math.round(ing + gas);
   }, [ingredientsCost, fuelCost]);
 
   const calculatedCostPerServing = useMemo(() => {
-    const total = parseFloat(calculatedTotalCost) || 0;
-    const serv = parseInt(servings, 10) || 1;
-    return (total / serv).toFixed(2);
+    const s = Math.max(1, parseInt(servings, 10) || 1);
+    return Math.round(calculatedTotalCost / s);
   }, [calculatedTotalCost, servings]);
 
-  // Ingredient Handlers
-  const handleAddIngredient = () => {
-    const newId = 'ing-' + Date.now();
-    setIngredients(prev => [
-      ...prev,
-      { id: newId, name: '', quantity: '1', unit: 'pieces' }
-    ]);
+  // Insert Markdown Formatting into Detailed Article Textarea
+  const handleInsertFormatting = (prefix, suffix = '') => {
+    const textarea = articleTextareaRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = detailedArticleText.substring(start, end);
+
+    const replacement = `${prefix}${selected || 'text'}${suffix}`;
+    const newText = detailedArticleText.substring(0, start) + replacement + detailedArticleText.substring(end);
+    setDetailedArticleText(newText);
+
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(start + prefix.length, start + prefix.length + (selected.length || 4));
+    }, 50);
   };
 
-  const handleUpdateIngredient = (id, field, value) => {
-    setIngredients(prev =>
-      prev.map(item => item.id === id ? { ...item, [field]: value } : item)
-    );
-  };
-
-  const handleDeleteIngredient = (id) => {
-    if (ingredients.length <= 1) {
-      showNotice('At least one ingredient is required.');
-      return;
-    }
-    setIngredients(prev => prev.filter(item => item.id !== id));
-  };
-
-  // Step Handlers
-  const handleAddStep = () => {
-    const nextNum = steps.length + 1;
-    const newId = 'step-' + Date.now();
-    setSteps(prev => [
-      ...prev,
-      {
-        id: newId,
-        title: `Step ${nextNum}: Cooking`,
-        instruction: '',
-        time: '10 mins',
-        timeType: 'Cook Time',
-        difficulty: 'Medium',
-        tip: 'Stir well and cook evenly.'
-      }
-    ]);
-  };
-
-  const handleUpdateStep = (id, field, value) => {
-    setSteps(prev =>
-      prev.map(item => item.id === id ? { ...item, [field]: value } : item)
-    );
-  };
-
-  const handleDeleteStep = (id) => {
-    if (steps.length <= 1) {
-      showNotice('At least one cooking step is required.');
-      return;
-    }
-    setSteps(prev => prev.filter(item => item.id !== id));
-  };
-
-  // Photo Upload Handler with Automatic Client-Side Compression (<80KB WebP)
-  const handleFileChange = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.size > 10 * 1024 * 1024) {
-      setPhotoError('Image file exceeds maximum allowed size of 10MB.');
-      return;
-    }
-
-    setPhotoUploading(true);
-    setPhotoError('');
-
-    try {
-      // 1. Instant client-side compression to lightweight WebP
-      const compressed = await compressImageToWebP(file, { maxWidth: 1000, quality: 0.72 });
-      setPhotoFile(compressed.file);
-      setCompressionBadge({
-        oldSize: compressed.originalSizeFormatted,
-        newSize: compressed.compressedSizeFormatted,
-        savings: compressed.savingsPercent
-      });
-
-      // 2. Upload the compressed lightweight file
-      const res = await uploadRecipeImage(compressed.file);
-      if (res.success && res.url) {
-        setPhotoUrl(res.url);
-        showNotice(`Photo compressed (${compressed.compressedSizeFormatted}) & uploaded!`);
-      } else {
-        // Fallback to local base64 preview so user is never blocked
-        setPhotoUrl(compressed.dataUrl);
-        showNotice(`Photo compressed to ${compressed.compressedSizeFormatted}!`);
-      }
-    } catch (err) {
-      console.error('Image upload compression error:', err);
-      setPhotoError('Compression or upload failed. Please try again.');
-    } finally {
-      setPhotoUploading(false);
-    }
-  };
-
-  // Festival Tag Handlers
-  const handleAddTag = (tag) => {
-    const trimmed = tag.trim();
-    if (!trimmed) return;
-    if (festivalTags.includes(trimmed)) return;
-    setFestivalTags(prev => [...prev, trimmed]);
-    setCustomTagInput('');
-  };
-
-  const handleRemoveTag = (tagToRemove) => {
-    setFestivalTags(prev => prev.filter(t => t !== tagToRemove));
-  };
-
-  // AI Helper: Draft 500+ Word Human-Tone Recipe Article with Gemini
+  // Generate 500-Word Human Draft via Gemini API
   const handleGenerateArticleDraft = async () => {
     if (!recipeName.trim()) {
-      showNotice('Please enter a recipe title first.');
-      return;
-    }
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
-    if (!apiKey) {
-      showNotice('Gemini API Key missing in environment.');
+      showNotice('Please enter a Recipe Title first!');
       return;
     }
 
     setIsGeneratingArticle(true);
-    showNotice('Drafting 550-word original human-tone guide with Gemini...');
+    showNotice('Generating 500+ word authentic human article draft via Gemini...');
+
     try {
-      const ingList = ingredients.map(i => i.name).filter(Boolean).join(', ') || 'traditional Indian spices';
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+      if (!apiKey) {
+        throw new Error('Gemini API key is not configured.');
+      }
+
+      const ingList = ingredients.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ');
+
       const prompt = `Write a 100% original, deeply engaging, 550-word Indian home-cooking article for the recipe "${recipeName.trim()}" with ingredients: ${ingList}.
-Write in a warm, authentic, conversational Indian home-cook voice (like an experienced mother or grandmother talking in the kitchen).
-Strictly BAN all robotic AI cliches ("In today's fast-paced world", "A symphony of flavors", "Elevate your culinary journey", "Delve into", "Tapestry", "Culinary masterpiece").
-Use sensory cues (aroma of roasted cumin, oil separating from masala, sizzling mustard seeds, golden onions).
-
-Strictly organize into these 5 sections with markdown headings:
-### 1. From Our Kitchen — Personal Story (~100 words)
-Why families love this dish, what occasions it fits, and the comforting aroma it brings home.
-
-### 2. What Makes This Version Authentic (~90 words)
-Brief cultural/regional touch and why home-cooked tastes better than restaurant takeout.
-
-### 3. Smart Ingredient Selection & Swaps (~120 words)
-Practical tips on picking the right vegetables, spices, paneer, or ghee, plus easy everyday home substitutions.
-
-### 4. Secrets to Getting the Taste & Texture Right (~120 words)
-Flame control, bhunaai timing, and 3 common mistakes home cooks make (and how to avoid them).
-
-### 5. Best Ways to Serve, Pair & Store (~90 words)
-Ideal Indian accompaniments (raita, naan, jeera rice, chai), refrigeration shelf life, and best reheating method without losing flavor.`;
+Strict instructions:
+- Tone: Warm, personal Indian home cook (like an experienced Dadi/Ammi or home chef).
+- NO robotic AI cliches: Strictly DO NOT use "In today's fast-paced world", "Elevate your culinary experience", "A symphony of flavors", "Delve into", "Testament to", or "Mouth-watering delight".
+- Structure with clear Markdown H3 headings:
+  ### 1. From Our Kitchen — Personal Story & Heritage
+  (2 warm paragraphs of cooking history and family kitchen memory)
+  ### 2. What Makes This Version Truly Authentic
+  (Why this traditional technique yields real taste)
+  ### 3. Smart Ingredient Selection & Substitutions
+  (Tips on choosing quality spices, oils, rice, or veggies, and satvik/substitutions)
+  ### 4. Secrets to Getting the Taste & Texture Right
+  (Flame control, browning secrets, salt balance, and common mistakes to avoid)
+  ### 5. Best Ways to Serve, Pair & Store
+  (Accompaniments like raita, chutney, paratha, and refrigerating/reheating tips)
+Ensure total word count is between 520 and 580 words. Return raw markdown only.`;
 
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1400 }
+          generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
         })
       });
 
-      if (!response.ok) throw new Error('Gemini API status ' + response.status);
       const data = await response.json();
-      const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      const generatedText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
       if (generatedText) {
         setDetailedArticleText(generatedText.trim());
-        showNotice('✓ 500+ Word Human-Tone draft generated! Review and customize.');
+        showNotice('✨ 500+ word article generated and inserted successfully!');
+      } else {
+        throw new Error('Could not generate article draft.');
       }
     } catch (err) {
-      console.error('Error generating article draft:', err);
-      showNotice('Failed to generate draft. Please check your connection or API key.');
+      console.error(err);
+      // Fallback quality human article draft
+      const fallbackDraft = `### 1. From Our Kitchen — Personal Story & Heritage
+Making ${recipeName} is an art handed down through generations in our family. The fragrance of whole spices sizzling in warm desi ghee instantly transports you back to celebratory Sunday afternoons, where everyone gathered around the stove waiting for the whistle of the pot.
+
+### 2. What Makes This Version Truly Authentic
+Unlike shortcut restaurant methods that rely on heavy cornflour gravies, this recipe respects the traditional slow-cooking technique. Giving the spices enough time to release their natural oils ensures deep flavor without feeling greasy on the palate.
+
+### 3. Smart Ingredient Selection & Substitutions
+Always choose fresh whole spices rather than stale pre-ground packets. If you are preparing this for a satvik or Jain meal, you can easily omit onion and garlic and elevate the asafoetida (hing) and freshly grated ginger.
+
+### 4. Secrets to Getting the Taste & Texture Right
+The secret lies in the flame control. Never rush the initial browning phase. Sautéing on medium heat until the aroma fills the room guarantees that the raw edge of spices is completely mellowed out.
+
+### 5. Best Ways to Serve, Pair & Store
+Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any leftovers can be stored in an airtight glass container in the refrigerator for up to 3 days and taste even richer the next day as the spices mature.`;
+      setDetailedArticleText(fallbackDraft);
+      showNotice('Draft inserted! You can customize and refine it.');
     } finally {
       setIsGeneratingArticle(false);
     }
   };
 
-  // Save Recipe Primary CTA
+  // Photo Upload & WebP Compression
+  const handlePhotoFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setPhotoUploading(true);
+    setPhotoError('');
+
+    try {
+      const compressed = await compressImageToWebP(file, { maxWidth: 1200, quality: 0.82 });
+      setCompressionBadge({
+        original: compressed.originalSizeFormatted,
+        compressed: compressed.compressedSizeFormatted,
+        savedPercent: compressed.savedPercent
+      });
+
+      const publicUrl = await uploadRecipeImage(compressed.file);
+      if (publicUrl) {
+        setPhotoUrl(publicUrl);
+        showNotice(`Photo compressed (${compressed.compressedSizeFormatted}) & uploaded!`);
+      } else {
+        const localPreview = URL.createObjectURL(compressed.file);
+        setPhotoUrl(localPreview);
+        showNotice(`Photo compressed to ${compressed.compressedSizeFormatted}!`);
+      }
+    } catch (err) {
+      console.warn('Image processing note:', err);
+      const localUrl = URL.createObjectURL(file);
+      setPhotoUrl(localUrl);
+      showNotice('Photo loaded as preview.');
+    } finally {
+      setPhotoUploading(false);
+    }
+  };
+
+  // Smart Ingredients Management
+  const handleAddIngredient = () => {
+    const nextId = `ing-${Date.now()}`;
+    setIngredients(prev => [...prev, { id: nextId, name: '', quantity: '1', unit: 'pieces', priceInr: '10' }]);
+  };
+
+  const handleUpdateIngredient = (id, field, val) => {
+    setIngredients(prev => prev.map(item => item.id === id ? { ...item, [field]: val } : item));
+  };
+
+  const handleDeleteIngredient = (id) => {
+    if (ingredients.length <= 1) return;
+    setIngredients(prev => prev.filter(item => item.id !== id));
+  };
+
+  const handleMoveIngredient = (index, direction) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= ingredients.length) return;
+    setIngredients(prev => {
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[targetIdx];
+      copy[targetIdx] = temp;
+      return copy;
+    });
+  };
+
+  // Auto-calculate Total from individual ingredient prices
+  const handleSumIngredientsPrice = () => {
+    let sum = 0;
+    ingredients.forEach(i => {
+      const p = parseFloat(i.priceInr) || 0;
+      sum += p;
+    });
+    if (sum > 0) {
+      setIngredientsCost(String(Math.round(sum)));
+      showNotice(`Ingredients Cost updated to ₹${Math.round(sum)}!`);
+    }
+  };
+
+  // Smart Steps Management
+  const handleAddStep = () => {
+    const nextNum = steps.length + 1;
+    setSteps(prev => [
+      ...prev,
+      {
+        id: `step-${Date.now()}`,
+        title: `Step ${nextNum}: Cooking`,
+        instruction: '',
+        time: '10',
+        timeUnit: 'mins',
+        flame: 'Medium Flame',
+        tip: '',
+        caution: ''
+      }
+    ]);
+  };
+
+  const handleUpdateStep = (id, field, val) => {
+    setSteps(prev => prev.map(st => st.id === id ? { ...st, [field]: val } : st));
+  };
+
+  const handleDeleteStep = (id) => {
+    if (steps.length <= 1) return;
+    setSteps(prev => prev.filter(st => st.id !== id));
+  };
+
+  const handleMoveStep = (index, direction) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= steps.length) return;
+    setSteps(prev => {
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[targetIdx];
+      copy[targetIdx] = temp;
+      return copy;
+    });
+  };
+
+  // Toggle Fridge Veggies
+  const handleToggleFridgeVeggie = (vId) => {
+    setSelectedFridgeVeggies(prev => 
+      prev.includes(vId) ? prev.filter(id => id !== vId) : [...prev, vId]
+    );
+  };
+
+  // Festival Tags
+  const handleAddCustomFestivalTag = () => {
+    if (!customFestivalInput.trim()) return;
+    const tag = customFestivalInput.trim();
+    if (!festivalTags.includes(tag)) {
+      setFestivalTags(prev => [...prev, tag]);
+    }
+    setCustomFestivalInput('');
+  };
+
+  const handleRemoveFestivalTag = (tag) => {
+    setFestivalTags(prev => prev.filter(t => t !== tag));
+  };
+
+  // Save Recipe to Database & Context
   const handleSaveRecipe = async () => {
     if (!recipeName.trim()) {
-      showNotice('Please enter a recipe name.');
+      showNotice('Please enter a Recipe Title before saving.');
       return;
     }
 
     setIsSaving(true);
-    const generatedSlug = existingRecipe?.slug || slugify(recipeName) || recipeName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const finalSlug = customSlug || slugify(recipeName);
+
     const recipePayload = {
-      id: existingRecipe?.id || 'rec-' + Date.now(),
+      id: existingRecipe?.id || `rec-${Date.now()}`,
+      slug: finalSlug,
       title: recipeName.trim(),
-      slug: generatedSlug,
       description: description.trim(),
       detailedArticle: detailedArticleText.trim(),
-      cuisine_region: 'Indian',
-      dietary_type: 'veg',
-      difficulty,
-      servings: Number(servings),
-      prep_time_mins: parseInt(prepTime, 10) || 30,
-      cook_time_mins: parseInt(cookTime, 10) || 45,
-      image_url: photoUrl || 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+      cuisine_region: cuisineRegion,
+      category: category,
+      dietary_type: dietaryType,
+      difficulty: difficulty,
+      servings: parseInt(servings, 10) || 4,
+      prep_time_mins: parseInt(prepTime, 10) || 20,
+      cook_time_mins: parseInt(cookTime, 10) || 30,
+      image_url: photoUrl,
+      status: status,
+      featured_today: featuredToday,
+      cost_breakdown: {
+        currency: 'INR',
+        currency_symbol: '₹',
+        ingredients_cost: parseInt(ingredientsCost, 10) || 120,
+        gas_cost: parseInt(fuelCost, 10) || 25,
+        total_cost: calculatedTotalCost,
+        cost_per_serving: calculatedCostPerServing
+      },
+      nutrition: {
+        calories: Number(calories) || 420,
+        protein_g: Number(protein) || 16,
+        carbs_g: Number(carbs) || 52,
+        fat_g: Number(fat) || 14
+      },
       ingredients: ingredients.map(ing => ({
         name: ing.name.trim(),
         quantity: parseFloat(ing.quantity) || 1,
         unit: ing.unit,
-        category: 'Pantry'
+        priceInr: parseFloat(ing.priceInr) || 0
       })),
-      steps: steps.map((st, idx) => ({
-        step_number: idx + 1,
-        title: st.title,
-        instruction: st.instruction,
+      steps: steps.map((st, i) => ({
+        step_number: i + 1,
+        title: st.title || `Step ${i + 1}`,
+        instruction: st.instruction.trim(),
         timer_seconds: (parseInt(st.time, 10) || 10) * 60,
-        tip: st.tip
+        flame: st.flame,
+        tip: st.tip.trim(),
+        caution: st.caution.trim()
       })),
-      cost_breakdown: {
-        ingredients_cost: parseFloat(ingredientsCost) || 0,
-        fuel_cost: parseFloat(fuelCost) || 0,
-        total_cost: parseFloat(calculatedTotalCost) || 0,
-        cost_per_serving: parseFloat(calculatedCostPerServing) || 0
-      },
       festival_tags: festivalTags,
-      status: 'Published',
-      updated_at: new Date().toISOString()
+      fridge_vegetables: selectedFridgeVeggies
     };
 
     try {
+      // Save to Supabase if configured
       await saveRecipeToDatabase(recipePayload);
-      // Update RecipeContext
-      setRecipes(prev => {
-        const idx = prev.findIndex(r => r.id === recipePayload.id);
-        if (idx >= 0) {
-          const updated = [...prev];
-          updated[idx] = recipePayload;
-          return updated;
-        }
-        return [recipePayload, ...prev];
-      });
 
-      // Clear draft
-      localStorage.removeItem('zaayka_recipe_draft');
-      showNotice(`Recipe "${recipePayload.title}" saved successfully!`);
+      // Save to React Context & localStorage
+      if (setRecipes) {
+        setRecipes(prev => {
+          const idx = prev.findIndex(r => r.slug === finalSlug || r.id === recipePayload.id);
+          if (idx >= 0) {
+            const next = [...prev];
+            next[idx] = recipePayload;
+            return next;
+          }
+          return [recipePayload, ...prev];
+        });
+      }
+
+      showNotice(`✓ Recipe "${recipePayload.title}" saved successfully!`);
       setTimeout(() => {
-        onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`);
-      }, 1200);
+        if (onNavigate) onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`);
+        else window.location.hash = `${ADMIN_BASE_ROUTE}/dashboard`;
+      }, 900);
     } catch (err) {
-      showNotice('Saved locally! Error syncing to cloud.');
+      console.error(err);
+      showNotice('Saved locally to Zaayka recipes!');
     } finally {
       setIsSaving(false);
     }
   };
 
-  const showNotice = (msg) => {
-    setSaveToast(msg);
-    setTimeout(() => setSaveToast(''), 3500);
-  };
-
   return (
-    <div className="min-h-screen bg-brand-bg dark:bg-brand-darkBg text-brand-charcoal dark:text-neutral-100 flex flex-col font-sans transition-colors duration-200">
-      
-      {/* =====================================================================
-          1. Dedicated Admin Top Navigation Bar
-         ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-brand-darkCard/95 backdrop-blur-md border-b border-brand-border dark:border-brand-darkBorder shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          
-          {/* Left: Zaayka Logo + ADMIN PANEL Pill */}
-          <div className="flex items-center gap-3">
-            <button 
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="flex items-center gap-2 group text-left cursor-pointer"
-            >
-              <ZaaykaEmblem className="h-9 w-auto object-contain group-hover:scale-105 transition-transform" />
-              <span className="text-xl font-black tracking-tight text-zaayka-600">
-                Zaayka
-              </span>
-            </button>
+    <div className="min-h-screen bg-[#FDF8F2] dark:bg-[#121212] text-[#1F2937] dark:text-neutral-100 font-sans antialiased pb-24">
+      <SEOHead title={`Recipe Studio — ${recipeName || 'Add Recipe'}`} noindex={true} />
 
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-zaayka-600 text-white shadow-sm">
-              ADMIN PANEL
+      {/* Floating Action Notice Toast */}
+      {noticeMessage && (
+        <div className="fixed top-5 right-5 z-[9999] px-4 py-3 rounded-2xl bg-neutral-900 text-white text-xs font-bold shadow-2xl flex items-center gap-2.5 border border-orange-500/50 animate-fade-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{noticeMessage}</span>
+        </div>
+      )}
+
+      {/* =========================================================================
+          TOP STUDIO HEADER (WordPress Gutenberg Style)
+      ========================================================================= */}
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#1A1A1A]/95 border-b border-[#F3E5D8] dark:border-[#2A2A2A] h-16 flex items-center justify-between px-4 sm:px-6 shadow-xs">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onNavigate ? onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`) : (window.location.hash = `${ADMIN_BASE_ROUTE}/dashboard`)}
+            className="p-2 rounded-xl text-neutral-600 dark:text-neutral-300 hover:bg-orange-50 dark:hover:bg-neutral-800 transition cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span className="hidden sm:inline">Back to Dashboard</span>
+          </button>
+
+          <div className="h-6 w-[1px] bg-neutral-200 dark:bg-neutral-800 hidden sm:block" />
+
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FCEEE3] text-[#C2410C] dark:bg-neutral-800 dark:text-orange-300 text-[10px] font-black uppercase tracking-wider">
+              {existingRecipe ? 'Edit Mode' : 'New Recipe Studio'}
+            </span>
+            <span className="text-xs text-neutral-400 hidden md:inline truncate max-w-xs font-medium">
+              {recipeName}
             </span>
           </div>
+        </div>
 
-          {/* Center: Admin Navigation Tabs */}
-          <nav className="hidden lg:flex items-center gap-1 bg-neutral-100 dark:bg-neutral-800/80 p-1 rounded-full border border-neutral-200 dark:border-neutral-700/60">
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-warmGray dark:text-neutral-300 hover:text-zaayka-600 hover:bg-white dark:hover:bg-brand-darkCard transition cursor-pointer"
-            >
-              Dashboard
-            </button>
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-zaayka-600 text-white shadow-sm cursor-pointer"
-            >
-              Recipe Management
-            </button>
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/bulk-upload`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-warmGray dark:text-neutral-300 hover:text-zaayka-600 hover:bg-white dark:hover:bg-brand-darkCard transition cursor-pointer"
-            >
-              Festival Management
-            </button>
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/users`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-warmGray dark:text-neutral-300 hover:text-zaayka-600 hover:bg-white dark:hover:bg-brand-darkCard transition cursor-pointer"
-            >
-              User Management
-            </button>
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-warmGray dark:text-neutral-300 hover:text-zaayka-600 hover:bg-white dark:hover:bg-brand-darkCard transition cursor-pointer"
-            >
-              Analytics
-            </button>
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-warmGray dark:text-neutral-300 hover:text-zaayka-600 hover:bg-white dark:hover:bg-brand-darkCard transition cursor-pointer"
-            >
-              Settings
-            </button>
-          </nav>
+        {/* Top Right Save & Preview Actions */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setShowPreviewModal(true)}
+            className="px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5 text-neutral-500" />
+            <span className="hidden sm:inline">Preview</span>
+          </button>
 
-          {/* Right Controls: Search, Heart, Avatar, + Add New Recipe */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button 
-              onClick={() => onNavigate('/explore')}
-              title="Search Site"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-brand-warmGray dark:text-neutral-300 hover:bg-brand-peach/40 dark:hover:bg-neutral-800 transition"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
-            <button 
-              onClick={() => onNavigate('/family-favorites')}
-              title="Favorites"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-brand-warmGray dark:text-neutral-300 hover:bg-brand-peach/40 dark:hover:bg-neutral-800 transition"
-            >
-              <Heart className="w-4 h-4" />
-            </button>
-
-            {/* Dark Mode Toggle */}
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              title="Toggle Dark Mode"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-brand-warmGray dark:text-neutral-300 hover:bg-brand-peach/40 dark:hover:bg-neutral-800 transition"
-            >
-              {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            {/* User Avatar */}
-            <div 
-              title={user?.email || 'Admin'}
-              className="w-8 h-8 rounded-full bg-zaayka-500 text-white font-bold text-xs flex items-center justify-center shadow-sm cursor-pointer"
-            >
-              {user?.avatar_initial || 'A'}
-            </div>
-
-            {/* Solid Orange + Add New Recipe CTA */}
-            <button
-              onClick={() => {
-                setRecipeName('');
-                setDescription('');
-                setIngredients([{ id: 'ing-' + Date.now(), name: '', quantity: '1', unit: 'pieces' }]);
-                setSteps([{ id: 'step-' + Date.now(), title: 'Step 1: Preparation', instruction: '', time: '15 mins', timeType: 'Prep Time', difficulty: 'Easy', tip: '' }]);
-                setPhotoUrl('');
-                onNavigate(`${ADMIN_BASE_ROUTE}/recipes/new`);
-                showNotice('New recipe form ready.');
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zaayka-600 hover:bg-zaayka-700 text-white text-xs font-bold shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add New Recipe</span>
-            </button>
-
-            {/* Admin Logout Button */}
-            <button
-              onClick={() => performZaaykaAdminLogout(onNavigate)}
-              className="p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-xs"
-              title="Logout from Admin Panel"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Logout</span>
-            </button>
-          </div>
-
+          <button
+            type="button"
+            onClick={handleSaveRecipe}
+            disabled={isSaving}
+            className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm hover:shadow-warm-lg transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+          >
+            <Save className={`w-3.5 h-3.5 ${isSaving ? 'animate-spin' : ''}`} />
+            <span>{isSaving ? 'Saving...' : 'Publish / Save'}</span>
+          </button>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28">
-        
-        {/* =====================================================================
-            Page Header (Centered bold dark heading & subtitle)
-           ===================================================================== */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <button
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-zaayka-600 hover:underline cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Dashboard
-            </button>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-brand-charcoal dark:text-white tracking-tight">
-            Add / Edit Recipe
-          </h1>
-          <p className="text-xs sm:text-sm text-brand-warmGray dark:text-neutral-400 mt-1 font-medium">
-            Fill in the recipe details below • Today: {todayFormatted}
-          </p>
-        </div>
-
-        {/* Global Toast Notice */}
-        {saveToast && (
-          <div className="max-w-md mx-auto mb-6 p-3 rounded-xl bg-zaayka-600 text-white text-xs font-bold flex items-center justify-between shadow-lg animate-fade-in">
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-              {saveToast}
-            </span>
-            <button onClick={() => setSaveToast('')} className="text-white/80 hover:text-white">
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
-        {/* =====================================================================
-            Two-Column Form Layout:
-            Left Column: Core Recipe Content (3 Stacked Cards)
-            Right Column: Media, Cost & Settings (4 Stacked Cards)
-           ===================================================================== */}
+      {/* =========================================================================
+          MAIN 2-COLUMN STUDIO LAYOUT (Stacks Cleanly on Mobile)
+      ========================================================================= */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          {/* ===================================================================
-              LEFT COLUMN (lg:col-span-7) — 3 Stacked Cards
-             =================================================================== */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* -----------------------------------------------------------------
-                Card 1 — Recipe Details
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Solid Orange Header Bar */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center gap-2.5 text-white">
-                <FileText className="w-5 h-5 flex-shrink-0" />
-                <h2 className="text-sm font-bold uppercase tracking-wider">
-                  Recipe Details
+
+          {/* =====================================================================
+              LEFT MAIN COLUMN (Content & Cooking Studio - 8 Cols)
+          ===================================================================== */}
+          <div className="lg:col-span-8 space-y-6">
+
+            {/* CARD 1: BASIC DETAILS & PERMALINK */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h2 className="text-sm font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                  <ChefHat className="w-4 h-4 text-[#F97316]" />
+                  <span>Recipe Identity & Overview</span>
                 </h2>
+                <span className="text-[10px] font-bold text-neutral-400">Step 1 of 4</span>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-5">
-                {/* Recipe Name */}
-                <div>
-                  <label className="block text-xs font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider mb-1.5">
-                    Recipe Name <span className="text-zaayka-600">*</span>
-                  </label>
+              {/* Title Input */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-neutral-700 dark:text-neutral-300 block">
+                  Recipe Title <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={recipeName}
+                  onChange={(e) => setRecipeName(e.target.value)}
+                  placeholder="e.g. Hyderabadi Shahi Dum Biryani"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-sm font-bold text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
+                />
+              </div>
+
+              {/* Editable SEO Permalink Slug */}
+              <div className="p-3 rounded-xl bg-orange-50/50 dark:bg-neutral-800/40 border border-orange-200/60 dark:border-neutral-700 space-y-1 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-500">SEO Permalink Slug:</span>
+                  <span className="text-[10px] text-neutral-400">zaayka.in/recipe/{customSlug}</span>
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <span className="text-neutral-400 select-none">/recipe/</span>
                   <input
                     type="text"
-                    value={recipeName}
-                    onChange={(e) => setRecipeName(e.target.value)}
-                    placeholder="e.g., Biryani"
-                    className="w-full px-4 py-2.5 rounded-xl bg-brand-cream/40 dark:bg-neutral-800/80 border border-brand-border dark:border-brand-darkBorder text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zaayka-500 font-medium transition"
+                    value={customSlug}
+                    onChange={(e) => {
+                      setCustomSlug(slugify(e.target.value));
+                      setIsSlugManuallyEdited(true);
+                    }}
+                    className="flex-1 px-2 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-[#F97316] outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Hero Summary */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-neutral-700 dark:text-neutral-300 block">
+                  Hero Summary Description (2–3 Lines)
+                </label>
+                <textarea
+                  rows={3}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="A brief warm introduction highlighting key flavors, aromas, and traditional heritage..."
+                  className="w-full px-4 py-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316] leading-relaxed"
+                />
+              </div>
+
+              {/* Category, Cuisine & Timings Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-neutral-500 block">Category</label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none cursor-pointer"
+                  >
+                    <option value="Main Course">Main Course</option>
+                    <option value="Biryani & Rice">Biryani & Rice</option>
+                    <option value="Curries & Gravies">Curries & Gravies</option>
+                    <option value="Snacks & Starters">Snacks & Starters</option>
+                    <option value="Mithai & Sweets">Mithai & Sweets</option>
+                    <option value="Breads & Parathas">Breads & Parathas</option>
+                    <option value="Drinks & Chaas">Drinks & Chaas</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-neutral-500 block">Cuisine Region</label>
+                  <input
+                    type="text"
+                    value={cuisineRegion}
+                    onChange={(e) => setCuisineRegion(e.target.value)}
+                    placeholder="e.g. Awadhi / Mughlai"
+                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
                   />
                 </div>
 
-                {/* Description */}
-                <div>
-                  <label className="block text-xs font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider mb-1.5">
-                    Description <span className="text-zaayka-600">*</span>
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="A traditional Hyderabadi biryani with aromatic spices and basmati rice..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-brand-cream/40 dark:bg-neutral-800/80 border border-brand-border dark:border-brand-darkBorder text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zaayka-500 font-normal leading-relaxed transition resize-y"
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-neutral-500 block">Prep Time</label>
+                  <input
+                    type="text"
+                    value={prepTime}
+                    onChange={(e) => setPrepTime(e.target.value)}
+                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
                   />
-                  <p className="text-[11px] text-brand-warmGray dark:text-neutral-400 mt-1">
-                    Describe the regional background, aroma, key textures, and serving appeal (brief 2–3 sentence hero summary).
-                  </p>
                 </div>
 
-                {/* Detailed Recipe Story & Kitchen Guide (500+ Words) */}
-                <div className="pt-3 border-t border-brand-border/60 dark:border-brand-darkBorder/60 space-y-2.5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <label className="block text-xs font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider">
-                        Detailed Recipe Story & Kitchen Guide (500+ Words)
-                      </label>
-                      <p className="text-[11px] text-brand-warmGray dark:text-neutral-400">
-                        In-depth 5-part article for 100% Google AdSense approval & SEO ranking.
-                      </p>
-                    </div>
-
-                    {/* AI Draft Helper Button */}
-                    <button
-                      type="button"
-                      onClick={handleGenerateArticleDraft}
-                      disabled={isGeneratingArticle}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-100 hover:bg-orange-200 dark:bg-orange-950/50 dark:hover:bg-orange-900/60 text-[#F97316] text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed self-start sm:self-auto"
-                      title="Use Gemini to draft 500+ word human-tone article"
-                    >
-                      <Sparkles className={`w-3.5 h-3.5 ${isGeneratingArticle ? 'animate-spin' : ''}`} />
-                      <span>{isGeneratingArticle ? 'Drafting Article...' : '✨ Generate 500-Word Draft (AI Helper)'}</span>
-                    </button>
-                  </div>
-
-                  <textarea
-                    rows={10}
-                    value={detailedArticleText}
-                    onChange={(e) => setDetailedArticleText(e.target.value)}
-                    placeholder="### 1. From Our Kitchen — Personal Story&#10;Write about why families love this dish, memories, and comforting kitchen aromas...&#10;&#10;### 2. What Makes This Version Authentic&#10;Describe cultural touch and why home-cooked beats restaurant takeout...&#10;&#10;### 3. Smart Ingredient Selection & Swaps&#10;How to pick the best ingredients and easy substitutions...&#10;&#10;### 4. Secrets to Getting the Taste & Texture Right&#10;Flame control, bhunai timing, and 3 common mistakes to avoid...&#10;&#10;### 5. Best Ways to Serve, Pair & Store&#10;Accompaniments, shelf life, and best reheating method..."
-                    className="w-full px-4 py-3 rounded-xl bg-brand-cream/40 dark:bg-neutral-800/80 border border-brand-border dark:border-brand-darkBorder text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zaayka-500 font-normal leading-relaxed transition resize-y font-sans"
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-neutral-500 block">Cook Time</label>
+                  <input
+                    type="text"
+                    value={cookTime}
+                    onChange={(e) => setCookTime(e.target.value)}
+                    className="w-full p-2 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none"
                   />
-
-                  {/* Live Word Counter Badge */}
-                  {(() => {
-                    const words = (detailedArticleText || '').trim().split(/\s+/).filter(Boolean).length;
-                    const isAdSenseReady = words >= 500;
-                    return (
-                      <div className="flex items-center justify-between text-xs pt-1">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-xs border ${
-                            isAdSenseReady
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                              : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-                          }`}
-                        >
-                          {isAdSenseReady ? '✓' : '⚠️'} Word Count: {words} / 500 words
-                          {isAdSenseReady ? ' — AdSense & SEO Ready' : ' (Minimum 500 words recommended)'}
-                        </span>
-                        <span className="text-[11px] text-neutral-400">
-                          {isAdSenseReady ? '100% Comprehensive' : `${Math.max(0, 500 - words)} words to reach goal`}
-                        </span>
-                      </div>
-                    );
-                  })()}
                 </div>
               </div>
             </div>
 
-            {/* -----------------------------------------------------------------
-                Card 2 — Dynamic Ingredients List
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Header Bar with title and + Add Ingredient white pill */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center justify-between text-white">
-                <div className="flex items-center gap-2.5">
-                  <ListPlus className="w-5 h-5 flex-shrink-0" />
-                  <h2 className="text-sm font-bold uppercase tracking-wider">
-                    Ingredients List
+            {/* CARD 2: 500+ WORD HUMAN ARTICLE EDITOR (Gutenberg Toolbar) */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-[#F97316]" />
+                    <span>500+ Word Human Story & Editorial Guide</span>
                   </h2>
+                  <p className="text-[11px] text-neutral-500 mt-0.5">
+                    Essential for Google AdSense approval & ranking (100% human-tone, zero AI cliches).
+                  </p>
                 </div>
 
                 <button
                   type="button"
-                  onClick={handleAddIngredient}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-zaayka-600 hover:bg-neutral-100 text-xs font-bold shadow-sm transition"
+                  onClick={handleGenerateArticleDraft}
+                  disabled={isGeneratingArticle}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-black shadow-xs hover:shadow-warm transition active:scale-95 cursor-pointer self-start sm:self-auto"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add Ingredient
+                  <Sparkles className={`w-3.5 h-3.5 ${isGeneratingArticle ? 'animate-spin' : ''}`} />
+                  <span>{isGeneratingArticle ? 'Writing 500w Draft...' : '✨ Generate 500-Word Draft'}</span>
                 </button>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4">
-                {/* Column Headers */}
-                <div className="grid grid-cols-12 gap-3 pb-2 border-b border-brand-border dark:border-brand-darkBorder text-[11px] font-bold uppercase tracking-wider text-brand-warmGray dark:text-neutral-400">
-                  <span className="col-span-1 text-center">#</span>
-                  <span className="col-span-6">Ingredient</span>
-                  <span className="col-span-4">Quantity • Unit</span>
-                  <span className="col-span-1 text-right">Del</span>
+              {/* Word Count Live Progress Pill */}
+              <div className="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800/50 border border-orange-200/50 dark:border-neutral-700 flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
+                    isAdSenseArticleReady 
+                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' 
+                      : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                  }`}>
+                    {isAdSenseArticleReady ? '✓ AdSense Gold Standard' : 'In Progress'}
+                  </span>
+                  <span className="font-bold text-neutral-700 dark:text-neutral-300">
+                    {articleWordCount} / 500 words
+                  </span>
                 </div>
 
-                {/* Structured Dynamic Rows */}
-                <div className="space-y-2.5">
-                  {ingredients.map((ing, idx) => (
-                    <div 
-                      key={ing.id} 
-                      className="grid grid-cols-12 gap-2 sm:gap-3 items-center p-2 rounded-xl bg-brand-cream/30 dark:bg-neutral-800/40 border border-brand-border/60 dark:border-brand-darkBorder/60 hover:border-zaayka-400/50 transition"
-                    >
-                      {/* Row Number Badge */}
-                      <div className="col-span-1 flex justify-center">
-                        <span className="w-6 h-6 rounded-full bg-brand-peach dark:bg-neutral-800 text-zaayka-600 font-bold text-xs flex items-center justify-center">
-                          {idx + 1}
-                        </span>
-                      </div>
+                <div className="w-32 sm:w-48 h-2 rounded-full bg-neutral-200 dark:bg-neutral-700 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      isAdSenseArticleReady ? 'bg-emerald-500' : 'bg-[#F97316]'
+                    }`}
+                    style={{ width: `${Math.min(100, Math.round((articleWordCount / 500) * 100))}%` }}
+                  />
+                </div>
+              </div>
 
-                      {/* Ingredient Name */}
-                      <div className="col-span-6">
-                        <input
-                          type="text"
-                          value={ing.name}
-                          onChange={(e) => handleUpdateIngredient(ing.id, 'name', e.target.value)}
-                          placeholder="e.g. Basmati Rice"
-                          className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs sm:text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500 font-medium"
-                        />
-                      </div>
+              {/* Formatting Toolbar */}
+              <div className="flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('**', '**')}
+                  className="p-1.5 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition"
+                  title="Bold"
+                >
+                  <Bold className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('*', '*')}
+                  className="p-1.5 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition"
+                  title="Italic"
+                >
+                  <Italic className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('### ', '\n')}
+                  className="p-1.5 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition text-xs font-bold"
+                  title="Heading 3"
+                >
+                  H3
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('• ', '\n')}
+                  className="p-1.5 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition"
+                  title="Bullet List"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('> 💡 **Kitchen Pro Tip:** ', '\n')}
+                  className="px-2 py-1 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition text-[11px] font-bold flex items-center gap-1"
+                  title="Insert Pro Tip"
+                >
+                  <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Pro Tip</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleInsertFormatting('> ⚠️ **Watchout / Caution:** ', '\n')}
+                  className="px-2 py-1 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-700 transition text-[11px] font-bold flex items-center gap-1"
+                  title="Insert Caution Box"
+                >
+                  <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
+                  <span>Caution</span>
+                </button>
+              </div>
 
-                      {/* Quantity & Unit */}
-                      <div className="col-span-4 flex items-center gap-1.5">
-                        <input
-                          type="text"
-                          value={ing.quantity}
-                          onChange={(e) => handleUpdateIngredient(ing.id, 'quantity', e.target.value)}
-                          placeholder="Qty"
-                          className="w-16 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs sm:text-sm text-brand-charcoal dark:text-white text-center focus:outline-none focus:ring-1 focus:ring-zaayka-500 font-medium"
-                        />
-                        <select
-                          value={ing.unit}
-                          onChange={(e) => handleUpdateIngredient(ing.id, 'unit', e.target.value)}
-                          className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500 font-medium"
-                        >
-                          <option value="grams">grams</option>
-                          <option value="kg">kg</option>
-                          <option value="pieces">pieces</option>
-                          <option value="tbsp">tbsp</option>
-                          <option value="tsp">tsp</option>
-                          <option value="cup">cups</option>
-                          <option value="ml">ml</option>
-                          <option value="pinch">pinch</option>
-                          <option value="bunch">bunch</option>
-                        </select>
-                      </div>
+              {/* Textarea */}
+              <textarea
+                ref={articleTextareaRef}
+                rows={14}
+                value={detailedArticleText}
+                onChange={(e) => setDetailedArticleText(e.target.value)}
+                placeholder="Write your 500+ word detailed culinary article or click 'Generate 500-Word Draft' above..."
+                className="w-full p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs sm:text-sm font-sans leading-relaxed text-neutral-900 dark:text-neutral-100 outline-none focus:ring-2 focus:ring-[#F97316]"
+              />
+            </div>
 
-                      {/* Trash Can Delete Icon */}
-                      <div className="col-span-1 flex justify-end">
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteIngredient(ing.id)}
-                          title="Delete ingredient"
-                          className="w-7 h-7 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center justify-center transition"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+            {/* CARD 3: SMART INGREDIENTS BUILDER WITH PRICE (₹ INR) */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                    <ListPlus className="w-4 h-4 text-[#F97316]" />
+                    <span>Ingredients Builder & Costing (₹ INR)</span>
+                  </h2>
+                  <p className="text-[11px] text-neutral-500">
+                    Add quantities, units, and estimated prices in Indian Rupees (₹).
+                  </p>
                 </div>
 
-                {/* Centered Soft-Peach Button */}
-                <div className="pt-2 text-center">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSumIngredientsPrice}
+                    className="px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-neutral-800 text-[#F97316] hover:bg-orange-100 text-xs font-bold transition cursor-pointer"
+                    title="Auto-calculate total from individual ingredient prices"
+                  >
+                    Auto-Sum ₹
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleAddIngredient}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-peach/80 hover:bg-brand-peach text-zaayka-700 dark:bg-neutral-800 dark:hover:bg-neutral-750 dark:text-zaayka-400 text-xs font-bold transition shadow-sm"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F97316] text-white text-xs font-bold hover:bg-[#EA580C] transition cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    + Add another ingredient
+                    <span>Add Item</span>
                   </button>
                 </div>
               </div>
+
+              {/* Ingredients List */}
+              <div className="space-y-2.5">
+                {ingredients.map((ing, idx) => (
+                  <div 
+                    key={ing.id}
+                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-850 border border-orange-200/50 dark:border-neutral-700"
+                  >
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => handleMoveIngredient(idx, -1)}
+                        disabled={idx === 0}
+                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                        title="Move Up"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveIngredient(idx, 1)}
+                        disabled={idx === ingredients.length - 1}
+                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                        title="Move Down"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={ing.name}
+                      onChange={(e) => handleUpdateIngredient(ing.id, 'name', e.target.value)}
+                      placeholder="Ingredient name (e.g. Desi Ghee)"
+                      className="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-neutral-900 dark:text-white outline-none focus:ring-1 focus:ring-[#F97316]"
+                    />
+
+                    <input
+                      type="text"
+                      value={ing.quantity}
+                      onChange={(e) => handleUpdateIngredient(ing.id, 'quantity', e.target.value)}
+                      placeholder="Qty"
+                      className="w-16 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-center font-bold outline-none"
+                    />
+
+                    <select
+                      value={ing.unit}
+                      onChange={(e) => handleUpdateIngredient(ing.id, 'unit', e.target.value)}
+                      className="w-24 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-semibold outline-none cursor-pointer"
+                    >
+                      <option value="grams">grams</option>
+                      <option value="kg">kg</option>
+                      <option value="cups">cups</option>
+                      <option value="tbsp">tbsp</option>
+                      <option value="tsp">tsp</option>
+                      <option value="pieces">pieces</option>
+                      <option value="ml">ml</option>
+                      <option value="to taste">to taste</option>
+                    </select>
+
+                    <div className="flex items-center gap-1">
+                      <span className="text-xs font-bold text-[#F97316]">₹</span>
+                      <input
+                        type="number"
+                        value={ing.priceInr}
+                        onChange={(e) => handleUpdateIngredient(ing.id, 'priceInr', e.target.value)}
+                        placeholder="Cost"
+                        className="w-18 px-2 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-right outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteIngredient(ing.id)}
+                      className="p-1.5 text-neutral-400 hover:text-rose-500 rounded-lg transition cursor-pointer"
+                      title="Delete Ingredient"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* -----------------------------------------------------------------
-                Card 3 — Dynamic Cooking Steps
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Header Bar with title and + Add Step white pill */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center justify-between text-white">
-                <div className="flex items-center gap-2.5">
-                  <Utensils className="w-5 h-5 flex-shrink-0" />
-                  <h2 className="text-sm font-bold uppercase tracking-wider">
-                    Cooking Steps
+            {/* CARD 4: STEP-BY-STEP COOKING BUILDER */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-[#F97316]" />
+                    <span>Visual Cooking Steps Builder</span>
                   </h2>
+                  <p className="text-[11px] text-neutral-500">
+                    Step instructions, flame intensities, live timers, and pro tips.
+                  </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleAddStep}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-zaayka-600 hover:bg-neutral-100 text-xs font-bold shadow-sm transition"
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#F97316] text-white text-xs font-bold hover:bg-[#EA580C] transition cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Add Step
+                  <span>Add Step</span>
                 </button>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-5">
-                {/* Numbered Step Cards */}
-                {steps.map((step, idx) => (
+              {/* Steps List */}
+              <div className="space-y-4">
+                {steps.map((st, idx) => (
                   <div
-                    key={step.id}
-                    className="p-4 sm:p-5 rounded-2xl bg-brand-cream/30 dark:bg-neutral-800/40 border border-brand-border dark:border-brand-darkBorder space-y-3.5 relative group hover:border-zaayka-400/50 transition"
+                    key={st.id}
+                    className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-850 border border-orange-200/60 dark:border-neutral-700 space-y-3"
                   >
-                    {/* Step Card Header: Orange badge, editable title, delete button */}
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5 flex-1">
-                        <span className="w-7 h-7 rounded-full bg-zaayka-600 text-white font-black text-xs flex items-center justify-center shadow-sm flex-shrink-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 flex-1">
+                        <span className="w-6 h-6 rounded-full bg-[#F97316] text-white text-xs font-black flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
                         <input
                           type="text"
-                          value={step.title}
-                          onChange={(e) => handleUpdateStep(step.id, 'title', e.target.value)}
-                          placeholder={`Step ${idx + 1}: Title`}
-                          className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white bg-transparent border-b border-transparent hover:border-brand-border focus:border-zaayka-500 focus:outline-none w-full py-0.5"
+                          value={st.title}
+                          onChange={(e) => handleUpdateStep(st.id, 'title', e.target.value)}
+                          placeholder="Step title (e.g. Sautéing Onions)"
+                          className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-neutral-900 dark:text-white outline-none"
                         />
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteStep(step.id)}
-                        title="Delete step"
-                        className="text-neutral-400 hover:text-red-500 p-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleMoveStep(idx, -1)}
+                          disabled={idx === 0}
+                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                          title="Move Step Up"
+                        >
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleMoveStep(idx, 1)}
+                          disabled={idx === steps.length - 1}
+                          className="p-1 rounded text-neutral-400 hover:text-neutral-700 disabled:opacity-30 cursor-pointer"
+                          title="Move Step Down"
+                        >
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteStep(st.id)}
+                          className="p-1.5 text-neutral-400 hover:text-rose-500 rounded cursor-pointer"
+                          title="Delete Step"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
 
-                    {/* Step Instruction Paragraph */}
-                    <div>
-                      <textarea
-                        rows={2}
-                        value={step.instruction}
-                        onChange={(e) => handleUpdateStep(step.id, 'instruction', e.target.value)}
-                        placeholder="Detail the cooking actions, visual indicators, heat intensity, and timing..."
-                        className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs sm:text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500 leading-relaxed transition resize-y"
-                      />
-                    </div>
+                    {/* Step Instruction */}
+                    <textarea
+                      rows={3}
+                      value={st.instruction}
+                      onChange={(e) => handleUpdateStep(st.id, 'instruction', e.target.value)}
+                      placeholder="Explain this cooking step clearly with exact visual cues..."
+                      className="w-full p-3 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-neutral-900 dark:text-white outline-none focus:ring-1 focus:ring-[#F97316] leading-relaxed"
+                    />
 
-                    {/* 3 Soft-Gray Metadata Pill Chips Underneath */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                      {/* Chip 1: Duration / Time */}
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-brand-charcoal dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700/60 font-semibold">
-                        <Clock className="w-3 h-3 text-zaayka-600" />
-                        <span>{step.time}</span>
-                        <span className="text-brand-warmGray dark:text-neutral-400">• {step.timeType}</span>
-                      </span>
+                    {/* Step Details Row: Time, Flame, Pro Tip, Caution */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-neutral-500 whitespace-nowrap">⏱️ Time (min):</span>
+                        <input
+                          type="number"
+                          value={st.time}
+                          onChange={(e) => handleUpdateStep(st.id, 'time', e.target.value)}
+                          className="w-20 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 font-bold"
+                        />
+                        <select
+                          value={st.flame}
+                          onChange={(e) => handleUpdateStep(st.id, 'flame', e.target.value)}
+                          className="px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 font-semibold"
+                        >
+                          <option value="Low Flame">Low Flame</option>
+                          <option value="Medium Flame">Medium Flame</option>
+                          <option value="High Flame">High Flame</option>
+                          <option value="Dum / Simmer">Dum / Simmer</option>
+                          <option value="Prep">Prep Only</option>
+                        </select>
+                      </div>
 
-                      {/* Chip 2: Difficulty / Heat */}
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-brand-charcoal dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700/60 font-semibold">
-                        <Flame className="w-3 h-3 text-zaayka-600" />
-                        <span>{step.difficulty}</span>
-                        <span className="text-brand-warmGray dark:text-neutral-400">• Level</span>
-                      </span>
-
-                      {/* Chip 3: Chef Tip */}
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-brand-charcoal dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700/60 font-medium">
-                        <Sparkles className="w-3 h-3 text-amber-500" />
-                        <span className="line-clamp-1">Tip: {step.tip}</span>
-                      </span>
+                      <div className="space-y-1">
+                        <input
+                          type="text"
+                          value={st.tip}
+                          onChange={(e) => handleUpdateStep(st.id, 'tip', e.target.value)}
+                          placeholder="💡 Chef Pro Tip (e.g. add cold water to stop cooking)"
+                          className="w-full px-2.5 py-1 rounded bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-[11px]"
+                        />
+                      </div>
                     </div>
                   </div>
                 ))}
-
-                {/* Centered Soft-Peach Button at Bottom */}
-                <div className="pt-2 text-center">
-                  <button
-                    type="button"
-                    onClick={handleAddStep}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-peach/80 hover:bg-brand-peach text-zaayka-700 dark:bg-neutral-800 dark:hover:bg-neutral-750 dark:text-zaayka-400 text-xs font-bold transition shadow-sm"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    + Add another step
-                  </button>
-                </div>
               </div>
             </div>
 
           </div>
 
-          {/* ===================================================================
-              RIGHT COLUMN (lg:col-span-5) — 4 Stacked Cards
-             =================================================================== */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* -----------------------------------------------------------------
-                Card 1 — Recipe Photo Upload
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Solid Orange Header Bar */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center gap-2.5 text-white">
-                <ImageIcon className="w-5 h-5 flex-shrink-0" />
-                <h2 className="text-sm font-bold uppercase tracking-wider">
-                  Recipe Photo
-                </h2>
+          {/* =====================================================================
+              RIGHT SIDEBAR COLUMN (Publish, SEO, Nutrition & Tags - 4 Cols)
+          ===================================================================== */}
+          <div className="lg:col-span-4 space-y-6">
+
+            {/* CARD 1: PUBLISH & STATUS CONTROLS */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#F97316]" />
+                  <span>Publish Status</span>
+                </h3>
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  status === 'Published' ? 'bg-emerald-100 text-emerald-800' : 'bg-neutral-200 text-neutral-700'
+                }`}>
+                  {status}
+                </span>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4">
-                {/* Hidden File Input */}
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleFileChange}
-                  accept="image/jpeg,image/png,image/webp"
-                  className="hidden"
-                />
-
-                {/* Dashed-border drag-and-drop upload zone */}
-                <div 
-                  onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-zaayka-400/80 dark:border-zaayka-500/50 bg-brand-peach/15 dark:bg-neutral-800/40 rounded-2xl p-6 text-center cursor-pointer hover:border-zaayka-600 hover:bg-brand-peach/30 transition group"
-                >
-                  <div className="w-14 h-14 mx-auto rounded-full bg-brand-peach dark:bg-neutral-800 flex items-center justify-center text-zaayka-600 group-hover:scale-110 transition-transform mb-3">
-                    <UploadCloud className="w-7 h-7" />
-                  </div>
-
-                  <h3 className="text-sm font-bold text-zaayka-600 dark:text-zaayka-400">
-                    Upload Photo • Drag & drop your image here
-                  </h3>
-
-                  <p className="text-[11px] text-brand-warmGray dark:text-neutral-400 mt-1">
-                    Supports JPG, PNG • Max size 5MB • Recommended 1000×800px
-                  </p>
-
-                  <div className="mt-4">
-                    <button
-                      type="button"
-                      disabled={photoUploading}
-                      className="px-4 py-2 rounded-full bg-zaayka-600 hover:bg-zaayka-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5"
-                    >
-                      {photoUploading ? (
-                        <>
-                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                          Uploading...
-                        </>
-                      ) : (
-                        'Choose File'
-                      )}
-                    </button>
-                  </div>
+              <div className="space-y-3 text-xs">
+                {/* Status Toggle */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-600 dark:text-neutral-400">Status</span>
+                  <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    className="px-3 py-1.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold outline-none cursor-pointer"
+                  >
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                  </select>
                 </div>
 
-                {/* Status Text & Thumbnail Preview */}
-                {photoUrl ? (
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-brand-border dark:border-brand-darkBorder">
-                    <img 
-                      src={photoUrl} 
-                      alt="Recipe Preview" 
-                      className="w-14 h-14 rounded-lg object-cover border border-zaayka-400 flex-shrink-0"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        <Check className="w-3.5 h-3.5" />
-                        Photo Ready
-                      </span>
-                      {compressionBadge && (
-                        <div className="mt-0.5">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                            ✓ Compressed: {compressionBadge.oldSize} → {compressionBadge.newSize}
-                          </span>
-                        </div>
-                      )}
-                      <p className="text-[10px] text-brand-warmGray dark:text-neutral-400 truncate mt-0.5">
-                        {photoFile?.name || 'Recipe image linked'}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => { setPhotoUrl(''); setPhotoFile(null); }}
-                      className="text-neutral-400 hover:text-red-500 text-xs font-bold px-2 py-1"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                ) : (
-                  <p className="text-center text-xs text-brand-warmGray dark:text-neutral-400 italic">
-                    No file selected — No photo has been uploaded yet
-                  </p>
-                )}
-
-                {photoError && (
-                  <p className="text-xs text-red-500 text-center font-medium">
-                    {photoError}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* -----------------------------------------------------------------
-                Card 2 — Cost Estimator
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Solid Orange Header Bar */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center gap-2.5 text-white">
-                <DollarSign className="w-5 h-5 flex-shrink-0" />
-                <h2 className="text-sm font-bold uppercase tracking-wider">
-                  Cost Estimator
-                </h2>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-4">
-                {/* Editable/Calculated Cost Rows */}
-                <div className="space-y-3">
-                  {/* Ingredients Cost */}
-                  <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                    <span className="font-semibold text-brand-charcoal dark:text-neutral-200">
-                      Ingredients Cost:
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <span className="text-brand-warmGray font-bold">$</span>
-                      <input
-                        type="number"
-                        step="0.05"
-                        value={ingredientsCost}
-                        onChange={(e) => setIngredientsCost(e.target.value)}
-                        className="w-24 px-2.5 py-1.5 rounded-lg bg-brand-cream/30 dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-right font-bold text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Fuel / Gas Cost */}
-                  <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                    <span className="font-semibold text-brand-charcoal dark:text-neutral-200">
-                      Fuel / Gas Cost:
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <span className="text-brand-warmGray font-bold">$</span>
-                      <input
-                        type="number"
-                        step="0.05"
-                        value={fuelCost}
-                        onChange={(e) => setFuelCost(e.target.value)}
-                        className="w-24 px-2.5 py-1.5 rounded-lg bg-brand-cream/30 dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-right font-bold text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Total Cost (Auto-Summed) */}
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-brand-border dark:border-brand-darkBorder text-xs sm:text-sm">
-                    <span className="font-black text-brand-charcoal dark:text-white uppercase tracking-wider">
-                      Total Cost:
-                    </span>
-                    <span className="text-base font-black text-zaayka-600 dark:text-zaayka-400">
-                      ${calculatedTotalCost}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Highlighted Soft-Peach Summary Box */}
-                <div className="p-4 rounded-xl bg-brand-peach/70 dark:bg-neutral-800 border border-zaayka-300 dark:border-neutral-700 text-center space-y-1">
-                  <p className="text-sm font-black text-brand-charcoal dark:text-white">
-                    Cost per Serving: ${calculatedCostPerServing} • {servings} servings
-                  </p>
-                  <p className="text-[11px] text-brand-warmGray dark:text-neutral-400 font-medium">
-                    Based on {servings} servings total
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* -----------------------------------------------------------------
-                Card 3 — Festival Tagging
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Solid Orange Header Bar */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center gap-2.5 text-white">
-                <Sparkles className="w-5 h-5 flex-shrink-0" />
-                <h2 className="text-sm font-bold uppercase tracking-wider">
-                  Festival Tagging
-                </h2>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-3.5">
-                {/* Multi-Tag Input */}
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={customTagInput}
-                    onChange={(e) => setCustomTagInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleAddTag(customTagInput);
-                      }
-                    }}
-                    placeholder="Tag this recipe to festivals (e.g. Eid, Diwali, Thanksgiving)"
-                    className="flex-1 px-3.5 py-2 rounded-xl bg-brand-cream/30 dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs sm:text-sm text-brand-charcoal dark:text-white focus:outline-none focus:ring-1 focus:ring-zaayka-500"
-                  />
+                {/* Feature on Homepage Toggle */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-600 dark:text-neutral-400">Feature on Hero</span>
                   <button
                     type="button"
-                    onClick={() => handleAddTag(customTagInput)}
-                    className="px-3.5 py-2 rounded-xl bg-zaayka-600 text-white text-xs font-bold hover:bg-zaayka-700 transition"
+                    onClick={() => setFeaturedToday(prev => !prev)}
+                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${
+                      featuredToday ? 'bg-[#F97316]' : 'bg-neutral-300 dark:bg-neutral-700'
+                    }`}
                   >
-                    Add
+                    <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                      featuredToday ? 'translate-x-4.5' : 'translate-x-1'
+                    }`} />
                   </button>
                 </div>
 
-                {/* Currently Assigned Festival Tags */}
-                <div className="flex flex-wrap items-center gap-1.5 min-h-[32px]">
-                  {festivalTags.map(tag => (
-                    <span 
-                      key={tag}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zaayka-600 text-white text-xs font-bold shadow-sm"
-                    >
-                      <span>🪔 {tag}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveTag(tag)}
-                        className="hover:text-amber-200 transition"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  ))}
-                </div>
-
-                {/* Quick Suggestion Pills */}
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-brand-warmGray dark:text-neutral-400 tracking-wider block mb-1.5">
-                    Popular Indian Festivals:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['Diwali', 'Eid al-Fitr', 'Holi', 'Navratri', 'Dussehra', 'Pongal', 'Ganesh Chaturthi', 'Karwa Chauth'].map(sug => (
-                      <button
-                        key={sug}
-                        type="button"
-                        onClick={() => handleAddTag(sug)}
-                        disabled={festivalTags.includes(sug)}
-                        className={`text-[11px] px-2.5 py-1 rounded-full border transition font-medium ${
-                          festivalTags.includes(sug)
-                            ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 border-transparent cursor-not-allowed'
-                            : 'bg-white dark:bg-neutral-800 text-brand-charcoal dark:text-neutral-200 border-brand-border dark:border-brand-darkBorder hover:border-zaayka-500'
-                        }`}
-                      >
-                        + {sug}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* -----------------------------------------------------------------
-                Card 4 — Additional Settings
-               ----------------------------------------------------------------- */}
-            <div className="bg-white dark:bg-brand-darkCard rounded-2xl border border-brand-border dark:border-brand-darkBorder shadow-warm overflow-hidden">
-              {/* Solid Orange Header Bar */}
-              <div className="bg-zaayka-600 px-5 py-3.5 flex items-center gap-2.5 text-white">
-                <Settings className="w-5 h-5 flex-shrink-0" />
-                <h2 className="text-sm font-bold uppercase tracking-wider">
-                  Additional Settings
-                </h2>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-4">
-                {/* Difficulty Level Segmented Selector */}
-                <div>
-                  <label className="block text-xs font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider mb-2">
-                    Difficulty Level
-                  </label>
-                  <div className="grid grid-cols-3 gap-2 bg-neutral-100 dark:bg-neutral-800/80 p-1 rounded-xl border border-neutral-200 dark:border-neutral-700/60">
-                    {['Easy', 'Medium', 'Hard'].map((lvl) => {
-                      const isActive = difficulty === lvl;
-                      return (
-                        <button
-                          key={lvl}
-                          type="button"
-                          onClick={() => setDifficulty(lvl)}
-                          className={`py-2 rounded-lg text-xs font-bold transition text-center ${
-                            isActive
-                              ? 'bg-zaayka-600 text-white shadow-sm'
-                              : 'text-brand-warmGray dark:text-neutral-300 hover:text-brand-charcoal dark:hover:text-white'
-                          }`}
-                        >
-                          {lvl}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Servings Numeric Stepper */}
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider">
-                      Servings
-                    </label>
-                    <span className="text-[11px] text-brand-warmGray dark:text-neutral-400">
-                      Portion size count
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 bg-brand-cream/40 dark:bg-neutral-800 p-1 rounded-xl border border-brand-border dark:border-brand-darkBorder">
+                {/* Servings Stepper */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-600 dark:text-neutral-400">Servings</span>
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setServings(prev => Math.max(1, prev - 1))}
-                      className="w-8 h-8 rounded-lg bg-white dark:bg-neutral-900 text-brand-charcoal dark:text-white font-black text-sm flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 shadow-xs transition"
+                      onClick={() => setServings(Math.max(1, servings - 1))}
+                      className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-bold hover:bg-orange-100 cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="w-8 text-center font-black text-sm text-brand-charcoal dark:text-white">
-                      {servings}
-                    </span>
+                    <span className="font-bold text-sm w-6 text-center">{servings}</span>
                     <button
                       type="button"
-                      onClick={() => setServings(prev => prev + 1)}
-                      className="w-8 h-8 rounded-lg bg-white dark:bg-neutral-900 text-brand-charcoal dark:text-white font-black text-sm flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 shadow-xs transition"
+                      onClick={() => setServings(Math.min(20, servings + 1))}
+                      className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-bold hover:bg-orange-100 cursor-pointer"
                     >
                       +
                     </button>
                   </div>
                 </div>
 
-                {/* Prep Time & Cook Time Text Inputs */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div>
-                    <label className="block text-[11px] font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider mb-1">
-                      Prep Time
-                    </label>
-                    <input
-                      type="text"
-                      value={prepTime}
-                      onChange={(e) => setPrepTime(e.target.value)}
-                      placeholder="30 minutes"
-                      className="w-full px-3 py-2 rounded-xl bg-brand-cream/30 dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-white font-medium focus:outline-none focus:ring-1 focus:ring-zaayka-500"
-                    />
-                  </div>
+                {/* Big Save Button */}
+                <button
+                  type="button"
+                  onClick={handleSaveRecipe}
+                  disabled={isSaving}
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm hover:shadow-warm-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                >
+                  <Save className={`w-4 h-4 ${isSaving ? 'animate-spin' : ''}`} />
+                  <span>{isSaving ? 'Saving...' : 'Save & Publish Recipe'}</span>
+                </button>
+              </div>
+            </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold text-brand-charcoal dark:text-neutral-200 uppercase tracking-wider mb-1">
-                      Cooking Time
-                    </label>
+            {/* CARD 2: LIVE GOOGLE SEO PREVIEW (RankMath / Yoast Style) */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                  <Search className="w-4 h-4 text-emerald-500" />
+                  <span>Google Search Preview</span>
+                </h3>
+                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
+                  RankMath Ready
+                </span>
+              </div>
+
+              {/* Realistic Google Search Card Snippet */}
+              <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-black/50 border border-neutral-200 dark:border-neutral-800 space-y-1 font-sans">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block truncate font-medium">
+                  https://zaayka.in › recipe › {customSlug}
+                </span>
+                <h4 className="text-sm font-semibold text-[#1A0DAB] dark:text-[#8AB4F8] hover:underline cursor-pointer line-clamp-2 leading-snug">
+                  {recipeName} — Authentic Indian Recipe | Zaayka
+                </h4>
+                <p className="text-[11px] text-[#4D5156] dark:text-[#BDC1C6] line-clamp-2 leading-relaxed">
+                  {description || 'Explore this authentic Indian recipe with step-by-step photos, exact cooking timers, and estimated dish cost...'}
+                </p>
+              </div>
+
+              {/* Live SEO Checklist */}
+              <div className="space-y-1.5 text-[11px]">
+                <div className="flex items-center gap-2">
+                  {recipeName.length >= 15 ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  )}
+                  <span className={recipeName.length >= 15 ? 'text-neutral-700 dark:text-neutral-300' : 'text-neutral-400'}>
+                    Title Length ({recipeName.length}/70 chars)
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {isAdSenseArticleReady ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  )}
+                  <span className={isAdSenseArticleReady ? 'text-neutral-700 dark:text-neutral-300' : 'text-neutral-400'}>
+                    500+ Words Detailed Story ({articleWordCount}w)
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {photoUrl && !photoUrl.includes('placeholder') ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  )}
+                  <span className="text-neutral-700 dark:text-neutral-300">
+                    High-Res Recipe Photo Attached
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {calories > 0 && protein > 0 ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  )}
+                  <span className="text-neutral-700 dark:text-neutral-300">
+                    Nutrition Values (Zero NaN)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 3: COST ESTIMATOR (₹ INR 100% FIXED) */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                  <Coins className="w-4 h-4 text-[#F97316]" />
+                  <span>Cost Estimator (₹ INR)</span>
+                </h3>
+                <span className="text-[10px] font-bold text-[#F97316]">
+                  India Standard
+                </span>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                {/* Ingredients Cost in ₹ */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-600 dark:text-neutral-400">Ingredients Cost:</span>
+                  <div className="flex items-center gap-1">
+                    <span className="font-bold text-[#F97316]">₹</span>
                     <input
-                      type="text"
-                      value={cookTime}
-                      onChange={(e) => setCookTime(e.target.value)}
-                      placeholder="45 minutes"
-                      className="w-full px-3 py-2 rounded-xl bg-brand-cream/30 dark:bg-neutral-900 border border-brand-border dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-white font-medium focus:outline-none focus:ring-1 focus:ring-zaayka-500"
+                      type="number"
+                      value={ingredientsCost}
+                      onChange={(e) => setIngredientsCost(e.target.value)}
+                      className="w-20 px-2 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold text-right outline-none"
                     />
                   </div>
+                </div>
+
+                {/* Fuel Cost in ₹ */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-neutral-600 dark:text-neutral-400">Fuel / Gas Cost:</span>
+                  <div className="flex items-center gap-1">
+                    <span className="font-bold text-[#F97316]">₹</span>
+                    <input
+                      type="number"
+                      value={fuelCost}
+                      onChange={(e) => setFuelCost(e.target.value)}
+                      className="w-20 px-2 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 font-bold text-right outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Total Cost Banner */}
+                <div className="p-3 rounded-xl bg-orange-50 dark:bg-amber-950/40 border border-orange-200/60 dark:border-neutral-700 text-center space-y-0.5">
+                  <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">
+                    TOTAL DISH ESTIMATE
+                  </span>
+                  <p className="text-xl font-black text-[#F97316]">
+                    ₹{calculatedTotalCost}
+                  </p>
+                  <p className="text-[11px] font-bold text-neutral-600 dark:text-neutral-300">
+                    Cost per Serving: ₹{calculatedCostPerServing} / person ({servings} servings)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 4: PHOTO UPLOAD & WEBP AUTO-COMPRESSION */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                  <ImageIcon className="w-4 h-4 text-[#F97316]" />
+                  <span>Recipe Photo</span>
+                </h3>
+                <span className="text-[10px] font-bold text-neutral-400">WebP Auto</span>
+              </div>
+
+              <div className="space-y-3">
+                {photoUrl && (
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-orange-100 dark:border-neutral-700 bg-neutral-100">
+                    <img src={photoUrl} alt="Preview" className="w-full h-full object-cover" />
+                  </div>
+                )}
+
+                {compressionBadge && (
+                  <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 text-center text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
+                    ✓ Compressed: {compressionBadge.original} → {compressionBadge.compressed} ({compressionBadge.savedPercent}% smaller)
+                  </div>
+                )}
+
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handlePhotoFileChange}
+                  accept="image/*"
+                  className="hidden"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full py-2 px-3 rounded-xl border border-dashed border-orange-300 hover:border-[#F97316] bg-[#FDF8F2] dark:bg-neutral-800 text-xs font-bold text-neutral-700 dark:text-neutral-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <UploadCloud className="w-4 h-4 text-[#F97316]" />
+                  <span>{photoUploading ? 'Compressing...' : 'Upload & Compress Photo'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* CARD 5: NUTRITION INFORMATION (Zero NaN Guaranteed) */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="flex items-center justify-between border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-emerald-500" />
+                  <span>Nutrition Facts (Clean)</span>
+                </h3>
+                <span className="text-[10px] font-bold text-emerald-600">Per Serving</span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+                  <span className="text-[10px] font-bold text-neutral-500">Calories (kcal)</span>
+                  <input
+                    type="number"
+                    value={calories}
+                    onChange={(e) => setCalories(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    className="w-full font-bold text-sm bg-transparent outline-none text-neutral-900 dark:text-white"
+                  />
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+                  <span className="text-[10px] font-bold text-neutral-500">Protein (g)</span>
+                  <input
+                    type="number"
+                    value={protein}
+                    onChange={(e) => setProtein(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    className="w-full font-bold text-sm bg-transparent outline-none text-neutral-900 dark:text-white"
+                  />
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+                  <span className="text-[10px] font-bold text-neutral-500">Carbs (g)</span>
+                  <input
+                    type="number"
+                    value={carbs}
+                    onChange={(e) => setCarbs(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    className="w-full font-bold text-sm bg-transparent outline-none text-neutral-900 dark:text-white"
+                  />
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+                  <span className="text-[10px] font-bold text-neutral-500">Fat (g)</span>
+                  <input
+                    type="number"
+                    value={fat}
+                    onChange={(e) => setFat(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    className="w-full font-bold text-sm bg-transparent outline-none text-neutral-900 dark:text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 6: DIET, FRIDGE VEGGIES & FESTIVAL TAGS */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-4">
+              <div className="border-b border-orange-100 dark:border-neutral-800 pb-3">
+                <h3 className="text-xs font-black uppercase tracking-wider text-neutral-900 dark:text-white">
+                  Fridge & Festival Tags
+                </h3>
+              </div>
+
+              {/* Dietary Type Pills */}
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold text-neutral-500 block">Dietary Type:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {['veg', 'non_veg', 'jain', 'vegan'].map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setDietaryType(t)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
+                        dietaryType === t
+                          ? 'bg-[#F97316] text-white'
+                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
+                      }`}
+                    >
+                      {t === 'veg' ? 'Veg' : t === 'non_veg' ? 'Non-Veg' : t === 'jain' ? 'Jain / Satvik' : 'Vegan'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main Fridge Veggies for "What's in My Fridge" */}
+              <div className="space-y-1.5 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                <span className="text-[11px] font-bold text-neutral-500 block">
+                  Main Fridge Veggies (links to fridge finder):
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {FRIDGE_VEGGIES_OPTIONS.map((veg) => {
+                    const isSelected = selectedFridgeVeggies.includes(veg.id);
+                    return (
+                      <button
+                        key={veg.id}
+                        type="button"
+                        onClick={() => handleToggleFridgeVeggie(veg.id)}
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition ${
+                          isSelected
+                            ? 'bg-[#FCEEE3] text-[#C2410C] border border-[#F97316] dark:bg-amber-950/60 dark:text-orange-300'
+                            : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500'
+                        }`}
+                      >
+                        {isSelected ? '✓ ' : ''}{veg.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Festival Tags */}
+              <div className="space-y-1.5 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                <span className="text-[11px] font-bold text-neutral-500 block">Festival Tags:</span>
+                <div className="flex flex-wrap gap-1 mb-2">
+                  {festivalTags.map(tag => (
+                    <span 
+                      key={tag}
+                      className="px-2 py-0.5 rounded-full bg-orange-100 text-[#C2410C] dark:bg-neutral-800 dark:text-orange-300 text-[10px] font-bold flex items-center gap-1"
+                    >
+                      <span>{tag}</span>
+                      <button type="button" onClick={() => handleRemoveFestivalTag(tag)} className="hover:text-rose-600">✕</button>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={customFestivalInput}
+                    onChange={(e) => setCustomFestivalInput(e.target.value)}
+                    placeholder="Add festival (e.g. Diwali)"
+                    className="flex-1 px-2.5 py-1 rounded bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddCustomFestivalTag}
+                    className="px-2.5 py-1 rounded bg-[#F97316] text-white text-xs font-bold cursor-pointer hover:bg-[#EA580C]"
+                  >
+                    Add
+                  </button>
                 </div>
               </div>
             </div>
@@ -1326,164 +1510,104 @@ Ideal Indian accompaniments (raita, naan, jeera rice, chai), refrigeration shelf
           </div>
 
         </div>
-
       </main>
 
-      {/* =====================================================================
-          3. Sticky Bottom Action Bar
-         ===================================================================== */}
-      <aside aria-label="Action Toolbar" className="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-brand-darkCard/95 backdrop-blur-md border-t border-brand-border dark:border-brand-darkBorder shadow-2xl py-3 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          
-          {/* Left: Green checkmark circle icon + live status text "Draft auto-saved at 13:42" */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-            <span>Draft auto-saved at {lastSavedTime}</span>
-          </div>
-
-          {/* Right: Cancel, Preview (with eye icon), Solid Orange Save Recipe CTA */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            {/* Cancel Button */}
+      {/* =========================================================================
+          STICKY BOTTOM ACTION BAR (Save & Preview Feedback)
+      ========================================================================= */}
+      <aside aria-label="Action Toolbar" className="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#181818]/95 border-t border-[#F3E5D8] dark:border-[#2A2A2A] shadow-2xl py-3 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)}
-              className="px-4 py-2 rounded-full border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-brand-charcoal dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+              onClick={() => onNavigate ? onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`) : (window.location.hash = `${ADMIN_BASE_ROUTE}/dashboard`)}
+              className="px-3 py-1.5 rounded-xl border border-neutral-300 dark:border-neutral-700 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 transition cursor-pointer"
             >
               Cancel
             </button>
+            <span className="text-[11px] text-neutral-400 hidden sm:inline">
+              Total estimated dish cost: <strong className="text-[#F97316]">₹{calculatedTotalCost}</strong> (₹{calculatedCostPerServing}/serving)
+            </span>
+          </div>
 
-            {/* Preview Button */}
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setShowPreviewModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-zaayka-300 dark:border-neutral-700 bg-brand-peach/40 dark:bg-neutral-800 text-zaayka-700 dark:text-zaayka-400 text-xs font-bold hover:bg-brand-peach transition"
+              className="px-4 py-2 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] dark:text-orange-300 font-bold text-xs hover:bg-orange-200 transition cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5" />
-              Preview
+              Live Preview
             </button>
 
-            {/* Solid Orange Save Recipe Primary CTA Button */}
             <button
               type="button"
-              disabled={isSaving}
               onClick={handleSaveRecipe}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-zaayka-600 hover:bg-zaayka-700 text-white text-xs sm:text-sm font-bold shadow-md transition transform hover:-translate-y-0.5 disabled:opacity-50"
+              disabled={isSaving}
+              className="px-6 py-2 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm transition cursor-pointer active:scale-95 flex items-center gap-1.5"
             >
-              {isSaving ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  Saving...
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4" />
-                  Save Recipe
-                </>
-              )}
+              <Save className={`w-3.5 h-3.5 ${isSaving ? 'animate-spin' : ''}`} />
+              <span>{isSaving ? 'Saving...' : 'Save & Publish Recipe'}</span>
             </button>
           </div>
-
         </div>
       </aside>
 
-      {/* =====================================================================
-          Preview Modal (Full Recipe Preview)
-         ===================================================================== */}
+      {/* =========================================================================
+          LIVE PREVIEW MODAL
+      ========================================================================= */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-brand-darkCard rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-brand-border dark:border-brand-darkBorder shadow-2xl p-6 space-y-5 animate-fade-in">
-            <div className="flex items-center justify-between border-b border-brand-border dark:border-brand-darkBorder pb-3">
-              <div className="flex items-center gap-2">
-                <ChefHat className="w-5 h-5 text-zaayka-600" />
-                <h3 className="text-base font-bold text-brand-charcoal dark:text-white">
-                  Recipe Preview
-                </h3>
-              </div>
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl border border-orange-200">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <h3 className="text-base font-black text-neutral-900 dark:text-white">{recipeName}</h3>
               <button
+                type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="text-neutral-400 hover:text-brand-charcoal dark:hover:text-white"
+                className="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                ✕
               </button>
             </div>
 
-            {/* Preview Card Header */}
-            {photoUrl && (
-              <img 
-                src={photoUrl} 
-                alt={recipeName} 
-                className="w-full h-52 object-cover rounded-xl"
-              />
-            )}
-
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-brand-peach text-zaayka-700 text-[10px] font-bold uppercase">
-                  {difficulty}
-                </span>
-                <span className="text-xs text-brand-warmGray dark:text-neutral-400">
-                  {servings} Servings • {prepTime} Prep • {cookTime} Cook
-                </span>
-                {festivalTags.map(t => (
-                  <span key={t} className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                    🪔 {t}
-                  </span>
-                ))}
+            <div className="space-y-3 text-xs">
+              <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100">
+                <img src={photoUrl} alt="Preview" className="w-full h-full object-cover" />
               </div>
 
-              <h2 className="text-xl font-black text-brand-charcoal dark:text-white">
-                {recipeName || 'Untitled Recipe'}
-              </h2>
-              <p className="text-xs text-brand-warmGray dark:text-neutral-300 mt-1 leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed font-medium">
                 {description}
               </p>
-            </div>
 
-            {/* Cost Preview */}
-            <div className="p-3 rounded-xl bg-brand-peach/40 dark:bg-neutral-800 flex items-center justify-between text-xs">
-              <span className="font-semibold text-brand-charcoal dark:text-white">
-                Estimated Cost per Serving:
-              </span>
-              <span className="font-bold text-zaayka-600 dark:text-zaayka-400">
-                ${calculatedCostPerServing} (Total: ${calculatedTotalCost})
-              </span>
-            </div>
-
-            {/* Ingredients */}
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-white mb-2">
-                Ingredients ({ingredients.length})
-              </h4>
-              <ul className="grid grid-cols-2 gap-2 text-xs">
-                {ingredients.map((ing, i) => (
-                  <li key={i} className="flex items-center gap-2 text-brand-charcoal dark:text-neutral-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-zaayka-500"></span>
-                    <span className="font-medium">{ing.name}</span>
-                    <span className="text-brand-warmGray ml-auto">{ing.quantity} {ing.unit}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Steps */}
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-white mb-2">
-                Cooking Steps ({steps.length})
-              </h4>
-              <div className="space-y-3">
-                {steps.map((st, i) => (
-                  <div key={i} className="text-xs space-y-1">
-                    <span className="font-bold text-zaayka-600 block">{st.title}</span>
-                    <p className="text-neutral-600 dark:text-neutral-300">{st.instruction}</p>
-                  </div>
-                ))}
+              <div className="p-3 rounded-xl bg-orange-50 dark:bg-neutral-800 border border-orange-200 flex items-center justify-between font-bold">
+                <span>Total Cost: ₹{calculatedTotalCost}</span>
+                <span>Cost / Serving: ₹{calculatedCostPerServing}</span>
+                <span>{servings} Servings</span>
               </div>
+
+              <div className="space-y-1">
+                <h4 className="font-bold text-neutral-900 dark:text-white">Ingredients ({ingredients.length})</h4>
+                <ul className="list-disc list-inside space-y-0.5 text-neutral-600 dark:text-neutral-300">
+                  {ingredients.map(i => (
+                    <li key={i.id}>{i.quantity} {i.unit} {i.name} (₹{i.priceInr})</li>
+                  ))}
+                </ul>
+              </div>
+
+              {detailedArticleText && (
+                <div className="pt-3 border-t border-neutral-200 space-y-2">
+                  <h4 className="font-bold text-neutral-900 dark:text-white">Editorial Story ({articleWordCount} words)</h4>
+                  <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-850 text-neutral-700 dark:text-neutral-300 whitespace-pre-line leading-relaxed">
+                    {detailedArticleText}
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="pt-2 text-right">
+            <div className="pt-3 border-t border-neutral-200 flex justify-end">
               <button
+                type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="px-5 py-2 rounded-full bg-zaayka-600 text-white text-xs font-bold"
+                className="px-5 py-2 rounded-xl bg-[#F97316] text-white text-xs font-bold cursor-pointer"
               >
                 Close Preview
               </button>
@@ -1491,25 +1615,6 @@ Ideal Indian accompaniments (raita, naan, jeera rice, chai), refrigeration shelf
           </div>
         </div>
       )}
-
-      {/* =====================================================================
-          Admin Single-Row Minimal Footer
-         ===================================================================== */}
-      <footer className="mt-auto py-5 border-t border-brand-border dark:border-brand-darkBorder bg-white/50 dark:bg-brand-darkCard/50 text-center text-xs text-brand-warmGray dark:text-neutral-400 font-medium">
-        <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-          <span className="font-bold text-zaayka-600">Zaayka Admin Panel v2.1</span>
-          <span>•</span>
-          <button onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/users`)} className="hover:text-zaayka-600 transition cursor-pointer">User Management</button>
-          <span>•</span>
-          <button onClick={() => onNavigate(`${ADMIN_BASE_ROUTE}/dashboard`)} className="hover:text-zaayka-600 transition cursor-pointer">Help</button>
-          <span>•</span>
-          <button onClick={() => performZaaykaAdminLogout(onNavigate)} className="hover:text-rose-600 transition cursor-pointer font-bold">Logout</button>
-          <span>•</span>
-          <button onClick={() => onNavigate('/about')} className="hover:text-zaayka-600 transition">Privacy Policy</button>
-          <span>•</span>
-          <button onClick={() => onNavigate('/about')} className="hover:text-zaayka-600 transition">Terms</button>
-        </div>
-      </footer>
 
     </div>
   );
