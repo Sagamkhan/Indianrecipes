@@ -53,12 +53,27 @@ function LightweightLoader() {
 
 const findRecipe = (list, slugOrId) => {
   if (!list || !slugOrId) return null;
+  const clean = String(slugOrId).split('?')[0].split('#')[0].replace(/\/+$/, '').trim().toLowerCase();
+  
+  // 1. Direct slug or id match
   for (let i = 0; i < list.length; i++) {
     const r = list[i];
-    if (r.slug === slugOrId || r.id === slugOrId || r.id === 'rec-' + slugOrId) {
+    const rSlug = String(r.slug || '').toLowerCase();
+    const rId = String(r.id || '').toLowerCase();
+    if (rSlug === clean || rId === clean || ('rec-' + rId) === clean || rSlug.replace(/^rec-/, '') === clean) {
       return r;
     }
   }
+
+  // 2. Title-based slug match fallback
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    const titleSlug = (r.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    if (titleSlug === clean) {
+      return r;
+    }
+  }
+
   return null;
 };
 
@@ -96,7 +111,7 @@ function AppContent() {
 
   // Stealth Route & Bot Blocking: Silently redirect common probe paths to Homepage
   useEffect(() => {
-    const PROBE_BOT_ROUTES = ['/admin', '/wp-admin', '/login', '/dashboard', '/panel', '/wp-login.php', '/admin.php'];
+    const PROBE_BOT_ROUTES = ['/admin', '/wp-admin', '/wp-login.php', '/admin.php', '/panel'];
     const clean = (currentRoute || '').toLowerCase().trim();
     if (PROBE_BOT_ROUTES.includes(clean)) {
       window.location.hash = '/';
@@ -173,19 +188,25 @@ function AppContent() {
   const renderRouteContent = () => {
     // Direct Recipe Route: /recipe/:slug or /recipe/:id
     if (currentRoute.startsWith('/recipe/')) {
-      const slugOrId = currentRoute.replace('/recipe/', '');
+      const slugOrId = currentRoute.replace('/recipe/', '').split('?')[0].split('#')[0].replace(/\/+$/, '').trim();
       let matched = findRecipe(recipes, slugOrId);
       if (!matched && selectedRecipe) {
-        if (selectedRecipe.slug === slugOrId || selectedRecipe.id === slugOrId) {
+        const selSlug = String(selectedRecipe.slug || '').toLowerCase();
+        const selId = String(selectedRecipe.id || '').toLowerCase();
+        const cleanSlug = slugOrId.toLowerCase();
+        if (selSlug === cleanSlug || selId === cleanSlug) {
           matched = selectedRecipe;
         }
       }
-      if (!matched) {
-        matched = recipes[0];
+      if (!matched && recipes && recipes.length > 0) {
+        matched = recipes.find(r => 
+          (r.slug || '').toLowerCase().includes(slugOrId.toLowerCase()) || 
+          (r.title || '').toLowerCase().includes(slugOrId.toLowerCase())
+        ) || recipes[0];
       }
       return (
         <RecipeDetailPage
-          recipe={matched}
+          recipe={matched || recipes[0]}
           onBack={() => {
             setSelectedRecipe(null);
             if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -216,7 +237,14 @@ function AppContent() {
       );
     }
 
-    if (currentRoute === '/' || currentRoute === '' || currentRoute === '/explore') {
+    if (
+      currentRoute === '/' || 
+      currentRoute === '' || 
+      currentRoute === '/explore' ||
+      currentRoute === '/today' ||
+      currentRoute === '/aaj-ki-recipe' ||
+      currentRoute === '/home'
+    ) {
       return (
         <HomePage
           onSelectRecipe={handleSelectRecipe}
@@ -238,11 +266,11 @@ function AppContent() {
       return <LoginPage onNavigate={navigate} />;
     }
 
-    if (currentRoute === '/history') {
+    if (currentRoute === '/history' || currentRoute === '/profile') {
       return <ProfilePage onNavigate={navigate} onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/recipes') {
+    if (currentRoute === '/recipes' || currentRoute === '/all-recipes') {
       return <RecipesListPage recipes={recipes} onSelectRecipe={handleSelectRecipe} />;
     }
 
@@ -250,11 +278,16 @@ function AppContent() {
       return <CategoriesPage onNavigate={navigate} />;
     }
 
-    if (currentRoute === '/fridge') {
+    if (
+      currentRoute === '/fridge' || 
+      currentRoute === '/pantry' || 
+      currentRoute === '/kitchen' || 
+      currentRoute === '/kitchen-pantry'
+    ) {
       return <KitchenPantryPage onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/festivals' || currentRoute.startsWith('/festival/')) {
+    if (currentRoute === '/festivals' || currentRoute === '/festivals-calendar' || currentRoute.startsWith('/festival/')) {
       return <FestivalCalendarPage onSelectRecipe={handleSelectRecipe} />;
     }
 

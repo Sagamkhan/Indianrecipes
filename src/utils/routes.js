@@ -22,11 +22,16 @@ export function normalizeRoute(rawPath) {
   }
   
   // Universal aliases
+  if (clean === '/today' || clean === '/aaj-ki-recipe') return '/';
+  if (clean === '/kitchen' || clean === '/kitchen-pantry') return '/fridge';
+  if (clean === '/festivals-calendar') return '/festivals';
   if (clean === '/favorites') return '/family-favorites';
   if (clean === '/pantry') return '/fridge';
   if (clean === '/privacy') return '/privacy-policy';
   if (clean === '/terms-and-conditions') return '/terms';
   if (clean === '/all-recipes') return '/recipes';
+  if (clean === '/home') return '/';
+  if (clean === '/profile') return '/history';
   
   return clean || '/';
 }

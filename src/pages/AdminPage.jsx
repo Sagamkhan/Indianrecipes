@@ -1283,7 +1283,21 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F3E5D8] dark:divide-[#2A2A2A]">
-                    {filteredRecipes.map((r) => {
+                    {filteredRecipes.length === 0 ? (
+                      <tr>
+                        <td colSpan="7" className="p-8 text-center text-neutral-500 text-xs">
+                          <p className="font-semibold text-neutral-700 dark:text-neutral-300">No recipes matched your search or filters.</p>
+                          <button
+                            type="button"
+                            onClick={() => { setRecipeSearch(''); setRecipeStatusFilter('All'); setRecipeCategoryFilter('All'); }}
+                            className="mt-3 px-3.5 py-1.5 bg-orange-100 dark:bg-neutral-800 text-[#F97316] font-bold rounded-full text-xs hover:bg-orange-200 transition cursor-pointer"
+                          >
+                            Reset All Filters
+                          </button>
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredRecipes.map((r) => {
                       const isSelected = selectedRecipeIds.includes(r.id);
                       const isDraft = r.status === 'Draft';
                       const seoScore = getRecipeSeoScore(r);
@@ -1382,14 +1396,26 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                           </td>
                         </tr>
                       );
-                    })}
+                    }))}
                   </tbody>
                 </table>
               </div>
 
               {/* Mobile Stacked Card View (Never Collapses or Overflows) */}
               <div className="md:hidden space-y-3">
-                {filteredRecipes.map((r) => {
+                {filteredRecipes.length === 0 ? (
+                  <div className="p-6 text-center rounded-2xl bg-white dark:bg-[#1E1E1E] border border-orange-100 dark:border-neutral-800 text-xs space-y-2">
+                    <p className="font-semibold text-neutral-700 dark:text-neutral-300">No recipes matched your search or filters.</p>
+                    <button
+                      type="button"
+                      onClick={() => { setRecipeSearch(''); setRecipeStatusFilter('All'); setRecipeCategoryFilter('All'); }}
+                      className="mt-2 px-3.5 py-1.5 bg-orange-100 dark:bg-neutral-800 text-[#F97316] font-bold rounded-full text-xs hover:bg-orange-200 transition cursor-pointer"
+                    >
+                      Reset All Filters
+                    </button>
+                  </div>
+                ) : (
+                  filteredRecipes.map((r) => {
                   const isSelected = selectedRecipeIds.includes(r.id);
                   const isDraft = r.status === 'Draft';
                   const wordCount = getRecipeWordCount(r);
@@ -1465,7 +1491,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                       </div>
                     </div>
                   );
-                })}
+                }))}
               </div>
             </div>
           )}

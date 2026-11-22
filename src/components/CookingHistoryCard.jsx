@@ -201,12 +201,44 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
     setSelectedDayFilter(null);
   };
 
+  // Get all cooked records (Seed + Local Storage User Cooked Meals)
+  const allRecords = useMemo(() => {
+    let localHistory = [];
+    try {
+      const saved = localStorage.getItem('zaayka_cooking_history');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          localHistory = parsed.map(item => {
+            const dateObj = item.created_at ? new Date(item.created_at) : new Date();
+            return {
+              id: item.id || `local-${Date.now()}-${Math.random()}`,
+              recipe_name: item.recipe_name || item.title || 'Delicious Homemade Dish',
+              cooked_date: item.cooked_date || dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+              day_number: dateObj.getDate(),
+              month: dateObj.getMonth(),
+              year: dateObj.getFullYear(),
+              meal_time: item.meal_time || 'Dinner',
+              servings_cooked: item.servings_cooked || 4,
+              rating: item.rating || 5,
+              cooking_time_mins: item.cooking_time_mins || 35,
+              status: 'Completed',
+              image_url: item.image_url || 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80'
+            };
+          });
+        }
+      }
+    } catch (e) {}
+
+    return [...INITIAL_COOKING_HISTORY, ...localHistory];
+  }, []);
+
   // Get cooked records for current month
   const monthlyRecords = useMemo(() => {
-    return INITIAL_COOKING_HISTORY.filter(
+    return allRecords.filter(
       r => r.month === currentMonthIndex && r.year === currentYear
     );
-  }, [currentMonthIndex, currentYear]);
+  }, [allRecords, currentMonthIndex, currentYear]);
 
   // Map of day -> cooked items
   const cookedDaysMap = useMemo(() => {
@@ -436,8 +468,31 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
           {/* Activity Rows */}
           <div className="space-y-2.5">
             {displayedActivities.length === 0 ? (
-              <div className="p-6 text-center rounded-xl bg-neutral-50 dark:bg-neutral-800/40 text-neutral-400 text-xs">
-                No recipes recorded for this day. Click another highlighted date!
+              <div className="p-6 text-center rounded-xl bg-orange-50/50 dark:bg-neutral-800/40 border border-orange-100 dark:border-neutral-700/60 text-xs space-y-2.5">
+                <p className="text-neutral-600 dark:text-neutral-300 font-medium">
+                  {selectedDayFilter !== null 
+                    ? `No recipes recorded for Day ${selectedDayFilter}.`
+                    : `No meals recorded for ${monthHeading} yet.`}
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {selectedDayFilter !== null ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDayFilter(null)}
+                      className="px-3.5 py-1.5 rounded-full bg-[#F97316] hover:bg-orange-600 text-white font-bold text-[11px] transition shadow-xs cursor-pointer"
+                    >
+                      Show All Month Dishes
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleResetToOctober2024}
+                      className="px-3.5 py-1.5 rounded-full bg-[#F97316] hover:bg-orange-600 text-white font-bold text-[11px] transition shadow-xs cursor-pointer"
+                    >
+                      View Sample History (Oct 2024)
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               displayedActivities.map((act) => (

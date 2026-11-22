@@ -1,7 +1,9 @@
 import React from 'react';
 import SEOHead from '../components/SEOHead';
+import { INITIAL_RECIPES } from '../data/initialRecipes';
 
 export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
+  const safeRecipes = (Array.isArray(recipes) && recipes.length > 0) ? recipes : INITIAL_RECIPES;
   return (
     <div className="space-y-6">
       <SEOHead
@@ -23,11 +25,11 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
           </p>
         </div>
         <span className="text-xs font-bold text-zaayka-600 bg-brand-peach px-3 py-1 rounded-full">
-          {recipes.length} Dishes
+          {safeRecipes.length} Dishes
         </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-        {recipes.map((rec) => (
+        {safeRecipes.map((rec) => (
           <div 
             key={rec.id}
             onClick={() => onSelectRecipe(rec)}

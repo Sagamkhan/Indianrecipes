@@ -193,6 +193,12 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
               <p className="text-xs text-neutral-500 mt-1">
                 Tap the heart icon on any recipe to save it here for quick access.
               </p>
+              <a
+                href="#/recipes"
+                className="inline-block mt-3 px-4 py-2 rounded-full bg-zaayka-600 hover:bg-zaayka-700 text-white font-bold text-xs transition shadow-xs"
+              >
+                Browse All Recipes →
+              </a>
             </div>
           )}
         </div>
