@@ -790,7 +790,7 @@ const FESTIVAL_RECIPES = [
 ];
 
 export default function HomePage({ onSelectRecipe, onNavigate }) {
-  const { t } = useLanguage() || { t: (k, d) => d || k };
+  const { t, currentLang = 'en' } = useLanguage() || { t: (k, d) => d || k, currentLang: 'en' };
   const { 
     recipes = [], 
     isRecipeSaved = () => false, 
