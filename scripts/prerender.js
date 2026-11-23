@@ -1174,11 +1174,6 @@ async function runPrerender() {
     rawIndexHtml = rawIndexHtml.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${BASE_URL}/zaayka-logo.png" />`);
     rawIndexHtml = rawIndexHtml.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png" />`);
 
-    // Ensure domain canonicalization redirect script targets non-www
-    rawIndexHtml = rawIndexHtml.replace(
-      /window\.location\.hostname === 'zaayka\.in'[\s\S]*?window\.location\.replace\('https:\/\/www\.zaayka\.in'/,
-      "window.location.hostname === 'www.zaayka.in') {\n          window.location.replace('https://zaayka.in'"
-    );
 
     // Strip any existing json-ld script to prevent duplicate tags
     let updatedIndexHtml = rawIndexHtml.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');

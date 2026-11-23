@@ -11,15 +11,6 @@
     <link rel="alternate" hreflang="hi" href="https://zaayka.in/hi" />
     <link rel="alternate" hreflang="x-default" href="https://zaayka.in/" />
 
-    <!-- Immediate Domain Canonicalization (Redirect www.zaayka.in to https://zaayka.in) -->
-    <script>
-      (function() {
-        if (typeof window !== 'undefined' && window.location.hostname === 'www.zaayka.in') {
-          window.location.replace('https://zaayka.in' + window.location.pathname + window.location.search + window.location.hash);
-        }
-      })();
-    </script>
-
     <meta name="theme-color" content="#F97316" />
     <meta name="application-name" content="Zaayka" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -51,7 +42,11 @@
     <meta name="apple-mobile-web-app-title" content="Zaayka" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    </noscript>
 
     <!-- Schema.org JSON-LD Structured Data (WebSite + Organization) -->
     <script type="application/ld+json">
