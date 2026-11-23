@@ -29,6 +29,13 @@ const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { getRecipeFaqs } = await import('../src/utils/recipeSeoData.js');
 const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
 const { getRecipeMetadata, HOMEPAGE_METADATA } = await import('../src/utils/seoMetadata.js');
+const {
+  generateRecipeJsonLd,
+  generateFaqPageJsonLd,
+  generateWebSiteJsonLd,
+  generateBreadcrumbListJsonLd,
+  generateOrganizationJsonLd
+} = await import('../src/utils/schemaGenerator.js');
 
 const BASE_URL = 'https://www.zaayka.in';
 
@@ -72,57 +79,16 @@ function generateRecipeHtml(recipe) {
   const totalTime = prepTime + cookTime;
   const servings = recipe.servings || 4;
 
-  // Recipe JSON-LD Schema (compact)
-  const recipeSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Recipe',
-    name: h1Title,
-    headline: h1Title,
-    description: metaDesc,
-    image: [recipe.image_url],
-    author: { '@type': 'Organization', name: 'Zaayka Kitchen Team', url: BASE_URL },
-    publisher: { '@type': 'Organization', name: 'Zaayka', logo: { '@type': 'ImageObject', url: `${BASE_URL}/zaayka-logo.png` } },
-    datePublished: '2024-11-20',
-    dateModified: new Date().toISOString().split('T')[0],
-    prepTime: `PT${prepTime}M`,
-    cookTime: `PT${cookTime}M`,
-    totalTime: `PT${totalTime}M`,
-    recipeYield: `${servings} servings`,
-    recipeCategory: recipe.category_label || 'Main Course',
-    recipeCuisine: `${recipe.cuisine_region || 'Indian'} Cuisine`,
-    keywords: `${recipe.title}, Indian Recipe, ${recipe.cuisine_region}, Home Cooking, Traditional Indian Food`,
-    nutrition: {
-      '@type': 'NutritionInformation',
-      calories: `${recipe.calories || 320} calories`,
-      proteinContent: `${recipe.protein_g || 12} g`,
-      carbohydrateContent: `${recipe.carbs_g || 35} g`,
-      fatContent: `${recipe.fat_g || 14} g`
-    },
-    recipeIngredient: (recipe.ingredients || []).map(ing => `${ing.amount} ${ing.unit} ${ing.name}`.trim()),
-    recipeInstructions: (recipe.steps || []).map((step, idx) => ({
-      '@type': 'HowToStep',
-      name: step.title || `Cooking Phase ${idx + 1}`,
-      text: step.instruction,
-      position: idx + 1
-    })),
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: String(recipe.rating || 4.9),
-      ratingCount: String(recipe.reviews_count || 340),
-      bestRating: '5',
-      worstRating: '1'
-    }
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(faq => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer }
-    }))
-  };
+  // Google Rich Results Compliant Schemas (Recipe + FAQPage + BreadcrumbList + Organization)
+  const recipeSchema = generateRecipeJsonLd(recipe, { servings, servingsMultiplier: 1 });
+  const faqSchema = generateFaqPageJsonLd(faqs);
+  const breadcrumbSchema = generateBreadcrumbListJsonLd([
+    { name: 'Home', item: '/' },
+    { name: 'Recipes', item: '/recipes' },
+    { name: recipe.title, item: `/recipe/${slug}` }
+  ]);
+  const organizationSchema = generateOrganizationJsonLd();
+  const allPageSchemas = [recipeSchema, faqSchema, breadcrumbSchema, organizationSchema].filter(Boolean);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -154,7 +120,7 @@ function generateRecipeHtml(recipe) {
 <meta name="twitter:description" content="${metaDesc}"/>
 <meta name="twitter:image" content="${recipe.image_url}"/>
 <meta name="twitter:image:alt" content="${pageTitle}"/>
-<script type="application/ld+json">${JSON.stringify([recipeSchema, faqSchema])}</script>
+<script type="application/ld+json">${JSON.stringify(allPageSchemas)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -216,10 +182,13 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mb-3">Authentic Ingredients & Household Pantry</h2>
 <p class="text-xs text-neutral-500 mb-4">Standardized measurements for ${servings} servings. Use fresh, high-quality whole and ground spices for optimal aroma.</p>
 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700 dark:text-neutral-300">
-${(recipe.ingredients || []).map(ing => `
+${(recipe.ingredients || []).map(ing => {
+  const qty = ing.quantity !== undefined ? ing.quantity : (ing.amount || '');
+  return `
 <li itemprop="recipeIngredient" class="p-2.5 rounded-lg bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 flex justify-between">
-<span>${escapeHtml(ing.name)}</span><strong class="text-[#F97316]">${escapeHtml(ing.amount)} ${escapeHtml(ing.unit)}</strong>
-</li>`).join('')}
+<span>${escapeHtml(ing.name)}</span><strong class="text-[#F97316]">${escapeHtml(qty)} ${escapeHtml(ing.unit || '')}</strong>
+</li>`;
+}).join('')}
 </ul>
 </section>
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] mb-6">
@@ -227,7 +196,7 @@ ${(recipe.ingredients || []).map(ing => `
 <p class="text-xs text-neutral-500 mb-4">Follow every step sequentially. Observe sensory aroma cues and pan visual feedback carefully.</p>
 <ol itemprop="recipeInstructions" class="space-y-4">
 ${(recipe.steps || []).map((step, idx) => `
-<li itemprop="step" class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<li id="step-${step.step_number || (idx + 1)}" itemprop="step" class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-1">${idx + 1}. ${escapeHtml(step.title || `Cooking Phase ${idx + 1}`)}</h3>
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-2">${escapeHtml(step.instruction)}</p>
 ${step.tip ? `<p class="text-xs text-[#C2410C] dark:text-orange-300 bg-[#FCEEE3] dark:bg-neutral-900 p-2 rounded"><strong>Chef Tip:</strong> ${escapeHtml(step.tip)}</p>` : ''}
@@ -550,9 +519,23 @@ Every recipe published on Zaayka is thoroughly kitchen-tested on standard Indian
     }
   ];
 
+  const hubBreadcrumbs = {
+    recipes: [{ name: 'Home', item: '/' }, { name: 'All Recipes', item: '/recipes' }],
+    fridge: [{ name: 'Home', item: '/' }, { name: 'Smart Fridge Finder', item: '/fridge' }],
+    festivals: [{ name: 'Home', item: '/' }, { name: 'Festival Calendar', item: '/festivals' }],
+    about: [{ name: 'Home', item: '/' }, { name: 'About Zaayka', item: '/about' }]
+  };
+
   hubPages.forEach(hub => {
     const hubDir = path.resolve(publicDir, hub.route);
     fs.mkdirSync(hubDir, { recursive: true });
+
+    const breadcrumbSchema = generateBreadcrumbListJsonLd(hubBreadcrumbs[hub.route] || [
+      { name: 'Home', item: '/' },
+      { name: hub.title, item: `/${hub.route}` }
+    ]);
+    const organizationSchema = generateOrganizationJsonLd();
+    const hubSchemas = [breadcrumbSchema, organizationSchema].filter(Boolean);
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -580,6 +563,7 @@ Every recipe published on Zaayka is thoroughly kitchen-tested on standard Indian
 <meta name="twitter:description" content="${escapeHtml(hub.desc)}"/>
 <meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png"/>
 <meta name="twitter:image:alt" content="${escapeHtml(hub.title)}"/>
+<script type="application/ld+json">${JSON.stringify(hubSchemas)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -649,15 +633,23 @@ async function runPrerender() {
   if (fs.existsSync(indexPath)) {
     const rawIndexHtml = fs.readFileSync(indexPath, 'utf8');
     const homepageContent = generateHomepageContent();
+    const homepageSchemas = [generateWebSiteJsonLd(), generateOrganizationJsonLd()];
+    const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(homepageSchemas)}</script>`;
+
+    let updatedIndexHtml = rawIndexHtml;
+    // Strip any existing json-ld script to prevent duplicate tags
+    updatedIndexHtml = updatedIndexHtml.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    // Inject homepage JSON-LD before </head>
+    updatedIndexHtml = updatedIndexHtml.replace('</head>', `    ${jsonLdScript}\n  </head>`);
 
     // Replace everything between <body ...> and <script type="module" src="/src/main.jsx">
-    const updatedIndexHtml = rawIndexHtml.replace(
+    updatedIndexHtml = updatedIndexHtml.replace(
       /(<body[^>]*>)[\s\S]*?(<script type="module" src="\/src\/main\.jsx"><\/script>)/,
       `$1\n<div id="root">\n${homepageContent}\n</div>\n    $2`
     );
 
     fs.writeFileSync(indexPath, updatedIndexHtml, 'utf8');
-    console.log('✓ Successfully pre-rendered homepage semantic content directly inside index.html');
+    console.log('✓ Successfully pre-rendered homepage semantic content & Schema.org JSON-LD directly inside index.html');
   }
 
   console.log('--- Zaayka SSG Pre-rendering Complete: 100% Crawlable HTML Generated ---');

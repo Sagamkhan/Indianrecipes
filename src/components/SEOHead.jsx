@@ -192,7 +192,7 @@ export default function SEOHead({
       }
 
       // Build schemas array to inject
-      const allSchemas = [organizationSchema];
+      const allSchemas = [];
       if (breadcrumbSchema) allSchemas.push(breadcrumbSchema);
       if (schema) {
         if (Array.isArray(schema)) {
@@ -200,6 +200,11 @@ export default function SEOHead({
         } else {
           allSchemas.push(schema);
         }
+      }
+      // Ensure Organization entity is included
+      const hasOrg = allSchemas.some(s => s?.['@type'] === 'Organization');
+      if (!hasOrg) {
+        allSchemas.push(organizationSchema);
       }
 
       // Remove any previously injected schema scripts by this component

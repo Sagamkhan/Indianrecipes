@@ -11,6 +11,7 @@ import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVeget
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
+import { generateWebSiteJsonLd, generateOrganizationJsonLd } from '../utils/schemaGenerator';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
@@ -1033,18 +1034,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1000&auto=format&fit=crop&q=80'
   }, [recipes]);
 
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Zaayka',
-    url: 'https://www.zaayka.in/',
-    description: 'Authentic Indian recipes, ingredient-based kitchen matcher, distraction-free step-by-step cooking mode, and festival specials.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://www.zaayka.in/recipes?q={search_term_string}',
-      'query-input': 'required name=search_term_string'
-    }
-  };
+  const homepageSchemas = useMemo(() => {
+    return [generateWebSiteJsonLd(), generateOrganizationJsonLd()];
+  }, []);
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-12 sm:pb-16 font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white w-full max-w-full overflow-hidden box-border">
@@ -1054,7 +1046,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         description={currentLang === 'hi' ? HOMEPAGE_METADATA.hi.description : HOMEPAGE_METADATA.en.description}
         canonical="/"
         ogType="website"
-        schema={websiteSchema}
+        schema={homepageSchemas}
       />
 
       

@@ -11,6 +11,7 @@ import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCa
 import { getRecipeFaqs } from '../utils/recipeSeoData';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
+import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import AdSlot from '../components/AdSlot';
 import PhotoReviewSection from '../components/PhotoReviewSection';
 import PrintPreviewModal from '../components/PrintPreviewModal';
@@ -124,66 +125,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   const rawFaqs = getRecipeFaqs(recipe, recipeCost);
   const faqs = useTranslatedFaqs(rawFaqs);
 
-  const recipeSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Recipe",
-    "name": recipe.title,
-    "image": [recipe.image_url || DEFAULT_RECIPE_IMAGE],
-    "author": {
-      "@type": "Person",
-      "name": "Shahroz Khan"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Zaayka",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://zaayka.in/zaayka-logo.png"
-      }
-    },
-    "datePublished": "2024-01-15T08:00:00+05:30",
-    "description": recipe.description,
-    "prepTime": `PT${recipe.prep_time_mins || 15}M`,
-    "cookTime": `PT${recipe.cook_time_mins || 30}M`,
-    "totalTime": `PT${(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 30)}M`,
-    "recipeYield": `${servings} servings`,
-    "recipeCategory": recipe.cuisine_region || 'Indian',
-    "recipeCuisine": "Indian",
-    "keywords": `${recipe.title}, ${recipe.cuisine_region}, Indian recipes, step by step cooking, ghar par kaise banaye`,
-    "nutrition": {
-      "@type": "NutritionInformation",
-      "calories": `${scaledCalories} calories`,
-      "proteinContent": `${scaledProtein} g`,
-      "carbohydrateContent": `${scaledCarbs} g`,
-      "fatContent": `${scaledFat} g`
-    },
-    "recipeIngredient": (recipe.ingredients || []).map(
-      ing => `${((ing.quantity || 1) * servingsMultiplier).toFixed(1)} ${ing.unit || ''} ${ing.name}`
-    ),
-    "recipeInstructions": (recipe.steps || []).map(step => ({
-      "@type": "HowToStep",
-      "name": step.title || `Step ${step.step_number}`,
-      "text": step.instruction
-    })),
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": recipe.rating || 4.9,
-      "reviewCount": recipe.reviews_count || 324
-    }
-  };
+  const recipeSchema = useMemo(() => {
+    return generateRecipeJsonLd(recipe, {
+      servings,
+      servingsMultiplier
+    });
+  }, [recipe, servings, servingsMultiplier]);
 
-  const faqPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
+  const faqPageSchema = useMemo(() => {
+    return generateFaqPageJsonLd(faqs);
+  }, [faqs]);
 
   // Find 3-4 related recipes for smart internal linking
   const relatedRecipes = (recipes || [])
