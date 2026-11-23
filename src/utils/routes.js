@@ -1,16 +1,42 @@
 /**
- * Route normalization and detection utility for Zaayka (zaayka.in)
- * Supports both hash routing (#/recipes) and HTML5 path routing (/recipes).
+ * Route normalization, language detection, and resolution utility for Zaayka (zaayka.in)
+ * Supports both HTML5 path routing (/recipe/aloo-gobhi-matar) and hash routing (#/recipe/aloo-gobhi-matar),
+ * as well as dedicated Hindi routes (/hi/recipe/aloo-gobhi-matar).
  */
+
+export function getRouteLanguage(rawPath) {
+  if (!rawPath || typeof rawPath !== 'string') return 'en';
+  const clean = rawPath.replace(/^#\/?/, '/').split('?')[0].split('#')[0].trim();
+  if (clean === '/hi' || clean.startsWith('/hi/')) {
+    return 'hi';
+  }
+  return 'en';
+}
+
+export function stripLangPrefix(rawPath) {
+  if (!rawPath || typeof rawPath !== 'string') return '/';
+  let clean = rawPath.replace(/^#\/?/, '/').split('?')[0].split('#')[0].trim();
+  if (clean === '/hi') return '/';
+  if (clean.startsWith('/hi/')) {
+    clean = clean.slice(3);
+  }
+  if (!clean.startsWith('/')) clean = '/' + clean;
+  return clean || '/';
+}
+
+export function addLangPrefix(rawPath, lang = 'en') {
+  const base = stripLangPrefix(rawPath);
+  if (lang === 'hi') {
+    return base === '/' ? '/hi' : `/hi${base}`;
+  }
+  return base;
+}
 
 export function normalizeRoute(rawPath) {
   if (!rawPath || typeof rawPath !== 'string') return '/';
   
-  // Strip leading hash fragments (#/, #recipes, #)
-  let clean = rawPath.replace(/^#\/?/, '/');
-  
-  // Strip query string and secondary hashes
-  clean = clean.split('?')[0].split('#')[0].trim();
+  const lang = getRouteLanguage(rawPath);
+  let clean = stripLangPrefix(rawPath);
   
   // Strip trailing slashes except for root
   if (clean.length > 1 && clean.endsWith('/')) {
@@ -22,18 +48,18 @@ export function normalizeRoute(rawPath) {
   }
   
   // Universal aliases
-  if (clean === '/today' || clean === '/aaj-ki-recipe') return '/';
-  if (clean === '/kitchen' || clean === '/kitchen-pantry') return '/fridge';
-  if (clean === '/festivals-calendar') return '/festivals';
-  if (clean === '/favorites') return '/family-favorites';
-  if (clean === '/pantry') return '/fridge';
-  if (clean === '/privacy') return '/privacy-policy';
-  if (clean === '/terms-and-conditions') return '/terms';
-  if (clean === '/all-recipes') return '/recipes';
-  if (clean === '/home') return '/';
-  if (clean === '/profile') return '/history';
+  if (clean === '/today' || clean === '/aaj-ki-recipe') clean = '/';
+  else if (clean === '/kitchen' || clean === '/kitchen-pantry') clean = '/fridge';
+  else if (clean === '/festivals-calendar') clean = '/festivals';
+  else if (clean === '/favorites') clean = '/family-favorites';
+  else if (clean === '/pantry') clean = '/fridge';
+  else if (clean === '/privacy') clean = '/privacy-policy';
+  else if (clean === '/terms-and-conditions') clean = '/terms';
+  else if (clean === '/all-recipes') clean = '/recipes';
+  else if (clean === '/home') clean = '/';
+  else if (clean === '/profile') clean = '/history';
   
-  return clean || '/';
+  return addLangPrefix(clean, lang);
 }
 
 export function getActiveRoute() {

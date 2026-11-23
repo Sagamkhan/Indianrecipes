@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { RecipeProvider, useRecipes } from './context/RecipeContext';
 import { AdminProvider } from './context/AdminContext';
@@ -13,7 +13,7 @@ import PWAInstallPrompt from './components/PWAInstallPrompt';
 import MobileBottomNav from './components/MobileBottomNav';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
-import { normalizeRoute, getActiveRoute } from './utils/routes';
+import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from './utils/routes';
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { ShoppingBag } from 'lucide-react';
 
@@ -98,6 +98,8 @@ function AppContent() {
 
   const { activeCookingRecipe, closeCookingMode, recipes } = useRecipes();
   const { user } = useAuth();
+  const { currentLang } = useLanguage();
+  const coreRoute = stripLangPrefix(currentRoute);
 
   useEffect(() => {
     localStorage.setItem('zaayka_dark_mode', darkMode);
@@ -169,7 +171,11 @@ function AppContent() {
   }, []);
 
   const navigate = (path) => {
-    const clean = normalizeRoute(path);
+    let clean = normalizeRoute(path);
+    const isHindi = currentLang === 'hi' || currentRoute.startsWith('/hi');
+    if (isHindi && !clean.startsWith('/hi') && !clean.startsWith(ADMIN_BASE_ROUTE) && !clean.startsWith('/admin')) {
+      clean = addLangPrefix(clean, 'hi');
+    }
     window.location.hash = clean;
     setCurrentRoute(clean);
     setSelectedRecipe(null);
@@ -179,7 +185,9 @@ function AppContent() {
   const handleSelectRecipe = (recipe) => {
     setSelectedRecipe(recipe);
     if (recipe?.slug || recipe?.id) {
-      navigate(`/recipe/${recipe.slug || recipe.id}`);
+      const isHindi = currentLang === 'hi' || currentRoute.startsWith('/hi');
+      const targetSlug = recipe.slug || recipe.id;
+      navigate(isHindi ? `/hi/recipe/${targetSlug}` : `/recipe/${targetSlug}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -187,8 +195,8 @@ function AppContent() {
   // Modular clean route renderer
   const renderRouteContent = () => {
     // Direct Recipe Route: /recipe/:slug or /recipe/:id
-    if (currentRoute.startsWith('/recipe/')) {
-      const slugOrId = currentRoute.replace('/recipe/', '').split('?')[0].split('#')[0].replace(/\/+$/, '').trim();
+    if (coreRoute.startsWith('/recipe/')) {
+      const slugOrId = coreRoute.replace('/recipe/', '').split('?')[0].split('#')[0].replace(/\/+$/, '').trim();
       let matched = findRecipe(recipes, slugOrId);
       if (!matched && selectedRecipe) {
         const selSlug = String(selectedRecipe.slug || '').toLowerCase();
@@ -238,12 +246,12 @@ function AppContent() {
     }
 
     if (
-      currentRoute === '/' || 
-      currentRoute === '' || 
-      currentRoute === '/explore' ||
-      currentRoute === '/today' ||
-      currentRoute === '/aaj-ki-recipe' ||
-      currentRoute === '/home'
+      coreRoute === '/' || 
+      coreRoute === '' || 
+      coreRoute === '/explore' ||
+      coreRoute === '/today' ||
+      coreRoute === '/aaj-ki-recipe' ||
+      coreRoute === '/home'
     ) {
       return (
         <HomePage
@@ -253,7 +261,7 @@ function AppContent() {
       );
     }
 
-    if (currentRoute === '/dashboard') {
+    if (coreRoute === '/dashboard') {
       return (
         <DashboardPage
           onSelectRecipe={handleSelectRecipe}
@@ -262,40 +270,40 @@ function AppContent() {
       );
     }
 
-    if (currentRoute === '/login') {
+    if (coreRoute === '/login') {
       return <LoginPage onNavigate={navigate} />;
     }
 
-    if (currentRoute === '/history' || currentRoute === '/profile') {
+    if (coreRoute === '/history' || coreRoute === '/profile') {
       return <ProfilePage onNavigate={navigate} onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/recipes' || currentRoute === '/all-recipes') {
+    if (coreRoute === '/recipes' || coreRoute === '/all-recipes') {
       return <RecipesListPage recipes={recipes} onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/categories') {
+    if (coreRoute === '/categories') {
       return <CategoriesPage onNavigate={navigate} />;
     }
 
     if (
-      currentRoute === '/fridge' || 
-      currentRoute === '/pantry' || 
-      currentRoute === '/kitchen' || 
-      currentRoute === '/kitchen-pantry'
+      coreRoute === '/fridge' || 
+      coreRoute === '/pantry' || 
+      coreRoute === '/kitchen' || 
+      coreRoute === '/kitchen-pantry'
     ) {
       return <KitchenPantryPage onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/festivals' || currentRoute === '/festivals-calendar' || currentRoute.startsWith('/festival/')) {
+    if (coreRoute === '/festivals' || coreRoute === '/festivals-calendar' || coreRoute.startsWith('/festival/')) {
       return <FestivalCalendarPage onSelectRecipe={handleSelectRecipe} />;
     }
 
     // Clean SEO-Friendly Category Permalinks: /category/:slug
-    if (currentRoute.startsWith('/category/')) {
+    if (coreRoute.startsWith('/category/')) {
       return (
         <CategoryDetailPage
-          currentRoute={currentRoute}
+          currentRoute={coreRoute}
           recipes={recipes}
           onSelectRecipe={handleSelectRecipe}
           onNavigate={navigate}
@@ -303,11 +311,11 @@ function AppContent() {
       );
     }
 
-    if (currentRoute === '/family-favorites' || currentRoute === '/meal-plan') {
+    if (coreRoute === '/family-favorites' || coreRoute === '/meal-plan') {
       return <FamilyPreferencesPage onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (currentRoute === '/shop') {
+    if (coreRoute === '/shop') {
       return (
         <div className="p-8 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-border dark:border-brand-darkBorder shadow-warm text-center space-y-3">
           <ShoppingBag className="w-12 h-12 text-zaayka-600 mx-auto" />
@@ -327,14 +335,14 @@ function AppContent() {
       '/disclaimer', '/return-refund-policy', '/fssai-policy', 
       '/cookie-policy', '/dmca', '/sitemap'
     ];
-    if (legalRoutes.includes(currentRoute)) {
-      const pageType = currentRoute.replace('/', '');
+    if (legalRoutes.includes(coreRoute)) {
+      const pageType = coreRoute.replace('/', '');
       return <LegalPage pageType={pageType} onNavigate={navigate} />;
     }
 
     // Block Default /admin Path: Do NOT expose /#/admin or /admin.
     // Automatically redirect back to public Homepage (/#/)
-    if (currentRoute === '/admin' || currentRoute.startsWith('/admin')) {
+    if (coreRoute === '/admin' || coreRoute.startsWith('/admin')) {
       if (typeof window !== 'undefined') {
         window.location.hash = '/';
       }
@@ -347,7 +355,7 @@ function AppContent() {
     }
 
     // Hidden Admin Panel URL (/#/zaayka-control-786/*) with Dedicated Login Gate Guard
-    if (currentRoute.startsWith(ADMIN_BASE_ROUTE)) {
+    if (coreRoute.startsWith(ADMIN_BASE_ROUTE)) {
       if (!isAdminAuthenticated) {
         return (
           <AdminLoginGate
@@ -362,11 +370,11 @@ function AppContent() {
 
       // Sub-route: Add New or Edit Recipe
       if (
-        currentRoute === `${ADMIN_BASE_ROUTE}/recipes/new` || 
-        currentRoute.startsWith(`${ADMIN_BASE_ROUTE}/recipes/edit`)
+        coreRoute === `${ADMIN_BASE_ROUTE}/recipes/new` || 
+        coreRoute.startsWith(`${ADMIN_BASE_ROUTE}/recipes/edit`)
       ) {
-        const editId = currentRoute.startsWith(`${ADMIN_BASE_ROUTE}/recipes/edit`)
-          ? currentRoute.replace(`${ADMIN_BASE_ROUTE}/recipes/edit/`, '').replace(`${ADMIN_BASE_ROUTE}/recipes/edit`, '')
+        const editId = coreRoute.startsWith(`${ADMIN_BASE_ROUTE}/recipes/edit`)
+          ? coreRoute.replace(`${ADMIN_BASE_ROUTE}/recipes/edit/`, '').replace(`${ADMIN_BASE_ROUTE}/recipes/edit`, '')
           : null;
         return (
           <AdminRecipeFormPage
@@ -379,7 +387,7 @@ function AppContent() {
       }
 
       // Sub-route: Bulk Upload
-      if (currentRoute === `${ADMIN_BASE_ROUTE}/bulk-upload`) {
+      if (coreRoute === `${ADMIN_BASE_ROUTE}/bulk-upload`) {
         return (
           <AdminBulkUploadPage
             onNavigate={navigate}
@@ -390,7 +398,7 @@ function AppContent() {
       }
 
       // Sub-route: User Management
-      if (currentRoute === `${ADMIN_BASE_ROUTE}/users`) {
+      if (coreRoute === `${ADMIN_BASE_ROUTE}/users`) {
         return (
           <AdminUsersPage
             onNavigate={navigate}
@@ -402,9 +410,9 @@ function AppContent() {
 
       // Sub-routes: Dashboard, Recipes, AdSense, Festivals
       let initialTab = 'dashboard';
-      if (currentRoute.includes('/recipes')) initialTab = 'recipes';
-      else if (currentRoute.includes('/adsense')) initialTab = 'adsense';
-      else if (currentRoute.includes('/festivals')) initialTab = 'festivals';
+      if (coreRoute.includes('/recipes')) initialTab = 'recipes';
+      else if (coreRoute.includes('/adsense')) initialTab = 'adsense';
+      else if (coreRoute.includes('/festivals')) initialTab = 'festivals';
 
       return (
         <AdminPage
@@ -421,8 +429,8 @@ function AppContent() {
     );
   };
 
-  if (currentRoute.startsWith('/cooking-mode')) {
-    const rId = currentRoute.replace('/cooking-mode/', '').replace('/cooking-mode', '') || 'biryani';
+  if (coreRoute.startsWith('/cooking-mode')) {
+    const rId = coreRoute.replace('/cooking-mode/', '').replace('/cooking-mode', '') || 'biryani';
     return (
       <Suspense fallback={<LightweightLoader />}>
         <CookingModePage
@@ -435,7 +443,7 @@ function AppContent() {
     );
   }
 
-  const isAdminRoute = currentRoute.startsWith(ADMIN_BASE_ROUTE) || currentRoute.startsWith('/admin');
+  const isAdminRoute = coreRoute.startsWith(ADMIN_BASE_ROUTE) || coreRoute.startsWith('/admin');
 
   return (
     <div className={`min-h-screen flex flex-col w-full max-w-full overflow-x-hidden ${isAdminRoute ? '' : 'bg-brand-bg dark:bg-brand-darkBg text-brand-charcoal dark:text-neutral-100'} transition-colors font-sans`}>
@@ -460,7 +468,7 @@ function AppContent() {
       <main className={`flex-1 w-full ${
         isAdminRoute 
           ? '' 
-          : currentRoute.startsWith('/recipe/')
+          : coreRoute.startsWith('/recipe/')
             ? 'max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
             : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
       }`}>
@@ -483,7 +491,7 @@ function AppContent() {
       )}
 
       {/* Native Android Mobile Bottom Navigation Bar (Hidden on Desktop & Recipe Detail) */}
-      {!isAdminRoute && !currentRoute.startsWith('/recipe/') && (
+      {!isAdminRoute && !coreRoute.startsWith('/recipe/') && (
         <MobileBottomNav
           currentRoute={currentRoute}
           navigate={navigate}

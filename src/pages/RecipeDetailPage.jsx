@@ -9,6 +9,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useLanguage, useTranslatedRecipe, useTranslatedFaqs } from '../context/LanguageContext';
 import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCalculator';
 import { getRecipeFaqs } from '../utils/recipeSeoData';
+import { getLocalizedRecipe } from '../data/recipeI18n';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -23,7 +24,10 @@ const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f58
 export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavigate }) {
   const { recipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
   const { t, currentLang } = useLanguage();
-  const recipe = useTranslatedRecipe(initialRecipe);
+  const localizedBase = useMemo(() => {
+    return getLocalizedRecipe(initialRecipe, currentLang) || initialRecipe;
+  }, [initialRecipe, currentLang]);
+  const recipe = useTranslatedRecipe(localizedBase);
 
   const seoH1Title = useMemo(() => {
     if (!recipe?.title) return 'Authentic Indian Recipe';
@@ -121,16 +125,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
     }
   };
 
-  // Dynamic Google Rich Results Recipe & FAQPage JSON-LD Schemas
-  const rawFaqs = getRecipeFaqs(recipe, recipeCost);
+  // Dynamic Google Rich Results Recipe & FAQPage JSON-LD Schemas (100% Pure Language)
+  const rawFaqs = useMemo(() => {
+    return getRecipeFaqs(recipe, recipeCost, currentLang);
+  }, [recipe, recipeCost, currentLang]);
   const faqs = useTranslatedFaqs(rawFaqs);
 
   const recipeSchema = useMemo(() => {
     return generateRecipeJsonLd(recipe, {
       servings,
-      servingsMultiplier
+      servingsMultiplier,
+      lang: currentLang
     });
-  }, [recipe, servings, servingsMultiplier]);
+  }, [recipe, servings, servingsMultiplier, currentLang]);
 
   const faqPageSchema = useMemo(() => {
     return generateFaqPageJsonLd(faqs);
@@ -206,9 +213,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         ogImage={recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE}
         ogType="article"
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: 'Recipes', item: '/recipes' },
-          { name: recipeMeta.title, item: `/recipe/${recipe.slug || recipe.id}` }
+          { name: currentLang === 'hi' ? 'होम' : 'Home', item: currentLang === 'hi' ? '/hi' : '/' },
+          { name: currentLang === 'hi' ? 'व्यंजन' : 'Recipes', item: currentLang === 'hi' ? '/hi/recipes' : '/recipes' },
+          { name: recipeMeta.title, item: currentLang === 'hi' ? `/hi/recipe/${recipe.slug || recipe.id}` : `/recipe/${recipe.slug || recipe.id}` }
         ]}
         schema={[recipeSchema, faqPageSchema]}
       />

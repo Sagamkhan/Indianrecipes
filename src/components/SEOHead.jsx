@@ -7,10 +7,11 @@ const SITE_URL = 'https://www.zaayka.in';
 
 /**
  * Resolves a pristine canonical URL standardized to https://www.zaayka.in
- * Strips tracking parameters (?utm_*, ?fbclid=, etc.) and hash fragments (#/...)
+/**
+ * Resolves clean base path (stripped of /hi and hash/query params)
  */
-export function resolveCanonicalUrl(explicitCanonical) {
-  let pathStr = explicitCanonical;
+export function getAlternateUrls(explicitPath) {
+  let pathStr = explicitPath;
   if (!pathStr && typeof window !== 'undefined') {
     if (window.location.hash && window.location.hash.startsWith('#/')) {
       pathStr = window.location.hash.replace(/^#/, '');
@@ -20,23 +21,36 @@ export function resolveCanonicalUrl(explicitCanonical) {
   }
 
   let clean = String(pathStr || '/').trim();
-  // Strip external or non-www domain
   clean = clean.replace(/^https?:\/\/(www\.)?zaayka\.in/i, '');
-  // Strip hash routing fragments (#/ or #)
   clean = clean.replace(/^#\/?/, '/').replace(/^\/#\/?/, '/');
-  // Strip tracking parameters (utm_*, fbclid, gclid, ref, etc.)
   clean = clean.split('?')[0].split('#')[0].trim();
 
-  if (!clean.startsWith('/')) {
-    clean = '/' + clean;
+  // Strip /hi or /hi/ prefix to get root path
+  let basePath = clean;
+  if (basePath === '/hi') {
+    basePath = '/';
+  } else if (basePath.startsWith('/hi/')) {
+    basePath = basePath.slice(3);
   }
-  // Remove trailing slashes for subpaths
-  if (clean.length > 1 && clean.endsWith('/')) {
-    clean = clean.slice(0, -1);
-  }
-  if (!clean) clean = '/';
+  if (!basePath.startsWith('/')) basePath = '/' + basePath;
+  if (basePath.length > 1 && basePath.endsWith('/')) basePath = basePath.slice(0, -1);
+  if (!basePath) basePath = '/';
 
-  return `${SITE_URL}${clean === '/' ? '/' : clean}`;
+  const enUrl = `${SITE_URL}${basePath === '/' ? '/' : basePath}`;
+  const hiUrl = `${SITE_URL}/hi${basePath === '/' ? '' : basePath}`;
+  const xDefaultUrl = enUrl;
+
+  return { enUrl, hiUrl, xDefaultUrl, basePath };
+}
+
+/**
+ * Resolves a pristine canonical URL standardized to https://www.zaayka.in
+ * Self-references the active language (English vs Hindi)
+ */
+export function resolveCanonicalUrl(explicitCanonical, lang = 'en') {
+  const { enUrl, hiUrl, basePath } = getAlternateUrls(explicitCanonical);
+  const isHi = lang === 'hi' || (typeof explicitCanonical === 'string' && (explicitCanonical === '/hi' || explicitCanonical.startsWith('/hi/')));
+  return isHi ? hiUrl : enUrl;
 }
 
 /**
@@ -103,7 +117,7 @@ export default function SEOHead({
       }
 
       // 4. Strict Self-Referencing Canonical Tag
-      const resolvedCanonical = resolveCanonicalUrl(canonical);
+      const resolvedCanonical = resolveCanonicalUrl(canonical, currentLang);
       let canonicalTag = document.querySelector('link[rel="canonical"]');
       if (!isNoIndex) {
         if (!canonicalTag) {
@@ -115,6 +129,25 @@ export default function SEOHead({
       } else if (canonicalTag && typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.hash.includes('admin'))) {
         canonicalTag.remove();
       }
+
+      // 5. Reciprocal Hreflang Link Annotations (en, hi, x-default)
+      const { enUrl, hiUrl, xDefaultUrl } = getAlternateUrls(canonical);
+      const setLinkTag = (rel, hreflang, href) => {
+        try {
+          let el = document.querySelector(`link[rel="${rel}"][hreflang="${hreflang}"]`);
+          if (!el) {
+            el = document.createElement('link');
+            el.setAttribute('rel', rel);
+            el.setAttribute('hreflang', hreflang);
+            document.head.appendChild(el);
+          }
+          el.setAttribute('href', href);
+        } catch (_) {}
+      };
+
+      setLinkTag('alternate', 'en', enUrl);
+      setLinkTag('alternate', 'hi', hiUrl);
+      setLinkTag('alternate', 'x-default', xDefaultUrl);
 
       // Safe image URL (Standardized to 1200x630 ratio asset)
       const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_OG_IMAGE;

@@ -136,6 +136,30 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/hi/recipe/:slug",
+      "destination": "/hi/recipe/:slug/index.html"
+    },
+    {
+      "source": "/hi/recipes",
+      "destination": "/hi/recipes/index.html"
+    },
+    {
+      "source": "/hi/fridge",
+      "destination": "/hi/fridge/index.html"
+    },
+    {
+      "source": "/hi/festivals",
+      "destination": "/hi/festivals/index.html"
+    },
+    {
+      "source": "/hi/about",
+      "destination": "/hi/about/index.html"
+    },
+    {
+      "source": "/hi",
+      "destination": "/hi/index.html"
+    },
+    {
       "source": "/((?!api/|zaayka-control-786).*.)",
       "destination": "/index.html"
     }

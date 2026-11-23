@@ -1035,8 +1035,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
   }, [recipes]);
 
   const homepageSchemas = useMemo(() => {
-    return [generateWebSiteJsonLd(), generateOrganizationJsonLd()];
-  }, []);
+    return [generateWebSiteJsonLd(currentLang), generateOrganizationJsonLd()];
+  }, [currentLang]);
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-12 sm:pb-16 font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white w-full max-w-full overflow-hidden box-border">
@@ -1044,7 +1044,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       <SEOHead
         title={currentLang === 'hi' ? HOMEPAGE_METADATA.hi.title : HOMEPAGE_METADATA.en.title}
         description={currentLang === 'hi' ? HOMEPAGE_METADATA.hi.description : HOMEPAGE_METADATA.en.description}
-        canonical="/"
+        canonical={currentLang === 'hi' ? '/hi' : '/'}
         ogType="website"
         schema={homepageSchemas}
       />

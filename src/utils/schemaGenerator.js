@@ -40,7 +40,8 @@ export function generateRecipeJsonLd(recipe, options = {}) {
   if (!recipe) return null;
 
   const slug = recipe.slug || recipe.id || '';
-  const canonicalUrl = `${BASE_URL}/recipe/${slug}`;
+  const isHi = options.lang === 'hi';
+  const canonicalUrl = isHi ? `${BASE_URL}/hi/recipe/${slug}` : `${BASE_URL}/recipe/${slug}`;
   const servings = options.servings || recipe.servings || 4;
   const multiplier = options.servingsMultiplier || 1;
 
@@ -49,15 +50,17 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     const qty = ing.quantity !== undefined ? ing.quantity : (ing.amount !== undefined ? ing.amount : 1);
     const scaled = (qty * multiplier);
     const displayQty = (scaled % 1 === 0) ? scaled.toString() : scaled.toFixed(1);
-    const unitStr = ing.unit ? `${ing.unit} ` : '';
-    return `${displayQty} ${unitStr}${ing.name || ''}`.trim();
+    const unit = isHi ? (ing.unit_hi || ing.unit || '') : (ing.unit || '');
+    const unitStr = unit ? `${unit} ` : '';
+    const name = isHi ? (ing.name_hi || ing.name || '') : (ing.name_en || ing.name || '');
+    return `${displayQty} ${unitStr}${name}`.trim();
   }).filter(Boolean);
 
   // Format instructions as structured HowToStep objects
   const recipeInstructions = (recipe.steps || []).map((step, idx) => ({
     '@type': 'HowToStep',
-    name: step.title || `Step ${step.step_number || (idx + 1)}`,
-    text: step.instruction || '',
+    name: (isHi ? step.title_hi : step.title_en) || step.title || `Step ${step.step_number || (idx + 1)}`,
+    text: (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '',
     url: `${canonicalUrl}#step-${step.step_number || (idx + 1)}`,
     position: idx + 1
   }));
@@ -88,11 +91,15 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     servingSize: `1 serving (${servings} total)`
   };
 
+  const recipeTitle = isHi ? (recipe.title_hi || recipe.title) : (recipe.title_en || recipe.title);
+  const recipeDesc = isHi ? (recipe.description_hi || recipe.description) : (recipe.description_en || recipe.description);
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
-    name: recipe.title,
-    headline: recipe.title,
+    name: recipeTitle,
+    headline: recipeTitle,
+    inLanguage: isHi ? 'hi' : 'en',
     image: getRecipeImageUrls(recipe.image_url),
     author: {
       '@type': 'Organization',
@@ -110,14 +117,14 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     },
     datePublished: '2024-01-15T08:00:00+05:30',
     dateModified: new Date().toISOString().split('T')[0],
-    description: recipe.description || `Authentic ${recipe.title} step-by-step recipe with ingredients, cooking timer, and chef tips.`,
+    description: recipeDesc || `Authentic ${recipeTitle} step-by-step recipe with ingredients, cooking timer, and chef tips.`,
     prepTime: `PT${prepTime}M`,
     cookTime: `PT${cookTime}M`,
     totalTime: `PT${totalTime}M`,
     recipeYield: `${servings} servings`,
     recipeCategory: category,
     recipeCuisine: 'Indian',
-    keywords: `${recipe.title}, Indian recipes, traditional cooking, authentic Indian food, step-by-step recipe`,
+    keywords: `${recipeTitle}, Indian recipes, traditional cooking, authentic Indian food, step-by-step recipe`,
     recipeIngredient,
     recipeInstructions,
     nutrition,
@@ -160,20 +167,23 @@ export function generateFaqPageJsonLd(faqs) {
 /**
  * 3. WebSite JSON-LD Generator (Sitelinks Searchbox)
  */
-export function generateWebSiteJsonLd() {
+export function generateWebSiteJsonLd(lang = 'en') {
+  const isHi = lang === 'hi';
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Zaayka',
-    alternateName: ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
-    url: `${BASE_URL}/`,
-    description: 'Authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.',
-    inLanguage: 'en',
+    name: isHi ? 'ज़ायका' : 'Zaayka',
+    alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
+    url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`,
+    description: isHi 
+      ? '100+ प्रामाणिक भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
+      : 'Authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.',
+    inLanguage: isHi ? 'hi' : 'en',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${BASE_URL}/recipes?q={search_term_string}`
+        urlTemplate: isHi ? `${BASE_URL}/hi/recipes?q={search_term_string}` : `${BASE_URL}/recipes?q={search_term_string}`
       },
       'query-input': 'required name=search_term_string'
     }

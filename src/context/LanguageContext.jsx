@@ -37,8 +37,14 @@ export async function translateRecipe(recipe, targetLang) {
   return translateRecipeWithGemini(recipe, targetLang);
 }
 
+import { getRouteLanguage, addLangPrefix, stripLangPrefix } from '../utils/routes';
+
 export function LanguageProvider({ children }) {
   const [currentLang, setCurrentLang] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const fromUrl = getRouteLanguage(window.location.hash || window.location.pathname);
+      if (fromUrl === 'hi') return 'hi';
+    }
     return localStorage.getItem('zaayka_lang') || 'en'; // 100% Pure English default
   });
   const [toastMessage, setToastMessage] = useState(null);
@@ -54,6 +60,25 @@ export function LanguageProvider({ children }) {
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
   }, [currentLang, isRtl]);
 
+  // Sync language with browser navigation (back/forward and hash links)
+  useEffect(() => {
+    const handleUrlChange = () => {
+      if (typeof window === 'undefined') return;
+      const path = window.location.hash ? window.location.hash.replace(/^#/, '') : window.location.pathname;
+      const detected = getRouteLanguage(path);
+      if (detected && detected !== currentLang && (detected === 'hi' || (detected === 'en' && currentLang === 'hi'))) {
+        setCurrentLang(detected);
+      }
+    };
+
+    window.addEventListener('hashchange', handleUrlChange);
+    window.addEventListener('popstate', handleUrlChange);
+    return () => {
+      window.removeEventListener('hashchange', handleUrlChange);
+      window.removeEventListener('popstate', handleUrlChange);
+    };
+  }, [currentLang]);
+
   const t = (key, defaultText = '') => {
     const langDict = TRANSLATIONS[currentLang];
     if (langDict && langDict[key]) {
@@ -66,7 +91,7 @@ export function LanguageProvider({ children }) {
     return defaultText || key;
   };
 
-  const changeLanguage = (code) => {
+  const changeLanguage = (code, updateUrl = true) => {
     if (LANGUAGES.some(l => l.code === code)) {
       setCurrentLang(code);
       const msg = TRANSLATIONS[code]?.langSwitched || `Language switched to ${code}`;
@@ -74,6 +99,17 @@ export function LanguageProvider({ children }) {
       setTimeout(() => {
         setToastMessage((prev) => (prev === msg ? null : prev));
       }, 2500);
+
+      if (updateUrl && typeof window !== 'undefined') {
+        const activeHash = window.location.hash || '#/';
+        const rawPath = activeHash.replace(/^#/, '') || window.location.pathname || '/';
+        const newPath = addLangPrefix(rawPath, code);
+        if (window.location.hash) {
+          window.location.hash = newPath;
+        } else if (window.history && window.history.pushState) {
+          window.history.pushState({}, '', newPath);
+        }
+      }
     }
   };
 

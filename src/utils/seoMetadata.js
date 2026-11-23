@@ -131,7 +131,7 @@ export function getRecipeMetadata(recipe, lang = 'en') {
     ogDescription: description,
     ogImage: imageUrl,
     ogType: 'article',
-    canonical: `/recipe/${recipe.slug || recipe.id}`
+    canonical: isHindi ? `/hi/recipe/${recipe.slug || recipe.id}` : `/recipe/${recipe.slug || recipe.id}`
   };
 }
 

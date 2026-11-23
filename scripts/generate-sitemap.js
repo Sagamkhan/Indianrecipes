@@ -28,52 +28,41 @@ async function generateSitemap() {
   const urls = [];
 
   // 1. Core Primary Hub Pages
-  urls.push({
-    loc: `${BASE_URL}/`,
-    lastmod: TODAY,
-    changefreq: 'daily',
-    priority: '1.0',
-    alternates: [
-      { lang: 'en', href: `${BASE_URL}/` },
-      { lang: 'hi', href: `${BASE_URL}/?lang=hi` },
-      { lang: 'x-default', href: `${BASE_URL}/` }
-    ]
-  });
+  const coreHubs = [
+    { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
+    { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
+    { enPath: '/fridge', hiPath: '/hi/fridge', priority: '0.8', changefreq: 'weekly' },
+    { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
+    { enPath: '/about', hiPath: '/hi/about', priority: '0.7', changefreq: 'monthly' }
+  ];
 
-  urls.push({
-    loc: `${BASE_URL}/recipes`,
-    lastmod: TODAY,
-    changefreq: 'daily',
-    priority: '0.9',
-    alternates: [
-      { lang: 'en', href: `${BASE_URL}/recipes` },
-      { lang: 'hi', href: `${BASE_URL}/recipes?lang=hi` },
-      { lang: 'x-default', href: `${BASE_URL}/recipes` }
-    ]
-  });
+  coreHubs.forEach(hub => {
+    const enUrl = `${BASE_URL}${hub.enPath || '/'}`;
+    const hiUrl = `${BASE_URL}${hub.hiPath}`;
+    const xDefaultUrl = enUrl;
+    const alternates = [
+      { lang: 'en', href: enUrl },
+      { lang: 'hi', href: hiUrl },
+      { lang: 'x-default', href: xDefaultUrl }
+    ];
 
-  urls.push({
-    loc: `${BASE_URL}/fridge`,
-    lastmod: TODAY,
-    changefreq: 'weekly',
-    priority: '0.8',
-    alternates: [
-      { lang: 'en', href: `${BASE_URL}/fridge` },
-      { lang: 'hi', href: `${BASE_URL}/fridge?lang=hi` },
-      { lang: 'x-default', href: `${BASE_URL}/fridge` }
-    ]
-  });
+    // English URL Entry
+    urls.push({
+      loc: enUrl,
+      lastmod: TODAY,
+      changefreq: hub.changefreq,
+      priority: hub.priority,
+      alternates
+    });
 
-  urls.push({
-    loc: `${BASE_URL}/festivals`,
-    lastmod: TODAY,
-    changefreq: 'weekly',
-    priority: '0.8',
-    alternates: [
-      { lang: 'en', href: `${BASE_URL}/festivals` },
-      { lang: 'hi', href: `${BASE_URL}/festivals?lang=hi` },
-      { lang: 'x-default', href: `${BASE_URL}/festivals` }
-    ]
+    // Hindi URL Entry
+    urls.push({
+      loc: hiUrl,
+      lastmod: TODAY,
+      changefreq: hub.changefreq,
+      priority: hub.priority,
+      alternates
+    });
   });
 
   urls.push({
@@ -90,19 +79,34 @@ async function generateSitemap() {
     priority: '0.6'
   });
 
-  // 2. Published Recipe URLs (With English, Hindi, and x-default Alternate Hreflang Tags)
+  // 2. Published Recipe URLs (Both English & Hindi with Reciprocal Hreflang Tags)
   INITIAL_RECIPES.forEach(recipe => {
     const slug = recipe.slug || recipe.id;
+    const enUrl = `${BASE_URL}/recipe/${slug}`;
+    const hiUrl = `${BASE_URL}/hi/recipe/${slug}`;
+    const xDefaultUrl = enUrl;
+    const alternates = [
+      { lang: 'en', href: enUrl },
+      { lang: 'hi', href: hiUrl },
+      { lang: 'x-default', href: xDefaultUrl }
+    ];
+
+    // English Recipe Entry
     urls.push({
-      loc: `${BASE_URL}/recipe/${slug}`,
+      loc: enUrl,
       lastmod: TODAY,
       changefreq: 'weekly',
       priority: '0.9',
-      alternates: [
-        { lang: 'en', href: `${BASE_URL}/recipe/${slug}` },
-        { lang: 'hi', href: `${BASE_URL}/recipe/${slug}?lang=hi` },
-        { lang: 'x-default', href: `${BASE_URL}/recipe/${slug}` }
-      ]
+      alternates
+    });
+
+    // Hindi Recipe Entry
+    urls.push({
+      loc: hiUrl,
+      lastmod: TODAY,
+      changefreq: 'weekly',
+      priority: '0.9',
+      alternates
     });
   });
 

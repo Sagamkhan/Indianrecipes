@@ -68,33 +68,7 @@ export const POPULAR_SEARCH_KEYWORDS = [
 ];
 
 /**
- * Generate 3-4 rich, keyword-optimized FAQs for any recipe
+ * Generate 3-4 rich, keyword-optimized FAQs for any recipe with 100% Pure Language Separation
  */
-export function getRecipeFaqs(recipe, estCost = 180) {
-  const title = recipe?.title || 'this dish';
-  const shortTitle = title.split('(')[0].trim();
-  const cost = typeof estCost === 'object' ? (estCost.totalCost || 180) : estCost;
+export { getRecipeFaqs } from '../data/recipeI18n.js';
 
-  return [
-    {
-      question: `How much does it cost to make ${shortTitle} at home?`,
-      answer: `Making authentic ${shortTitle} at home in India costs approximately ₹${cost} for ${recipe?.servings || 4} servings. That is around ₹${Math.round(cost / (recipe?.servings || 4))} per person, which is nearly 65% cheaper than ordering from a restaurant while using 100% fresh, hygienic pantry ingredients.`
-    },
-    {
-      question: `Can I make ${shortTitle} without onion and garlic (Jain/Satvik style)?`,
-      answer: recipe?.substitution_tip 
-        ? `${recipe.substitution_tip} For a pure Satvik/Jain preparation, replace onion and garlic with a pinch of aromatic Hing (Asafoetida) and a smooth tomato-cashew puree or fresh curd for rich gravy body.`
-        : `Yes! You can easily prepare a delicious Satvik/Jain version of ${shortTitle} by omitting onions and garlic. Use a pinch of premium Hing (Asafoetida) in hot desi ghee or oil, and add fresh tomato puree with soaked cashew paste to create an equally rich, velvety sauce.`
-    },
-    {
-      question: `How long can I store ${shortTitle} and what is the best way to reheat it?`,
-      answer: recipe?.finishing_notes?.storage_and_reheating
-        ? recipe.finishing_notes.storage_and_reheating
-        : `${shortTitle} stays fresh in an airtight container in the refrigerator for up to 3 days. To reheat, warm it on low flame in a covered pan with 2 tablespoons of water or milk to restore its original silky texture, aroma, and moisture.`
-    },
-    {
-      question: `What are the chef's secret tips for authentic restaurant-style ${shortTitle}?`,
-      answer: `For genuine dhaba and restaurant flavour: (1) Slow cook the masala base until oil or ghee separates cleanly from the edges; (2) Use freshly ground whole spices rather than pre-packaged powder; and (3) Finish with a gentle crush of roasted Kasuri Methi and a dollop of homemade white butter or desi ghee just before serving.`
-    }
-  ];
-}

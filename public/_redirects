@@ -20,6 +20,12 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /fridge                  /fridge/index.html          200
 /festivals               /festivals/index.html       200
 /about                   /about/index.html           200
+/hi/recipe/:slug         /hi/recipe/:slug/index.html 200
+/hi/recipes              /hi/recipes/index.html      200
+/hi/fridge               /hi/fridge/index.html       200
+/hi/festivals            /hi/festivals/index.html    200
+/hi/about                /hi/about/index.html        200
+/hi                      /hi/index.html              200
 
 # 4. Universal SPA Fallback
 /*                       /index.html                 200
