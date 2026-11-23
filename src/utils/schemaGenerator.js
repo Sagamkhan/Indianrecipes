@@ -1,5 +1,5 @@
 /**
- * Schema.org Structured Data (JSON-LD) Generator for Zaayka (https://www.zaayka.in)
+ * Schema.org Structured Data (JSON-LD) Generator for Zaayka (https://zaayka.in)
  * Adheres 100% to Google Search Central Rich Results Guidelines:
  * - Recipe Rich Result: Cooking times, ingredients, HowToSteps, nutrition, ratings
  * - FAQPage Rich Result: 100% parity with visible accordion content
@@ -8,7 +8,7 @@
  * - Organization: Entity signals & E-E-A-T
  */
 
-const BASE_URL = 'https://www.zaayka.in';
+const BASE_URL = 'https://zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.png`;
 
 /**

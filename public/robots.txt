@@ -1,4 +1,4 @@
-# Robots.txt for Zaayka (https://www.zaayka.in)
+# Robots.txt for Zaayka (https://zaayka.in)
 # Standard Web Crawlers & Major Search Engines
 
 # Explicit directives for Google Search & AdSense
@@ -50,5 +50,5 @@ Disallow: /zaayka-control-786/
 Disallow: /zaayka-control-786
 
 # Host specification & XML Sitemap Location (Canonical Domain)
-Host: https://www.zaayka.in
-Sitemap: https://www.zaayka.in/sitemap.xml
+Host: https://zaayka.in
+Sitemap: https://zaayka.in/sitemap.xml

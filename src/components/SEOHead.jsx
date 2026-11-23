@@ -3,10 +3,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { clampText, DEFAULT_OG_IMAGE, HOMEPAGE_METADATA } from '../utils/seoMetadata';
 
 // Standardized Primary Canonical Domain
-const SITE_URL = 'https://www.zaayka.in';
+const SITE_URL = 'https://zaayka.in';
 
-/**
- * Resolves a pristine canonical URL standardized to https://www.zaayka.in
 /**
  * Resolves clean base path (stripped of /hi and hash/query params)
  */
@@ -44,7 +42,7 @@ export function getAlternateUrls(explicitPath) {
 }
 
 /**
- * Resolves a pristine canonical URL standardized to https://www.zaayka.in
+ * Resolves a pristine canonical URL standardized to https://zaayka.in
  * Self-references the active language (English vs Hindi)
  */
 export function resolveCanonicalUrl(explicitCanonical, lang = 'en') {
@@ -54,7 +52,7 @@ export function resolveCanonicalUrl(explicitCanonical, lang = 'en') {
 }
 
 /**
- * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://www.zaayka.in)
+ * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://zaayka.in)
  * Guarantees zero snippet truncation across Google mobile & desktop:
  * - Titles strictly under 58 characters
  * - Descriptions strictly under 128 characters

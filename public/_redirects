@@ -1,11 +1,11 @@
 # =========================================================================
-# Zaayka Production Redirect Rules (Standardize to https://www.zaayka.in)
+# Zaayka Production Redirect Rules (Standardize to https://zaayka.in)
 # =========================================================================
 
-# 1. Permanent 301 Redirect non-www to www.zaayka.in
-http://zaayka.in/*       https://www.zaayka.in/:splat 301!
-https://zaayka.in/*      https://www.zaayka.in/:splat 301!
-http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
+# 1. Permanent 301 Redirect www to non-www (https://zaayka.in)
+http://www.zaayka.in/*   https://zaayka.in/:splat 301!
+https://www.zaayka.in/*  https://zaayka.in/:splat 301!
+http://zaayka.in/*       https://zaayka.in/:splat 301!
 
 # 2. Static Root Assets (Direct 200 Bypass)
 /robots.txt              /robots.txt                 200

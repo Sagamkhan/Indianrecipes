@@ -1,8 +1,8 @@
 /**
- * Dynamic XML Sitemap Generator for Zaayka (https://www.zaayka.in)
+ * Dynamic XML Sitemap Generator for Zaayka (https://zaayka.in)
  * Run via: node scripts/generate-sitemap.js
  * Generates public/sitemap.xml adhering to Google Search Central Sitemap Protocol.
- * Standardizes 100% on canonical https://www.zaayka.in.
+ * Standardizes 100% on canonical https://zaayka.in.
  * Strictly excludes private/admin routes (/zaayka-control-786, /admin, /api).
  */
 
@@ -15,11 +15,11 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 // Standardized Canonical Primary Domain
-const BASE_URL = 'https://www.zaayka.in';
+const BASE_URL = 'https://zaayka.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
 async function generateSitemap() {
-  console.log('Generating dynamic XML sitemap for Zaayka (Canonical: https://www.zaayka.in)...');
+  console.log('Generating dynamic XML sitemap for Zaayka (Canonical: https://zaayka.in)...');
 
   // Dynamically import recipes and festivals
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');

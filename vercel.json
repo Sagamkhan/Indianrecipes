@@ -8,10 +8,10 @@
       "has": [
         {
           "type": "host",
-          "value": "zaayka.in"
+          "value": "www.zaayka.in"
         }
       ],
-      "destination": "https://www.zaayka.in/:path*",
+      "destination": "https://zaayka.in/:path*",
       "permanent": true
     }
   ],

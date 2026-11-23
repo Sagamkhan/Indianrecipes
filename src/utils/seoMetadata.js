@@ -1,5 +1,5 @@
 /**
- * SEO & Frontend Metadata Architect Utility for Zaayka (https://www.zaayka.in)
+ * SEO & Frontend Metadata Architect Utility for Zaayka (https://zaayka.in)
  * Guarantees zero snippet truncation across Google mobile & desktop SERPs:
  * - Titles strictly under 58 characters (< 580 pixels)
  * - Descriptions strictly under 128 characters (mobile snippet safe)
@@ -7,7 +7,7 @@
  * - Rich Open Graph (1200x630px) & Twitter summary_large_image cards
  */
 
-const BASE_URL = 'https://www.zaayka.in';
+const BASE_URL = 'https://zaayka.in';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/zaayka-logo.png`;
 
 /**
@@ -24,13 +24,13 @@ export function clampText(text, maxChars) {
 
 /**
  * 1. HOMEPAGE METADATA (Strict Character & Pixel Limits)
- * - Title: 56 characters (strictly 50–58 chars, under 580px)
- * - Description: 125 characters (strictly 115–128 chars, 100% mobile visible)
+ * - Title: 55 characters (strictly 50–58 chars, under 580px)
+ * - Description: 124 characters (strictly 115–128 chars, 100% mobile visible)
  */
 export const HOMEPAGE_METADATA = {
   en: {
     title: 'Zaayka — Authentic Indian Recipes & Step-by-Step Cooking',
-    description: 'Explore 100+ authentic Indian recipes with live cooking timers, cost calculator & fridge finder for Biryani, Paneer & Sweets.',
+    description: 'Explore 100+ authentic Indian recipes with live cooking timers, cost calculator & smart ingredient finder for Biryani & Paneer.',
     ogTitle: 'Zaayka — Authentic Indian Recipes & Cooking Guide',
     ogDescription: 'Cook 100+ heritage Indian recipes with live step timers, cost calculator & smart fridge ingredient finder.',
   },

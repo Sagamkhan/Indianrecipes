@@ -40,7 +40,7 @@ const {
   generateOrganizationJsonLd
 } = await import('../src/utils/schemaGenerator.js');
 
-const BASE_URL = 'https://www.zaayka.in';
+const BASE_URL = 'https://zaayka.in';
 
 // Helper to escape HTML entities
 function escapeHtml(str) {
@@ -762,7 +762,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
       desc: 'Review official Terms of Service for Zaayka (zaayka.in): intellectual property, content reuse, cooking disclaimers & legal venue.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Terms of Service — Zaayka Platform Usage & Legal Agreement</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. Welcome to Zaayka (https://www.zaayka.in). By accessing or browsing our recipe repository, interactive cooking timers, cost calculator, and smart fridge tools, you agree to comply with and be bound by the following Terms of Service. If you do not accept these terms, please discontinue use of the platform.</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. Welcome to Zaayka (https://zaayka.in). By accessing or browsing our recipe repository, interactive cooking timers, cost calculator, and smart fridge tools, you agree to comply with and be bound by the following Terms of Service. If you do not accept these terms, please discontinue use of the platform.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Intellectual Property & Recipe Copyright Protection</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All original recipe articles, photography, kitchen testing notes, custom spice ratios, and proprietary algorithm tools published on Zaayka are the exclusive intellectual property of Zaayka and its proprietor Shahroz Aslam Kakrala. Content is protected under the Indian Copyright Act, 1957 and international copyright treaties. You may print individual recipes for private home cooking; automated scraping, bulk copying, or commercial republication without prior written authorization is strictly prohibited.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Permitted Platform Use & Prohibited Actions</h2>
@@ -779,7 +779,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
       desc: 'Essential food safety, allergy cautions, nutritional estimation disclaimers & kitchen safety standards for all Zaayka recipes.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Recipe & Health Disclaimer — Zaayka Culinary Safety Notice</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. The recipes, cooking times, nutritional estimations, and culinary advice published on Zaayka (https://www.zaayka.in) are designed to provide authentic guidance for home cooks. Please review this safety disclaimer before preparing any dish in your kitchen.</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. The recipes, cooking times, nutritional estimations, and culinary advice published on Zaayka (https://zaayka.in) are designed to provide authentic guidance for home cooks. Please review this safety disclaimer before preparing any dish in your kitchen.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Food Allergy & Dietary Sensitivity Warning</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Indian cuisine relies on a diverse array of aromatic whole spices, legumes, dairy (paneer, ghee, curd), nuts (cashews, almonds, peanuts), mustard oil, and wheat. Readers are strictly responsible for checking food allergies and medical intolerances for themselves and dining companions. Always inspect packaged ingredient labels before cooking.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Nutritional Estimations & Medical Advice Disclaimer</h2>
@@ -912,7 +912,7 @@ ${INDIAN_FESTIVALS.map(f => `
       desc: 'ज़ायका (zaayka.in) के उपयोग की कानूनी शर्तें: कॉपीराइट, सामग्री पुनर्प्रकाशन नीति, जिम्मेदारी की सीमा और कानूनी अधिकार क्षेत्र।',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">नियम और शर्तें — ज़ायका वेबसाइट उपयोग एवं कानूनी समझौता</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर आपका स्वागत है। इस वेबसाइट, रेसिपी संग्रह, लाइव टाइमर और फ्रिज टूल का उपयोग करके आप इन नियमों और शर्तों का पालन करने के लिए बाध्य हैं। यदि आप इन शर्तों से असहमत हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://zaayka.in) पर आपका स्वागत है। इस वेबसाइट, रेसिपी संग्रह, लाइव टाइमर और फ्रिज टूल का उपयोग करके आप इन नियमों और शर्तों का पालन करने के लिए बाध्य हैं। यदि आप इन शर्तों से असहमत हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">बौद्धिक संपदा एवं कॉपीराइट संरक्षण</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">ज़ायका पर प्रकाशित सभी मूल रेसिपी लेख, तस्वीरें, मसालों के विशेष अनुपात, और कैलकुलेटर टूल ज़ायका एवं संस्थापक शाहरोज असलम ककराला की विशेष बौद्धिक संपदा हैं। यह भारतीय कॉपीराइट अधिनियम 1957 के तहत संरक्षित है। घर पर खाना पकाने के लिए आप इन्हें निजी तौर पर सहेज सकते हैं, परंतु बिना लिखित अनुमति के व्यावसायिक नकल पूर्णतः प्रतिबंधित है।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">जिम्मेदारी की सीमा एवं कुकिंग अस्वीकरण</h2>
@@ -927,7 +927,7 @@ ${INDIAN_FESTIVALS.map(f => `
       desc: 'खाद्य सुरक्षा, एलर्जी चेतावनी, पोषण गणना और सुरक्षित कुकिंग हेतु आवश्यक दिशानिर्देश। ज़ायका की आधिकारिक अस्वीकरण नीति।',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">रेसिपी एवं स्वास्थ्य अस्वीकरण — ज़ायका पाककला सुरक्षा दिशानिर्देश</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर दी गई सभी रेसिपीज़, पकाने का समय, कैलोरी आंकड़े और पोषण जानकारी घरेलू रसोइयों के मार्गदर्शन के लिए तैयार की गई है। कृपया रसोई में कोई भी व्यंजन बनाने से पूर्व इन सुरक्षा दिशानिर्देशों को ध्यान से पढ़ें।</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://zaayka.in) पर दी गई सभी रेसिपीज़, पकाने का समय, कैलोरी आंकड़े और पोषण जानकारी घरेलू रसोइयों के मार्गदर्शन के लिए तैयार की गई है। कृपया रसोई में कोई भी व्यंजन बनाने से पूर्व इन सुरक्षा दिशानिर्देशों को ध्यान से पढ़ें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">खाद्य एलर्जी एवं व्यक्तिगत संवेदनशीलता</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">भारतीय भोजन में विभिन्न प्रकार के साबुत मसाले, मेवे (काजू, बादाम, मूंगफली), दुग्ध उत्पाद (पनीर, घी, दही), और सरसों का तेल प्रयुक्त होता है। यदि आपको या आपके परिवार के किसी सदस्य को किसी सामग्री से एलर्जी है, तो सामग्री का उपयोग करने से पहले पैकेट पर दिए गए विवरण की जांच अवश्य करें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">पोषण संबंधी आंकड़े एवं चिकित्सीय सलाह</h2>
@@ -1154,15 +1154,31 @@ async function runPrerender() {
     const homepageSchemas = [generateWebSiteJsonLd('en'), generateOrganizationJsonLd()];
     const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(homepageSchemas)}</script>`;
 
-    // Ensure reciprocal hreflang tags in index.html
+    // Ensure reciprocal hreflang & canonical tags in index.html
     const hreflangTags = `
     <link rel="alternate" hreflang="en" href="${BASE_URL}/" />
     <link rel="alternate" hreflang="hi" href="${BASE_URL}/hi" />
     <link rel="alternate" hreflang="x-default" href="${BASE_URL}/" />`;
 
-    // Strip previous alternates if present
+    // Normalize canonical & alternates to non-www
+    rawIndexHtml = rawIndexHtml.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${BASE_URL}/" />`);
     rawIndexHtml = rawIndexHtml.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>\s*/gi, '');
     rawIndexHtml = rawIndexHtml.replace(/(<link rel="canonical" href="[^"]*"\s*\/?>)/i, `$1${hreflangTags}`);
+
+    // Update title & description to strict character limits
+    rawIndexHtml = rawIndexHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${HOMEPAGE_METADATA.en.title}</title>`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta name="description" content="[^"]*"\s*\/?>/i, `<meta name="description" content="${HOMEPAGE_METADATA.en.description}" />`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${HOMEPAGE_METADATA.en.description}" />`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${HOMEPAGE_METADATA.en.description}" />`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${BASE_URL}/" />`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${BASE_URL}/zaayka-logo.png" />`);
+    rawIndexHtml = rawIndexHtml.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png" />`);
+
+    // Ensure domain canonicalization redirect script targets non-www
+    rawIndexHtml = rawIndexHtml.replace(
+      /window\.location\.hostname === 'zaayka\.in'[\s\S]*?window\.location\.replace\('https:\/\/www\.zaayka\.in'/,
+      "window.location.hostname === 'www.zaayka.in') {\n          window.location.replace('https://zaayka.in'"
+    );
 
     // Strip any existing json-ld script to prevent duplicate tags
     let updatedIndexHtml = rawIndexHtml.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');

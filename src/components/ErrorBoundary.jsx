@@ -24,69 +24,28 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          minHeight: '100vh',
-          backgroundColor: '#FDF8F2',
-          color: '#1F2937',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px',
-          fontFamily: 'Poppins, system-ui, sans-serif',
-          textAlign: 'center'
-        }}>
-          <div style={{
-            maxWidth: '520px',
-            width: '100%',
-            backgroundColor: '#ffffff',
-            borderRadius: '24px',
-            padding: '32px 24px',
-            boxShadow: '0 20px 25px -5px rgba(249, 115, 22, 0.1)',
-            border: '1px solid #F3E5D8'
-          }}>
-            <div style={{ fontSize: '48px', marginBottom: '12px' }}>🍲</div>
-            <h1 style={{ fontSize: '20px', fontWeight: 900, color: '#C2410C', marginBottom: '8px' }}>
+        <div className="min-h-screen bg-[#FDF8F2] text-[#1F2937] flex flex-col items-center justify-center p-6 font-sans text-center">
+          <div className="max-w-[520px] w-full bg-white rounded-3xl p-8 shadow-lg border border-[#F3E5D8]">
+            <div className="text-5xl mb-3">🍲</div>
+            <h1 className="text-xl font-black text-[#C2410C] mb-2">
               Something went wrong loading Zaayka
             </h1>
-            <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: 1.5 }}>
+            <p className="text-xs text-neutral-500 mb-5 leading-relaxed">
               A temporary issue occurred while rendering this view. Tap below to reload the homepage.
             </p>
             {this.state.error && (
-              <div style={{
-                textAlign: 'left',
-                backgroundColor: '#FFF7ED',
-                color: '#9A3412',
-                padding: '12px',
-                borderRadius: '12px',
-                fontSize: '11px',
-                fontFamily: 'monospace',
-                overflowX: 'auto',
-                marginBottom: '20px',
-                border: '1px solid #FFEDD5',
-                maxHeight: '140px'
-              }}>
+              <div className="text-left bg-orange-50 text-orange-800 p-3 rounded-xl text-xs font-mono overflow-x-auto mb-5 border border-orange-200 max-h-36">
                 {this.state.error.toString()}
               </div>
             )}
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div className="flex gap-3 justify-center flex-wrap">
               <button
                 type="button"
                 onClick={() => {
                   window.location.hash = '/';
                   window.location.reload();
                 }}
-                style={{
-                  backgroundColor: '#F97316',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '9999px',
-                  padding: '12px 24px',
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)'
-                }}
+                className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-6 py-3 text-xs font-bold shadow-md cursor-pointer min-h-[48px] inline-flex items-center"
               >
                 Reload Zaayka Home
               </button>
@@ -99,16 +58,7 @@ export default class ErrorBoundary extends React.Component {
                   window.location.hash = '/';
                   window.location.reload();
                 }}
-                style={{
-                  backgroundColor: '#FCEEE3',
-                  color: '#C2410C',
-                  border: '1px solid #F5DDD0',
-                  borderRadius: '9999px',
-                  padding: '12px 20px',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  cursor: 'pointer'
-                }}
+                className="bg-[#FCEEE3] text-[#C2410C] border border-[#F5DDD0] rounded-full px-5 py-3 text-xs font-semibold cursor-pointer min-h-[48px] inline-flex items-center"
               >
                 Reset & Reload
               </button>
