@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/(.*)\\.xml",
       "headers": [
         {
           "key": "Content-Type",
@@ -56,6 +56,10 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
         }
       ]
     },
@@ -131,6 +135,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap.xml"
+    },
+    {
+      "source": "/sitemap-pages.xml",
+      "destination": "/sitemap-pages.xml"
+    },
+    {
+      "source": "/sitemap-posts.xml",
+      "destination": "/sitemap-posts.xml"
     },
     {
       "source": "/manifest.json",
@@ -217,7 +229,7 @@
       "destination": "/hi/index.html"
     },
     {
-      "source": "/((?!api/|zaayka-control-786).*.)",
+      "source": "/((?!api/|zaayka-control-786|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|js|css|woff2?)$).*)",
       "destination": "/index.html"
     }
   ]

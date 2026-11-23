@@ -17,13 +17,14 @@ function serveSeoAssetsMiddleware(server) {
       }
     }
 
-    // Explicit MIME delivery for /sitemap.xml
-    if (url === '/sitemap.xml') {
-      const sitemapPath = path.resolve('public/sitemap.xml');
-      if (fs.existsSync(sitemapPath)) {
+    // Explicit MIME delivery for XML sitemaps (/sitemap.xml, /sitemap-pages.xml, /sitemap-posts.xml)
+    if (url.endsWith('.xml')) {
+      const xmlFilename = url.startsWith('/') ? url.slice(1) : url;
+      const xmlPath = path.resolve('public', xmlFilename);
+      if (fs.existsSync(xmlPath)) {
         res.setHeader('Content-Type', 'application/xml; charset=utf-8');
         res.setHeader('Cache-Control', 'public, max-age=3600');
-        return res.end(fs.readFileSync(sitemapPath, 'utf8'));
+        return res.end(fs.readFileSync(xmlPath, 'utf8'));
       }
     }
 

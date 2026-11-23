@@ -1,8 +1,13 @@
 /**
  * Dynamic XML Sitemap Generator for Zaayka (https://zaayka.in)
  * Run via: node scripts/generate-sitemap.js
- * Generates public/sitemap.xml adhering to Google Search Central Sitemap Protocol.
- * Standardizes 100% on canonical https://zaayka.in.
+ * 
+ * Generates:
+ * 1. public/sitemap.xml (Sitemap Index pointing to sitemap-pages.xml and sitemap-posts.xml)
+ * 2. public/sitemap-pages.xml (All static, legal, tool, festival, and category pages)
+ * 3. public/sitemap-posts.xml (All recipe posts with priority 0.9 and weekly changefreq)
+ * 
+ * Standardizes 100% on canonical https://zaayka.in (no www).
  * Strictly excludes private/admin routes (/zaayka-control-786, /admin, /api).
  */
 
@@ -13,22 +18,27 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
+const publicDir = path.resolve(rootDir, 'public');
+const distDir = path.resolve(rootDir, 'dist');
 
 // Standardized Canonical Primary Domain
 const BASE_URL = 'https://zaayka.in';
-const TODAY = new Date().toISOString().split('T')[0];
+const TODAY = '2026-11-23';
 
 export async function generateSitemap() {
-  console.log('Generating dynamic XML sitemap for Zaayka (Canonical: https://zaayka.in)...');
+  console.log('Generating dynamic XML sitemaps for Zaayka (Canonical: https://zaayka.in)...');
 
   // Dynamically import recipes and festivals
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
   const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
 
-  const urls = [];
+  // -------------------------------------------------------------------------
+  // 1. GENERATE sitemap-pages.xml
+  // -------------------------------------------------------------------------
+  const pageUrls = [];
 
-  // 1. Core Primary Hub Pages
-  const coreHubs = [
+  // Core Pages
+  const corePages = [
     { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
     { enPath: '/fridge', hiPath: '/hi/fridge', priority: '0.8', changefreq: 'weekly' },
@@ -40,84 +50,69 @@ export async function generateSitemap() {
     { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' }
   ];
 
-  coreHubs.forEach(hub => {
-    const enUrl = `${BASE_URL}${hub.enPath || '/'}`;
-    const hiUrl = `${BASE_URL}${hub.hiPath}`;
-    const xDefaultUrl = enUrl;
+  corePages.forEach(p => {
+    const enUrl = `${BASE_URL}${p.enPath || '/'}`;
+    const hiUrl = `${BASE_URL}${p.hiPath}`;
     const alternates = [
       { lang: 'en', href: enUrl },
       { lang: 'hi', href: hiUrl },
-      { lang: 'x-default', href: xDefaultUrl }
+      { lang: 'x-default', href: enUrl }
     ];
 
-    // English URL Entry
-    urls.push({
+    pageUrls.push({
       loc: enUrl,
       lastmod: TODAY,
-      changefreq: hub.changefreq,
-      priority: hub.priority,
+      changefreq: p.changefreq,
+      priority: p.priority,
       alternates
     });
 
-    // Hindi URL Entry
-    urls.push({
+    pageUrls.push({
       loc: hiUrl,
       lastmod: TODAY,
-      changefreq: hub.changefreq,
-      priority: hub.priority,
+      changefreq: p.changefreq,
+      priority: p.priority,
       alternates
     });
   });
 
-  urls.push({
+  pageUrls.push({
     loc: `${BASE_URL}/categories`,
     lastmod: TODAY,
     changefreq: 'weekly',
     priority: '0.8'
   });
 
-  urls.push({
+  pageUrls.push({
     loc: `${BASE_URL}/family-favorites`,
     lastmod: TODAY,
     changefreq: 'monthly',
     priority: '0.6'
   });
 
-  // 2. Published Recipe URLs (Both English & Hindi with Reciprocal Hreflang Tags)
-  INITIAL_RECIPES.forEach(recipe => {
-    const slug = recipe.slug || recipe.id;
-    const enUrl = `${BASE_URL}/recipe/${slug}`;
-    const hiUrl = `${BASE_URL}/hi/recipe/${slug}`;
-    const xDefaultUrl = enUrl;
-    const alternates = [
-      { lang: 'en', href: enUrl },
-      { lang: 'hi', href: hiUrl },
-      { lang: 'x-default', href: xDefaultUrl }
-    ];
+  // 10 Legal & Policy Pages
+  const legalPages = [
+    'editorial-policy',
+    'cookie-policy',
+    'return-refund-policy',
+    'fssai-policy',
+    'dmca',
+    'sitemap'
+  ];
 
-    // English Recipe Entry
-    urls.push({
-      loc: enUrl,
+  legalPages.forEach(slug => {
+    pageUrls.push({
+      loc: `${BASE_URL}/${slug}`,
       lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.9',
-      alternates
-    });
-
-    // Hindi Recipe Entry
-    urls.push({
-      loc: hiUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.9',
-      alternates
+      changefreq: 'monthly',
+      priority: '0.6'
     });
   });
 
-  // 3. Indian Festival Recipe Special Hubs
+  // Active Festival Special Hubs
   INDIAN_FESTIVALS.forEach(festival => {
     const slug = festival.slug || festival.id;
-    urls.push({
+    pageUrls.push({
       loc: `${BASE_URL}/festival/${slug}-special-recipes`,
       lastmod: TODAY,
       changefreq: 'weekly',
@@ -125,7 +120,7 @@ export async function generateSitemap() {
     });
   });
 
-  // 4. Recipe Category Hubs
+  // Active Recipe Category Hubs
   const categories = [
     'biryani-rice-dishes-recipes',
     'paneer-curries-recipes',
@@ -140,8 +135,9 @@ export async function generateSitemap() {
     'bengali-recipes',
     'jain-satvik-recipes'
   ];
+
   categories.forEach(cat => {
-    urls.push({
+    pageUrls.push({
       loc: `${BASE_URL}/category/${cat}`,
       lastmod: TODAY,
       changefreq: 'weekly',
@@ -149,26 +145,8 @@ export async function generateSitemap() {
     });
   });
 
-  // 5. Additional Compliance & Policy Pages
-  const legalPages = [
-    'editorial-policy',
-    'cookie-policy',
-    'return-refund-policy',
-    'fssai-policy',
-    'dmca',
-    'sitemap'
-  ];
-  legalPages.forEach(page => {
-    urls.push({
-      loc: `${BASE_URL}/${page}`,
-      lastmod: TODAY,
-      changefreq: 'monthly',
-      priority: '0.5'
-    });
-  });
-
-  // Construct XML adhering to standard schema & Google xhtml alternate link specification
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  function renderUrlset(urls) {
+    return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => {
@@ -182,19 +160,85 @@ ${urls.map(u => {
   return xmlEntry;
 }).join('\n')}
 </urlset>`;
+  }
 
-  const outputPath = path.resolve(rootDir, 'public/sitemap.xml');
-  fs.writeFileSync(outputPath, xml, 'utf8');
+  const pagesXml = renderUrlset(pageUrls);
+  const pagesXmlPath = path.resolve(publicDir, 'sitemap-pages.xml');
+  fs.writeFileSync(pagesXmlPath, pagesXml, 'utf8');
+  console.log(`✓ sitemap-pages.xml generated (${pageUrls.length} URLs): ${pagesXmlPath}`);
 
-  console.log(`✓ Sitemap successfully generated at: ${outputPath}`);
-  console.log(`✓ Total Canonical Indexed URLs: ${urls.length}`);
-  console.log(`✓ All URLs standardized to: ${BASE_URL}`);
-  console.log(`✓ Private/Admin routes strictly excluded`);
+  // -------------------------------------------------------------------------
+  // 2. GENERATE sitemap-posts.xml (Recipe Posts)
+  // -------------------------------------------------------------------------
+  const postUrls = [];
+
+  INITIAL_RECIPES.forEach(recipe => {
+    const slug = recipe.slug || recipe.id;
+    const enUrl = `${BASE_URL}/recipe/${slug}`;
+    const hiUrl = `${BASE_URL}/hi/recipe/${slug}`;
+    const alternates = [
+      { lang: 'en', href: enUrl },
+      { lang: 'hi', href: hiUrl },
+      { lang: 'x-default', href: enUrl }
+    ];
+
+    // English Recipe Entry
+    postUrls.push({
+      loc: enUrl,
+      lastmod: TODAY,
+      changefreq: 'weekly',
+      priority: '0.9',
+      alternates
+    });
+
+    // Hindi Recipe Entry
+    postUrls.push({
+      loc: hiUrl,
+      lastmod: TODAY,
+      changefreq: 'weekly',
+      priority: '0.9',
+      alternates
+    });
+  });
+
+  const postsXml = renderUrlset(postUrls);
+  const postsXmlPath = path.resolve(publicDir, 'sitemap-posts.xml');
+  fs.writeFileSync(postsXmlPath, postsXml, 'utf8');
+  console.log(`✓ sitemap-posts.xml generated (${postUrls.length} URLs): ${postsXmlPath}`);
+
+  // -------------------------------------------------------------------------
+  // 3. GENERATE sitemap.xml (Sitemap Index)
+  // -------------------------------------------------------------------------
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-pages.xml</loc>
+    <lastmod>${TODAY}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-posts.xml</loc>
+    <lastmod>${TODAY}</lastmod>
+  </sitemap>
+</sitemapindex>`;
+
+  const indexXmlPath = path.resolve(publicDir, 'sitemap.xml');
+  fs.writeFileSync(indexXmlPath, indexXml, 'utf8');
+  console.log(`✓ sitemap.xml (Index) generated: ${indexXmlPath}`);
+
+  // -------------------------------------------------------------------------
+  // 4. SYNC TO dist/ IF dist/ EXISTS
+  // -------------------------------------------------------------------------
+  if (fs.existsSync(distDir)) {
+    fs.copyFileSync(pagesXmlPath, path.resolve(distDir, 'sitemap-pages.xml'));
+    fs.copyFileSync(postsXmlPath, path.resolve(distDir, 'sitemap-posts.xml'));
+    fs.copyFileSync(indexXmlPath, path.resolve(distDir, 'sitemap.xml'));
+    console.log('✓ Synced sitemap.xml, sitemap-pages.xml, sitemap-posts.xml to dist/');
+  }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   generateSitemap().catch(err => {
-    console.error('Failed to generate sitemap:', err);
+    console.error('Failed to generate sitemaps:', err);
     process.exit(1);
   });
 }

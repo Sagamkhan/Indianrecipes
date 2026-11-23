@@ -787,12 +787,15 @@ try {
   // If generate-sitemap runs as a standalone script
 }
 
-// Copy public sitemap.xml and robots.txt to dist if present
-const publicSitemap = path.resolve(rootDir, 'public', 'sitemap.xml');
-const distSitemap = path.resolve(distDir, 'sitemap.xml');
-if (fs.existsSync(publicSitemap)) {
-  fs.copyFileSync(publicSitemap, distSitemap);
-  console.log('✓ Synced sitemap.xml to dist/sitemap.xml');
+// Copy public sitemaps and robots.txt to dist if present
+const sitemapFiles = ['sitemap.xml', 'sitemap-pages.xml', 'sitemap-posts.xml'];
+for (const sFile of sitemapFiles) {
+  const pPath = path.resolve(rootDir, 'public', sFile);
+  const dPath = path.resolve(distDir, sFile);
+  if (fs.existsSync(pPath)) {
+    fs.copyFileSync(pPath, dPath);
+    console.log(`✓ Synced ${sFile} to dist/${sFile}`);
+  }
 }
 
 const publicRobots = path.resolve(rootDir, 'public', 'robots.txt');
