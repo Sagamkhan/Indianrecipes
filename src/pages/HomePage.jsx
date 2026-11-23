@@ -1087,7 +1087,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             {/* Main Headline & Accent Sub-headline (Syncs dynamically with Trending Recipe) */}
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-tight">
-                Trending Indian Recipes Today
+                Authentic Indian Recipes & Step-by-Step Cooking Guide
               </h1>
               <p 
                 onClick={() => onSelectRecipe(HERO_SLIDER_RECIPES[heroSlideIndex])}
@@ -1180,6 +1180,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
+            <h2 className="sr-only">Featured Trending Indian Recipes</h2>
             
             {/* Bold Vertical Orange Accent Panel behind card with warm pulsing glow */}
             <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-90 hidden sm:block shadow-warm-lg pointer-events-none animate-pulse-glow" />
@@ -1911,9 +1912,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
               <ChefHat className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h4 className="text-sm font-bold text-[#1F2937] dark:text-white">
+            <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Chef & Home-Cook Verified
-            </h4>
+            </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
               120+ authentic recipes tested in real Indian home kitchens for guaranteed taste.
             </p>
@@ -1924,9 +1925,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
               <Scale className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h4 className="text-sm font-bold text-[#1F2937] dark:text-white">
+            <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Smart Serving Auto-Scaler
-            </h4>
+            </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
               Cooking for 2 or 10? Ingredients automatically adjust with zero guesswork.
             </p>
@@ -1937,9 +1938,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
               <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h4 className="text-sm font-bold text-[#1F2937] dark:text-white">
+            <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Family Allergy & Diet Safe
-            </h4>
+            </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
               Clear Vegetarian, Jain, Nut-Free, and Kid-Friendly tags for every family member.
             </p>
@@ -1950,9 +1951,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
               <Flame className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h4 className="text-sm font-bold text-[#1F2937] dark:text-white">
+            <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Distraction-Free Cooking Mode
-            </h4>
+            </h3>
             <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
               Voice-guided steps, built-in timers, and 100% ad-free cooking screens.
             </p>

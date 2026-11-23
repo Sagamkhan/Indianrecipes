@@ -34,7 +34,408 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
-    <div id="root"></div>
+<div id="root">
+<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4 sm:px-8">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<a href="/" class="text-[#F97316] font-black text-2xl">Zaayka</a>
+<nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
+<a href="/" class="text-[#F97316]">Home</a>
+<a href="/recipes">All Recipes</a>
+<a href="/fridge">Smart Fridge Finder</a>
+<a href="/festivals">Festival Calendar</a>
+<a href="/about">About Us</a>
+</nav>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+<section class="text-center max-w-3xl mx-auto space-y-3">
+<span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#C2410C] text-xs font-bold">✨ 100% Kitchen-Tested Authentic Indian Recipes</span>
+<h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">Authentic Indian Recipes & Step-by-Step Cooking Guide</h1>
+<p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+Explore 100+ authentic Indian recipes with step-by-step instructions, ingredient cost calculator in ₹, exact measurements, and our smart fridge finder. Perfect for beginners, family meals, and regional culinary lovers.
+</p>
+</section>
+<section class="space-y-4">
+<div class="border-b border-[#F3E5D8] pb-2 flex items-center justify-between">
+<div>
+<h2 class="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">Trending Authentic Indian Dishes</h2>
+<p class="text-xs text-neutral-500">Tested recipes trending in home kitchens right now across North, South, East, and West India.</p>
+</div>
+<a href="/recipes" class="text-xs font-bold text-[#F97316] hover:underline">View All 16+ Recipes →</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80" alt="The Fragrant Biryani (Hyderabadi Dum Biryani)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">Mughlai / Hyderabadi</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/hyderabadi-dum-biryani" class="hover:text-[#F97316]">The Fragrant Biryani (Hyderabadi Dum Biryani)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 80 mins</span>
+<a href="/recipe/hyderabadi-dum-biryani" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80" alt="Butter Chicken (Murgh Makhani)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/butter-chicken" class="hover:text-[#F97316]">Butter Chicken (Murgh Makhani)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Tender marinated chicken pieces roasted until smoky, then simmered in a velvety, satin-smooth tomato, cashew, and butter makhani gravy delicately finished with toasted kasuri methi and fresh cream.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 55 mins</span>
+<a href="/recipe/butter-chicken" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80" alt="Shahi Paneer Butter Masala" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/paneer-butter-masala" class="hover:text-[#F97316]">Shahi Paneer Butter Masala</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Velvety, creamy, and mildly sweet tomato-cashew makhani gravy studded with pillowy soft fresh cottage cheese cubes, golden butter, and aromatic ground cardamom.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 40 mins</span>
+<a href="/recipe/paneer-butter-masala" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80" alt="Fragrant Royal Vegetable Pulao" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">Pan-Indian / North Indian</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/veg-pulao" class="hover:text-[#F97316]">Fragrant Royal Vegetable Pulao</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Aromatic long-grain basmati rice gently cooked with colorful garden vegetables, whole fragrant spices, sweet green peas, golden fried onions, and pure desi ghee.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 35 mins</span>
+<a href="/recipe/veg-pulao" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80" alt="Halwai-Style Crispy Punjabi Samosa" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi Street Food</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/crispy-samosa" class="hover:text-[#F97316]">Halwai-Style Crispy Punjabi Samosa</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Golden, shatteringly crisp pastry cones stuffed with a hearty, aromatic mixture of chunky spiced potatoes, sweet green peas, crushed coriander seeds, pomegranate seeds (anardana), and roasted cashews.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 60 mins</span>
+<a href="/recipe/crispy-samosa" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80" alt="Silver Leaf Kaju Katli (Cashew Diamond Fudge)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Mughlai Mithai</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/kaju-katli" class="hover:text-[#F97316]">Silver Leaf Kaju Katli (Cashew Diamond Fudge)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">The royal quintessence of Diwali mithai. Melt-in-the-mouth diamond-cut cashew fudge made with premium powdered cashews, delicate sugar syrup, pure desi ghee, and pure edible silver vark.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 30 mins</span>
+<a href="/recipe/kaju-katli" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laddu_Sweet.JPG/960px-Laddu_Sweet.JPG" alt="Ghee Roasted Danedar Besan Ladoo" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Festive Sweets</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/besan-ladoo" class="hover:text-[#F97316]">Ghee Roasted Danedar Besan Ladoo</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Aromatic, golden spherical sweets made by slow-roasting coarse gram flour in pure desi ghee until nutty and fragrant, laced with cardamom, crushed almonds, and traditional tagar sugar for an irresistible melt-in-mouth texture.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 45 mins</span>
+<a href="/recipe/besan-ladoo" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG" alt="Royal Crispy Mawa Gujiya (Karanji)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">Awadhi &amp; UP Festive Tradition</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/mawa-gujiya" class="hover:text-[#F97316]">Royal Crispy Mawa Gujiya (Karanji)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Crispy, golden-fried half-moon pastry pockets stuffed with slow-roasted rich khoya (mawa), dry coconut, green cardamom, chopped nuts, and fragrant raisins.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 55 mins</span>
+<a href="/recipe/mawa-gujiya" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=800&auto=format&fit=crop&q=80" alt="Traditional South Indian Curd Rice (Thayir Sadam)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">South Indian / Tamil Nadu &amp; Andhra</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/curd-rice" class="hover:text-[#F97316]">Traditional South Indian Curd Rice (Thayir Sadam)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">The ultimate South Indian comfort food. Soft mashed rice blended with creamy fresh yogurt, milk, and tempered with crunchy mustard seeds, curry leaves, ginger, green chilies, and roasted cashews.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 25 mins</span>
+<a href="/recipe/curd-rice" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80" alt="Authentic Amritsari Pindi Chole &amp; Bhature" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi Street Food</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/chole-bhature" class="hover:text-[#F97316]">Authentic Amritsari Pindi Chole &amp; Bhature</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Iconic dark and spicy Punjabi chickpeas slow-cooked with tea bags, whole spices, dry amchur, and roasted spices, paired with puffy golden balloon bhature.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 60 mins</span>
+<a href="/recipe/chole-bhature" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80" alt="Dhabewali Aloo Gobhi Matar" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi Dhaba</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/aloo-gobhi-matar" class="hover:text-[#F97316]">Dhabewali Aloo Gobhi Matar</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Iconic North Indian comfort dish featuring tender spiced cauliflower florets, golden potatoes, and sweet green peas slow-simmered in an aromatic ginger, cumin, and tomato masala.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 40 mins</span>
+<a href="/recipe/aloo-gobhi-matar" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80" alt="Shahi Matar Paneer" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Awadhi</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/matar-paneer" class="hover:text-[#F97316]">Shahi Matar Paneer</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">A timeless North Indian favorite. Soft, melt-in-mouth cottage cheese cubes and sweet tender green peas gently cooked in an aromatic, velvety onion-tomato-cashew gravy.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 40 mins</span>
+<a href="/recipe/matar-paneer" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80" alt="Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Punjabi</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/palak-paneer" class="hover:text-[#F97316]">Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Vibrant emerald-green spinach puree slow-simmered with aromatic burnt garlic, golden cumin, tender paneer cubes, and finished with a swirl of rich fresh cream.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 35 mins</span>
+<a href="/recipe/palak-paneer" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80" alt="Chatpati Bhindi Do Pyaza" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Dhaba Special</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/bhindi-do-pyaza" class="hover:text-[#F97316]">Chatpati Bhindi Do Pyaza</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Crisp, non-slimy okra sautéed with double the onions—caramelized minced onions in the masala base and crunchy onion petals tossed at the end with amchur, cumin, and dry spices.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 35 mins</span>
+<a href="/recipe/bhindi-do-pyaza" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80" alt="Smoky Dhaba Baingan Bharta" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">Punjabi / Dhaba Special</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/baingan-bharta" class="hover:text-[#F97316]">Smoky Dhaba Baingan Bharta</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">Large purple eggplants roasted over direct fire until charred and smoky, then mashed and slow-cooked in a rustic Punjabi tempering of mustard oil, sweet onions, juicy tomatoes, green peas, and fresh coriander.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 40 mins</span>
+<a href="/recipe/baingan-bharta" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+<article class="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-orange-50">
+<img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80" alt="Restaurant-Style Royal Mix Veg Sabzi" class="w-full h-full object-cover" loading="lazy"/>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">North Indian / Wedding Feast</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/mix-veg-sabzi" class="hover:text-[#F97316]">Restaurant-Style Royal Mix Veg Sabzi</a></h3>
+<p class="text-xs text-neutral-500 line-clamp-2 mt-1">A colorful festival celebration of fresh vegetables—carrots, french beans, cauliflower, green peas, crunchy capsicum, and golden paneer cubes cooked in a rich, buttery onion-tomato makhani gravy.</p>
+</div>
+</div>
+<div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
+<span>⏱️ 45 mins</span>
+<a href="/recipe/mix-veg-sabzi" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+</div>
+</article>
+</div>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
+<h2 class="text-xl font-black text-[#1F2937] dark:text-white">Smart Fridge Ingredient Finder — Mere Ghar Me Jo Hai</h2>
+<p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+No need for sudden grocery store runs! Select vegetables and spices currently available in your refrigerator—such as Potato (Aloo), Onion (Pyaaz), Tomato (Tamatar), Paneer, Green Peas (Matar), or Cauliflower (Gobhi)—and Zaayka instantly recommends authentic Indian home-cooked meals you can prepare immediately.
+</p>
+<h3 class="text-xs font-bold text-neutral-500 uppercase tracking-wider">Popular Indian Kitchen Staples</h3>
+<p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+Our smart algorithm searches 120+ authentic regional dishes based on the exact staples resting in your fridge or vegetable basket. Filter recipes by Pure Vegetarian, Jain (no onion, no garlic), or quick 25-minute weeknight dinners.
+</p>
+<a href="/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#F97316] text-white text-xs font-bold shadow-warm hover:bg-orange-600 transition">Launch Smart Fridge Finder →</a>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
+<h2 class="text-xl font-black text-[#1F2937] dark:text-white">Traditional Indian Festival & Occasion Recipes</h2>
+<p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+Celebrate India's rich festive heritage with authentic regional recipes. From auspicious Diwali sweets (Kaju Katli, Besan Ladoo, Mawa Gujiya) and Eid dum biryanis to Holi thandai and Navratri fasting (Vrat) satvik dishes.
+</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs pt-1">
+<div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Diwali Festival Recipes</h3>
+<p class="text-neutral-500 text-[11px]">Authentic pure desi ghee sweets, ladoos & namkeens</p>
+</div>
+<div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Eid-ul-Fitr Specials</h3>
+<p class="text-neutral-500 text-[11px]">Royal dum biryanis, kebabs, and sheer khurma</p>
+</div>
+<div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Holi Delicacies</h3>
+<p class="text-neutral-500 text-[11px]">Crispy mawa gujiyas, dahi bhalla, and saffron thandai</p>
+</div>
+<div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Navratri Fasting (Vrat)</h3>
+<p class="text-neutral-500 text-[11px]">Satvik sabudana khichdi, kuttu puris & fruit chaats</p>
+</div>
+</div>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-4">
+<h2 class="text-xl font-black text-[#1F2937] dark:text-white">Why 1,200+ Indian Families Trust Zaayka</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+<h3 class="font-bold text-neutral-900 dark:text-white">Chef & Home-Cook Verified</h3>
+<p class="text-neutral-500">Every recipe is rigorously tested on home gas and induction ranges for authentic flavour.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+<h3 class="font-bold text-neutral-900 dark:text-white">Smart Serving Auto-Scaler</h3>
+<p class="text-neutral-500">Cooking for 2 or 10 people? Quantities and measurements adjust instantly with zero math.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+<h3 class="font-bold text-neutral-900 dark:text-white">Family Allergy & Diet Safe</h3>
+<p class="text-neutral-500">Crystal clear labels for Vegetarian, Jain, Satvik, Gluten-Free, and Kid-Friendly options.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 space-y-1">
+<h3 class="font-bold text-neutral-900 dark:text-white">Distraction-Free Cooking Mode</h3>
+<p class="text-neutral-500">Fullscreen Rasoi Mode with built-in voice timers, tick-boxes, and zero intrusive ads.</p>
+</div>
+</div>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-4">
+<h2 class="text-xl font-black text-[#1F2937] dark:text-white">Frequently Asked Questions About Indian Cooking (FAQ)</h2>
+<dl class="space-y-3">
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">How does Zaayka help beginner home cooks master Indian recipes?</h3></dt>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Zaayka eliminates the ambiguity of traditional cooking by providing exact metric and spoon measurements, sensory cooking cues (like the separation of oil in bhunai), and built-in interactive timers for every step.</p></dd>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">Can I prepare restaurant-style curries like Butter Chicken and Paneer Butter Masala at home?</h3></dt>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Yes! Our restaurant-style recipes reveal culinary secrets such as fine straining the tomato puree for silky velvety texture, balancing sweetness with Kasuri Methi, and finishing with cold butter off the flame.</p></dd>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">How does the Smart Fridge Ingredient Finder work?</h3></dt>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Simply select 2 or more vegetables available in your kitchen, and our algorithm matches them against authentic Indian recipes that utilize those exact staples, saving time and preventing food waste.</p></dd>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">Are all Zaayka recipes verified for cost and affordability in India?</h3></dt>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Every recipe on Zaayka features an estimated ingredient cost calculator based on real Indian market prices, demonstrating that authentic home cooking is up to 65% more economical than restaurant takeout.</p></dd>
+</div>
+</dl>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-4">
+<h2 class="text-xl font-black text-[#1F2937] dark:text-white">Mastering Authentic Indian Cooking Techniques (Bhunai, Dum & Tadka)</h2>
+<div class="space-y-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+<div>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-0.5">The Art of Tadka (Spice Tempering)</h3>
+<p>Tadka, chhonk, or baghar is the quintessential soul of Indian cuisine. Heating oil or pure desi ghee to blooming temperature and crackling whole cumin, black mustard seeds, dried red chillies, and curry leaves infuses the cooking medium with vibrant aroma compounds before blending with dal or vegetables.</p>
+</div>
+<div>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-0.5">The Science of Dum Cooking (Steam Infusion)</h3>
+<p>Dum cooking seals the handi with dough or heavy foil to trap fragrant steam. Slow simmering over low flame ensures meats, paneer, and long-grain basmati rice gently absorb whole spices like star anise, black cardamom, and saffron in their own natural condensation.</p>
+</div>
+<div>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-0.5">The Patience of Bhunai (Slow Roasting Masalas)</h3>
+<p>Bhunai transforms sharp raw aromatics (ginger, garlic, onions) into a sweet, caramelized foundation. Cooking until oil separates cleanly along the edges guarantees authentic restaurant-style depth and prevents watery sauces.</p>
+</div>
+</div>
+</section>
+<section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-2 text-xs">
+<h2 class="text-sm font-bold text-neutral-900 dark:text-white">About Zaayka Indian Culinary Heritage & Testing Standards</h2>
+<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+Welcome to <strong>Zaayka (zaayka.in)</strong>, India's premier digital culinary platform dedicated to celebrating, preserving, and simplifying authentic Indian culinary traditions. Founded with a heartfelt mission by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka empowers home cooks of all skill levels to cook fresh, delicious, and heritage-inspired Indian meals without confusion or culinary stress. Every recipe on our platform is standardized in home kitchens with exact cooking temperatures, aroma cues, and verified nutritional values.
+</p>
+</section>
+</main>
+<footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-500">
+<p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes, Step-by-Step Cooking & Cost Calculator.</p>
+<div class="flex justify-center gap-4 mt-2">
+<a href="/about" class="hover:underline">About Zaayka</a>
+<a href="/recipes" class="hover:underline">All Recipes</a>
+<a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+<a href="/terms" class="hover:underline">Terms of Service</a>
+<a href="/contact" class="hover:underline">Contact</a>
+</div>
+</footer>
+</div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

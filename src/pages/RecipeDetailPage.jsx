@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   ArrowLeft, ArrowRight, Clock, Users, Flame, Heart, Share2, ChefHat, 
   CheckCircle2, Circle, Sparkles, Printer, ShieldCheck, 
@@ -22,6 +22,18 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   const { recipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
   const { t, currentLang } = useLanguage();
   const recipe = useTranslatedRecipe(initialRecipe);
+
+  const seoH1Title = useMemo(() => {
+    if (!recipe?.title) return 'Authentic Indian Recipe';
+    const clean = recipe.title.trim();
+    if (clean.length >= 20 && clean.length <= 65) return clean;
+    if (clean.length < 20) {
+      const candidate = `${clean} Authentic Indian Recipe`;
+      if (candidate.length <= 65) return candidate;
+      return `${clean} Recipe`;
+    }
+    return clean.slice(0, 62).trim() + '...';
+  }, [recipe?.title]);
 
   const [servings, setServings] = useState(recipe?.servings || 4);
   const [checkedIngredients, setCheckedIngredients] = useState({});
@@ -393,9 +405,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 ))}
               </div>
 
-              {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO) */}
+              {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO: 20-65 chars) */}
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1F2937] dark:text-white tracking-tight leading-snug">
-                {recipe.title}
+                {seoH1Title}
               </h1>
 
               {/* Star Rating & Reviews */}
@@ -512,9 +524,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#F97316]" />
-            <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+            <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
               {t('nutritionTitle', 'Estimated Nutritional Values')}
-            </h3>
+            </h2>
           </div>
           <span className="text-[11px] text-neutral-500 font-medium">
             {t('perServing', 'For')} {servings} {servings === 1 ? 'person' : 'people'}
@@ -1132,9 +1144,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           <div className="flex items-center gap-2">
             <Share2 className="w-5 h-5 text-[#F97316]" />
             <div>
-              <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+              <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
                 Share & Embed This Recipe
-              </h3>
+              </h2>
               <p className="text-[11px] text-neutral-500">
                 Share with friends, family, or embed recipe credit on your food blog
               </p>
@@ -1246,9 +1258,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         </div>
         <div className="flex-1 text-center sm:text-left space-y-1.5">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
+            <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
               Tested & Written by Zaayka Kitchen Team
-            </h3>
+            </h2>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/50">
               Published by Shahroz Khan (Kakrala, Budaun)
             </span>
