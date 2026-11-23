@@ -136,6 +136,22 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer/index.html"
+    },
+    {
       "source": "/hi/recipe/:slug",
       "destination": "/hi/recipe/:slug/index.html"
     },
@@ -154,6 +170,22 @@
     {
       "source": "/hi/about",
       "destination": "/hi/about/index.html"
+    },
+    {
+      "source": "/hi/contact",
+      "destination": "/hi/contact/index.html"
+    },
+    {
+      "source": "/hi/privacy-policy",
+      "destination": "/hi/privacy-policy/index.html"
+    },
+    {
+      "source": "/hi/terms",
+      "destination": "/hi/terms/index.html"
+    },
+    {
+      "source": "/hi/disclaimer",
+      "destination": "/hi/disclaimer/index.html"
     },
     {
       "source": "/hi",

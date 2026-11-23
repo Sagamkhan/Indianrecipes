@@ -15,8 +15,7 @@ export const FOOTER_SECTIONS = [
       { label: "What's in My Fridge", path: '/fridge' },
       { label: 'Festival & Special Days', path: '/festivals' },
       { label: 'Family Favorites', path: '/family-favorites' },
-      { label: '📲 Install Zaayka App', path: 'install' },
-      { label: 'Live Cooking Mode', path: '/cook/hyderabadi-chicken-dum-biryani-recipe' },
+      { label: '📲 Install Zaayka App', path: 'install' }
     ]
   },
   {
@@ -27,29 +26,28 @@ export const FOOTER_SECTIONS = [
       { label: 'Festive Mithai & Sweets', path: '/festivals' },
       { label: 'Street Food & Chaat', path: '/recipes' },
       { label: 'Quick 20-Min Meals', path: '/recipes' },
-      { label: 'Jain & Satvik Dishes', path: '/recipes' },
+      { label: 'Jain & Satvik Dishes', path: '/recipes' }
     ]
   },
   {
-    title: 'About & Support',
+    title: 'About & Editorial',
     links: [
-      { label: 'About Zaayka', path: '/about' },
+      { label: 'About Us', path: '/about' },
       { label: 'Contact Us', path: '/contact' },
+      { label: 'Kitchen Guidelines & Mission', path: '/about' },
       { label: 'Food Safety & FSSAI', path: '/fssai-policy' },
-      { label: 'Kitchen Guidelines', path: '/about' },
-      { label: 'Verified Home Cooks', path: '/about' },
-      { label: 'Sitemap', path: '/sitemap' },
+      { label: 'HTML Sitemap', path: '/sitemap' }
     ]
   },
   {
-    title: 'Legal & Policies',
+    title: 'Trust & Legal Policies',
     links: [
       { label: 'Privacy Policy', path: '/privacy-policy' },
-      { label: 'Terms & Conditions', path: '/terms' },
-      { label: 'Disclaimer', path: '/disclaimer' },
+      { label: 'Terms of Service', path: '/terms' },
+      { label: 'Recipe & Health Disclaimer', path: '/disclaimer' },
       { label: 'Return & Refund Policy', path: '/return-refund-policy' },
       { label: 'Cookie Policy', path: '/cookie-policy' },
-      { label: 'DMCA Copyright', path: '/dmca' },
+      { label: 'DMCA Copyright', path: '/dmca' }
     ]
   }
 ];
@@ -188,51 +186,53 @@ export default function Footer({ onNavigate }) {
                 </div>
               </div>
 
-              {/* Social Channels */}
-              <div className="flex items-center justify-between gap-3 pt-1">
+              {/* Social Channels with WCAG 2.1 AAA 48x48px Touch Targets and Accessible Labels */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1F2937] dark:text-white">
-                  Follow Us:
+                  Follow Zaayka:
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 touch-row">
                   <a
-                    href="https://youtube.com"
+                    href="https://www.youtube.com/@zaaykain"
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
-                    title="YouTube"
-                    aria-label="YouTube"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-red-600 hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Visit Zaayka on YouTube"
+                    aria-label="Visit Zaayka on YouTube"
                   >
-                    <Youtube className="w-4 h-4" />
+                    <Youtube className="w-5 h-5 text-red-600 group-hover:text-white" />
                   </a>
                   <a
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/zaayka.in"
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
-                    title="Instagram"
-                    aria-label="Instagram"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-pink-600 hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Follow Zaayka on Instagram"
+                    aria-label="Follow Zaayka on Instagram"
                   >
-                    <Instagram className="w-4 h-4" />
+                    <Instagram className="w-5 h-5 text-pink-600 group-hover:text-white" />
                   </a>
                   <a
-                    href="https://facebook.com"
+                    href="https://www.facebook.com/zaayka.in"
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
-                    title="Facebook"
-                    aria-label="Facebook"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-blue-600 hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Follow Zaayka on Facebook"
+                    aria-label="Follow Zaayka on Facebook"
                   >
-                    <Facebook className="w-4 h-4" />
+                    <Facebook className="w-5 h-5 text-blue-600 group-hover:text-white" />
                   </a>
                   <a
-                    href="https://pinterest.com"
+                    href="https://x.com/zaaykain"
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
-                    title="Share"
-                    aria-label="Share"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white dark:bg-neutral-800 border border-orange-200/80 dark:border-neutral-700 hover:bg-black hover:text-white text-neutral-800 dark:text-neutral-200 flex items-center justify-center transition shadow-2xs hover:scale-105 cursor-pointer"
+                    title="Follow Zaayka on X (Twitter)"
+                    aria-label="Follow Zaayka on X (Twitter)"
                   >
-                    <Share2 className="w-4 h-4" />
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
                   </a>
                 </div>
               </div>
@@ -340,6 +340,59 @@ export default function Footer({ onNavigate }) {
                 {kw.label}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* =========================================================================
+            E-E-A-T BRAND TRUST & STATUTORY COMPLIANCE BAR
+           ========================================================================= */}
+        <div className="rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-orange-200/80 dark:border-neutral-800 p-4 sm:p-5 shadow-2xs">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+              <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0" />
+              <span><strong>E-E-A-T Certified Culinary Publisher:</strong> Transparent Kitchen Operations & Verified Recipes</span>
+            </div>
+            <nav aria-label="E-E-A-T Trust and Statutory Policies" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 touch-row">
+              <button
+                onClick={() => handleNav('/about')}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="About Zaayka editorial standards and kitchen team"
+              >
+                About Us
+              </button>
+              <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
+              <button
+                onClick={() => handleNav('/contact')}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="Contact Zaayka culinary desk and customer support"
+              >
+                Contact Us
+              </button>
+              <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
+              <button
+                onClick={() => handleNav('/privacy-policy')}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="Zaayka Privacy Policy and data protection"
+              >
+                Privacy Policy
+              </button>
+              <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
+              <button
+                onClick={() => handleNav('/terms')}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="Zaayka Terms of Service and usage agreement"
+              >
+                Terms of Service
+              </button>
+              <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
+              <button
+                onClick={() => handleNav('/disclaimer')}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="Zaayka Recipe, nutrition, and health disclaimer"
+              >
+                Disclaimer
+              </button>
+            </nav>
           </div>
         </div>
 

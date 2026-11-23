@@ -33,7 +33,11 @@ async function generateSitemap() {
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
     { enPath: '/fridge', hiPath: '/hi/fridge', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
-    { enPath: '/about', hiPath: '/hi/about', priority: '0.7', changefreq: 'monthly' }
+    { enPath: '/about', hiPath: '/hi/about', priority: '0.8', changefreq: 'monthly' },
+    { enPath: '/contact', hiPath: '/hi/contact', priority: '0.8', changefreq: 'monthly' },
+    { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', priority: '0.7', changefreq: 'monthly' },
+    { enPath: '/terms', hiPath: '/hi/terms', priority: '0.7', changefreq: 'monthly' },
+    { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' }
   ];
 
   coreHubs.forEach(hub => {
@@ -145,13 +149,8 @@ async function generateSitemap() {
     });
   });
 
-  // 5. Legal & Editorial E-E-A-T Trust Pages
+  // 5. Additional Compliance & Policy Pages
   const legalPages = [
-    'about',
-    'contact',
-    'privacy-policy',
-    'terms',
-    'disclaimer',
     'editorial-policy',
     'cookie-policy',
     'return-refund-policy',

@@ -14,6 +14,8 @@ export default function RecipeImage({
   aspectRatio = 'aspect-[16/9]',
   showBadge = true,
   priority = false,
+  width,
+  height,
   onClick
 }) {
   const [hasError, setHasError] = useState(false);
@@ -46,11 +48,18 @@ export default function RecipeImage({
     );
   }
 
+  // Ensure modern format delivery (WebP/AVIF) from CDN
+  const optimizedSrc = src.includes('images.unsplash.com') && !src.includes('auto=format')
+    ? `${src}&auto=format&fit=crop&q=80`
+    : src;
+
   return (
     <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
       <img
-        src={src}
+        src={optimizedSrc}
         alt={alt}
+        width={width || (priority ? 1200 : 800)}
+        height={height || (priority ? 675 : 500)}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         // eslint-disable-next-line react/no-unknown-property

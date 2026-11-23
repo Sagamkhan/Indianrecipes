@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { 
   ArrowLeft, ArrowRight, Clock, Users, Flame, Heart, Share2, ChefHat, 
   CheckCircle2, Circle, Sparkles, Printer, ShieldCheck, 
@@ -14,10 +14,12 @@ import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import AdSlot from '../components/AdSlot';
-import PhotoReviewSection from '../components/PhotoReviewSection';
-import PrintPreviewModal from '../components/PrintPreviewModal';
 import RecipeImage from '../components/RecipeImage';
 import OptimizedImage from '../components/OptimizedImage';
+
+// Code-split heavy interactive modal & review components for fast INP and high speed score
+const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
+const PrintPreviewModal = lazy(() => import('../components/PrintPreviewModal'));
 
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
@@ -298,24 +300,27 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
             <RecipeImage
               src={recipe.image_url}
-              alt={recipe.title}
+              alt={seoH1Title}
+              priority={true}
+              width={1200}
+              height={750}
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               containerClassName="w-full h-full min-h-[260px] sm:min-h-[360px]"
             />
             {/* Top gradient for floating buttons contrast on mobile */}
             <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 via-black/20 to-transparent lg:hidden pointer-events-none" />
 
-            {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style) */}
+            {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style with >=48px touch targets) */}
             <button
               onClick={handleSmartBack}
-              className="absolute top-3.5 left-3.5 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform lg:hidden cursor-pointer"
+              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform lg:hidden cursor-pointer"
               title="Back"
-              aria-label="Back"
+              aria-label="Back to previous page"
             >
               <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
             </button>
 
-            <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden">
+            <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden touch-row">
               <button
                 onClick={handleShare}
                 className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
@@ -1310,17 +1315,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           8. REAL-TIME PHOTO REVIEW & RATING ("I Made This!")
          ========================================================================= */}
       <section id="photo-reviews" className="pt-2">
-        <PhotoReviewSection 
-          recipeId={recipe.id || recipe.slug || 'recipe'} 
-          recipeTitle={recipe.title} 
-        />
+        <Suspense fallback={<div className="h-24 flex items-center justify-center text-xs text-neutral-400">Loading reviews...</div>}>
+          <PhotoReviewSection 
+            recipeId={recipe.id || recipe.slug || 'recipe'} 
+            recipeTitle={recipe.title} 
+          />
+        </Suspense>
       </section>
 
       {/* Clean Bottom Return Link */}
       <div className="text-center pt-4">
         <button
           onClick={handleSmartBack}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline min-h-[48px] px-4"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Recipes & Collections</span>
@@ -1328,13 +1335,17 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       </div>
 
       {/* Print Preview Modal */}
-      <PrintPreviewModal
-        isOpen={printModalOpen}
-        onClose={() => setPrintModalOpen(false)}
-        servings={servings}
-        recipeTitle={recipe.title}
-        dishPhoto={recipe.image_url || DEFAULT_RECIPE_IMAGE}
-      />
+      {printModalOpen && (
+        <Suspense fallback={null}>
+          <PrintPreviewModal
+            isOpen={printModalOpen}
+            onClose={() => setPrintModalOpen(false)}
+            servings={servings}
+            recipeTitle={recipe.title}
+            dishPhoto={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+          />
+        </Suspense>
+      )}
 
       {/* AdSlot Footer */}
       <AdSlot placement="footer" />

@@ -102,6 +102,12 @@ export default function SEOHead({
       const formattedDescription = clampText(safeDesc, 128);
       setMetaTag('name', 'description', formattedDescription);
 
+      // Ensure mobile-friendly responsive viewport without restrictive zoom disabling
+      const vp = document.querySelector('meta[name="viewport"]');
+      if (vp && (vp.content.includes('user-scalable=no') || vp.content.includes('maximum-scale'))) {
+        vp.setAttribute('content', 'width=device-width, initial-scale=1.0');
+      }
+
       // 3. Robots Meta Tag (max-image-preview:large allows Google to display large food thumbnails)
       const isNoIndex = noindex || 
         (typeof window !== 'undefined' && 

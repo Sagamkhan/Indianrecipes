@@ -209,22 +209,25 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/recipes" class="hover:underline">सभी रेसिपीज़</a>
 <a href="/hi/fridge" class="hover:underline">स्मार्ट फ्रिज</a>
-<a href="/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
-<a href="/terms" class="hover:underline">नियम व शर्तें</a>
-<a href="/contact" class="hover:underline">संपर्क</a>`
+<a href="/hi/about" class="hover:underline">हमारे बारे में</a>
+<a href="/hi/contact" class="hover:underline">संपर्क</a>
+<a href="/hi/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
+<a href="/hi/terms" class="hover:underline">नियम व शर्तें</a>
+<a href="/hi/disclaimer" class="hover:underline">अस्वीकरण</a>`
     : `
 <a href="/about" class="hover:underline">About Zaayka</a>
 <a href="/recipes" class="hover:underline">All Recipes</a>
 <a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/contact" class="hover:underline">Contact Us</a>
 <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
 <a href="/terms" class="hover:underline">Terms of Service</a>
-<a href="/contact" class="hover:underline">Contact</a>`;
+<a href="/disclaimer" class="hover:underline">Disclaimer</a>`;
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>${pageTitle}</title>
 <meta name="description" content="${metaDesc}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -702,6 +705,89 @@ ${INDIAN_FESTIVALS.map(f => `
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
 Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a singular mission: to empower home cooks of all skill levels to cook fresh, delicious, and heritage-inspired Indian meals without confusion, exotic ingredients, or culinary stress.
 </p>`
+    },
+    {
+      route: 'contact',
+      h1: 'Contact Us — Zaayka Official Editorial & Support Desk',
+      title: 'Contact Us — Kitchen Support & Editorial Desk | Zaayka',
+      desc: 'Get in touch with Zaayka editorial, recipe testing team, and support desk for recipe inquiries, partnerships, and feedback.',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Contact Us — Zaayka Official Editorial & Support Desk</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Have questions about our kitchen-tested recipes, spice blends, cooking timers, or corporate partnerships? We welcome inquiries from home cooks, culinary professionals, food journalists, and brand partners across India and globally.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Official Registered Office & Postal Address</h2>
+<div class="bg-white dark:bg-neutral-800 p-5 rounded-2xl border border-orange-100 dark:border-neutral-700 text-xs text-neutral-700 dark:text-neutral-300 space-y-2 mb-6">
+  <p><strong>Platform Name:</strong> Zaayka (zaayka.in)</p>
+  <p><strong>Proprietor & Founder:</strong> Shahroz Aslam Kakrala (Shahroz Khan)</p>
+  <p><strong>Registered Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, Budaun, Uttar Pradesh – 243637, India</p>
+  <p><strong>Official Support Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+  <p><strong>Customer & Business Phone:</strong> <a href="tel:+919758734886" class="text-[#F97316] font-bold">+91 97587 34886</a></p>
+  <p><strong>Operating Hours:</strong> Monday through Saturday, 9:00 AM – 7:00 PM IST (Excluding National Holidays)</p>
+</div>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Recipe Feedback, Ingredient Substitutions & Corrections</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">If you cooked one of our authentic dishes and noticed a regional variation, measurement nuance, or cooking time difference based on your cooking vessel (gas stove, induction, or pressure cooker), our culinary editorial board reviews all reader submissions weekly. Reach out with the recipe URL and specific feedback to help us maintain 100% kitchen accuracy.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Editorial Standards, Press & Brand Inquiries</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">For sponsored kitchen tests, cookware reviews, media interviews, or syndicated publication requests, please email us directly with the subject line Press & Collaboration Inquiry. We maintain strict editorial independence and only review food products that meet national FSSAI standards.</p>`
+    },
+    {
+      route: 'privacy-policy',
+      h1: 'Privacy Policy — Zaayka Data Protection & User Privacy',
+      title: 'Privacy Policy — User Data Protection & DPDP Act | Zaayka',
+      desc: 'Read the official Zaayka Privacy Policy: transparent data collection, cookie usage, DPDP Act 2023 compliance, and user rights.',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Privacy Policy — Zaayka Data Protection & User Privacy</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. At Zaayka (zaayka.in), operated by Shahroz Aslam Kakrala, protecting the privacy and personal data of our users is fundamental to our culinary mission. This Privacy Policy details how we collect, store, safeguard, and process your information in compliance with the Information Technology Act, 2000 and the Digital Personal Data Protection (DPDP) Act, 2023 of India.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Information We Collect and How It Is Used</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2">We gather minimal information necessary to deliver authentic recipe guides and interactive cooking tools:</p>
+<ul class="list-disc pl-5 text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5 mb-4">
+  <li><strong>Device & Browsing Data:</strong> Anonymized IP addresses, browser types, operating systems, and page navigation flow via Google Analytics to diagnose performance bottlenecks and optimize Core Web Vitals.</li>
+  <li><strong>Newsletter Subscriptions:</strong> Voluntary email addresses submitted through our weekly recipe newsletter, utilized solely for culinary updates and never sold or shared with third-party telemarketers.</li>
+  <li><strong>Locally Stored Preferences:</strong> Recipe servings adjustments, dietary preferences, and saved favorites stored locally on your device via HTML5 LocalStorage without transmitting sensitive financial information.</li>
+</ul>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Cookies, Web Beacons & Advertising Standards</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Zaayka uses essential cookies for site functionality, language switching (English vs Hindi), and performance monitoring. Third-party advertising partners (such as Google AdSense) may utilize non-essential cookies to present relevant food and grocery advertisements. You retain full control to disable cookies via your browser settings at any time without forfeiting access to our recipe library.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Your Legal Rights Under DPDP Act 2023</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Under applicable Indian data privacy regulations, you have the right to request access to your personal data, rectify inaccuracies, request total deletion of subscribed records, or withdraw processing consent. Inquiries will be addressed within 30 statutory days by our Data Grievance Officer.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Grievance Officer & Statutory Contact</h2>
+<div class="bg-white dark:bg-neutral-800 p-5 rounded-2xl border border-orange-100 dark:border-neutral-700 text-xs text-neutral-700 dark:text-neutral-300 space-y-2 mb-4">
+  <p><strong>Grievance Officer:</strong> Shahroz Khan</p>
+  <p><strong>Entity:</strong> Zaayka Platform (Shahroz Aslam Kakrala)</p>
+  <p><strong>Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, Budaun, UP – 243637, India</p>
+  <p><strong>Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+</div>`
+    },
+    {
+      route: 'terms',
+      h1: 'Terms of Service — Zaayka Platform Usage & Legal Agreement',
+      title: 'Terms of Service — User Agreement & Usage Rules | Zaayka',
+      desc: 'Review official Terms of Service for Zaayka (zaayka.in): intellectual property, content reuse, cooking disclaimers & legal venue.',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Terms of Service — Zaayka Platform Usage & Legal Agreement</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. Welcome to Zaayka (https://www.zaayka.in). By accessing or browsing our recipe repository, interactive cooking timers, cost calculator, and smart fridge tools, you agree to comply with and be bound by the following Terms of Service. If you do not accept these terms, please discontinue use of the platform.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Intellectual Property & Recipe Copyright Protection</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All original recipe articles, photography, kitchen testing notes, custom spice ratios, and proprietary algorithm tools published on Zaayka are the exclusive intellectual property of Zaayka and its proprietor Shahroz Aslam Kakrala. Content is protected under the Indian Copyright Act, 1957 and international copyright treaties. You may print individual recipes for private home cooking; automated scraping, bulk copying, or commercial republication without prior written authorization is strictly prohibited.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Permitted Platform Use & Prohibited Actions</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Users agree not to: (a) deploy automated web spiders, crawlers, or extraction scripts against authenticated API endpoints; (b) attempt unauthorized intrusion into administrative security gates; (c) inject malicious scripts or spam comments; or (d) misrepresent affiliation with Zaayka editorial staff.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Limitation of Liability & Recipe Disclaimer</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All cooking recipes, nutritional calculations, ingredient costs, and preparation steps are provided in good faith for recreational educational purposes. Zaayka makes no warranty regarding specific culinary outcomes or allergic tolerances. In no event shall Zaayka or its founder be liable for direct, indirect, or incidental kitchen accidents, equipment failures, or digestive reactions resulting from dish preparation.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Governing Law & Legal Jurisdiction</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">These Terms of Service are governed by and construed in accordance with the substantive laws of India. Any dispute, claim, or controversy arising from platform use shall be subject to the exclusive jurisdiction of the competent courts of Budaun, Uttar Pradesh, India.</p>`
+    },
+    {
+      route: 'disclaimer',
+      h1: 'Recipe & Health Disclaimer — Zaayka Culinary Safety Notice',
+      title: 'Recipe & Health Disclaimer — Kitchen Safety Rules | Zaayka',
+      desc: 'Essential food safety, allergy cautions, nutritional estimation disclaimers & kitchen safety standards for all Zaayka recipes.',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Recipe & Health Disclaimer — Zaayka Culinary Safety Notice</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. The recipes, cooking times, nutritional estimations, and culinary advice published on Zaayka (https://www.zaayka.in) are designed to provide authentic guidance for home cooks. Please review this safety disclaimer before preparing any dish in your kitchen.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Food Allergy & Dietary Sensitivity Warning</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Indian cuisine relies on a diverse array of aromatic whole spices, legumes, dairy (paneer, ghee, curd), nuts (cashews, almonds, peanuts), mustard oil, and wheat. Readers are strictly responsible for checking food allergies and medical intolerances for themselves and dining companions. Always inspect packaged ingredient labels before cooking.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Nutritional Estimations & Medical Advice Disclaimer</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Nutritional data (calories, protein, carbohydrates, fat) displayed across recipe cards are approximate computational estimates derived from standard ingredient databases. These values should never be construed as personalized medical or dietary advice. Individuals managing diabetes, cardiovascular conditions, hypertension, or pregnancy must consult qualified registered dietitians.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Cooking Times, Heat Safety & Equipment Variations</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Cooking durations and heat levels depend on stove burner BTUs, induction wattage, cookware material (heavy cast iron, clay handi, aluminium, stainless steel), and geographical elevation. Ensure poultry, meat, and dairy reach safe internal cooking temperatures aligned with Food Safety and Standards Authority of India (FSSAI) guidelines.</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Ingredient Cost Estimator Clarification</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All rupee (₹) dish cost estimations displayed on recipe pages reflect standard Indian mandi and retail grocery market averages as of 2026. Local grocery costs fluctuate by season, retailer tier, and geographic region across India.</p>`
     }
   ];
 
@@ -771,6 +857,85 @@ ${INDIAN_FESTIVALS.map(f => `
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
 ज़ायका की स्थापना शाहरोज खान (ककराला, बदायूँ, उत्तर प्रदेश) द्वारा एक स्पष्ट उद्देश्य के साथ की गई: हर घर में खाना बनाने वाले को बिना किसी तनाव या उलझन के ताज़ा, स्वादिष्ट और प्रामाणिक भोजन पकाने में सक्षम बनाना।
 </p>`
+    },
+    {
+      route: 'contact',
+      h1: 'संपर्क करें — ज़ायका आधिकारिक सहायता एवं संपादकीय डेस्क',
+      title: 'संपर्क करें — ज़ायका ग्राहक सहायता एवं संपर्क | Zaayka',
+      desc: 'ज़ायका संपादकीय टीम व ग्राहक सेवा से संपर्क करें: रेसिपी प्रश्न, सुधार सुझाव, विज्ञापन व व्यावसायिक साझेदारी के लिए।',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">संपर्क करें — ज़ायका आधिकारिक सहायता एवं संपादकीय डेस्क</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">क्या आपके पास हमारी परखी हुई रेसिपीज़, मसालों के सही अनुपात, लाइव टाइमर या साझेदारी के संबंध में कोई प्रश्न है? हम भारतीय गृहणियों, रसोइयों, पाककला विशेषज्ञों और व्यापारिक साझेदारों के सुझावों का सदैव स्वागत करते हैं।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">पंजीकृत कार्यालय एवं पत्राचार का पता</h2>
+<div class="bg-white dark:bg-neutral-800 p-5 rounded-2xl border border-orange-100 dark:border-neutral-700 text-xs text-neutral-700 dark:text-neutral-300 space-y-2 mb-6">
+  <p><strong>प्लेटफ़ॉर्म नाम:</strong> ज़ायका (zaayka.in)</p>
+  <p><strong>संस्थापक एवं प्रोप्राइटर:</strong> शाहरोज असलम ककराला (शाहरोज खान)</p>
+  <p><strong>पंजीकृत पता:</strong> वार्ड नं. 17, नज़दीक मज़ार शरीफ़, ककराला, बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
+  <p><strong>आधिकारिक ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+  <p><strong>ग्राहक सेवा फोन:</strong> <a href="tel:+919758734886" class="text-[#F97316] font-bold">+91 97587 34886</a></p>
+  <p><strong>कार्य समय:</strong> सोमवार से शनिवार, सुबह 9:00 बजे से शाम 7:00 बजे तक (राष्ट्रीय अवकाश छोड़कर)</p>
+</div>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">रेसिपी सुधार व सामग्री विकल्प संबंधी सुझाव</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">यदि आपने हमारी कोई रेसिपी बनाई है और आपके बर्तन या आंच के अनुसार समय अथवा स्वाद में कोई अंतर आया है, तो कृपया रेसिपी लिंक सहित हमें ईमेल करें। हमारा संपादकीय मंडल हर सुझाव की समीक्षा करता है ताकि प्रामाणिकता बनी रहे।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">संपादकीय नीतियां, प्रेस व व्यावसायिक पूछताछ</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">प्रायोजित कुकिंग परीक्षण, कुकवेयर समीक्षा या मीडिया साक्षात्कारों के लिए सीधे हमें ईमेल करें। हम केवल उन्हीं खाद्य उत्पादों का परीक्षण करते हैं जो भारतीय खाद्य सुरक्षा मानकों (FSSAI) पर पूरी तरह खरे उतरते हैं।</p>`
+    },
+    {
+      route: 'privacy-policy',
+      h1: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं उपभोक्ता प्राइवेसी',
+      title: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं प्राइवेसी | Zaayka',
+      desc: 'ज़ायका की आधिकारिक प्राइवेसी पॉलिसी: उपयोगकर्ता डेटा सुरक्षा, कुकीज़ नीति, और डिजिटल पर्सनल डेटा संरक्षण अधिनियम 2023 का अनुपालन।',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं उपभोक्ता प्राइवेसी</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (zaayka.in), जिसका संचालन शाहरोज असलम ककराला द्वारा किया जाता है, अपने सभी पाठकों की निजता और व्यक्तिगत डेटा की सुरक्षा के प्रति पूरी तरह प्रतिबद्ध है। यह नीति भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 और डिजिटल पर्सनल डेटा प्रोटेक्शन (DPDP) अधिनियम 2023 के तहत तैयार की गई है।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">हम कौन सी जानकारी एकत्र करते हैं?</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2">हम केवल वही सीमित जानकारी एकत्र करते हैं जो आपको बेहतर रेसिपी अनुभव प्रदान करने के लिए आवश्यक है:</p>
+<ul class="list-disc pl-5 text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5 mb-4">
+  <li><strong>उपकरण एवं तकनीकी डेटा:</strong> अज्ञात आईपी पता, ब्राउज़र का प्रकार, और गूगल एनालिटिक्स के ज़रिये वेबसाइट की गति को सुधारने हेतु तकनीकी आंकड़े।</li>
+  <li><strong>साप्ताहिक न्यूज़लेटर:</strong> आपकी स्वेच्छा से दर्ज किया गया ईमेल पता, जिसका उपयोग केवल नए व्यंजनों की सूचना देने के लिए होता है। इसे कभी किसी बाहरी कंपनी को नहीं बेचा जाता।</li>
+  <li><strong>लोकल स्टोरेज:</strong> आपकी पसंदीदा रेसिपीज़ और मात्रा सेटिंग्स आपके मोबाइल या कंप्यूटर में ही सुरक्षित रहती हैं।</li>
+</ul>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">कुकीज़ एवं विज्ञापन मानक</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">वेबसाइट की गति और हिंदी/अंग्रेजी भाषा के चयन को याद रखने के लिए आवश्यक कुकीज़ का उपयोग किया जाता है। गूगल ऐडसेंस जैसे विज्ञापन साझेदार प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ का उपयोग कर सकते हैं। आप अपने ब्राउज़र से इन्हें कभी भी बंद कर सकते हैं।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">शिकायत निवारण अधिकारी एवं संपर्क विवरण</h2>
+<div class="bg-white dark:bg-neutral-800 p-5 rounded-2xl border border-orange-100 dark:border-neutral-700 text-xs text-neutral-700 dark:text-neutral-300 space-y-2 mb-4">
+  <p><strong>शिकायत निवारण अधिकारी:</strong> शाहरोज खान</p>
+  <p><strong>संस्थान:</strong> ज़ायका प्लेटफ़ॉर्म (शाहरोज असलम ककराला)</p>
+  <p><strong>पता:</strong> वार्ड नं. 17, नज़दीक मज़ार शरीफ़, ककराला, बदायूँ, उत्तर प्रदेश – 243637</p>
+  <p><strong>ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+</div>`
+    },
+    {
+      route: 'terms',
+      h1: 'नियम और शर्तें — ज़ायका वेबसाइट उपयोग एवं कानूनी समझौता',
+      title: 'नियम और शर्तें — ज़ायका उपयोग की कानूनी शर्तें | Zaayka',
+      desc: 'ज़ायका (zaayka.in) के उपयोग की कानूनी शर्तें: कॉपीराइट, सामग्री पुनर्प्रकाशन नीति, जिम्मेदारी की सीमा और कानूनी अधिकार क्षेत्र।',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">नियम और शर्तें — ज़ायका वेबसाइट उपयोग एवं कानूनी समझौता</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर आपका स्वागत है। इस वेबसाइट, रेसिपी संग्रह, लाइव टाइमर और फ्रिज टूल का उपयोग करके आप इन नियमों और शर्तों का पालन करने के लिए बाध्य हैं। यदि आप इन शर्तों से असहमत हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">बौद्धिक संपदा एवं कॉपीराइट संरक्षण</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">ज़ायका पर प्रकाशित सभी मूल रेसिपी लेख, तस्वीरें, मसालों के विशेष अनुपात, और कैलकुलेटर टूल ज़ायका एवं संस्थापक शाहरोज असलम ककराला की विशेष बौद्धिक संपदा हैं। यह भारतीय कॉपीराइट अधिनियम 1957 के तहत संरक्षित है। घर पर खाना पकाने के लिए आप इन्हें निजी तौर पर सहेज सकते हैं, परंतु बिना लिखित अनुमति के व्यावसायिक नकल पूर्णतः प्रतिबंधित है।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">जिम्मेदारी की सीमा एवं कुकिंग अस्वीकरण</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">सभी रेसिपीज़ एवं कुकिंग दिशानिर्देश सद्भावपूर्वक जानकारी और शिक्षण उद्देश्य से प्रदान किए गए हैं। बर्तनों, गैस चूल्हों या सामग्री की गुणवत्ता में अंतर के कारण भोजन के परिणाम भिन्न हो सकते हैं। ज़ायका किसी भी अप्रत्याशित रसोई दुर्घटना या शारीरिक असुविधा के लिए उत्तरदायी नहीं होगा।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">लागू कानून एवं कानूनी क्षेत्राधिकार</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">ये नियम और शर्तें भारत के कानूनों के अनुसार शासित होंगी। किसी भी प्रकार के कानूनी विवाद की स्थिति में न्यायक्षेत्र केवल बदायूँ, उत्तर प्रदेश (भारत) की अदालतें होंगी।</p>`
+    },
+    {
+      route: 'disclaimer',
+      h1: 'रेसिपी एवं स्वास्थ्य अस्वीकरण — ज़ायका पाककला सुरक्षा दिशानिर्देश',
+      title: 'रेसिपी एवं स्वास्थ्य अस्वीकरण — ज़ायका कुकिंग सेफ्टी | Zaayka',
+      desc: 'खाद्य सुरक्षा, एलर्जी चेतावनी, पोषण गणना और सुरक्षित कुकिंग हेतु आवश्यक दिशानिर्देश। ज़ायका की आधिकारिक अस्वीकरण नीति।',
+      content: `
+<h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">रेसिपी एवं स्वास्थ्य अस्वीकरण — ज़ायका पाककला सुरक्षा दिशानिर्देश</h1>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर दी गई सभी रेसिपीज़, पकाने का समय, कैलोरी आंकड़े और पोषण जानकारी घरेलू रसोइयों के मार्गदर्शन के लिए तैयार की गई है। कृपया रसोई में कोई भी व्यंजन बनाने से पूर्व इन सुरक्षा दिशानिर्देशों को ध्यान से पढ़ें।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">खाद्य एलर्जी एवं व्यक्तिगत संवेदनशीलता</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">भारतीय भोजन में विभिन्न प्रकार के साबुत मसाले, मेवे (काजू, बादाम, मूंगफली), दुग्ध उत्पाद (पनीर, घी, दही), और सरसों का तेल प्रयुक्त होता है। यदि आपको या आपके परिवार के किसी सदस्य को किसी सामग्री से एलर्जी है, तो सामग्री का उपयोग करने से पहले पैकेट पर दिए गए विवरण की जांच अवश्य करें।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">पोषण संबंधी आंकड़े एवं चिकित्सीय सलाह</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">रेसिपी कार्ड पर दिखाई देने वाली कैलोरी और पोषक तत्वों की जानकारी अनुमानित गणना पर आधारित है। इसे किसी योग्य चिकित्सक अथवा आहार विशेषज्ञ (डाइटिशियन) की चिकित्सीय सलाह का विकल्प न समझें। मधुमेह या उच्च रक्तचाप के रोगी अपने डॉक्टर के निर्देशानुसार ही भोजन तैयार करें।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">कुकिंग समय, आंच और गैस चूल्हे की भिन्नता</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">पकाने का सही समय आपके चूल्हे के बर्नर की क्षमता, इंडक्शन की शक्ति, और बर्तनों की मोटाई पर निर्भर करता है। भारतीय खाद्य संरक्षा एवं मानक प्राधिकरण (FSSAI) के दिशानिर्देशों का पालन करते हुए भोजन को सदैव स्वच्छ और सुरक्षित तापमान पर पकाएं।</p>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">सामग्री लागत (₹) अनुमान का स्पष्टीकरण</h2>
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">वेबसाइट पर दिखाई गई सामग्री की अनुमानित लागत भारतीय मंडियों और खुदरा बाज़ार के औसत मूल्यों पर आधारित है। विभिन्न शहरों और मौसम के अनुसार बाज़ार भाव में बदलाव संभव है।</p>`
     }
   ];
 
@@ -790,7 +955,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>${escapeHtml(hub.title)}</title>
 <meta name="description" content="${escapeHtml(hub.desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -827,6 +992,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <a href="/fridge">Fridge Finder</a>
 <a href="/festivals">Festivals</a>
 <a href="/about">About</a>
+<a href="/contact">Contact</a>
 </nav>
 </div>
 </header>
@@ -835,13 +1001,21 @@ ${hub.content}
 </main>
 <footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-500">
 <p>© ${new Date().getFullYear()} Zaayka (zaayka.in). Authentic Indian Recipes, Step-by-Step Cooking & Cost Calculator.</p>
-<div class="flex justify-center gap-4 mt-2">
+<div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-2">
 <a href="/about" class="hover:underline">About Zaayka</a>
 <a href="/recipes" class="hover:underline">All Recipes</a>
 <a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/festivals" class="hover:underline">Festivals</a>
+<a href="/contact" class="hover:underline">Contact Us</a>
 <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
 <a href="/terms" class="hover:underline">Terms of Service</a>
-<a href="/contact" class="hover:underline">Contact</a>
+<a href="/disclaimer" class="hover:underline">Disclaimer</a>
+</div>
+<div class="flex justify-center gap-4 mt-3">
+<a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" class="hover:text-red-500" aria-label="Zaayka on YouTube">YouTube</a>
+<a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500" aria-label="Zaayka on Instagram">Instagram</a>
+<a href="https://www.facebook.com/zaayka.in" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500" aria-label="Zaayka on Facebook">Facebook</a>
+<a href="https://x.com/zaaykain" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-400" aria-label="Zaayka on X">X (Twitter)</a>
 </div>
 </footer>
 </div>
@@ -868,7 +1042,7 @@ ${hub.content}
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>${escapeHtml(hub.title)}</title>
 <meta name="description" content="${escapeHtml(hub.desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -905,6 +1079,7 @@ ${hub.content}
 <a href="/hi/fridge">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals">त्योहार</a>
 <a href="/hi/about">हमारे बारे में</a>
+<a href="/hi/contact">संपर्क</a>
 </nav>
 </div>
 </header>
@@ -913,13 +1088,21 @@ ${hub.content}
 </main>
 <footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-500">
 <p>© ${new Date().getFullYear()} Zaayka (zaayka.in) — प्रामाणिक भारतीय रेसिपीज़, स्टेप-बाय-स्टेप कुकिंग व लागत कैलकुलेटर।</p>
-<div class="flex justify-center gap-4 mt-2">
+<div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-2">
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/recipes" class="hover:underline">सभी रेसिपीज़</a>
 <a href="/hi/fridge" class="hover:underline">स्मार्ट फ्रिज</a>
-<a href="/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
-<a href="/terms" class="hover:underline">नियम व शर्तें</a>
-<a href="/contact" class="hover:underline">संपर्क</a>
+<a href="/hi/festivals" class="hover:underline">त्योहार</a>
+<a href="/hi/contact" class="hover:underline">संपर्क</a>
+<a href="/hi/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
+<a href="/hi/terms" class="hover:underline">नियम व शर्तें</a>
+<a href="/hi/disclaimer" class="hover:underline">अस्वीकरण</a>
+</div>
+<div class="flex justify-center gap-4 mt-3">
+<a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" class="hover:text-red-500" aria-label="YouTube पर ज़ायका">YouTube</a>
+<a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500" aria-label="Instagram पर ज़ायका">Instagram</a>
+<a href="https://www.facebook.com/zaayka.in" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500" aria-label="Facebook पर ज़ायका">Facebook</a>
+<a href="https://x.com/zaaykain" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-400" aria-label="X पर ज़ायका">X (Twitter)</a>
 </div>
 </footer>
 </div>
@@ -1006,7 +1189,7 @@ async function runPrerender() {
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ज़ायका — प्रामाणिक भारतीय रेसिपीज़ एवं स्टेप-बाय-स्टेप कुकिंग गाइड</title>
     <meta name="description" content="100+ प्रामाणिक भारतीय रेसिपीज़: लाइव टाइमर, सामग्री ₹ लागत कैलकुलेटर व स्मार्ट फ्रिज सामग्री फाइंडर के साथ।" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

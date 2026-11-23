@@ -27,9 +27,16 @@
     position: relative;
     background-color: #FDF8F2;
     color: #1F2937;
+    font-size: 1rem; /* 16px base font size */
+    line-height: 1.6;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  }
+
+  p, li, dd {
+    font-size: 1rem; /* Minimum 16px for comfortable mobile reading without pinch-to-zoom */
+    line-height: 1.625;
   }
 
   #root {
@@ -47,8 +54,38 @@
     color: #FFFFFF;
   }
 
+  /* Form controls must be >= 16px to prevent automatic mobile browser zoom on focus */
   input, button, textarea, select {
     font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-size: 16px !important;
+  }
+}
+
+/* =========================================================================
+   Mobile Touch Target Optimization (WCAG 2.1 AAA / 48x48px Touch Targets)
+   ========================================================================= */
+@layer utilities {
+  .touch-target-48 {
+    min-height: 48px;
+    min-width: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Enforce accessible minimum touch targets and tap spacing on mobile */
+  button:not(.no-touch-enforce),
+  [role="button"],
+  .filter-chip,
+  .accordion-header {
+    min-height: 48px;
+  }
+
+  /* Guarantee minimum 8px spacing between adjacent interactive touch targets */
+  .touch-row {
+    gap: 8px;
   }
 }
 

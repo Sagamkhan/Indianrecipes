@@ -77,7 +77,7 @@
     <loc>https://www.zaayka.in/about</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/about"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/about"/>
@@ -86,10 +86,82 @@
     <loc>https://www.zaayka.in/hi/about</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/about"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/about"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/contact</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/contact"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/contact"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/contact</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/contact"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/contact"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/privacy-policy</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/privacy-policy</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/terms</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/terms"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/terms</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/terms"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/disclaimer</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/disclaimer"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/disclaimer</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/disclaimer"/>
   </url>
   <url>
     <loc>https://www.zaayka.in/categories</loc>
@@ -504,36 +576,6 @@
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/about</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/contact</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/privacy-policy</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/terms</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/disclaimer</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.zaayka.in/editorial-policy</loc>

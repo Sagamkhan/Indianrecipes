@@ -70,25 +70,34 @@ export function getAnalyticsData() {
   }
 }
 
-// Record a page view
+// Record a page view without blocking the main thread (Zero INP delay)
 export function recordPageView(path = '/', title = 'Zaayka') {
   if (typeof window === 'undefined') return;
-  try {
-    const data = getAnalyticsData();
-    data.totalViews = (data.totalViews || 0) + 1;
-    
-    // Increment path views
-    if (!data.viewsByPath) data.viewsByPath = {};
-    data.viewsByPath[path] = (data.viewsByPath[path] || 0) + 1;
 
-    // Daily views
-    const today = new Date().toISOString().split('T')[0];
-    if (!data.dailyViews) data.dailyViews = {};
-    data.dailyViews[today] = (data.dailyViews[today] || 0) + 1;
+  const track = () => {
+    try {
+      const data = getAnalyticsData();
+      data.totalViews = (data.totalViews || 0) + 1;
+      
+      // Increment path views
+      if (!data.viewsByPath) data.viewsByPath = {};
+      data.viewsByPath[path] = (data.viewsByPath[path] || 0) + 1;
 
-    localStorage.setItem(STORAGE_KEYS.ANALYTICS, JSON.stringify(data));
-  } catch (e) {
-    // Silent fail for non-blocking analytics
+      // Daily views
+      const today = new Date().toISOString().split('T')[0];
+      if (!data.dailyViews) data.dailyViews = {};
+      data.dailyViews[today] = (data.dailyViews[today] || 0) + 1;
+
+      localStorage.setItem(STORAGE_KEYS.ANALYTICS, JSON.stringify(data));
+    } catch (e) {
+      // Silent fail for non-blocking analytics
+    }
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(track, { timeout: 2000 });
+  } else {
+    setTimeout(track, 100);
   }
 }
 
@@ -350,47 +359,55 @@ export function saveSiteSettings(settings = {}) {
   }
 }
 
-// Dynamically inject GA4 and Google Search Console tags
+// Dynamically inject GA4 and Google Search Console tags in idle time (Zero Main-Thread Blocking)
 export function initGoogleServices(settings = null) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  const config = settings || getSiteSettings();
 
-  // 1. Google Analytics 4 (GA4) Injection
-  if (config.ga4Id && config.ga4Id.startsWith('G-')) {
-    const scriptId = 'google-analytics-gtag';
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script');
-      script.id = scriptId;
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`;
-      document.head.appendChild(script);
+  const runInjection = () => {
+    const config = settings || getSiteSettings();
 
-      const inlineScript = document.createElement('script');
-      inlineScript.id = 'google-analytics-init';
-      inlineScript.innerHTML = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '${config.ga4Id}');
-      `;
-      document.head.appendChild(inlineScript);
+    // 1. Google Analytics 4 (GA4) Injection
+    if (config.ga4Id && config.ga4Id.startsWith('G-')) {
+      const scriptId = 'google-analytics-gtag';
+      if (!document.getElementById(scriptId)) {
+        const script = document.createElement('script');
+        script.id = scriptId;
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`;
+        document.head.appendChild(script);
+
+        const inlineScript = document.createElement('script');
+        inlineScript.id = 'google-analytics-init';
+        inlineScript.innerHTML = `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${config.ga4Id}');
+        `;
+        document.head.appendChild(inlineScript);
+      }
     }
-  }
 
-  // 2. Google Search Console Verification Meta Tag
-  if (config.gscVerificationTag) {
-    let tagValue = config.gscVerificationTag.trim();
-    // Support either full <meta ...> or raw code
-    const match = tagValue.match(/content=["']([^"']+)["']/i);
-    if (match) tagValue = match[1];
+    // 2. Google Search Console Verification Meta Tag
+    if (config.gscVerificationTag) {
+      let tagValue = config.gscVerificationTag.trim();
+      const match = tagValue.match(/content=["']([^"']+)["']/i);
+      if (match) tagValue = match[1];
 
-    let meta = document.querySelector('meta[name="google-site-verification"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.name = 'google-site-verification';
-      document.head.appendChild(meta);
+      let meta = document.querySelector('meta[name="google-site-verification"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'google-site-verification';
+        document.head.appendChild(meta);
+      }
+      meta.content = tagValue;
     }
-    meta.content = tagValue;
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(runInjection, { timeout: 3500 });
+  } else {
+    setTimeout(runInjection, 2500);
   }
 }
 
