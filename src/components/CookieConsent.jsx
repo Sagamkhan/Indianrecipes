@@ -44,9 +44,9 @@ export default function CookieConsent() {
               <strong className="text-neutral-900 dark:text-white font-bold">Your Privacy & Kitchen Preferences: </strong>
               Zaayka uses essential cookies and local storage to save your recipe favorites, dietary settings, and analytics to improve traditional recipes. 
               Review our{' '}
-              <a href="/#/cookie-policy" className="text-[#F97316] hover:underline font-semibold">Cookie Policy</a>
+              <a href="/cookie-policy" className="text-[#F97316] hover:underline font-semibold">Cookie Policy</a>
               {' '}and{' '}
-              <a href="/#/privacy-policy" className="text-[#F97316] hover:underline font-semibold">Privacy Policy</a>.
+              <a href="/privacy-policy" className="text-[#F97316] hover:underline font-semibold">Privacy Policy</a>.
             </p>
           </div>
         </div>

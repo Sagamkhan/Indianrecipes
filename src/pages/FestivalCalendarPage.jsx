@@ -310,10 +310,10 @@ export default function FestivalCalendarPage({ onSelectRecipe }) {
       <SEOHead
         title="Indian Festival Recipes 2026 — Diwali, Eid, Holi & Navratri"
         description="Explore auspicious Indian festival recipes with auspicious timings, traditional fasting (vrat) dishes, and authentic festive sweets for Diwali, Eid, Holi & Navratri."
-        canonical="/#/festivals"
+        canonical="/festivals"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Festivals', item: '/#/festivals' }
+          { name: 'Festivals', item: '/festivals' }
         ]}
       />
       

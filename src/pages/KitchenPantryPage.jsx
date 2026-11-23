@@ -108,10 +108,10 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
       <SEOHead
         title="What's in My Fridge? Indian Sabzi & Recipe Finder"
         description="Select any vegetables you have at home to find matching authentic Indian recipes instantly. Cook delicious sabzis and curries with zero grocery runs!"
-        canonical="/#/fridge"
+        canonical="/fridge"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'My Fridge', item: '/#/fridge' }
+          { name: 'My Fridge', item: '/fridge' }
         ]}
       />
       

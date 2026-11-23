@@ -29,7 +29,7 @@ const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { getRecipeFaqs } = await import('../src/utils/recipeSeoData.js');
 const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 
 // Helper to escape HTML entities
 function escapeHtml(str) {

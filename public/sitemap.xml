@@ -1,268 +1,374 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://zaayka.in/</loc>
+    <loc>https://www.zaayka.in/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipes</loc>
+    <loc>https://www.zaayka.in/recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipes?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipes"/>
   </url>
   <url>
-    <loc>https://zaayka.in/fridge</loc>
+    <loc>https://www.zaayka.in/fridge</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/fridge"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/fridge?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/fridge"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/festivals</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/festivals"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/festivals?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/festivals"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/categories</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festivals</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zaayka.in/favorites</loc>
+    <loc>https://www.zaayka.in/family-favorites</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/hyderabadi-dum-biryani</loc>
+    <loc>https://www.zaayka.in/recipe/hyderabadi-dum-biryani</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/hyderabadi-dum-biryani"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/hyderabadi-dum-biryani?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/hyderabadi-dum-biryani"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/butter-chicken</loc>
+    <loc>https://www.zaayka.in/recipe/butter-chicken</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/butter-chicken"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/butter-chicken?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/butter-chicken"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/paneer-butter-masala</loc>
+    <loc>https://www.zaayka.in/recipe/paneer-butter-masala</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/paneer-butter-masala"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/paneer-butter-masala?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/paneer-butter-masala"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/veg-pulao</loc>
+    <loc>https://www.zaayka.in/recipe/veg-pulao</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/veg-pulao"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/veg-pulao?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/veg-pulao"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/crispy-samosa</loc>
+    <loc>https://www.zaayka.in/recipe/crispy-samosa</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/crispy-samosa"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/crispy-samosa?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/crispy-samosa"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/kaju-katli</loc>
+    <loc>https://www.zaayka.in/recipe/kaju-katli</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/kaju-katli"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/kaju-katli?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/kaju-katli"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/besan-ladoo</loc>
+    <loc>https://www.zaayka.in/recipe/besan-ladoo</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/besan-ladoo"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/besan-ladoo?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/besan-ladoo"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/mawa-gujiya</loc>
+    <loc>https://www.zaayka.in/recipe/mawa-gujiya</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/mawa-gujiya"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/mawa-gujiya?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mawa-gujiya"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/curd-rice</loc>
+    <loc>https://www.zaayka.in/recipe/curd-rice</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/curd-rice"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/curd-rice?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/curd-rice"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/chole-bhature</loc>
+    <loc>https://www.zaayka.in/recipe/chole-bhature</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/chole-bhature"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/chole-bhature?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/chole-bhature"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/aloo-gobhi-matar</loc>
+    <loc>https://www.zaayka.in/recipe/aloo-gobhi-matar</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/aloo-gobhi-matar"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/aloo-gobhi-matar?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/aloo-gobhi-matar"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/matar-paneer</loc>
+    <loc>https://www.zaayka.in/recipe/matar-paneer</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/matar-paneer"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/matar-paneer?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/matar-paneer"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/palak-paneer</loc>
+    <loc>https://www.zaayka.in/recipe/palak-paneer</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/palak-paneer"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/palak-paneer?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/palak-paneer"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/bhindi-do-pyaza</loc>
+    <loc>https://www.zaayka.in/recipe/bhindi-do-pyaza</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/bhindi-do-pyaza"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/bhindi-do-pyaza?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/bhindi-do-pyaza"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/baingan-bharta</loc>
+    <loc>https://www.zaayka.in/recipe/baingan-bharta</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/baingan-bharta"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/baingan-bharta?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/baingan-bharta"/>
   </url>
   <url>
-    <loc>https://zaayka.in/recipe/mix-veg-sabzi</loc>
+    <loc>https://www.zaayka.in/recipe/mix-veg-sabzi</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/recipe/mix-veg-sabzi"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/recipe/mix-veg-sabzi?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mix-veg-sabzi"/>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/diwali-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/diwali-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/eid-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/eid-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/holi-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/holi-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/ganesh-chaturthi-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/ganesh-chaturthi-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/navratri-durga-puja-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/navratri-durga-puja-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/pongal-makar-sankranti-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/pongal-makar-sankranti-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/festival/onam-special-recipes</loc>
+    <loc>https://www.zaayka.in/festival/onam-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/biryani-rice-dishes</loc>
+    <loc>https://www.zaayka.in/category/biryani-rice-dishes-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/paneer-curries</loc>
+    <loc>https://www.zaayka.in/category/paneer-curries-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/mithai-sweets</loc>
+    <loc>https://www.zaayka.in/category/mithai-sweets-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/dal-sabzi</loc>
+    <loc>https://www.zaayka.in/category/dal-sabzi-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/street-food-snacks</loc>
+    <loc>https://www.zaayka.in/category/street-food-snacks-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/category/south-indian</loc>
+    <loc>https://www.zaayka.in/category/south-indian-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/about</loc>
+    <loc>https://www.zaayka.in/category/north-indian-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/mughlai-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/gujarati-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/maharashtrian-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/bengali-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/jain-satvik-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/about</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/contact</loc>
+    <loc>https://www.zaayka.in/contact</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/privacy</loc>
+    <loc>https://www.zaayka.in/privacy-policy</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/terms</loc>
+    <loc>https://www.zaayka.in/terms</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/disclaimer</loc>
+    <loc>https://www.zaayka.in/disclaimer</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/editorial-policy</loc>
+    <loc>https://www.zaayka.in/editorial-policy</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/copyright</loc>
+    <loc>https://www.zaayka.in/cookie-policy</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/cookie-policy</loc>
+    <loc>https://www.zaayka.in/return-refund-policy</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/ad-disclosure</loc>
+    <loc>https://www.zaayka.in/fssai-policy</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zaayka.in/sitemap</loc>
+    <loc>https://www.zaayka.in/dmca</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/sitemap</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

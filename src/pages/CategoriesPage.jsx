@@ -13,10 +13,10 @@ export default function CategoriesPage({ onNavigate }) {
       <SEOHead
         title="Indian Culinary Regions & Categories — North, South, Mughlai & Street Food"
         description="Explore traditional Indian culinary regions, from Awadhi biryanis and South Indian dosas to Gujarati snacks and Bengali festive sweets."
-        canonical="/#/categories"
+        canonical="/categories"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Categories', item: '/#/categories' }
+          { name: 'Categories', item: '/categories' }
         ]}
       />
       <div className="border-b border-brand-border dark:border-brand-darkBorder pb-4">

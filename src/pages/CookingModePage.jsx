@@ -470,9 +470,8 @@ export default function CookingModePage({
     <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-colors pb-16">
       {/* Dynamic SEO & Rasoi Mode Head */}
       <SEOHead
-        title={`Cooking ${recipe.title} — Live Kitchen Rasoi Mode`}
-        description={`Interactive distraction-free Rasoi cooking mode for ${recipe.title} with voice instructions, audio timers, and step checklist.`}
-        canonical={`/#/cooking-mode/${recipe.slug || recipe.id}`}
+        canonical={`/recipe/${recipe.slug || recipe.id}`}
+        noindex={true}
       />
       
       {/* =========================================================================

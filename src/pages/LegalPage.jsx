@@ -73,10 +73,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
       <SEOHead
         title={`${getPageTitle(pageType)} — Official Legal & Compliance`}
         description={`${getPageTitle(pageType)} for Zaayka (zaayka.in). Registered Indian enterprise details, food safety, and transparent culinary practices.`}
-        canonical={`/#/${pageType}`}
+        canonical={`/${pageType}`}
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: getPageTitle(pageType), item: `/#/${pageType}` }
+          { name: getPageTitle(pageType), item: `/${pageType}` }
         ]}
       />
       

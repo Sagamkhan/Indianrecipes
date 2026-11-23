@@ -1,21 +1,54 @@
-# Robots.txt for Zaayka (https://zaayka.in)
-# Google AdSense Crawler
+# Robots.txt for Zaayka (https://www.zaayka.in)
+# Standard Web Crawlers & Major Search Engines
+
+# Explicit directives for Google Search & AdSense
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
 User-agent: Mediapartners-Google
 Allow: /
 
-# Google Search Crawler
-User-agent: Googlebot
+User-agent: Googlebot-Image
 Allow: /
-
-# All Other Web Crawlers
-User-agent: *
-Allow: /
-
-# Protect and block Hidden Admin Portal routes from indexing
-Disallow: /zaayka-control-786
 Disallow: /zaayka-control-786/
-Disallow: /admin
 Disallow: /admin/
 
-# XML Sitemap location
-Sitemap: https://zaayka.in/sitemap.xml
+# Explicit directives for Microsoft Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+# Explicit directives for DuckDuckGo, Yahoo, Baidu, and Yandex
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Global rule for all other search engine web crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+# Host specification & XML Sitemap Location (Canonical Domain)
+Host: https://www.zaayka.in
+Sitemap: https://www.zaayka.in/sitemap.xml

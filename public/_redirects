@@ -1,0 +1,25 @@
+# =========================================================================
+# Zaayka Production Redirect Rules (Standardize to https://www.zaayka.in)
+# =========================================================================
+
+# 1. Permanent 301 Redirect non-www to www.zaayka.in
+http://zaayka.in/*       https://www.zaayka.in/:splat 301!
+https://zaayka.in/*      https://www.zaayka.in/:splat 301!
+http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
+
+# 2. Static Root Assets (Direct 200 Bypass)
+/robots.txt              /robots.txt                 200
+/sitemap.xml             /sitemap.xml                200
+/manifest.json           /manifest.json              200
+/sw.js                   /sw.js                      200
+/ads.txt                 /ads.txt                    200
+
+# 3. Static Pre-rendered SSG Routes
+/recipe/:slug            /recipe/:slug/index.html    200
+/recipes                 /recipes/index.html         200
+/fridge                  /fridge/index.html          200
+/festivals               /festivals/index.html       200
+/about                   /about/index.html           200
+
+# 4. Universal SPA Fallback
+/*                       /index.html                 200

@@ -1,11 +1,46 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
-const SITE_URL = 'https://zaayka.in';
+// Standardized Primary Canonical Domain
+const SITE_URL = 'https://www.zaayka.in';
 const DEFAULT_IMAGE = `${SITE_URL}/zaayka-logo.png`;
 
 /**
- * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (zaayka.in)
+ * Resolves a pristine canonical URL standardized to https://www.zaayka.in
+ * Strips tracking parameters (?utm_*, ?fbclid=, etc.) and hash fragments (#/...)
+ */
+export function resolveCanonicalUrl(explicitCanonical) {
+  let pathStr = explicitCanonical;
+  if (!pathStr && typeof window !== 'undefined') {
+    if (window.location.hash && window.location.hash.startsWith('#/')) {
+      pathStr = window.location.hash.replace(/^#/, '');
+    } else {
+      pathStr = window.location.pathname || '/';
+    }
+  }
+
+  let clean = String(pathStr || '/').trim();
+  // Strip external or non-www domain
+  clean = clean.replace(/^https?:\/\/(www\.)?zaayka\.in/i, '');
+  // Strip hash routing fragments (#/ or #)
+  clean = clean.replace(/^#\/?/, '/').replace(/^\/#\/?/, '/');
+  // Strip tracking parameters (utm_*, fbclid, gclid, ref, etc.)
+  clean = clean.split('?')[0].split('#')[0].trim();
+
+  if (!clean.startsWith('/')) {
+    clean = '/' + clean;
+  }
+  // Remove trailing slashes for subpaths
+  if (clean.length > 1 && clean.endsWith('/')) {
+    clean = clean.slice(0, -1);
+  }
+  if (!clean) clean = '/';
+
+  return `${SITE_URL}${clean === '/' ? '/' : clean}`;
+}
+
+/**
+ * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://www.zaayka.in)
  * Updates document.title, meta tags, canonical link, and JSON-LD structured schemas natively.
  * Fully guarded with try/catch and optional chaining to prevent runtime crashes.
  */
@@ -44,7 +79,7 @@ export default function SEOHead({
       // 2. Meta Description
       setMetaTag('name', 'description', description || '');
 
-      // 3. Robots Meta Tag (Strictly Protect Hidden Admin)
+      // 3. Robots Meta Tag (Strictly Protect Hidden Admin & 404 Pages)
       const isNoIndex = noindex || 
         (typeof window !== 'undefined' && 
           (window.location.hash?.includes('zaayka-control-786') || 
@@ -58,25 +93,25 @@ export default function SEOHead({
         setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
       }
 
-      // 4. Canonical Link Tag (Always 100% Clean URL without Hash Fragment)
-      let cleanPath = canonical || (typeof window !== 'undefined' ? (window.location.hash || window.location.pathname || '/') : '/');
-      cleanPath = String(cleanPath).replace(/^#\/?/, '/').replace(/^\/#\/?/, '/');
-      if (!cleanPath.startsWith('/') && !cleanPath.startsWith('http')) cleanPath = '/' + cleanPath;
-      const resolvedCanonical = cleanPath.startsWith('http') ? cleanPath : `${SITE_URL}${cleanPath}`;
-      
+      // 4. Strict Self-Referencing Canonical Tag
+      const resolvedCanonical = resolveCanonicalUrl(canonical);
       let canonicalTag = document.querySelector('link[rel="canonical"]');
-      if (!canonicalTag) {
-        canonicalTag = document.createElement('link');
-        canonicalTag.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalTag);
+      if (!isNoIndex) {
+        if (!canonicalTag) {
+          canonicalTag = document.createElement('link');
+          canonicalTag.setAttribute('rel', 'canonical');
+          document.head.appendChild(canonicalTag);
+        }
+        canonicalTag.setAttribute('href', resolvedCanonical);
+      } else if (canonicalTag && typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.hash.includes('admin'))) {
+        canonicalTag.remove();
       }
-      canonicalTag.setAttribute('href', resolvedCanonical);
 
       // Safe image URL
       const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_IMAGE;
       const resolvedImage = safeImage.startsWith('http') ? safeImage : `${SITE_URL}${safeImage.startsWith('/') ? '' : '/'}${safeImage}`;
 
-      // 5. Open Graph Meta Tags
+      // 5. Open Graph Meta Tags (Standardized Canonical Host)
       setMetaTag('property', 'og:title', formattedTitle);
       setMetaTag('property', 'og:description', description || '');
       setMetaTag('property', 'og:image', resolvedImage);
@@ -115,18 +150,22 @@ export default function SEOHead({
         }
       };
 
-      // BreadcrumbList Schema
+      // BreadcrumbList Schema with Clean Non-Hash URLs
       let breadcrumbSchema = null;
       if (breadcrumbs && Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
         breadcrumbSchema = {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
-          itemListElement: breadcrumbs.map((crumb, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: crumb?.name || 'Page',
-            item: (crumb?.item && String(crumb.item).startsWith('http')) ? crumb.item : `${SITE_URL}${crumb?.item || '/'}`
-          }))
+          itemListElement: breadcrumbs.map((crumb, idx) => {
+            const rawItem = crumb?.item || '/';
+            const cleanItem = resolveCanonicalUrl(rawItem);
+            return {
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: crumb?.name || 'Page',
+              item: cleanItem
+            };
+          })
         };
       }
 

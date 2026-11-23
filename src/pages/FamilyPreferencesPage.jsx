@@ -65,10 +65,10 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
       <SEOHead
         title="Family Favorites & Weekly Indian Meal Planner"
         description="Organize your household favorite Indian curries, weekly dinner meal plans, and customized dietary preferences."
-        canonical="/#/family-favorites"
+        canonical="/family-favorites"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Family Favorites', item: '/#/family-favorites' }
+          { name: 'Family Favorites', item: '/family-favorites' }
         ]}
       />
       

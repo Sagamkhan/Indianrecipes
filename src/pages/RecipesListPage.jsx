@@ -9,10 +9,10 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
       <SEOHead
         title="All Authentic Indian Recipes — Traditional Curries, Biryani & Sweets"
         description="Browse 100+ authentic Indian recipes step by step. Complete measurements, cooking timers, ingredient cost calculators, and traditional regional cooking techniques."
-        canonical="/#/recipes"
+        canonical="/recipes"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Recipes', item: '/#/recipes' }
+          { name: 'Recipes', item: '/recipes' }
         ]}
       />
       <div className="flex items-center justify-between border-b border-brand-border dark:border-brand-darkBorder pb-4">

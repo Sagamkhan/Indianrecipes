@@ -34,10 +34,10 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
       <SEOHead
         title="Cooking History & Account Profile"
         description="View your cooked recipes history, completed kitchen challenges, and profile preferences on Zaayka."
-        canonical="/#/history"
+        canonical="/history"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'History', item: '/#/history' }
+          { name: 'History', item: '/history' }
         ]}
       />
       

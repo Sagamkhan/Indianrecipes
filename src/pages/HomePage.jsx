@@ -1036,11 +1036,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Zaayka',
-    url: 'https://zaayka.in/',
+    url: 'https://www.zaayka.in/',
     description: 'Authentic Indian recipes, ingredient-based kitchen matcher, distraction-free step-by-step cooking mode, and festival specials.',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://zaayka.in/#/recipes?q={search_term_string}',
+      target: 'https://www.zaayka.in/recipes?q={search_term_string}',
       'query-input': 'required name=search_term_string'
     }
   };
