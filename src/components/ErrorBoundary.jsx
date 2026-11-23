@@ -41,9 +41,14 @@ export default class ErrorBoundary extends React.Component {
             <div className="flex gap-3 justify-center flex-wrap">
               <button
                 type="button"
-                onClick={() => {
-                  window.location.hash = '/';
-                  window.location.reload();
+                onClick={async () => {
+                  try {
+                    if ('caches' in window) {
+                      const keys = await caches.keys();
+                      await Promise.all(keys.map(k => caches.delete(k)));
+                    }
+                  } catch (_) {}
+                  window.location.href = '/';
                 }}
                 className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-6 py-3 text-xs font-bold shadow-md cursor-pointer min-h-[48px] inline-flex items-center"
               >
@@ -51,12 +56,19 @@ export default class ErrorBoundary extends React.Component {
               </button>
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   try {
+                    if ('caches' in window) {
+                      const keys = await caches.keys();
+                      await Promise.all(keys.map(k => caches.delete(k)));
+                    }
+                    if ('serviceWorker' in navigator) {
+                      const regs = await navigator.serviceWorker.getRegistrations();
+                      await Promise.all(regs.map(r => r.unregister()));
+                    }
                     localStorage.removeItem('zaayka_dark_mode');
                   } catch (_) {}
-                  window.location.hash = '/';
-                  window.location.reload();
+                  window.location.href = '/';
                 }}
                 className="bg-[#FCEEE3] text-[#C2410C] border border-[#F5DDD0] rounded-full px-5 py-3 text-xs font-semibold cursor-pointer min-h-[48px] inline-flex items-center"
               >
