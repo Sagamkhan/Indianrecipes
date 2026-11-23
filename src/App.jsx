@@ -19,11 +19,13 @@ import { ShoppingBag } from 'lucide-react';
 
 // HomePage remains statically imported for instant first paint
 import HomePage from './pages/HomePage';
-import RecipeDetailPage from './pages/RecipeDetailPage';
-import RecipesListPage from './pages/RecipesListPage';
-import CategoriesPage from './pages/CategoriesPage';
-import CategoryDetailPage from './pages/CategoryDetailPage';
-import NotFoundPage from './pages/NotFoundPage';
+
+// Code-split secondary routes to keep initial bundle tiny and fast
+const RecipeDetailPage = lazy(() => import('./pages/RecipeDetailPage'));
+const RecipesListPage = lazy(() => import('./pages/RecipesListPage'));
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
+const CategoryDetailPage = lazy(() => import('./pages/CategoryDetailPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Safe Route-Based Code Splitting via React.lazy() for Secondary & Heavy Routes
 const CookingModeModal = lazy(() => import('./components/CookingModeModal'));
