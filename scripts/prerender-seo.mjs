@@ -347,7 +347,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     .map(
       (r) => `
     <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="p-3 bg-white dark:bg-[#1E1E1E] rounded-lg border border-[#F3E5D8] hover:border-[#F97316] transition block">
-      <h4 class="font-bold text-xs text-neutral-900 dark:text-neutral-100 mb-1">${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}</h4>
+      <h3 class="font-bold text-xs text-neutral-900 dark:text-neutral-100 mb-1">${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}</h3>
       <p class="text-[11px] text-neutral-500 line-clamp-2">${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}</p>
     </a>`
     )
@@ -713,6 +713,13 @@ const distRobots = path.resolve(distDir, 'robots.txt');
 if (fs.existsSync(publicRobots)) {
   fs.copyFileSync(publicRobots, distRobots);
   console.log('✓ Synced robots.txt to dist/robots.txt');
+}
+
+const publicFavicon = path.resolve(rootDir, 'public', 'favicon.ico');
+const distFavicon = path.resolve(distDir, 'favicon.ico');
+if (fs.existsSync(publicFavicon)) {
+  fs.copyFileSync(publicFavicon, distFavicon);
+  console.log('✓ Synced favicon.ico to dist/favicon.ico');
 }
 
 console.log('--- Zaayka Post-Build Pre-rendering Finished Successfully ---');

@@ -8,6 +8,7 @@ https://www.zaayka.in/*  https://zaayka.in/:splat 301!
 http://zaayka.in/*       https://zaayka.in/:splat 301!
 
 # 2. Static Root Assets (Direct 200 Bypass)
+/favicon.ico              /favicon.ico                200
 /robots.txt              /robots.txt                 200
 /sitemap.xml             /sitemap.xml                200
 /manifest.json           /manifest.json              200

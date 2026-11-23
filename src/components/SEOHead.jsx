@@ -103,7 +103,7 @@ export default function SEOHead({
       // Ensure mobile-friendly responsive viewport without restrictive zoom disabling
       const vp = document.querySelector('meta[name="viewport"]');
       if (vp && (vp.content.includes('user-scalable=no') || vp.content.includes('maximum-scale'))) {
-        vp.setAttribute('content', 'width=device-width, initial-scale=1.0');
+        vp.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
       }
 
       // 3. Robots Meta Tag (max-image-preview:large allows Google to display large food thumbnails)
