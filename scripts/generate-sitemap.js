@@ -18,7 +18,7 @@ const rootDir = path.resolve(__dirname, '..');
 const BASE_URL = 'https://zaayka.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
-async function generateSitemap() {
+export async function generateSitemap() {
   console.log('Generating dynamic XML sitemap for Zaayka (Canonical: https://zaayka.in)...');
 
   // Dynamically import recipes and festivals
@@ -192,7 +192,9 @@ ${urls.map(u => {
   console.log(`✓ Private/Admin routes strictly excluded`);
 }
 
-generateSitemap().catch(err => {
-  console.error('Failed to generate sitemap:', err);
-  process.exit(1);
-});
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  generateSitemap().catch(err => {
+    console.error('Failed to generate sitemap:', err);
+    process.exit(1);
+  });
+}

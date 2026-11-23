@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "prerender": "node scripts/prerender.js",
-    "build": "node scripts/prerender.js && node scripts/generate-sitemap.js && vite build",
+    "prerender": "node scripts/prerender-seo.mjs",
+    "build": "vite build && node scripts/prerender-seo.mjs",
     "preview": "vite preview --host",
     "generate-sitemap": "node scripts/generate-sitemap.js"
   },
