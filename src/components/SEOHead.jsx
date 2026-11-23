@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { clampText, DEFAULT_OG_IMAGE, HOMEPAGE_METADATA } from '../utils/seoMetadata';
 
 // Standardized Primary Canonical Domain
 const SITE_URL = 'https://www.zaayka.in';
-const DEFAULT_IMAGE = `${SITE_URL}/zaayka-logo.png`;
 
 /**
  * Resolves a pristine canonical URL standardized to https://www.zaayka.in
@@ -41,14 +41,17 @@ export function resolveCanonicalUrl(explicitCanonical) {
 
 /**
  * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://www.zaayka.in)
- * Updates document.title, meta tags, canonical link, and JSON-LD structured schemas natively.
- * Fully guarded with try/catch and optional chaining to prevent runtime crashes.
+ * Guarantees zero snippet truncation across Google mobile & desktop:
+ * - Titles strictly under 58 characters
+ * - Descriptions strictly under 128 characters
+ * - Rich Open Graph (1200x630) & Twitter summary_large_image cards
+ * - Search engine large thumbnail directive: max-image-preview:large
  */
 export default function SEOHead({
-  title = 'Zaayka — Authentic Indian Recipes, Step-by-Step Cooking & Cost',
-  description = 'Explore authentic Indian recipes with live cooking timers, ingredient cost calculators, and step-by-step guides for Biryani, Paneer, Curries, and Sweets.',
+  title = HOMEPAGE_METADATA.en.title,
+  description = HOMEPAGE_METADATA.en.description,
   canonical,
-  ogImage = DEFAULT_IMAGE,
+  ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
   noindex = false,
   schema = null,
@@ -58,9 +61,13 @@ export default function SEOHead({
 
   useEffect(() => {
     try {
-      // 1. Dynamic Title
-      const safeTitle = (title && typeof title === 'string') ? title : 'Zaayka — Authentic Indian Recipes';
-      const formattedTitle = safeTitle.includes('Zaayka') ? safeTitle : `${safeTitle} | Zaayka`;
+      // 1. Dynamic Title (Strictly <= 58 characters for zero mobile snippet truncation)
+      let safeTitle = (title && typeof title === 'string') ? title.trim() : HOMEPAGE_METADATA.en.title;
+      if (!safeTitle.includes('Zaayka')) {
+        const appended = `${safeTitle} | Zaayka`;
+        safeTitle = appended.length <= 58 ? appended : safeTitle;
+      }
+      const formattedTitle = clampText(safeTitle, 58);
       document.title = formattedTitle;
 
       // Helper to get or create a meta tag
@@ -76,10 +83,12 @@ export default function SEOHead({
         } catch (_) {}
       };
 
-      // 2. Meta Description
-      setMetaTag('name', 'description', description || '');
+      // 2. Meta Description (Strictly <= 128 characters for mobile search results)
+      const safeDesc = (description && typeof description === 'string') ? description.trim() : HOMEPAGE_METADATA.en.description;
+      const formattedDescription = clampText(safeDesc, 128);
+      setMetaTag('name', 'description', formattedDescription);
 
-      // 3. Robots Meta Tag (Strictly Protect Hidden Admin & 404 Pages)
+      // 3. Robots Meta Tag (max-image-preview:large allows Google to display large food thumbnails)
       const isNoIndex = noindex || 
         (typeof window !== 'undefined' && 
           (window.location.hash?.includes('zaayka-control-786') || 
@@ -107,23 +116,36 @@ export default function SEOHead({
         canonicalTag.remove();
       }
 
-      // Safe image URL
-      const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_IMAGE;
+      // Safe image URL (Standardized to 1200x630 ratio asset)
+      const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_OG_IMAGE;
       const resolvedImage = safeImage.startsWith('http') ? safeImage : `${SITE_URL}${safeImage.startsWith('/') ? '' : '/'}${safeImage}`;
 
-      // 5. Open Graph Meta Tags (Standardized Canonical Host)
+      // 5. Open Graph Meta Tags (WhatsApp, Facebook, LinkedIn, iMessage)
       setMetaTag('property', 'og:title', formattedTitle);
-      setMetaTag('property', 'og:description', description || '');
+      setMetaTag('property', 'og:description', formattedDescription);
       setMetaTag('property', 'og:image', resolvedImage);
+      setMetaTag('property', 'og:image:secure_url', resolvedImage);
+      setMetaTag('property', 'og:image:width', '1200');
+      setMetaTag('property', 'og:image:height', '630');
+      setMetaTag('property', 'og:image:alt', formattedTitle);
       setMetaTag('property', 'og:url', resolvedCanonical);
       setMetaTag('property', 'og:type', ogType || 'website');
       setMetaTag('property', 'og:site_name', 'Zaayka');
+      setMetaTag('property', 'og:locale', currentLang === 'hi' ? 'hi_IN' : 'en_IN');
 
-      // 6. Twitter Card Meta Tags
+      // If article (recipe), add rich article metadata
+      if (ogType === 'article') {
+        setMetaTag('property', 'article:publisher', SITE_URL);
+        setMetaTag('property', 'article:section', 'Indian Recipes');
+        setMetaTag('property', 'article:tag', 'Indian Food, Recipe, Cooking');
+      }
+
+      // 6. Twitter Card Meta Tags (X Previews)
       setMetaTag('name', 'twitter:card', 'summary_large_image');
       setMetaTag('name', 'twitter:title', formattedTitle);
-      setMetaTag('name', 'twitter:description', description || '');
+      setMetaTag('name', 'twitter:description', formattedDescription);
       setMetaTag('name', 'twitter:image', resolvedImage);
+      setMetaTag('name', 'twitter:image:alt', formattedTitle);
 
       // 7. Dynamic <html> lang attribute
       document.documentElement.lang = currentLang || 'en';

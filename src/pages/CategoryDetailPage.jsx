@@ -1,5 +1,7 @@
 import React from 'react';
 import SEOHead from '../components/SEOHead';
+import { useLanguage } from '../context/LanguageContext';
+import { getCategoryMetadata } from '../utils/seoMetadata';
 
 export default function CategoryDetailPage({ 
   currentRoute, 
@@ -7,6 +9,7 @@ export default function CategoryDetailPage({
   onSelectRecipe, 
   onNavigate 
 }) {
+  const { currentLang } = useLanguage() || {};
   const catSlug = currentRoute.replace('/category/', '').replace(/-recipes$/, '');
   const catName = catSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   const cleanKeyword = catSlug.replace(/-/g, ' ');
@@ -16,13 +19,16 @@ export default function CategoryDetailPage({
     (r.title && r.title.toLowerCase().includes(cleanKeyword))
   );
   const displayRecipes = filtered.length > 0 ? filtered : recipes;
+  const catMeta = getCategoryMetadata(catSlug, currentLang);
 
   return (
     <div className="space-y-6">
       <SEOHead
-        title={`${catName} Recipes — Authentic Indian Food | Zaayka`}
-        description={`Authentic Indian ${catName} recipes step by step. Complete measurements, cooking timers, ingredient cost calculators, and traditional methods.`}
+        title={catMeta.title}
+        description={catMeta.description}
         canonical={`/category/${catSlug}-recipes`}
+        ogImage={displayRecipes[0]?.image_url || catMeta.ogImage}
+        ogType="website"
         breadcrumbs={[
           { name: 'Home', item: '/' },
           { name: 'Categories', item: '/categories' },
@@ -58,8 +64,8 @@ export default function CategoryDetailPage({
             <h3 className="font-extrabold text-sm text-[#1F2937] dark:text-white line-clamp-1">{rec.title}</h3>
             <p className="text-xs text-neutral-500 line-clamp-2">{rec.description}</p>
             <div className="text-xs font-bold text-[#F97316] flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800">
-              <span>⏱️ {(rec.prep_time_mins || 15) + (rec.cook_time_mins || 30)} mins</span>
               <span>View Recipe →</span>
+              <span className="text-neutral-400 font-normal">{rec.cook_time_mins || 30} mins</span>
             </div>
           </div>
         ))}

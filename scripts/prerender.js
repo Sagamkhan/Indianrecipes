@@ -28,6 +28,7 @@ const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { getRecipeFaqs } = await import('../src/utils/recipeSeoData.js');
 const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
+const { getRecipeMetadata, HOMEPAGE_METADATA } = await import('../src/utils/seoMetadata.js');
 
 const BASE_URL = 'https://www.zaayka.in';
 
@@ -59,8 +60,9 @@ function formatH1(title, fallback = 'Authentic Indian Recipe') {
 function generateRecipeHtml(recipe) {
   const slug = recipe.slug || recipe.id;
   const h1Title = formatH1(recipe.title);
-  const pageTitle = `${escapeHtml(h1Title)} — Authentic Step-by-Step Indian Recipe | Zaayka`;
-  const metaDesc = escapeHtml(recipe.description || `Cook authentic ${h1Title} at home with complete measurements, step-by-step instructions, chef tips, nutrition breakdown, and traditional spice techniques.`);
+  const recipeMeta = getRecipeMetadata(recipe, 'en');
+  const pageTitle = escapeHtml(recipeMeta.title);
+  const metaDesc = escapeHtml(recipeMeta.description);
   const canonicalUrl = `${BASE_URL}/recipe/${slug}`;
   const article = RECIPE_ARTICLES[slug] || {};
   const faqs = getRecipeFaqs(recipe, 180);
@@ -139,13 +141,19 @@ function generateRecipeHtml(recipe) {
 <meta property="og:title" content="${pageTitle}"/>
 <meta property="og:description" content="${metaDesc}"/>
 <meta property="og:image" content="${recipe.image_url}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="${pageTitle}"/>
 <meta property="og:url" content="${canonicalUrl}"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Zaayka"/>
+<meta property="article:publisher" content="${BASE_URL}"/>
+<meta property="article:section" content="Indian Recipes"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${pageTitle}"/>
 <meta name="twitter:description" content="${metaDesc}"/>
 <meta name="twitter:image" content="${recipe.image_url}"/>
+<meta name="twitter:image:alt" content="${pageTitle}"/>
 <script type="application/ld+json">${JSON.stringify([recipeSchema, faqSchema])}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -450,8 +458,8 @@ function generateHubPages() {
     {
       route: 'recipes',
       h1: 'All 100+ Authentic Indian Recipes — Traditional Curries & Sweets',
-      title: 'All 100+ Authentic Indian Recipes — Curries, Biryani & Sweets | Zaayka',
-      desc: 'Browse our complete catalog of authentic Indian recipes. Complete gram measurements, step-by-step photos, cooking timers, and ingredient cost calculator in ₹.',
+      title: 'All Authentic Indian Recipes & Cooking Guides | Zaayka',
+      desc: 'Browse 100+ authentic Indian recipes with live cooking timers, cost calculator & fridge finder for Biryani, Paneer & Sweets.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">All 100+ Authentic Indian Recipes — Traditional Curries & Sweets</h1>
 <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-6">Explore our complete collection of heritage Indian recipes tested in real home kitchens.</p>
@@ -472,8 +480,8 @@ Indian cooking spans rich regional micro-cuisines: North Indian Mughlai curries,
     {
       route: 'fridge',
       h1: 'Smart Fridge Ingredient Finder — Find Recipes With What You Have',
-      title: 'Smart Fridge Ingredient Finder — What to Cook Tonight | Zaayka',
-      desc: 'Got potatoes, onions, or tomatoes? Select the ingredients currently in your fridge, and Zaayka suggests instant authentic Indian recipes you can cook right now.',
+      title: 'Smart Fridge Recipe Finder — What to Cook | Zaayka',
+      desc: 'Select vegetables in your fridge to discover matching authentic Indian recipes with live cooking timers on Zaayka.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Smart Fridge Ingredient Finder — Find Recipes With What You Have</h1>
 <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-6">Zero grocery runs needed! Pick the vegetables in your kitchen and cook an authentic meal right now.</p>
@@ -508,8 +516,8 @@ Every Indian home kitchen thrives on basic aromatics: Haldi (Turmeric), Dhaniya 
     {
       route: 'festivals',
       h1: 'Indian Festival Recipe Calendar 2026 — Diwali, Eid & Holi Specials',
-      title: 'Indian Festival Recipe Calendar 2026 — Traditional Sweets & Dishes | Zaayka',
-      desc: 'Discover authentic traditional dishes and sweets for Indian festivals including Diwali, Eid-ul-Fitr, Holi, Navratri Fasting (Vrat), and Dussehra.',
+      title: 'Indian Festival Recipes 2026 — Sweets & Feasts | Zaayka',
+      desc: 'Discover authentic traditional sweets and festive recipes for Diwali, Eid, Holi & Navratri with cooking timers on Zaayka.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Indian Festival Recipe Calendar 2026 — Diwali, Eid & Holi Specials</h1>
 <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-6">Celebrate sacred Indian festivities with heritage festival recipes, auspicious sweets, and fasting dishes.</p>
@@ -526,8 +534,8 @@ ${INDIAN_FESTIVALS.map(f => `
     {
       route: 'about',
       h1: 'About Zaayka — India’s Heritage Home Cooking Platform',
-      title: 'About Zaayka — Authentic Indian Recipes & Editorial Standards | Zaayka',
-      desc: 'Learn about Zaayka, founded by Shahroz Khan in Kakrala, Budaun. Discover our kitchen testing standards, transparent ₹ cost methodology, and culinary philosophy.',
+      title: 'About Zaayka — Authentic Indian Kitchen Mission | Zaayka',
+      desc: 'Learn about Zaayka, founded by Shahroz Khan to celebrate, simplify & preserve authentic Indian culinary heritage for home cooks.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">About Zaayka — India’s Heritage Home Cooking Platform</h1>
 <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-6">Dedicated to celebrating, preserving, and simplifying authentic Indian culinary traditions.</p>
@@ -558,6 +566,20 @@ Every recipe published on Zaayka is thoroughly kitchen-tested on standard Indian
 <meta name="theme-color" content="#F97316"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/>
 <link rel="manifest" href="/manifest.json"/>
+<meta property="og:title" content="${escapeHtml(hub.title)}"/>
+<meta property="og:description" content="${escapeHtml(hub.desc)}"/>
+<meta property="og:image" content="${BASE_URL}/zaayka-logo.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="${escapeHtml(hub.title)}"/>
+<meta property="og:url" content="${BASE_URL}/${hub.route}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Zaayka"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="${escapeHtml(hub.title)}"/>
+<meta name="twitter:description" content="${escapeHtml(hub.desc)}"/>
+<meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png"/>
+<meta name="twitter:image:alt" content="${escapeHtml(hub.title)}"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>

@@ -10,6 +10,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVegetables';
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
+import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
@@ -1049,8 +1050,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
     <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-12 sm:pb-16 font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white w-full max-w-full overflow-hidden box-border">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title="Zaayka — Authentic Indian Recipes, Step-by-Step Cooking & Cost"
-        description="Explore 100+ authentic Indian recipes with live cooking timers, ₹ cost calculator, and smart fridge ingredient finder for Biryani, Paneer, Curries & Sweets."
+        title={currentLang === 'hi' ? HOMEPAGE_METADATA.hi.title : HOMEPAGE_METADATA.en.title}
+        description={currentLang === 'hi' ? HOMEPAGE_METADATA.hi.description : HOMEPAGE_METADATA.en.description}
         canonical="/"
         ogType="website"
         schema={websiteSchema}

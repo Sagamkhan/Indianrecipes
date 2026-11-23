@@ -10,6 +10,7 @@ import { useLanguage, useTranslatedRecipe, useTranslatedFaqs } from '../context/
 import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCalculator';
 import { getRecipeFaqs } from '../utils/recipeSeoData';
 import SEOHead from '../components/SEOHead';
+import { getRecipeMetadata } from '../utils/seoMetadata';
 import AdSlot from '../components/AdSlot';
 import PhotoReviewSection from '../components/PhotoReviewSection';
 import PrintPreviewModal from '../components/PrintPreviewModal';
@@ -34,6 +35,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
     }
     return clean.slice(0, 62).trim() + '...';
   }, [recipe?.title]);
+
+  const recipeMeta = useMemo(() => {
+    return getRecipeMetadata(initialRecipe || recipe, currentLang);
+  }, [initialRecipe, recipe, currentLang]);
 
   const [servings, setServings] = useState(recipe?.servings || 4);
   const [checkedIngredients, setCheckedIngredients] = useState({});
@@ -242,17 +247,17 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
   return (
     <article className="space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-hidden box-border">
-      {/* 100% Google Rich Results SEO Head Manager */}
+      {/* 100% Google Rich Results SEO Head Manager (CTR-optimized & <58 chars) */}
       <SEOHead
-        title={`${recipe.title} Recipe — Easy Step-by-Step with Cost | Zaayka`}
-        description={`${recipe.title}: Authentic Indian step-by-step recipe with ingredients, cooking timer, ₹${recipeCost?.totalCost || 180} estimated cost, and chef tips.`}
-        canonical={`/recipe/${recipe.slug || recipe.id}`}
-        ogImage={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+        title={recipeMeta.title}
+        description={recipeMeta.description}
+        canonical={recipeMeta.canonical}
+        ogImage={recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE}
         ogType="article"
         breadcrumbs={[
           { name: 'Home', item: '/' },
           { name: 'Recipes', item: '/recipes' },
-          { name: recipe.title, item: `/recipe/${recipe.slug || recipe.id}` }
+          { name: recipeMeta.title, item: `/recipe/${recipe.slug || recipe.id}` }
         ]}
         schema={[recipeSchema, faqPageSchema]}
       />
