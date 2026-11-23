@@ -40,17 +40,18 @@ export default function CategoryDetailPage({
           <h1 className="text-2xl font-black text-[#1F2937] dark:text-white">
             {catName} Recipes
           </h1>
-          <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-0.5">
+          <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
             {displayRecipes.length} Authentic Kitchen-Tested Dishes
           </p>
         </div>
         <button 
           onClick={() => onNavigate && onNavigate('/recipes')} 
-          className="text-xs font-bold text-[#F97316] hover:underline cursor-pointer"
+          className="text-xs font-bold text-[#C2410C] hover:text-[#9A3412] hover:underline cursor-pointer"
         >
           View All Recipes →
         </button>
       </div>
+      <h2 className="sr-only">Category Recipe Catalog</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {displayRecipes.map(rec => (
           <div
@@ -62,10 +63,10 @@ export default function CategoryDetailPage({
               <img src={rec.image_url} alt={rec.title} className="w-full h-full object-cover" loading="lazy" />
             </div>
             <h3 className="font-extrabold text-sm text-[#1F2937] dark:text-white line-clamp-1">{rec.title}</h3>
-            <p className="text-xs text-neutral-500 line-clamp-2">{rec.description}</p>
-            <div className="text-xs font-bold text-[#F97316] flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-2">{rec.description}</p>
+            <div className="text-xs font-bold text-[#C2410C] dark:text-orange-400 flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800">
               <span>View Recipe →</span>
-              <span className="text-neutral-400 font-normal">{rec.cook_time_mins || 30} mins</span>
+              <span className="text-neutral-600 dark:text-neutral-400 font-normal">{rec.cook_time_mins || 30} mins</span>
             </div>
           </div>
         ))}

@@ -71,8 +71,8 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
               }}
               className={`relative flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-2xl transition-all duration-150 cursor-pointer active:scale-90 ${
                 active 
-                  ? 'text-[#F97316] font-bold' 
-                  : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200'
+                  ? 'text-[#C2410C] dark:text-orange-400 font-bold' 
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
               }`}
             >
               {/* Active Tab Background Pill */}
@@ -80,7 +80,7 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
                 active ? 'bg-orange-100/90 dark:bg-orange-950/60' : 'bg-transparent'
               }`}>
                 <Icon className={`w-6 h-6 transition-transform duration-150 ${
-                  active ? 'scale-105 stroke-[2.4] text-[#F97316]' : 'stroke-[1.9]'
+                  active ? 'scale-105 stroke-[2.4] text-[#C2410C] dark:text-orange-400' : 'stroke-[1.9]'
                 }`} />
 
                 {/* Live Badge for Fridge tab */}
@@ -90,7 +90,7 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
 
                 {/* Badge Count for Favorites tab */}
                 {tab.badgeCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 bg-[#F97316] text-white rounded-full text-[10px] font-black flex items-center justify-center border-2 border-white dark:border-[#161616] shadow-xs">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 bg-[#C2410C] text-white rounded-full text-[10px] font-black flex items-center justify-center border-2 border-white dark:border-[#161616] shadow-xs">
                     {tab.badgeCount > 99 ? '99+' : tab.badgeCount}
                   </span>
                 )}
@@ -98,14 +98,14 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
 
               {/* Tab Title Label (text-[11px] font-medium) */}
               <span className={`text-[11px] tracking-tight mt-0.5 whitespace-nowrap transition-all ${
-                active ? 'font-bold text-[#F97316]' : 'font-medium'
+                active ? 'font-bold text-[#C2410C] dark:text-orange-400' : 'font-medium'
               }`}>
                 {tab.label}
               </span>
 
               {/* Active Animated Micro Dot */}
               {active && (
-                <span className="absolute bottom-0.5 w-3.5 h-0.5 bg-[#F97316] rounded-full animate-fade-in" />
+                <span className="absolute bottom-0.5 w-3.5 h-0.5 bg-[#C2410C] dark:bg-orange-400 rounded-full animate-fade-in" />
               )}
             </button>
           );

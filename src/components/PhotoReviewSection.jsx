@@ -495,20 +495,20 @@ export default function PhotoReviewSection({
       <div className="space-y-4">
         {filteredReviews.length === 0 ? (
           <div className="p-8 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-center space-y-2">
-            <Camera className="w-10 h-10 text-[#F97316] mx-auto opacity-70" />
-            <h4 className="text-sm font-bold text-[#1F2937] dark:text-white">No reviews matching this filter</h4>
-            <p className="text-xs text-[#6B7280]">Be the first to share a photo of your cooked dish!</p>
+            <Camera className="w-10 h-10 text-[#C2410C] dark:text-orange-400 mx-auto opacity-70" />
+            <p className="text-sm font-bold text-[#1F2937] dark:text-white">No reviews matching this filter</p>
+            <p className="text-xs text-neutral-600 dark:text-neutral-300">Be the first to share a photo of your cooked dish!</p>
           </div>
         ) : (
           filteredReviews.map((rev) => (
             <div 
               key={rev.id}
-              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 shadow-xs space-y-3.5 hover:border-[#F97316]/40 transition"
+              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 shadow-xs space-y-3.5 hover:border-[#C2410C]/40 transition"
             >
               {/* Header: Avatar, Name, Made This Badge & Rating */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] font-black text-sm flex items-center justify-center shadow-xs">
+                  <div className="w-10 h-10 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 text-[#9A3412] font-black text-sm flex items-center justify-center shadow-xs">
                     {rev.userName.charAt(0).toUpperCase()}
                   </div>
                   <div>

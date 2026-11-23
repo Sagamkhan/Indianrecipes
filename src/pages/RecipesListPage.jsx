@@ -20,14 +20,15 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
           <h1 className="text-2xl font-black text-brand-charcoal dark:text-white">
             All Authentic Indian Recipes
           </h1>
-          <p className="text-xs text-brand-warmGray mt-0.5">
+          <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
             Explore traditional regional curries, biryanis, sweets, and breads.
           </p>
         </div>
-        <span className="text-xs font-bold text-zaayka-600 bg-brand-peach px-3 py-1 rounded-full">
+        <span className="text-xs font-bold text-[#9A3412] bg-[#FCEEE3] px-3 py-1 rounded-full">
           {safeRecipes.length} Dishes
         </span>
       </div>
+      <h2 className="sr-only">Catalog of Authentic Indian Dishes</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
         {safeRecipes.map((rec) => (
           <div 
@@ -49,13 +50,13 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
               />
             </div>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zaayka-600">{rec.cuisine_region}</span>
-              <h3 className="text-sm font-bold text-brand-charcoal dark:text-white line-clamp-1 mt-0.5 group-hover:text-zaayka-600 transition">{rec.title}</h3>
-              <p className="text-xs text-brand-warmGray line-clamp-2 mt-1">{rec.description}</p>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">{rec.cuisine_region}</span>
+              <h3 className="text-sm font-bold text-brand-charcoal dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#C2410C] transition">{rec.title}</h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-1">{rec.description}</p>
             </div>
-            <div className="flex items-center justify-between pt-3 mt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-brand-warmGray">
+            <div className="flex items-center justify-between pt-3 mt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400">
               <span>⏱️ {(rec.prep_time_mins || 15) + (rec.cook_time_mins || 30)} mins</span>
-              <span className="font-bold text-zaayka-600">View Recipe →</span>
+              <span className="font-bold text-[#C2410C] dark:text-orange-400">View Recipe →</span>
             </div>
           </div>
         ))}

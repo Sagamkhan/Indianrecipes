@@ -187,9 +187,9 @@ export default function PWAInstallPrompt() {
               {/* Title & Description */}
               <div className="space-y-0.5 flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h4 className="text-sm font-black text-neutral-900 dark:text-white truncate font-sans">
+                  <div className="text-sm font-black text-neutral-900 dark:text-white truncate font-sans">
                     Zaayka App Download
-                  </h4>
+                  </div>
                   <span className="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[9px] font-black uppercase tracking-wider shrink-0">
                     Free
                   </span>

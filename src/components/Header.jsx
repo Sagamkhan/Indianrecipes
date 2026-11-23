@@ -101,7 +101,7 @@ export default function Header({
               title="Zaayka — Authentic Indian Recipes"
             >
               <ZaaykaEmblem className="h-8 w-8 sm:h-10 sm:w-10 object-contain drop-shadow-sm shrink-0" />
-              <span className="text-xl sm:text-2xl font-black text-[#F97316] tracking-tight font-sans">
+              <span className="text-xl sm:text-2xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight font-sans">
                 Zaayka
               </span>
             </div>
@@ -118,16 +118,16 @@ export default function Header({
                     onClick={() => navigate(link.path)}
                     className={`relative px-3.5 py-2 whitespace-nowrap transition-colors duration-150 rounded-lg group cursor-pointer ${
                       isActive 
-                        ? 'text-[#F97316] dark:text-white font-bold' 
-                        : 'text-neutral-700 dark:text-[#A1A1AA] hover:text-[#F97316] dark:hover:text-[#FB923C]'
+                        ? 'text-[#C2410C] dark:text-white font-bold' 
+                        : 'text-neutral-700 dark:text-[#A1A1AA] hover:text-[#C2410C] dark:hover:text-[#FB923C]'
                     }`}
                   >
                     <span>{label}</span>
                     {/* Animated Sliding Orange Underline */}
                     {isActive ? (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-[#F97316] rounded-full transition-all duration-300" />
+                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-[#C2410C] rounded-full transition-all duration-300" />
                     ) : (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-transparent group-hover:bg-[#F97316]/40 rounded-full transition-all duration-200" />
+                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-transparent group-hover:bg-[#C2410C]/40 rounded-full transition-all duration-200" />
                     )}
                   </button>
                 );
@@ -265,7 +265,7 @@ export default function Header({
                   className="notranslate flex items-center gap-2.5 cursor-pointer select-none hover:scale-105 transition-transform"
                 >
                   <ZaaykaEmblem className="h-8 w-auto object-contain" />
-                  <span className="text-xl font-black text-[#F97316] font-sans">Zaayka</span>
+                  <span className="text-xl font-black text-[#C2410C] dark:text-orange-400 font-sans">Zaayka</span>
                 </div>
                 <button
                   onClick={() => setMobileDrawerOpen(false)}
@@ -287,9 +287,9 @@ export default function Header({
                   className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-xs font-bold text-neutral-800 dark:text-neutral-100 shadow-2xs hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 transition cursor-pointer"
                 >
                   <div className="relative">
-                    <Heart className="w-4 h-4 text-[#F97316]" />
+                    <Heart className="w-4 h-4 text-[#C2410C]" />
                     {savedRecipeIds?.length > 0 && (
-                      <span className="absolute -top-1.5 -right-2 w-3.5 h-3.5 bg-[#F97316] text-white rounded-full text-[8px] font-black flex items-center justify-center">
+                      <span className="absolute -top-1.5 -right-2 w-3.5 h-3.5 bg-[#C2410C] text-white rounded-full text-[8px] font-black flex items-center justify-center">
                         {savedRecipeIds.length}
                       </span>
                     )}
@@ -310,7 +310,7 @@ export default function Header({
                     </>
                   ) : (
                     <>
-                      <Moon className="w-4 h-4 text-[#F97316]" />
+                      <Moon className="w-4 h-4 text-[#C2410C]" />
                       <span>Dark Mode</span>
                     </>
                   )}
@@ -327,10 +327,10 @@ export default function Header({
                 className="w-full flex items-center justify-between p-3 mt-3 mb-1 rounded-2xl bg-[#FCEEE3] dark:bg-[#2E2E2E] text-brand-charcoal dark:text-white text-xs font-bold border border-brand-border dark:border-neutral-700 shadow-xs"
               >
                 <div className="flex items-center gap-2.5">
-                  <Globe className="w-4 h-4 text-[#F97316]" />
+                  <Globe className="w-4 h-4 text-[#C2410C]" />
                   <span>Language / भाषा</span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 text-zaayka-600 dark:text-zaayka-400 font-extrabold text-[11px] shadow-xs flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 text-zaayka-700 dark:text-zaayka-400 font-extrabold text-[11px] shadow-xs flex items-center gap-1.5">
                   <span>{languageObj.flag}</span>
                   <span>{languageObj.btnLabel}</span>
                 </span>
@@ -349,11 +349,11 @@ export default function Header({
                       onClick={() => { navigate(link.path); setMobileDrawerOpen(false); }}
                       className={`w-full flex items-center gap-3 py-3 px-2 text-xs font-semibold rounded-xl text-left transition ${
                         isActive
-                          ? 'text-[#F97316] bg-[#FCEEE3] dark:bg-[#2E2E2E] font-bold'
+                          ? 'text-[#C2410C] bg-[#FCEEE3] dark:bg-[#2E2E2E] font-bold'
                           : 'text-neutral-700 dark:text-neutral-300 hover:bg-white/60 dark:hover:bg-neutral-800/50'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#F97316]' : 'text-neutral-400'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#C2410C]' : 'text-neutral-400'}`} />
                       <span>{label}</span>
                     </button>
                   );
@@ -374,7 +374,7 @@ export default function Header({
                       }
                     }
                   }}
-                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold shadow-warm transition-all cursor-pointer active:scale-98"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs font-bold shadow-warm transition-all cursor-pointer active:scale-98"
                 >
                   <div className="flex items-center gap-2.5">
                     <Smartphone className="w-4 h-4 text-white shrink-0" />
@@ -388,7 +388,7 @@ export default function Header({
             </div>
 
             {/* Drawer Footer Info */}
-            <div className="pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E] text-[11px] text-[#6B7280] dark:text-[#A1A1AA] text-center font-medium">
+            <div className="pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E] text-[11px] text-neutral-600 dark:text-[#A1A1AA] text-center font-medium">
               Zaayka • Simple, Fresh & Delicious Indian Recipes
             </div>
           </div>

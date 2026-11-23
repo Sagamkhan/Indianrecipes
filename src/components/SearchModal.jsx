@@ -72,21 +72,21 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
                     className="w-12 h-12 rounded-xl object-cover"
                   />
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-neutral-100 group-hover:text-zaayka-600 transition-colors">
+                    <div className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-neutral-100 group-hover:text-[#C2410C] transition-colors">
                       {recipe.title}
-                    </h4>
-                    <span className="text-[11px] text-brand-warmGray flex items-center gap-2 mt-0.5">
+                    </div>
+                    <span className="text-[11px] text-neutral-600 dark:text-neutral-400 flex items-center gap-2 mt-0.5">
                       <span>{recipe.cuisine_region}</span>
                       <span>•</span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-zaayka-600" />
+                        <Clock className="w-3 h-3 text-[#C2410C] dark:text-orange-400" />
                         {recipe.prep_time_mins + recipe.cook_time_mins} mins
                       </span>
                     </span>
                   </div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-zaayka-600 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#C2410C] group-hover:translate-x-1 transition-all" />
               </div>
             ))
           ) : (

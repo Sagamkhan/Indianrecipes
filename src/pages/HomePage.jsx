@@ -1091,28 +1091,28 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </div>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed max-w-xl font-normal">
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
               100% kitchen-tested authentic recipes trending across Indian kitchens right now. Cook with ingredients you already have!
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
             <form onSubmit={handleHeroSearchSubmit} className="pt-1 sm:pt-2 w-full max-w-full">
-              <div className="w-full max-w-full flex items-center bg-white dark:bg-[#140e0a] rounded-full p-1 sm:p-1.5 shadow-md border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden transition-all duration-300 focus-within:ring-2 focus-within:ring-[#F97316] focus-within:shadow-warm">
+              <div className="w-full max-w-full flex items-center bg-white dark:bg-[#140e0a] rounded-full p-1 sm:p-1.5 shadow-md border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden transition-all duration-300 focus-within:ring-2 focus-within:ring-[#C2410C] focus-within:shadow-warm">
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 pl-2.5 sm:pl-3">
-                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-400 shrink-0" />
+                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 shrink-0" />
                   <input
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Search recipes, ingredients..."
-                    className="min-w-0 flex-1 px-2 sm:px-3 text-xs sm:text-sm bg-transparent text-[#1F2937] dark:text-neutral-100 placeholder-neutral-400 outline-none font-medium"
+                    className="min-w-0 flex-1 px-2 sm:px-3 text-xs sm:text-sm bg-transparent text-[#1F2937] dark:text-neutral-100 placeholder-neutral-500 outline-none font-medium"
                   />
                 </div>
                 
                 {/* Search button shrink-0 */}
                 <button
                   type="submit"
-                  className="group shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-warm hover:shadow-warm-lg flex items-center gap-1 sm:gap-1.5 transition-all duration-200 transform active:scale-95 hover-shine-sweep cursor-pointer whitespace-nowrap"
+                  className="group shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-bold shadow-warm hover:shadow-warm-lg flex items-center gap-1 sm:gap-1.5 transition-all duration-200 transform active:scale-95 hover-shine-sweep cursor-pointer whitespace-nowrap"
                 >
                   <span className="sm:hidden">Search</span>
                   <span className="hidden sm:inline">Search Recipes</span>
@@ -1124,22 +1124,22 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             {/* Animated Stats Row: Compact grid on mobile */}
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#F97316] shrink-0 shadow-2xs">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">120+ Tested Recipes</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#F97316] shrink-0 shadow-2xs">
-                  <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F97316]" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
+                  <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">12+ Home Chefs</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent col-span-2 sm:col-span-1 hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#F97316] shrink-0 shadow-2xs">
-                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F97316]" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
+                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">1,200+ Home Cooks</span>
               </div>
@@ -1147,8 +1147,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
             {/* Trending Hashtags Row: Jumps directly to that trending rank */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 text-xs">
-              <span className="text-[#6B7280] dark:text-[#A1A1AA] font-bold text-[11px] sm:text-xs flex items-center gap-1">
-                <Flame className="w-3 h-3 text-[#F97316] fill-[#F97316]" />
+              <span className="text-neutral-600 dark:text-neutral-300 font-bold text-[11px] sm:text-xs flex items-center gap-1">
+                <Flame className="w-3 h-3 text-[#C2410C] fill-[#C2410C]" />
                 <span>Trending:</span>
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -1159,8 +1159,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     onClick={() => setHeroSlideIndex(idx)}
                     className={`px-2.5 sm:px-3 py-1 rounded-full font-bold text-[11px] border transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-2xs ${
                       heroSlideIndex === idx
-                        ? 'bg-gradient-to-r from-[#F97316] to-[#EA580C] text-white border-transparent shadow-warm'
-                        : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#F97316] hover:text-white text-[#C2410C] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
+                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-transparent shadow-warm'
+                        : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
                     }`}
                   >
                     #{idx + 1} {tRec.shortTitle}
@@ -1173,7 +1173,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
-            <h2 className="sr-only">Featured Trending Indian Recipes</h2>
+            <h2 className="sr-only">Trending Indian Recipes Today</h2>
             
             {/* Bold Vertical Orange Accent Panel behind card with warm pulsing glow */}
             <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-90 hidden sm:block shadow-warm-lg pointer-events-none animate-pulse-glow" />
@@ -1263,7 +1263,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           e.stopPropagation();
                           onSelectRecipe(recipe);
                         }}
-                        className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 hover-shine-sweep cursor-pointer"
+                        className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 hover-shine-sweep cursor-pointer"
                       >
                         <span>Cook This Trending Recipe</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-200" />
@@ -1331,21 +1331,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {/* Header Strip */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 text-[11px] font-bold mb-1 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#F97316]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-1 shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#9A3412]" />
               <span>{t('fridgeBadge', 'Smart Indian Kitchen Pantry')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight">
               {t('fridgeTitle', "What's in My Fridge")}
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
               {t('fridgeSubtitle', "Select any vegetables you have at home — we'll calculate exact and matching authentic Indian dishes instantly!")}
             </p>
           </div>
 
           {/* Action Tools & Counter Pill */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-xs font-bold border border-orange-200/60 dark:border-neutral-700 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#9A3412] dark:text-orange-300 text-xs font-bold border border-orange-200/60 dark:border-neutral-700 shadow-2xs">
               Selected ({selectedFridgeVegetables.length} veggies)
             </span>
 
@@ -1353,7 +1353,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <button
                 type="button"
                 onClick={clearAllFridgeVegetables}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white dark:bg-[#2A2A2A] text-neutral-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white dark:bg-[#2A2A2A] text-neutral-600 dark:text-neutral-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold transition cursor-pointer"
                 title="Clear selected vegetables"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -1364,7 +1364,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <button
               type="button"
               onClick={scrollToFridgeResults}
-              className="group px-5 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center justify-center gap-2 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="group px-5 py-2 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center justify-center gap-2 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
               <span>Find Recipes ({matchedFridgeRecipes.length})</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -1435,11 +1435,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div id="fridge-matching-recipes" className="pt-5 border-t border-[#F3E5D8] dark:border-[#2E2E2E] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
-                <Utensils className="w-4 h-4 text-[#F97316]" />
+              <div className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+                <Utensils className="w-4 h-4 text-[#C2410C]" />
                 <span>Matching Recipes ({matchedFridgeRecipes.length} Dishes Found)</span>
-              </h3>
-              <p className="text-xs text-neutral-500">
+              </div>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300">
                 {selectedFridgeVegetables.length > 0 
                   ? 'Dishes scored and sorted by how many of your chosen ingredients they use.' 
                   : 'Select any vegetables above to see instant matching dishes.'}
@@ -1514,16 +1514,16 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                       {/* Content Body */}
                       <div className="p-4 space-y-2.5">
-                        <h4 className="text-sm font-black text-[#1F2937] dark:text-white leading-snug line-clamp-1 group-hover:text-[#F97316] transition-colors">
+                        <h3 className="text-sm font-black text-[#1F2937] dark:text-white leading-snug line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                           {r.title}
-                        </h4>
+                        </h3>
 
                         {/* Matched Veggies Strip */}
                         <div className="flex items-center gap-1 flex-wrap">
                           {item.matchedVeggies.map((v) => (
                             <span
                               key={v.id}
-                              className="px-2 py-0.5 rounded-md bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 text-[10px] font-bold border border-orange-200/50 hover:scale-105 transition-transform"
+                              className="px-2 py-0.5 rounded-md bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[10px] font-bold border border-orange-200/50 hover:scale-105 transition-transform"
                             >
                               {v.icon} {v.hindiName}
                             </span>
@@ -1531,17 +1531,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         </div>
 
                         {/* Meta row: Time, Servings */}
-                        <div className="flex items-center gap-3 text-[11px] text-neutral-500 pt-1 border-t border-[#F3E5D8]/60 dark:border-[#2E2E2E]">
+                        <div className="flex items-center gap-3 text-[11px] text-neutral-600 dark:text-neutral-300 pt-1 border-t border-[#F3E5D8]/60 dark:border-[#2E2E2E]">
                           <span className="flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#F97316]" />
+                            <Clock className="w-3 h-3 text-[#C2410C]" />
                             {(r.prep_time_mins || 15) + (r.cook_time_mins || 25)} mins
                           </span>
                           <span className="flex items-center gap-1">
-                            <Users className="w-3 h-3 text-neutral-400" />
+                            <Users className="w-3 h-3 text-neutral-500" />
                             {r.servings || 4} Servings
                           </span>
                           <span className="flex items-center gap-1">
-                            <ChefHat className="w-3 h-3 text-neutral-400" />
+                            <ChefHat className="w-3 h-3 text-neutral-500" />
                             {r.difficulty || 'Easy'}
                           </span>
                         </div>
@@ -1553,7 +1553,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       <button
                         type="button"
                         onClick={() => onSelectRecipe(r)}
-                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs font-bold transition-all duration-200 shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 hover-shine-sweep"
+                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs font-bold transition-all duration-200 shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 hover-shine-sweep"
                       >
                         <span>Cook This Recipe</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -1569,7 +1569,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <button
                   type="button"
                   onClick={() => setFridgeDisplayCount(prev => prev + 6)}
-                  className="px-6 py-2.5 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 text-[#F97316] font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <span>Show More Fridge Recipes ({matchedFridgeRecipes.length - fridgeDisplayCount} remaining)</span>
                   <ChevronDown className="w-4 h-4" />
@@ -1580,12 +1580,12 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           ) : (
             <div className="p-8 rounded-2xl bg-[#FDF8F2] dark:bg-[#161616] border border-[#F3E5D8] dark:border-[#2E2E2E] text-center space-y-2">
               <span className="text-3xl block">🥗</span>
-              <h4 className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+              <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
                 {selectedFridgeVegetables.length === 0 
                   ? 'No vegetables selected' 
                   : 'No exact matches found for this combination'}
-              </h4>
-              <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+              </p>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-sm mx-auto">
                 {selectedFridgeVegetables.length === 0 
                   ? 'Tap 2 or 3 vegetables above (like Potato, Onion, or Tomato) to instantly see delicious recipes.' 
                   : 'Try selecting standard Indian kitchen staples like Potato (Aloo), Tomato, or Paneer to see delicious recipe ideas.'}
@@ -1604,14 +1604,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {/* Header Row: Title, Subtitle & Direct Calendar Link */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 text-[11px] font-bold mb-2 shadow-2xs">
-              <Calendar className="w-3.5 h-3.5 text-[#F97316]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-2 shadow-2xs">
+              <Calendar className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Authentic Festive & Occasion Dishes</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
               Festival & Special Day Menu
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] mt-1 font-normal">
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 font-normal">
               Select any Indian festival or special occasion in the top 3D header bar to jump straight to its authentic recipe.
             </p>
           </div>
@@ -1619,7 +1619,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate('/festivals')}
-            className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#F97316] hover:text-[#EA580C] whitespace-nowrap transition cursor-pointer self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 whitespace-nowrap transition cursor-pointer self-start sm:self-auto"
           >
             <span>View Full 2025–2026 Festival Calendar</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-200" />
@@ -1634,7 +1634,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-neutral-200">
                 <span className="text-base">{currentCat.icon}</span>
                 <span>{currentCat.label}</span>
-                <span className="text-[#6B7280] dark:text-[#A1A1AA] font-normal">
+                <span className="text-neutral-600 dark:text-neutral-300 font-normal">
                   ({displayedFestivalRecipes.length} Authentic Dishes)
                 </span>
               </div>
@@ -1645,7 +1645,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     setActiveCategory('all');
                     window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: 'all' } }));
                   }}
-                  className="text-xs font-bold text-[#F97316] hover:text-[#EA580C] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline cursor-pointer"
                 >
                   Show All Specials ↺
                 </button>
@@ -1679,7 +1679,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none" />
 
                   {/* Clean Badge Positioning: Top-Left Festival Tag Pill */}
-                  <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 dark:bg-black/85 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-300 shadow-sm">
+                  <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 dark:bg-black/85 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 shadow-sm">
                     {rec.categoryLabel}
                   </span>
 
@@ -1689,7 +1689,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     onClick={(e) => handleHeartClick(e, rec.id)}
                     className={`absolute top-3 right-3 z-10 p-2 rounded-full backdrop-blur-md transition-all duration-200 cursor-pointer ${
                       isSaved
-                        ? 'bg-[#F97316] text-white shadow-md'
+                        ? 'bg-[#C2410C] text-white shadow-md'
                         : 'bg-black/40 hover:bg-black/60 text-white'
                     } ${isPopped ? 'animate-heart-pop' : ''}`}
                     title={isSaved ? "Saved" : "Save to Favorites"}
@@ -1703,14 +1703,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
                     {/* Dish Name */}
-                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#F97316] transition-colors">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                       {rec.title}
                     </h3>
 
                     {/* Metadata Row: Prep Time, Difficulty, Rating */}
-                    <div className="flex items-center gap-2 mt-1.5 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                    <div className="flex items-center gap-2 mt-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                       <span className="flex items-center gap-1 font-medium">
-                        <Clock className="w-3 h-3 text-[#F97316]" />
+                        <Clock className="w-3 h-3 text-[#C2410C]" />
                         <span>{rec.prepTime || '20 min'}</span>
                       </span>
                       <span>•</span>
@@ -1724,7 +1724,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA] line-clamp-2 mt-2 leading-relaxed">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-2 leading-relaxed">
                       {rec.description}
                     </p>
                   </div>
@@ -1737,7 +1737,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         e.stopPropagation();
                         handleCookThisRecipe(rec);
                       }}
-                      className="group/btn w-full py-2 px-3 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 hover:bg-[#F97316] hover:text-white text-[#C2410C] dark:text-orange-300 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-95"
+                      className="group/btn w-full py-2 px-3 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-95"
                     >
                       <span>Cook This Recipe</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform duration-200" />
@@ -1747,7 +1747,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 </div>
 
                 {/* Bottom Highlight Line */}
-                <div className="h-0.5 w-0 group-hover:w-full bg-[#F97316] transition-all duration-300" />
+                <div className="h-0.5 w-0 group-hover:w-full bg-[#C2410C] transition-all duration-300" />
 
               </div>
             );
@@ -1759,7 +1759,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <button
               type="button"
               onClick={() => setFestivalDisplayCount(prev => prev + 8)}
-              className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-[#F97316] font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
             >
               <span>Show More Festival Recipes ({displayedFestivalRecipes.length - festivalDisplayCount} remaining)</span>
               <ChevronDown className="w-4 h-4" />
@@ -1780,7 +1780,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight">
               Festival Calendar • Family Favorites
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] mt-0.5 font-normal">
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-0.5 font-normal">
               Most loved by home cooks this week
             </p>
           </div>
@@ -1788,11 +1788,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate('/family-favorites')}
-            className="group text-xs sm:text-sm font-bold text-[#F97316] hover:text-[#EA580C] flex items-center gap-1 transition-colors cursor-pointer"
+            className="group text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <span className="relative">
               View All
-              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#F97316] group-hover:w-full transition-all duration-200" />
+              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#C2410C] group-hover:w-full transition-all duration-200" />
             </span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
           </button>
@@ -1824,7 +1824,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     onClick={(e) => handleHeartClick(e, card.id)}
                     className={`absolute top-3 left-3 z-10 p-2 rounded-full backdrop-blur-md transition-all duration-200 cursor-pointer ${
                       isSaved
-                        ? 'bg-[#F97316] text-white shadow-md'
+                        ? 'bg-[#C2410C] text-white shadow-md'
                         : 'bg-black/40 hover:bg-black/60 text-white'
                     } ${isPopped ? 'animate-heart-pop' : ''}`}
                     title={isSaved ? "Saved to Favorites" : "Save to Favorites"}
@@ -1836,7 +1836,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#F97316] transition-colors">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                       {card.title}
                     </h3>
 
@@ -1845,15 +1845,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       <span className="font-bold text-[#1F2937] dark:text-neutral-200">
                         {card.rating || 4.8} ★
                       </span>
-                      <span className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
+                      <span className="text-[11px] text-neutral-600 dark:text-neutral-300">
                         ({card.reviews_count || 324} reviews)
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-[#6B7280] dark:text-[#A1A1AA] font-medium flex items-center justify-between">
+                  <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#F97316]" />
+                      <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
                       <span>{card.cook_time_display || '30 min'}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
@@ -1861,14 +1861,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       </span>
                     </div>
 
-                    <span className="text-[11px] font-bold text-[#F97316] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                    <span className="text-[11px] font-bold text-[#C2410C] dark:text-orange-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                       <span>View</span>
                       <ChevronRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
 
-                <div className="h-0.5 w-0 group-hover:w-full bg-[#F97316] transition-all duration-300" />
+                <div className="h-0.5 w-0 group-hover:w-full bg-[#C2410C] transition-all duration-300" />
               </div>
             );
           })}
@@ -1892,7 +1892,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             Why 1,200+ Indian Families Trust Zaayka
           </h2>
 
-          <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
             Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.
           </p>
         </div>
@@ -1902,52 +1902,52 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           
           {/* Pillar 1 */}
           <div className="p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900/60 border border-[#F3E5D8] dark:border-neutral-800 space-y-2.5 hover:-translate-y-1.5 transition-transform duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] flex items-center justify-center shadow-xs">
               <ChefHat className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Chef & Home-Cook Verified
             </h3>
-            <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               120+ authentic recipes tested in real Indian home kitchens for guaranteed taste.
             </p>
           </div>
 
           {/* Pillar 2 */}
           <div className="p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900/60 border border-[#F3E5D8] dark:border-neutral-800 space-y-2.5 hover:-translate-y-1.5 transition-transform duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] flex items-center justify-center shadow-xs">
               <Scale className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Smart Serving Auto-Scaler
             </h3>
-            <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Cooking for 2 or 10? Ingredients automatically adjust with zero guesswork.
             </p>
           </div>
 
           {/* Pillar 3 */}
           <div className="p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900/60 border border-[#F3E5D8] dark:border-neutral-800 space-y-2.5 hover:-translate-y-1.5 transition-transform duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] flex items-center justify-center shadow-xs">
               <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Family Allergy & Diet Safe
             </h3>
-            <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Clear Vegetarian, Jain, Nut-Free, and Kid-Friendly tags for every family member.
             </p>
           </div>
 
           {/* Pillar 4 */}
           <div className="p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900/60 border border-[#F3E5D8] dark:border-neutral-800 space-y-2.5 hover:-translate-y-1.5 transition-transform duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] flex items-center justify-center shadow-xs">
               <Flame className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
               Distraction-Free Cooking Mode
             </h3>
-            <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Voice-guided steps, built-in timers, and 100% ad-free cooking screens.
             </p>
           </div>
@@ -1957,16 +1957,16 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {/* Community Trust Proof Strip: Soft-peach rounded banner with 3 verified stat badges */}
         <div className="p-4 sm:p-5 rounded-2xl bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#C2410C] dark:text-orange-300">
-              <Check className="w-4 h-4 text-[#F97316] stroke-[3]" />
+            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
+              <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
               <span>✓ 92% Families Say Easy Recipes</span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#C2410C] dark:text-orange-300">
-              <Check className="w-4 h-4 text-[#F97316] stroke-[3]" />
+            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
+              <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
               <span>✓ 85% Say Budget-Friendly</span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#C2410C] dark:text-orange-300">
-              <Check className="w-4 h-4 text-[#F97316] stroke-[3]" />
+            <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
+              <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
               <span>✓ 88% Say Kids Loved It</span>
             </div>
           </div>
@@ -1974,7 +1974,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
         {/* Verified Family Reviews (3-Card Row) */}
         <div className="space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#A1A1AA] text-center">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-300 text-center">
             What Home Cooks Are Saying
           </h3>
 
@@ -1996,7 +1996,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Priya S.</span>
-                  <span className="text-[10px] text-[#6B7280]">Lucknow</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Lucknow</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
                   ✓ Verified Home Cook
@@ -2020,7 +2020,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Rahul M.</span>
-                  <span className="text-[10px] text-[#6B7280]">Pune</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Pune</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
                   ✓ Verified Home Cook
@@ -2044,7 +2044,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Anjali K.</span>
-                  <span className="text-[10px] text-[#6B7280]">Jaipur</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Jaipur</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
                   ✓ Verified Home Cook
@@ -2057,21 +2057,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
         {/* Bottom Security & Quality Micro-Bar */}
         <div className="pt-4 border-t border-[#F3E5D8] dark:border-neutral-800">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs font-semibold text-neutral-600 dark:text-neutral-300">
             <div className="flex items-center justify-center gap-1.5">
-              <Camera className="w-3.5 h-3.5 text-[#F97316]" />
+              <Camera className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Real Kitchen Photos</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-[#F97316]" />
+              <Scale className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Exact Indian Measurements</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-[#F97316]" />
+              <FileText className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Free Printable PDF Cards</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#F97316]" />
+              <Lock className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Privacy-First Platform</span>
             </div>
           </div>

@@ -391,16 +391,16 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               <div className="space-y-3.5">
                 {matchedRecipes.length === 0 ? (
                   <div className="p-8 text-center rounded-2xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#EFE5D8] dark:border-neutral-700/60 space-y-2">
-                    <AlertCircle className="w-8 h-8 text-[#F97316] mx-auto" />
-                    <h4 className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+                    <AlertCircle className="w-8 h-8 text-[#C2410C] dark:text-orange-400 mx-auto" />
+                    <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
                       No matching recipes found
-                    </h4>
-                    <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+                    </p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-sm mx-auto">
                       Try selecting more vegetables on the left (like Potato, Onion, Tomato, or Paneer) to unlock delicious Indian meals!
                     </p>
                     <button
                       onClick={handleResetToPopular}
-                      className="mt-2 text-xs font-bold text-[#F97316] hover:underline cursor-pointer"
+                      className="mt-2 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] hover:underline cursor-pointer"
                     >
                       Reset to popular essentials →
                     </button>

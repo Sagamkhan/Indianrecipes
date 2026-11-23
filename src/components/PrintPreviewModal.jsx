@@ -325,10 +325,10 @@ export default function PrintPreviewModal({
 
             {/* Recipe Title & Metadata */}
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-[#EA580C] dark:text-orange-400 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight">
                 {recipeTitle}
-              </h1>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-semibold mt-1">
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-semibold mt-1">
                 Family Favorite • {servings} Servings | 45 Minutes | Easy
               </p>
             </div>

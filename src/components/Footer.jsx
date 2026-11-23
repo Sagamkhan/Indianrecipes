@@ -118,6 +118,7 @@ export default function Footer({ onNavigate }) {
 
   return (
     <footer className="w-full max-w-full bg-[#FFF9F2] dark:bg-[#141210] border-t-2 border-orange-200/70 dark:border-neutral-800 pt-12 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border">
+      <h2 className="sr-only">Zaayka Footer Navigation & Editorial Links</h2>
       <div className="max-w-7xl mx-auto space-y-12 w-full">
         
         {/* =========================================================================
@@ -135,7 +136,7 @@ export default function Footer({ onNavigate }) {
               >
                 <ZaaykaEmblem className="h-10 w-10 sm:h-11 sm:w-11 object-contain drop-shadow-sm shrink-0" />
                 <div className="flex flex-col">
-                  <span className="text-2xl sm:text-3xl font-black text-[#F97316] tracking-tight font-sans leading-none">
+                  <span className="text-2xl sm:text-3xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight font-sans leading-none">
                     Zaayka
                   </span>
                   <span className="text-[10px] font-black uppercase tracking-widest text-[#7C2D12] dark:text-orange-400 mt-1">
@@ -150,8 +151,8 @@ export default function Footer({ onNavigate }) {
 
               {/* Trust & Quality Badges & PWA Install Button */}
               <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 border border-orange-200/60 dark:border-amber-900/40 shadow-2xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#F97316]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 border border-orange-200/60 dark:border-amber-900/40 shadow-2xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#9A3412]" />
                   <span>FSSAI & Food Safety Aligned</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-900/40 shadow-2xs">
@@ -161,7 +162,7 @@ export default function Footer({ onNavigate }) {
                 <button
                   type="button"
                   onClick={() => handleNav('install')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white border border-orange-300 shadow-2xs hover:shadow-xs transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white border border-orange-700/30 shadow-2xs hover:shadow-xs transition-all cursor-pointer active:scale-95"
                   title="Install Zaayka App on Android & iOS"
                 >
                   <Smartphone className="w-3.5 h-3.5 text-white" />
@@ -174,14 +175,14 @@ export default function Footer({ onNavigate }) {
             <div className="lg:col-span-5 space-y-4">
               <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-800/80 border border-orange-100 dark:border-neutral-700 space-y-2 text-xs shadow-2xs">
                 <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-white">
-                  <Mail className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#C2410C] shrink-0" />
                   <span>Official Support:</span>
-                  <a href="mailto:help@zaayka.in" className="text-[#F97316] hover:underline font-extrabold ml-auto">
+                  <a href="mailto:help@zaayka.in" className="text-[#C2410C] hover:underline font-extrabold ml-auto">
                     help@zaayka.in
                   </a>
                 </div>
-                <div className="flex items-start gap-2 text-[11px] text-[#6B7280] dark:text-[#A1A1AA] pt-1 border-t border-orange-100 dark:border-neutral-700">
-                  <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 text-[11px] text-neutral-600 dark:text-[#A1A1AA] pt-1 border-t border-orange-100 dark:border-neutral-700">
+                  <MapPin className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                   <span>Ward No. 17, Near Majar Shareef, Kakrala, Budaun, Uttar Pradesh – 243637</span>
                 </div>
               </div>
@@ -244,7 +245,7 @@ export default function Footer({ onNavigate }) {
         {/* =========================================================================
             NEWSLETTER SUBSCRIPTION BOX ("Get Weekly Indian Recipes")
            ========================================================================= */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#F97316] via-[#EA580C] to-amber-600 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-[#C2410C] via-[#9A3412] to-amber-800 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
           <div className="absolute -right-12 -bottom-12 w-56 h-56 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left flex-1">
@@ -297,7 +298,7 @@ export default function Footer({ onNavigate }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 sm:gap-8 pt-2">
           {FOOTER_SECTIONS.map((section, sIdx) => (
             <div key={sIdx} className="space-y-3.5">
-              <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white border-b-2 border-[#F97316] pb-1.5 inline-block">
+              <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white border-b-2 border-[#C2410C] pb-1.5 inline-block">
                 {section.title}
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
@@ -305,7 +306,7 @@ export default function Footer({ onNavigate }) {
                   <li key={lIdx}>
                     <button
                       onClick={() => handleNav(link.path)}
-                      className="hover:text-[#F97316] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
+                      className="hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
                     >
                       {link.label}
                     </button>
@@ -321,11 +322,11 @@ export default function Footer({ onNavigate }) {
            ========================================================================= */}
         <div className="rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-orange-200/70 dark:border-neutral-800 p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F97316]" />
+            <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#1F2937] dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#C2410C]" />
               <span>Popular Indian Recipe Searches & Trending Dishes</span>
-            </h4>
-            <span className="text-[11px] text-neutral-400 font-semibold hidden sm:inline">
+            </h3>
+            <span className="text-[11px] text-neutral-600 dark:text-neutral-400 font-semibold hidden sm:inline">
               100% Tested Authentic Recipes
             </span>
           </div>
@@ -335,7 +336,7 @@ export default function Footer({ onNavigate }) {
               <button
                 key={idx}
                 onClick={() => handleNav(kw.path)}
-                className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#F97316] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5"
+                className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#C2410C] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5"
               >
                 {kw.label}
               </button>
@@ -349,13 +350,13 @@ export default function Footer({ onNavigate }) {
         <div className="rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-orange-200/80 dark:border-neutral-800 p-4 sm:p-5 shadow-2xs">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
             <div className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
-              <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#C2410C] shrink-0" />
               <span><strong>E-E-A-T Certified Culinary Publisher:</strong> Transparent Kitchen Operations & Verified Recipes</span>
             </div>
             <nav aria-label="E-E-A-T Trust and Statutory Policies" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 touch-row">
               <button
                 onClick={() => handleNav('/about')}
-                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="About Zaayka editorial standards and kitchen team"
               >
                 About Us
@@ -363,7 +364,7 @@ export default function Footer({ onNavigate }) {
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <button
                 onClick={() => handleNav('/contact')}
-                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Contact Zaayka culinary desk and customer support"
               >
                 Contact Us
@@ -371,7 +372,7 @@ export default function Footer({ onNavigate }) {
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <button
                 onClick={() => handleNav('/privacy-policy')}
-                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Privacy Policy and data protection"
               >
                 Privacy Policy
@@ -379,7 +380,7 @@ export default function Footer({ onNavigate }) {
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <button
                 onClick={() => handleNav('/terms')}
-                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Terms of Service and usage agreement"
               >
                 Terms of Service
@@ -387,7 +388,7 @@ export default function Footer({ onNavigate }) {
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <button
                 onClick={() => handleNav('/disclaimer')}
-                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Recipe, nutrition, and health disclaimer"
               >
                 Disclaimer
@@ -400,11 +401,11 @@ export default function Footer({ onNavigate }) {
             BOTTOM COPYRIGHT BAR (Clean Professional Divider)
            ========================================================================= */}
         <div className="border-t border-orange-200/80 dark:border-neutral-800 pt-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA]">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs sm:text-sm text-neutral-600 dark:text-[#A1A1AA]">
             
             {/* Left: Complete Official Ownership Line */}
             <p className="font-medium text-xs leading-relaxed">
-              Copyright © 2026 <strong className="text-[#1F2937] dark:text-white font-bold">Zaayka</strong> • <strong className="text-[#F97316] font-bold">Shahroz Aslam Kakrala</strong> (Proprietor: Shahroz Khan). All Rights Reserved.
+              Copyright © 2026 <strong className="text-[#1F2937] dark:text-white font-bold">Zaayka</strong> • <strong className="text-[#C2410C] dark:text-orange-400 font-bold">Shahroz Aslam Kakrala</strong> (Proprietor: Shahroz Khan). All Rights Reserved.
             </p>
 
             {/* Right: Handcrafted for Indian Home Cooks */}

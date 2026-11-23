@@ -289,9 +289,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   {contactSubmitted ? (
                     <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center space-y-2 animate-fade-in">
                       <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto" />
-                      <h4 className="text-base font-bold text-emerald-900 dark:text-emerald-200">
+                      <p className="text-base font-bold text-emerald-900 dark:text-emerald-200">
                         Thank You! Your Message Has Been Sent.
-                      </h4>
+                      </p>
                       <p className="text-xs text-emerald-700 dark:text-emerald-300">
                         Proprietor Shahroz Khan and the Zaayka team have received your inquiry and will reply to your email within 24 business hours.
                       </p>
@@ -712,53 +712,53 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                 
                 {/* Column 1: Main Pages */}
                 <div className="space-y-2.5">
-                  <h4 className="font-bold text-[#F97316] uppercase tracking-wider text-xs border-b border-[#F97316]/30 pb-1">
+                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
                     🏠 Main Pages
-                  </h4>
+                  </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/')} className="hover:text-[#F97316] cursor-pointer text-left block">Home (Hero & Featured Dishes)</button></li>
-                    <li><button onClick={() => onNavigate('/recipes')} className="hover:text-[#F97316] cursor-pointer text-left block">All Authentic Recipes (120+)</button></li>
-                    <li><button onClick={() => onNavigate('/fridge')} className="hover:text-[#F97316] cursor-pointer text-left block">What's in My Fridge (Pantry Finder)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">Festival Calendar (2025–2026)</button></li>
-                    <li><button onClick={() => onNavigate('/family-favorites')} className="hover:text-[#F97316] cursor-pointer text-left block">Family Favorites & Preferences</button></li>
-                    <li><button onClick={() => onNavigate('/history')} className="hover:text-[#F97316] cursor-pointer text-left block">Cooking History & Saved Bookmarks</button></li>
-                    <li><button onClick={() => onNavigate('/shop')} className="hover:text-[#F97316] cursor-pointer text-left block">Zaayka Spice & Pantry Store</button></li>
+                    <li><button onClick={() => onNavigate('/')} className="hover:text-[#C2410C] cursor-pointer text-left block">Home (Hero & Featured Dishes)</button></li>
+                    <li><button onClick={() => onNavigate('/recipes')} className="hover:text-[#C2410C] cursor-pointer text-left block">All Authentic Recipes (120+)</button></li>
+                    <li><button onClick={() => onNavigate('/fridge')} className="hover:text-[#C2410C] cursor-pointer text-left block">What's in My Fridge (Pantry Finder)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">Festival Calendar (2025–2026)</button></li>
+                    <li><button onClick={() => onNavigate('/family-favorites')} className="hover:text-[#C2410C] cursor-pointer text-left block">Family Favorites & Preferences</button></li>
+                    <li><button onClick={() => onNavigate('/history')} className="hover:text-[#C2410C] cursor-pointer text-left block">Cooking History & Saved Bookmarks</button></li>
+                    <li><button onClick={() => onNavigate('/shop')} className="hover:text-[#C2410C] cursor-pointer text-left block">Zaayka Spice & Pantry Store</button></li>
                   </ul>
                 </div>
 
                 {/* Column 2: Popular Recipe Categories & Festivals */}
                 <div className="space-y-2.5">
-                  <h4 className="font-bold text-[#F97316] uppercase tracking-wider text-xs border-b border-[#F97316]/30 pb-1">
+                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
                     🪔 Festivals & Categories
-                  </h4>
+                  </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🪔 Diwali Special (Kaju Katli, Besan Ladoo)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🌙 Eid Feasts (Hyderabadi Biryani, Sheer Khurma)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🎨 Holi Specials (Thandai, Mawa Gujiya)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🙏 Navratri / Vrat (Sabudana Khichdi, Kuttu Puri)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🌕 Karwa Chauth (Mathri, Feni, Dum Aloo)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🍛 Sunday Feasts (Butter Chicken, Chole Bhature)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🌧️ Monsoon Chai & Pakora Platter</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#F97316] cursor-pointer text-left block">🎒 Kids & Tiffin Box Rolls</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🪔 Diwali Special (Kaju Katli, Besan Ladoo)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌙 Eid Feasts (Hyderabadi Biryani, Sheer Khurma)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🎨 Holi Specials (Thandai, Mawa Gujiya)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🙏 Navratri / Vrat (Sabudana Khichdi, Kuttu Puri)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌕 Karwa Chauth (Mathri, Feni, Dum Aloo)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🍛 Sunday Feasts (Butter Chicken, Chole Bhature)</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌧️ Monsoon Chai & Pakora Platter</button></li>
+                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🎒 Kids & Tiffin Box Rolls</button></li>
                   </ul>
                 </div>
 
                 {/* Column 3: Legal & Policy Pages */}
                 <div className="space-y-2.5">
-                  <h4 className="font-bold text-[#F97316] uppercase tracking-wider text-xs border-b border-[#F97316]/30 pb-1">
+                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
                     📜 Legal & Compliance
-                  </h4>
+                  </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/about')} className="hover:text-[#F97316] cursor-pointer text-left block">About Us (Zaayka & Shahroz Khan)</button></li>
-                    <li><button onClick={() => onNavigate('/contact')} className="hover:text-[#F97316] cursor-pointer text-left block">Contact Us (Kitchen Support)</button></li>
-                    <li><button onClick={() => onNavigate('/privacy-policy')} className="hover:text-[#F97316] cursor-pointer text-left block">Privacy Policy (AdSense & IT Act)</button></li>
-                    <li><button onClick={() => onNavigate('/terms')} className="hover:text-[#F97316] cursor-pointer text-left block">Terms & Conditions</button></li>
-                    <li><button onClick={() => onNavigate('/disclaimer')} className="hover:text-[#F97316] cursor-pointer text-left block">Recipe & Health Disclaimer</button></li>
-                    <li><button onClick={() => onNavigate('/return-refund-policy')} className="hover:text-[#F97316] cursor-pointer text-left block">Return & Refund Policy (Shop)</button></li>
-                    <li><button onClick={() => onNavigate('/fssai-policy')} className="hover:text-[#F97316] cursor-pointer text-left block">FSSAI & Food Safety Policy</button></li>
-                    <li><button onClick={() => onNavigate('/cookie-policy')} className="hover:text-[#F97316] cursor-pointer text-left block">Cookie Policy</button></li>
-                    <li><button onClick={() => onNavigate('/dmca')} className="hover:text-[#F97316] cursor-pointer text-left block">DMCA & Copyright Policy</button></li>
-                    <li><button onClick={() => onNavigate('/sitemap')} className="hover:text-[#F97316] cursor-pointer text-left block">HTML Sitemap</button></li>
+                    <li><button onClick={() => onNavigate('/about')} className="hover:text-[#C2410C] cursor-pointer text-left block">About Us (Zaayka & Shahroz Khan)</button></li>
+                    <li><button onClick={() => onNavigate('/contact')} className="hover:text-[#C2410C] cursor-pointer text-left block">Contact Us (Kitchen Support)</button></li>
+                    <li><button onClick={() => onNavigate('/privacy-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Privacy Policy (AdSense & IT Act)</button></li>
+                    <li><button onClick={() => onNavigate('/terms')} className="hover:text-[#C2410C] cursor-pointer text-left block">Terms & Conditions</button></li>
+                    <li><button onClick={() => onNavigate('/disclaimer')} className="hover:text-[#C2410C] cursor-pointer text-left block">Recipe & Health Disclaimer</button></li>
+                    <li><button onClick={() => onNavigate('/return-refund-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Return & Refund Policy (Shop)</button></li>
+                    <li><button onClick={() => onNavigate('/fssai-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">FSSAI & Food Safety Policy</button></li>
+                    <li><button onClick={() => onNavigate('/cookie-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Cookie Policy</button></li>
+                    <li><button onClick={() => onNavigate('/dmca')} className="hover:text-[#C2410C] cursor-pointer text-left block">DMCA & Copyright Policy</button></li>
+                    <li><button onClick={() => onNavigate('/sitemap')} className="hover:text-[#C2410C] cursor-pointer text-left block">HTML Sitemap</button></li>
                   </ul>
                 </div>
 
