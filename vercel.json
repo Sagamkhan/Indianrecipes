@@ -26,6 +26,15 @@
       ]
     },
     {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/robots.txt",
       "headers": [
         {
@@ -219,6 +228,34 @@
     {
       "source": "/hi/disclaimer",
       "destination": "/hi/disclaimer/index.html"
+    },
+    {
+      "source": "/festival/:slug",
+      "destination": "/festival/:slug/index.html"
+    },
+    {
+      "source": "/pantry/recipes-by-ingredients",
+      "destination": "/pantry/recipes-by-ingredients/index.html"
+    },
+    {
+      "source": "/pantry",
+      "destination": "/pantry/recipes-by-ingredients/index.html"
+    },
+    {
+      "source": "/category/:slug",
+      "destination": "/category/:slug/index.html"
+    },
+    {
+      "source": "/hi/festival/:slug",
+      "destination": "/hi/festival/:slug/index.html"
+    },
+    {
+      "source": "/hi/pantry/recipes-by-ingredients",
+      "destination": "/hi/pantry/recipes-by-ingredients/index.html"
+    },
+    {
+      "source": "/hi/category/:slug",
+      "destination": "/hi/category/:slug/index.html"
     },
     {
       "source": "/hi",

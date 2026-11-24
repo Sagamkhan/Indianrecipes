@@ -43,6 +43,7 @@ export async function generateSitemap() {
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
     { enPath: '/fridge', hiPath: '/hi/fridge', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
+    { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/about', hiPath: '/hi/about', priority: '0.8', changefreq: 'monthly' },
     { enPath: '/contact', hiPath: '/hi/contact', priority: '0.8', changefreq: 'monthly' },
     { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', priority: '0.7', changefreq: 'monthly' },
@@ -112,11 +113,26 @@ export async function generateSitemap() {
   // Active Festival Special Hubs
   INDIAN_FESTIVALS.forEach(festival => {
     const slug = festival.slug || festival.id;
+    const enUrl = `${BASE_URL}/festival/${slug}-special-recipes`;
+    const hiUrl = `${BASE_URL}/hi/festival/${slug}-special-recipes`;
+    const alternates = [
+      { lang: 'en', href: enUrl },
+      { lang: 'hi', href: hiUrl },
+      { lang: 'x-default', href: enUrl }
+    ];
     pageUrls.push({
-      loc: `${BASE_URL}/festival/${slug}-special-recipes`,
+      loc: enUrl,
       lastmod: TODAY,
       changefreq: 'weekly',
-      priority: '0.8'
+      priority: '0.8',
+      alternates
+    });
+    pageUrls.push({
+      loc: hiUrl,
+      lastmod: TODAY,
+      changefreq: 'weekly',
+      priority: '0.8',
+      alternates
     });
   });
 

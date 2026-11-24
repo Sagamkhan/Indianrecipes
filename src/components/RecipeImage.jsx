@@ -16,10 +16,12 @@ export default function RecipeImage({
   priority = false,
   width,
   height,
+  slug,
   onClick
 }) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [triedFallback, setTriedFallback] = useState(false);
 
   // If no source or error, render branded soft-peach placeholder
   if (!src || hasError) {
@@ -68,12 +70,26 @@ export default function RecipeImage({
     }
   }
 
+  // Prefer self-hosted high-resolution WebP asset if slug is provided
+  const selfHostedWebp = slug ? `/images/recipes/${slug}.webp` : null;
+  const isUsingSelfHosted = Boolean(selfHostedWebp && !triedFallback);
+  const currentSrc = isUsingSelfHosted ? selfHostedWebp : optimizedSrc;
+
+  const handleImageError = () => {
+    if (isUsingSelfHosted) {
+      // Gracefully fall back to optimized CDN image
+      setTriedFallback(true);
+    } else {
+      setHasError(true);
+    }
+  };
+
   return (
     <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
       <img
-        src={optimizedSrc}
-        srcSet={srcSet}
-        sizes={sizes}
+        src={currentSrc}
+        srcSet={isUsingSelfHosted ? undefined : srcSet}
+        sizes={isUsingSelfHosted ? undefined : sizes}
         alt={alt}
         width={width || (priority ? 750 : 600)}
         height={height || (priority ? 560 : 400)}
@@ -82,7 +98,7 @@ export default function RecipeImage({
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setIsLoaded(true)}
-        onError={() => setHasError(true)}
+        onError={handleImageError}
         className={`${className} transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-80'}`}
       />
     </div>

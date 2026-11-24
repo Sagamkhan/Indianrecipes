@@ -42,12 +42,21 @@ const {
   RECIPE_HI_DESCRIPTIONS
 } = await import('../src/data/recipeI18n.js');
 const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
-const { getRecipeMetadata, HOMEPAGE_METADATA } = await import('../src/utils/seoMetadata.js');
+const {
+  getRecipeMetadata,
+  getFestivalMetadata,
+  getCategoryMetadata,
+  HOMEPAGE_METADATA
+} = await import('../src/utils/seoMetadata.js');
 const {
   generateRecipeJsonLd,
   generateFaqPageJsonLd,
   generateBreadcrumbListJsonLd,
-  generateOrganizationJsonLd
+  generateOrganizationJsonLd,
+  generateWebSiteJsonLd,
+  generateSiteNavigationJsonLd,
+  generateCollectionPageJsonLd,
+  generateItemListJsonLd
 } = await import('../src/utils/schemaGenerator.js');
 
 const BASE_URL = 'https://zaayka.in';
@@ -307,10 +316,21 @@ function replaceRoot(html, newContent) {
 }
 
 // Write Homepage
-const homepageContent = buildHomepageRootHtml();
-let injectedHomepageHtml = replaceRoot(baseHtml, homepageContent);
+const enHomeSchemas = [
+  generateWebSiteJsonLd('en'),
+  generateOrganizationJsonLd(),
+  generateSiteNavigationJsonLd('en'),
+  generateItemListJsonLd(INITIAL_RECIPES.slice(0, 5))
+].filter(Boolean);
+
+let injectedHomepageHtml = baseHtml;
+injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+  `<script type="application/ld+json">${JSON.stringify(enHomeSchemas)}</script>`
+);
+injectedHomepageHtml = replaceRoot(injectedHomepageHtml, buildHomepageRootHtml('en'));
 fs.writeFileSync(templatePath, injectedHomepageHtml, 'utf8');
-console.log(`✓ Injected semantic crawlable HTML into dist/index.html (${injectedHomepageHtml.length} bytes)`);
+console.log(`✓ Injected semantic crawlable HTML & schemas into dist/index.html (${injectedHomepageHtml.length} bytes)`);
 
 // ---------------------------------------------------------------------------
 // 2. GENERATE PRE-RENDERED RECIPE PAGES (dist/recipe/<slug>/index.html)
@@ -436,6 +456,33 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <div class="pt-3 border-t border-neutral-100 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
           <p>💡 <strong>${isHi ? 'विकल्प' : 'Substitution Tip'}:</strong> ${escapeHtml(recipe.substitution_tip)}</p>
         </div>` : ''}
+
+        <!-- Pre-rendered Nutrition Facts Table -->
+        <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
+          <h3 class="text-xs font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
+            ${isHi ? 'पोषण संबंधी जानकारी (प्रति सर्विंग)' : 'Nutrition Facts (Per Serving)'}
+          </h3>
+          <table class="w-full text-xs text-left border-collapse">
+            <tbody>
+              <tr class="border-b border-neutral-100 dark:border-neutral-800">
+                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कैलोरी' : 'Calories'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.calories || 350} kcal</td>
+              </tr>
+              <tr class="border-b border-neutral-100 dark:border-neutral-800">
+                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'प्रोटीन' : 'Protein'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.protein_g || 12} g</td>
+              </tr>
+              <tr class="border-b border-neutral-100 dark:border-neutral-800">
+                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कार्बोहाइड्रेट' : 'Carbs'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.carbs_g || 35} g</td>
+              </tr>
+              <tr class="border-b border-neutral-100 dark:border-neutral-800">
+                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'वसा (फैट)' : 'Total Fat'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.fat_g || 14} g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- Cooking Steps Column -->
@@ -770,10 +817,614 @@ hiHomeHtml = hiHomeHtml.replace(/<html lang="en">/i, '<html lang="hi">');
 hiHomeHtml = hiHomeHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(HOMEPAGE_METADATA.hi.title)}</title>`);
 hiHomeHtml = hiHomeHtml.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(HOMEPAGE_METADATA.hi.description)}" />`);
 hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${BASE_URL}/hi" />`);
+
+const hiHomeSchemas = [
+  generateWebSiteJsonLd('hi'),
+  generateOrganizationJsonLd(),
+  generateSiteNavigationJsonLd('hi'),
+  generateItemListJsonLd(INITIAL_RECIPES.slice(0, 5))
+].filter(Boolean);
+
+hiHomeHtml = hiHomeHtml.replace(
+  /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+  `<script type="application/ld+json">${JSON.stringify(hiHomeSchemas)}</script>`
+);
 hiHomeHtml = replaceRoot(hiHomeHtml, buildHomepageRootHtml('hi'));
 fs.writeFileSync(path.resolve(hiHomeDir, 'index.html'), hiHomeHtml, 'utf8');
 
 console.log('✓ Generated English & Hindi hub and trust pages');
+
+// ---------------------------------------------------------------------------
+// 4. GENERATE PRE-RENDERED FESTIVAL HUB PAGES (dist/festival/:slug/index.html)
+// ---------------------------------------------------------------------------
+function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
+  const isHi = lang === 'hi';
+  const slug = festival.slug || festival.id;
+  const festName = isHi && festival.name_hi ? festival.name_hi : festival.name;
+  const cleanFestName = festName.split('(')[0].trim();
+  const desc = isHi && festival.description_hi ? festival.description_hi : festival.description;
+  const significance = isHi && festival.significance_hi ? festival.significance_hi : festival.significance;
+  const dishes = festival.traditional_dishes || [];
+
+  const breadcrumbs = isHi
+    ? `<a href="/hi">होम</a> › <a href="/hi/festivals">त्योहार</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(cleanFestName)}</span>`
+    : `<a href="/">Home</a> › <a href="/festivals">Festivals</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(cleanFestName)}</span>`;
+
+  const h1 = isHi
+    ? `${cleanFestName} स्पेशल रेसिपीज़ 2026 — पारंपरिक पकवान एवं मिठाइयाँ`
+    : `${cleanFestName} Special Recipes 2026 — Traditional Festive Feasts &amp; Sweets`;
+
+  const recipesHtml = matchingRecipes.map(r => `
+    <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+      <div>
+        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian Festive')}</span>
+        <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+          <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="hover:text-[#C2410C] transition">
+            ${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}
+          </a>
+        </h3>
+        <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">
+          ${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}
+        </p>
+        <div class="flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+          <span>⏱️ ${escapeHtml(r.cook_time_display || `${r.cook_time_mins || 30} min`)}</span>
+          <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
+          <span>📊 ${escapeHtml(r.difficulty || 'Easy')}</span>
+        </div>
+      </div>
+      <div class="pt-4 mt-3 border-t border-neutral-100 dark:border-neutral-800">
+        <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:underline">
+          <span>${isHi ? 'पूरी विधि देखें →' : 'View Step-by-Step Recipe →'}</span>
+        </a>
+      </div>
+    </article>
+  `).join('');
+
+  return `
+<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400 font-black text-2xl tracking-tight">Zaayka</a>
+    <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
+      <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
+      <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
+      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'त्योहार' : 'Festivals'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? `/festival/${slug}-special-recipes` : `/hi/festival/${slug}-special-recipes`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+    ${breadcrumbs}
+  </nav>
+
+  <section class="max-w-4xl space-y-4">
+    <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
+      🎉 ${escapeHtml(festival.date_display || 'Auspicious Celebration')}
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
+      ${h1}
+    </h1>
+    <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+      ${escapeHtml(desc)}
+    </p>
+    ${significance ? `
+    <div class="bg-[#FFFDF9] dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-xl p-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
+      <strong>${isHi ? 'त्योहार का महत्व एवं परंपरा:' : 'Cultural Significance & Culinary Traditions:'}</strong> ${escapeHtml(significance)}
+    </div>` : ''}
+    ${dishes.length > 0 ? `
+    <div class="text-xs text-neutral-600 dark:text-neutral-400">
+      <strong>${isHi ? 'पारंपरिक पकवान:' : 'Signature Festive Dishes:'}</strong> ${dishes.map(d => `<span class="inline-block bg-[#FCEEE3] text-[#9A3412] px-2 py-0.5 rounded text-[11px] font-bold mr-1.5 mb-1">${escapeHtml(d)}</span>`).join('')}
+    </div>` : ''}
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white border-b border-[#F3E5D8] pb-2">
+      ${isHi ? `${cleanFestName} के लिए खास प्रामाणिक व्यंजन` : `Featured Authentic ${cleanFestName} Recipes`}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${recipesHtml}
+    </div>
+  </section>
+
+  <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 text-xs text-neutral-600 dark:text-neutral-300 space-y-2">
+    <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">${isHi ? 'ज़ायका पाक विशेषज्ञता' : 'Tested Indian Festival Recipes by Zaayka'}</h2>
+    <p class="leading-relaxed">
+      ${isHi
+        ? 'ज़ायका पर हर त्योहार की रेसिपी पारिवारिक परंपरा और शुद्धता के साथ बनाई और जांची जाती है। भोग व प्रसाद के लिए शुद्ध देसी घी और ताजी सामग्री के सटीक माप दिए गए हैं।'
+        : 'Every festive recipe on Zaayka is calibrated for domestic festival kitchens. We test sweets and feast gravies with exact frying temperatures, sugar syrup consistencies (chashni), and pure desi ghee ratios for flawless results during family celebrations.'
+      }
+    </p>
+  </section>
+</main>
+<footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
+  <h2 class="sr-only">${cleanFestName} Recipe Hub Navigation</h2>
+  <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes &amp; Festival Calendar.</p>
+  <div class="flex flex-wrap justify-center gap-4 mt-2">
+    <a href="/about" class="hover:underline">About</a>
+    <a href="/recipes" class="hover:underline">All Recipes</a>
+    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/festivals" class="hover:underline">Festivals</a>
+    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+    <a href="/terms" class="hover:underline">Terms</a>
+  </div>
+</footer>`;
+}
+
+let festivalCount = 0;
+for (const festival of INDIAN_FESTIVALS) {
+  const slug = festival.slug || festival.id;
+  const festMatching = INITIAL_RECIPES.filter(r => {
+    const festLower = slug.toLowerCase();
+    const tags = (r.festival_tags || []).map(t => t.toLowerCase());
+    const title = (r.title || '').toLowerCase();
+    return tags.some(t => t.includes(festLower)) ||
+           (festival.traditional_dishes || []).some(d => title.includes(d.toLowerCase())) ||
+           (festival.featuredRecipeSlug && r.slug === festival.featuredRecipeSlug);
+  });
+  const festRecipes = festMatching.length >= 2 ? festMatching : INITIAL_RECIPES.slice(0, 4);
+
+  // 1. English Festival Hub
+  const metaEn = getFestivalMetadata(festival, 'en');
+  const canonicalEn = `${BASE_URL}/festival/${slug}-special-recipes`;
+  const schemaEn = [
+    generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: festRecipes, lang: 'en' }),
+    generateBreadcrumbListJsonLd([
+      { name: 'Home', item: '/' },
+      { name: 'Festivals', item: '/festivals' },
+      { name: festival.name, item: `/festival/${slug}-special-recipes` }
+    ], 'en')
+  ].filter(Boolean);
+
+  let htmlEn = baseHtml;
+  htmlEn = htmlEn.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metaEn.title)}</title>`);
+  htmlEn = htmlEn.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(metaEn.description)}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi/festival/${slug}-special-recipes" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(schemaEn)}</script>`);
+  htmlEn = replaceRoot(htmlEn, buildFestivalRootHtml(festival, festRecipes, 'en'));
+
+  // Save to /festival/:slug-special-recipes/index.html & /festival/:slug/index.html
+  const festEnDir1 = path.resolve(distDir, 'festival', `${slug}-special-recipes`);
+  const festEnDir2 = path.resolve(distDir, 'festival', slug);
+  fs.mkdirSync(festEnDir1, { recursive: true });
+  fs.mkdirSync(festEnDir2, { recursive: true });
+  fs.writeFileSync(path.resolve(festEnDir1, 'index.html'), htmlEn, 'utf8');
+  fs.writeFileSync(path.resolve(festEnDir2, 'index.html'), htmlEn, 'utf8');
+
+  // 2. Hindi Festival Hub
+  const metaHi = getFestivalMetadata(festival, 'hi');
+  const canonicalHi = `${BASE_URL}/hi/festival/${slug}-special-recipes`;
+  const schemaHi = [
+    generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: festRecipes, lang: 'hi' }),
+    generateBreadcrumbListJsonLd([
+      { name: 'होम', item: '/hi' },
+      { name: 'त्योहार', item: '/hi/festivals' },
+      { name: festival.name_hi || festival.name, item: `/hi/festival/${slug}-special-recipes` }
+    ], 'hi')
+  ].filter(Boolean);
+
+  let htmlHi = baseHtml;
+  htmlHi = htmlHi.replace(/<html lang="en">/i, '<html lang="hi">');
+  htmlHi = htmlHi.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metaHi.title)}</title>`);
+  htmlHi = htmlHi.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(metaHi.description)}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${canonicalHi}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${canonicalEn}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${canonicalHi}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${canonicalEn}" />`);
+  htmlHi = htmlHi.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(schemaHi)}</script>` );
+  htmlHi = replaceRoot(htmlHi, buildFestivalRootHtml(festival, festRecipes, 'hi'));
+
+  const festHiDir1 = path.resolve(distDir, 'hi', 'festival', `${slug}-special-recipes`);
+  const festHiDir2 = path.resolve(distDir, 'hi', 'festival', slug);
+  fs.mkdirSync(festHiDir1, { recursive: true });
+  fs.mkdirSync(festHiDir2, { recursive: true });
+  fs.writeFileSync(path.resolve(festHiDir1, 'index.html'), htmlHi, 'utf8');
+  fs.writeFileSync(path.resolve(festHiDir2, 'index.html'), htmlHi, 'utf8');
+
+  festivalCount++;
+}
+console.log(`✓ Pre-rendered ${festivalCount} festival hub pages in English and Hindi`);
+
+// ---------------------------------------------------------------------------
+// 5. GENERATE PRE-RENDERED SMART PANTRY ROUTE (dist/pantry/recipes-by-ingredients/index.html)
+// ---------------------------------------------------------------------------
+function buildPantryRootHtml(lang = 'en') {
+  const isHi = lang === 'hi';
+  const title = isHi
+    ? 'स्मार्ट फ्रिज व किचन पैंट्री रेसिपी फाइंडर — बची सब्जियों से आज क्या बनाएं?'
+    : 'Smart Fridge & Kitchen Pantry Recipe Matcher — Cook What You Have';
+
+  const desc = isHi
+    ? 'अपने फ्रिज में उपलब्ध आलू, टमाटर, प्याज, पनीर और मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय रेसिपी पाएं। बिना बर्बादी आसान स्वादिष्ट खाना बनाएं।'
+    : 'Select vegetables, dairy, and spices currently in your kitchen refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste, and cook delicious meals instantly.';
+
+  const breadcrumbs = isHi
+    ? `<a href="/hi">होम</a> › <span class="text-[#C2410C] font-semibold">स्मार्ट पैंट्री</span>`
+    : `<a href="/">Home</a> › <span class="text-[#C2410C] font-semibold">Smart Pantry</span>`;
+
+  const pantryStaples = [
+    {
+      combo: isHi ? 'आलू + प्याज + टमाटर' : 'Potato + Onion + Tomato',
+      dishes: [
+        { slug: 'aloo-gobhi-matar', title: isHi ? 'आलू गोभी मटर' : 'Aloo Gobhi Matar', time: '25m' },
+        { slug: 'crispy-samosa', title: isHi ? 'कुरकुरा पंजाबी समोसा' : 'Crispy Punjabi Samosa', time: '35m' }
+      ]
+    },
+    {
+      combo: isHi ? 'पनीर + टमाटर + काजू मखनी' : 'Paneer + Tomato + Cashews',
+      dishes: [
+        { slug: 'paneer-butter-masala', title: isHi ? 'पनीर बटर मसाला' : 'Paneer Butter Masala', time: '25m' },
+        { slug: 'matar-paneer', title: isHi ? 'शाही मटर पनीर' : 'Shahi Matar Paneer', time: '30m' },
+        { slug: 'palak-paneer', title: isHi ? 'लहसुनी पालक पनीर' : 'Lehsuni Palak Paneer', time: '30m' }
+      ]
+    },
+    {
+      combo: isHi ? 'बासमती चावल + खड़े मसाले' : 'Basmati Rice + Whole Spices',
+      dishes: [
+        { slug: 'hyderabadi-dum-biryani', title: isHi ? 'शाही दम बिरयानी' : 'Hyderabadi Dum Biryani', time: '45m' },
+        { slug: 'veg-pulao', title: isHi ? 'शाही वेज पुलाव' : 'Royal Veg Pulao', time: '30m' },
+        { slug: 'curd-rice', title: isHi ? 'तड़का कर्ड राइस' : 'Tempered Curd Rice', time: '15m' }
+      ]
+    },
+    {
+      combo: isHi ? 'मावा / खोया + इलायची' : 'Mawa / Khoya + Cardamom',
+      dishes: [
+        { slug: 'mawa-gujiya', title: isHi ? 'शाही मावा गुजिया' : 'Royal Mawa Gujiya', time: '40m' },
+        { slug: 'kaju-katli', title: isHi ? 'काजू कतली' : 'Kaju Katli Mithai', time: '25m' }
+      ]
+    },
+    {
+      combo: isHi ? 'बेसन + देसी घी' : 'Besan + Desi Ghee',
+      dishes: [
+        { slug: 'besan-ladoo', title: isHi ? 'दानेदार बेसन के लड्डू' : 'Danedar Besan Ladoo', time: '30m' }
+      ]
+    },
+    {
+      combo: isHi ? 'बैंगन + लहसुन + प्याज' : 'Eggplant / Baingan + Garlic',
+      dishes: [
+        { slug: 'baingan-bharta', title: isHi ? 'ढाबा स्टाइल बैंगन भर्ता' : 'Dhaba Baingan Bharta', time: '30m' }
+      ]
+    }
+  ];
+
+  const combosHtml = pantryStaples.map(s => `
+    <div class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 space-y-3 shadow-sm">
+      <span class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+        🥦 ${escapeHtml(s.combo)}
+      </span>
+      <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">${isHi ? 'बनने वाले प्रामाणिक व्यंजन:' : 'Recipes You Can Cook Instantly:'}</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        ${s.dishes.map(d => `
+        <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(d.slug)}" class="p-3 rounded-xl border border-neutral-100 dark:border-neutral-800 hover:border-[#C2410C] hover:bg-[#FFFDF9] dark:hover:bg-neutral-800 transition block group">
+          <div class="font-bold text-xs text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C]">${escapeHtml(d.title)}</div>
+          <div class="text-[11px] text-neutral-500 pt-0.5">⏱️ ${d.time} • ${isHi ? 'पूरी विधि देखें →' : 'View Recipe →'}</div>
+        </a>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  return `
+<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400 font-black text-2xl tracking-tight">Zaayka</a>
+    <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
+      <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
+      <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
+      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/pantry/recipes-by-ingredients' : '/hi/pantry/recipes-by-ingredients'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+    ${breadcrumbs}
+  </nav>
+
+  <section class="max-w-3xl space-y-4">
+    <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
+      🧊 ${isHi ? 'स्मार्ट किचन पैंट्री एवं जीरो वेस्ट कुकिंग' : 'Zero-Waste Indian Kitchen Matcher'}
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
+      ${title}
+    </h1>
+    <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+      ${desc}
+    </p>
+  </section>
+
+  <!-- Popular Staple Combinations Grid -->
+  <section class="space-y-4">
+    <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white border-b border-[#F3E5D8] pb-2">
+      ${isHi ? 'लोकप्रिय सामग्री संयोजन एवं बनने वाली रेसिपीज़' : 'Top Kitchen Ingredient Pairings &amp; Matching Recipes'}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${combosHtml}
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="text-xl font-bold text-[#1F2937] dark:text-white">
+      ${isHi ? 'स्मार्ट फ्रिज फाइंडर कैसे काम करता है?' : 'How Does the Smart Fridge Finder Work?'}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-neutral-600 dark:text-neutral-300">
+      <div>
+        <h3 class="font-bold text-sm text-[#C2410C] mb-1">1. ${isHi ? 'सामग्री चुनें' : 'Select Ingredients'}</h3>
+        <p>${isHi ? 'अपने फ्रिज में रखी 2 या 3 सब्जियां (जैसे आलू, प्याज, पनीर) चुनें।' : 'Pick 2 to 4 vegetables or staples currently in your refrigerator or vegetable basket.'}</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-sm text-[#C2410C] mb-1">2. ${isHi ? 'तुरंत मैच देखें' : 'Instant Match'}</h3>
+        <p>${isHi ? 'हमारा सिस्टम तुरंत 100% परखी हुई भारतीय रेसिपीज की सूची दिखाता है।' : 'Our culinary engine scores recipes by matching ingredients, ranking highest compatibility first.'}</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-sm text-[#C2410C] mb-1">3. ${isHi ? 'लाइव टाइमर से पकाएं' : 'Cook with Live Timers'}</h3>
+        <p>${isHi ? 'स्टेप-बाय-स्टेप कुकिंग गाइड और लाइव टाइमर के साथ बिना गलती खाना बनाएं।' : 'Step-by-step instructions with integrated countdown timers ensure nothing burns.'}</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
+  <h2 class="sr-only">Pantry Recipe Finder Navigation</h2>
+  <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes &amp; Smart Kitchen Pantry.</p>
+  <div class="flex flex-wrap justify-center gap-4 mt-2">
+    <a href="/about" class="hover:underline">About</a>
+    <a href="/recipes" class="hover:underline">All Recipes</a>
+    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/festivals" class="hover:underline">Festivals</a>
+    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+    <a href="/terms" class="hover:underline">Terms</a>
+  </div>
+</footer>`;
+}
+
+// English Pantry Hub
+const pantryCanonicalEn = `${BASE_URL}/pantry/recipes-by-ingredients`;
+const pantryTitleEn = 'Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka';
+const pantryDescEn = 'Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly.';
+const pantrySchemaEn = [
+  generateCollectionPageJsonLd({ title: pantryTitleEn, description: pantryDescEn, url: pantryCanonicalEn, recipes: INITIAL_RECIPES.slice(0, 6), lang: 'en' }),
+  generateBreadcrumbListJsonLd([
+    { name: 'Home', item: '/' },
+    { name: 'Smart Pantry', item: '/pantry/recipes-by-ingredients' }
+  ], 'en')
+].filter(Boolean);
+
+let pantryHtmlEn = baseHtml;
+pantryHtmlEn = pantryHtmlEn.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(pantryTitleEn)}</title>`);
+pantryHtmlEn = pantryHtmlEn.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(pantryDescEn)}" />`);
+pantryHtmlEn = pantryHtmlEn.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${pantryCanonicalEn}" />`);
+pantryHtmlEn = pantryHtmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${pantryCanonicalEn}" />`);
+pantryHtmlEn = pantryHtmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi/pantry/recipes-by-ingredients" />`);
+pantryHtmlEn = pantryHtmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${pantryCanonicalEn}" />`);
+pantryHtmlEn = pantryHtmlEn.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(pantrySchemaEn)}</script>`);
+pantryHtmlEn = replaceRoot(pantryHtmlEn, buildPantryRootHtml('en'));
+
+const pDir1 = path.resolve(distDir, 'pantry', 'recipes-by-ingredients');
+const pDir2 = path.resolve(distDir, 'pantry');
+fs.mkdirSync(pDir1, { recursive: true });
+fs.mkdirSync(pDir2, { recursive: true });
+fs.writeFileSync(path.resolve(pDir1, 'index.html'), pantryHtmlEn, 'utf8');
+fs.writeFileSync(path.resolve(pDir2, 'index.html'), pantryHtmlEn, 'utf8');
+
+// Hindi Pantry Hub
+const pantryCanonicalHi = `${BASE_URL}/hi/pantry/recipes-by-ingredients`;
+const pantryTitleHi = 'स्मार्ट फ्रिज व पैंट्री रेसिपी फाइंडर — आज क्या बनाएं? | Zaayka';
+const pantryDescHi = 'अपने फ्रिज की सब्जियों से बनाएं प्रामाणिक भारतीय रेसिपी। कुकिंग टाइमर और बजट कैलकुलेटर के साथ स्वादिष्ट खाना बनाएं।';
+const pantrySchemaHi = [
+  generateCollectionPageJsonLd({ title: pantryTitleHi, description: pantryDescHi, url: pantryCanonicalHi, recipes: INITIAL_RECIPES.slice(0, 6), lang: 'hi' }),
+  generateBreadcrumbListJsonLd([
+    { name: 'होम', item: '/hi' },
+    { name: 'स्मार्ट पैंट्री', item: '/hi/pantry/recipes-by-ingredients' }
+  ], 'hi')
+].filter(Boolean);
+
+let pantryHtmlHi = baseHtml;
+pantryHtmlHi = pantryHtmlHi.replace(/<html lang="en">/i, '<html lang="hi">');
+pantryHtmlHi = pantryHtmlHi.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(pantryTitleHi)}</title>`);
+pantryHtmlHi = pantryHtmlHi.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(pantryDescHi)}" />`);
+pantryHtmlHi = pantryHtmlHi.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${pantryCanonicalHi}" />`);
+pantryHtmlHi = pantryHtmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${pantryCanonicalEn}" />`);
+pantryHtmlHi = pantryHtmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${pantryCanonicalHi}" />`);
+pantryHtmlHi = pantryHtmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${pantryCanonicalEn}" />`);
+pantryHtmlHi = pantryHtmlHi.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(pantrySchemaHi)}</script>`);
+pantryHtmlHi = replaceRoot(pantryHtmlHi, buildPantryRootHtml('hi'));
+
+const pHiDir1 = path.resolve(distDir, 'hi', 'pantry', 'recipes-by-ingredients');
+const pHiDir2 = path.resolve(distDir, 'hi', 'pantry');
+fs.mkdirSync(pHiDir1, { recursive: true });
+fs.mkdirSync(pHiDir2, { recursive: true });
+fs.writeFileSync(path.resolve(pHiDir1, 'index.html'), pantryHtmlHi, 'utf8');
+fs.writeFileSync(path.resolve(pHiDir2, 'index.html'), pantryHtmlHi, 'utf8');
+
+console.log('✓ Pre-rendered Smart Pantry route in English and Hindi');
+
+// ---------------------------------------------------------------------------
+// 6. GENERATE PRE-RENDERED CATEGORY HUB PAGES (dist/category/:slug/index.html)
+// ---------------------------------------------------------------------------
+function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
+  const isHi = lang === 'hi';
+  const cleanKeyword = catSlug.replace('/category/', '').replace(/-recipes$/, '').replace(/-/g, ' ');
+  const catTitle = cleanKeyword.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+  const breadcrumbs = isHi
+    ? `<a href="/hi">होम</a> › <a href="/hi/categories">श्रेणियाँ</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`
+    : `<a href="/">Home</a> › <a href="/categories">Categories</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`;
+
+  const h1 = isHi
+    ? `${catTitle} रेसिपीज़ — प्रामाणिक भारतीय स्वाद एवं विधि`
+    : `Authentic ${catTitle} Recipes — Step-by-Step Cooking Guide`;
+
+  const recipesHtml = matchingRecipes.map(r => `
+    <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+      <div>
+        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian Classic')}</span>
+        <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+          <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="hover:text-[#C2410C] transition">
+            ${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}
+          </a>
+        </h3>
+        <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">
+          ${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}
+        </p>
+        <div class="flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+          <span>⏱️ ${escapeHtml(r.cook_time_display || `${r.cook_time_mins || 30} min`)}</span>
+          <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
+          <span>📊 ${escapeHtml(r.difficulty || 'Easy')}</span>
+        </div>
+      </div>
+      <div class="pt-4 mt-3 border-t border-neutral-100 dark:border-neutral-800">
+        <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:underline">
+          <span>${isHi ? 'पूरी विधि देखें →' : 'View Step-by-Step Recipe →'}</span>
+        </a>
+      </div>
+    </article>
+  `).join('');
+
+  return `
+<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400 font-black text-2xl tracking-tight">Zaayka</a>
+    <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
+      <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
+      <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
+      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? `/category/${catSlug}` : `/hi/category/${catSlug}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+    ${breadcrumbs}
+  </nav>
+
+  <section class="max-w-3xl space-y-3">
+    <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
+      🍛 ${isHi ? 'प्रामाणिक भारतीय क्षेत्रीय रसोई' : 'Authentic Indian Regional Cuisine'}
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
+      ${h1}
+    </h1>
+    <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+      ${isHi
+        ? `ज़ायका के साथ बनाएं ${catTitle} की सर्वश्रेष्ठ और परखी हुई रेसिपीज़। हर डिश के लिए सामग्री का सटीक माप, खुशबूदार तड़के के राज और लाइव कुकिंग टाइमर।`
+        : `Explore authentic, kitchen-tested ${catTitle} recipes from traditional Indian kitchens. Discover balanced spice blends, traditional cooking techniques, and step-by-step guidance.`
+      }
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white border-b border-[#F3E5D8] pb-2">
+      ${isHi ? `${catTitle} की प्रसिद्ध रेसिपीज़` : `Curated ${catTitle} Dishes`}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${recipesHtml}
+    </div>
+  </section>
+</main>
+<footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
+  <h2 class="sr-only">${catTitle} Category Hub Navigation</h2>
+  <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes &amp; Regional Cooking Guides.</p>
+  <div class="flex flex-wrap justify-center gap-4 mt-2">
+    <a href="/about" class="hover:underline">About</a>
+    <a href="/recipes" class="hover:underline">All Recipes</a>
+    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/festivals" class="hover:underline">Festivals</a>
+    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+    <a href="/terms" class="hover:underline">Terms</a>
+  </div>
+</footer>`;
+}
+
+const categoryList = [
+  { slug: 'biryani-rice-dishes-recipes', titleEn: 'Biryani & Rice Dishes', titleHi: 'शाही बिरयानी एवं पुलाव', filter: r => r.slug.includes('biryani') || r.slug.includes('pulao') || r.slug.includes('rice') },
+  { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') },
+  { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
+  { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') },
+  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') },
+  { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') },
+  { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') },
+  { slug: 'mughlai-recipes', titleEn: 'Royal Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') }
+];
+
+let catCount = 0;
+for (const cat of categoryList) {
+  const catMatching = INITIAL_RECIPES.filter(r => cat.filter(r));
+  const catRecipes = catMatching.length > 0 ? catMatching : INITIAL_RECIPES.slice(0, 4);
+
+  // English Category Hub
+  const metaEn = getCategoryMetadata(cat.slug, 'en');
+  const canonicalEn = `${BASE_URL}/category/${cat.slug}`;
+  const schemaEn = [
+    generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: catRecipes, lang: 'en' }),
+    generateBreadcrumbListJsonLd([
+      { name: 'Home', item: '/' },
+      { name: 'Categories', item: '/categories' },
+      { name: cat.titleEn, item: `/category/${cat.slug}` }
+    ], 'en')
+  ].filter(Boolean);
+
+  let htmlEn = baseHtml;
+  htmlEn = htmlEn.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metaEn.title)}</title>`);
+  htmlEn = htmlEn.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(metaEn.description)}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi/category/${cat.slug}" />`);
+  htmlEn = htmlEn.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${canonicalEn}" />`);
+  htmlEn = htmlEn.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(schemaEn)}</script>`);
+  htmlEn = replaceRoot(htmlEn, buildCategoryRootHtml(cat.slug, catRecipes, 'en'));
+
+  const catEnDir1 = path.resolve(distDir, 'category', cat.slug);
+  const catEnDir2 = path.resolve(distDir, 'category', cat.slug.replace(/-recipes$/, ''));
+  fs.mkdirSync(catEnDir1, { recursive: true });
+  fs.mkdirSync(catEnDir2, { recursive: true });
+  fs.writeFileSync(path.resolve(catEnDir1, 'index.html'), htmlEn, 'utf8');
+  fs.writeFileSync(path.resolve(catEnDir2, 'index.html'), htmlEn, 'utf8');
+
+  // Hindi Category Hub
+  const metaHi = getCategoryMetadata(cat.slug, 'hi');
+  const canonicalHi = `${BASE_URL}/hi/category/${cat.slug}`;
+  const schemaHi = [
+    generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: catRecipes, lang: 'hi' }),
+    generateBreadcrumbListJsonLd([
+      { name: 'होम', item: '/hi' },
+      { name: 'श्रेणियाँ', item: '/hi/categories' },
+      { name: cat.titleHi, item: `/hi/category/${cat.slug}` }
+    ], 'hi')
+  ].filter(Boolean);
+
+  let htmlHi = baseHtml;
+  htmlHi = htmlHi.replace(/<html lang="en">/i, '<html lang="hi">');
+  htmlHi = htmlHi.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metaHi.title)}</title>`);
+  htmlHi = htmlHi.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(metaHi.description)}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${canonicalHi}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${canonicalEn}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${canonicalHi}" />`);
+  htmlHi = htmlHi.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${canonicalEn}" />`);
+  htmlHi = htmlHi.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(schemaHi)}</script>`);
+  htmlHi = replaceRoot(htmlHi, buildCategoryRootHtml(cat.slug, catRecipes, 'hi'));
+
+  const catHiDir1 = path.resolve(distDir, 'hi', 'category', cat.slug);
+  const catHiDir2 = path.resolve(distDir, 'hi', 'category', cat.slug.replace(/-recipes$/, ''));
+  fs.mkdirSync(catHiDir1, { recursive: true });
+  fs.mkdirSync(catHiDir2, { recursive: true });
+  fs.writeFileSync(path.resolve(catHiDir1, 'index.html'), htmlHi, 'utf8');
+  fs.writeFileSync(path.resolve(catHiDir2, 'index.html'), htmlHi, 'utf8');
+
+  catCount++;
+}
+console.log(`✓ Pre-rendered ${catCount} category hub pages in English and Hindi`);
 
 // ---------------------------------------------------------------------------
 // 4. SYNC SITEMAP.XML & ROBOTS.TXT

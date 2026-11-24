@@ -19,15 +19,15 @@ export const NAV_KEYS = [
 ];
 
 export const FESTIVAL_MENU_ITEMS = [
-  { id: 'all', label: 'All Specials', icon: '✨' },
-  { id: 'diwali', label: 'Diwali', icon: '🪔' },
-  { id: 'eid', label: 'Eid Special', icon: '🌙' },
-  { id: 'holi', label: 'Holi', icon: '🎨' },
-  { id: 'navratri', label: 'Navratri', icon: '🙏' },
-  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕' },
-  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛' },
-  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️' },
-  { id: 'kids_tiffin', label: 'Kids Tiffin', icon: '🎒' },
+  { id: 'all', label: 'All Specials', icon: '✨', path: '/festivals' },
+  { id: 'diwali', label: 'Diwali', icon: '🪔', path: '/festival/diwali-special-recipes' },
+  { id: 'eid', label: 'Eid Special', icon: '🌙', path: '/festival/eid-special-recipes' },
+  { id: 'holi', label: 'Holi', icon: '🎨', path: '/festival/holi-special-recipes' },
+  { id: 'navratri', label: 'Navratri', icon: '🙏', path: '/festival/navratri-durga-puja-special-recipes' },
+  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕', path: '/festival/karwa-chauth-special-recipes' },
+  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛', path: '/festival/sunday-feast-special-recipes' },
+  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️', path: '/festival/monsoon-chai-special-recipes' },
+  { id: 'kids_tiffin', label: 'Kids Tiffin', icon: '🎒', path: '/festival/kids-tiffin-special-recipes' },
 ];
 
 export default function Header({ 
@@ -226,10 +226,13 @@ export default function Header({
               {FESTIVAL_MENU_ITEMS.map((item) => {
                 const isActive = activeFestival === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    type="button"
-                    onClick={() => handleFestivalClick(item.id)}
+                    href={item.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleFestivalClick(item.id);
+                    }}
                     className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
                       isActive
                         ? 'bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] text-white border border-[#C2410C] border-b-[3px] border-b-[#9A3412] shadow-warm -translate-y-0.5 animate-pulse-glow'
@@ -238,7 +241,7 @@ export default function Header({
                   >
                     <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
                     <span>{item.label}</span>
-                  </button>
+                  </a>
                 );
               })}
             </div>

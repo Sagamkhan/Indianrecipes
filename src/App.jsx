@@ -293,6 +293,7 @@ function AppContent() {
     if (
       coreRoute === '/fridge' || 
       coreRoute === '/pantry' || 
+      coreRoute.startsWith('/pantry') || 
       coreRoute === '/kitchen' || 
       coreRoute === '/kitchen-pantry'
     ) {

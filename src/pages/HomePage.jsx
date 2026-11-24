@@ -140,15 +140,15 @@ const HERO_SLIDER_RECIPES = [
 
 // Festival & Special Day Categories
 const FESTIVAL_CATEGORIES = [
-  { id: 'all', label: 'All Specials', icon: '✨' },
-  { id: 'diwali', label: 'Diwali', icon: '🪔' },
-  { id: 'eid', label: 'Eid Special', icon: '🌙' },
-  { id: 'holi', label: 'Holi', icon: '🎨' },
-  { id: 'navratri', label: 'Navratri / Vrat', icon: '🙏' },
-  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕' },
-  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛' },
-  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️' },
-  { id: 'kids_tiffin', label: 'Kids & Tiffin', icon: '🎒' },
+  { id: 'all', label: 'All Specials', icon: '✨', path: '/festivals' },
+  { id: 'diwali', label: 'Diwali', icon: '🪔', path: '/festival/diwali-special-recipes' },
+  { id: 'eid', label: 'Eid Special', icon: '🌙', path: '/festival/eid-special-recipes' },
+  { id: 'holi', label: 'Holi', icon: '🎨', path: '/festival/holi-special-recipes' },
+  { id: 'navratri', label: 'Navratri / Vrat', icon: '🙏', path: '/festival/navratri-durga-puja-special-recipes' },
+  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕', path: '/festival/karwa-chauth-special-recipes' },
+  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛', path: '/festival/sunday-feast-special-recipes' },
+  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️', path: '/festival/monsoon-chai-special-recipes' },
+  { id: 'kids_tiffin', label: 'Kids & Tiffin', icon: '🎒', path: '/festival/kids-tiffin-special-recipes' },
 ];
 
 // Rich Festival & Special Day Recipes Database
@@ -1204,14 +1204,19 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 style={{ transform: `translateX(-${heroSlideIndex * 100}%)` }}
               >
                 {HERO_SLIDER_RECIPES.map((recipe, index) => (
-                  <div 
+                  <a 
                     key={recipe.id}
-                    onClick={() => onSelectRecipe(recipe)}
-                    className="w-full h-full shrink-0 relative"
+                    href={`/recipe/${recipe.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectRecipe(recipe);
+                    }}
+                    className="w-full h-full shrink-0 relative block"
                   >
                     <RecipeImage
                       src={recipe.image_url}
                       alt={recipe.title}
+                      slug={recipe.slug}
                       priority={index === 0}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                       containerClassName="w-full h-full"
@@ -1261,20 +1266,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       </div>
 
                       {/* Row 4: Cook Recipe CTA Button */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectRecipe(recipe);
-                        }}
-                        className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-95 hover-shine-sweep cursor-pointer"
+                      <span
+                        className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] group-hover:from-[#9A3412] group-hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm flex items-center justify-center gap-1.5 transition-all duration-200 hover-shine-sweep"
                       >
                         <span>Cook This Trending Recipe</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-200" />
-                      </button>
+                      </span>
                     </div>
 
-                  </div>
+                  </a>
                 ))}
               </div>
 
@@ -1450,11 +1450,20 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </p>
             </div>
             
-            {matchedFridgeRecipes.length > 0 && (
-              <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-700 shrink-0">
-                ✓ Ready to cook right now
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              <a
+                href="/pantry/recipes-by-ingredients"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline"
+              >
+                <span>Open Full Pantry Matcher</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              {matchedFridgeRecipes.length > 0 && (
+                <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-700 shrink-0">
+                  ✓ Ready to cook
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Results Grid */}
@@ -1466,9 +1475,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 const isSaved = isRecipeSaved(r.id);
 
                 return (
-                  <div
+                  <a
                     key={r.id || r.slug}
-                    className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                    href={`/recipe/${r.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectRecipe(r);
+                    }}
+                    className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group block cursor-pointer"
                   >
                     <div>
                       {/* Image Thumbnail & Badges */}
@@ -1476,6 +1490,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <RecipeImage
                           src={r.image_url}
                           alt={r.title}
+                          slug={r.slug}
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                           containerClassName="w-full h-full"
                         />
@@ -1494,6 +1509,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           <button
                             type="button"
                             onClick={(e) => {
+                              e.preventDefault();
                               e.stopPropagation();
                               toggleSaveRecipe(r.id);
                             }}
@@ -1554,17 +1570,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                     {/* Bottom CTA Button */}
                     <div className="p-4 pt-0">
-                      <button
-                        type="button"
-                        onClick={() => onSelectRecipe(r)}
-                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs font-bold transition-all duration-200 shadow-warm hover:shadow-warm-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 hover-shine-sweep"
+                      <span
+                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] group-hover:from-[#9A3412] group-hover:to-[#7C2D12] text-white text-xs font-bold transition-all duration-200 shadow-warm flex items-center justify-center gap-1.5"
                       >
                         <span>Cook This Recipe</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-                      </button>
+                      </span>
                     </div>
 
-                  </div>
+                  </a>
                 );
               })}
             </div>
@@ -1630,6 +1644,33 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </button>
         </div>
 
+        {/* Festival Quick Pill Filters with Clean Links */}
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
+          {FESTIVAL_CATEGORIES.map(cat => {
+            const isActive = activeCategory === cat.id;
+            return (
+              <a
+                key={cat.id}
+                href={cat.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveCategory(cat.id);
+                  setFestivalDisplayCount(8);
+                  window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: cat.id } }));
+                }}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-2xs ${
+                  isActive
+                    ? 'bg-[#C2410C] text-white shadow-warm'
+                    : 'bg-white dark:bg-[#1E1E1E] text-neutral-700 dark:text-neutral-200 border border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-[#C2410C]'
+                }`}
+              >
+                <span>{cat.icon}</span>
+                <span>{cat.label}</span>
+              </a>
+            );
+          })}
+        </div>
+
         {/* Active Festival Filter Indicator */}
         {(() => {
           const currentCat = FESTIVAL_CATEGORIES.find(c => c.id === activeCategory) || FESTIVAL_CATEGORIES[0];
@@ -1665,16 +1706,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             const isPopped = poppedHeartId === rec.id;
 
             return (
-              <div
+              <a
                 key={rec.id}
-                onClick={() => handleCookThisRecipe(rec)}
-                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                href={`/recipe/${rec.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCookThisRecipe(rec);
+                }}
+                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between block"
               >
                 {/* Uniform Card Image Container (Aspect 16/10, Never Collapses or Stretches) */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
                     src={rec.image_url}
                     alt={rec.title}
+                    slug={rec.slug}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     containerClassName="w-full h-full"
                   />
@@ -1690,7 +1736,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   {/* Clean Badge Positioning: Top-Right Favorite Heart Button */}
                   <button
                     type="button"
-                    onClick={(e) => handleHeartClick(e, rec.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleHeartClick(e, rec.id);
+                    }}
                     className={`absolute top-3 right-3 z-10 p-2 rounded-full backdrop-blur-md transition-all duration-200 cursor-pointer ${
                       isSaved
                         ? 'bg-[#C2410C] text-white shadow-md'
@@ -1735,25 +1785,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                   {/* Explicit Orange "Cook This Recipe →" Button */}
                   <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleCookThisRecipe(rec);
-                      }}
-                      className="group/btn w-full py-2 px-3 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-95"
+                    <span
+                      className="group/btn w-full py-2 px-3 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 group-hover:bg-[#C2410C] group-hover:text-white text-[#9A3412] dark:text-orange-300 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs"
                     >
                       <span>Cook This Recipe</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform duration-200" />
-                    </button>
+                    </span>
                   </div>
-
                 </div>
-
-                {/* Bottom Highlight Line */}
-                <div className="h-0.5 w-0 group-hover:w-full bg-[#C2410C] transition-all duration-300" />
-
-              </div>
+              </a>
             );
           })}
         </div>

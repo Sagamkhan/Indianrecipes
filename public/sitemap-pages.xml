@@ -74,6 +74,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festivals"/>
   </url>
   <url>
+    <loc>https://zaayka.in/pantry/recipes-by-ingredients</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/pantry/recipes-by-ingredients"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/pantry/recipes-by-ingredients"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/pantry/recipes-by-ingredients"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/pantry/recipes-by-ingredients</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/pantry/recipes-by-ingredients"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/pantry/recipes-by-ingredients"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/pantry/recipes-by-ingredients"/>
+  </url>
+  <url>
     <loc>https://zaayka.in/about</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -216,42 +234,126 @@
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/diwali-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/diwali-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/diwali-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/diwali-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/diwali-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/diwali-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/diwali-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/eid-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/eid-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/eid-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/eid-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/eid-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/eid-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/eid-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/eid-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/holi-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/holi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/holi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/holi-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/holi-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/holi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/holi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/holi-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/ganesh-chaturthi-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/ganesh-chaturthi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/ganesh-chaturthi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/ganesh-chaturthi-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/ganesh-chaturthi-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/ganesh-chaturthi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/ganesh-chaturthi-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/ganesh-chaturthi-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/navratri-durga-puja-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/navratri-durga-puja-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/navratri-durga-puja-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/navratri-durga-puja-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/navratri-durga-puja-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/navratri-durga-puja-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/navratri-durga-puja-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/navratri-durga-puja-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/pongal-makar-sankranti-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/pongal-makar-sankranti-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/pongal-makar-sankranti-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/pongal-makar-sankranti-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/pongal-makar-sankranti-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/pongal-makar-sankranti-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/pongal-makar-sankranti-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/pongal-makar-sankranti-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/festival/onam-special-recipes</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/onam-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/onam-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/onam-special-recipes"/>
+  </url>
+  <url>
+    <loc>https://zaayka.in/hi/festival/onam-special-recipes</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaayka.in/festival/onam-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zaayka.in/hi/festival/onam-special-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaayka.in/festival/onam-special-recipes"/>
   </url>
   <url>
     <loc>https://zaayka.in/category/biryani-rice-dishes-recipes</loc>

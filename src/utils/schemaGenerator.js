@@ -264,3 +264,81 @@ export function generateItemListJsonLd(recipes = []) {
   };
 }
 
+/**
+ * 7. SiteNavigationElement JSON-LD Generator for Homepage
+ */
+export function generateSiteNavigationJsonLd(lang = 'en') {
+  const isHi = lang === 'hi';
+  const prefix = isHi ? `${BASE_URL}/hi` : BASE_URL;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: isHi ? 'मुख्य साइट नेविगेशन' : 'Main Site Navigation',
+    itemListElement: [
+      {
+        '@type': 'SiteNavigationElement',
+        position: 1,
+        name: isHi ? 'होम' : 'Home',
+        url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 2,
+        name: isHi ? 'सभी रेसिपीज़' : 'All Recipes',
+        url: `${prefix}/recipes`
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 3,
+        name: isHi ? 'स्मार्ट फ्रिज' : 'Smart Fridge Finder',
+        url: `${prefix}/fridge`
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 4,
+        name: isHi ? 'त्योहार कैलेंडर' : 'Festival Specials',
+        url: `${prefix}/festivals`
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 5,
+        name: isHi ? 'हमारे बारे में' : 'About Zaayka',
+        url: `${prefix}/about`
+      }
+    ]
+  };
+}
+
+/**
+ * 8. CollectionPage + ItemList JSON-LD Generator for Festival & Category Hubs
+ */
+export function generateCollectionPageJsonLd({ title, description, url, recipes = [], lang = 'en' }) {
+  const isHi = lang === 'hi';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    headline: title,
+    description: description,
+    url: url,
+    inLanguage: isHi ? 'hi' : 'en',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Zaayka',
+      url: `${BASE_URL}/`,
+      logo: `${BASE_URL}/zaayka-logo.webp`
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: recipes.length,
+      itemListElement: recipes.map((r, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: isHi && r.title_hi ? r.title_hi : r.title,
+        url: `${BASE_URL}${isHi ? '/hi' : ''}/recipe/${r.slug}`
+      }))
+    }
+  };
+}
+
