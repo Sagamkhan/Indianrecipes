@@ -1,0 +1,42 @@
+# Zaayka (zaayka.in)
+
+> Zaayka is India's smart, authentic home-cooking and Indian recipe platform featuring step-by-step culinary guides, a zero-waste "What's in My Fridge" ingredient finder, a 1–20 servings scaler, an INR (₹) dish cost estimator, multi-language support, and interactive voice/timer cooking mode.
+
+## Smart Kitchen Tools & Features
+- [What's in My Fridge (Zero-Waste Recipe Finder)](https://zaayka.in/fridge): Select available household vegetables and pantry items to instantly find matching authentic Indian recipes.
+- [Dynamic Servings & INR Cost Estimator](https://zaayka.in/recipes): Adjust any recipe from 1 to 20 servings with automatic ingredient scaling and estimated cost in Indian Rupees (₹).
+- [Interactive Hands-Free Cooking Mode](https://zaayka.in/): Step-by-step guided cooking view with built-in step timers and flame-control tips.
+- [Multi-Language Indian Kitchen Engine](https://zaayka.in/): Read recipes seamlessly in English, Hindi, Urdu, and major regional languages.
+
+## Authentic Indian Recipes
+<!-- Automatically generated list of kitchen-tested authentic Indian recipes -->
+- [The Fragrant Biryani (Hyderabadi Dum Biryani)](https://zaayka.in/recipe/hyderabadi-dum-biryani): The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices. (Eid & Celebration Special | Prep: 35m, Cook: 45m | Non-Vegetarian).
+- [Butter Chicken (Murgh Makhani)](https://zaayka.in/recipe/butter-chicken): Tender marinated chicken pieces roasted until smoky, then simmered in a velvety, satin-smooth tomato, cashew, and butter makhani gravy delicately finished with toasted kasuri methi and fresh cream. (Restaurant Royal Classic | Prep: 20m, Cook: 35m | Non-Vegetarian).
+- [Shahi Paneer Butter Masala](https://zaayka.in/recipe/paneer-butter-masala): Velvety, creamy, and mildly sweet tomato-cashew makhani gravy studded with pillowy soft fresh cottage cheese cubes, golden butter, and aromatic ground cardamom. (Restaurant Vegetarian Classic | Prep: 15m, Cook: 25m | Vegetarian).
+- [Fragrant Royal Vegetable Pulao](https://zaayka.in/recipe/veg-pulao): Aromatic long-grain basmati rice gently cooked with colorful garden vegetables, whole fragrant spices, sweet green peas, golden fried onions, and pure desi ghee. (Comfort & Family Feast | Prep: 15m, Cook: 20m | Vegetarian).
+- [Halwai-Style Crispy Punjabi Samosa](https://zaayka.in/recipe/crispy-samosa): Golden, shatteringly crisp pastry cones stuffed with a hearty, aromatic mixture of chunky spiced potatoes, sweet green peas, crushed coriander seeds, pomegranate seeds (anardana), and roasted cashews. (Chai & Festive Favorite | Prep: 25m, Cook: 35m | Vegetarian).
+- [Silver Leaf Kaju Katli (Cashew Diamond Fudge)](https://zaayka.in/recipe/kaju-katli): The royal quintessence of Diwali mithai. Melt-in-the-mouth diamond-cut cashew fudge made with premium powdered cashews, delicate sugar syrup, pure desi ghee, and pure edible silver vark. (Diwali Royal Mithai | Prep: 15m, Cook: 15m | Vegetarian).
+- [Ghee Roasted Danedar Besan Ladoo](https://zaayka.in/recipe/besan-ladoo): Aromatic, golden spherical sweets made by slow-roasting coarse gram flour in pure desi ghee until nutty and fragrant, laced with cardamom, crushed almonds, and traditional tagar sugar for an irresistible melt-in-mouth texture. (Diwali & Puja Special | Prep: 15m, Cook: 30m | Vegetarian).
+- [Royal Crispy Mawa Gujiya (Karanji)](https://zaayka.in/recipe/mawa-gujiya): Crispy, golden-fried half-moon pastry pockets stuffed with slow-roasted rich khoya (mawa), dry coconut, green cardamom, chopped nuts, and fragrant raisins. (Holi & Diwali Festive Sweets | Prep: 30m, Cook: 25m | Vegetarian).
+- [Traditional South Indian Curd Rice (Thayir Sadam)](https://zaayka.in/recipe/curd-rice): The ultimate South Indian comfort food. Soft mashed rice blended with creamy fresh yogurt, milk, and tempered with crunchy mustard seeds, curry leaves, ginger, green chilies, and roasted cashews. (South Indian Comfort Food | Prep: 10m, Cook: 15m | Vegetarian).
+- [Authentic Amritsari Pindi Chole & Bhature](https://zaayka.in/recipe/chole-bhature): Iconic dark and spicy Punjabi chickpeas slow-cooked with tea bags, whole spices, dry amchur, and roasted spices, paired with puffy golden balloon bhature. (Punjab Royal Street Feast | Prep: 20m, Cook: 40m | Vegetarian).
+- [Dhabewali Aloo Gobhi Matar](https://zaayka.in/recipe/aloo-gobhi-matar): Iconic North Indian comfort dish featuring tender spiced cauliflower florets, golden potatoes, and sweet green peas slow-simmered in an aromatic ginger, cumin, and tomato masala. (Homestyle Veg Classic | Prep: 15m, Cook: 25m | Vegetarian).
+- [Shahi Matar Paneer](https://zaayka.in/recipe/matar-paneer): A timeless North Indian favorite. Soft, melt-in-mouth cottage cheese cubes and sweet tender green peas gently cooked in an aromatic, velvety onion-tomato-cashew gravy. (Classic Veg Gravy | Prep: 15m, Cook: 25m | Vegetarian).
+- [Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)](https://zaayka.in/recipe/palak-paneer): Vibrant emerald-green spinach puree slow-simmered with aromatic burnt garlic, golden cumin, tender paneer cubes, and finished with a swirl of rich fresh cream. (Wholesome Greens | Prep: 15m, Cook: 20m | Vegetarian).
+- [Chatpati Bhindi Do Pyaza](https://zaayka.in/recipe/bhindi-do-pyaza): Crisp, non-slimy okra sautéed with double the onions—caramelized minced onions in the masala base and crunchy onion petals tossed at the end with amchur, cumin, and dry spices. (Homestyle Veg Delicacy | Prep: 15m, Cook: 20m | Vegetarian).
+- [Smoky Dhaba Baingan Bharta](https://zaayka.in/recipe/baingan-bharta): Large purple eggplants roasted over direct fire until charred and smoky, then mashed and slow-cooked in a rustic Punjabi tempering of mustard oil, sweet onions, juicy tomatoes, green peas, and fresh coriander. (Rustic Punjabi Classic | Prep: 15m, Cook: 25m | Vegetarian).
+- [Restaurant-Style Royal Mix Veg Sabzi](https://zaayka.in/recipe/mix-veg-sabzi): A colorful festival celebration of fresh vegetables—carrots, french beans, cauliflower, green peas, crunchy capsicum, and golden paneer cubes cooked in a rich, buttery onion-tomato makhani gravy. (Celebration Veg Feast | Prep: 20m, Cook: 25m | Vegetarian).
+
+## Indian Festival & Special Menus
+- [Diwali Special Recipes](https://zaayka.in/festivals): Traditional Indian sweets, mithai, and festive snacks.
+- [Eid Special Recipes](https://zaayka.in/festivals): Royal biryanis, sheer khurma, and celebratory feasts.
+- [Holi & Navratri Specials](https://zaayka.in/festivals): Festive drinks, chaats, and fasting-friendly dishes.
+
+## Official & Editorial Information
+- [About Zaayka](https://zaayka.in/about-us): Editorial standards, kitchen testing process, and mission.
+- [Editorial & Recipe Testing Policy](https://zaayka.in/editorial-policy): 4-stage kitchen verification workflow and nutritional standards.
+- [Contact & Support](https://zaayka.in/contact-us): Reach the Zaayka team at hello@zaayka.in.
+- [Privacy Policy](https://zaayka.in/privacy-policy): Data protection and user privacy standards.
+- [Terms & Conditions](https://zaayka.in/terms-and-conditions): Platform usage terms.
+- [Disclaimer & Food Safety](https://zaayka.in/disclaimer): Nutritional estimates and allergen guidance.
+- [XML Sitemap](https://zaayka.in/sitemap.xml): Complete machine-readable sitemap index.

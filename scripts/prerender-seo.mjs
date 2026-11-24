@@ -1730,4 +1730,19 @@ if (fs.existsSync(publicFavicon)) {
   console.log('✓ Synced favicon.ico to dist/favicon.ico');
 }
 
+// Generate & Sync llms.txt for AI Search Engines
+try {
+  const { generateLlmsTxt } = await import('./generate-llms.mjs');
+  if (typeof generateLlmsTxt === 'function') {
+    await generateLlmsTxt();
+  }
+} catch (e) {
+  const publicLlms = path.resolve(rootDir, 'public', 'llms.txt');
+  const distLlms = path.resolve(distDir, 'llms.txt');
+  if (fs.existsSync(publicLlms)) {
+    fs.copyFileSync(publicLlms, distLlms);
+    console.log('✓ Synced llms.txt to dist/llms.txt');
+  }
+}
+
 console.log('--- Zaayka Post-Build Pre-rendering Finished Successfully ---');
