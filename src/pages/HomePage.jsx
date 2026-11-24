@@ -12,6 +12,14 @@ import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
 import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJsonLd } from '../utils/schemaGenerator';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { 
+  formatTimeDisplay, 
+  formatDifficulty, 
+  formatServingsText, 
+  formatCookedToday, 
+  getLocalizedFestivalLabel 
+} from '../utils/localizationFormatters';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
@@ -22,6 +30,13 @@ const HERO_TICKERS = [
   { badge: "100% Tested", icon: "🔥", text: "120+ Authentic Indian Recipes with Live Timers" },
   { badge: "Smart Pantry", icon: "🥗", text: "What's In My Fridge: Instant Zero-Waste Cooking" },
   { badge: "Exact Cost", icon: "₹", text: "Live Dish Cost Calculator & Serving Auto-Scaler" }
+];
+
+const HERO_TICKERS_HI = [
+  { badge: "भारत का पहला", icon: "🇮🇳", text: "भारत का पहला स्मार्ट भारतीय रसोई और पैंट्री प्लेटफॉर्म" },
+  { badge: "100% परखी हुई", icon: "🔥", text: "120+ प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
+  { badge: "स्मार्ट पैंट्री", icon: "🥗", text: "फ्रिज में क्या है: बिना किसी बर्बादी के तुरंत कुकिंग" },
+  { badge: "सटीक लागत", icon: "₹", text: "लाइव राशन लागत कैलकुलेटर और सामग्री परिवर्तक" }
 ];
 
 // Curated Hero Touch-Swipe & Auto-Slide Carousel Recipes (India's Top 5 Trending Recipes)
@@ -1064,39 +1079,45 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 animate-fade-up">
             
             {/* Animated Live Ticker Badge: India's 1st AI Cooking Platform */}
-            <div 
-              onClick={() => setTickerIndex((prev) => (prev + 1) % HERO_TICKERS.length)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
-              title="Click to cycle features"
-            >
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
-                {HERO_TICKERS[tickerIndex].icon}
-              </span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
-                {HERO_TICKERS[tickerIndex].badge}
-              </span>
-              <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
-                {HERO_TICKERS[tickerIndex].text}
-              </span>
-              <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
-            </div>
+            {(() => {
+              const currentTickers = currentLang === 'hi' ? HERO_TICKERS_HI : HERO_TICKERS;
+              const activeTicker = currentTickers[tickerIndex] || currentTickers[0];
+              return (
+                <div 
+                  onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
+                  title="Click to cycle features"
+                >
+                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
+                    {activeTicker.icon}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
+                    {activeTicker.badge}
+                  </span>
+                  <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
+                    {activeTicker.text}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
+                </div>
+              );
+            })()}
 
             {/* Main Headline & Accent Sub-headline (Syncs dynamically with Trending Recipe) */}
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-tight">
-                Authentic Indian Recipes & Step-by-Step Cooking Guide
+                {t('heroHeadline', 'Authentic Indian Recipes & Step-by-Step Cooking Guide')}
               </h1>
               <p 
                 onClick={() => onSelectRecipe(HERO_SLIDER_RECIPES[heroSlideIndex])}
                 className="text-lg sm:text-2xl font-black bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706] bg-clip-text text-transparent tracking-tight animate-gradient-flow inline-block cursor-pointer hover:opacity-90 transition-opacity"
               >
-                {HERO_SLIDER_RECIPES[heroSlideIndex].title}
+                {getCleanRecipeTitle(HERO_SLIDER_RECIPES[heroSlideIndex], currentLang)}
               </p>
             </div>
 
             {/* Subtitle */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
-              100% kitchen-tested authentic recipes trending across Indian kitchens right now. Cook with ingredients you already have!
+              {t('heroSubtitle', '100% kitchen-tested authentic recipes trending across Indian kitchens right now. Cook with ingredients you already have!')}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
@@ -1108,7 +1129,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Search recipes, ingredients..."
+                    placeholder={t('searchPlaceholder', 'Search recipes, ingredients...')}
                     className="min-w-0 flex-1 px-2 sm:px-3 text-xs sm:text-sm bg-transparent text-[#1F2937] dark:text-neutral-100 placeholder-neutral-500 outline-none font-medium"
                   />
                 </div>
@@ -1118,8 +1139,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   type="submit"
                   className="group shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-bold shadow-warm hover:shadow-warm-lg flex items-center gap-1 sm:gap-1.5 transition-all duration-200 transform active:scale-95 hover-shine-sweep cursor-pointer whitespace-nowrap"
                 >
-                  <span className="sm:hidden">Search</span>
-                  <span className="hidden sm:inline">Search Recipes</span>
+                  <span className="sm:hidden">{t('searchBtn', 'Search')}</span>
+                  <span className="hidden sm:inline">{t('searchBtnText', 'Search Recipes')}</span>
                   <ArrowRight className="w-3.5 h-3.5 hidden sm:inline group-hover:translate-x-1.5 transition-transform duration-200" />
                 </button>
               </div>
@@ -1131,21 +1152,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">120+ Tested Recipes</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '120+ Tested Recipes')}</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">12+ Home Chefs</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statChefs', '12+ Home Chefs')}</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent col-span-2 sm:col-span-1 hover:-translate-y-0.5 transition-transform">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">1,200+ Home Cooks</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statCooks', '1,200+ Home Cooks')}</span>
               </div>
             </div>
 
@@ -1153,7 +1174,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 text-xs">
               <span className="text-neutral-600 dark:text-neutral-300 font-bold text-[11px] sm:text-xs flex items-center gap-1">
                 <Flame className="w-3 h-3 text-[#C2410C] fill-[#C2410C]" />
-                <span>Trending:</span>
+                <span>{t('trendingLabel', 'Trending:')}</span>
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {HERO_SLIDER_RECIPES.map((tRec, idx) => (
@@ -1167,7 +1188,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
                     }`}
                   >
-                    #{idx + 1} {tRec.shortTitle}
+                    #{idx + 1} {getCleanRecipeTitle(tRec, currentLang)}
                   </button>
                 ))}
               </div>
@@ -1177,7 +1198,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
-            <h2 className="sr-only">Trending Indian Recipes Today</h2>
+            <h2 className="sr-only">{currentLang === 'hi' ? 'आज के लोकप्रिय भारतीय व्यंजन' : 'Trending Indian Recipes Today'}</h2>
             
             {/* Bold Vertical Orange Accent Panel behind card with warm pulsing glow */}
             <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-90 hidden sm:block shadow-warm-lg pointer-events-none animate-pulse-glow" />
@@ -1227,7 +1248,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-20">
                       <span className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white shadow-lg border border-white/20 animate-pulse">
                         <Flame className="w-3.5 h-3.5 fill-white text-white animate-sparkle" />
-                        <span>{recipe.rank}</span>
+                        <span>{currentLang === 'hi' ? `#${index + 1} भारत में ट्रेंडिंग` : recipe.rank}</span>
                       </span>
                       <span className="text-[11px] font-black px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-amber-300 border border-amber-400/40 shadow-xs">
                         {recipe.rankNumber} / 05
@@ -1239,7 +1260,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       {/* Row 1: Viral Badge & Ratings */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500/80 text-white border border-orange-400/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
-                          {recipe.trendBadge}
+                          {currentLang === 'hi' ? (index === 0 ? '👑 देश का #1 वायरल व्यंजन' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : index === 3 ? '🍗 सर्वकालिक राष्ट्रीय पसंदीदा' : '🍨 शाही पर्व मिठाई') : recipe.trendBadge}
                         </span>
                         <div className="flex items-center gap-1 text-[11px] font-black text-amber-300 shrink-0">
                           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -1250,26 +1271,30 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                       {/* Row 2: Recipe Title */}
                       <h3 className="text-base sm:text-lg font-black leading-tight text-white group-hover:text-amber-200 transition-colors line-clamp-1 drop-shadow-md">
-                        {recipe.title}
+                        {getCleanRecipeTitle(recipe, currentLang)}
                       </h3>
 
                       {/* Row 3: Meta details */}
                       <div className="flex items-center justify-between text-[11px] text-neutral-300 pt-0.5">
                         <span className="flex items-center gap-1 font-medium">
                           <Clock className="w-3 h-3 text-[#F97316]" />
-                          <span>{recipe.cook_time_display}</span>
+                          <span>{formatTimeDisplay(recipe.cook_time_display, currentLang)}</span>
                         </span>
                         <span className="text-white/70">•</span>
-                        <span className="font-semibold text-amber-200/90">{recipe.cuisine_region}</span>
+                        <span className="font-semibold text-amber-200/90">
+                          {currentLang === 'hi' ? (recipe.cuisine_region === 'North Indian Classic' ? 'उत्तर भारतीय क्लासिक' : recipe.cuisine_region === 'Hyderabadi Awadhi' ? 'हैदराबादी अवधी' : recipe.cuisine_region === 'Mughlai Festive' ? 'मुगलाई पर्व दावत' : recipe.cuisine_region === 'Old Delhi Heritage' ? 'पुरानी दिल्ली हेरिटेज' : 'शाही पर्व मिठाई') : recipe.cuisine_region}
+                        </span>
                         <span className="text-white/70">•</span>
-                        <span className="text-emerald-300 font-bold">{recipe.cooked_today}</span>
+                        <span className="text-emerald-300 font-bold">
+                          {currentLang === 'hi' ? `${recipe.reviews}+ लोगों ने आज बनाया` : recipe.cooked_today}
+                        </span>
                       </div>
 
                       {/* Row 4: Cook Recipe CTA Button */}
                       <span
                         className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] group-hover:from-[#9A3412] group-hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm flex items-center justify-center gap-1.5 transition-all duration-200 hover-shine-sweep"
                       >
-                        <span>Cook This Trending Recipe</span>
+                        <span>{t('cookTrendingRecipe', 'Cook This Trending Recipe')}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-200" />
                       </span>
                     </div>
@@ -1350,7 +1375,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {/* Action Tools & Counter Pill */}
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="px-3 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#9A3412] dark:text-orange-300 text-xs font-bold border border-orange-200/60 dark:border-neutral-700 shadow-2xs">
-              Selected ({selectedFridgeVegetables.length} veggies)
+              {currentLang === 'hi' ? `चुनी गई (${selectedFridgeVegetables.length} सब्जियां)` : `Selected (${selectedFridgeVegetables.length} veggies)`}
             </span>
 
             {selectedFridgeVegetables.length > 0 && (
@@ -1361,7 +1386,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 title="Clear selected vegetables"
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>Clear All</span>
+                <span>{t('clearAll', 'Clear All')}</span>
               </button>
             )}
 
@@ -1370,7 +1395,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               onClick={scrollToFridgeResults}
               className="group px-5 py-2 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center justify-center gap-2 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
-              <span>Find Recipes ({matchedFridgeRecipes.length})</span>
+              <span>{currentLang === 'hi' ? `व्यंजन खोजें (${matchedFridgeRecipes.length})` : `Find Recipes (${matchedFridgeRecipes.length})`}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>
@@ -1395,9 +1420,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-base shrink-0">{veg.icon}</span>
                     <div className="truncate">
-                      <span className="block leading-tight truncate">{veg.name}</span>
+                      <span className="block leading-tight truncate">
+                        {currentLang === 'hi' ? veg.hindiName : veg.name}
+                      </span>
                       <span className="text-[10px] text-neutral-600 dark:text-neutral-300 font-medium block">
-                        {veg.hindiName}
+                        {currentLang === 'hi' ? veg.name : veg.hindiName}
                       </span>
                     </div>
                   </div>
@@ -1421,8 +1448,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             >
               <span>
                 {showAllFridgeVeggies 
-                  ? 'Show Fewer Vegetables' 
-                  : `Show All Vegetables (+${INDIAN_VEGETABLES.length - 10} more)`}
+                  ? (currentLang === 'hi' ? 'कम सब्जियां देखें' : 'Show Fewer Vegetables') 
+                  : (currentLang === 'hi' ? `सभी सब्जियां देखें (+${INDIAN_VEGETABLES.length - 10} और)` : `Show All Vegetables (+${INDIAN_VEGETABLES.length - 10} more)`)}
               </span>
               {showAllFridgeVeggies ? (
                 <ChevronUp className="w-4 h-4" />
@@ -1441,12 +1468,12 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div>
               <div className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
                 <Utensils className="w-4 h-4 text-[#C2410C]" />
-                <span>Matching Recipes ({matchedFridgeRecipes.length} Dishes Found)</span>
+                <span>{currentLang === 'hi' ? `उपलब्ध व्यंजन (${matchedFridgeRecipes.length} व्यंजन मिले)` : `Matching Recipes (${matchedFridgeRecipes.length} Dishes Found)`}</span>
               </div>
               <p className="text-xs text-neutral-600 dark:text-neutral-300">
                 {selectedFridgeVegetables.length > 0 
-                  ? 'Dishes scored and sorted by how many of your chosen ingredients they use.' 
-                  : 'Select any vegetables above to see instant matching dishes.'}
+                  ? (currentLang === 'hi' ? 'आपकी चुनी हुई सामग्री के आधार पर तैयार व्यंजन सूची।' : 'Dishes scored and sorted by how many of your chosen ingredients they use.') 
+                  : (currentLang === 'hi' ? 'तुरंत स्वादिष्ट व्यंजन देखने के लिए ऊपर से सब्जियां चुनें।' : 'Select any vegetables above to see instant matching dishes.')}
               </p>
             </div>
             
@@ -1455,12 +1482,12 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 href="/pantry/recipes-by-ingredients"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline"
               >
-                <span>Open Full Pantry Matcher</span>
+                <span>{currentLang === 'hi' ? 'संपूर्ण पैंट्री मैचर खोलें' : 'Open Full Pantry Matcher'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
               {matchedFridgeRecipes.length > 0 && (
                 <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-700 shrink-0">
-                  ✓ Ready to cook
+                  {currentLang === 'hi' ? '✓ पकाने के लिए तैयार' : '✓ Ready to cook'}
                 </span>
               )}
             </div>
@@ -1503,7 +1530,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
                               <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
                             </span>
-                            <span>Uses {item.matchCount} veggies</span>
+                            <span>{currentLang === 'hi' ? `${item.matchCount} सब्जियां शामिल` : `Uses ${item.matchCount} veggies`}</span>
                           </span>
 
                           <button
@@ -1527,7 +1554,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         {/* Bottom Cuisine Pill */}
                         <div className="absolute bottom-2 left-2.5">
                           <span className="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold">
-                            {r.cuisine_region || 'Indian Classic'}
+                            {currentLang === 'hi' ? 'पारंपरिक भारतीय' : (r.cuisine_region || 'Indian Classic')}
                           </span>
                         </div>
                       </div>
@@ -1535,7 +1562,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       {/* Content Body */}
                       <div className="p-4 space-y-2.5">
                         <h3 className="text-sm font-black text-[#1F2937] dark:text-white leading-snug line-clamp-1 group-hover:text-[#C2410C] transition-colors">
-                          {r.title}
+                          {getCleanRecipeTitle(r, currentLang)}
                         </h3>
 
                         {/* Matched Veggies Strip */}
@@ -1545,7 +1572,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                               key={v.id}
                               className="px-2 py-0.5 rounded-md bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[10px] font-bold border border-orange-200/50 hover:scale-105 transition-transform"
                             >
-                              {v.icon} {v.hindiName}
+                              {v.icon} {currentLang === 'hi' ? v.hindiName : v.name}
                             </span>
                           ))}
                         </div>
@@ -1554,15 +1581,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <div className="flex items-center gap-3 text-[11px] text-neutral-600 dark:text-neutral-300 pt-1 border-t border-[#F3E5D8]/60 dark:border-[#2E2E2E]">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3 text-[#C2410C]" />
-                            {(r.prep_time_mins || 15) + (r.cook_time_mins || 25)} mins
+                            {(r.prep_time_mins || 15) + (r.cook_time_mins || 25)} {currentLang === 'hi' ? 'मिनट' : 'mins'}
                           </span>
                           <span className="flex items-center gap-1">
                             <Users className="w-3 h-3 text-neutral-500" />
-                            {r.servings || 4} Servings
+                            {r.servings || 4} {currentLang === 'hi' ? 'लोगों के लिए' : 'Servings'}
                           </span>
                           <span className="flex items-center gap-1">
                             <ChefHat className="w-3 h-3 text-neutral-500" />
-                            {r.difficulty || 'Easy'}
+                            {formatDifficulty(r.difficulty || 'Easy', currentLang)}
                           </span>
                         </div>
                       </div>
@@ -1573,7 +1600,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       <span
                         className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] group-hover:from-[#9A3412] group-hover:to-[#7C2D12] text-white text-xs font-bold transition-all duration-200 shadow-warm flex items-center justify-center gap-1.5"
                       >
-                        <span>Cook This Recipe</span>
+                        <span>{currentLang === 'hi' ? 'यह व्यंजन बनाएं' : 'Cook This Recipe'}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
                       </span>
                     </div>
@@ -1589,7 +1616,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   onClick={() => setFridgeDisplayCount(prev => prev + 6)}
                   className="px-6 py-2.5 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
-                  <span>Show More Fridge Recipes ({matchedFridgeRecipes.length - fridgeDisplayCount} remaining)</span>
+                  <span>{currentLang === 'hi' ? `और फ्रिज रेसिपीज़ देखें (${matchedFridgeRecipes.length - fridgeDisplayCount} शेष)` : `Show More Fridge Recipes (${matchedFridgeRecipes.length - fridgeDisplayCount} remaining)`}</span>
                   <ChevronDown className="w-4 h-4" />
                 </button>
               </div>
@@ -1600,13 +1627,13 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <span className="text-3xl block">🥗</span>
               <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
                 {selectedFridgeVegetables.length === 0 
-                  ? 'No vegetables selected' 
-                  : 'No exact matches found for this combination'}
+                  ? (currentLang === 'hi' ? 'कोई सब्जी नहीं चुनी गई' : 'No vegetables selected')
+                  : (currentLang === 'hi' ? 'इस संयोजन के लिए कोई सटीक व्यंजन नहीं मिला' : 'No exact matches found for this combination')}
               </p>
               <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-sm mx-auto">
                 {selectedFridgeVegetables.length === 0 
-                  ? 'Tap 2 or 3 vegetables above (like Potato, Onion, or Tomato) to instantly see delicious recipes.' 
-                  : 'Try selecting standard Indian kitchen staples like Potato (Aloo), Tomato, or Paneer to see delicious recipe ideas.'}
+                  ? (currentLang === 'hi' ? 'ऊपर से 2-3 सब्जियां (जैसे आलू, प्याज, या टमाटर) चुनें और तुरंत व्यंजन देखें।' : 'Tap 2 or 3 vegetables above (like Potato, Onion, or Tomato) to instantly see delicious recipes.')
+                  : (currentLang === 'hi' ? 'स्वादिष्ट व्यंजनों के लिए आलू, टमाटर या पनीर जैसी मुख्य सब्जियां चुनें।' : 'Try selecting standard Indian kitchen staples like Potato (Aloo), Tomato, or Paneer to see delicious recipe ideas.')}
               </p>
             </div>
           )}
@@ -1624,13 +1651,13 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-2 shadow-2xs">
               <Calendar className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Authentic Festive & Occasion Dishes</span>
+              <span>{currentLang === 'hi' ? 'पारंपरिक पर्व और उत्सव के व्यंजन' : 'Authentic Festive & Occasion Dishes'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
-              Festival & Special Day Menu
+              {t('festivalCalendarTitle', 'Festival & Special Day Menu')}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-1 font-normal">
-              Select any Indian festival or special occasion in the top 3D header bar to jump straight to its authentic recipe.
+              {t('festivalCalendarSubtitle', 'Select any Indian festival or special occasion in the top 3D header bar to jump straight to its authentic recipe.')}
             </p>
           </div>
 
@@ -1639,7 +1666,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             onClick={() => onNavigate('/festivals')}
             className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 whitespace-nowrap transition cursor-pointer self-start sm:self-auto"
           >
-            <span>View Full 2025–2026 Festival Calendar</span>
+            <span>{t('viewFullCalendar', 'View Full 2025–2026 Festival Calendar')}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-200" />
           </button>
         </div>
@@ -1665,7 +1692,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 }`}
               >
                 <span>{cat.icon}</span>
-                <span>{cat.label}</span>
+                <span>{getLocalizedFestivalLabel(cat.id, cat.label, currentLang)}</span>
               </a>
             );
           })}
@@ -1678,9 +1705,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="flex items-center justify-between bg-white/70 dark:bg-[#1E1E1E]/70 px-4 py-2.5 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] text-xs shadow-2xs">
               <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-neutral-200">
                 <span className="text-base">{currentCat.icon}</span>
-                <span>{currentCat.label}</span>
+                <span>{getLocalizedFestivalLabel(currentCat.id, currentCat.label, currentLang)}</span>
                 <span className="text-neutral-600 dark:text-neutral-300 font-normal">
-                  ({displayedFestivalRecipes.length} Authentic Dishes)
+                  ({displayedFestivalRecipes.length} {currentLang === 'hi' ? 'प्रामाणिक व्यंजन' : 'Authentic Dishes'})
                 </span>
               </div>
               {activeCategory !== 'all' && (
@@ -1692,7 +1719,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   }}
                   className="text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline cursor-pointer"
                 >
-                  Show All Specials ↺
+                  {currentLang === 'hi' ? 'सभी खास व्यंजन देखें ↺' : 'Show All Specials ↺'}
                 </button>
               )}
             </div>
@@ -1730,7 +1757,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                   {/* Clean Badge Positioning: Top-Left Festival Tag Pill */}
                   <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 dark:bg-black/85 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 shadow-sm">
-                    {rec.categoryLabel}
+                    {getLocalizedFestivalLabel(rec.category, rec.categoryLabel, currentLang)}
                   </span>
 
                   {/* Clean Badge Positioning: Top-Right Favorite Heart Button */}
@@ -1758,18 +1785,18 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div>
                     {/* Dish Name */}
                     <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
-                      {rec.title}
+                      {getCleanRecipeTitle(rec, currentLang)}
                     </h3>
 
                     {/* Metadata Row: Prep Time, Difficulty, Rating */}
                     <div className="flex items-center gap-2 mt-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                       <span className="flex items-center gap-1 font-medium">
                         <Clock className="w-3 h-3 text-[#C2410C]" />
-                        <span>{rec.prepTime || '20 min'}</span>
+                        <span>{formatTimeDisplay(rec.prepTime || '20 min', currentLang)}</span>
                       </span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
-                        {rec.difficulty || 'Easy'}
+                        {formatDifficulty(rec.difficulty || 'Easy', currentLang)}
                       </span>
                       <span>•</span>
                       <span className="flex items-center gap-0.5 font-bold text-amber-500">
@@ -1779,7 +1806,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     </div>
 
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-2 leading-relaxed">
-                      {rec.description}
+                      {getCleanRecipeDescription(rec, currentLang)}
                     </p>
                   </div>
 
@@ -1788,7 +1815,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     <span
                       className="group/btn w-full py-2 px-3 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 group-hover:bg-[#C2410C] group-hover:text-white text-[#9A3412] dark:text-orange-300 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-2xs"
                     >
-                      <span>Cook This Recipe</span>
+                      <span>{currentLang === 'hi' ? 'यह व्यंजन बनाएं' : 'Cook This Recipe'}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform duration-200" />
                     </span>
                   </div>
@@ -1805,7 +1832,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               onClick={() => setFestivalDisplayCount(prev => prev + 8)}
               className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
             >
-              <span>Show More Festival Recipes ({displayedFestivalRecipes.length - festivalDisplayCount} remaining)</span>
+              <span>{currentLang === 'hi' ? `और त्योहार रेसिपीज़ देखें (${displayedFestivalRecipes.length - festivalDisplayCount} शेष)` : `Show More Festival Recipes (${displayedFestivalRecipes.length - festivalDisplayCount} remaining)`}</span>
               <ChevronDown className="w-4 h-4" />
             </button>
           </div>
@@ -1822,10 +1849,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight">
-              Festival Calendar • Family Favorites
+              {t('familyFavoritesTitle', 'Festival Calendar • Family Favorites')}
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 mt-0.5 font-normal">
-              Most loved by home cooks this week
+              {t('familyFavoritesSubtitle', 'Most loved by home cooks this week')}
             </p>
           </div>
 
@@ -1835,7 +1862,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             className="group text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <span className="relative">
-              View All
+              {t('viewAll', 'View All')}
               <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#C2410C] group-hover:w-full transition-all duration-200" />
             </span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -1881,7 +1908,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
-                      {card.title}
+                      {getCleanRecipeTitle(card, currentLang)}
                     </h3>
 
                     <div className="flex items-center gap-1.5 mt-1 text-xs">
@@ -1890,7 +1917,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         {card.rating || 4.8} ★
                       </span>
                       <span className="text-[11px] text-neutral-600 dark:text-neutral-300">
-                        ({card.reviews_count || 324} reviews)
+                        ({card.reviews_count || 324} {currentLang === 'hi' ? 'रेटिंग्स' : 'reviews'})
                       </span>
                     </div>
                   </div>
@@ -1898,15 +1925,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
-                      <span>{card.cook_time_display || '30 min'}</span>
+                      <span>{formatTimeDisplay(card.cook_time_display || '30 min', currentLang)}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
-                        {card.difficulty || 'Easy'}
+                        {formatDifficulty(card.difficulty || 'Easy', currentLang)}
                       </span>
                     </div>
 
                     <span className="text-[11px] font-bold text-[#C2410C] dark:text-orange-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                      <span>View</span>
+                      <span>{currentLang === 'hi' ? 'देखें' : 'View'}</span>
                       <ChevronRight className="w-3 h-3" />
                     </span>
                   </div>
@@ -1929,15 +1956,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>✓ 100% Kitchen-Tested & Verified</span>
+            <span>{t('trustBadgeVerified', '✓ 100% Kitchen-Tested & Verified')}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
-            Why 1,200+ Indian Families Trust Zaayka
+            {t('trustSectionTitle', 'Why 1,200+ Indian Families Trust Zaayka')}
           </h2>
 
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-            Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.
+            {t('trustSectionSubtitle', 'Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.')}
           </p>
         </div>
 
@@ -1950,10 +1977,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <ChefHat className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
-              Chef & Home-Cook Verified
+              {currentLang === 'hi' ? 'शेफ और गृहणियों द्वारा परखी हुई' : 'Chef & Home-Cook Verified'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              120+ authentic recipes tested in real Indian home kitchens for guaranteed taste.
+              {currentLang === 'hi' ? '120+ प्रामाणिक रेसिपीज़ असली भारतीय घरेलू रसोई में परखी गई ताकि हर बार मिले असली स्वाद।' : '120+ authentic recipes tested in real Indian home kitchens for guaranteed taste.'}
             </p>
           </div>
 
@@ -1963,10 +1990,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <Scale className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
-              Smart Serving Auto-Scaler
+              {currentLang === 'hi' ? 'स्मार्ट मात्रा परिवर्तक' : 'Smart Serving Auto-Scaler'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Cooking for 2 or 10? Ingredients automatically adjust with zero guesswork.
+              {currentLang === 'hi' ? '2 लोगों के लिए बनाएं या 10 के लिए? सामग्री की मात्रा बिना किसी अनुमान के तुरंत बदल जाती है।' : 'Cooking for 2 or 10? Ingredients automatically adjust with zero guesswork.'}
             </p>
           </div>
 
@@ -1976,10 +2003,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
-              Family Allergy & Diet Safe
+              {currentLang === 'hi' ? 'परिवार की एलर्जी और आहार सुरक्षा' : 'Family Allergy & Diet Safe'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Clear Vegetarian, Jain, Nut-Free, and Kid-Friendly tags for every family member.
+              {currentLang === 'hi' ? 'हर सदस्य के लिए स्पष्ट शाकाहारी, जैन, नट-फ्री और बच्चों के अनुकूल टैग्स।' : 'Clear Vegetarian, Jain, Nut-Free, and Kid-Friendly tags for every family member.'}
             </p>
           </div>
 
@@ -1989,10 +2016,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <Flame className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white">
-              Distraction-Free Cooking Mode
+              {currentLang === 'hi' ? 'विघ्न-मुक्त रसोई मोड' : 'Distraction-Free Cooking Mode'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Voice-guided steps, built-in timers, and 100% ad-free cooking screens.
+              {currentLang === 'hi' ? 'आवाज़ निर्देश, इनबिल्ट टाइमर और 100% विज्ञापन-मुक्त कुकिंग स्क्रीन।' : 'Voice-guided steps, built-in timers, and 100% ad-free cooking screens.'}
             </p>
           </div>
 
@@ -2003,15 +2030,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
             <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
               <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
-              <span>✓ 92% Families Say Easy Recipes</span>
+              <span>{currentLang === 'hi' ? '✓ 92% परिवारों ने कहा आसान रेसिपीज़' : '✓ 92% Families Say Easy Recipes'}</span>
             </div>
             <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
               <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
-              <span>✓ 85% Say Budget-Friendly</span>
+              <span>{currentLang === 'hi' ? '✓ 85% ने कहा बजट के अनुकूल' : '✓ 85% Say Budget-Friendly'}</span>
             </div>
             <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#9A3412] dark:text-orange-300">
               <Check className="w-4 h-4 text-[#9A3412] stroke-[3]" />
-              <span>✓ 88% Say Kids Loved It</span>
+              <span>{currentLang === 'hi' ? '✓ 88% बच्चों को बेहद पसंद आया' : '✓ 88% Say Kids Loved It'}</span>
             </div>
           </div>
         </div>
@@ -2019,7 +2046,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {/* Verified Family Reviews (3-Card Row) */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-300 text-center">
-            What Home Cooks Are Saying
+            {currentLang === 'hi' ? 'घरेलू रसोइयों की राय' : 'What Home Cooks Are Saying'}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -2033,17 +2060,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   ))}
                 </div>
                 <p className="text-xs text-neutral-700 dark:text-neutral-300 italic leading-relaxed">
-                  "The measurements for Hyderabadi Dum Biryani are so accurate! My in-laws loved the aroma and flavor. Zaayka has become my daily kitchen guide."
+                  "{currentLang === 'hi' ? 'हैदराबादी दम बिरयानी की माप इतनी सटीक है कि ससुराल वालों को खुशबू और स्वाद बेहद पसंद आया। ज़ायका अब मेरी रोज़ की रसोई साथी है।' : 'The measurements for Hyderabadi Dum Biryani are so accurate! My in-laws loved the aroma and flavor. Zaayka has become my daily kitchen guide.'}"
                 </p>
               </div>
 
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Priya S.</span>
-                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Lucknow</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">{currentLang === 'hi' ? 'लखनऊ' : 'Lucknow'}</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
-                  ✓ Verified Home Cook
+                  {currentLang === 'hi' ? '✓ सत्यापित घरेलू रसोइया' : '✓ Verified Home Cook'}
                 </span>
               </div>
             </div>
@@ -2057,17 +2084,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   ))}
                 </div>
                 <p className="text-xs text-neutral-700 dark:text-neutral-300 italic leading-relaxed">
-                  "Cooking Mode is a lifesaver. Being able to see only the current step with a countdown timer meant I didn't burn the tadka for the first time!"
+                  "{currentLang === 'hi' ? 'रसोई मोड कमाल का फीचर है। केवल चालू चरण और उल्टी गिनती टाइमर दिखने से पहली बार मेरा तड़का नहीं जला!' : 'Cooking Mode is a lifesaver. Being able to see only the current step with a countdown timer meant I didn\'t burn the tadka for the first time!'}"
                 </p>
               </div>
 
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Rahul M.</span>
-                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Pune</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">{currentLang === 'hi' ? 'पुणे' : 'Pune'}</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
-                  ✓ Verified Home Cook
+                  {currentLang === 'hi' ? '✓ सत्यापित घरेलू रसोइया' : '✓ Verified Home Cook'}
                 </span>
               </div>
             </div>
@@ -2081,17 +2108,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   ))}
                 </div>
                 <p className="text-xs text-neutral-700 dark:text-neutral-300 italic leading-relaxed">
-                  "Finding authentic Jain recipes with exact spice balance used to be so tough. The 'What's in My Fridge' feature helps me decide dinner in 30 seconds."
+                  "{currentLang === 'hi' ? 'सटीक मसालों के साथ असली जैन रेसिपीज़ ढूंढना बहुत मुश्किल होता था। फ्रिज फीचर से 30 सेकंड में डिनर तय हो जाता है।' : 'Finding authentic Jain recipes with exact spice balance used to be so tough. The \'What\'s in My Fridge\' feature helps me decide dinner in 30 seconds.'}"
                 </p>
               </div>
 
               <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-[#1F2937] dark:text-white block">Anjali K.</span>
-                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">Jaipur</span>
+                  <span className="text-[10px] text-neutral-600 dark:text-neutral-400">{currentLang === 'hi' ? 'जयपुर' : 'Jaipur'}</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
-                  ✓ Verified Home Cook
+                  {currentLang === 'hi' ? '✓ सत्यापित घरेलू रसोइया' : '✓ Verified Home Cook'}
                 </span>
               </div>
             </div>
@@ -2104,19 +2131,19 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs font-semibold text-neutral-600 dark:text-neutral-300">
             <div className="flex items-center justify-center gap-1.5">
               <Camera className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Real Kitchen Photos</span>
+              <span>{currentLang === 'hi' ? 'असली रसोई फोटो' : 'Real Kitchen Photos'}</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
               <Scale className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Exact Indian Measurements</span>
+              <span>{currentLang === 'hi' ? 'सटीक भारतीय माप' : 'Exact Indian Measurements'}</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
               <FileText className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Free Printable PDF Cards</span>
+              <span>{currentLang === 'hi' ? 'मुफ्त प्रिंटेबल पीडीएफ' : 'Free Printable PDF Cards'}</span>
             </div>
             <div className="flex items-center justify-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Privacy-First Platform</span>
+              <span>{currentLang === 'hi' ? 'गोपनीयता-प्रथम मंच' : 'Privacy-First Platform'}</span>
             </div>
           </div>
         </div>

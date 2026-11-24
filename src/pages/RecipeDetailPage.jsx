@@ -16,6 +16,14 @@ import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGene
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
 import OptimizedImage from '../components/OptimizedImage';
+import { 
+  formatUnit, 
+  formatFlame, 
+  formatCategory, 
+  formatTimeDisplay, 
+  formatCostPerServing, 
+  cleanIngredientName 
+} from '../utils/localizationFormatters';
 
 // Code-split heavy interactive modal & review components for fast INP and high speed score
 const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
@@ -363,7 +371,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                     : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200'
                 }`}>
                   <span className={`w-2 h-2 rounded-full ${recipe.dietary_type === 'veg' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  {recipe.dietary_type === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+                  {recipe.dietary_type === 'veg' ? t('vegetarian', 'Vegetarian') : t('nonVegetarian', 'Non-Vegetarian')}
                 </span>
 
                 {(recipe.dietary_tags || []).slice(0, 2).map((tag, idx) => (
@@ -387,7 +395,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   {recipe.rating || 4.9}
                 </span>
                 <span className="text-xs text-neutral-400">
-                  • {recipe.reviews_count || 324} Community Ratings
+                  • {recipe.reviews_count || 324} {t('communityRatings', 'Community Ratings')}
                 </span>
               </div>
 
@@ -399,7 +407,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               {/* Festival & Region Tags */}
               {recipe.festival_tags?.length > 0 && (
                 <div className="flex items-center gap-1.5 flex-wrap pt-1 text-[11px]">
-                  <span className="font-bold text-neutral-400 uppercase text-[10px]">Auspicious on:</span>
+                  <span className="font-bold text-neutral-400 uppercase text-[10px]">{t('auspiciousOn', 'Auspicious on:')}</span>
                   {recipe.festival_tags.map(tag => (
                     <span key={tag} className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200/50">
                       ✨ {tag}
@@ -555,24 +563,32 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white">
-                From Our Kitchen: Why This Recipe Works
+                {t('whyThisWorksTitle', 'From Our Kitchen: Why This Recipe Works')}
               </h2>
               <p className="text-xs text-neutral-500">
-                Traditional home-kitchen testing, aroma cues & culinary technique
+                {t('whyThisWorksSubtitle', 'Traditional home-kitchen testing, aroma cues & culinary technique')}
               </p>
             </div>
           </div>
           <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-bold border border-orange-200/50">
-            Zaayka Kitchen Verified
+            {t('zaaykaVerified', 'Zaayka Kitchen Verified')}
           </span>
         </div>
 
         <div className="text-[15px] sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed space-y-3.5">
           <p>
-            The magic of authentic <strong className="text-neutral-900 dark:text-white">{recipe.title.split('(')[0].trim()}</strong> lives in the delicate sequence of aromas that unfold across your kitchen. In traditional Indian home cooking, flavor isn't merely an assembly of spices—it is about honoring the transformative stages: the crackle of whole spices in warm golden ghee, the sweet caramel notes of slow-cooked onions, and the patience of <em>bhunai</em>.
+            {recipe.why_this_recipe_works?.lead || (
+              currentLang === 'hi' 
+                ? `असली ${recipe.title} का जादू उन सुगंधित चरणों में छुपा है जो आपकी रसोई को महका देते हैं।`
+                : `The magic of authentic ${recipe.title.split('(')[0].trim()} lives in the delicate sequence of aromas that unfold across your kitchen.`
+            )}
           </p>
           <p>
-            During our kitchen trials across home gas ranges and modern induction cooktops, we fine-tuned this formula to eliminate guesswork. When you slow-roast the aromatics on medium-low flame, you will observe the precise moment when the pungent raw edge disappears, and tiny droplets of fragrant spiced ghee glisten and separate along the rim of the pot. That visual and aromatic cue is your guarantee that the gravy has achieved full harmony.
+            {recipe.why_this_recipe_works?.paragraph2 || (
+              currentLang === 'hi'
+                ? 'हमारे रसोई परीक्षणों में गैस चूल्हे और इंडक्शन दोनों पर इस विधि को सटीक बनाया गया है ताकि हर बार एकदम सही स्वाद मिले।'
+                : 'During our kitchen trials across home gas ranges and modern induction cooktops, we fine-tuned this formula to eliminate guesswork.'
+            )}
           </p>
         </div>
 
@@ -580,36 +596,20 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="pt-2 border-t border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#F97316] flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4" />
-            <span>3 Critical Kitchen Mistakes to Avoid</span>
+            <span>{t('kitchenMistakesTitle', '3 Critical Kitchen Mistakes to Avoid')}</span>
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
-              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
-                1. Never Rush the Bhunai
-              </span>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Resist the temptation to crank the flame to high to speed up onion browning. High heat scorches delicate ground spices, turning the sauce acrid. Keep it at a steady medium-low flame until fragrant oil beads appear.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
-              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
-                2. Watch Dairy Temperature
-              </span>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Pouring cold yogurt, cream, or milk straight from the refrigerator will curdle in a hot pan. Whisk dairy at room temperature, lower the flame, and fold in gradually.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
-              <span className="text-xs font-bold text-neutral-900 dark:text-white block">
-                3. The Essential Resting Phase
-              </span>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Resist lifting the lid or serving the second heat turns off. Giving the dish 8–10 minutes to rest allows proteins to tenderize and rich spice oils to settle smoothly.
-              </p>
-            </div>
+            {(recipe.kitchen_mistakes || []).map((mistake, mIdx) => (
+              <div key={mIdx} className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5">
+                <span className="text-xs font-bold text-neutral-900 dark:text-white block">
+                  {mistake.title}
+                </span>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {mistake.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -667,7 +667,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
             <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong>💡 Substitution Tip:</strong> {recipe.substitution_tip}
+              <strong>💡 {t('substitutionTip', 'Substitution Tip')}:</strong> {recipe.substitution_tip}
             </div>
           </div>
         )}
@@ -697,10 +697,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                     <Circle className="w-4 h-4 text-neutral-400 shrink-0" />
                   )}
                   <div>
-                    <span className="text-xs sm:text-sm font-semibold block leading-tight">{ing.name}</span>
+                    <span className="text-xs sm:text-sm font-semibold block leading-tight">
+                      {cleanIngredientName(ing.name, currentLang)}
+                    </span>
                     {ing.category && (
                       <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">
-                        {ing.category}
+                        {formatCategory(ing.category, currentLang)}
                       </span>
                     )}
                   </div>
@@ -708,7 +710,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
                 <div className="flex items-center gap-2 shrink-0 pl-2">
                   <span className="text-xs sm:text-sm font-black text-[#F97316] font-mono">
-                    {formattedQty} {ing.unit || ''}
+                    {formattedQty} {formatUnit(ing.unit || '', currentLang)}
                   </span>
                   <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 bg-white dark:bg-neutral-800 px-2 py-0.5 rounded-full border border-neutral-200/80 dark:border-neutral-700 shadow-2xs">
                     ~₹{estCost}
@@ -735,7 +737,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 ₹{recipeCost.totalCost}
               </span>
               <span className="text-xs sm:text-sm font-bold text-neutral-700 dark:text-neutral-300">
-                (~₹{recipeCost.costPerPerson} / {t('person', 'person')} {t('perServing', 'for')} {servings} {servings === 1 ? t('person', 'person') : t('people', 'people')})
+                {formatCostPerServing(recipeCost.costPerPerson, servings, currentLang)}
               </span>
             </div>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic">
@@ -848,13 +850,13 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   <div className="flex items-center gap-2 ml-11 sm:ml-0">
                     {step.time_display && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700">
-                        ⏱️ {step.time_display}
+                        ⏱️ {formatTimeDisplay(step.time_display, currentLang)}
                       </span>
                     )}
 
                     {step.heat_level && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700">
-                        🔥 {step.heat_level}
+                        🔥 {formatFlame(step.heat_level, currentLang)}
                       </span>
                     )}
                   </div>
@@ -927,16 +929,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white tracking-tight">
-                  About This Recipe — Complete Kitchen Guide
+                  {t('kitchenGuideTitle', 'About This Recipe — Complete Kitchen Guide')}
                 </h2>
                 <p className="text-xs text-neutral-500">
-                  100% Original, In-Depth Home-Cook Insights & Traditions
+                  {t('kitchenGuideSubtitle', '100% Original, In-Depth Home-Cook Insights & Traditions')}
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-bold border border-orange-200/50 self-start sm:self-center">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>500+ Words Verified Guide</span>
+              <span>{t('verifiedGuideBadge', '500+ Words Verified Guide')}</span>
             </span>
           </div>
 
@@ -947,7 +949,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <div className="space-y-2">
                   <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
                     <span className="text-base">🍛</span>
-                    <span>From Our Kitchen — Personal Story</span>
+                    <span>{t('guideStoryTitle', 'From Our Kitchen — Personal Story')}</span>
                   </h3>
                   <p>{recipe.detailedArticle.story}</p>
                 </div>
@@ -958,7 +960,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <div className="space-y-2">
                   <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
                     <span className="text-base">🌿</span>
-                    <span>What Makes This Version Authentic</span>
+                    <span>{t('guideAuthenticityTitle', 'What Makes This Version Authentic')}</span>
                   </h3>
                   <p>{recipe.detailedArticle.authenticity}</p>
                 </div>
@@ -969,7 +971,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <div className="p-4 sm:p-5 rounded-2xl bg-[#FDF8F2] dark:bg-[#18120e] border border-orange-200/60 dark:border-neutral-800 space-y-2">
                   <h3 className="text-sm sm:text-base font-black text-[#C2410C] dark:text-orange-300 flex items-center gap-2">
                     <span className="text-base">🛒</span>
-                    <span>Smart Ingredient Selection & Swaps</span>
+                    <span>{t('guideIngredientsTitle', 'Smart Ingredient Selection & Swaps')}</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {recipe.detailedArticle.ingredientsGuide}
@@ -982,7 +984,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <div className="space-y-2">
                   <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
                     <span className="text-base">🔥</span>
-                    <span>Secrets to Getting the Taste & Texture Right</span>
+                    <span>{t('guideTechniqueTitle', 'Secrets to Getting the Taste & Texture Right')}</span>
                   </h3>
                   <p>{recipe.detailedArticle.techniqueSecrets}</p>
                 </div>
@@ -993,7 +995,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-2">
                   <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
                     <span className="text-base">🍽️</span>
-                    <span>Best Ways to Serve, Pair & Store</span>
+                    <span>{t('guideServingTitle', 'Best Ways to Serve, Pair & Store')}</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                     {recipe.detailedArticle.servingAndStorage}
@@ -1010,8 +1012,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
           {/* Bottom Trust Line */}
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
-            <span>100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓ AdSense Certified</span>
+            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team')}</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('adsenseCertified', '✓ AdSense Certified')}</span>
           </div>
         </article>
       )}
@@ -1066,10 +1068,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
           <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#F97316]" />
-            <span>Frequently Asked Questions ({recipe.title.split('(')[0].trim()})</span>
+            <span>{t('faqTitle', 'Frequently Asked Questions')} ({recipe.title.split('(')[0].trim()})</span>
           </h2>
           <span className="text-[11px] font-bold text-[#F97316] bg-[#FCEEE3] dark:bg-[#2A2A2A] px-2.5 py-1 rounded-full">
-            Kitchen FAQ
+            {t('kitchenFaqBadge', 'Kitchen FAQ')}
           </span>
         </div>
 
@@ -1113,10 +1115,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             <Share2 className="w-5 h-5 text-[#F97316]" />
             <div>
               <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-                Share & Embed This Recipe
+                {t('shareEmbedTitle', 'Share & Embed This Recipe')}
               </h2>
               <p className="text-[11px] text-neutral-500">
-                Share with friends, family, or embed recipe credit on your food blog
+                {t('shareEmbedSubtitle', 'Share with friends, family, or embed recipe credit on your food blog')}
               </p>
             </div>
           </div>
@@ -1176,7 +1178,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             title="Copy Recipe URL"
           >
             <Copy className="w-3.5 h-3.5" />
-            <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
+            <span>{copiedLink ? t('copied', 'Copied!') : t('copyLink', 'Copy Link')}</span>
           </button>
 
           {/* Embed Snippet Toggle Button */}
@@ -1186,7 +1188,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             title="Embed Credit snippet for bloggers"
           >
             <Code className="w-3.5 h-3.5" />
-            <span>{showEmbedModal ? 'Hide Embed Code' : 'Embed Recipe (HTML)'}</span>
+            <span>{showEmbedModal ? t('hideEmbedCode', 'Hide Embed Code') : t('embedRecipe', 'Embed Recipe (HTML)')}</span>
           </button>
         </div>
 
@@ -1194,13 +1196,13 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         {showEmbedModal && (
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 space-y-2">
             <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
-              <span className="font-semibold">HTML Citation / Backlink Credit for Food Bloggers:</span>
+              <span className="font-semibold">{t('embedNotice', 'HTML Citation / Backlink Credit for Food Bloggers:')}</span>
               <button
                 onClick={handleCopyEmbed}
                 className="text-xs font-bold text-[#F97316] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>{copiedEmbed ? '✓ Copied to Clipboard!' : 'Copy Snippet'}</span>
+                <span>{copiedEmbed ? t('copiedSnippet', '✓ Copied to Clipboard!') : t('copySnippet', 'Copy Snippet')}</span>
               </button>
             </div>
             <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-mono text-[11px] text-neutral-800 dark:text-neutral-300 break-all select-all">
@@ -1227,14 +1229,14 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="flex-1 text-center sm:text-left space-y-1.5">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-              Tested & Written by Zaayka Kitchen Team
+              {t('testedByTeam', 'Tested & Written by Zaayka Kitchen Team')}
             </h2>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/50">
-              Published by Shahroz Khan (Kakrala, Budaun)
+              {t('publishedBy', 'Published by Shahroz Khan (Kakrala, Budaun)')}
             </span>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.
+            {t('authorTrustBio', 'Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.')}
           </p>
           <div className="pt-1">
             <button
@@ -1245,7 +1247,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               }}
               className="text-xs font-bold text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>Learn about our Editorial Policy & Kitchen Testing Standards</span>
+              <span>{t('editorialPolicyLink', 'Learn about our Editorial Policy & Kitchen Testing Standards')}</span>
               <span>→</span>
             </button>
           </div>
@@ -1260,7 +1262,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           <div className="flex items-center justify-between">
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[#F97316]" />
-              <span>Related Recipes You'll Love</span>
+              <span>{t('relatedRecipesTitle', "Related Recipes You'll Love")}</span>
             </h2>
             <button 
               onClick={() => {
@@ -1269,7 +1271,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               }}
               className="text-xs font-bold text-[#F97316] hover:underline"
             >
-              View All Recipes →
+              {t('viewAllRecipes', 'View All Recipes →')}
             </button>
           </div>
 
@@ -1302,8 +1304,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   </p>
                 </div>
                 <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
-                  <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} mins</span>
-                  <span className="text-[#F97316] font-bold">Cook Now →</span>
+                  <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} {t('mins', 'mins')}</span>
+                  <span className="text-[#F97316] font-bold">{t('cookNow', 'Cook Now →')}</span>
                 </div>
               </div>
             ))}
@@ -1330,7 +1332,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline min-h-[48px] px-4"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Recipes & Collections</span>
+          <span>{t('backToRecipes', 'Back to Recipes & Collections')}</span>
         </button>
       </div>
 
@@ -1360,9 +1362,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="flex flex-col min-w-0 pr-2">
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
             <Clock className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
-            <span>{(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 25)} mins</span>
+            <span>{(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 25)} {t('mins', 'mins')}</span>
             <span>•</span>
-            <span>{servings} {servings === 1 ? 'person' : 'people'}</span>
+            <span>{servings} {servings === 1 ? t('person', 'person') : t('people', 'people')}</span>
           </div>
           <span className="text-sm font-extrabold text-[#1F2937] dark:text-white truncate">
             {recipe.title}
@@ -1381,7 +1383,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           }}
           className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
         >
-          <span>👨‍🍳 Start Cooking</span>
+          <span>👨‍🍳 {t('startCooking', 'Start Cooking')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </aside>

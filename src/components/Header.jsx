@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ZaaykaEmblem } from './ZaaykaLogo';
+import { getLocalizedFestivalLabel } from '../utils/localizationFormatters';
 
 const LanguageSelectorModal = lazy(() => import('./LanguageSelectorModal'));
 
@@ -39,7 +40,7 @@ export default function Header({
 }) {
   const { user } = useAuth();
   const { savedRecipeIds } = useRecipes();
-  const { languageObj, t } = useLanguage();
+  const { languageObj, currentLang, t } = useLanguage();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -221,7 +222,7 @@ export default function Header({
             <div className="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none scrollbar-hide py-1 flex-nowrap">
               <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-orange-400 shrink-0 mr-1 select-none">
                 <Sparkles className="w-3.5 h-3.5 animate-sparkle text-orange-500" />
-                <span>Specials:</span>
+                <span>{currentLang === 'hi' ? 'विशेष व्यंजन:' : 'Specials:'}</span>
               </span>
               {FESTIVAL_MENU_ITEMS.map((item) => {
                 const isActive = activeFestival === item.id;
@@ -240,7 +241,7 @@ export default function Header({
                     }`}
                   >
                     <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
-                    <span>{item.label}</span>
+                    <span>{getLocalizedFestivalLabel(item.id, item.label, currentLang)}</span>
                   </a>
                 );
               })}
@@ -298,7 +299,7 @@ export default function Header({
                       </span>
                     )}
                   </div>
-                  <span>Favorites</span>
+                  <span>{t('navFamily', 'Favorites')}</span>
                 </button>
 
                 {/* Dark Mode Toggle Pill */}
@@ -310,12 +311,12 @@ export default function Header({
                   {darkMode ? (
                     <>
                       <Sun className="w-4 h-4 text-amber-500 fill-amber-500" />
-                      <span>Light Mode</span>
+                      <span>{currentLang === 'hi' ? 'लाइट मोड' : 'Light Mode'}</span>
                     </>
                   ) : (
                     <>
                       <Moon className="w-4 h-4 text-[#C2410C]" />
-                      <span>Dark Mode</span>
+                      <span>{currentLang === 'hi' ? 'डार्क मोड' : 'Dark Mode'}</span>
                     </>
                   )}
                 </button>
@@ -332,7 +333,7 @@ export default function Header({
               >
                 <div className="flex items-center gap-2.5">
                   <Globe className="w-4 h-4 text-[#C2410C]" />
-                  <span>Language / भाषा</span>
+                  <span>{currentLang === 'hi' ? 'भाषा बदलें' : 'Language'}</span>
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 text-zaayka-700 dark:text-zaayka-400 font-extrabold text-[11px] shadow-xs flex items-center gap-1.5">
                   <span>{languageObj.flag}</span>
