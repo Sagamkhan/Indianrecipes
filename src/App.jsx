@@ -6,16 +6,18 @@ import { AdminProvider } from './context/AdminContext';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
-import SearchModal from './components/SearchModal';
-import GlobalTranslator from './components/GlobalTranslator';
-import CookieConsent from './components/CookieConsent';
-import PWAInstallPrompt from './components/PWAInstallPrompt';
 import MobileBottomNav from './components/MobileBottomNav';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from './utils/routes';
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { ShoppingBag } from 'lucide-react';
+
+// Code-split modals and non-critical dialogs to eliminate unused initial JS
+const SearchModal = lazy(() => import('./components/SearchModal'));
+const GlobalTranslator = lazy(() => import('./components/GlobalTranslator'));
+const CookieConsent = lazy(() => import('./components/CookieConsent'));
+const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 
 // HomePage remains statically imported for instant first paint
 import HomePage from './pages/HomePage';
@@ -453,7 +455,9 @@ function AppContent() {
       {isAdminRoute && <SEOHead title="Zaayka Control Portal" noindex={true} />}
       
       {/* 100% Guaranteed Global DOM Auto-Translator (Powered by Gemini API) */}
-      <GlobalTranslator />
+      <Suspense fallback={null}>
+        <GlobalTranslator />
+      </Suspense>
 
       {/* Top Navigation Bar */}
       {!isAdminRoute && (
@@ -480,10 +484,18 @@ function AppContent() {
       </main>
 
       {/* Cookie Consent Banner */}
-      {!isAdminRoute && <CookieConsent />}
+      {!isAdminRoute && (
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
+      )}
 
       {/* 1-Tap Android & iOS PWA App Install Prompt */}
-      {!isAdminRoute && <PWAInstallPrompt />}
+      {!isAdminRoute && (
+        <Suspense fallback={null}>
+          <PWAInstallPrompt />
+        </Suspense>
+      )}
 
       {/* Professional Google AdSense-Ready Footer */}
       {!isAdminRoute && (
@@ -502,11 +514,15 @@ function AppContent() {
       )}
 
       {/* Search Modal */}
-      <SearchModal
-        isOpen={searchModalOpen}
-        onClose={() => setSearchModalOpen(false)}
-        onSelectRecipe={handleSelectRecipe}
-      />
+      {searchModalOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen={searchModalOpen}
+            onClose={() => setSearchModalOpen(false)}
+            onSelectRecipe={handleSelectRecipe}
+          />
+        </Suspense>
+      )}
 
       {/* Fullscreen Cooking Mode */}
       {activeCookingRecipe && (

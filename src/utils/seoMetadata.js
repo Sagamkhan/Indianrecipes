@@ -8,7 +8,7 @@
  */
 
 const BASE_URL = 'https://zaayka.in';
-export const DEFAULT_OG_IMAGE = `${BASE_URL}/zaayka-logo.png`;
+export const DEFAULT_OG_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**
  * Truncate text cleanly at word boundaries if exceeding maxChars

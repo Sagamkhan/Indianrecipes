@@ -193,7 +193,7 @@ export default function SEOHead({
         '@type': 'Organization',
         name: 'Zaayka',
         url: SITE_URL,
-        logo: `${SITE_URL}/zaayka-logo.png`,
+        logo: `${SITE_URL}/zaayka-logo.webp`,
         email: 'help@zaayka.in',
         founder: {
           '@type': 'Person',

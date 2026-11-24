@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   Flame, Search, Heart, Moon, Sun, Menu, X, 
   Utensils, Calendar, Refrigerator, BookOpen, Clock, Globe, Sparkles, Smartphone
@@ -6,8 +6,9 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
-import LanguageSelectorModal from './LanguageSelectorModal';
 import { ZaaykaEmblem } from './ZaaykaLogo';
+
+const LanguageSelectorModal = lazy(() => import('./LanguageSelectorModal'));
 
 export const NAV_KEYS = [
   { id: 'home', key: 'navHome', defaultLabel: 'Home', path: '/', icon: Utensils },
@@ -396,10 +397,14 @@ export default function Header({
       )}
 
       {/* Language Selector Modal */}
-      <LanguageSelectorModal 
-        isOpen={languageModalOpen} 
-        onClose={() => setLanguageModalOpen(false)} 
-      />
+      {languageModalOpen && (
+        <Suspense fallback={null}>
+          <LanguageSelectorModal 
+            isOpen={languageModalOpen} 
+            onClose={() => setLanguageModalOpen(false)} 
+          />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -9,7 +9,7 @@
  */
 
 const BASE_URL = 'https://zaayka.in';
-const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.png`;
+const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**
  * Generate 3 Google-recommended aspect ratios (16x9, 4x3, 1x1) for dish photography
@@ -224,7 +224,7 @@ export function generateOrganizationJsonLd() {
     '@type': 'Organization',
     name: 'Zaayka',
     url: `${BASE_URL}/`,
-    logo: `${BASE_URL}/zaayka-logo.png`,
+    logo: `${BASE_URL}/zaayka-logo.webp`,
     sameAs: [
       'https://www.instagram.com/zaayka.in',
       'https://www.facebook.com/zaayka.in'
@@ -241,3 +241,26 @@ export function generateOrganizationJsonLd() {
     }
   };
 }
+
+/**
+ * 6. ItemList JSON-LD Generator for Homepage Trending Recipes
+ */
+export function generateItemListJsonLd(recipes = []) {
+  if (!Array.isArray(recipes) || recipes.length === 0) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Trending Indian Recipes Today',
+    description: 'Top trending kitchen-tested Indian recipes on Zaayka.',
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: recipes.length,
+    itemListElement: recipes.map((recipe, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: recipe.title,
+      url: `${BASE_URL}/recipe/${recipe.slug}`
+    }))
+  };
+}
+

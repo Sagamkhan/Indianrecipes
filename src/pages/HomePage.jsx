@@ -11,7 +11,7 @@ import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVeget
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
-import { generateWebSiteJsonLd, generateOrganizationJsonLd } from '../utils/schemaGenerator';
+import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJsonLd } from '../utils/schemaGenerator';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
@@ -45,7 +45,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '👑 National #1 Viral Dish',
     subtitle: 'Slow Cooked Royal Spices',
     accentBadge: 'Dum Handi Special',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1000&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=750&auto=format&fit=crop&q=72',
     description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and royal whole spices.'
   },
   {
@@ -67,7 +67,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '🧈 Most Loved Veg Gravy',
     subtitle: 'Rich Cashew Makhani Gravy',
     accentBadge: 'Vegetarian Favorite',
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1000&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=70',
     description: 'Velvety smooth tomato-cashew makhani gravy with tender cottage cheese cubes, finished with fragrant kasuri methi and fresh cream.'
   },
   {
@@ -89,7 +89,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '✨ Royal Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
     accentBadge: 'Royal Heritage',
-    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1000&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=70',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.'
   },
   {
@@ -111,7 +111,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '🍗 All-Time National Favorite',
     subtitle: 'Silky Velvet Makhani',
     accentBadge: 'Chef Signature',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1000&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=70',
     description: 'Charred tandoori chicken tikka pieces in a silky, mildly sweet buttery tomato gravy infused with fenugreek.'
   },
   {
@@ -133,7 +133,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '✨ Royal Festive Sweet',
     subtitle: 'Whole Milk & Roasted Nuts',
     accentBadge: 'Festive Delight',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1000&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=70',
     description: 'Traditional rich festive dessert made with whole milk, fine roasted vermicelli, soaked dry dates, and ghee-roasted nuts.'
   }
 ];
@@ -1035,7 +1035,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
   }, [recipes]);
 
   const homepageSchemas = useMemo(() => {
-    return [generateWebSiteJsonLd(currentLang), generateOrganizationJsonLd()];
+    return [
+      generateWebSiteJsonLd(currentLang), 
+      generateOrganizationJsonLd(),
+      generateItemListJsonLd(HERO_SLIDER_RECIPES)
+    ].filter(Boolean);
   }, [currentLang]);
 
   return (
@@ -1065,16 +1069,16 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
               title="Click to cycle features"
             >
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#F97316] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
                 {HERO_TICKERS[tickerIndex].icon}
               </span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#F97316]/10 text-[#EA580C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#F97316]/20 shrink-0">
+              <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
                 {HERO_TICKERS[tickerIndex].badge}
               </span>
               <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
                 {HERO_TICKERS[tickerIndex].text}
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-[#F97316] animate-sparkle shrink-0 hidden sm:inline" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
             </div>
 
             {/* Main Headline & Accent Sub-headline (Syncs dynamically with Trending Recipe) */}
@@ -1392,14 +1396,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     <span className="text-base shrink-0">{veg.icon}</span>
                     <div className="truncate">
                       <span className="block leading-tight truncate">{veg.name}</span>
-                      <span className="text-[10px] text-neutral-400 dark:text-neutral-500 font-medium block">
+                      <span className="text-[10px] text-neutral-600 dark:text-neutral-300 font-medium block">
                         {veg.hindiName}
                       </span>
                     </div>
                   </div>
 
                   {isSelected ? (
-                    <Check className="w-4 h-4 text-[#F97316] stroke-[3] shrink-0" />
+                    <Check className="w-4 h-4 text-[#C2410C] stroke-[3] shrink-0" />
                   ) : (
                     <span className="w-3.5 h-3.5 rounded-full border border-neutral-300 dark:border-neutral-700 shrink-0" />
                   )}
@@ -1447,7 +1451,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </div>
             
             {matchedFridgeRecipes.length > 0 && (
-              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 shrink-0">
+              <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-700 shrink-0">
                 ✓ Ready to cook right now
               </span>
             )}
@@ -1479,7 +1483,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                         {/* Top Badges */}
                         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
                             <span className="relative flex h-2 w-2">
                               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
                               <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>

@@ -179,7 +179,7 @@ export default function PrintPreviewModal({
   <div class="card">
     <div class="header">
       <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/zaayka-logo.png" style="height:32px;width:auto;border-radius:50%;background:#ffffff;padding:2px;" alt="Zaayka" />
+        <img src="/zaayka-logo.webp" style="height:32px;width:auto;border-radius:50%;background:#ffffff;padding:2px;" alt="Zaayka" />
         <span style="font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:-0.5px;">Zaayka • zaayka.in</span>
       </div>
       <span style="font-size:12px;opacity:0.95;">${servings} Servings</span>

@@ -48,20 +48,37 @@ export default function RecipeImage({
     );
   }
 
-  // Ensure modern format delivery (WebP/AVIF) from CDN
-  const optimizedSrc = src.includes('images.unsplash.com') && !src.includes('auto=format')
-    ? `${src}&auto=format&fit=crop&q=80`
-    : src;
+  // Ensure modern format delivery (WebP/AVIF) and responsive sizing from Unsplash CDN
+  let optimizedSrc = src;
+  let srcSet = undefined;
+  let sizes = undefined;
+
+  if (src && src.includes('images.unsplash.com')) {
+    const cleanUrl = src.split('?')[0];
+    if (priority) {
+      // Hero / LCP card: w=750, q=72, eager, sync, high fetchpriority
+      optimizedSrc = `${cleanUrl}?w=750&auto=format&fit=crop&q=72`;
+      srcSet = `${cleanUrl}?w=400&auto=format&fit=crop&q=72 400w, ${cleanUrl}?w=600&auto=format&fit=crop&q=72 600w, ${cleanUrl}?w=750&auto=format&fit=crop&q=72 750w, ${cleanUrl}?w=900&auto=format&fit=crop&q=72 900w`;
+      sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 750px";
+    } else {
+      // Secondary grid cards: w=600, q=70, lazy, async
+      optimizedSrc = `${cleanUrl}?w=600&auto=format&fit=crop&q=70`;
+      srcSet = `${cleanUrl}?w=400&auto=format&fit=crop&q=70 400w, ${cleanUrl}?w=600&auto=format&fit=crop&q=70 600w, ${cleanUrl}?w=800&auto=format&fit=crop&q=70 800w`;
+      sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px";
+    }
+  }
 
   return (
     <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
       <img
         src={optimizedSrc}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
-        width={width || (priority ? 1200 : 800)}
-        height={height || (priority ? 675 : 500)}
+        width={width || (priority ? 750 : 600)}
+        height={height || (priority ? 560 : 400)}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setIsLoaded(true)}

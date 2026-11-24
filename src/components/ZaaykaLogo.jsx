@@ -11,8 +11,10 @@ export function ZaaykaEmblem({ className = "w-10 h-10", size }) {
   if (!imgError) {
     return (
       <img
-        src="/zaayka-logo.png"
+        src="/zaayka-logo.webp"
         alt="Zaayka"
+        width="40"
+        height="40"
         onError={() => setImgError(true)}
         className={`${className} object-contain shrink-0`}
       />
@@ -124,7 +126,7 @@ export default function ZaaykaLogo({
           <span className={`text-xl sm:text-2xl font-black tracking-tight font-sans transition-colors ${
             dark 
               ? 'text-white' 
-              : 'text-[#F97316] dark:text-[#FB923C]'
+              : 'text-[#C2410C] dark:text-[#FB923C]'
           } ${textClassName}`}>
             Zaayka
           </span>

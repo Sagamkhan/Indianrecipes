@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zaayka — Authentic Indian Recipes & Step-by-Step Cooking</title>
     <meta name="description" content="Explore 100+ authentic Indian recipes with live cooking timers, cost calculator & smart ingredient finder for Biryani & Paneer." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -21,7 +21,7 @@
     <!-- Open Graph / WhatsApp / Facebook Rich Previews (1200x630 Ratio) -->
     <meta property="og:title" content="Zaayka — Authentic Indian Recipes & Step-by-Step Cooking" />
     <meta property="og:description" content="Explore 100+ authentic Indian recipes with live cooking timers, cost calculator & smart ingredient finder for Biryani & Paneer." />
-    <meta property="og:image" content="https://zaayka.in/zaayka-logo.png" />
+    <meta property="og:image" content="https://zaayka.in/zaayka-logo.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Zaayka Authentic Indian Recipes" />
@@ -33,22 +33,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Zaayka — Authentic Indian Recipes & Step-by-Step Cooking" />
     <meta name="twitter:description" content="Explore 100+ authentic Indian recipes with live cooking timers, cost calculator & smart ingredient finder for Biryani & Paneer." />
-    <meta name="twitter:image" content="https://zaayka.in/zaayka-logo.png" />
+    <meta name="twitter:image" content="https://zaayka.in/zaayka-logo.webp" />
     <meta name="twitter:image:alt" content="Zaayka Authentic Indian Recipes" />
 
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Zaayka" />
+
+    <!-- Google Fonts: Asynchronous Zero Render-Blocking Loading strictly for 400;600;700 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
     </noscript>
 
-    <!-- Schema.org JSON-LD Structured Data (WebSite + Organization) -->
+    <!-- Schema.org JSON-LD Structured Data (WebSite + Organization + ItemList) -->
     <script type="application/ld+json">
     [
       {
@@ -75,7 +76,7 @@
         "@id": "https://zaayka.in/#organization",
         "name": "Zaayka",
         "url": "https://zaayka.in/",
-        "logo": "https://zaayka.in/zaayka-logo.png",
+        "logo": "https://zaayka.in/zaayka-logo.webp",
         "sameAs": [
           "https://www.instagram.com/zaayka.in",
           "https://www.facebook.com/zaayka.in"
@@ -90,6 +91,46 @@
           "contactType": "Customer Support",
           "areaServed": "IN"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Trending Indian Recipes Today",
+        "description": "Top trending kitchen-tested Indian recipes on Zaayka.",
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "numberOfItems": 5,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Hyderabadi Shahi Dum Biryani",
+            "url": "https://zaayka.in/recipe/hyderabadi-dum-biryani"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Restaurant Style Paneer Butter Masala",
+            "url": "https://zaayka.in/recipe/paneer-butter-masala"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Kolkata Shahi Mutton Dum Biryani",
+            "url": "https://zaayka.in/recipe/mutton-dum-biryani"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Delhi Shahi Butter Chicken Makhani",
+            "url": "https://zaayka.in/recipe/butter-chicken"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Shahi Kesari Sheer Khurma",
+            "url": "https://zaayka.in/recipe/sheer-khurma"
+          }
+        ]
       }
     ]
     </script>
