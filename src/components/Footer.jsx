@@ -32,9 +32,9 @@ export const FOOTER_SECTIONS = [
   {
     title: 'About & Editorial',
     links: [
-      { label: 'About Us', path: '/about' },
-      { label: 'Contact Us', path: '/contact' },
-      { label: 'Kitchen Guidelines & Mission', path: '/about' },
+      { label: 'About Us', path: '/about-us' },
+      { label: 'Contact Us', path: '/contact-us' },
+      { label: 'Editorial & Kitchen Policy', path: '/editorial-policy' },
       { label: 'Food Safety & FSSAI', path: '/fssai-policy' },
       { label: 'HTML Sitemap', path: '/sitemap' }
     ]
@@ -43,7 +43,7 @@ export const FOOTER_SECTIONS = [
     title: 'Trust & Legal Policies',
     links: [
       { label: 'Privacy Policy', path: '/privacy-policy' },
-      { label: 'Terms of Service', path: '/terms' },
+      { label: 'Terms & Conditions', path: '/terms-and-conditions' },
       { label: 'Recipe & Health Disclaimer', path: '/disclaimer' },
       { label: 'Return & Refund Policy', path: '/return-refund-policy' },
       { label: 'Cookie Policy', path: '/cookie-policy' },
@@ -82,8 +82,9 @@ export default function Footer({ onNavigate }) {
   const [subscribeStatus, setSubscribeStatus] = useState(null); // { success: boolean, message: string }
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleNav = (path) => {
+  const handleNav = (path, e) => {
     if (path === 'install') {
+      if (e) e.preventDefault();
       if (typeof window !== 'undefined') {
         if (window.__triggerZaaykaPWAInstall) {
           window.__triggerZaaykaPWAInstall();
@@ -92,6 +93,13 @@ export default function Footer({ onNavigate }) {
         }
       }
       return;
+    }
+    // Allow natural browser new-tab opening for middle clicks and modifier keys
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) {
+      return;
+    }
+    if (e) {
+      e.preventDefault();
     }
     if (onNavigate) {
       onNavigate(path);
@@ -304,12 +312,13 @@ export default function Footer({ onNavigate }) {
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 {section.links.map((link, lIdx) => (
                   <li key={lIdx}>
-                    <button
-                      onClick={() => handleNav(link.path)}
+                    <a
+                      href={link.path === 'install' ? '#install' : link.path}
+                      onClick={(e) => handleNav(link.path, e)}
                       className="hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -333,13 +342,14 @@ export default function Footer({ onNavigate }) {
 
           <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
             {POPULAR_KEYWORDS.map((kw, idx) => (
-              <button
+              <a
                 key={idx}
-                onClick={() => handleNav(kw.path)}
-                className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#C2410C] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5"
+                href={kw.path}
+                onClick={(e) => handleNav(kw.path, e)}
+                className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#C2410C] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5 inline-block"
               >
                 {kw.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -354,45 +364,59 @@ export default function Footer({ onNavigate }) {
               <span><strong>E-E-A-T Certified Culinary Publisher:</strong> Transparent Kitchen Operations & Verified Recipes</span>
             </div>
             <nav aria-label="E-E-A-T Trust and Statutory Policies" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 touch-row">
-              <button
-                onClick={() => handleNav('/about')}
+              <a
+                href="/about-us"
+                onClick={(e) => handleNav('/about-us', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="About Zaayka editorial standards and kitchen team"
               >
                 About Us
-              </button>
+              </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
-              <button
-                onClick={() => handleNav('/contact')}
+              <a
+                href="/editorial-policy"
+                onClick={(e) => handleNav('/editorial-policy', e)}
+                className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
+                aria-label="Zaayka kitchen testing and recipe verification editorial policy"
+              >
+                Editorial Policy
+              </a>
+              <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
+              <a
+                href="/contact-us"
+                onClick={(e) => handleNav('/contact-us', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Contact Zaayka culinary desk and customer support"
               >
                 Contact Us
-              </button>
+              </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
-              <button
-                onClick={() => handleNav('/privacy-policy')}
+              <a
+                href="/privacy-policy"
+                onClick={(e) => handleNav('/privacy-policy', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Privacy Policy and data protection"
               >
                 Privacy Policy
-              </button>
+              </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
-              <button
-                onClick={() => handleNav('/terms')}
+              <a
+                href="/terms-and-conditions"
+                onClick={(e) => handleNav('/terms-and-conditions', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Terms of Service and usage agreement"
               >
-                Terms of Service
-              </button>
+                Terms & Conditions
+              </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
-              <button
-                onClick={() => handleNav('/disclaimer')}
+              <a
+                href="/disclaimer"
+                onClick={(e) => handleNav('/disclaimer', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Recipe, nutrition, and health disclaimer"
               >
                 Disclaimer
-              </button>
+              </a>
             </nav>
           </div>
         </div>

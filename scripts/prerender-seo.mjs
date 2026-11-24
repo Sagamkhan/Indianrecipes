@@ -56,7 +56,10 @@ const {
   generateWebSiteJsonLd,
   generateSiteNavigationJsonLd,
   generateCollectionPageJsonLd,
-  generateItemListJsonLd
+  generateItemListJsonLd,
+  generateAboutPageJsonLd,
+  generateContactPageJsonLd,
+  generateWebPageJsonLd
 } = await import('../src/utils/schemaGenerator.js');
 
 const BASE_URL = 'https://zaayka.in';
@@ -294,13 +297,14 @@ function buildHomepageRootHtml(lang = 'en') {
   <h2 class="sr-only">${isHi ? 'ज़ायका फुटर नेविगेशन' : 'Zaayka Footer Navigation &amp; Editorial Links'}</h2>
   <p>© 2026 Zaayka (zaayka.in). ${isHi ? 'प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड।' : 'Authentic Indian Recipes, Step-by-Step Cooking &amp; Cost Calculator.'}</p>
   <div class="flex flex-wrap justify-center gap-4 mt-3">
-    <a href="/about" class="hover:underline">About Zaayka</a>
+    <a href="/about-us" class="hover:underline">About Zaayka</a>
+    <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
     <a href="/fridge" class="hover:underline">Smart Fridge</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
-    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/contact-us" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
-    <a href="/terms" class="hover:underline">Terms of Service</a>
+    <a href="/terms-and-conditions" class="hover:underline">Terms of Service</a>
     <a href="/disclaimer" class="hover:underline">Disclaimer</a>
     <a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${isHi ? 'English' : 'हिंदी (Hindi)'}</a>
   </div>
@@ -533,12 +537,13 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   <h2 class="sr-only">Recipe Page Footer Navigation</h2>
   <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes &amp; Live Cooking Guide.</p>
   <div class="flex flex-wrap justify-center gap-4 mt-2">
-    <a href="/about" class="hover:underline">About</a>
+    <a href="/about-us" class="hover:underline">About</a>
+    <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
     <a href="/fridge" class="hover:underline">Fridge Finder</a>
-    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/contact-us" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
-    <a href="/terms" class="hover:underline">Terms</a>
+    <a href="/terms-and-conditions" class="hover:underline">Terms</a>
     <a href="/disclaimer" class="hover:underline">Disclaimer</a>
   </div>
 </footer>`;
@@ -669,6 +674,69 @@ console.log(`✓ Pre-rendered ${countHi} Hindi recipe pages in dist/hi/recipe/:s
 // ---------------------------------------------------------------------------
 const hubPages = [
   {
+    path: 'about-us',
+    titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
+    descEn: 'Learn about Zaayka, founded by Shahroz Khan in Kakrala, Budaun, UP to empower home cooks with authentic Indian recipes, live timers & zero-waste cooking.',
+    titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
+    descHi: 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
+  },
+  {
+    path: 'about',
+    titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
+    descEn: 'Learn about Zaayka, founded by Shahroz Khan in Kakrala, Budaun, UP to empower home cooks with authentic Indian recipes, live timers & zero-waste cooking.',
+    titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
+    descHi: 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
+  },
+  {
+    path: 'editorial-policy',
+    titleEn: 'Editorial & Kitchen Testing Policy — Zaayka Culinary Integrity',
+    descEn: 'Discover Zaayka’s 4-stage kitchen verification workflow, domestic flame calibration, sensory aroma cues, and ICMR nutritional accuracy.',
+    titleHi: 'संपादकीय एवं पाक परीक्षण नीति — ज़ायका प्रामाणिकता और शुद्धता',
+    descHi: 'ज़ायका की 4-चरणीय पाक परीक्षण प्रक्रिया, घरेलू आंच नियंत्रण, खुशबूदार संकेत और पोषण शुद्धता की विस्तृत जानकारी।'
+  },
+  {
+    path: 'contact-us',
+    titleEn: 'Contact Us — Zaayka Kitchen Support & Editorial Desk',
+    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at hello@zaayka.in.',
+    titleHi: 'हमसे संपर्क करें (Contact Us) — ज़ायका रसोई एवं पाठक सहायता',
+    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
+  },
+  {
+    path: 'contact',
+    titleEn: 'Contact Us — Zaayka Kitchen Support & Editorial Desk',
+    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at hello@zaayka.in.',
+    titleHi: 'हमसे संपर्क करें (Contact Us) — ज़ायका रसोई एवं पाठक सहायता',
+    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
+  },
+  {
+    path: 'privacy-policy',
+    titleEn: 'Privacy Policy — Zaayka Indian Recipes Platform',
+    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee, and IT Act compliance.',
+    titleHi: 'गोपनीयता नीति (Privacy Policy) — ज़ायका डेटा सुरक्षा एवं पारदर्शिता',
+    descHi: 'ज़ायका प्लेटफॉर्म की प्राइवेसी पॉलिसी, डेटा सुरक्षा, गूगल ऐडसेंस कुकीज़ और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।'
+  },
+  {
+    path: 'terms-and-conditions',
+    titleEn: 'Terms & Conditions — Zaayka Indian Recipes Platform',
+    descEn: 'Review terms and conditions for utilizing the Zaayka recipe platform, cooking timers, calculators, and domestic culinary licenses.',
+    titleHi: 'नियम एवं शर्तें (Terms & Conditions) — ज़ायका उपयोग समझौता',
+    descHi: 'ज़ायका रेसिपी प्लेटफॉर्म और कुकिंग टूल्स के उपयोग के लिए कानूनी नियम, बौद्धिक संपदा अधिकार एवं शर्तें।'
+  },
+  {
+    path: 'terms',
+    titleEn: 'Terms & Conditions — Zaayka Indian Recipes Platform',
+    descEn: 'Review terms and conditions for utilizing the Zaayka recipe platform, cooking timers, calculators, and domestic culinary licenses.',
+    titleHi: 'नियम एवं शर्तें (Terms & Conditions) — ज़ायका उपयोग समझौता',
+    descHi: 'ज़ायका रेसिपी प्लेटफॉर्म और कुकिंग टूल्स के उपयोग के लिए कानूनी नियम, बौद्धिक संपदा अधिकार एवं शर्तें।'
+  },
+  {
+    path: 'disclaimer',
+    titleEn: 'Recipe, Health & Nutritional Disclaimer — Zaayka',
+    descEn: 'Read Zaayka culinary disclaimers regarding allergen safety, nutritional approximations, gas flame safety, and APMC mandi rates.',
+    titleHi: 'अस्वीकरण एवं पोषण दिशानिर्देश (Disclaimer) — ज़ायका',
+    descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
+  },
+  {
     path: 'recipes',
     titleEn: 'All Indian Recipes Catalog — Biryani, Paneer, Mithai | Zaayka',
     descEn: 'Browse our full catalog of 100+ kitchen-tested Indian recipes with live cooking timers, cost calculator & exact pantry measurements.',
@@ -688,41 +756,6 @@ const hubPages = [
     descEn: 'Celebrate Indian festivals with authentic traditional sweets, snacks, and royal feast recipes tested for family celebrations.',
     titleHi: 'भारतीय त्योहार रेसिपी कैलेंडर — दिवाली, ईद, होली | ज़ायका',
     descHi: 'त्योहारों के खास पकवान, पारंपरिक मिठाइयाँ और शाही दावत रेसिपीज़ ज़ायका कैलेंडर के साथ।'
-  },
-  {
-    path: 'about',
-    titleEn: 'About Zaayka — Celebrating Authentic Indian Culinary Traditions',
-    descEn: 'Learn about Zaayka, founded by Shahroz Khan to empower home cooks with authentic Indian recipes and smart cooking timers.',
-    titleHi: 'ज़ायका के बारे में — प्रामाणिक भारतीय रसोई परंपरा',
-    descHi: 'ज़ायका के संस्थापक शाहरोज खान और भारतीय व्यंजनों को सरल व प्रामाणिक बनाने के हमारे मिशन के बारे में जानें।'
-  },
-  {
-    path: 'contact',
-    titleEn: 'Contact Zaayka — Cooking Support, Feedback & Editorial Inquiries',
-    descEn: 'Have recipe questions, feedback, or culinary suggestions? Contact the Zaayka editorial and kitchen testing team at help@zaayka.in.',
-    titleHi: 'ज़ायका से संपर्क करें — सुझाव एवं सहायता',
-    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम से संपर्क करें: help@zaayka.in'
-  },
-  {
-    path: 'privacy-policy',
-    titleEn: 'Privacy Policy — Zaayka Indian Recipes Platform',
-    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, cookie guidelines, and user security commitments.',
-    titleHi: 'गोपनीयता नीति (Privacy Policy) — ज़ायका',
-    descHi: 'ज़ायका प्लेटफॉर्म की प्राइवेसी पॉलिसी, डेटा सुरक्षा और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।'
-  },
-  {
-    path: 'terms',
-    titleEn: 'Terms of Service — Zaayka Indian Recipes Platform',
-    descEn: 'Review the terms and conditions for utilizing the Zaayka recipe platform, cooking timers, and culinary calculators.',
-    titleHi: 'नियम एवं शर्तें (Terms of Service) — ज़ायका',
-    descHi: 'ज़ायका रेसिपी प्लेटफॉर्म और कुकिंग टूल्स के उपयोग के लिए कानूनी नियम एवं शर्तें।'
-  },
-  {
-    path: 'disclaimer',
-    titleEn: 'Disclaimer & Culinary Safety Guidelines — Zaayka',
-    descEn: 'Read Zaayka culinary disclaimers regarding allergen safety, nutritional estimates, and temperature handling.',
-    titleHi: 'अस्वीकरण एवं सुरक्षा दिशानिर्देश (Disclaimer) — ज़ायका',
-    descHi: 'ज़ायका पोषण संबंधी अनुमानों, एलर्जी और रसोई सुरक्षा से संबंधित अस्वीकरण।'
   }
 ];
 
@@ -730,6 +763,198 @@ function buildHubRootHtml(hub, lang = 'en') {
   const isHi = lang === 'hi';
   const title = isHi ? hub.titleHi : hub.titleEn;
   const desc = isHi ? hub.descHi : hub.descEn;
+  const isAbout = hub.path === 'about' || hub.path === 'about-us';
+  const isEditorial = hub.path === 'editorial-policy';
+  const isContact = hub.path === 'contact' || hub.path === 'contact-us';
+  const isPrivacy = hub.path === 'privacy-policy';
+  const isTerms = hub.path === 'terms' || hub.path === 'terms-and-conditions';
+  const isDisclaimer = hub.path === 'disclaimer';
+
+  let bodyContent = '';
+
+  if (isAbout) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू</h2>
+        <p><strong>ज़ायका (zaayka.in)</strong> की शुरुआत एक बहुत ही सरल और आत्मीय सोच के साथ हुई थी: भारतीय खाना सिर्फ पेट भरने का साधन नहीं, बल्कि हमारी संस्कृति, दादी-नानी के प्यार और मसालों के जादू की एक जीवित विरासत है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <strong>शाहरोज खान</strong> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">भारतीय कुकिंग में "अंदाज़" का वैज्ञानिक समाधान</h3>
+        <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">ज़ायका के चार मुख्य स्तंभ</h3>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>100% घरेलू रसोई में परीक्षण:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
+          <li><strong>लाइव इंटरैक्टिव कुकिंग टाइमर:</strong> धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं।</li>
+          <li><strong>सटीक सामग्री लागत कैलकुलेटर (₹):</strong> भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 12 लोगों के भोजन खर्च का सटीक ₹ अनुमान मिलता है।</li>
+          <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
+        </ul>
+        <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
+          <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <strong>शाहरोज खान</strong> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
+        </div>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">The Zaayka Story: Preserving Authentic Flavors in Every Indian Home</h2>
+        <p>Welcome to <strong>Zaayka (zaayka.in)</strong>, India’s dedicated digital culinary home where authentic heritage cooking meets modern kitchen precision. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">Bridging the Gap Between "Andaaza" and Science</h3>
+        <p>For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>. At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">The Four Cornerstones of Zaayka</h3>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>100% Home Kitchen Verification:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
+          <li><strong>Built-in Live Cooking Timers:</strong> Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages.</li>
+          <li><strong>Real Mandi Cost Estimator (₹):</strong> Dynamic per-serving cost breakdowns calibrated to weekly Indian retail vegetable and grocery mandi price indices.</li>
+          <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>
+        </ul>
+        <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
+          <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <strong>Shahroz Khan</strong>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
+        </div>
+      </section>
+    `;
+  } else if (isEditorial) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">संपादकीय एवं पाक परीक्षण नीति</h2>
+        <p>ज़ायका पर प्रकाशित होने वाली प्रत्येक रेसिपी हमारे पाक विशेषज्ञों द्वारा रसोई में घंटों की मेहनत, स्वाद परीक्षण और वैज्ञानिक संतुलन का परिणाम है। हमारा स्पष्ट मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">हमारी 4-चरणीय रसोई सत्यापन प्रक्रिया</h3>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>चरण 1: सांस्कृतिक एवं मसाला अनुसंधान:</strong> व्यंजन की ऐतिहासिक जड़ों और प्रामाणिक खड़े मसालों के सही अनुपात का अध्ययन।</li>
+          <li><strong>चरण 2: घरेलू गैस स्टोव पर प्रत्यक्ष परीक्षण:</strong> आम भारतीय घरों में प्रयुक्त होने वाले बर्नर (धीमी, मध्यम और तेज आंच) पर तीन बार पकाने का परीक्षण।</li>
+          <li><strong>चरण 3: संवेदी एवं खुशबूदार संकेत:</strong> केवल मिनट नहीं, बल्कि दृश्य और सुगंध के संकेत जैसे "जब प्याज का रंग बादामी हो जाए और रोगन अलग होने लगे"।</li>
+          <li><strong>चरण 4: शुरुआती रसोइयों के लिए समस्या निवारण:</strong> यदि ग्रेवी पतली हो या नमक अधिक हो जाए तो तुरंत सुधारने के व्यावहारिक नुस्खे।</li>
+        </ul>
+        <p><strong>शून्य कृत्रिम सामग्री नीति:</strong> ज़ायका पर उपयोग की जाने वाली सभी तस्वीरें 100% खाद्य और वास्तविक भोजन की हैं। हम किसी भी कृत्रिम फूड स्टाइलिंग रसायनों का पूर्ण बहिष्कार करते हैं।</p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity</h2>
+        <p>Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. When a home cook invests in fresh ingredients, a failed recipe is a betrayal of trust. Our 4-stage policy guarantees culinary reliability.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">The 4-Stage Kitchen Verification Workflow</h3>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>Stage 1: Historical Research & Spice Formulation:</strong> Contextual research on regional classics and micro-weighed whole spice balance.</li>
+          <li><strong>Stage 2: Domestic Burner & Utensil Trials:</strong> Cooked across real household LPG gas burners, iron kadhais, and pressure cookers.</li>
+          <li><strong>Stage 3: Sensory Aroma & Visual Milestones:</strong> Explicit visual cues ("until roghan blooms and aroma envelopes kitchen") rather than arbitrary minutes.</li>
+          <li><strong>Stage 4: Beginner Failure-Proofing & Substitutions:</strong> Concrete troubleshooting for curdled gravies, salt adjustments, and ingredient swaps.</li>
+        </ul>
+        <p><strong>Strict Policy Against Fake Studio Food:</strong> The food photographed on Zaayka is 100% edible and enjoyed by our kitchen staff immediately after testing.</p>
+      </section>
+    `;
+  } else if (isContact) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">हमसे संपर्क करें: ज़ायका रसोई एवं पाठक सहायता</h2>
+        <p>रेसिपी संबंधी प्रश्न, सामग्री माप, संपादकीय सुझाव या सहयोग के लिए आप सीधे हमारे पाक डेस्क और संस्थापक से संपर्क कर सकते हैं।</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
+            <strong>आधिकारिक सहायता ईमेल:</strong>
+            <p><a href="mailto:hello@zaayka.in" class="text-[#C2410C] font-bold underline">hello@zaayka.in</a> (सहायक: help@zaayka.in)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
+            <strong>पंजीकृत कार्यालय पता:</strong>
+            <p>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
+          </div>
+        </div>
+        <p><strong>कार्य समय:</strong> सोमवार से शनिवार, प्रातः 10:00 से सायं 6:00 बजे IST। 24 व्यावसायिक घंटों के भीतर उत्तर दिया जाता है।</p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Contact Us & Official Kitchen Support</h2>
+        <p>Whether you need culinary advice, recipe troubleshooting, or wish to explore a brand partnership, our kitchen desk is here to assist you.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
+            <strong>Official Support Email:</strong>
+            <p><a href="mailto:hello@zaayka.in" class="text-[#C2410C] font-bold underline">hello@zaayka.in</a> (Secondary: help@zaayka.in)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
+            <strong>Registered Office Address:</strong>
+            <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
+          </div>
+        </div>
+        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (Response guaranteed within 24 business hours).</p>
+      </section>
+    `;
+  } else if (isPrivacy) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">गोपनीयता नीति: डेटा सुरक्षा और पारदर्शिता</h2>
+        <p>ज़ायका (zaayka.in), स्वामित्व <strong>शाहरोज खान</strong>, उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। हम भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 और गूगल प्रकाशक नीतियों का अक्षरशः पालन करते हैं।</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>डेटा संग्रह:</strong> केवल न्यूज़लेटर या संपर्क फ़ॉर्म के लिए स्वेच्छा से दिया गया ईमेल संग्रह किया जाता है।</li>
+          <li><strong>लोकल स्टोरेज:</strong> डार्क मोड, पसंदीदा रेसिपीज़ और फ्रिज इंग्रेडिएंट्स आपके ब्राउज़र के भीतर ही रहते हैं।</li>
+          <li><strong>गूगल ऐडसेंस:</strong> गूगल विज्ञापनों के लिए कुकीज़ का उपयोग करता है। आप <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" class="text-[#C2410C] underline font-bold">Google Ads Settings</a> पर जाकर इसे नियंत्रित कर सकते हैं।</li>
+          <li><strong>शून्य बिक्री गारंटी:</strong> हम आपका डेटा किसी भी तीसरे पक्ष को कभी नहीं बेचते।</li>
+        </ul>
+        <p><strong>शिकायत अधिकारी:</strong> शाहरोज खान, पता: वार्ड नं. 17, ककराला, बदायूँ, उत्तर प्रदेश – 243637। ईमेल: hello@zaayka.in</p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Privacy Policy: Data Protection & User Privacy</h2>
+        <p>At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we place supreme value on user trust and digital privacy in compliance with the Indian Information Technology Act, 2000.</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>Information We Collect:</strong> Voluntarily provided newsletter emails and contact inquiries.</li>
+          <li><strong>Local Browser Storage:</strong> Theme mode, saved recipe bookmarks, and fridge ingredients remain stored locally in your browser.</li>
+          <li><strong>Google AdSense:</strong> Third-party advertising cookies serve relevant ads. Opt out anytime via <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" class="text-[#C2410C] underline font-bold">Google Ads Settings</a>.</li>
+          <li><strong>Absolute Zero-Data-Selling:</strong> We never sell, rent, or monetize your personal information.</li>
+        </ul>
+        <p><strong>Grievance Officer:</strong> Shahroz Khan, Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, UP – 243637, India. Email: hello@zaayka.in</p>
+      </section>
+    `;
+  } else if (isTerms) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">नियम एवं शर्तें: ज़ायका उपयोग समझौता</h2>
+        <p>ज़ायका (zaayka.in) का उपयोग करने पर आप इन नियमों और शर्तों से बंधे होने की सहमति देते हैं।</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>बौद्धिक संपदा अधिकार:</strong> ज़ायका की सभी रेसिपीज़, सामग्री अनुपात, कोड और तस्वीरें <strong>शाहरोज खान (ज़ायका)</strong> की बौद्धिक संपदा हैं।</li>
+          <li><strong>घरेलू उपयोग:</strong> घर पर खाना पकाने के लिए व्यक्तिगत और गैर-व्यावसायिक उपयोग पूर्णतः अनुमत है। व्यावसायिक स्क्रैपिंग या पुनर्विक्रय सख्त वर्जित है।</li>
+          <li><strong>न्यायिक क्षेत्राधिकार:</strong> सभी विवादों का अनन्य क्षेत्राधिकार बदायूँ, उत्तर प्रदेश, भारत के न्यायालयों के अधीन होगा।</li>
+        </ul>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Terms & Conditions: Legal Agreement for Platform Use</h2>
+        <p>By accessing or utilizing <strong>Zaayka (zaayka.in)</strong>, you agree to comply with and be bound by these legal terms.</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>Intellectual Property:</strong> All original recipes, text, code, and graphics are the exclusive property of <strong>Shahroz Khan (Zaayka)</strong>.</li>
+          <li><strong>Permitted Domestic Use:</strong> Personal, non-commercial home cooking and recipe bookmarking is warmly permitted. Commercial scraping or republication without authorization is strictly prohibited.</li>
+          <li><strong>Exclusive Jurisdiction:</strong> Governed by the laws of India, subject to the exclusive jurisdiction of courts in Budaun, Uttar Pradesh, India.</li>
+        </ul>
+      </section>
+    `;
+  } else if (isDisclaimer) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">अस्वीकरण एवं पोषण दिशानिर्देश</h2>
+        <p>ज़ायका पर उपलब्ध कराई जाने वाली सभी रेसिपीज़ घरेलू पाक शिक्षा और मार्गदर्शन के लिए हैं।</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>पोषण संबंधी अनुमान:</strong> कैलोरी और पोषक तत्वों की गणना अनुमान मात्र है और यह चिकित्सीय सलाह नहीं है।</li>
+          <li><strong>गंभीर एलर्जी चेतावनी:</strong> मूंगफली, मेवे, दूध, ग्लूटेन या सरसों से एलर्जी होने पर सामग्री के मूल लेबल की जांच अवश्य करें।</li>
+          <li><strong>लागत अनुमान:</strong> सामग्री खर्च मंडी भाव के अनुसार अनुमानित है और शहर व मौसम के अनुसार बदल सकता है।</li>
+        </ul>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Recipe, Health & Nutritional Disclaimer</h2>
+        <p>All recipes and culinary guides on Zaayka are intended for informational, educational, and domestic home-cooking purposes.</p>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>Nutritional Estimates:</strong> Calorie and macronutrient estimates are computational domestic approximations, not clinical dietary advice.</li>
+          <li><strong>Critical Allergy Notice:</strong> Cooks with diagnosed allergies (peanuts, tree nuts, dairy, gluten, mustard) must verify original ingredient packaging.</li>
+          <li><strong>Cost Calculator Variation:</strong> Mandi and grocery estimates fluctuate based on regional seasons and retail markups.</li>
+        </ul>
+      </section>
+    `;
+  } else {
+    bodyContent = `
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+        ${escapeHtml(desc)}
+      </p>
+      <div class="pt-4 flex flex-wrap gap-3">
+        <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white font-bold text-xs hover:bg-[#9A3412] transition shadow-sm">
+          ${isHi ? 'सभी रेसिपीज़ देखें' : 'Explore All Recipes'}
+        </a>
+        <a href="${isHi ? '/hi' : '/'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
+          ${isHi ? 'होम पेज पर जाएं' : 'Return to Home'}
+        </a>
+      </div>
+    `;
+  }
 
   return `
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
@@ -740,7 +965,7 @@ function buildHubRootHtml(hub, lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/${hub.path}` : `/hi/${hub.path}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -752,29 +977,20 @@ function buildHubRootHtml(hub, lang = 'en') {
   <h1 class="text-3xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
     ${escapeHtml(title)}
   </h1>
-  <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-    ${escapeHtml(desc)}
-  </p>
-  <div class="pt-4 flex flex-wrap gap-3">
-    <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white font-bold text-xs hover:bg-[#9A3412] transition shadow-sm">
-      ${isHi ? 'सभी रेसिपीज़ देखें' : 'Explore All Recipes'}
-    </a>
-    <a href="${isHi ? '/hi' : '/'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
-      ${isHi ? 'होम पेज पर जाएं' : 'Return to Home'}
-    </a>
-  </div>
+  ${bodyContent}
 </main>
 <footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
   <h2 class="sr-only">Zaayka Footer Navigation &amp; Editorial Links</h2>
   <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes, Step-by-Step Cooking &amp; Cost Calculator.</p>
   <div class="flex flex-wrap justify-center gap-4 mt-3">
-    <a href="/about" class="hover:underline">About Zaayka</a>
+    <a href="/about-us" class="hover:underline">About Zaayka</a>
+    <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
     <a href="/fridge" class="hover:underline">Smart Fridge</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
-    <a href="/contact" class="hover:underline">Contact</a>
+    <a href="/contact-us" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
-    <a href="/terms" class="hover:underline">Terms of Service</a>
+    <a href="/terms-and-conditions" class="hover:underline">Terms of Service</a>
     <a href="/disclaimer" class="hover:underline">Disclaimer</a>
   </div>
 </footer>`;
@@ -791,6 +1007,32 @@ for (const hub of hubPages) {
   enHtml = enHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${BASE_URL}/${hub.path}" />`);
   enHtml = enHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi/${hub.path}" />`);
   enHtml = enHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${BASE_URL}/${hub.path}" />`);
+
+  // Inject Schemas
+  let enSchema;
+  if (hub.path === 'about' || hub.path === 'about-us') {
+    enSchema = generateAboutPageJsonLd('en');
+  } else if (hub.path === 'contact' || hub.path === 'contact-us') {
+    enSchema = generateContactPageJsonLd('en');
+  } else {
+    enSchema = generateWebPageJsonLd({
+      title: hub.titleEn,
+      description: hub.descEn,
+      url: `${BASE_URL}/${hub.path}`,
+      lang: 'en'
+    });
+  }
+  const enBreadcrumbs = generateBreadcrumbListJsonLd([
+    { name: 'Home', item: '/' },
+    { name: hub.titleEn.split('—')[0].trim(), item: `/${hub.path}` }
+  ], 'en');
+  const enSchemas = [enSchema, enBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
+
+  enHtml = enHtml.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+    `<script type="application/ld+json">${JSON.stringify(enSchemas)}</script>`
+  );
+
   enHtml = replaceRoot(enHtml, buildHubRootHtml(hub, 'en'));
   fs.writeFileSync(path.resolve(enDir, 'index.html'), enHtml, 'utf8');
 
@@ -805,6 +1047,31 @@ for (const hub of hubPages) {
   hiHtml = hiHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${BASE_URL}/${hub.path}" />`);
   hiHtml = hiHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi/${hub.path}" />`);
   hiHtml = hiHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${BASE_URL}/${hub.path}" />`);
+
+  let hiSchema;
+  if (hub.path === 'about' || hub.path === 'about-us') {
+    hiSchema = generateAboutPageJsonLd('hi');
+  } else if (hub.path === 'contact' || hub.path === 'contact-us') {
+    hiSchema = generateContactPageJsonLd('hi');
+  } else {
+    hiSchema = generateWebPageJsonLd({
+      title: hub.titleHi,
+      description: hub.descHi,
+      url: `${BASE_URL}/hi/${hub.path}`,
+      lang: 'hi'
+    });
+  }
+  const hiBreadcrumbs = generateBreadcrumbListJsonLd([
+    { name: 'होम', item: '/hi' },
+    { name: hub.titleHi.split('—')[0].trim(), item: `/hi/${hub.path}` }
+  ], 'hi');
+  const hiSchemas = [hiSchema, hiBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
+
+  hiHtml = hiHtml.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+    `<script type="application/ld+json">${JSON.stringify(hiSchemas)}</script>`
+  );
+
   hiHtml = replaceRoot(hiHtml, buildHubRootHtml(hub, 'hi'));
   fs.writeFileSync(path.resolve(hiDir, 'index.html'), hiHtml, 'utf8');
 }

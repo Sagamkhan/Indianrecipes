@@ -13,37 +13,39 @@ import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from '
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { ShoppingBag } from 'lucide-react';
 
+import lazyWithRetry from './utils/lazyWithRetry';
+
 // Code-split modals and non-critical dialogs to eliminate unused initial JS
-const SearchModal = lazy(() => import('./components/SearchModal'));
-const GlobalTranslator = lazy(() => import('./components/GlobalTranslator'));
-const CookieConsent = lazy(() => import('./components/CookieConsent'));
-const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
+const SearchModal = lazyWithRetry(() => import('./components/SearchModal'));
+const GlobalTranslator = lazyWithRetry(() => import('./components/GlobalTranslator'));
+const CookieConsent = lazyWithRetry(() => import('./components/CookieConsent'));
+const PWAInstallPrompt = lazyWithRetry(() => import('./components/PWAInstallPrompt'));
 
 // HomePage remains statically imported for instant first paint
 import HomePage from './pages/HomePage';
 
 // Code-split secondary routes to keep initial bundle tiny and fast
-const RecipeDetailPage = lazy(() => import('./pages/RecipeDetailPage'));
-const RecipesListPage = lazy(() => import('./pages/RecipesListPage'));
-const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
-const CategoryDetailPage = lazy(() => import('./pages/CategoryDetailPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const RecipeDetailPage = lazyWithRetry(() => import('./pages/RecipeDetailPage'));
+const RecipesListPage = lazyWithRetry(() => import('./pages/RecipesListPage'));
+const CategoriesPage = lazyWithRetry(() => import('./pages/CategoriesPage'));
+const CategoryDetailPage = lazyWithRetry(() => import('./pages/CategoryDetailPage'));
+const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'));
 
-// Safe Route-Based Code Splitting via React.lazy() for Secondary & Heavy Routes
-const CookingModeModal = lazy(() => import('./components/CookingModeModal'));
-const AdminLoginGate = lazy(() => import('./components/AdminLoginGate'));
-const LegalPage = lazy(() => import('./pages/LegalPage'));
-const CookingModePage = lazy(() => import('./pages/CookingModePage'));
-const AdminPage = lazy(() => import('./pages/AdminPage'));
-const AdminRecipeFormPage = lazy(() => import('./pages/AdminRecipeFormPage'));
-const AdminBulkUploadPage = lazy(() => import('./pages/AdminBulkUploadPage'));
-const AdminUsersPage = lazy(() => import('./pages/AdminUsersPage'));
-const KitchenPantryPage = lazy(() => import('./pages/KitchenPantryPage'));
-const FestivalCalendarPage = lazy(() => import('./pages/FestivalCalendarPage'));
-const FamilyPreferencesPage = lazy(() => import('./pages/FamilyPreferencesPage'));
-const ProfilePage = lazy(() => import('./pages/ProfilePage'));
-const DashboardPage = lazy(() => import('./pages/DashboardPage'));
-const LoginPage = lazy(() => import('./pages/LoginPage'));
+// Safe Route-Based Code Splitting via lazyWithRetry for Secondary & Heavy Routes
+const CookingModeModal = lazyWithRetry(() => import('./components/CookingModeModal'));
+const AdminLoginGate = lazyWithRetry(() => import('./components/AdminLoginGate'));
+const LegalPage = lazyWithRetry(() => import('./pages/LegalPage'));
+const CookingModePage = lazyWithRetry(() => import('./pages/CookingModePage'));
+const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'));
+const AdminRecipeFormPage = lazyWithRetry(() => import('./pages/AdminRecipeFormPage'));
+const AdminBulkUploadPage = lazyWithRetry(() => import('./pages/AdminBulkUploadPage'));
+const AdminUsersPage = lazyWithRetry(() => import('./pages/AdminUsersPage'));
+const KitchenPantryPage = lazyWithRetry(() => import('./pages/KitchenPantryPage'));
+const FestivalCalendarPage = lazyWithRetry(() => import('./pages/FestivalCalendarPage'));
+const FamilyPreferencesPage = lazyWithRetry(() => import('./pages/FamilyPreferencesPage'));
+const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
+const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
+const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
 
 // Lightweight & sleek warm loader for Suspense fallback
 function LightweightLoader() {
@@ -336,12 +338,21 @@ function AppContent() {
     }
 
     const legalRoutes = [
-      '/about', '/contact', '/privacy-policy', '/terms', 
+      '/about', '/about-us', 
+      '/contact', '/contact-us', 
+      '/editorial', '/editorial-policy',
+      '/privacy', '/privacy-policy', 
+      '/terms', '/terms-and-conditions', 
       '/disclaimer', '/return-refund-policy', '/fssai-policy', 
       '/cookie-policy', '/dmca', '/sitemap'
     ];
     if (legalRoutes.includes(coreRoute)) {
-      const pageType = coreRoute.replace('/', '');
+      let pageType = coreRoute.replace('/', '');
+      if (pageType === 'about') pageType = 'about-us';
+      if (pageType === 'contact') pageType = 'contact-us';
+      if (pageType === 'terms') pageType = 'terms-and-conditions';
+      if (pageType === 'privacy') pageType = 'privacy-policy';
+      if (pageType === 'editorial') pageType = 'editorial-policy';
       return <LegalPage pageType={pageType} onNavigate={navigate} />;
     }
 

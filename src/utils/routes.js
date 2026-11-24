@@ -1,7 +1,7 @@
 /**
  * Route normalization, language detection, and resolution utility for Zaayka (zaayka.in)
  * Supports both HTML5 path routing (/recipe/aloo-gobhi-matar) and hash routing (#/recipe/aloo-gobhi-matar),
- * as well as dedicated Hindi routes (/hi/recipe/aloo-gobhi-matar).
+ * as well as dedicated Hindi routes (/hi/recipe/aloo-gobhi-matar) and permalinks.
  */
 
 export function getRouteLanguage(rawPath) {
@@ -47,14 +47,17 @@ export function normalizeRoute(rawPath) {
     clean = '/' + clean;
   }
   
-  // Universal aliases
+  // Universal aliases & Canonical Permalinks
   if (clean === '/today' || clean === '/aaj-ki-recipe') clean = '/';
   else if (clean === '/kitchen' || clean === '/kitchen-pantry') clean = '/fridge';
   else if (clean === '/festivals-calendar') clean = '/festivals';
   else if (clean === '/favorites') clean = '/family-favorites';
   else if (clean === '/pantry') clean = '/fridge';
   else if (clean === '/privacy') clean = '/privacy-policy';
-  else if (clean === '/terms-and-conditions') clean = '/terms';
+  else if (clean === '/about') clean = '/about-us';
+  else if (clean === '/contact') clean = '/contact-us';
+  else if (clean === '/terms') clean = '/terms-and-conditions';
+  else if (clean === '/editorial') clean = '/editorial-policy';
   else if (clean === '/all-recipes') clean = '/recipes';
   else if (clean === '/home') clean = '/';
   else if (clean === '/profile') clean = '/history';

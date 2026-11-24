@@ -1,3 +1,7 @@
+# HTML Shell (No Cache: ensures users always fetch fresh deployment assets)
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
 # Robots.txt Header (Guarantees public text/plain delivery to all crawlers)
 /robots.txt
   Content-Type: text/plain; charset=utf-8

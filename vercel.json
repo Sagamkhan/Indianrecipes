@@ -4,6 +4,15 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/favicon.ico",
       "headers": [
         {
@@ -174,20 +183,36 @@
       "destination": "/festivals/index.html"
     },
     {
+      "source": "/about-us",
+      "destination": "/about-us/index.html"
+    },
+    {
       "source": "/about",
-      "destination": "/about/index.html"
+      "destination": "/about-us/index.html"
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact-us/index.html"
     },
     {
       "source": "/contact",
-      "destination": "/contact/index.html"
+      "destination": "/contact-us/index.html"
+    },
+    {
+      "source": "/editorial-policy",
+      "destination": "/editorial-policy/index.html"
     },
     {
       "source": "/privacy-policy",
       "destination": "/privacy-policy/index.html"
     },
     {
+      "source": "/terms-and-conditions",
+      "destination": "/terms-and-conditions/index.html"
+    },
+    {
       "source": "/terms",
-      "destination": "/terms/index.html"
+      "destination": "/terms-and-conditions/index.html"
     },
     {
       "source": "/disclaimer",
@@ -210,20 +235,36 @@
       "destination": "/hi/festivals/index.html"
     },
     {
+      "source": "/hi/about-us",
+      "destination": "/hi/about-us/index.html"
+    },
+    {
       "source": "/hi/about",
-      "destination": "/hi/about/index.html"
+      "destination": "/hi/about-us/index.html"
+    },
+    {
+      "source": "/hi/contact-us",
+      "destination": "/hi/contact-us/index.html"
     },
     {
       "source": "/hi/contact",
-      "destination": "/hi/contact/index.html"
+      "destination": "/hi/contact-us/index.html"
+    },
+    {
+      "source": "/hi/editorial-policy",
+      "destination": "/hi/editorial-policy/index.html"
     },
     {
       "source": "/hi/privacy-policy",
       "destination": "/hi/privacy-policy/index.html"
     },
     {
+      "source": "/hi/terms-and-conditions",
+      "destination": "/hi/terms-and-conditions/index.html"
+    },
+    {
       "source": "/hi/terms",
-      "destination": "/hi/terms/index.html"
+      "destination": "/hi/terms-and-conditions/index.html"
     },
     {
       "source": "/hi/disclaimer",

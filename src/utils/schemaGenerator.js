@@ -342,3 +342,89 @@ export function generateCollectionPageJsonLd({ title, description, url, recipes 
   };
 }
 
+/**
+ * 9. AboutPage JSON-LD Generator
+ */
+export function generateAboutPageJsonLd(lang = 'en') {
+  const isHi = lang === 'hi';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: isHi ? 'ज़ायका के बारे में — प्रामाणिक भारतीय रसोई परंपरा' : 'About Zaayka — Authentic Indian Home Cooking & Heritage',
+    description: isHi 
+      ? 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
+      : 'Learn about Zaayka, founded by Shahroz Khan to empower home cooks with authentic, kitchen-tested Indian recipes, smart cooking timers, and zero-waste cooking.',
+    url: isHi ? `${BASE_URL}/hi/about-us` : `${BASE_URL}/about-us`,
+    inLanguage: isHi ? 'hi' : 'en',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Zaayka',
+      url: BASE_URL,
+      logo: `${BASE_URL}/zaayka-logo.webp`,
+      founder: {
+        '@type': 'Person',
+        name: 'Shahroz Khan',
+        jobTitle: 'Founder & Culinary Director',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Ward No. 17, Near Majar Shareef',
+          addressLocality: 'Kakrala, Budaun',
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '243637',
+          addressCountry: 'IN'
+        }
+      }
+    }
+  };
+}
+
+/**
+ * 10. ContactPage JSON-LD Generator
+ */
+export function generateContactPageJsonLd(lang = 'en') {
+  const isHi = lang === 'hi';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: isHi ? 'ज़ायका से संपर्क करें — रसोई सहायता एवं सुझाव' : 'Contact Zaayka — Kitchen Support, Editorial & Recipe Inquiries',
+    description: isHi 
+      ? 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
+      : 'Get in touch with Zaayka founder Shahroz Khan and culinary editorial team for recipe questions, suggestions, or support at hello@zaayka.in.',
+    url: isHi ? `${BASE_URL}/hi/contact-us` : `${BASE_URL}/contact-us`,
+    inLanguage: isHi ? 'hi' : 'en',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Zaayka',
+      url: BASE_URL,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'hello@zaayka.in',
+        availableLanguage: ['English', 'Hindi'],
+        areaServed: 'IN'
+      }
+    }
+  };
+}
+
+/**
+ * 11. Generic WebPage JSON-LD Generator
+ */
+export function generateWebPageJsonLd({ title, description, url, lang = 'en' }) {
+  const isHi = lang === 'hi';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description: description,
+    url: url,
+    inLanguage: isHi ? 'hi' : 'en',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Zaayka',
+      url: BASE_URL,
+      logo: `${BASE_URL}/zaayka-logo.webp`
+    }
+  };
+}
+

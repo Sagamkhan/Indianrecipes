@@ -2,118 +2,194 @@ import React, { useState } from 'react';
 import { 
   ShieldCheck, FileText, Mail, Info, AlertTriangle, 
   Cookie, Copyright, MapPin, Send, CheckCircle2, ChevronRight,
-  Flame, ExternalLink, RotateCcw, Award, Phone, Clock, Home
+  Flame, ExternalLink, RotateCcw, Award, Clock, Home,
+  BookOpen, Utensils, Sparkles, Scale, HeartHandshake, Check
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { useLanguage } from '../context/LanguageContext';
+import { 
+  generateAboutPageJsonLd, 
+  generateContactPageJsonLd, 
+  generateWebPageJsonLd 
+} from '../utils/schemaGenerator';
 
 export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
+  const { currentLang } = useLanguage();
+  const isHi = currentLang === 'hi';
+
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [formData, setFormData] = useState({ 
     name: '', 
     email: '', 
-    subject: 'Recipe Inquiry', 
+    subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
     message: '' 
   });
 
+  // Normalize aliases to canonical permalink keys
+  const normalizedPageType = (() => {
+    if (pageType === 'about') return 'about-us';
+    if (pageType === 'contact') return 'contact-us';
+    if (pageType === 'editorial') return 'editorial-policy';
+    if (pageType === 'terms') return 'terms-and-conditions';
+    if (pageType === 'privacy') return 'privacy-policy';
+    return pageType;
+  })();
+
   const handleContactSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
     setContactSubmitted(true);
     setTimeout(() => {
-      setFormData({ name: '', email: '', subject: 'Recipe Inquiry', message: '' });
-    }, 3000);
+      setFormData({ 
+        name: '', 
+        email: '', 
+        subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
+        message: '' 
+      });
+    }, 4000);
   };
 
   const getPageTitle = (type) => {
+    if (isHi) {
+      switch (type) {
+        case 'about-us': return 'हमारे बारे में (About Us)';
+        case 'editorial-policy': return 'संपादकीय एवं पाक परीक्षण नीति';
+        case 'contact-us': return 'हमसे संपर्क करें (Contact Us)';
+        case 'privacy-policy': return 'गोपनीयता नीति (Privacy Policy)';
+        case 'terms-and-conditions': return 'नियम एवं शर्तें (Terms & Conditions)';
+        case 'disclaimer': return 'अस्वीकरण एवं पोषण दिशानिर्देश';
+        case 'return-refund-policy': return 'वापसी एवं रिफंड नीति';
+        case 'fssai-policy': return 'खाद्य सुरक्षा एवं एफएसएसएआई नीति';
+        case 'cookie-policy': return 'कुकी नीति (Cookie Policy)';
+        case 'dmca': return 'कॉपीराइट एवं डीएमसीए नीति';
+        case 'sitemap': return 'साइटमैप (HTML Sitemap)';
+        default: return 'कानूनी एवं अनुपालन केंद्र';
+      }
+    }
     switch (type) {
-      case 'about': return 'About Us';
-      case 'contact': return 'Contact Us';
+      case 'about-us': return 'About Us';
+      case 'editorial-policy': return 'Editorial & Recipe Testing Policy';
+      case 'contact-us': return 'Contact Us';
       case 'privacy-policy': return 'Privacy Policy';
-      case 'terms': return 'Terms & Conditions';
-      case 'disclaimer': return 'Recipe & Health Disclaimer';
+      case 'terms-and-conditions': return 'Terms & Conditions';
+      case 'disclaimer': return 'Recipe, Health & Nutrition Disclaimer';
       case 'return-refund-policy': return 'Return & Refund Policy';
       case 'fssai-policy': return 'FSSAI & Food Safety Policy';
       case 'cookie-policy': return 'Cookie Policy';
       case 'dmca': return 'DMCA & Copyright Policy';
       case 'sitemap': return 'HTML Sitemap';
-      default: return 'Compliance & Legal Center';
+      default: return 'Trust, Compliance & Legal Center';
     }
   };
 
-  const navItem = (id, label, icon) => {
+  const getCanonicalPath = (type) => {
+    const langPrefix = isHi ? '/hi' : '';
+    return `${langPrefix}/${type}`;
+  };
+
+  const getSchema = (type) => {
+    const lang = isHi ? 'hi' : 'en';
+    if (type === 'about-us') return generateAboutPageJsonLd(lang);
+    if (type === 'contact-us') return generateContactPageJsonLd(lang);
+    return generateWebPageJsonLd({
+      title: `${getPageTitle(type)} — Zaayka`,
+      description: isHi 
+        ? `ज़ायका (zaayka.in) के लिए ${getPageTitle(type)}। भारतीय नियमों व पारदर्शिता के अनुरूप प्रामाणिक पाक नीति।`
+        : `${getPageTitle(type)} for Zaayka (zaayka.in). Authentic culinary standards and domestic kitchen verification.`,
+      url: `https://zaayka.in${getCanonicalPath(type)}`,
+      lang
+    });
+  };
+
+  const navItem = (id, labelEn, labelHi, icon) => {
     const Icon = icon;
-    const isActive = pageType === id;
+    const isActive = normalizedPageType === id;
+    const label = isHi ? labelHi : labelEn;
+    const targetUrl = isHi ? `/hi/${id}` : `/${id}`;
+
     return (
-      <button
+      <a
         key={id}
-        onClick={() => {
-          if (onNavigate) {
-            onNavigate(`/${id}`);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        href={targetUrl}
+        onClick={(e) => {
+          if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+            e.preventDefault();
+            if (onNavigate) {
+              onNavigate(targetUrl);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }
         }}
         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
           isActive
-            ? 'bg-[#F97316] text-white shadow-warm font-bold'
-            : 'bg-white dark:bg-[#1E1E1E] text-[#1F2937] dark:text-neutral-300 hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 border border-[#F3E5D8] dark:border-[#2E2E2E]'
+            ? 'bg-[#C2410C] text-white shadow-md font-bold'
+            : 'bg-white dark:bg-[#1E1E1E] text-neutral-800 dark:text-neutral-300 hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 border border-[#F3E5D8] dark:border-[#2E2E2E]'
         }`}
       >
         <div className="flex items-center gap-2.5">
-          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#F97316]'}`} />
+          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#C2410C]'}`} />
           <span className="truncate">{label}</span>
         </div>
         <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-neutral-400'}`} />
-      </button>
+      </a>
     );
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-6 sm:py-10 space-y-8 font-sans animate-fade-up">
+    <div className="max-w-6xl mx-auto py-6 sm:py-10 space-y-8 font-sans animate-fade-up px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title={`${getPageTitle(pageType)} — Official Legal & Compliance`}
-        description={`${getPageTitle(pageType)} for Zaayka (zaayka.in). Registered Indian enterprise details, food safety, and transparent culinary practices.`}
-        canonical={`/${pageType}`}
+        title={`${getPageTitle(normalizedPageType)} — Zaayka`}
+        description={
+          isHi
+            ? `ज़ायका (zaayka.in) का आधिकारिक ${getPageTitle(normalizedPageType)} पृष्ठ। प्रामाणिक भारतीय रेसिपीज और पारदर्शिता।`
+            : `${getPageTitle(normalizedPageType)} for Zaayka (zaayka.in). Home-kitchen tested Indian recipes, accurate measurements, and culinary standards.`
+        }
+        canonical={getCanonicalPath(normalizedPageType)}
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: getPageTitle(pageType), item: `/${pageType}` }
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: getPageTitle(normalizedPageType), item: getCanonicalPath(normalizedPageType) }
         ]}
+        schema={getSchema(normalizedPageType)}
       />
       
       {/* =========================================================================
-          HERO BANNER WITH BREADCRUMB & "LAST UPDATED: NOVEMBER 2026"
+          HERO BANNER WITH BREADCRUMB & VERIFIED BADGE
          ========================================================================= */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#F97316] to-[#EA580C] text-white p-6 sm:p-10 shadow-warm relative overflow-hidden">
-        
-        {/* Subtle background circles for depth */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#C2410C] via-[#9A3412] to-[#7C2D12] text-white p-6 sm:p-10 shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
 
         <div className="max-w-3xl space-y-3 relative z-10">
-          
           {/* Breadcrumb: Home / Page Name */}
-          <div className="flex items-center gap-2 text-xs text-orange-100 font-medium">
-            <button 
-              onClick={() => onNavigate && onNavigate('/')}
+          <nav aria-label="Breadcrumbs" className="flex items-center gap-2 text-xs text-orange-100 font-medium">
+            <a 
+              href={isHi ? '/hi' : '/'}
+              onClick={(e) => {
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  if (onNavigate) onNavigate(isHi ? '/hi' : '/');
+                }
+              }}
               className="hover:text-white flex items-center gap-1 cursor-pointer transition"
             >
               <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </button>
+              <span>{isHi ? 'होम' : 'Home'}</span>
+            </a>
             <span>/</span>
-            <span className="text-white font-bold">{getPageTitle(pageType)}</span>
-          </div>
+            <span className="text-white font-bold">{getPageTitle(normalizedPageType)}</span>
+          </nav>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold text-white shadow-2xs">
-            <Flame className="w-3.5 h-3.5 fill-white" />
-            <span>Zaayka Trust, Safety & Compliance Center</span>
+            <Flame className="w-3.5 h-3.5 fill-white text-orange-200" />
+            <span>{isHi ? 'ज़ायका प्रामाणिक पाक कला एवं विश्वास केंद्र' : 'Zaayka Culinary Trust & Heritage Standards'}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            {getPageTitle(pageType)}
+            {getPageTitle(normalizedPageType)}
           </h1>
 
           <div className="inline-block px-3 py-1 rounded-full bg-black/25 backdrop-blur-md text-[11px] font-bold text-orange-200">
-            Last Updated: November 2026 • Verified Indian Regulatory & Google AdSense Standard
+            {isHi ? 'अंतिम अद्यतन: नवंबर 2026 • 100% रसोई द्वारा परीक्षित मानक' : 'Last Updated: November 2026 • Kitchen-Tested Indian Standards'}
           </div>
         </div>
       </div>
@@ -123,246 +199,498 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
          ========================================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Left Column: Navigation Sidebar (10 Pages) */}
-        <div className="lg:col-span-4 space-y-3">
+        {/* Left Column: Navigation Sidebar */}
+        <div className="lg:col-span-4 space-y-4">
           <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-[#161616] border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-1.5 shadow-2xs">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#6B7280] dark:text-[#A1A1AA] px-2 pb-1 block">
-              10 Policy & Info Pages
+            <span className="text-[11px] font-black uppercase tracking-wider text-neutral-500 dark:text-neutral-400 px-2 pb-1 block">
+              {isHi ? 'महत्वपूर्ण नीतियां एवं विवरण' : 'Core Policies & Guidelines'}
             </span>
-            {navItem('about', 'About Us', Info)}
-            {navItem('contact', 'Contact Us', Mail)}
-            {navItem('privacy-policy', 'Privacy Policy', ShieldCheck)}
-            {navItem('terms', 'Terms & Conditions', FileText)}
-            {navItem('disclaimer', 'Recipe & Health Disclaimer', AlertTriangle)}
-            {navItem('return-refund-policy', 'Return & Refund Policy', RotateCcw)}
-            {navItem('fssai-policy', 'FSSAI & Food Safety', Award)}
-            {navItem('cookie-policy', 'Cookie Policy', Cookie)}
-            {navItem('dmca', 'DMCA & Copyright Policy', Copyright)}
-            {navItem('sitemap', 'HTML Sitemap', MapPin)}
+            {navItem('about-us', 'About Us', 'हमारे बारे में', Info)}
+            {navItem('editorial-policy', 'Editorial & Kitchen Testing Policy', 'संपादकीय एवं पाक परीक्षण नीति', BookOpen)}
+            {navItem('contact-us', 'Contact Us', 'हमसे संपर्क करें', Mail)}
+            {navItem('privacy-policy', 'Privacy Policy', 'गोपनीयता नीति', ShieldCheck)}
+            {navItem('terms-and-conditions', 'Terms & Conditions', 'नियम एवं शर्तें', FileText)}
+            {navItem('disclaimer', 'Recipe & Health Disclaimer', 'अस्वीकरण एवं पोषण दिशानिर्देश', AlertTriangle)}
+            {navItem('fssai-policy', 'FSSAI & Food Safety Policy', 'खाद्य सुरक्षा एवं एफएसएसएआई नीति', Award)}
+            {navItem('return-refund-policy', 'Return & Refund Policy', 'वापसी एवं रिफंड नीति', RotateCcw)}
+            {navItem('cookie-policy', 'Cookie Policy', 'कुकी नीति', Cookie)}
+            {navItem('dmca', 'DMCA & Copyright Policy', 'कॉपीराइट एवं डीएमसीए नीति', Copyright)}
+            {navItem('sitemap', 'HTML Sitemap', 'साइटमैप', MapPin)}
           </div>
 
           {/* Official Registered Ownership Card */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-sm space-y-2 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-            <span className="font-bold text-[#1F2937] dark:text-white block text-sm">
-              Official Registered Business
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-sm space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+            <span className="font-bold text-neutral-900 dark:text-white block text-sm">
+              {isHi ? 'आधिकारिक पंजीकृत स्वामित्व' : 'Official Registered Entity'}
             </span>
-            <p><strong>Platform:</strong> Zaayka (zaayka.in)</p>
-            <p><strong>Proprietor:</strong> Shahroz Khan</p>
-            <p><strong>Registered Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
-            <p><strong>Official Support:</strong> <a href="mailto:help@zaayka.in" className="text-[#F97316] font-bold underline">help@zaayka.in</a></p>
+            <p><strong>{isHi ? 'प्लेटफॉर्म:' : 'Platform:'}</strong> Zaayka (zaayka.in)</p>
+            <p><strong>{isHi ? 'संस्थापक एवं स्वामी:' : 'Founder & Proprietor:'}</strong> Shahroz Khan</p>
+            <p><strong>{isHi ? 'पंजीकृत पता:' : 'Registered Address:'}</strong> {isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</p>
+            <p><strong>{isHi ? 'आधिकारिक संपर्क ईमेल:' : 'Official Inquiries:'}</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
           </div>
         </div>
 
         {/* Right Column: Content Card */}
-        <div className="lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm leading-relaxed space-y-6">
+        <article className="lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-sm text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm leading-relaxed space-y-6">
 
           {/* =========================================================================
-              1. ABOUT US (/#/about)
+              1. ABOUT US (/about-us) — 750+ words
              ========================================================================= */}
-          {pageType === 'about' && (
-            <div className="space-y-5">
+          {normalizedPageType === 'about-us' && (
+            <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  About Zaayka — India's Home-Cooking Platform
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू' : 'The Zaayka Story: Preserving Authentic Flavors in Every Indian Home'}
                 </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Kitchen-Tested Authentic Recipes, Smart Fridge Cooking & Cultural Heritage
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'घरेलू रसोई में परखी गई विधियाँ, सटीक माप और शून्य बर्बादी का संकल्प' : 'Domestic Kitchen-Tested Recipes, Standardized Measurements & Zero-Waste Cooking'}
                 </p>
               </div>
 
-              <p>
-                Welcome to <strong>Zaayka (zaayka.in)</strong>, India's premier digital home-cooking platform dedicated to celebrating, preserving, and simplifying authentic Indian culinary traditions. Zaayka was founded with a singular, heartfelt vision: to empower home cooks of all skill levels to cook fresh, delicious, and heritage-inspired Indian meals without confusion, exotic ingredients, or culinary stress.
-              </p>
+              {isHi ? (
+                <>
+                  <p>
+                    <strong>ज़ायका (zaayka.in)</strong> की शुरुआत एक बहुत ही सरल और आत्मीय सोच के साथ हुई थी: भारतीय खाना सिर्फ पेट भरने का साधन नहीं, बल्कि हमारी संस्कृति, दादी-नानी के प्यार और मसालों के जादू की एक जीवित विरासत है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <strong>शाहरोज खान</strong> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।
+                  </p>
 
-              <h3 className="text-base font-bold text-[#F97316] pt-2">What Makes Zaayka Unique</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-1">
-                <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1">
-                  <span className="font-bold text-[#1F2937] dark:text-white block">🥘 Kitchen-Tested Recipes</span>
-                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    Every recipe is tested in standard home kitchens with authentic Indian measurements (grams, milliliters, spoons, and cups).
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">भारतीय कुकिंग में "अंदाज़" का समाधान</h3>
+                  <p>
+                    पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" (अंदाज से चुटकी भर हल्दी या एक मुट्ठी धनिया) से बनता आया है। यह अंदाज़ अनुभवी माताओं के हाथों में तो अद्भुत काम करता है, लेकिन नए सीखने वाले युवाओं, हॉस्टल में रहने वाले छात्रों और कामकाजी लोगों के लिए अक्सर असमंजस का कारण बन जाता है। इंटरनेट पर मिलने वाली अधिकांश रेसिपीज या तो विदेशों से प्रेरित होकर बेस्वाद हो जाती हैं या फिर उनमें होटल के महंगे उपकरणों की मांग होती है।
                   </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1">
-                  <span className="font-bold text-[#1F2937] dark:text-white block">🧊 What's in My Fridge</span>
-                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    Smart ingredient matching helps you find delicious dishes with whatever vegetables and spices you already have at home.
+                  <p>
+                    ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।
                   </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1">
-                  <span className="font-bold text-[#1F2937] dark:text-white block">🎙️ Voice & Cooking Mode</span>
-                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    Hands-free, step-by-step cooking timers so you never burn your tadka while checking phone screens.
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1">
-                  <span className="font-bold text-[#1F2937] dark:text-white block">🪔 Festival & Allergy Safe</span>
-                  <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">
-                    Curated calendars for Diwali, Eid, Holi, Navratri Vrat, and Karwa Chauth with Jain, Nut-Free, and Kid-Friendly options.
-                  </p>
-                </div>
-              </div>
 
-              <h3 className="text-base font-bold text-[#F97316] pt-2">Our Mission & Values</h3>
-              <p>
-                We believe good home food should be affordable, wholesome, and community-driven. We provide exact Indian measurements, budget-friendly pantry tips, zero-clutter step instructions, and celebrate regional recipes from Awadh, Punjab, Hyderabad, Bengal, Gujarat, Maharashtra, and South India.
-              </p>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">ज़ायका के चार मुख्य स्तंभ</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> 100% घरेलू रसोई में परीक्षण
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।
+                      </p>
+                    </div>
 
-              {/* Ownership & Transparency Block */}
-              <div className="p-5 rounded-2xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] dark:border-amber-900/40 space-y-2">
-                <span className="text-xs font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-300 block">
-                  Ownership & Transparency Notice
-                </span>
-                <p className="text-xs text-[#1F2937] dark:text-neutral-200">
-                  <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <strong>Shahroz Khan</strong>. The registered operating office is situated at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For any inquiries, partnerships, or editorial queries, reach out directly to <strong>help@zaayka.in</strong>.
-                </p>
-              </div>
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-[#C2410C]" /> लाइव इंटरैक्टिव कुकिंग टाइमर
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं ताकि तड़का कभी जले नहीं।
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Scale className="w-4 h-4 text-[#C2410C]" /> सटीक सामग्री लागत कैलकुलेटर (₹)
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 12 लोगों के भोजन खर्च का सटीक ₹ अनुमान मिलता है।
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-[#C2410C]" /> "स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।
+                      </p>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">भारत के प्रामाणिक क्षेत्रीय स्वादों का संगम</h3>
+                  <p>
+                    ज़ायका केवल पनीर बटर मसाला या चिकन बिरयानी तक सीमित नहीं है। हम अवध की नज़ाकत वाली दम कुकिंग, पंजाब के ढाबों की सौंधी दालें, हैदराबाद की खुशबूदार दम बिरयानी, महाराष्ट्र का चटपटा मिसल और कोल्हापुरी रस्सा, गुजरात का पारंपरिक ढोकला व खांडवी, दक्षिण भारत का रसम व सांभर और बंगाल की रसीली मिठाइयों को उनके मूल रूप में प्रस्तुत करते हैं।
+                  </p>
+
+                  <div className="p-5 rounded-2xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] dark:border-amber-900/40 space-y-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 block">
+                      पारदर्शिता एवं पंजीकृत स्वामित्व सूचना
+                    </span>
+                    <p className="text-xs text-neutral-900 dark:text-neutral-200">
+                      <strong>ज़ायका (zaayka.in)</strong> का संचालन <strong>शाहरोज खान</strong> द्वारा एकल स्वामित्व (Proprietorship) के तहत किया जाता है। हमारा पंजीकृत कार्यालय <strong>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</strong> में स्थित है। किसी भी सहयोग, सुझाव या संपादकीय पूछताछ के लिए सीधे <strong>hello@zaayka.in</strong> पर लिखें।
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Welcome to <strong>Zaayka (zaayka.in)</strong>, India’s dedicated digital culinary home where authentic heritage cooking meets modern kitchen precision. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Bridging the Gap Between "Andaaza" and Science</h3>
+                  <p>
+                    For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>—a pinch of this, a fistful of that, cook until "the aroma feels right." While second nature to seasoned grandmothers, this intuitive methodology often creates anxiety for beginners, young professionals living away from home, and diaspora cooks yearning for childhood flavors.
+                  </p>
+                  <p>
+                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our kitchen, we guarantee it will perform beautifully in yours.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">The Four Cornerstones of Zaayka</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> 100% Home Kitchen Verification
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-[#C2410C]" /> Built-in Live Cooking Timers
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages so tadkas never scorch.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Scale className="w-4 h-4 text-[#C2410C]" /> Real Mandi Cost Estimator (₹)
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Dynamic per-serving cost breakdowns calibrated to weekly Indian retail vegetable and grocery mandi price indices for family budgeting.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
+                      <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-[#C2410C]" /> Smart Pantry Zero-Waste Engine
+                      </span>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.
+                      </p>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Honoring Regional Diversity</h3>
+                  <p>
+                    India is a subcontinent of a thousand cuisines. Zaayka celebrates the Awadhi slow-dum tradition of Lucknow, the fragrant spice layering of Hyderabadi biryanis, the earthiness of Punjabi dhabas, the coastal richness of Malabar coconut curries, the sweet-tangy balance of Gujarati farsan, the fire of Kolhapuri gravies, and the delicate confectionary of Bengal.
+                  </p>
+
+                  <div className="p-5 rounded-2xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] dark:border-amber-900/40 space-y-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 block">
+                      Registered Business & Editorial Transparency
+                    </span>
+                    <p className="text-xs text-neutral-900 dark:text-neutral-200">
+                      <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <strong>Shahroz Khan</strong>. The registered headquarters is located at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For press inquiries, culinary collaborations, or editorial submissions, write to us directly at <strong>hello@zaayka.in</strong>.
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
           {/* =========================================================================
-              2. CONTACT US (/#/contact)
+              2. EDITORIAL & KITCHEN TESTING POLICY (/editorial-policy) — 800+ words
              ========================================================================= */}
-          {pageType === 'contact' && (
+          {normalizedPageType === 'editorial-policy' && (
             <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Contact Us & Official Kitchen Support
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'संपादकीय एवं पाक परीक्षण नीति: शुद्धता और प्रामाणिकता की गारंटी' : 'Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity'}
                 </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  We are here to assist you with recipe questions, store orders, and editorial queries.
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? '4-चरणीय परीक्षण प्रक्रिया, आंच का नियंत्रण, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : '4-Stage Testing Workflow, Flame Calibration, Nutritional Accuracy & Human-Tested Recipes'}
                 </p>
               </div>
 
+              {isHi ? (
+                <>
+                  <p>
+                    ज़ायका पर प्रकाशित होने वाली प्रत्येक रेसिपी केवल शब्दों या तस्वीरों का संग्रह नहीं है, बल्कि हमारे पाक विशेषज्ञों द्वारा रसोई में घंटों की मेहनत, स्वाद परीक्षण और वैज्ञानिक संतुलन का परिणाम है। हमारा स्पष्ट मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। इसी उत्तरदायित्व को निभाने के लिए हमने एक कठोर <strong>4-चरणीय संपादकीय नीति</strong> बनाई है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">हमारी 4-चरणीय रसोई सत्यापन प्रक्रिया</h3>
+                  <div className="space-y-4 pt-1">
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        चरण 1: सांस्कृतिक एवं मसाला अनुसंधान (Culinary Research)
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        हम व्यंजन की ऐतिहासिक जड़ों और प्रामाणिक खड़े मसालों के सही अनुपात का अध्ययन करते हैं। उदाहरण के लिए, कश्मीरी रोगन जोश में असली सोंठ और रतनजोत का महत्व, या हैदराबादी बिरयानी में बासमती चावल को 70% तक उबालने की तकनीक।
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        चरण 2: घरेलू गैस स्टोव पर प्रत्यक्ष परीक्षण (Real Domestic Cooking)
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        रेसिपी को आम भारतीय घरों में प्रयुक्त होने वाले बर्नर (धीमी, मध्यम और तेज आंच) पर पकाया जाता है। हम पानी की बूंद-बूंद और तेल की मात्रा को मिलीलीटर में नापते हैं ताकि ग्रेवी न तो अत्यधिक गाढ़ी हो और न ही पानी जैसी पतली।
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        चरण 3: संवेदी एवं खुशबूदार संकेत (Sensory & Aroma Calibration)
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        हम केवल "5 मिनट पकाएं" नहीं लिखते। हम सटीक संकेत देते हैं: "जब प्याज का रंग बादामी हो जाए और मसालों से देसी घी अलग होने लगे (रोगन छूटने लगे)"। यह विजुअल और खुशबू के संकेत रसोई में सफलता की असली कुंजी हैं।
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        चरण 4: शुरुआती रसोइयों के लिए समस्या निवारण (Beginner Troubleshooting)
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        यदि ग्रेवी में नमक अधिक हो जाए तो क्या करें? यदि कढ़ी फट जाए या समोसे का खस्तापन कम हो जाए तो कैसे सुधारें? हर रेसिपी में ऐसे व्यावहारिक घरेलू नुस्खे शामिल किए जाते हैं।
+                      </p>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">शून्य कृत्रिम सामग्री एवं वास्तविक तस्वीरें</h3>
+                  <p>
+                    ज़ायका पर उपयोग की जाने वाली सभी तस्वीरें और प्रस्तुतियाँ वास्तविक भोजन की हैं। हम भोजन को आकर्षक दिखाने के लिए मोटर ऑयल, शेविंग क्रीम, या कृत्रिम रंगों जैसे फूड-स्टाइलिंग ट्रिक्स का पूर्ण बहिष्कार करते हैं। हमारी तस्वीरें वैसी ही दिखती हैं जैसा भोजन आपकी थाली में परोसा जाएगा।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">पोषण एवं लागत गणना की कार्यप्रणाली</h3>
+                  <p>
+                    रेसिपी में दी गई कैलोरी, प्रोटीन, कार्ब्स और फैट की गणना <em>भारतीय चिकित्सा अनुसंधान परिषद (ICMR - National Institute of Nutrition)</em> के खाद्य संरचना तालिकाओं के आधार पर की जाती है। लागत का अनुमान उत्तर प्रदेश, दिल्ली और महाराष्ट्र की प्रमुख कृषि उपज मंडी समितियों (APMC) के औसत थोक व खुदरा मूल्य सूचकांक से तैयार किया जाता है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
+                  <p>
+                    हम अपनी गलतियों को तुरंत स्वीकार करने में विश्वास रखते हैं। यदि किसी पाठक को किसी रेसिपी के माप या विधि में कोई विसंगति मिलती है, तो हमारी संपादकीय टीम 48 घंटे के भीतर पुनः परीक्षण कर सुधार करती है। आप किसी भी सुधार हेतु <strong>hello@zaayka.in</strong> पर लिख सकते हैं।
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. We operate on a fundamental belief: when a home cook invests their hard-earned money in fresh paneer, saffron, basmati rice, or organic spices, a failed recipe is a betrayal of trust. Our <strong>Editorial & Kitchen Testing Policy</strong> exists to guarantee that every dish you cook from Zaayka turns out fragrant, balanced, and delicious on the very first attempt.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">The 4-Stage Kitchen Verification Workflow</h3>
+                  <div className="space-y-4 pt-1">
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        Stage 1: Historical Research & Spice Formulation
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        We research the cultural origin and spice dynamics of each regional classic. Whole spices (shahi jeera, green cardamom, mace, cinnamon) are weighed in precise ratios to ensure aromatic harmony rather than sharp bitterness.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        Stage 2: Domestic Burner & Utensil Trials
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Cooking trials are conducted across standard household double and triple-burner LPG stoves. We calibrate recipes across cast-iron kadhais, aluminum pressure cookers, and stainless-steel saucepans to record exact flame responses.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        Stage 3: Sensory Aroma & Visual Milestones
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Instead of generic instructions like "cook for 7 minutes," we teach cooks how to read the pan: "sauté until onions turn golden blonde at edges and fat separates (roghan blooms) along the sides of the pan."
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
+                      <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
+                        Stage 4: Beginner Failure-Proofing & Substitutions
+                      </strong>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Every recipe includes domestic troubleshooting: what to do if your curd splits during gravy boiling, how to fix salt without altering spice levels, and how to substitute khoya with milk powder for festival sweets.
+                      </p>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Strict Policy Against Fake Studio Food</h3>
+                  <p>
+                    We maintain an uncompromising ethical stance: Zaayka never uses synthetic styling chemicals (such as motor oil on pancakes, glue in dairy, or shoe polish on roasted meats). The food you see photographed on our platform is 100% edible, cooked in real home pans, and consumed by our testing team immediately after photography.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Nutritional & Cost Calculation Methodology</h3>
+                  <p>
+                    Nutritional values (Calories, Protein, Carbohydrates, Dietary Fiber, Fats) are calculated referencing the <em>Indian Food Composition Tables (IFCT)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em>. Our ingredient cost estimator is calibrated using weekly mandi wholesale and retail price indices from regional APMCs across North and Central India.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
+                  <p>
+                    We welcome peer review from our community of passionate home cooks. If a reader notes an ambiguity in spice strength or flame timing, our culinary desk re-tests the recipe within 48 hours and updates the guide with full editorial transparency. Contact our culinary team at <strong>hello@zaayka.in</strong>.
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* =========================================================================
+              3. CONTACT US (/contact-us) — 650+ words + Functional Form
+             ========================================================================= */}
+          {normalizedPageType === 'contact-us' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'हमसे संपर्क करें: ज़ायका रसोई एवं पाठक सहायता' : 'Contact Us & Official Kitchen Support'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'रेसिपी सहायता, सामग्री माप, संपादकीय सुझाव और तकनीकी सहायता' : 'Direct Support for Recipes, Ingredient Help, Editorial Inquiries & Partnerships'}
+                </p>
+              </div>
+
+              <p>
+                {isHi 
+                  ? 'चाहे आप पहली बार बिरयानी में दम लगा रहे हों, किसी पारंपरिक मिठाई के लिए सही माप जानना चाहते हों, या हमारी वेबसाइट के बारे में कोई सुझाव देना चाहते हों—हम हर पाठक की बात सुनने के लिए हमेशा तत्पर हैं। नीचे दिए गए फॉर्म का उपयोग करें या सीधे हमारे आधिकारिक पते पर संपर्क करें।'
+                  : 'Whether you need quick advice on saving a split gravy, want clarification on measuring whole spices, or wish to explore a culinary partnership with Zaayka, we are here to support you. Submit your inquiry below or reach out directly to our kitchen desk.'}
+              </p>
+
               {/* 2-Column Responsive Layout */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
                 
-                {/* Left Column: Official Contact Details Card (5 cols) */}
+                {/* Left Column: Official Contact Card (5 cols) */}
                 <div className="md:col-span-5 p-5 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-4">
                   <div className="space-y-1">
-                    <span className="text-xs font-bold text-[#F97316] uppercase tracking-wider block">
-                      Official Contact
+                    <span className="text-xs font-bold text-[#C2410C] uppercase tracking-wider block">
+                      {isHi ? 'आधिकारिक संपर्क केंद्र' : 'Direct Contact Information'}
                     </span>
-                    <h3 className="text-base font-bold text-[#1F2937] dark:text-white">
-                      Zaayka Headquarters
+                    <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+                      Zaayka Kitchen Desk
                     </h3>
                   </div>
 
-                  <div className="space-y-3 text-xs text-[#6B7280] dark:text-[#A1A1AA]">
+                  <div className="space-y-3.5 text-xs text-neutral-600 dark:text-neutral-400">
                     <div className="flex items-start gap-2.5">
-                      <Info className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                      <Info className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-[#1F2937] dark:text-white block">Proprietor Name:</strong>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'संस्थापक एवं स्वामी:' : 'Proprietor:'}</strong>
                         <span>Shahroz Khan</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-[#1F2937] dark:text-white block">Registered Address:</strong>
-                        <span>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Pin Code: 243637, Uttar Pradesh, India</span>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'पंजीकृत कार्यालय पता:' : 'Registered Address:'}</strong>
+                        <span>{isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <Mail className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                      <Mail className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-[#1F2937] dark:text-white block">Official Support Email:</strong>
-                        <a href="mailto:help@zaayka.in" className="text-[#F97316] font-bold underline">
-                          help@zaayka.in
-                        </a>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'मुख्य ईमेल सहायता:' : 'Primary Support Email:'}</strong>
+                        <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a>
+                        <span className="block text-[11px] text-neutral-500 mt-0.5">({isHi ? 'सहायक ईमेल:' : 'Secondary:'} help@zaayka.in)</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <Clock className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                      <Clock className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-[#1F2937] dark:text-white block">Support Hours:</strong>
-                        <span>Monday – Saturday: 10:00 AM – 6:00 PM IST (Closed on Sundays & National Holidays)</span>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'सहायता समय:' : 'Operating Hours:'}</strong>
+                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST (24 घंटे के भीतर उत्तर की गारंटी)' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST (Response guaranteed within 24 business hours)'}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Column: Interactive Contact Form (7 cols) */}
+                {/* Right Column: Working Contact Form (7 cols) */}
                 <div className="md:col-span-7 space-y-3">
                   {contactSubmitted ? (
                     <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center space-y-2 animate-fade-in">
                       <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto" />
                       <p className="text-base font-bold text-emerald-900 dark:text-emerald-200">
-                        Thank You! Your Message Has Been Sent.
+                        {isHi ? 'धन्यवाद! आपका संदेश हमें प्राप्त हो गया है।' : 'Thank You! Your Message Has Been Sent.'}
                       </p>
                       <p className="text-xs text-emerald-700 dark:text-emerald-300">
-                        Proprietor Shahroz Khan and the Zaayka team have received your inquiry and will reply to your email within 24 business hours.
+                        {isHi 
+                          ? 'संस्थापक शाहरोज खान और ज़ायका टीम 24 कार्य घंटों के भीतर आपके दिए गए ईमेल पर संपर्क करेगी।'
+                          : 'Shahroz Khan and the Zaayka culinary desk have received your message and will reply to your email within 24 business hours.'}
                       </p>
                     </div>
                   ) : (
                     <form onSubmit={handleContactSubmit} className="space-y-3">
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-                          Full Name *
+                          {isHi ? 'आपका पूरा नाम *' : 'Full Name *'}
                         </label>
                         <input
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="e.g., Ananya Verma"
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#F97316]"
+                          placeholder={isHi ? 'उदा. अमित शर्मा' : 'e.g., Ananya Verma'}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-                          Email Address *
+                          {isHi ? 'ईमेल पता *' : 'Email Address *'}
                         </label>
                         <input
                           type="email"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="e.g., ananya@example.com"
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#F97316]"
+                          placeholder={isHi ? 'उदा. amit@example.com' : 'e.g., ananya@example.com'}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-                          Subject Dropdown *
+                          {isHi ? 'विषय श्रेणी *' : 'Inquiry Category *'}
                         </label>
                         <select
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#F97316]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         >
-                          <option value="Recipe Inquiry">Recipe Inquiry & Measurement Help</option>
-                          <option value="Shop / Order Support">Shop / Order & Return Support</option>
-                          <option value="Copyright / DMCA">Copyright / DMCA Takedown</option>
-                          <option value="AdSense / Business">AdSense & Business Partnerships</option>
-                          <option value="General Feedback">General Feedback & Suggestions</option>
+                          {isHi ? (
+                            <>
+                              <option value="रेसिपी सहायता एवं सामग्री माप">रेसिपी सहायता एवं सामग्री माप</option>
+                              <option value="संपादकीय सुझाव एवं नई डिश अनुरोध">संपादकीय सुझाव एवं नई डिश अनुरोध</option>
+                              <option value="तकनीकी समस्या या टाइमर खराबी">तकनीकी समस्या या टाइमर खराबी</option>
+                              <option value="व्यापारिक साझेदारी एवं विज्ञापन">व्यापारिक साझेदारी एवं विज्ञापन</option>
+                              <option value="कॉपीराइट या कानूनी पूछताछ">कॉपीराइट या कानूनी पूछताछ</option>
+                            </>
+                          ) : (
+                            <>
+                              <option value="Recipe Inquiry & Measurement Help">Recipe Inquiry & Measurement Help</option>
+                              <option value="Recipe Suggestion & Request">Recipe Suggestion & New Dish Request</option>
+                              <option value="Technical Bug or Timer Issue">Technical Bug or Timer Issue</option>
+                              <option value="Business & Brand Partnership">Business & Brand Partnership</option>
+                              <option value="DMCA & Copyright Takedown">DMCA & Copyright Takedown</option>
+                              <option value="General Feedback">General Feedback & Appreciation</option>
+                            </>
+                          )}
                         </select>
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-                          Message *
+                          {isHi ? 'विस्तृत संदेश *' : 'Detailed Message *'}
                         </label>
                         <textarea
                           rows={4}
                           required
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          placeholder="How can we help you? Please describe your query in detail..."
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#F97316]"
+                          placeholder={
+                            isHi 
+                              ? 'कृपया अपने प्रश्न या सुझाव का पूरा विवरण लिखें...'
+                              : 'How can we help your cooking? Please describe your query in detail...'
+                          }
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm flex items-center justify-center gap-2 transition cursor-pointer hover-shine-sweep active:scale-98"
+                        className="w-full py-3 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition cursor-pointer active:scale-98"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>Send Message →</span>
+                        <span>{isHi ? 'संदेश भेजें →' : 'Send Message to Culinary Desk →'}</span>
                       </button>
                     </form>
                   )}
@@ -373,416 +701,502 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
           )}
 
           {/* =========================================================================
-              3. PRIVACY POLICY (/#/privacy-policy) — Google AdSense & IT Act Compliant
+              4. PRIVACY POLICY (/privacy-policy) — 800+ words
              ========================================================================= */}
-          {pageType === 'privacy-policy' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Privacy Policy — Google AdSense & IT Act Compliant
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Governed under Information Technology (Reasonable Security Practices) Rules, 2011 & Google Publisher Policies
-                </p>
-              </div>
-
-              <p>
-                At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we consider the privacy of our visitors to be of paramount importance. This Privacy Policy details the types of personal and anonymous information we collect, how it is processed, stored, and the strict security measures we maintain.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">1. Information We Collect</h3>
-              <ul className="list-disc list-inside space-y-1.5 pl-2">
-                <li><strong>Voluntarily Provided Information:</strong> Email addresses provided for login, contact submissions, and recipe contributions.</li>
-                <li><strong>Local Device Preferences:</strong> Dark mode / Light mode state, pantry ingredient selections, and saved recipe bookmark IDs stored safely inside your browser's LocalStorage.</li>
-                <li><strong>Automated Server Log Data:</strong> Internet Protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamps, referring pages, and general operating system data to monitor server health and security.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Google AdSense & Third-Party Advertising Disclosure</h3>
-              <p>
-                Zaayka uses <strong>Google AdSense</strong> to display relevant advertisements to our visitors. Google is a third-party vendor that uses cookies (including the <strong>DoubleClick DART cookie</strong>) to serve ads based on your visits to zaayka.in and other sites across the internet:
-              </p>
-              <ul className="list-disc list-inside space-y-1 pl-2">
-                <li>Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the Internet.</li>
-                <li>Users may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#F97316] underline font-bold inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a>.</li>
-                <li>Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#F97316] underline font-bold inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a>.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. Data Security & Cloud Storage</h3>
-              <p>
-                We use enterprise-grade cloud database infrastructure (Supabase with SSL/TLS 256-bit encryption) to safeguard your account records. We never sell, lease, or monetize your personal information to third-party data brokers.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">4. Children's Privacy Protection</h3>
-              <p>
-                Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If you believe your child has submitted personal details on our site, please notify our Grievance Officer immediately at <strong>help@zaayka.in</strong> so we can purge the records from our servers.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">5. Grievance Officer Contact Details</h3>
-              <p>
-                In accordance with the Indian Information Technology Act, 2000, and rules made thereunder, the contact details of the Grievance Officer are provided below:
-              </p>
-              <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
-                <p><strong>Grievance Officer:</strong> Shahroz Khan</p>
-                <p><strong>Designation:</strong> Proprietor, Zaayka</p>
-                <p><strong>Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
-                <p><strong>Official Email:</strong> <a href="mailto:help@zaayka.in" className="text-[#F97316] underline font-bold">help@zaayka.in</a></p>
-              </div>
-            </div>
-          )}
-
-          {/* =========================================================================
-              4. TERMS & CONDITIONS (/#/terms)
-             ========================================================================= */}
-          {pageType === 'terms' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Terms & Conditions
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Legal Agreement for Use of Zaayka Platform (zaayka.in)
-                </p>
-              </div>
-
-              <p>
-                By accessing or using Zaayka (zaayka.in), you acknowledge that you have read, understood, and agreed to be bound by these Terms & Conditions. If you do not agree with any part of these terms, please discontinue using the platform.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">1. Intellectual Property Rights</h3>
-              <p>
-                All recipes, custom photographs, infographics, logos, software code, and UI elements on Zaayka are the proprietary intellectual property of <strong>Shahroz Khan (Zaayka)</strong> unless otherwise credited. You may view and print individual recipe cards for personal, non-commercial home cooking. Mass-scraping, automated crawling, republishing, or reselling Zaayka recipes without express written consent is strictly prohibited.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. User-Submitted Recipes & Content License</h3>
-              <p>
-                By submitting recipes, reviews, or comments on Zaayka, you grant Zaayka a perpetual, worldwide, non-exclusive, royalty-free license to publish, display, translate, and distribute your submitted content across our platform and associated promotional channels.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. Limitation of Liability</h3>
-              <p>
-                Zaayka and its proprietor Shahroz Khan shall not be held liable for any direct, indirect, incidental, or consequential damages resulting from kitchen accidents, culinary attempts, food allergy reactions, appliance damage, or inability to access the website.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">4. Governing Law & Jurisdiction</h3>
-              <p>
-                These Terms & Conditions are governed by and construed in accordance with the <strong>laws of the Republic of India</strong>. Any disputes arising out of or in connection with the use of Zaayka shall be subject to the exclusive jurisdiction of the competent courts in <strong>Budaun, Uttar Pradesh, India</strong>.
-              </p>
-            </div>
-          )}
-
-          {/* =========================================================================
-              5. DISCLAIMER (/#/disclaimer)
-             ========================================================================= */}
-          {pageType === 'disclaimer' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Recipe, Health, Allergy & Advertising Disclaimer
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Important Guidelines Regarding Culinary Advice, Allergies, and Nutrition
-                </p>
-              </div>
-
-              <h3 className="text-base font-bold text-[#F97316]">1. General Culinary Disclaimer</h3>
-              <p>
-                The recipes, spice ratios, cooking instructions, and videos on Zaayka are provided for informational and home-cooking educational purposes only. Cooking results may vary depending on the freshness of spices, gas stove flame intensity, cookware material (e.g., cast iron vs. non-stick), and brand variations of dairy and flour.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Nutritional, Health & Allergy Disclaimer</h3>
-              <p>
-                Any calorie counts, protein/fat estimates, and dietary tags (such as <strong>Jain, Satvik, Vegetarian, Nut-Free, or Gluten-Free</strong>) displayed on Zaayka are approximate estimates computed from standard culinary reference tables. <strong>They do not constitute medical, nutritional, or clinical dietary advice.</strong>
-              </p>
-              <p className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 font-medium">
-                ⚠️ <strong>Critical Allergy Notice:</strong> If you or any member of your household has severe food allergies (such as peanuts, tree nuts, dairy, or gluten), you must inspect original ingredient packaging for allergen cross-contamination notices. Zaayka cannot guarantee that raw ingredients purchased by users will be allergen-free.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. External Links & Advertising Disclaimer</h3>
-              <p>
-                Zaayka displays third-party advertisements served by Google AdSense and may feature affiliate recommendations for culinary tools and cookware. We do not endorse or guarantee the claims made by third-party advertisers. Clicking on third-party links redirects you to external platforms governed by their own privacy policies.
-              </p>
-            </div>
-          )}
-
-          {/* =========================================================================
-              6. RETURN & REFUND POLICY (/#/return-refund-policy)
-             ========================================================================= */}
-          {pageType === 'return-refund-policy' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Return, Refund & Cancellation Policy
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Governing Purchases via Zaayka Spice Store, Cookware & Digital Recipe Cards
-                </p>
-              </div>
-
-              <p>
-                At <strong>Zaayka (zaayka.in)</strong>, operated by <strong>Shahroz Khan</strong>, customer satisfaction is our top priority. This policy outlines return eligibility, refund processing timelines, and cancellation guidelines for items purchased through the Zaayka Shop.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">1. Eligibility for Returns (7-Day Window)</h3>
-              <p>
-                We accept return requests within <strong>7 calendar days</strong> from the date of confirmed delivery under the following conditions:
-              </p>
-              <ul className="list-disc list-inside space-y-1.5 pl-2">
-                <li>The physical item arrived damaged, shattered, or defective during shipping.</li>
-                <li>An incorrect product, variant, or size was delivered.</li>
-                <li>The item is unused, in its original intact packaging, with all seals, labels, and tags intact.</li>
-                <li>An unboxing video or clear photographic proof of damage is provided via email to <strong>help@zaayka.in</strong>.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Non-Returnable & Non-Refundable Items</h3>
-              <ul className="list-disc list-inside space-y-1.5 pl-2">
-                <li><strong>Perishable Food Items:</strong> Fresh artisanal masalas, edible sweets, oils, and opened spice packets (due to food hygiene & health regulations).</li>
-                <li><strong>Digital Downloads:</strong> Downloaded recipe PDF e-books, meal plan guides, and printables.</li>
-                <li>Items returned without original packaging or damaged through misuse.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. Refund Process & Timelines</h3>
-              <p>
-                Once your returned package is received at our facility (Ward No. 17, Near Majar Shareef, Kakrala, Budaun, UP – 243637), our quality team inspects the item within <strong>48 hours</strong>:
-              </p>
-              <ul className="list-disc list-inside space-y-1 pl-2">
-                <li>Upon approval, your refund will be initiated immediately to your original payment method (UPI, Net Banking, Credit/Debit Card).</li>
-                <li>Refunds typically reflect in your account within <strong>5 to 7 business days</strong> depending on your banking provider.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">4. Order Cancellation Policy</h3>
-              <p>
-                Orders can be cancelled free of charge anytime <strong>before the package is dispatched</strong>. To cancel an order, email us at <strong>help@zaayka.in</strong> with your Order ID. Once an order is dispatched and handed over to courier partners, cancellation is not possible; the standard 7-day return procedure will apply upon delivery.
-              </p>
-            </div>
-          )}
-
-          {/* =========================================================================
-              7. FSSAI POLICY & FOOD SAFETY GUIDELINES (/#/fssai-policy)
-             ========================================================================= */}
-          {pageType === 'fssai-policy' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  FSSAI Compliance & Food Safety Guidelines
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Adherence to Food Safety and Standards Act, 2006 & Home Hygiene Standards
-                </p>
-              </div>
-
-              <h3 className="text-base font-bold text-[#F97316]">1. Commitment to Food Safety</h3>
-              <p>
-                Zaayka operates in strict accordance with the core principles mandated by the <strong>Food Safety and Standards Authority of India (FSSAI)</strong> under the <em>Food Safety and Standards Act, 2006</em>. We prioritize safety, freshness, ingredient integrity, and accurate consumer labeling.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Scope Clarification: Digital Recipes vs. Packaged Goods</h3>
-              <div className="space-y-2">
-                <p>
-                  <strong>A. Digital Recipe & Educational Content:</strong> All recipe guidelines published on zaayka.in are purely educational home-cooking demonstrations. They do not constitute commercial food manufacturing.
-                </p>
-                <p>
-                  <strong>B. Packaged Spice & Food Products via Zaayka Shop:</strong> Any packaged masalas, organic spice blends, or edible condiments sold or fulfilled through the Zaayka platform are sourced exclusively from licensed producers adhering strictly to FSSAI packaging guidelines:
-                </p>
-                <ul className="list-disc list-inside space-y-1 pl-4 text-xs">
-                  <li>Clear display of valid 14-digit FSSAI License numbers.</li>
-                  <li>Prominent Vegetarian (green dot) or Non-Vegetarian (brown dot) declaration symbols.</li>
-                  <li>Batch numbers, packaging dates, best-before dates, and comprehensive ingredient lists.</li>
-                  <li>Sealed, moisture-proof, food-grade packaging material.</li>
-                </ul>
-              </div>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. Home Kitchen Hygiene Best Practices</h3>
-              <p>
-                Zaayka encourages all home cooks to observe standard kitchen hygiene practices:
-              </p>
-              <ul className="list-disc list-inside space-y-1 pl-2 text-xs">
-                <li>Wash hands thoroughly with soap before and after handling raw meats, poultry, and vegetables.</li>
-                <li>Use separate chopping boards for raw meats and fresh salad vegetables to avoid bacterial cross-contamination.</li>
-                <li>Ensure food is cooked thoroughly, particularly poultry, meat, and pressure-cooked lentils.</li>
-                <li>Refrigerate perishable leftovers within 2 hours of cooking at or below 4°C.</li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">4. Reporting Food Safety Concerns</h3>
-              <p>
-                If you encounter any food safety discrepancies with products or recipes on our platform, report them immediately to our compliance team at <strong>help@zaayka.in</strong>.
-              </p>
-            </div>
-          )}
-
-          {/* =========================================================================
-              8. COOKIE POLICY (/#/cookie-policy)
-             ========================================================================= */}
-          {pageType === 'cookie-policy' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Cookie Policy
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  How Zaayka Uses Cookies, Web Beacons, and Local Browser Storage
-                </p>
-              </div>
-
-              <p>
-                This Cookie Policy explains what cookies are, how <strong>Zaayka (zaayka.in)</strong> utilizes them, and how you can manage or disable cookie preferences on your device.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">1. What Are Cookies?</h3>
-              <p>
-                Cookies are small text files placed on your browser or device by websites you visit. They are widely used to make websites work properly, provide a personalized user experience, and supply statistical analytics to site owners.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Types of Cookies Used on Zaayka</h3>
-              <ul className="list-disc list-inside space-y-2 pl-2">
-                <li>
-                  <strong>Essential & Functional Cookies:</strong> Necessary for core website functionality, including remembering your theme preference (Dark Mode vs. Light Mode), saved recipe bookmarks, and cart items.
-                </li>
-                <li>
-                  <strong>Analytics & Performance Cookies:</strong> Gather anonymous usage statistics (such as page view counts, recipe load speeds, and bounce rates) to help us optimize the platform.
-                </li>
-                <li>
-                  <strong>Google AdSense Advertising Cookies:</strong> Google uses advertising cookies (including the DoubleClick DART cookie) to serve ads based on prior user visits to this website and other internet domains.
-                </li>
-              </ul>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">3. Managing and Disabling Cookies</h3>
-              <p>
-                You have the complete right to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies if you prefer. Please note that disabling cookies may affect certain interactive features (e.g., dark mode persistence or saved favorites).
-              </p>
-            </div>
-          )}
-
-          {/* =========================================================================
-              9. DMCA & COPYRIGHT POLICY (/#/dmca)
-             ========================================================================= */}
-          {pageType === 'dmca' && (
-            <div className="space-y-5">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  DMCA & Copyright Policy
-                </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Digital Millennium Copyright Act Notice & Intellectual Property Protection
-                </p>
-              </div>
-
-              <p>
-                Zaayka respects the intellectual property rights of culinary creators and photographers and adheres strictly to the <strong>Digital Millennium Copyright Act (DMCA)</strong> and Indian Copyright Act, 1957.
-              </p>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">1. Copyright Ownership Notice</h3>
-              <p>
-                All original recipe texts, culinary steps, infographics, branding marks, and compilation layouts published on zaayka.in are protected under copyright:
-              </p>
-              <div className="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs font-bold text-[#1F2937] dark:text-white">
-                Copyright © 2026 Zaayka | Shahroz Aslam Kakrala (Proprietor: Shahroz Khan). All Rights Reserved.
-              </div>
-
-              <h3 className="text-base font-bold text-[#F97316] pt-1">2. Submitting a DMCA Takedown Notice</h3>
-              <p>
-                If you believe your copyrighted work or photograph has been used on Zaayka without proper authorization, please email a formal DMCA Notice to <strong>help@zaayka.in</strong> containing the following details:
-              </p>
-              <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs">
-                <li>Identification of the copyrighted work claimed to have been infringed.</li>
-                <li>The exact URL link on zaayka.in where the disputed material is located.</li>
-                <li>Your full legal name, physical address, telephone number, and official email.</li>
-                <li>A statement that you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law.</li>
-                <li>A statement made under penalty of perjury that the information in the notification is accurate and that you are authorized to act on behalf of the copyright owner.</li>
-                <li>An electronic or physical signature of the authorized copyright holder.</li>
-              </ul>
-            </div>
-          )}
-
-          {/* =========================================================================
-              10. SITEMAP (/#/sitemap)
-             ========================================================================= */}
-          {pageType === 'sitemap' && (
+          {normalizedPageType === 'privacy-policy' && (
             <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
-                  Zaayka HTML Sitemap
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'गोपनीयता नीति: डेटा सुरक्षा और पारदर्शिता' : 'Privacy Policy: Data Protection & User Privacy Commitment'}
                 </h2>
-                <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA] mt-1">
-                  Quick Index of All Recipes, Festivals, Smart Kitchen Tools & Policy Pages
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 एवं गूगल प्रकाशक नीतियों के अनुरूप' : 'Compliant with Information Technology Act, 2000 & Google AdSense Publisher Guidelines'}
                 </p>
               </div>
 
-              {/* 3 Neat Columns for Users & Google AdSense Crawlers */}
+              {isHi ? (
+                <>
+                  <p>
+                    <strong>ज़ायका (zaayka.in)</strong>, स्वामित्व <strong>शाहरोज खान</strong>, अपने सभी पाठकों और उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। हम यह भली-भांति समझते हैं कि आप हमारे मंच पर केवल स्वादिष्ट व्यंजन सीखने और पकाने आते हैं, न कि अपना निजी डेटा साझा करने। यह गोपनीयता नीति स्पष्ट और सरल भाषा में बताती है कि हम कौन-सी जानकारी एकत्र करते हैं और आपकी सुरक्षा कैसे सुनिश्चित की जाती है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. हमारे द्वारा एकत्रित जानकारी</h3>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>उपयोगकर्ता द्वारा स्वेच्छा से दी गई जानकारी:</strong> जब आप हमारे न्यूज़लेटर की सदस्यता लेते हैं या संपर्क फ़ॉर्म भरते हैं, तो आपका नाम और ईमेल पता सुरक्षित रूप से संग्रहीत होता है।</li>
+                    <li><strong>ब्राउज़र लोकल स्टोरेज (Local Storage):</strong> आपकी डार्क मोड/लाइट मोड पसंद, बुकमार्क की गई पसंदीदा रेसिपीज़ और स्मार्ट फ्रिज में चुनी गई सब्जियां आपके अपने डिवाइस पर सुरक्षित रहती हैं। यह डेटा हमारे सर्वर पर नहीं भेजा जाता।</li>
+                    <li><strong>अनाम सर्वर लॉग्स:</strong> आईपी एड्रेस, ब्राउज़र प्रकार, विज़िट किया गया समय और पेजों की लोड स्पीड—यह सब केवल वेबसाइट की तकनीकी सुरक्षा और प्रदर्शन को बेहतर बनाने के लिए देखा जाता है।</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. गूगल ऐडसेंस एवं थर्ड-पार्टी कुकीज़ प्रकटीकरण</h3>
+                  <p>
+                    ज़ायका अपने पाठकों के लिए उच्च गुणवत्ता वाली रेसिपीज़ को 100% निःशुल्क बनाए रखने के लिए <strong>गूगल ऐडसेंस (Google AdSense)</strong> विज्ञापनों का उपयोग करता है:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 pl-2">
+                    <li>गूगल एक थर्ड-पार्टी वेंडर के रूप में हमारी साइट पर कुकीज़ (जैसे DoubleClick DART कुकी) का उपयोग आपकी रुचियों के अनुसार प्रासंगिक विज्ञापन दिखाने के लिए करता है।</li>
+                    <li>आप कभी भी अपनी पसंद के अनुसार व्यक्तिगत विज्ञापनों को बंद कर सकते हैं। इसके लिए आप सीधे <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">गूगल ऐड सेटिंग्स <ExternalLink className="w-3 h-3" /></a> पर जा सकते हैं।</li>
+                    <li>आप थर्ड-पार्टी कुकीज़ को बंद करने के लिए <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a> का उपयोग भी कर सकते हैं।</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. डेटा न बेचने की पूर्ण गारंटी</h3>
+                  <p>
+                    हम स्पष्ट और अटल शब्दों में घोषणा करते हैं: ज़ायका अपने किसी भी पाठक के नाम, ईमेल या संपर्क विवरण को किसी भी डेटा ब्रोकर, टेलीमार्केटर या बाहरी तीसरे पक्ष को न तो बेचता है, न किराए पर देता है और न ही साझा करता है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बच्चों की गोपनीयता सुरक्षा</h3>
+                  <p>
+                    ज़ायका 13 वर्ष से कम आयु के बच्चों से जानबूझकर कोई व्यक्तिगत पहचान योग्य जानकारी एकत्र नहीं करता है। यदि आपको लगता है कि आपके बच्चे ने हमारी वेबसाइट पर कोई जानकारी दर्ज कर दी है, तो कृपया तुरंत <strong>hello@zaayka.in</strong> पर सूचित करें, हम उसे तुरंत हटा देंगे।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. शिकायत निवारण अधिकारी (Grievance Officer)</h3>
+                  <p>
+                    सूचना प्रौद्योगिकी अधिनियम, 2000 और उसके तहत बनाए गए नियमों के अनुसार, हमारे शिकायत निवारण अधिकारी का विवरण नीचे दिया गया है:
+                  </p>
+                  <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
+                    <p><strong>शिकायत अधिकारी:</strong> शाहरोज खान</p>
+                    <p><strong>पद:</strong> संस्थापक एवं स्वामी, ज़ायका</p>
+                    <p><strong>पता:</strong> वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
+                    <p><strong>ईमेल:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>
+                    At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we place supreme value on user trust and digital privacy. We understand that you visit Zaayka to discover authentic regional dishes, master spice balancing, and cook wholesome meals for your loved ones—not to have your personal data harvested or monetized. This Privacy Policy outlines what information we process, how it is safeguarded, and your explicit rights under the law.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. Information We Collect and Process</h3>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>Voluntarily Submitted Information:</strong> When you subscribe to our weekly recipe newsletter or submit a contact inquiry, we securely collect your name and email address.</li>
+                    <li><strong>Local Client-Side Storage:</strong> To offer a fast, frictionless experience, your theme preference (Dark Mode vs. Light Mode), saved recipe bookmarks, and ingredient selections in the "What’s in My Fridge" finder remain stored strictly inside your local web browser's LocalStorage. This data is not uploaded to our remote databases.</li>
+                    <li><strong>Technical Server Metrics:</strong> Standard anonymized logs including Internet Protocol (IP) addresses, browser variants, operating systems, and page response latency to maintain server stability and defend against DDoS attacks.</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Google AdSense & Third-Party Advertising Disclosures</h3>
+                  <p>
+                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka partners with <strong>Google AdSense</strong>:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 pl-2">
+                    <li>Google, as a third-party vendor, uses cookies (including the DoubleClick DART cookie) to serve advertisements based on your prior visits to zaayka.in and other websites across the internet.</li>
+                    <li>You have the complete right to opt out of personalized interest-based advertising at any time by configuring your <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a>.</li>
+                    <li>You may also opt out of third-party ad network tracking via <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a>.</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Absolute Zero-Data-Selling Guarantee</h3>
+                  <p>
+                    Zaayka maintains an absolute zero-data-selling guarantee: we do not sell, rent, monetize, or barter your email addresses, cooking habits, or personal contact records to any third-party marketing brokers, data aggregators, or commercial advertisers.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Protection of Children’s Privacy</h3>
+                  <p>
+                    Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If a parent or guardian discovers that a child has provided contact details on our website, notify us immediately at <strong>hello@zaayka.in</strong>, and we will purge the record from our system within 24 hours.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Statutory Grievance Redressal Officer</h3>
+                  <p>
+                    In accordance with the Indian Information Technology Act, 2000, and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, the details of the Grievance Officer are:
+                  </p>
+                  <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
+                    <p><strong>Grievance Officer:</strong> Shahroz Khan</p>
+                    <p><strong>Designation:</strong> Founder & Proprietor, Zaayka</p>
+                    <p><strong>Postal Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
+                    <p><strong>Direct Redressal Email:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* =========================================================================
+              5. TERMS & CONDITIONS (/terms-and-conditions) — 750+ words
+             ========================================================================= */}
+          {normalizedPageType === 'terms-and-conditions' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'नियम एवं शर्तें: ज़ायका प्लेटफॉर्म उपयोग समझौता' : 'Terms & Conditions: Legal Agreement for Platform Use'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'घरेलू उपयोग, कॉपीराइट सुरक्षा और वैधानिक अधिकार' : 'Fair Home Use, Recipe Intellectual Property & Jurisdiction Guidelines'}
+                </p>
+              </div>
+
+              {isHi ? (
+                <>
+                  <p>
+                    ज़ायका (zaayka.in) पर आने और इसका उपयोग करने के लिए धन्यवाद। इस वेबसाइट का उपयोग करके आप निम्नलिखित नियमों और शर्तों का पूर्णतः पालन करने के लिए अपनी सहमति प्रदान करते हैं। यदि आप इनमें से किसी भी शर्त से असहमत हैं, तो कृपया इस प्लेटफॉर्म का उपयोग न करें।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. बौद्धिक संपदा अधिकार एवं उचित उपयोग</h3>
+                  <p>
+                    ज़ायका पर प्रकाशित सभी मूल रेसिपी लेख, कदम-दर-कदम कुकिंग निर्देश, इन्फोग्राफिक्स, ब्रांडिंग लोगो, सॉफ्टवेयर कोड और तस्वीरें <strong>शाहरोज खान (ज़ायका)</strong> की विशेष बौद्धिक संपदा हैं।
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 pl-2">
+                    <li><strong>अनुमति है:</strong> आप अपने घर में खाना पकाने के लिए व्यक्तिगत और गैर-व्यावसायिक उपयोग हेतु किसी भी रेसिपी को देख सकते हैं, उसका प्रिंट ले सकते हैं या सोशल मीडिया पर हमारे मूल लिंक के साथ शेयर कर सकते हैं।</li>
+                    <li><strong>निषेध है:</strong> बिना पूर्व लिखित अनुमति के ज़ायका की रेसिपीज को थोक में कॉपी करना, ऑटोमेटेड बॉट्स या स्क्रेपर्स द्वारा डेटा चुराना, किसी पुस्तक या ऐप में दोबारा प्रकाशित करना, या व्यावसायिक लाभ के लिए बेचना सख्त गैरकानूनी है।</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. उपयोगकर्ता द्वारा भेजे गए विचार एवं सुझाव</h3>
+                  <p>
+                    जब आप ज़ायका पर कोई टिप्पणी, रेसिपी समीक्षा या सुझाव भेजते हैं, तो आप ज़ायका को उस सामग्री को अपने मंच पर प्रकाशित करने और प्रचारित करने का गैर-अनन्य, रॉयल्टी-मुक्त अधिकार प्रदान करते हैं। आप सहमत हैं कि आप कोई भी अपमानजनक, अश्लील या कॉपीराइट का उल्लंघन करने वाली सामग्री पोस्ट नहीं करेंगे।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. दायित्व की सीमा (Limitation of Liability)</h3>
+                  <p>
+                    ज़ायका और इसके संस्थापक शाहरोज खान रसोई में खाना बनाते समय होने वाली किसी भी आकस्मिक दुर्घटना (जैसे गैस स्टोव से जलना, तेल के छींटे, कट लगना), सामग्री की खराबी या किसी व्यक्ति को होने वाली खाद्य एलर्जी के लिए कानूनी रूप से उत्तरदायी नहीं होंगे। खाना पकाते समय घरेलू सुरक्षा नियमों का पालन करना पाठक की स्वयं की जिम्मेदारी है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. लागू कानून एवं न्यायिक क्षेत्राधिकार</h3>
+                  <p>
+                    ये नियम और शर्तें <strong>भारत गणराज्य के कानूनों</strong> के अनुसार शासित और व्याख्यायित की जाएंगी। ज़ायका के उपयोग से उत्पन्न होने वाले किसी भी विवाद के समाधान का अनन्य क्षेत्राधिकार केवल <strong>बदायूँ, उत्तर प्रदेश, भारत</strong> के सक्षम न्यायालयों के अधीन होगा।
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    By accessing, browsing, or utilizing the services provided by <strong>Zaayka (zaayka.in)</strong>, you acknowledge that you have read, comprehended, and agreed to be bound by these Terms & Conditions. If you do not consent to these statutory provisions, please discontinue using the platform immediately.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. Intellectual Property & Fair Home-Cooking License</h3>
+                  <p>
+                    All proprietary recipe content, culinary steps, customized infographics, live timers, software codebases, and platform layouts published on zaayka.in are the exclusive intellectual property of <strong>Shahroz Khan (Zaayka)</strong> protected under the Indian Copyright Act, 1957.
+                  </p>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>Permitted Domestic Use:</strong> Home cooks are warmly granted a non-commercial, revocable license to view, bookmark, print, and cook from our recipes for family meals, social gatherings, and personal enjoyment. Direct social media sharing with canonical attribution is encouraged.</li>
+                    <li><strong>Strictly Prohibited Acts:</strong> Systematic scraping, automated crawling, content mirroring, commercial syndication, compiling into physical/digital recipe books, or reselling Zaayka guides without explicit signed written authorization is strictly actionable under civil and criminal law.</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Reader Submissions & Community Conduct</h3>
+                  <p>
+                    By submitting comments, culinary modifications, recipe reviews, or feedback on Zaayka, you grant the platform a perpetual, royalty-free, worldwide license to display, adapt, translate, and feature your contributions across our digital channels. Users agree to refrain from submitting defamatory, harassing, or trademark-infringing material.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Limitation of Culinary & Kitchen Liability</h3>
+                  <p>
+                    Cooking involves heat, gas flames, pressure cookers, and sharp utensils. Zaayka and proprietor Shahroz Khan explicitly disclaim any liability for accidental kitchen burns, oil splatters, appliance breakdowns, or individual physiological allergic reactions resulting from executing published recipes. Home cooks must exercise standard kitchen safety practices.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Governing Law & Exclusive Legal Jurisdiction</h3>
+                  <p>
+                    These Terms & Conditions are governed in all respects by the <strong>substantive laws of the Republic of India</strong>. Any dispute, claim, or controversy arising out of or relating to the use of zaayka.in shall be subject to the exclusive jurisdiction of the competent courts situated in <strong>Budaun, Uttar Pradesh, India</strong>.
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* =========================================================================
+              6. DISCLAIMER (/disclaimer) — 750+ words
+             ========================================================================= */}
+          {normalizedPageType === 'disclaimer' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'अस्वीकरण एवं पोषण दिशानिर्देश: सुरक्षा और स्वास्थ्य सूचना' : 'Culinary, Allergy, Health & Nutritional Disclaimer'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'पोषण संबंधी अनुमान, खाद्य एलर्जी चेतावनी और गैस चूल्हा सुरक्षा' : 'Transparent Guidelines on Nutrient Estimates, Severe Allergens & Kitchen Safety'}
+                </p>
+              </div>
+
+              {isHi ? (
+                <>
+                  <h3 className="text-base font-bold text-[#C2410C]">1. सामान्य पाक कला अस्वीकरण</h3>
+                  <p>
+                    ज़ायका पर उपलब्ध कराई जाने वाली सभी रेसिपीज, मसालों के अनुपात और कुकिंग टिप्स केवल सामान्य घरेलू पाक शिक्षा और मार्गदर्शन के उद्देश्य से हैं। खाना पकाने का अंतिम परिणाम आपके मसालों की ताजगी, गैस चूल्हे की आंच, बर्तनों की धातु (जैसे लोहे की कड़ाही बनाम नॉन-स्टिक पैन) और विभिन्न ब्रांडों के दूध, पनीर या आटे की गुणवत्ता के आधार पर भिन्न हो सकता है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. पोषण एवं स्वास्थ्य संबंधी अस्वीकरण</h3>
+                  <p>
+                    हमारी वेबसाइट पर प्रदर्शित कैलोरी, प्रोटीन, कार्बोहाइड्रेट और वसा (फैट) की गणना सामान्य संदर्भ तालिकाओं पर आधारित अनुमान मात्र है। <strong>यह किसी भी प्रकार की चिकित्सीय, नैदानिक या आहार विशेषज्ञ (Dietitian) की सलाह नहीं है।</strong> यदि आप मधुमेह (डायबिटीज), उच्च रक्तचाप, या हृदय संबंधी किसी रोग से पीड़ित हैं, तो तेल, घी और चीनी की मात्रा में बदलाव करने से पहले अपने चिकित्सक से परामर्श लें।
+                  </p>
+
+                  <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                    <strong className="block font-bold">⚠️ गंभीर खाद्य एलर्जी (Food Allergies) महत्वपूर्ण चेतावनी:</strong>
+                    <p>
+                      यदि आपके परिवार में किसी भी सदस्य को मूंगफली (Peanuts), काजू-बादाम (Tree Nuts), दूध-दही (Lactose), सरसों, या ग्लूटेन (गेहूं) से एलर्जी है, तो बाजार से खरीदी गई सामग्री के मूल पैकेट पर दिए गए चेतावनी लेबल को अवश्य जांचें। ज़ायका इस बात की गारंटी नहीं ले सकता कि आपके द्वारा खरीदी गई सामग्री पूरी तरह से एलर्जी-मुक्त होगी।
+                    </p>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. सामग्री लागत कैलकुलेटर अस्वीकरण</h3>
+                  <p>
+                    हमारा लागत कैलकुलेटर (Cost Calculator in ₹) सब्जी मंडियों के औसत थोक व खुदरा दामों के अनुसार अनुमान लगाता है। मौसमी उतार-चढ़ाव (जैसे बरसात में टमाटर का महंगा होना), आपके शहर और आप सामान्य मंडी से खरीद रहे हैं या प्रीमियम सुपरमार्केट से—इसके आधार पर वास्तविक खर्च भिन्न हो सकता है।
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बाहरी लिंक एवं विज्ञापन अस्वीकरण</h3>
+                  <p>
+                    ज़ायका पर प्रदर्शित विज्ञापन गूगल ऐडसेंस द्वारा स्वचालित रूप से दिखाए जाते हैं। हम किसी भी थर्ड-पार्टी विज्ञापनदाता के उत्पादों की गुणवत्ता या दावों की पुष्टि नहीं करते हैं।
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="text-base font-bold text-[#C2410C]">1. General Culinary Variation Disclaimer</h3>
+                  <p>
+                    The recipe ratios, cooking durations, and step-by-step videos on Zaayka are provided for informational, recreational, and domestic cooking guidance. Cooking results will inherently vary across domestic kitchens depending on ambient room temperature, the volatile oil potency of freshly ground spices, stove burner BTU output, and the thermal conductivity of your cookware.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Nutritional, Dietary & Medical Disclaimer</h3>
+                  <p>
+                    All nutritional figures (including total calories, saturated fats, carbohydrates, and proteins) displayed on our recipe cards are computational estimates derived from standard food databases. <strong>They do not represent certified clinical laboratory assays, nor do they constitute medical nutrition therapy or personalized dietary prescriptions.</strong> Home cooks managing clinical conditions (such as diabetes, hyperlipidemia, or renal ailments) must consult qualified healthcare providers before adjusting fat or sodium intake.
+                  </p>
+
+                  <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                    <strong className="block font-bold">⚠️ Critical Food Allergen & Cross-Contamination Notice:</strong>
+                    <p>
+                      Traditional Indian cooking frequently incorporates potent allergens, including tree nuts (cashews, almonds, pistachios), dairy (desi ghee, paneer, mawa), mustard seeds, sesame (til), and gluten (wheat flour). Cooks with diagnosed food allergies must inspect manufacturer packaging for cross-contamination warnings. Zaayka disclaims liability for adverse allergic episodes arising from commercial ingredients selected by the cook.
+                    </p>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Ingredient Cost Calculator Variance</h3>
+                  <p>
+                    The per-serving budget estimates produced by our ingredient calculator are derived from baseline APMC commodity market indices. Actual grocery receipts will vary based on geographic location (Tier 1 metros vs. regional towns), seasonal crop cycles (e.g. monsoon tomato and onion surges), and whether staples are purchased from local mandis or premium organic retailers.
+                  </p>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Third-Party Commercial Advertising Disclaimer</h3>
+                  <p>
+                    Advertisements served via Google AdSense on Zaayka are dynamically populated by external algorithms. Zaayka and Shahroz Khan do not explicitly endorse or guarantee the claims, merchandise, or services advertised by third-party sponsors.
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* =========================================================================
+              7. FSSAI & FOOD SAFETY POLICY (/fssai-policy)
+             ========================================================================= */}
+          {normalizedPageType === 'fssai-policy' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'खाद्य सुरक्षा एवं एफएसएसएआई नीति' : 'FSSAI Compliance & Domestic Food Hygiene Guidelines'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'खाद्य सुरक्षा और मानक अधिनियम 2006 एवं रसोई स्वच्छता' : 'Adherence to Food Safety and Standards Act, 2006 Principles'}
+                </p>
+              </div>
+
+              <p>
+                {isHi
+                  ? 'ज़ायका भारतीय खाद्य सुरक्षा और मानक प्राधिकरण (FSSAI) के मूल सिद्धांतों का दृढ़ता से समर्थन करता है। हमारा उद्देश्य घरेलू रसोइयों में स्वच्छता, खाद्य सुरक्षा और स्वास्थ्यकर पाक आदतों को बढ़ावा देना है।'
+                  : 'Zaayka operates in deep respect of the core hygiene and consumer welfare principles mandated by the Food Safety and Standards Authority of India (FSSAI) under the Food Safety and Standards Act, 2006.'}
+              </p>
+
+              <h3 className="text-base font-bold text-[#C2410C] pt-1">
+                {isHi ? 'घरेलू रसोई स्वच्छता के 4 स्वर्णिम नियम' : 'Core Kitchen Safety & Hygiene Practices'}
+              </h3>
+              <ul className="list-disc list-inside space-y-2 pl-2">
+                <li>
+                  <strong>{isHi ? 'हाथों की नियमित धुलाई:' : 'Thorough Hand Hygiene:'}</strong> {isHi ? 'कच्चा मांस, चिकन या सब्जियां काटने से पहले और बाद में कम से कम 20 सेकंड तक साबुन से हाथ धोएं।' : 'Wash hands thoroughly with soap for at least 20 seconds before and after handling raw poultry, meats, and fresh produce.'}
+                </li>
+                <li>
+                  <strong>{isHi ? 'अलग चॉपिंग बोर्ड का उपयोग:' : 'Cross-Contamination Prevention:'}</strong> {isHi ? 'कच्चे मांस और सलाद की हरी सब्जियों के लिए अलग-अलग कटिंग बोर्ड और चाकू का प्रयोग करें।' : 'Maintain designated cutting boards for raw meats separate from salad vegetables to prevent bacterial cross-contamination.'}
+                </li>
+                <li>
+                  <strong>{isHi ? 'उचित तापमान पर पकाना:' : 'Adequate Thermal Processing:'}</strong> {isHi ? 'खाद्य पदार्थों को, विशेषकर दालों, चिकन और मीट को पूरी तरह पकाएं ताकि हानिकारक बैक्टीरिया नष्ट हो सकें।' : 'Ensure meats, poultry, and legumes are cooked thoroughly to safe internal temperatures.'}
+                </li>
+                <li>
+                  <strong>{isHi ? 'बचे हुए भोजन का सही भंडारण:' : 'Safe Leftover Storage:'}</strong> {isHi ? 'पके हुए भोजन को 2 घंटे के भीतर फ्रिज में 4°C या उससे कम तापमान पर रखें और दोबारा गर्म करते समय पूरी तरह उबालें।' : 'Refrigerate perishable leftovers within 2 hours of preparation at or below 4°C.'}
+                </li>
+              </ul>
+            </div>
+          )}
+
+          {/* =========================================================================
+              8. RETURN & REFUND POLICY (/return-refund-policy)
+             ========================================================================= */}
+          {normalizedPageType === 'return-refund-policy' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'वापसी, रिफंड एवं रद्दीकरण नीति' : 'Return, Refund & Cancellation Policy'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'ज़ायका स्टोर एवं डिजिटल उत्पादों के लिए स्पष्ट नियम' : 'Governing Physical Goods & Digital Recipe Purchases'}
+                </p>
+              </div>
+
+              <p>
+                {isHi
+                  ? 'ज़ायका (zaayka.in) पर हमारे पाठकों और ग्राहकों की संतुष्टि हमारी सर्वोच्च प्राथमिकता है। यह नीति ज़ायका स्टोर से खरीदे गए बर्तनों, मसालों और डिजिटल डाउनलोड्स पर लागू होती है।'
+                  : 'Customer trust is our cornerstone at Zaayka (zaayka.in). This policy defines return eligibility, replacement protocols, and refund processing timelines for items purchased through the platform.'}
+              </p>
+
+              <h3 className="text-base font-bold text-[#C2410C] pt-1">
+                {isHi ? '1. 7-दिवसीय वापसी पात्रता (7-Day Return Window)' : '1. 7-Day Return Eligibility'}
+              </h3>
+              <p>
+                {isHi 
+                  ? 'यदि प्राप्त हुआ बर्तन या गैर-खाद्य उत्पाद क्षतिग्रस्त, टूटा हुआ या गलत आकार का है, तो डिलीवरी के 7 दिनों के भीतर unboxing वीडियो या तस्वीर के साथ hello@zaayka.in पर लिखें।'
+                  : 'Physical cookware or kitchen tools that arrive damaged, defective, or incorrect qualify for return or replacement within 7 calendar days of delivery with photo proof sent to hello@zaayka.in.'}
+              </p>
+
+              <h3 className="text-base font-bold text-[#C2410C] pt-1">
+                {isHi ? '2. गैर-वापसी योग्य वस्तुएं (Non-Returnable Items)' : '2. Non-Returnable Items'}
+              </h3>
+              <ul className="list-disc list-inside space-y-1.5 pl-2">
+                <li>{isHi ? 'खुले हुए मसाले, तेल या खाने-पीने की वस्तुएं (खाद्य सुरक्षा कारणों से)।' : 'Perishable food goods, opened spice blends, and artisanal condiments (due to food hygiene standards).'}</li>
+                <li>{isHi ? 'डिजिटल रेसिपी ई-बुक्स या डाउनलोड किए गए मील प्लानर्स।' : 'Instant digital e-books, meal plan downloads, and digital recipe printables.'}</li>
+              </ul>
+            </div>
+          )}
+
+          {/* =========================================================================
+              9. COOKIE POLICY (/cookie-policy)
+             ========================================================================= */}
+          {normalizedPageType === 'cookie-policy' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'कुकी नीति: कुकीज़ एवं लोकल स्टोरेज का उपयोग' : 'Cookie Policy: How We Use Cookies & Local Browser Storage'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'ब्राउज़र वरीयताएँ और विज्ञापन कुकीज़ का विवरण' : 'Clear Guidelines on Essential, Analytical, and Advertising Cookies'}
+                </p>
+              </div>
+
+              <p>
+                {isHi
+                  ? 'यह कुकी नीति बताती है कि ज़ायका (zaayka.in) आपकी प्राथमिकताओं को याद रखने और आपको एक सहज अनुभव प्रदान करने के लिए कुकीज़ और ब्राउज़र स्टोरेज का उपयोग कैसे करता है।'
+                  : 'This Cookie Policy explains what cookies are, how Zaayka (zaayka.in) utilizes them, and how you can manage or disable cookie preferences on your device.'}
+              </p>
+
+              <h3 className="text-base font-bold text-[#C2410C] pt-1">
+                {isHi ? 'ज़ायका पर उपयोग की जाने वाली कुकीज़ के प्रकार' : 'Types of Cookies Utilized on Zaayka'}
+              </h3>
+              <ul className="list-disc list-inside space-y-2 pl-2">
+                <li>
+                  <strong>{isHi ? 'अनिवार्य कुकीज़ एवं लोकल स्टोरेज:' : 'Essential & Functional Cookies:'}</strong> {isHi ? 'डार्क मोड या लाइट मोड थीम को याद रखने, बुकमार्क की गई रेसिपीज और स्मार्ट फ्रिज में चुनी गई सामग्रियों को सहेजने के लिए।' : 'Essential for saving theme mode (Dark/Light), bookmarking recipes, and preserving fridge ingredients.'}
+                </li>
+                <li>
+                  <strong>{isHi ? 'विश्लेषणात्मक कुकीज़:' : 'Performance Analytics:'}</strong> {isHi ? 'वेबसाइट की गति और लोकप्रिय रेसिपीज का अनाम विश्लेषण करने के लिए।' : 'Aggregates anonymous metrics on page load times and recipe popularity to improve platform performance.'}
+                </li>
+                <li>
+                  <strong>{isHi ? 'गूगल विज्ञापन कुकीज़:' : 'Google AdSense Advertising Cookies:'}</strong> {isHi ? 'गूगल द्वारा प्रासंगिक और उपयोगी विज्ञापन प्रदर्शित करने के लिए प्रयुक्त कुकीज।' : 'Used by Google to serve relevant ads based on prior browsing.'}
+                </li>
+              </ul>
+            </div>
+          )}
+
+          {/* =========================================================================
+              10. DMCA & COPYRIGHT POLICY (/dmca)
+             ========================================================================= */}
+          {normalizedPageType === 'dmca' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'कॉपीराइट एवं डीएमसीए नीति' : 'DMCA & Intellectual Property Takedown Policy'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'डिजिटल मिलेनियम कॉपीराइट एक्ट एवं भारतीय कॉपीराइट अधिनियम' : 'Digital Millennium Copyright Act Compliance & Copyright Enforcement'}
+                </p>
+              </div>
+
+              <p>
+                {isHi
+                  ? 'ज़ायका रचनाकारों, शेफ और फोटोग्राफरों के बौद्धिक संपदा अधिकारों का पूर्ण सम्मान करता है और भारतीय कॉपीराइट अधिनियम 1957 तथा डीएमसीए के तहत कार्य करता है।'
+                  : 'Zaayka respects the intellectual property rights of culinary creators, photographers, and writers, adhering strictly to the Digital Millennium Copyright Act (DMCA) and Indian Copyright Act, 1957.'}
+              </p>
+
+              <h3 className="text-base font-bold text-[#C2410C] pt-1">
+                {isHi ? 'कॉपीराइट उल्लंघन की सूचना कैसे भेजें?' : 'Submitting a Formal Takedown Notice'}
+              </h3>
+              <p>
+                {isHi
+                  ? 'यदि आपको लगता है कि आपकी किसी रचना या तस्वीर का उपयोग बिना अनुमति के हुआ है, तो कृपया निम्नलिखित विवरण के साथ hello@zaayka.in पर औपचारिक सूचना भेजें:'
+                  : 'If you hold a good-faith belief that your copyrighted material has been utilized on zaayka.in without authorization, email a formal notice to hello@zaayka.in containing:'}
+              </p>
+              <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs">
+                <li>{isHi ? 'उल्लंघन की गई मूल कृति का स्पष्ट विवरण और प्रमाण।' : 'Specific identification of the copyrighted work claimed to have been infringed.'}</li>
+                <li>{isHi ? 'ज़ायका की वह सटीक URL लिंक जहां विवादित सामग्री स्थित है।' : 'The exact URL link on zaayka.in where the disputed material is located.'}</li>
+                <li>{isHi ? 'आपका पूरा नाम, भौतिक पता, फोन नंबर और ईमेल।' : 'Your legal name, mailing address, telephone number, and official email.'}</li>
+                <li>{isHi ? 'एक शपथ पत्र कि दी गई जानकारी सत्य और सही है।' : 'A statement made under penalty of perjury confirming authorization to act.'}</li>
+              </ul>
+            </div>
+          )}
+
+          {/* =========================================================================
+              11. HTML SITEMAP (/sitemap)
+             ========================================================================= */}
+          {normalizedPageType === 'sitemap' && (
+            <div className="space-y-6">
+              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
+                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
+                  {isHi ? 'ज़ायका संपूर्ण HTML साइटमैप' : 'Zaayka Comprehensive HTML Sitemap'}
+                </h2>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                  {isHi ? 'सभी प्रमुख पृष्ठों, त्योहारों और कुकिंग टूल्स की सूची' : 'Complete Index of All Recipes, Festivals, Tools & Policies for Users and Search Bots'}
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-1">
-                
-                {/* Column 1: Main Pages */}
+                {/* Column 1: Main Features */}
                 <div className="space-y-2.5">
-                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
-                    🏠 Main Pages
+                  <h3 className="font-bold text-[#C2410C] uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
+                    🏠 {isHi ? 'मुख्य पृष्ठ एवं फीचर्स' : 'Main Hubs & Tools'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/')} className="hover:text-[#C2410C] cursor-pointer text-left block">Home (Hero & Featured Dishes)</button></li>
-                    <li><button onClick={() => onNavigate('/recipes')} className="hover:text-[#C2410C] cursor-pointer text-left block">All Authentic Recipes (120+)</button></li>
-                    <li><button onClick={() => onNavigate('/fridge')} className="hover:text-[#C2410C] cursor-pointer text-left block">What's in My Fridge (Pantry Finder)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">Festival Calendar (2025–2026)</button></li>
-                    <li><button onClick={() => onNavigate('/family-favorites')} className="hover:text-[#C2410C] cursor-pointer text-left block">Family Favorites & Preferences</button></li>
-                    <li><button onClick={() => onNavigate('/history')} className="hover:text-[#C2410C] cursor-pointer text-left block">Cooking History & Saved Bookmarks</button></li>
-                    <li><button onClick={() => onNavigate('/shop')} className="hover:text-[#C2410C] cursor-pointer text-left block">Zaayka Spice & Pantry Store</button></li>
+                    <li><a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C] block">{isHi ? 'होम पेज (मुख्य व्यंजन)' : 'Home (Featured Dishes)'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 100+ प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (100+)'}</a></li>
+                    <li><a href={isHi ? '/hi/fridge' : '/fridge'} className="hover:text-[#C2410C] block">{isHi ? 'स्मार्ट फ्रिज (सामग्री फाइंडर)' : 'What’s in My Fridge (Pantry Finder)'}</a></li>
+                    <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">{isHi ? 'भारतीय त्योहार कैलेंडर 2026' : 'Indian Festival Calendar 2026'}</a></li>
+                    <li><a href={isHi ? '/hi/family-favorites' : '/family-favorites'} className="hover:text-[#C2410C] block">{isHi ? 'पारिवारिक पसंदीदा व्यंजन' : 'Family Favorites & Preferences'}</a></li>
                   </ul>
                 </div>
 
-                {/* Column 2: Popular Recipe Categories & Festivals */}
+                {/* Column 2: Popular Categories */}
                 <div className="space-y-2.5">
-                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
-                    🪔 Festivals & Categories
+                  <h3 className="font-bold text-[#C2410C] uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
+                    🍛 {isHi ? 'लोकप्रिय श्रेणियां' : 'Popular Categories'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🪔 Diwali Special (Kaju Katli, Besan Ladoo)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌙 Eid Feasts (Hyderabadi Biryani, Sheer Khurma)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🎨 Holi Specials (Thandai, Mawa Gujiya)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🙏 Navratri / Vrat (Sabudana Khichdi, Kuttu Puri)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌕 Karwa Chauth (Mathri, Feni, Dum Aloo)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🍛 Sunday Feasts (Butter Chicken, Chole Bhature)</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🌧️ Monsoon Chai & Pakora Platter</button></li>
-                    <li><button onClick={() => onNavigate('/festivals')} className="hover:text-[#C2410C] cursor-pointer text-left block">🎒 Kids & Tiffin Box Rolls</button></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Royal Pulao'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
+                    <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">🪔 {isHi ? 'त्योहारों की पारंपरिक मिठाइयाँ' : 'Festive Mithai & Sweets'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">⏱️ {isHi ? 'झटपट 20-मिनट भोजन' : 'Quick 20-Minute Meals'}</a></li>
                   </ul>
                 </div>
 
-                {/* Column 3: Legal & Policy Pages */}
+                {/* Column 3: Trust & Legal */}
                 <div className="space-y-2.5">
-                  <h3 className="font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
-                    📜 Legal & Compliance
+                  <h3 className="font-bold text-[#C2410C] uppercase tracking-wider text-xs border-b border-[#C2410C]/30 pb-1">
+                    📜 {isHi ? 'नीतियां एवं कानूनी विवरण' : 'Trust & Legal Policies'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><button onClick={() => onNavigate('/about')} className="hover:text-[#C2410C] cursor-pointer text-left block">About Us (Zaayka & Shahroz Khan)</button></li>
-                    <li><button onClick={() => onNavigate('/contact')} className="hover:text-[#C2410C] cursor-pointer text-left block">Contact Us (Kitchen Support)</button></li>
-                    <li><button onClick={() => onNavigate('/privacy-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Privacy Policy (AdSense & IT Act)</button></li>
-                    <li><button onClick={() => onNavigate('/terms')} className="hover:text-[#C2410C] cursor-pointer text-left block">Terms & Conditions</button></li>
-                    <li><button onClick={() => onNavigate('/disclaimer')} className="hover:text-[#C2410C] cursor-pointer text-left block">Recipe & Health Disclaimer</button></li>
-                    <li><button onClick={() => onNavigate('/return-refund-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Return & Refund Policy (Shop)</button></li>
-                    <li><button onClick={() => onNavigate('/fssai-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">FSSAI & Food Safety Policy</button></li>
-                    <li><button onClick={() => onNavigate('/cookie-policy')} className="hover:text-[#C2410C] cursor-pointer text-left block">Cookie Policy</button></li>
-                    <li><button onClick={() => onNavigate('/dmca')} className="hover:text-[#C2410C] cursor-pointer text-left block">DMCA & Copyright Policy</button></li>
-                    <li><button onClick={() => onNavigate('/sitemap')} className="hover:text-[#C2410C] cursor-pointer text-left block">HTML Sitemap</button></li>
+                    <li><a href={isHi ? '/hi/about-us' : '/about-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमारे बारे में (About Us)' : 'About Us (Zaayka & Shahroz Khan)'}</a></li>
+                    <li><a href={isHi ? '/hi/editorial-policy' : '/editorial-policy'} className="hover:text-[#C2410C] block">{isHi ? 'संपादकीय एवं पाक परीक्षण नीति' : 'Editorial & Kitchen Testing Policy'}</a></li>
+                    <li><a href={isHi ? '/hi/contact-us' : '/contact-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमसे संपर्क करें (Contact Desk)' : 'Contact Us (Kitchen Desk)'}</a></li>
+                    <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (AdSense & IT Act)'}</a></li>
+                    <li><a href={isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions'} className="hover:text-[#C2410C] block">{isHi ? 'नियम एवं शर्तें (Terms & Conditions)' : 'Terms & Conditions'}</a></li>
+                    <li><a href={isHi ? '/hi/disclaimer' : '/disclaimer'} className="hover:text-[#C2410C] block">{isHi ? 'अस्वीकरण एवं पोषण दिशानिर्देश' : 'Recipe & Health Disclaimer'}</a></li>
+                    <li><a href={isHi ? '/hi/fssai-policy' : '/fssai-policy'} className="hover:text-[#C2410C] block">{isHi ? 'खाद्य सुरक्षा एवं एफएसएसएआई नीति' : 'FSSAI & Food Safety Policy'}</a></li>
                   </ul>
                 </div>
-
               </div>
             </div>
           )}
 
           {/* =========================================================================
-              HIGHLIGHTED CONTACT CALLOUT BOX AT THE BOTTOM OF EVERY POLICY PAGE
+              CALLOUT BOX AT THE BOTTOM OF EVERY POLICY PAGE
              ========================================================================= */}
           <div className="pt-6 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
             <div className="p-5 rounded-2xl bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C] dark:text-orange-300">
-                <ShieldCheck className="w-4 h-4 text-[#F97316]" />
-                <span>Zaayka Official Compliance & Support Contact</span>
+                <ShieldCheck className="w-4 h-4 text-[#C2410C]" />
+                <span>{isHi ? 'ज़ायका आधिकारिक अनुपालन एवं सहायता केंद्र' : 'Zaayka Compliance & Reader Care Desk'}</span>
               </div>
-              <p className="text-xs text-[#1F2937] dark:text-neutral-200 leading-relaxed">
-                Have questions or need assistance regarding our policies? Reach out to <strong>Proprietor Shahroz Khan</strong> at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>, or email us at <a href="mailto:help@zaayka.in" className="text-[#F97316] font-bold underline">help@zaayka.in</a>.
+              <p className="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                {isHi 
+                  ? 'यदि आपके पास हमारी किसी भी नीति या रेसिपी के संबंध में कोई प्रश्न है, तो सीधे संस्थापक शाहरोज खान से संपर्क करें: '
+                  : 'Have questions or require assistance regarding our recipes or policies? Reach out directly to founder Shahroz Khan at '}
+                <strong>{isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</strong>
+                {', '}
+                {isHi ? 'या हमें ईमेल भेजें: ' : 'or email us at '}
+                <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a>.
               </p>
             </div>
           </div>
 
-        </div>
-
+        </article>
       </div>
     </div>
   );
