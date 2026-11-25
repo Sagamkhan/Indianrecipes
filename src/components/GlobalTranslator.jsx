@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { translateSingleFree } from '../services/geminiTranslate';
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
@@ -307,26 +308,24 @@ export default function GlobalTranslator() {
       return;
     }
 
-    // 4. Batch Gemini API Call for Uncached Strings
-    if (!API_KEY) {
-      console.warn('[Zaayka GlobalTranslator] VITE_GEMINI_API_KEY is not defined in .env.');
-      return;
-    }
-
+    // 4. Batch Gemini API Call for Uncached Strings (with Free Fallback)
     if (isTranslatingRef.current) return;
     isTranslatingRef.current = true;
     setIsTranslating(true);
 
     try {
       const stringsArray = Array.from(uniqueEnglishStrings);
-      // Chunk into batches of up to 50 strings to stay well within token and payload limits
       const batchObj = {};
       stringsArray.slice(0, 60).forEach((str, idx) => {
         batchObj[`k_${idx}`] = str;
       });
 
-      const langName = LANGUAGE_DESCRIPTORS[currentLang] || currentLang;
-      const prompt = `You are a professional Indian culinary and website UI translator for Zaayka (zaayka.in).
+      let translatedBatch = null;
+
+      if (API_KEY) {
+        try {
+          const langName = LANGUAGE_DESCRIPTORS[currentLang] || currentLang;
+          const prompt = `You are a professional Indian culinary and website UI translator for Zaayka (zaayka.in).
 Translate every value in the following JSON object from English into ${langName} naturally for an Indian home-cooking recipe application.
 
 CRITICAL RULES:
@@ -340,51 +339,59 @@ CRITICAL RULES:
 Input JSON:
 ${JSON.stringify(batchObj)}`;
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-      const response = await fetch(`${GEMINI_ENDPOINT}?key=${API_KEY}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.1
+          const response = await fetch(`${GEMINI_ENDPOINT}?key=${API_KEY}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.1
+              }
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (response.ok) {
+            const data = await response.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (rawText) {
+              const cleanJson = rawText
+                .trim()
+                .replace(/^```(?:json)?\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+              translatedBatch = JSON.parse(cleanJson);
+            }
           }
-        }),
-        signal: controller.signal
-      });
-
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        const errText = await response.text();
-        console.error(`[Zaayka GlobalTranslator] Gemini API Error ${response.status}:`, errText);
-        return;
+        } catch (_) {}
       }
 
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-      if (!rawText) return;
-
-      const cleanJson = rawText
-        .trim()
-        .replace(/^```(?:json)?\s*/i, '')
-        .replace(/\s*```$/i, '')
-        .trim();
-
-      const translatedBatch = JSON.parse(cleanJson);
+      // If Gemini wasn't available or failed, use Secondary Free Fallback
       const additions = {};
-
-      Object.keys(batchObj).forEach(key => {
-        const original = batchObj[key];
-        const translated = translatedBatch[key];
-        if (translated && typeof translated === 'string') {
-          additions[original] = translated.trim();
-        }
-      });
+      if (translatedBatch) {
+        Object.keys(batchObj).forEach(key => {
+          const original = batchObj[key];
+          const translated = translatedBatch[key];
+          if (translated && typeof translated === 'string') {
+            additions[original] = translated.trim();
+          }
+        });
+      } else {
+        await Promise.all(
+          stringsArray.slice(0, 60).map(async (str) => {
+            const trans = await translateSingleFree(str, currentLang);
+            if (trans && trans !== str) {
+              additions[str] = trans;
+            }
+          })
+        );
+      }
 
       // Save new translations permanently into localStorage and memory
       saveDictionary(currentLang, additions);

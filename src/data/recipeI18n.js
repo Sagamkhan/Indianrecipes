@@ -504,8 +504,8 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
     return {
       ...ing,
       name: isHi ? cleanIngredientName(ing.name, 'hi') : ing.name,
-      unit: isHi ? formatUnit(ing.unit, 'hi') : ing.unit,
-      category: isHi ? formatCategory(ing.category, 'hi') : ing.category
+      unit: formatUnit(ing.unit, lang),
+      category: formatCategory(ing.category, lang)
     };
   });
 
@@ -513,8 +513,8 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
   const localizedSteps = (recipe.steps || []).map(st => {
     return {
       ...st,
-      time_display: isHi ? formatTimeDisplay(st.time_display, 'hi') : st.time_display,
-      heat_level: isHi ? formatFlame(st.heat_level, 'hi') : st.heat_level
+      time_display: formatTimeDisplay(st.time_display, lang),
+      heat_level: formatFlame(st.heat_level, lang)
     };
   });
 

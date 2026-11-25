@@ -785,24 +785,28 @@ export default function CookingModePage({
               <div className="space-y-2.5 pt-2">
                 
                 {/* Soft-peach box with lightbulb icon: Tip */}
-                <div className="rounded-xl p-3.5 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#F97316]/10 dark:bg-amber-900/50 flex items-center justify-center shrink-0 mt-0.5 text-[#EA580C]">
-                    <Lightbulb className="w-4 h-4" />
+                {currentStep.tip && (
+                  <div className="rounded-xl p-3.5 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-lg bg-[#F97316]/10 dark:bg-amber-900/50 flex items-center justify-center shrink-0 mt-0.5 text-[#EA580C]">
+                      <Lightbulb className="w-4 h-4" />
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#7C2D12] dark:text-amber-200 font-semibold leading-relaxed">
+                      <strong>{t('proTip', 'Pro Tip')}:</strong> {currentStep.tip}
+                    </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#7C2D12] dark:text-amber-200 font-semibold leading-relaxed">
-                    <strong>Tip:</strong> {currentStep.tip}
-                  </p>
-                </div>
+                )}
 
                 {/* Soft-peach box with warning triangle icon: Caution */}
-                <div className="rounded-xl p-3.5 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-rose-500/10 flex items-center justify-center shrink-0 mt-0.5 text-rose-600">
-                    <AlertTriangle className="w-4 h-4" />
+                {currentStep.caution && (
+                  <div className="rounded-xl p-3.5 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-lg bg-rose-500/10 flex items-center justify-center shrink-0 mt-0.5 text-rose-600">
+                      <AlertTriangle className="w-4 h-4" />
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#7C2D12] dark:text-amber-200 font-semibold leading-relaxed">
+                      <strong>{t('caution', 'Caution')}:</strong> {currentStep.caution}
+                    </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#7C2D12] dark:text-amber-200 font-semibold leading-relaxed">
-                    <strong>Caution:</strong> {currentStep.caution}
-                  </p>
-                </div>
+                )}
 
               </div>
 

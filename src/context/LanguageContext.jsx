@@ -4,7 +4,8 @@ import {
   translateBatchWithGemini, 
   translateTextWithGemini, 
   translateRecipeWithGemini, 
-  translateFaqsWithGemini 
+  translateFaqsWithGemini,
+  getCachedRecipe
 } from '../services/geminiTranslate';
 
 const LanguageContext = createContext();
@@ -204,20 +205,39 @@ export function useTranslatedText(englishText) {
  */
 export function useTranslatedRecipe(recipe) {
   const { currentLang, setIsTranslating } = useLanguage();
-  const [translatedRecipe, setTranslatedRecipe] = useState(recipe);
+  const slug = recipe?.slug || recipe?.id || '';
+
+  const [translatedRecipe, setTranslatedRecipe] = useState(() => {
+    if (!recipe || currentLang === 'en') return recipe;
+    const cached = getCachedRecipe(slug, currentLang);
+    return cached ? { ...cached, _isTranslating: false } : (recipe ? { ...recipe, _isTranslating: true } : recipe);
+  });
 
   useEffect(() => {
     if (!recipe || currentLang === 'en') {
-      setTranslatedRecipe(recipe);
+      setTranslatedRecipe(recipe ? { ...recipe, _isTranslating: false } : recipe);
       return;
     }
+
+    const cached = getCachedRecipe(slug, currentLang);
+    if (cached) {
+      setTranslatedRecipe({ ...cached, _isTranslating: false });
+      return;
+    }
+
     let isMounted = true;
+    setTranslatedRecipe(prev => ({ ...(prev || recipe), _isTranslating: true }));
     if (setIsTranslating) setIsTranslating(true);
 
     translateRecipeWithGemini(recipe, currentLang)
       .then((res) => {
         if (isMounted && res) {
-          setTranslatedRecipe(res);
+          setTranslatedRecipe({ ...res, _isTranslating: false });
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setTranslatedRecipe({ ...recipe, _isTranslating: false });
         }
       })
       .finally(() => {
@@ -227,7 +247,7 @@ export function useTranslatedRecipe(recipe) {
       });
 
     return () => { isMounted = false; };
-  }, [recipe?.id, recipe?.slug, currentLang]);
+  }, [slug, currentLang]);
 
   return translatedRecipe || recipe;
 }

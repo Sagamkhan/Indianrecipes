@@ -8,10 +8,18 @@ const UNIT_MAP_HI = {
   'cup': 'कप',
   'cups': 'कप',
   'tbsp': 'बड़ा चम्मच',
+  'tablespoon': 'बड़ा चम्मच',
+  'tablespoons': 'बड़ा चम्मच',
   'tsp': 'छोटा चम्मच',
+  'teaspoon': 'छोटा चम्मच',
+  'teaspoons': 'छोटा चम्मच',
   'piece': 'नग',
-  'pieces': 'नग',
+  'pieces': 'नग / टुकड़े',
+  'clove': 'कली',
+  'cloves': 'कलियां',
   'g': 'ग्राम',
+  'grams': 'ग्राम',
+  'gram': 'ग्राम',
   'kg': 'किलो',
   'ml': 'मिली',
   'liter': 'लीटर',
@@ -20,14 +28,60 @@ const UNIT_MAP_HI = {
   'drops': 'बूंदें',
   'portions': 'हिस्से',
   'bag': 'पोटली / बैग',
-  'portions': 'हिस्से'
+  'inch': 'इंच',
+  'inches': 'इंच',
+  'stalk': 'डंठल',
+  'stalks': 'डंठल',
+  'leaf': 'पत्ती',
+  'leaves': 'पत्तियां',
+  'strands': 'धागे',
+  'packet': 'पैकेट',
+  'packets': 'पैकेट'
+};
+
+const UNIT_MAP_UR = {
+  'cup': 'کپ',
+  'cups': 'کپ',
+  'tbsp': 'کھانے کا چمچ',
+  'tablespoon': 'کھانے کا چمچ',
+  'tablespoons': 'کھانے کے چمچ',
+  'tsp': 'چائے کا چمچ',
+  'teaspoon': 'چائے کا چمچ',
+  'teaspoons': 'چائے کے چمچ',
+  'piece': 'عدد',
+  'pieces': 'عدد',
+  'clove': 'جو',
+  'cloves': 'جوئے',
+  'g': 'گرام',
+  'grams': 'گرام',
+  'gram': 'گرام',
+  'kg': 'کلو',
+  'ml': 'ملی لیٹر',
+  'liter': 'لیٹر',
+  'litre': 'لیٹر',
+  'pinch': 'چٹکی',
+  'drops': 'قطرے',
+  'portions': 'حصے',
+  'bag': 'پوٹلی',
+  'inch': 'انچ',
+  'inches': 'انچ',
+  'stalk': 'ڈنڈی',
+  'stalks': 'ڈنڈیاں',
+  'leaf': 'پتہ',
+  'leaves': 'پتے',
+  'strands': 'ریشے',
+  'packet': 'پیکٹ',
+  'packets': 'پیکٹ'
 };
 
 export function formatUnit(unit, lang = 'en') {
   if (!unit) return '';
+  const clean = String(unit).trim().toLowerCase();
   if (lang === 'hi') {
-    const clean = String(unit).trim().toLowerCase();
     return UNIT_MAP_HI[clean] || unit;
+  }
+  if (lang === 'ur') {
+    return UNIT_MAP_UR[clean] || unit;
   }
   return unit;
 }
@@ -37,29 +91,136 @@ const FLAME_MAP_HI = {
   'high flame': 'तेज़ आंच',
   'high rolling boil': 'तेज़ उबाल',
   'high heat': 'तेज़ आंच',
+  'high heat / sealed': 'तेज़ आंच (सील बंद)',
+  'high pressure': 'तेज़ प्रेशर',
   'medium-high heat': 'मध्यम-तेज़ आंच',
   'medium-high flame': 'मध्यम-तेज़ आंच',
+  'medium-high open flame': 'मध्यम-तेज़ खुली आंच',
   'medium flame': 'मध्यम आंच',
   'medium heat': 'मध्यम आंच',
   'medium-low heat': 'मध्यम-धीमी आंच',
   'medium-low flame': 'मध्यम-धीमी आंच',
+  'low-medium heat': 'धीमी-मध्यम आंच',
+  'low-medium flame': 'धीमी-मध्यम आंच',
   'low flame': 'धीमी आंच',
   'low heat': 'धीमी आंच',
   'low dum heat': 'धीमी दम आंच',
   'lowest flame': 'सबसे धीमी आंच',
   'lowest heat': 'सबसे धीमी आंच',
+  'very low flame (warm oil)': 'हल्की धीमी आंच (हल्का गर्म तेल)',
+  'covered simmer': 'ढककर धीमी आंच',
   'no heat (chilling)': 'बिना आंच (ठंडा करना)',
   'no heat (assembly)': 'बिना आंच (परत लगाना)',
+  'no heat (grinding)': 'बिना आंच (पीसना)',
+  'no heat (kneading)': 'बिना आंच (गूंधना)',
+  'no heat (marinating)': 'बिना आंच (मैरिनेट करना)',
+  'no heat (plating)': 'बिना आंच (परोसना)',
+  'no heat (pleating)': 'बिना आंच (मोमोज़ प्लेट्स)',
+  'no heat (prepping)': 'बिना आंच (तैयारी)',
+  'no heat (resting)': 'बिना आंच (रेस्ट देना)',
+  'no heat (rolling)': 'बिना आंच (बेलना)',
+  'no heat (seasoning)': 'बिना आंच (मसाला मिलाना)',
+  'no heat (shaping)': 'बिना आंच (आकार देना)',
+  'no heat (whisking)': 'बिना आंच (फेंटना)',
   'no heat': 'बिना आंच',
-  'flame off': 'आंच बंद'
+  'flame off': 'आंच बंद',
+  'off flame': 'आंच बंद',
+  'off flame (cooling)': 'आंच बंद (ठंडा होने दें)',
+  'off heat': 'आंच बंद'
+};
+
+const FLAME_MAP_UR = {
+  'high flame': 'تیز آنچ',
+  'high rolling boil': 'تیز ابال',
+  'high heat': 'تیز آنچ',
+  'high heat / sealed': 'تیز آنچ (سیل بند)',
+  'high pressure': 'تیز پریشر',
+  'medium-high heat': 'درمیانی تا تیز آنچ',
+  'medium-high flame': 'درمیانی تا تیز آنچ',
+  'medium-high open flame': 'درمیانی تیز کھلی آنچ',
+  'medium flame': 'درمیانی آنچ',
+  'medium heat': 'درمیانی آنچ',
+  'medium-low heat': 'درمیانی سے دھیمی آنچ',
+  'medium-low flame': 'درمیانی سے دھیمی آنچ',
+  'low-medium heat': 'دھیمی تا درمیانی آنچ',
+  'low-medium flame': 'دھیمی تا درمیانی آنچ',
+  'low flame': 'دھیمی آنچ',
+  'low heat': 'دھیمی آنچ',
+  'low dum heat': 'دھیمی دم آنچ',
+  'lowest flame': 'سب سے دھیمی آنچ',
+  'lowest heat': 'سب سے دھیمی آنچ',
+  'very low flame (warm oil)': 'بہت دھیمی آنچ (ہلکا گرم تیل)',
+  'covered simmer': 'ڈھانپ کر دھیمی آنچ',
+  'no heat (chilling)': 'بغیر آنچ (ٹھنڈا کرنا)',
+  'no heat (assembly)': 'بغیر آنچ (تہیں لگانا)',
+  'no heat (grinding)': 'بغیر آنچ (پیسنا)',
+  'no heat (kneading)': 'بغیر آنچ (گوندھنا)',
+  'no heat (marinating)': 'بغیر آنچ (میرینیٹ کرنا)',
+  'no heat (plating)': 'بغیر آنچ (سجانا)',
+  'no heat (pleating)': 'بغیر آنچ (پلیٹس بنانا)',
+  'no heat (prepping)': 'بغیر آنچ (تیاری)',
+  'no heat (resting)': 'بغیر آنچ (آرام دینا)',
+  'no heat (rolling)': 'بغیر آنچ (بیلنا)',
+  'no heat (seasoning)': 'بغیر آنچ (مسالہ ملانا)',
+  'no heat (shaping)': 'بغیر آنچ (شکل دینا)',
+  'no heat (whisking)': 'بغیر آنچ (پھینٹنا)',
+  'no heat': 'بغیر آنچ',
+  'flame off': 'آنچ بند',
+  'off flame': 'آنچ بند',
+  'off flame (cooling)': 'آنچ بند (ٹھنڈا ہونے دیں)',
+  'off heat': 'آنچ بند'
 };
 
 export function formatFlame(heatLevel, lang = 'en') {
   if (!heatLevel) return '';
+  const clean = String(heatLevel).trim().toLowerCase();
+
   if (lang === 'hi') {
-    const clean = String(heatLevel).trim().toLowerCase();
-    return FLAME_MAP_HI[clean] || heatLevel.replace(/flame/gi, 'आंच').replace(/heat/gi, 'आंच');
+    if (FLAME_MAP_HI[clean]) return FLAME_MAP_HI[clean];
+    // Dynamic token replacement to eliminate any mixed English/Hindi strings
+    return clean
+      .replace(/low-medium/gi, 'धीमी-मध्यम')
+      .replace(/medium-low/gi, 'मध्यम-धीमी')
+      .replace(/medium-high/gi, 'मध्यम-तेज़')
+      .replace(/lowest/gi, 'सबसे धीमी')
+      .replace(/low/gi, 'धीमी')
+      .replace(/medium/gi, 'मध्यम')
+      .replace(/high/gi, 'तेज़')
+      .replace(/rolling boil/gi, 'तेज़ उबाल')
+      .replace(/boil/gi, 'उबाल')
+      .replace(/simmer/gi, 'धीमी आंच')
+      .replace(/no heat/gi, 'बिना आंच')
+      .replace(/off/gi, 'बंद')
+      .replace(/flame|heat/gi, 'आंच')
+      .replace(/ज्वाला|लौ/gi, 'आंच')
+      .replace(/निम्न/gi, 'धीमी')
+      .replace(/उच्च/gi, 'तेज़')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
+
+  if (lang === 'ur') {
+    if (FLAME_MAP_UR[clean]) return FLAME_MAP_UR[clean];
+    return clean
+      .replace(/low-medium/gi, 'دھیمی تا درمیانی')
+      .replace(/medium-low/gi, 'درمیانی سے دھیمی')
+      .replace(/medium-high/gi, 'درمیانی تا تیز')
+      .replace(/lowest/gi, 'سب سے دھیمی')
+      .replace(/low/gi, 'دھیمی')
+      .replace(/medium/gi, 'درمیانی')
+      .replace(/high/gi, 'تیز')
+      .replace(/rolling boil/gi, 'تیز ابال')
+      .replace(/boil/gi, 'ابال')
+      .replace(/simmer/gi, 'دھیمی آنچ')
+      .replace(/no heat/gi, 'بغیر آنچ')
+      .replace(/off/gi, 'بند')
+      .replace(/flame|heat|شعلہ/gi, 'آنچ')
+      .replace(/کم/gi, 'دھیمی')
+      .replace(/ہائی/gi, 'تیز')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   return heatLevel;
 }
 
@@ -76,11 +237,26 @@ const CATEGORY_MAP_HI = {
   'condiments': 'मसाला पेस्ट व सॉस'
 };
 
+const CATEGORY_MAP_UR = {
+  'vegetables': 'سبزیاں',
+  'spices': 'مصالحہ جات',
+  'dairy': 'ڈیری',
+  'grains': 'اناج',
+  'meat & poultry': 'گوشت اور مرغی',
+  'herbs': 'تازہ جڑی بوٹیاں',
+  'oils & ghee': 'تیل اور گھی',
+  'bakery': 'بیکری',
+  'condiments': 'چٹنی اور ساس'
+};
+
 export function formatCategory(category, lang = 'en') {
   if (!category) return '';
+  const clean = String(category).trim().toLowerCase();
   if (lang === 'hi') {
-    const clean = String(category).trim().toLowerCase();
     return CATEGORY_MAP_HI[clean] || category;
+  }
+  if (lang === 'ur') {
+    return CATEGORY_MAP_UR[clean] || category;
   }
   return category;
 }
@@ -96,6 +272,12 @@ export function formatTimeDisplay(timeStr, lang = 'en') {
       .replace(/hours?/gi, 'घंटे')
       .replace(/sec(onds)?/gi, 'सेकंड');
   }
+  if (lang === 'ur') {
+    return clean
+      .replace(/mins?/gi, 'منٹ')
+      .replace(/hours?/gi, 'گھنٹے')
+      .replace(/sec(onds)?/gi, 'سیکنڈ');
+  }
   return clean;
 }
 
@@ -103,6 +285,9 @@ export function formatTimeDisplay(timeStr, lang = 'en') {
 export function formatCostPerServing(cost, servings, lang = 'en') {
   if (lang === 'hi') {
     return `(~₹${cost} / व्यक्ति • ${servings} लोगों के लिए)`;
+  }
+  if (lang === 'ur') {
+    return `(~₹${cost} فی کس • ${servings} افراد کے لیے)`;
   }
   return `(~₹${cost} / person for ${servings} ${servings === 1 ? 'person' : 'people'})`;
 }

@@ -228,7 +228,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   const progressPercent = totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0;
 
   return (
-    <article className="space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-hidden box-border">
+    <article 
+      dir={currentLang === 'ur' ? 'rtl' : 'ltr'}
+      className={`space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-hidden box-border ${currentLang === 'ur' ? 'text-right' : ''}`}
+      itemScope 
+      itemType="https://schema.org/Recipe"
+    >
       {/* 100% Google Rich Results SEO Head Manager (CTR-optimized & <58 chars) */}
       <SEOHead
         title={recipeMeta.title}
@@ -243,6 +248,29 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         ]}
         schema={[recipeSchema, faqPageSchema]}
       />
+
+      {/* Subtle Translating Indicator Banner */}
+      {recipe?._isTranslating && (
+        <div 
+          role="status" 
+          aria-live="polite"
+          className="mx-3 sm:mx-0 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/50 flex items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200 shadow-xs animate-pulse"
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] animate-ping shrink-0" />
+            <span className="font-semibold">
+              {currentLang === 'hi'
+                ? 'पूरी रेसिपी (सामग्री, चरण, टिप्स और सावधानियां) का अनुवाद हो रहा है...'
+                : currentLang === 'ur'
+                ? 'پوری ریسیپی (اجزاء، مراحل، مشورے اور احتیاط) کا ترجمہ ہو رہا ہے...'
+                : 'Translating full recipe (steps, tips, and ingredients)...'}
+            </span>
+          </div>
+          <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
+            {currentLang === 'hi' ? 'कृपया प्रतीक्षा करें' : currentLang === 'ur' ? 'براہ کرم انتظار کریں' : 'Please wait'}
+          </span>
+        </div>
+      )}
 
       {/* Toast Notification */}
       {toastMessage && (
@@ -445,7 +473,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 }}
                 className="w-full sm:w-auto h-12 px-6 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-base font-semibold shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{t('startCookingMode', '👨🍳 Start Interactive Cooking Mode (Timer + Audio)')}</span>
+                <ChefHat className="w-5 h-5 text-white shrink-0" />
+                <span>{t('startCookingMode', 'Start Interactive Cooking Mode (Timer + Audio)')}</span>
                 <span className="text-base">→</span>
               </button>
             </div>
@@ -734,7 +763,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
             <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong>💡 {t('substitutionTip', 'Substitution Tip')}:</strong> {recipe.substitution_tip}
+              <strong>{t('substitutionTip', 'Substitution Tip')}:</strong> {recipe.substitution_tip}
             </div>
           </div>
         )}
@@ -861,7 +890,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FCEEE3] hover:bg-[#F97316] text-[#F97316] hover:text-white border border-orange-200 dark:border-neutral-700 text-xs font-bold transition cursor-pointer shadow-xs active:scale-95"
                 title="Open in Fullscreen Kitchen Rasoi Mode"
               >
-                <span>{t('rasoiModeBtn', '👨🍳 Rasoi Mode')}</span>
+                <ChefHat className="w-3.5 h-3.5" />
+                <span>{t('rasoiModeBtn', 'Rasoi Mode')}</span>
                 <span className="text-sm">→</span>
               </button>
 
@@ -931,32 +961,32 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 </div>
 
                 {/* Detailed Instruction Paragraph */}
-                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed pl-11">
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed pl-11 rtl:pr-11 rtl:pl-0">
                   {step.instruction}
                 </p>
 
                 {/* Inline Chef's Pro Tip Box */}
                 {step.tip && (
-                  <div className="ml-11 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                  <div className="ml-11 rtl:mr-11 rtl:ml-0 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/40 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
                     <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                     <div className="leading-relaxed">
-                      <strong>💡 {t('proTip', 'Pro Tip')}:</strong> {step.tip}
+                      <strong>{t('proTip', 'Pro Tip')}:</strong> {step.tip}
                     </div>
                   </div>
                 )}
 
                 {/* Inline Chef's Caution Box */}
                 {step.caution && (
-                  <div className="ml-11 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/40 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2">
+                  <div className="ml-11 rtl:mr-11 rtl:ml-0 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/40 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                     <div className="leading-relaxed">
-                      <strong>⚠️ {t('caution', 'Caution')}:</strong> {step.caution}
+                      <strong>{t('caution', 'Caution')}:</strong> {step.caution}
                     </div>
                   </div>
                 )}
 
                 {/* Interactive "Mark Step Done ✓" Checkbox Button */}
-                <div className="pl-11 pt-1 flex items-center justify-between">
+                <div className="pl-11 rtl:pr-11 rtl:pl-0 pt-1 flex items-center justify-between">
                   <button
                     onClick={() => toggleStepDone(idx)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
@@ -1450,7 +1480,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           }}
           className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
         >
-          <span>👨‍🍳 {t('startCooking', 'Start Cooking')}</span>
+          <ChefHat className="w-4 h-4 text-white" />
+          <span>{t('startCooking', 'Start Cooking')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </aside>
