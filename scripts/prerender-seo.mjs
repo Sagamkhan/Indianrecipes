@@ -343,6 +343,9 @@ const enHomeSchemas = {
       'url': 'https://zaayka.in/',
       'logo': 'https://zaayka.in/zaayka-logo.png',
       'sameAs': [
+        'https://www.trustpilot.com/review/zaayka.in',
+        'https://www.pinterest.com/zaaykain/',
+        'https://www.youtube.com/@zaaykain',
         'https://www.instagram.com/zaayka.in',
         'https://www.facebook.com/zaayka.in'
       ],
@@ -1217,6 +1220,9 @@ const hiHomeSchemas = {
       'url': 'https://zaayka.in/',
       'logo': 'https://zaayka.in/zaayka-logo.png',
       'sameAs': [
+        'https://www.trustpilot.com/review/zaayka.in',
+        'https://www.pinterest.com/zaaykain/',
+        'https://www.youtube.com/@zaaykain',
         'https://www.instagram.com/zaayka.in',
         'https://www.facebook.com/zaayka.in'
       ],
@@ -1870,6 +1876,13 @@ const distFavicon = path.resolve(distDir, 'favicon.ico');
 if (fs.existsSync(publicFavicon)) {
   fs.copyFileSync(publicFavicon, distFavicon);
   console.log('✓ Synced favicon.ico to dist/favicon.ico');
+}
+
+const publicIndexNow = path.resolve(rootDir, 'public', 'zaayka786indexnow2026.txt');
+const distIndexNow = path.resolve(distDir, 'zaayka786indexnow2026.txt');
+if (fs.existsSync(publicIndexNow)) {
+  fs.copyFileSync(publicIndexNow, distIndexNow);
+  console.log('✓ Synced zaayka786indexnow2026.txt to dist/zaayka786indexnow2026.txt');
 }
 
 // Generate & Sync llms.txt and llms-full.txt for AI Search Engines

@@ -28,6 +28,15 @@ export default function OptimizedImage({
     ? alt
     : `${alt || 'Authentic Indian Dish'} — Authentic Indian Recipe | Zaayka`;
 
+  // Responsive srcSet with 1200w option for Google Discover & High-DPI screens
+  let srcSet = undefined;
+  let sizes = undefined;
+  if (displaySrc && displaySrc.includes('images.unsplash.com')) {
+    const cleanUrl = displaySrc.split('?')[0];
+    srcSet = `${cleanUrl}?w=480&auto=format&fit=crop&q=75 480w, ${cleanUrl}?w=640&auto=format&fit=crop&q=75 640w, ${cleanUrl}?w=800&auto=format&fit=crop&q=75 800w, ${cleanUrl}?w=1200&auto=format&fit=crop&q=80 1200w`;
+    sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px";
+  }
+
   return (
     <div className={`relative overflow-hidden bg-[#FDF8F2] dark:bg-stone-800 ${aspectRatio} ${className}`}>
       {/* Warm skeleton placeholder while loading */}
@@ -37,6 +46,8 @@ export default function OptimizedImage({
 
       <img
         src={displaySrc}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={safeAlt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"

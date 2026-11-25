@@ -234,6 +234,9 @@ export function generateOrganizationJsonLd() {
     url: `${BASE_URL}/`,
     logo: `${BASE_URL}/zaayka-logo.webp`,
     sameAs: [
+      'https://www.trustpilot.com/review/zaayka.in',
+      'https://www.pinterest.com/zaaykain/',
+      'https://www.youtube.com/@zaaykain',
       'https://www.instagram.com/zaayka.in',
       'https://www.facebook.com/zaayka.in'
     ],

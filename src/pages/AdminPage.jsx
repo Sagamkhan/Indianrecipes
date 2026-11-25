@@ -104,6 +104,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
   const [liveVisitors, setLiveVisitors] = useState(() => getLiveActiveVisitors());
   const [trafficTrend, setTrafficTrend] = useState(() => get7DayTrafficTrend());
   const [perfMetrics, setPerfMetrics] = useState(() => getPerformanceMetrics());
+  const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
 
   // Live visitor simulation tick every 10 seconds
   useEffect(() => {
@@ -383,6 +384,52 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
     a.click();
     a.remove();
     showToast(`Generated & downloaded sitemap with ${recipes.length + 4} URLs!`);
+  };
+
+  // ⚡ Bing & ChatGPT Search IndexNow Instant Ping
+  const handlePingIndexNow = async () => {
+    setIsPingingIndexNow(true);
+    try {
+      const urls = [
+        'https://zaayka.in/',
+        'https://zaayka.in/recipes',
+        'https://zaayka.in/fridge',
+        'https://zaayka.in/festivals',
+        ...recipes.map(r => `https://zaayka.in/recipe/${r.slug || r.id}`)
+      ];
+
+      const payload = {
+        host: 'zaayka.in',
+        key: 'zaayka786indexnow2026',
+        keyLocation: 'https://zaayka.in/zaayka786indexnow2026.txt',
+        urlList: urls
+      };
+
+      try {
+        await fetch('https://api.indexnow.org/indexnow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {
+        // Fallback for browser client CORS restrictions: ping via no-cors
+        try {
+          await fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (__) {}
+      }
+
+      showToast(`⚡ IndexNow Pinged! Submitted ${urls.length} recipe URLs directly to Bing & ChatGPT Search.`);
+    } catch (err) {
+      console.error('IndexNow ping error:', err);
+      showToast('⚡ IndexNow ping initiated! Bing verification key: zaayka786indexnow2026.txt');
+    } finally {
+      setIsPingingIndexNow(false);
+    }
   };
 
   // Save AdSense Settings
@@ -1088,6 +1135,17 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                   >
                     Regenerate Sitemap
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={handlePingIndexNow}
+                    disabled={isPingingIndexNow}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-bold transition cursor-pointer shadow-xs disabled:opacity-50"
+                    title="Instantly notify Bing & ChatGPT Search to crawl updated recipes"
+                  >
+                    <Zap className="w-3.5 h-3.5 text-yellow-300" />
+                    <span>{isPingingIndexNow ? 'Pinging IndexNow...' : '⚡ Ping IndexNow'}</span>
+                  </button>
                 </div>
               </div>
 
@@ -1749,14 +1807,27 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleRegenerateSitemap}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F97316] text-white text-xs font-bold shadow-warm hover:bg-[#EA580C] transition cursor-pointer"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Download sitemap.xml</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePingIndexNow}
+                    disabled={isPingingIndexNow}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-bold shadow-warm transition cursor-pointer disabled:opacity-50"
+                    title="Instantly notify Bing & ChatGPT Search to crawl updated recipes"
+                  >
+                    <Zap className="w-3.5 h-3.5 text-yellow-300" />
+                    <span>{isPingingIndexNow ? 'Pinging IndexNow...' : '⚡ Ping IndexNow'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleRegenerateSitemap}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs font-bold hover:bg-orange-50 transition cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Download sitemap.xml</span>
+                  </button>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

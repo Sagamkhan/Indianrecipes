@@ -91,6 +91,23 @@
       ]
     },
     {
+      "source": "/zaayka786indexnow2026.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=3600"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.xml",
       "headers": [
         {
@@ -187,6 +204,10 @@
     {
       "source": "/llms-full.txt",
       "destination": "/llms-full.txt"
+    },
+    {
+      "source": "/zaayka786indexnow2026.txt",
+      "destination": "/zaayka786indexnow2026.txt"
     },
     {
       "source": "/sitemap.xml",
