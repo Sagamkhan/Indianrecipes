@@ -198,31 +198,32 @@
   will-change: transform, opacity;
 }
 
-/* Vibrant 3D Pulse Glow (Active Festival Pill & Featured Dish) - GPU Composited */
+/* Vibrant 3D Pulse Glow (Active Festival Pill & Featured Dish) - GPU Composited (Zero Box-Shadow Repaints) */
 @keyframes pulse-glow {
   0%, 100% {
     transform: scale(1);
     opacity: 0.92;
   }
   50% {
-    transform: scale(1.03);
+    transform: scale(1.02);
     opacity: 1;
   }
 }
 
 .animate-pulse-glow {
   animation: pulse-glow 3s ease-in-out infinite;
+  box-shadow: 0 4px 20px -2px rgba(234, 88, 12, 0.15);
   will-change: transform, opacity;
 }
 
-/* Twinkling Festival Sparkle Animation - GPU Composited (Zero Filter Jitter) */
+/* Twinkling Festival Sparkle Animation - GPU Composited (Zero Filter Repaints) */
 @keyframes sparkle-twinkle {
   0%, 100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(0.95);
     opacity: 0.85;
   }
   50% {
-    transform: scale(1.22) rotate(12deg);
+    transform: scale(1.05);
     opacity: 1;
   }
 }
@@ -271,7 +272,7 @@
   will-change: transform, opacity;
 }
 
-/* Animated Gradient Flow - GPU Composited (Zero Repaint) */
+/* Animated Gradient Flow - GPU Composited (Zero Repaint / Zero Background Shift) */
 @keyframes gradient-flow {
   0%, 100% {
     opacity: 0.95;
@@ -279,7 +280,7 @@
   }
   50% {
     opacity: 1;
-    transform: scale(1.02);
+    transform: scale(1.01);
   }
 }
 

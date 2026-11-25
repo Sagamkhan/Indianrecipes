@@ -259,7 +259,9 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <script type="application/ld+json">${JSON.stringify(allPageSchemas)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"/></noscript>
+<style>html,body{background-color:#FDF8F2;color:#1F2937;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;overflow-x:hidden;}</style>
 </head>
 <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
 <div id="root">
@@ -979,7 +981,9 @@ ${INDIAN_FESTIVALS.map(f => `
 <script type="application/ld+json">${JSON.stringify(hubSchemas)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"/></noscript>
+<style>html,body{background-color:#FDF8F2;color:#1F2937;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;overflow-x:hidden;}</style>
 </head>
 <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
 <div id="root">
@@ -1066,7 +1070,9 @@ ${hub.content}
 <script type="application/ld+json">${JSON.stringify(hubSchemas)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"/></noscript>
+<style>html,body{background-color:#FDF8F2;color:#1F2937;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;overflow-x:hidden;}</style>
 </head>
 <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
 <div id="root">
@@ -1226,7 +1232,27 @@ async function runPrerender() {
     ${hiJsonLdScript}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    <style>
+      html, body {
+        background-color: #FDF8F2;
+        color: #1F2937;
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+      }
+    </style>
   </head>
   <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
     <div id="root">

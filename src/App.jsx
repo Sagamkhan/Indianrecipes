@@ -5,7 +5,6 @@ import { RecipeProvider, useRecipes } from './context/RecipeContext';
 import { AdminProvider } from './context/AdminContext';
 
 import Header from './components/Header';
-import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
@@ -16,6 +15,7 @@ import { ShoppingBag } from 'lucide-react';
 import lazyWithRetry from './utils/lazyWithRetry';
 
 // Code-split modals and non-critical dialogs to eliminate unused initial JS
+const Footer = lazyWithRetry(() => import('./components/Footer'));
 const SearchModal = lazyWithRetry(() => import('./components/SearchModal'));
 const GlobalTranslator = lazyWithRetry(() => import('./components/GlobalTranslator'));
 const CookieConsent = lazyWithRetry(() => import('./components/CookieConsent'));
@@ -127,14 +127,32 @@ function AppContent() {
     }
   }, [currentRoute]);
 
-  // Initialize GA4 & Google Search Console if configured
+  // Initialize GA4 & Google Search Console if configured (deferred to idle time)
   useEffect(() => {
-    initGoogleServices();
+    const initDeferred = () => {
+      initGoogleServices();
+    };
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const handle = window.requestIdleCallback(initDeferred, { timeout: 2000 });
+      return () => window.cancelIdleCallback(handle);
+    } else {
+      const timer = setTimeout(initDeferred, 1200);
+      return () => clearTimeout(timer);
+    }
   }, []);
 
-  // Track live page view on route transitions
+  // Track live page view on route transitions (deferred to idle time)
   useEffect(() => {
-    recordPageView(currentRoute);
+    const trackDeferred = () => {
+      recordPageView(currentRoute);
+    };
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const handle = window.requestIdleCallback(trackDeferred, { timeout: 1500 });
+      return () => window.cancelIdleCallback(handle);
+    } else {
+      const timer = setTimeout(trackDeferred, 600);
+      return () => clearTimeout(timer);
+    }
   }, [currentRoute]);
 
   // Sync both hashchange and popstate events so every link change triggers re-render
@@ -511,9 +529,11 @@ function AppContent() {
 
       {/* Professional Google AdSense-Ready Footer */}
       {!isAdminRoute && (
-        <Footer 
-          onNavigate={navigate} 
-        />
+        <Suspense fallback={null}>
+          <Footer 
+            onNavigate={navigate} 
+          />
+        </Suspense>
       )}
 
       {/* Native Android Mobile Bottom Navigation Bar (Hidden on Desktop & Recipe Detail) */}

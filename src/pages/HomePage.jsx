@@ -838,21 +838,33 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
   const [touchStartX, setTouchStartX] = useState(null);
   const [touchEndX, setTouchEndX] = useState(null);
 
-  // Rotate Ticker every 3.2s
+  // Rotate Ticker every 3.2s (deferred startup to keep initial paint fast)
   useEffect(() => {
-    const tickerInterval = setInterval(() => {
-      setTickerIndex((prev) => (prev + 1) % HERO_TICKERS.length);
-    }, 3200);
-    return () => clearInterval(tickerInterval);
+    let tickerInterval;
+    const startTimer = setTimeout(() => {
+      tickerInterval = setInterval(() => {
+        setTickerIndex((prev) => (prev + 1) % HERO_TICKERS.length);
+      }, 3200);
+    }, 1500);
+    return () => {
+      clearTimeout(startTimer);
+      if (tickerInterval) clearInterval(tickerInterval);
+    };
   }, []);
 
-  // Auto-slide Hero Carousel every 3.8s unless hovered or swiped
+  // Auto-slide Hero Carousel every 3.8s unless hovered or swiped (deferred startup)
   useEffect(() => {
     if (isSliderPaused) return;
-    const slideTimer = setInterval(() => {
-      setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDER_RECIPES.length);
-    }, 3800);
-    return () => clearInterval(slideTimer);
+    let slideTimer;
+    const startTimer = setTimeout(() => {
+      slideTimer = setInterval(() => {
+        setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDER_RECIPES.length);
+      }, 3800);
+    }, 2000);
+    return () => {
+      clearTimeout(startTimer);
+      if (slideTimer) clearInterval(slideTimer);
+    };
   }, [isSliderPaused]);
 
   const nextHeroSlide = () => {
@@ -1109,7 +1121,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </h1>
               <p 
                 onClick={() => onSelectRecipe(HERO_SLIDER_RECIPES[heroSlideIndex])}
-                className="text-lg sm:text-2xl font-black bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706] bg-clip-text text-transparent tracking-tight animate-gradient-flow inline-block cursor-pointer hover:opacity-90 transition-opacity"
+                className="text-lg sm:text-2xl font-black bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#EA580C] bg-clip-text text-transparent tracking-tight inline-block cursor-pointer hover:opacity-90 transition-opacity"
               >
                 {getCleanRecipeTitle(HERO_SLIDER_RECIPES[heroSlideIndex], currentLang)}
               </p>
