@@ -1210,8 +1210,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
-            <h2 className="sr-only">{currentLang === 'hi' ? 'आज के लोकप्रिय भारतीय व्यंजन' : 'Trending Indian Recipes Today'}</h2>
-            
             {/* Bold Vertical Orange Accent Panel behind card with warm pulsing glow */}
             <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#F97316] via-[#EA580C] to-[#C2410C] rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-90 hidden sm:block shadow-warm-lg pointer-events-none animate-pulse-glow" />
             
@@ -1282,14 +1280,14 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       </div>
 
                       {/* Row 2: Recipe Title */}
-                      <h3 className="text-base sm:text-lg font-black leading-tight text-white group-hover:text-amber-200 transition-colors line-clamp-1 drop-shadow-md">
+                      <h2 className="text-base sm:text-lg font-black leading-tight text-white group-hover:text-amber-200 transition-colors line-clamp-1 drop-shadow-md">
                         {getCleanRecipeTitle(recipe, currentLang)}
-                      </h3>
+                      </h2>
 
                       {/* Row 3: Meta details */}
                       <div className="flex items-center justify-between text-[11px] text-neutral-300 pt-0.5">
                         <span className="flex items-center gap-1 font-medium">
-                          <Clock className="w-3 h-3 text-[#F97316]" />
+                          <Clock className="w-3 h-3 text-amber-300" />
                           <span>{formatTimeDisplay(recipe.cook_time_display, currentLang)}</span>
                         </span>
                         <span className="text-white/70">•</span>
@@ -1626,7 +1624,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <button
                   type="button"
                   onClick={() => setFridgeDisplayCount(prev => prev + 6)}
-                  className="px-6 py-2.5 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-100 hover:text-[#C2410C] dark:hover:text-orange-400 font-bold text-xs sm:text-sm border border-neutral-300 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <span>{currentLang === 'hi' ? `और फ्रिज रेसिपीज़ देखें (${matchedFridgeRecipes.length - fridgeDisplayCount} शेष)` : `Show More Fridge Recipes (${matchedFridgeRecipes.length - fridgeDisplayCount} remaining)`}</span>
                   <ChevronDown className="w-4 h-4" />
@@ -1842,7 +1840,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <button
               type="button"
               onClick={() => setFestivalDisplayCount(prev => prev + 8)}
-              className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 font-bold text-xs sm:text-sm border border-orange-200/80 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-100 hover:text-[#C2410C] dark:hover:text-orange-400 font-bold text-xs sm:text-sm border border-neutral-300 dark:border-neutral-700 shadow-xs hover:shadow-warm transition-all duration-200 active:scale-95 flex items-center gap-2 cursor-pointer"
             >
               <span>{currentLang === 'hi' ? `और त्योहार रेसिपीज़ देखें (${displayedFestivalRecipes.length - festivalDisplayCount} शेष)` : `Show More Festival Recipes (${displayedFestivalRecipes.length - festivalDisplayCount} remaining)`}</span>
               <ChevronDown className="w-4 h-4" />

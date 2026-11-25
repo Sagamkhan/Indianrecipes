@@ -121,7 +121,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
           {t('fridgeTitle', "What's in My Fridge")}
         </h1>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-medium">
-          <strong className="text-[#F97316] font-bold">{matchedRecipes.length} authentic recipes found</strong> from your selected kitchen ingredients • Cook right now with zero grocery runs!
+          <strong className="text-[#C2410C] font-bold">{matchedRecipes.length} authentic recipes found</strong> from your selected kitchen ingredients • Cook right now with zero grocery runs!
         </p>
       </div>
 
@@ -135,7 +135,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
           <div className="bg-white dark:bg-[#1E1E1E] rounded-[20px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md shadow-orange-950/5 overflow-hidden transition-all duration-200">
             
             {/* Card Header: Solid orange bar with fridge icon and {X}/23 Selected badge */}
-            <div className="w-full bg-[#F97316] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+            <div className="w-full bg-[#C2410C] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-xs">
                   <Refrigerator className="w-4 h-4 text-white stroke-[2.5]" />
@@ -151,7 +151,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               </div>
 
               {/* White pill badge showing "X/23 Selected" */}
-              <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#F97316] shadow-xs select-none">
+              <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#C2410C] shadow-xs select-none">
                 {selectedCount}/{totalCount} Selected
               </span>
             </div>
@@ -167,7 +167,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   value={searchVegQuery}
                   onChange={(e) => setSearchVegQuery(e.target.value)}
                   placeholder="Search potato, bhindi, paneer..."
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#F97316]"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#C2410C]"
                 />
               </div>
 
@@ -177,7 +177,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   <h3 className="text-sm font-extrabold text-neutral-800 dark:text-neutral-100">
                     Vegetables & Staples
                   </h3>
-                  <p className="text-[11px] text-neutral-400 dark:text-neutral-500 font-medium">
+                  <p className="text-[11px] text-neutral-600 dark:text-neutral-300 font-medium">
                     {selectedCount === totalCount ? 'All 23 staples selected' : `${selectedCount} of ${totalCount} items selected`}
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   {selectedCount < totalCount ? (
                     <button
                       onClick={handleSelectAll}
-                      className="text-xs font-bold text-[#F97316] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#C2410C] hover:underline cursor-pointer"
                     >
                       Select All
                     </button>
@@ -219,7 +219,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                         {/* Orange Square Checkbox */}
                         <div className={`w-4 h-4 rounded-[4px] flex items-center justify-center transition-all ${
                           isChecked
-                            ? 'bg-[#F97316] text-white shadow-xs'
+                            ? 'bg-[#C2410C] text-white shadow-xs'
                             : 'border-2 border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900'
                         }`}>
                           {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -234,14 +234,14 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                             <span className="text-xs font-bold text-neutral-800 dark:text-neutral-100">
                               {veg.name}
                             </span>
-                            <span className="text-[10px] text-neutral-400 dark:text-neutral-500 ml-1.5 font-normal">
+                            <span className="text-[10px] text-neutral-600 dark:text-neutral-300 ml-1.5 font-normal">
                               ({veg.hindiName})
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-semibold text-neutral-400 dark:text-neutral-500">
+                      <span className="text-[10px] font-semibold text-neutral-600 dark:text-neutral-300">
                         {isChecked ? 'Ready ✓' : '+ Add'}
                       </span>
                     </div>
@@ -303,7 +303,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               <div className="space-y-2 pt-1">
                 <button
                   onClick={handleResetToPopular}
-                  className="w-full bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
+                  className="w-full bg-[#C2410C] hover:bg-[#9A3412] active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4 stroke-[2.5]" />
                   <span>Reset to Popular Staples</span>
@@ -327,7 +327,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
           <div className="bg-white dark:bg-[#1E1E1E] rounded-[20px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md shadow-orange-950/5 overflow-hidden transition-all duration-200">
             
             {/* Card Header: Solid orange bar with chef-hat icon and "{X} recipes found" badge */}
-            <div className="w-full bg-[#F97316] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+            <div className="w-full bg-[#C2410C] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-xs">
                   <ChefHat className="w-4 h-4 text-white stroke-[2.5]" />
@@ -343,7 +343,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               </div>
 
               {/* White pill badge showing "X recipes found" */}
-              <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#F97316] shadow-xs select-none">
+              <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#C2410C] shadow-xs select-none">
                 {matchedRecipes.length} recipes found
               </span>
             </div>
@@ -357,7 +357,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   onClick={() => setActiveChip('all')}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition shrink-0 shadow-xs cursor-pointer ${
                     activeChip === 'all'
-                      ? 'bg-[#F97316] text-white'
+                      ? 'bg-[#C2410C] text-white'
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
@@ -368,7 +368,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   onClick={() => setActiveChip(activeChip === 'quick' ? 'all' : 'quick')}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer ${
                     activeChip === 'quick'
-                      ? 'bg-[#F97316] text-white font-bold shadow-xs'
+                      ? 'bg-[#C2410C] text-white font-bold shadow-xs'
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
@@ -379,7 +379,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   onClick={() => setActiveChip(activeChip === 'veg' ? 'all' : 'veg')}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer ${
                     activeChip === 'veg'
-                      ? 'bg-[#F97316] text-white font-bold shadow-xs'
+                      ? 'bg-[#C2410C] text-white font-bold shadow-xs'
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
@@ -433,7 +433,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                             </h3>
 
                             {/* Green Pill Badge: "Uses X of your veggies ✓" */}
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold shrink-0 shadow-2xs">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold shrink-0 shadow-2xs">
                               <span>Uses {item.matchCount} veggies</span>
                               <Check className="w-3 h-3 stroke-[3]" />
                             </span>
@@ -442,7 +442,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           {/* Serving & Time line */}
                           <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 font-medium">
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#F97316]" />
+                              <Clock className="w-3.5 h-3.5 text-[#C2410C] dark:text-orange-400" />
                               {totalTime} mins
                             </span>
                             <span>•</span>
@@ -481,7 +481,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                             {/* Soft-peach "View Recipe →" button */}
                             <button
                               onClick={() => handleViewRecipe(recipe)}
-                              className="px-4 py-1.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold transition flex items-center gap-1 active:scale-95 shadow-xs cursor-pointer"
+                              className="px-4 py-1.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold transition flex items-center gap-1 active:scale-95 shadow-xs cursor-pointer"
                             >
                               <span>Cook Recipe</span>
                               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

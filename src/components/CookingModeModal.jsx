@@ -192,7 +192,7 @@ export default function CookingModeModal({ recipe, onClose }) {
         <div className="flex items-center gap-3">
           <button
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#F97316] hover:bg-[#FCEEE3] border border-[#F3E5D8] font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#C2410C] hover:bg-[#FCEEE3] border border-[#F3E5D8] font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer shrink-0"
             title="Return to recipe"
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[2.5]" />

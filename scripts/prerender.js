@@ -126,8 +126,8 @@ function generateRecipeHtml(rawRecipe, lang = 'en') {
 <a href="/about">About</a>`;
 
   const breadcrumbsHtml = isHindi
-    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपी</a> › <span class="text-[#F97316] font-semibold">${escapeHtml(recipe.title)}</span>`
-    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <span class="text-[#F97316] font-semibold">${escapeHtml(recipe.title)}</span>`;
+    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपी</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(recipe.title)}</span>`
+    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(recipe.title)}</span>`;
 
   const overviewHtml = isHindi
     ? `
@@ -155,7 +155,7 @@ Energy: <strong>${recipe.calories || 320} kcal</strong> | Dietary Protein: <stro
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
 ${escapeHtml(recipe.title)} का असली ज़ायका पारंपरिक धीमी भुनाई और खड़े मसालों के सही संतुलन से निखरता है। जब साबुत मसाले गर्म देसी घी या तेल में चटकते हैं, तो उनकी सुगंध पूरे भोजन में समा जाती है। प्याज को मध्यम आंच पर सुनहरा भूनने से ग्रेवी में गहरा रंग और गाढ़ापन आता है।
 </p>
-<h3 class="text-xs font-bold uppercase tracking-wider text-[#F97316] mb-2">खाना बनाते समय इन 3 गलतियों से बचें</h3>
+<h3 class="text-xs font-bold uppercase tracking-wider text-[#C2410C] mb-2">खाना बनाते समय इन 3 गलतियों से बचें</h3>
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2">
 1. <strong>मसालों को तेज आंच पर न भूनें:</strong> तेज आंच से पिसे धनिए और हल्दी का स्वाद कड़वा हो जाता है। मध्यम-धीमी आंच पर तब तक भूनें जब तक किनारों से तेल न छूटने लगे।
 </p>
@@ -170,7 +170,7 @@ ${escapeHtml(recipe.title)} का असली ज़ायका पारं�
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
 The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classic Indian slow-roasting technique known as bhunai. When whole spices bloom in warm desi ghee, they release essential lipophilic aromatic oils that form the flavor spine of the entire gravy. Taking time to caramelize onions evenly on medium heat guarantees deep, rich coloration without acrid scorching.
 </p>
-<h3 class="text-xs font-bold uppercase tracking-wider text-[#F97316] mb-2">3 Critical Kitchen Mistakes to Avoid</h3>
+<h3 class="text-xs font-bold uppercase tracking-wider text-[#C2410C] mb-2">3 Critical Kitchen Mistakes to Avoid</h3>
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2">
 1. <strong>Do Not Rush the Aromatics:</strong> High heat burns ground coriander and turmeric before their raw aromas soften. Maintain a patient medium-low flame until glistening droplets of spiced ghee release cleanly around the perimeter.
 </p>
@@ -227,7 +227,7 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <html lang="${lang}">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>${pageTitle}</title>
 <meta name="description" content="${metaDesc}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -257,6 +257,8 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <meta name="twitter:image" content="${recipe.image_url}"/>
 <meta name="twitter:image:alt" content="${pageTitle}"/>
 <script type="application/ld+json">${JSON.stringify(allPageSchemas)}</script>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin/>
+<link rel="dns-prefetch" href="https://images.unsplash.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
@@ -267,7 +269,7 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
 <div id="root">
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4">
 <div class="max-w-7xl mx-auto flex items-center justify-between">
-<a href="${isHindi ? '/hi' : '/'}" class="text-[#F97316] font-black text-xl">Zaayka</a>
+<a href="${isHindi ? '/hi' : '/'}" class="text-[#C2410C] font-black text-xl">Zaayka</a>
 <nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 ${navLinks}
 </nav>
@@ -300,7 +302,7 @@ ${(recipe.ingredients || []).map(ing => {
   const qty = ing.quantity !== undefined ? ing.quantity : (ing.amount || '');
   return `
 <li itemprop="recipeIngredient" class="p-2.5 rounded-lg bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 flex justify-between">
-<span>${escapeHtml(ing.name)}</span><strong class="text-[#F97316]">${escapeHtml(qty)} ${escapeHtml(ing.unit || '')}</strong>
+<span>${escapeHtml(ing.name)}</span><strong class="text-[#C2410C]">${escapeHtml(qty)} ${escapeHtml(ing.unit || '')}</strong>
 </li>`;
 }).join('')}
 </ul>
@@ -348,7 +350,7 @@ ${INITIAL_RECIPES.filter(r => (r.slug || r.id) !== slug).slice(0, 3).map(rel => 
   const relSlug = relLoc.slug || relLoc.id;
   const relLink = isHindi ? `/hi/recipe/${relSlug}` : `/recipe/${relSlug}`;
   return `
-<a href="${relLink}" class="p-3 rounded-xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] hover:border-[#F97316] transition block">
+<a href="${relLink}" class="p-3 rounded-xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] hover:border-[#C2410C] transition block">
 <h3 class="text-xs font-bold text-neutral-900 dark:text-white truncate mb-0.5">${escapeHtml(relLoc.title)}</h3>
 <p class="text-[11px] text-neutral-500">${escapeHtml(relLoc.cuisine_region || (isHindi ? 'भारतीय' : 'Indian'))} • ${(relLoc.prep_time_mins || 15) + (relLoc.cook_time_mins || 30)} ${isHindi ? 'मिनट' : 'mins'}</p>
 </a>`;
@@ -375,9 +377,9 @@ function generateHomepageContent() {
   
   return `<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4 sm:px-8">
 <div class="max-w-7xl mx-auto flex items-center justify-between">
-<a href="/" class="text-[#F97316] font-black text-2xl">Zaayka</a>
+<a href="/" class="text-[#C2410C] font-black text-2xl">Zaayka</a>
 <nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
-<a href="/" class="text-[#F97316]">Home</a>
+<a href="/" class="text-[#C2410C]">Home</a>
 <a href="/recipes">All Recipes</a>
 <a href="/fridge">Smart Fridge Finder</a>
 <a href="/festivals">Festival Calendar</a>
@@ -399,7 +401,7 @@ Explore 100+ authentic Indian recipes with step-by-step instructions, ingredient
 <h2 class="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">Trending Authentic Indian Dishes</h2>
 <p class="text-xs text-neutral-500">Tested recipes trending in home kitchens right now across North, South, East, and West India.</p>
 </div>
-<a href="/recipes" class="text-xs font-bold text-[#F97316] hover:underline">View All ${INITIAL_RECIPES.length}+ Recipes →</a>
+<a href="/recipes" class="text-xs font-bold text-[#C2410C] hover:underline">View All ${INITIAL_RECIPES.length}+ Recipes →</a>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 ${INITIAL_RECIPES.map(rec => {
@@ -412,14 +414,14 @@ ${INITIAL_RECIPES.map(rec => {
 <img src="${loc.image_url}" alt="${escapeHtml(loc.title)}" class="w-full h-full object-cover" loading="lazy"/>
 </div>
 <div>
-<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">${escapeHtml(loc.cuisine_region || 'Indian')}</span>
-<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/${slug}" class="hover:text-[#F97316]">${escapeHtml(loc.title)}</a></h3>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">${escapeHtml(loc.cuisine_region || 'Indian')}</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/recipe/${slug}" class="hover:text-[#C2410C]">${escapeHtml(loc.title)}</a></h3>
 <p class="text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(loc.description)}</p>
 </div>
 </div>
 <div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
 <span>⏱️ ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} mins</span>
-<a href="/recipe/${slug}" class="font-bold text-[#F97316] hover:underline">View Recipe →</a>
+<a href="/recipe/${slug}" class="font-bold text-[#C2410C] hover:underline">View Recipe →</a>
 </div>
 </article>`;
 }).join('')}
@@ -434,7 +436,7 @@ No need for sudden grocery store runs! Select vegetables and spices currently av
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
 Our smart algorithm searches 120+ authentic regional dishes based on the exact staples resting in your fridge or vegetable basket. Filter recipes by Pure Vegetarian, Jain (no onion, no garlic), or quick 25-minute weeknight dinners.
 </p>
-<a href="/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#F97316] text-white text-xs font-bold shadow-warm hover:bg-orange-600 transition">Launch Smart Fridge Finder →</a>
+<a href="/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">Launch Smart Fridge Finder →</a>
 </section>
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
 <h2 class="text-xl font-black text-[#1F2937] dark:text-white">Traditional Indian Festival & Occasion Recipes</h2>
@@ -545,9 +547,9 @@ function generateHindiHomepageContent() {
 
   return `<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4 sm:px-8">
 <div class="max-w-7xl mx-auto flex items-center justify-between">
-<a href="/hi" class="text-[#F97316] font-black text-2xl">Zaayka</a>
+<a href="/hi" class="text-[#C2410C] font-black text-2xl">Zaayka</a>
 <nav aria-label="मुख्य नेविगेशन" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
-<a href="/hi" class="text-[#F97316]">होम</a>
+<a href="/hi" class="text-[#C2410C]">होम</a>
 <a href="/hi/recipes">सभी रेसिपीज़</a>
 <a href="/hi/fridge">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals">त्योहार</a>
@@ -569,7 +571,7 @@ function generateHindiHomepageContent() {
 <h2 class="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">लोकप्रिय पारंपरिक भारतीय व्यंजन</h2>
 <p class="text-xs text-neutral-500">उत्तर, दक्षिण, पूर्व और पश्चिम भारत के घरों में सबसे अधिक बनाए जाने वाले लोकप्रिय व्यंजन।</p>
 </div>
-<a href="/hi/recipes" class="text-xs font-bold text-[#F97316] hover:underline">सभी ${INITIAL_RECIPES.length}+ रेसिपीज़ देखें →</a>
+<a href="/hi/recipes" class="text-xs font-bold text-[#C2410C] hover:underline">सभी ${INITIAL_RECIPES.length}+ रेसिपीज़ देखें →</a>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 ${INITIAL_RECIPES.map(rec => {
@@ -582,14 +584,14 @@ ${INITIAL_RECIPES.map(rec => {
 <img src="${loc.image_url}" alt="${escapeHtml(loc.title)}" class="w-full h-full object-cover" loading="lazy"/>
 </div>
 <div>
-<span class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">${escapeHtml(loc.cuisine_region || 'भारतीय')}</span>
-<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/hi/recipe/${slug}" class="hover:text-[#F97316]">${escapeHtml(loc.title)}</a></h3>
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">${escapeHtml(loc.cuisine_region || 'भारतीय')}</span>
+<h3 class="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1 mt-0.5"><a href="/hi/recipe/${slug}" class="hover:text-[#C2410C]">${escapeHtml(loc.title)}</a></h3>
 <p class="text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(loc.description)}</p>
 </div>
 </div>
 <div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
 <span>⏱️ ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} मिनट</span>
-<a href="/hi/recipe/${slug}" class="font-bold text-[#F97316] hover:underline">रेसिपी देखें →</a>
+<a href="/hi/recipe/${slug}" class="font-bold text-[#C2410C] hover:underline">रेसिपी देखें →</a>
 </div>
 </article>`;
 }).join('')}
@@ -600,7 +602,7 @@ ${INITIAL_RECIPES.map(rec => {
 <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
 बाज़ार जाने की ज़रूरत नहीं! अपनी रसोई या फ्रिज में मौजूद सब्जियां चुनें—जैसे आलू, प्याज़, टमाटर, पनीर, मटर, या गोभी—और ज़ायका तुरंत बताएगा कि आप उनसे कौन सा स्वादिष्ट भारतीय व्यंजन तैयार कर सकते हैं।
 </p>
-<a href="/hi/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#F97316] text-white text-xs font-bold shadow-warm hover:bg-orange-600 transition">स्मार्ट फ्रिज फाइंडर शुरू करें →</a>
+<a href="/hi/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">स्मार्ट फ्रिज फाइंडर शुरू करें →</a>
 </section>
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
 <h2 class="text-xl font-black text-[#1F2937] dark:text-white">भारतीय त्योहारों और खास अवसरों के पारंपरिक पकवान</h2>
@@ -659,7 +661,7 @@ ${INITIAL_RECIPES.map(r => {
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/recipe/${slug}">${escapeHtml(loc.title)}</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(loc.description)}</p>
-<span class="text-[#F97316] font-semibold">${escapeHtml(loc.cuisine_region || 'Indian')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} mins</span>
+<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'Indian')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} mins</span>
 </li>`;
 }).join('')}
 </ul>`
@@ -691,7 +693,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1">${escapeHtml(f.name)} (${escapeHtml(f.date_display)})</h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(f.description)}</p>
-<span class="text-[#F97316] font-semibold">Signature: ${escapeHtml(f.signature_dish || 'Festive Dishes')}</span>
+<span class="text-[#C2410C] font-semibold">Signature: ${escapeHtml(f.signature_dish || 'Festive Dishes')}</span>
 </li>`).join('')}
 </ul>`
     },
@@ -721,8 +723,8 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
   <p><strong>Platform Name:</strong> Zaayka (zaayka.in)</p>
   <p><strong>Proprietor & Founder:</strong> Shahroz Aslam Kakrala (Shahroz Khan)</p>
   <p><strong>Registered Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, Budaun, Uttar Pradesh – 243637, India</p>
-  <p><strong>Official Support Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
-  <p><strong>Customer & Business Phone:</strong> <a href="tel:+919758734886" class="text-[#F97316] font-bold">+91 97587 34886</a></p>
+  <p><strong>Official Support Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#C2410C] font-bold">help@zaayka.in</a></p>
+  <p><strong>Customer & Business Phone:</strong> <a href="tel:+919758734886" class="text-[#C2410C] font-bold">+91 97587 34886</a></p>
   <p><strong>Operating Hours:</strong> Monday through Saturday, 9:00 AM – 7:00 PM IST (Excluding National Holidays)</p>
 </div>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Recipe Feedback, Ingredient Substitutions & Corrections</h2>
@@ -754,7 +756,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
   <p><strong>Grievance Officer:</strong> Shahroz Khan</p>
   <p><strong>Entity:</strong> Zaayka Platform (Shahroz Aslam Kakrala)</p>
   <p><strong>Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, Budaun, UP – 243637, India</p>
-  <p><strong>Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+  <p><strong>Email:</strong> <a href="mailto:help@zaayka.in" class="text-[#C2410C] font-bold">help@zaayka.in</a></p>
 </div>`
     },
     {
@@ -811,7 +813,7 @@ ${INITIAL_RECIPES.map(r => {
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/hi/recipe/${slug}">${escapeHtml(loc.title)}</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(loc.description)}</p>
-<span class="text-[#F97316] font-semibold">${escapeHtml(loc.cuisine_region || 'भारतीय')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} मिनट</span>
+<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'भारतीय')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} मिनट</span>
 </li>`;
 }).join('')}
 </ul>`
@@ -843,7 +845,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1">${escapeHtml(f.name)} (${escapeHtml(f.date_display)})</h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(f.description)}</p>
-<span class="text-[#F97316] font-semibold">खास पकवान: ${escapeHtml(f.signature_dish || 'त्योहारी व्यंजन')}</span>
+<span class="text-[#C2410C] font-semibold">खास पकवान: ${escapeHtml(f.signature_dish || 'त्योहारी व्यंजन')}</span>
 </li>`).join('')}
 </ul>`
     },
@@ -873,8 +875,8 @@ ${INDIAN_FESTIVALS.map(f => `
   <p><strong>प्लेटफ़ॉर्म नाम:</strong> ज़ायका (zaayka.in)</p>
   <p><strong>संस्थापक एवं प्रोप्राइटर:</strong> शाहरोज असलम ककराला (शाहरोज खान)</p>
   <p><strong>पंजीकृत पता:</strong> वार्ड नं. 17, नज़दीक मज़ार शरीफ़, ककराला, बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
-  <p><strong>आधिकारिक ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
-  <p><strong>ग्राहक सेवा फोन:</strong> <a href="tel:+919758734886" class="text-[#F97316] font-bold">+91 97587 34886</a></p>
+  <p><strong>आधिकारिक ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#C2410C] font-bold">help@zaayka.in</a></p>
+  <p><strong>ग्राहक सेवा फोन:</strong> <a href="tel:+919758734886" class="text-[#C2410C] font-bold">+91 97587 34886</a></p>
   <p><strong>कार्य समय:</strong> सोमवार से शनिवार, सुबह 9:00 बजे से शाम 7:00 बजे तक (राष्ट्रीय अवकाश छोड़कर)</p>
 </div>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">रेसिपी सुधार व सामग्री विकल्प संबंधी सुझाव</h2>
@@ -904,7 +906,7 @@ ${INDIAN_FESTIVALS.map(f => `
   <p><strong>शिकायत निवारण अधिकारी:</strong> शाहरोज खान</p>
   <p><strong>संस्थान:</strong> ज़ायका प्लेटफ़ॉर्म (शाहरोज असलम ककराला)</p>
   <p><strong>पता:</strong> वार्ड नं. 17, नज़दीक मज़ार शरीफ़, ककराला, बदायूँ, उत्तर प्रदेश – 243637</p>
-  <p><strong>ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#F97316] font-bold">help@zaayka.in</a></p>
+  <p><strong>ईमेल:</strong> <a href="mailto:help@zaayka.in" class="text-[#C2410C] font-bold">help@zaayka.in</a></p>
 </div>`
     },
     {
@@ -957,7 +959,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>${escapeHtml(hub.title)}</title>
 <meta name="description" content="${escapeHtml(hub.desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -979,6 +981,8 @@ ${INDIAN_FESTIVALS.map(f => `
 <meta name="twitter:description" content="${escapeHtml(hub.desc)}"/>
 <meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png"/>
 <script type="application/ld+json">${JSON.stringify(hubSchemas)}</script>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin/>
+<link rel="dns-prefetch" href="https://images.unsplash.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
@@ -989,7 +993,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <div id="root">
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4">
 <div class="max-w-7xl mx-auto flex items-center justify-between">
-<a href="/" class="text-[#F97316] font-black text-xl">Zaayka</a>
+<a href="/" class="text-[#C2410C] font-black text-xl">Zaayka</a>
 <nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/">Home</a>
 <a href="/recipes">All Recipes</a>
@@ -1046,7 +1050,7 @@ ${hub.content}
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>${escapeHtml(hub.title)}</title>
 <meta name="description" content="${escapeHtml(hub.desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -1068,6 +1072,8 @@ ${hub.content}
 <meta name="twitter:description" content="${escapeHtml(hub.desc)}"/>
 <meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png"/>
 <script type="application/ld+json">${JSON.stringify(hubSchemas)}</script>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin/>
+<link rel="dns-prefetch" href="https://images.unsplash.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"/>
@@ -1078,7 +1084,7 @@ ${hub.content}
 <div id="root">
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-3 px-4">
 <div class="max-w-7xl mx-auto flex items-center justify-between">
-<a href="/hi" class="text-[#F97316] font-black text-xl">Zaayka</a>
+<a href="/hi" class="text-[#C2410C] font-black text-xl">Zaayka</a>
 <nav aria-label="मुख्य नेविगेशन" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/hi">होम</a>
 <a href="/hi/recipes">सभी रेसिपीज़</a>
@@ -1206,7 +1212,7 @@ async function runPrerender() {
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>ज़ायका — प्रामाणिक भारतीय रेसिपीज़ एवं स्टेप-बाय-स्टेप कुकिंग गाइड</title>
     <meta name="description" content="100+ प्रामाणिक भारतीय रेसिपीज़: लाइव टाइमर, सामग्री ₹ लागत कैलकुलेटर व स्मार्ट फ्रिज सामग्री फाइंडर के साथ।" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1230,6 +1236,8 @@ async function runPrerender() {
     <meta name="twitter:description" content="100+ प्रामाणिक भारतीय रेसिपीज़: लाइव टाइमर, सामग्री ₹ लागत कैलकुलेटर व स्मार्ट फ्रिज सामग्री फाइंडर के साथ।" />
     <meta name="twitter:image" content="${BASE_URL}/zaayka-logo.png" />
     ${hiJsonLdScript}
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

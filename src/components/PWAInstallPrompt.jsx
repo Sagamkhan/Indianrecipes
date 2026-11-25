@@ -151,7 +151,7 @@ export default function PWAInstallPrompt() {
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-orange-100 dark:border-neutral-800">
               <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
-                <Bell className="w-3.5 h-3.5 text-[#F97316]" />
+                <Bell className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>Zaayka Android App Notification</span>
               </div>
 
@@ -179,7 +179,7 @@ export default function PWAInstallPrompt() {
                     e.currentTarget.src = '/zaayka-logo.png';
                   }}
                 />
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#F97316] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C2410C] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">
                   <Sparkles className="w-2 h-2 text-white" />
                 </span>
               </div>
@@ -203,7 +203,7 @@ export default function PWAInstallPrompt() {
             {/* iOS Safari Instruction */}
             {isIOS && (
               <div className="mt-3 p-2.5 rounded-xl bg-orange-50/80 dark:bg-neutral-800/80 border border-orange-200/60 dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-[#F97316] shrink-0" />
+                <Share2 className="w-4 h-4 text-[#C2410C] shrink-0" />
                 <span>
                   Tap <strong>Share ⬆️</strong> then <strong>Add to Home Screen</strong>.
                 </span>
@@ -215,7 +215,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] hover:from-[#EA580C] hover:to-[#9A3412] text-white text-xs font-black shadow-warm hover:shadow-warm-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 animate-pulse"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#9A3412] hover:from-[#EA580C] hover:to-[#7C2D12] text-white text-xs font-black shadow-warm hover:shadow-warm-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 animate-pulse"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>Download / Install Now</span>

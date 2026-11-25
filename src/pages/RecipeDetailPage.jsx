@@ -429,7 +429,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                     window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
                   }
                 }}
-                className="w-full sm:w-auto h-12 px-6 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-base font-semibold shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 px-6 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-base font-semibold shadow-warm hover:shadow-warm-hover transition transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t('startCookingMode', '👨🍳 Start Interactive Cooking Mode (Timer + Audio)')}</span>
                 <span className="text-base">→</span>
@@ -594,7 +594,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
         {/* 3 Practical Kitchen Principles / Mistakes to Avoid */}
         <div className="pt-2 border-t border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
-          <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#F97316] flex items-center gap-1.5">
+          <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4" />
             <span>{t('kitchenMistakesTitle', '3 Critical Kitchen Mistakes to Avoid')}</span>
           </h3>
@@ -754,7 +754,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
               }
             }}
-            className="self-start sm:self-center px-5 py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-black uppercase tracking-wider shadow-warm transition cursor-pointer shrink-0 active:scale-95"
+            className="self-start sm:self-center px-5 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black uppercase tracking-wider shadow-warm transition cursor-pointer shrink-0 active:scale-95"
           >
             {t('cookForPeople', `Cook for ${servings} People →`).replace('{servings}', servings)}
           </button>
@@ -837,7 +837,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   
                   <div className="flex items-center gap-3">
                     {/* Solid Orange Circular Step Badge */}
-                    <div className="w-8 h-8 rounded-full bg-[#F97316] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">
+                    <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-xs">
                       {step.step_number || idx + 1}
                     </div>
 
@@ -1381,7 +1381,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
             }
           }}
-          className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
+          className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
         >
           <span>👨‍🍳 {t('startCooking', 'Start Cooking')}</span>
           <ArrowRight className="w-4 h-4" />

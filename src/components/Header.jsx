@@ -156,7 +156,7 @@ export default function Header({
                 title={`Change Language (Current: ${languageObj.name})`}
                 aria-label="Change Language"
               >
-                <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F97316] shrink-0 animate-gentle-bounce" />
+                <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C] dark:text-orange-400 shrink-0 animate-gentle-bounce" />
                 <span className="text-xs font-bold whitespace-nowrap truncate max-w-[65px] sm:max-w-none">
                   {languageObj.btnLabel}
                 </span>
@@ -171,7 +171,7 @@ export default function Header({
               >
                 <Heart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                 {savedRecipeIds?.length > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#F97316] text-white rounded-full text-[9px] font-black flex items-center justify-center animate-heart-pop shadow-xs">
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#C2410C] text-white rounded-full text-[9px] font-black flex items-center justify-center animate-heart-pop shadow-xs">
                     {savedRecipeIds.length}
                   </span>
                 )}
@@ -185,16 +185,16 @@ export default function Header({
                 aria-label="Dark Mode"
               >
                 {darkMode ? (
-                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#F97316] fill-[#F97316]" />
+                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#C2410C] dark:text-orange-400 fill-[#C2410C] dark:fill-orange-400" />
                 ) : (
-                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-neutral-600 hover:text-[#F97316]" />
+                  <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-neutral-600 hover:text-[#C2410C]" />
                 )}
               </button>
 
               {/* Circular Orange User Avatar (hidden on mobile, visible on tablet & desktop) */}
               <button
                 onClick={() => navigate('/history')}
-                className="hidden sm:flex w-[38px] h-[38px] rounded-full bg-[#F97316] text-white font-black text-xs sm:text-sm items-center justify-center shadow-xs hover:ring-2 hover:ring-orange-400 transition cursor-pointer select-none"
+                className="hidden sm:flex w-[38px] h-[38px] rounded-full bg-[#C2410C] text-white font-black text-xs sm:text-sm items-center justify-center shadow-xs hover:ring-2 hover:ring-orange-400 transition cursor-pointer select-none"
                 title="User Account"
               >
                 {user?.avatar_initial || 'A'}
@@ -236,7 +236,7 @@ export default function Header({
                     }}
                     className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] text-white border border-[#C2410C] border-b-[3px] border-b-[#9A3412] shadow-warm -translate-y-0.5 animate-pulse-glow'
+                        ? 'bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#9A3412] text-white border border-[#C2410C] border-b-[3px] border-b-[#7C2D12] shadow-warm -translate-y-0.5 animate-pulse-glow'
                         : 'bg-gradient-to-b from-white to-[#FFF5EC] dark:from-neutral-800 dark:to-neutral-900 text-neutral-800 dark:text-neutral-200 border border-orange-200/90 dark:border-neutral-700 border-b-[3px] border-b-orange-300 dark:border-b-neutral-600 shadow-xs hover:-translate-y-1 hover:shadow-warm hover:from-orange-50 hover:to-orange-100 hover:text-[#EA580C] active:translate-y-0.5 active:border-b-0'
                     }`}
                   >

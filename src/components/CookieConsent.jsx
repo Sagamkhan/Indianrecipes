@@ -36,7 +36,7 @@ export default function CookieConsent() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
         {/* Left: Icon & Description */}
         <div className="flex items-start sm:items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-[#F97316] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-[#C2410C] flex items-center justify-center shrink-0">
             <Cookie className="w-5 h-5" />
           </div>
           <div className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -44,9 +44,9 @@ export default function CookieConsent() {
               <strong className="text-neutral-900 dark:text-white font-bold">Your Privacy & Kitchen Preferences: </strong>
               Zaayka uses essential cookies and local storage to save your recipe favorites, dietary settings, and analytics to improve traditional recipes. 
               Review our{' '}
-              <a href="/cookie-policy" className="text-[#F97316] hover:underline font-semibold">Cookie Policy</a>
+              <a href="/cookie-policy" className="text-[#C2410C] hover:underline font-semibold">Cookie Policy</a>
               {' '}and{' '}
-              <a href="/privacy-policy" className="text-[#F97316] hover:underline font-semibold">Privacy Policy</a>.
+              <a href="/privacy-policy" className="text-[#C2410C] hover:underline font-semibold">Privacy Policy</a>.
             </p>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function CookieConsent() {
           </button>
           <button
             onClick={() => handleChoice('all')}
-            className="flex-1 sm:flex-initial px-4 py-1.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            className="flex-1 sm:flex-initial px-4 py-1.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold shadow-xs transition cursor-pointer"
           >
             Accept All
           </button>

@@ -101,7 +101,7 @@ self.addEventListener('fetch', (event) => {
           const fallback = await caches.match('/index.html');
           if (fallback) return fallback;
           return new Response(
-            '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Zaayka Offline</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;text-align:center;padding:50px;background:#FDF8F2;color:#1F2937;"><h2>Zaayka is offline</h2><p>Please check your internet connection.</p><button onclick="window.location.reload()" style="padding:12px 24px;background:#F97316;color:#fff;border:none;border-radius:24px;font-weight:bold;cursor:pointer;font-size:14px;">Retry</button></body></html>',
+            '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Zaayka Offline</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;text-align:center;padding:50px;background:#FDF8F2;color:#1F2937;"><h2>Zaayka is offline</h2><p>Please check your internet connection.</p><button onclick="window.location.reload()" style="padding:12px 24px;background:#C2410C;color:#fff;border:none;border-radius:24px;font-weight:bold;cursor:pointer;font-size:14px;">Retry</button></body></html>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })

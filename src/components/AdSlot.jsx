@@ -42,7 +42,7 @@ export default function AdSlot({
       className={`w-full my-6 flex flex-col items-center justify-center transition-all ${className}`}
     >
       {/* Policy Required Label: "Advertisement" */}
-      <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-400 dark:text-neutral-500 mb-1.5 select-none">
+      <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-600 dark:text-neutral-300 mb-1.5 select-none">
         Advertisement
       </span>
 
@@ -51,13 +51,13 @@ export default function AdSlot({
       >
         {/* Placeholder / AdSense Render Area */}
         <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 py-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 dark:bg-orange-950/40 text-[#F97316] text-[11px] font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/70 dark:bg-orange-950/40 text-[#C2410C] dark:text-orange-400 text-[11px] font-bold">
             <span>✨ Zaayka Partner Kitchens & Artisans</span>
           </div>
           <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 max-w-md">
             Pure Desi Gir Cow Bilona Ghee & Organic Stone-Ground Whole Spices
           </p>
-          <span className="text-[10px] text-neutral-400 dark:text-neutral-500">
+          <span className="text-[10px] text-neutral-600 dark:text-neutral-300">
             Support authentic Indian home cooking traditions
           </span>
         </div>

@@ -35,10 +35,10 @@ export default function RecipeImage({
             <ZaaykaEmblem className="w-8 h-8" />
           </div>
           <div className="space-y-0.5">
-            <span className="text-xs font-black text-[#F97316] tracking-tight block">
+            <span className="text-xs font-black text-[#C2410C] dark:text-orange-400 tracking-tight block">
               Zaayka
             </span>
-            <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 block line-clamp-1 max-w-[180px]">
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 block line-clamp-1 max-w-[180px]">
               {alt || 'Authentic Indian Recipe'}
             </span>
           </div>
