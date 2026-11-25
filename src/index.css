@@ -72,6 +72,11 @@
     align-items: center;
     justify-content: center;
   }
+
+  .below-fold-section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 650px;
+  }
 }
 
 @media (max-width: 768px) {

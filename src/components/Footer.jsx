@@ -125,7 +125,7 @@ export default function Footer({ onNavigate }) {
   };
 
   return (
-    <footer className="w-full max-w-full bg-[#FFF9F2] dark:bg-[#141210] border-t-2 border-orange-200/70 dark:border-neutral-800 pt-12 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border">
+    <footer className="w-full max-w-full bg-[#FFF9F2] dark:bg-[#141210] border-t-2 border-orange-200/70 dark:border-neutral-800 pt-12 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border below-fold-section">
       <h2 className="sr-only">Zaayka Footer Navigation & Editorial Links</h2>
       <div className="max-w-7xl mx-auto space-y-12 w-full">
         

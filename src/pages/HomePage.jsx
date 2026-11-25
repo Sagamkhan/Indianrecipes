@@ -1365,7 +1365,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 2: "WHAT'S IN MY FRIDGE" COMPLETE 23-VEGETABLE FINDER + INSTANT RESULTS
       ========================================================================= */}
-      <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-5 sm:space-y-6 transition-all duration-300 animate-fade-up w-full max-w-full box-border">
+      <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-5 sm:space-y-6 transition-all duration-300 animate-fade-up w-full max-w-full box-border below-fold-section">
         
         {/* Header Strip */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
@@ -1654,7 +1654,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 3: INTERACTIVE "FESTIVAL & SPECIAL DAY MENU" (Direct to Proper Recipe)
       ========================================================================= */}
-      <section id="festival-section" className="space-y-6 animate-fade-up scroll-mt-28">
+      <section id="festival-section" className="space-y-6 animate-fade-up scroll-mt-28 below-fold-section">
         
         {/* Header Row: Title, Subtitle & Direct Calendar Link */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
@@ -1853,7 +1853,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 4: "FESTIVAL CALENDAR • FAMILY FAVORITES" RECIPE GRID
       ========================================================================= */}
-      <section className="space-y-6 animate-fade-up">
+      <section className="space-y-6 animate-fade-up below-fold-section">
         
         {/* Header Row */}
         <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
@@ -1960,7 +1960,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 5: "TRUSTED BY INDIAN FAMILIES" (Trust & Credibility Block)
       ========================================================================= */}
-      <section id="trust-section" className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6 sm:space-y-8 animate-fade-up w-full max-w-full box-border">
+      <section id="trust-section" className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6 sm:space-y-8 animate-fade-up w-full max-w-full box-border below-fold-section">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-2">

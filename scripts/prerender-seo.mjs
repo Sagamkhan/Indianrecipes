@@ -320,17 +320,49 @@ function replaceRoot(html, newContent) {
 }
 
 // Write Homepage
-const enHomeSchemas = [
-  generateWebSiteJsonLd('en'),
-  generateOrganizationJsonLd(),
-  generateSiteNavigationJsonLd('en'),
-  generateItemListJsonLd(INITIAL_RECIPES.slice(0, 5))
-].filter(Boolean);
+const enHomeSchemas = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://zaayka.in/#website',
+      'name': 'Zaayka',
+      'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
+      'url': 'https://zaayka.in/',
+      'potentialAction': {
+        '@type': 'SearchAction',
+        'target': 'https://zaayka.in/?q={search_term_string}',
+        'query-input': 'required name=search_term_string'
+      }
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://zaayka.in/#organization',
+      'name': 'Zaayka',
+      'url': 'https://zaayka.in/',
+      'logo': 'https://zaayka.in/zaayka-logo.png',
+      'sameAs': [
+        'https://www.instagram.com/zaayka.in',
+        'https://www.facebook.com/zaayka.in'
+      ],
+      'founder': {
+        '@type': 'Person',
+        'name': 'Shahroz Khan'
+      },
+      'contactPoint': {
+        '@type': 'ContactPoint',
+        'email': 'help@zaayka.in',
+        'contactType': 'customer support',
+        'areaServed': 'IN'
+      }
+    }
+  ]
+};
 
 let injectedHomepageHtml = baseHtml;
 injectedHomepageHtml = injectedHomepageHtml.replace(
   /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-  `<script type="application/ld+json">${JSON.stringify(enHomeSchemas)}</script>`
+  `<script type="application/ld+json">\n${JSON.stringify(enHomeSchemas, null, 2)}\n    </script>`
 );
 injectedHomepageHtml = replaceRoot(injectedHomepageHtml, buildHomepageRootHtml('en'));
 fs.writeFileSync(templatePath, injectedHomepageHtml, 'utf8');
@@ -1085,16 +1117,48 @@ hiHomeHtml = hiHomeHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtm
 hiHomeHtml = hiHomeHtml.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(HOMEPAGE_METADATA.hi.description)}" />`);
 hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${BASE_URL}/hi" />`);
 
-const hiHomeSchemas = [
-  generateWebSiteJsonLd('hi'),
-  generateOrganizationJsonLd(),
-  generateSiteNavigationJsonLd('hi'),
-  generateItemListJsonLd(INITIAL_RECIPES.slice(0, 5))
-].filter(Boolean);
+const hiHomeSchemas = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://zaayka.in/hi/#website',
+      'name': 'Zaayka (ज़ायका)',
+      'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका रेसिपीज़'],
+      'url': 'https://zaayka.in/hi',
+      'potentialAction': {
+        '@type': 'SearchAction',
+        'target': 'https://zaayka.in/hi/?q={search_term_string}',
+        'query-input': 'required name=search_term_string'
+      }
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://zaayka.in/#organization',
+      'name': 'Zaayka',
+      'url': 'https://zaayka.in/',
+      'logo': 'https://zaayka.in/zaayka-logo.png',
+      'sameAs': [
+        'https://www.instagram.com/zaayka.in',
+        'https://www.facebook.com/zaayka.in'
+      ],
+      'founder': {
+        '@type': 'Person',
+        'name': 'Shahroz Khan'
+      },
+      'contactPoint': {
+        '@type': 'ContactPoint',
+        'email': 'help@zaayka.in',
+        'contactType': 'customer support',
+        'areaServed': 'IN'
+      }
+    }
+  ]
+};
 
 hiHomeHtml = hiHomeHtml.replace(
   /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-  `<script type="application/ld+json">${JSON.stringify(hiHomeSchemas)}</script>`
+  `<script type="application/ld+json">\n${JSON.stringify(hiHomeSchemas, null, 2)}\n    </script>`
 );
 hiHomeHtml = replaceRoot(hiHomeHtml, buildHomepageRootHtml('hi'));
 fs.writeFileSync(path.resolve(hiHomeDir, 'index.html'), hiHomeHtml, 'utf8');
