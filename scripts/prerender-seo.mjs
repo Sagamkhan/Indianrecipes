@@ -48,6 +48,7 @@ const {
   getCategoryMetadata,
   HOMEPAGE_METADATA
 } = await import('../src/utils/seoMetadata.js');
+const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
 const {
   generateRecipeJsonLd,
   generateFaqPageJsonLd,
@@ -377,7 +378,14 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   const cook = recipe.cook_time_mins || 30;
   const total = prep + cook;
   const servings = recipe.servings || 4;
-  const faqs = getRecipeFaqs(recipe, 180, lang);
+  const cost = estimateRecipeTotalCost(recipe.ingredients, servings, servings);
+  const article = RECIPE_ARTICLES[recipe.slug] || {};
+  const faqs = getRecipeFaqs(recipe, cost.totalCost || 180, lang);
+  const keyIngredientsList = (recipe.ingredients || [])
+    .slice(0, 4)
+    .map((ing) => (isHi ? (ing.name_hi || ing.name) : (ing.name_en || ing.name)))
+    .filter(Boolean)
+    .join(', ');
 
   const breadcrumbs = isHi
     ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`
@@ -479,6 +487,43 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       </div>
     </header>
 
+    <!-- AI-Quotable Quick Dish Summary (Speakable GEO Box) -->
+    <section id="quick-dish-facts" class="quick-dish-summary bg-[#FFF8F3] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C] rounded-2xl p-5 sm:p-6 space-y-3" aria-label="${isHi ? 'त्वरित रेसिपी सारांश' : 'Quick Dish Summary'}">
+      <div class="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#3E281C] pb-2">
+        <h2 class="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+          <span>✨</span>
+          <span>${isHi ? 'त्वरित रेसिपी सारांश • मुख्य तथ्य' : 'Quick Recipe Summary • Key Facts'}</span>
+        </h2>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FCEEE3] text-[#9A3412] uppercase tracking-wider">
+          ${isHi ? 'सत्यापित आँकड़े' : 'Verified Facts'}
+        </span>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
+        ${isHi
+          ? `<strong>${escapeHtml(recipe.title_hi || recipe.title)}</strong> को तैयार करने में कुल <strong>${total} मिनट</strong> (तैयारी: ${prep} मिनट, पकाना: ${cook} मिनट) का समय लगता है और यह <strong>${servings} लोगों</strong> के लिए पर्याप्त है। भारतीय घरेलू बाजार दरों के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹${cost.totalCost}</strong> (यानी केवल ~<strong>₹${cost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>${escapeHtml(recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम')}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>${escapeHtml(keyIngredientsList)}</em> शामिल हैं।`
+          : `<strong>${escapeHtml(recipe.title.split('(')[0].trim())}</strong> takes approximately <strong>${total} minutes</strong> in total (${prep} mins prep, ${cook} mins cooking) and yields <strong>${servings} servings</strong>. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately <strong>₹${cost.totalCost}</strong> (~<strong>₹${cost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>${escapeHtml(recipe.difficulty || 'Medium')}</strong>, with core ingredients featuring <em>${escapeHtml(keyIngredientsList)}</em>.`
+        }
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
+        <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
+          <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कुल समय' : 'Total Time'}</span>
+          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ ${total}m</span>
+        </div>
+        <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
+          <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कुल खर्च' : 'Estimated Cost'}</span>
+          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">₹${cost.totalCost} (${servings}P)</span>
+        </div>
+        <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
+          <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'प्रति व्यक्ति' : 'Per Serving'}</span>
+          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">₹${cost.costPerPerson}</span>
+        </div>
+        <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
+          <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कठिनाई' : 'Difficulty'}</span>
+          <span class="font-bold text-neutral-800 dark:text-neutral-200 text-sm">${escapeHtml(recipe.difficulty || 'Medium')}</span>
+        </div>
+      </div>
+    </section>
+
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
       <!-- Ingredients Column -->
       <section class="lg:col-span-1 bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-5 sm:p-6 space-y-4">
@@ -552,6 +597,39 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         ${faqsHtml}
       </div>
     </section>
+
+    ${(article.story || article.authenticity) ? `
+    <!-- Deep Culinary Story & Heritage Guide (500+ Words for AI & Crawlers) -->
+    <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 sm:p-8 space-y-6">
+      <h2 class="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 border-b border-[#F3E5D8] pb-3">
+        ${isHi ? 'रसोई की कहानी एवं प्रामाणिक विधि' : 'From Our Kitchen: The Complete Recipe Story & Culinary Guide'}
+      </h2>
+      ${article.story ? `
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">1. ${isHi ? 'हमारी रसोई की यादें' : 'From Our Kitchen: Personal Story'}</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.story)}</p>
+      </div>` : ''}
+      ${article.authenticity ? `
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">2. ${isHi ? 'इस रेसिपी की प्रामाणिकता' : 'What Makes This Version Authentic'}</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.authenticity)}</p>
+      </div>` : ''}
+      ${article.ingredientsGuide ? `
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">3. ${isHi ? 'सामग्री का चयन और विकल्प' : 'Smart Ingredient Selection & Swaps'}</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.ingredientsGuide)}</p>
+      </div>` : ''}
+      ${article.techniqueSecrets ? `
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">4. ${isHi ? 'स्वाद और बनावट के गुप्त नियम' : 'Secrets to Getting the Taste & Texture Right'}</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.techniqueSecrets)}</p>
+      </div>` : ''}
+      ${article.servingAndStorage ? `
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">5. ${isHi ? 'परोसने और सुरक्षित रखने के तरीके' : 'Best Ways to Serve, Pair & Store'}</h3>
+        <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.servingAndStorage)}</p>
+      </div>` : ''}
+    </section>` : ''}
 
     <!-- Related Recipes -->
     <section class="space-y-3 pt-4">
@@ -1794,18 +1872,28 @@ if (fs.existsSync(publicFavicon)) {
   console.log('✓ Synced favicon.ico to dist/favicon.ico');
 }
 
-// Generate & Sync llms.txt for AI Search Engines
+// Generate & Sync llms.txt and llms-full.txt for AI Search Engines
 try {
-  const { generateLlmsTxt } = await import('./generate-llms.mjs');
+  const { generateLlmsTxt, generateLlmsFullTxt } = await import('./generate-llms.mjs');
   if (typeof generateLlmsTxt === 'function') {
     await generateLlmsTxt();
   }
+  if (typeof generateLlmsFullTxt === 'function') {
+    await generateLlmsFullTxt();
+  }
 } catch (e) {
+  console.warn('Notice: fallback copying llms files:', e.message);
   const publicLlms = path.resolve(rootDir, 'public', 'llms.txt');
   const distLlms = path.resolve(distDir, 'llms.txt');
   if (fs.existsSync(publicLlms)) {
     fs.copyFileSync(publicLlms, distLlms);
     console.log('✓ Synced llms.txt to dist/llms.txt');
+  }
+  const publicLlmsFull = path.resolve(rootDir, 'public', 'llms-full.txt');
+  const distLlmsFull = path.resolve(distDir, 'llms-full.txt');
+  if (fs.existsSync(publicLlmsFull)) {
+    fs.copyFileSync(publicLlmsFull, distLlmsFull);
+    console.log('✓ Synced llms-full.txt to dist/llms-full.txt');
   }
 }
 

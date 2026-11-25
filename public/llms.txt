@@ -40,3 +40,4 @@
 - [Terms & Conditions](https://zaayka.in/terms-and-conditions): Platform usage terms.
 - [Disclaimer & Food Safety](https://zaayka.in/disclaimer): Nutritional estimates and allergen guidance.
 - [XML Sitemap](https://zaayka.in/sitemap.xml): Complete machine-readable sitemap index.
+- [Full Recipe Knowledge Base](https://zaayka.in/llms-full.txt): Complete unabridged text of all recipes, costs, ingredients, and steps for AI crawlers.

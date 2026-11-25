@@ -135,9 +135,17 @@ export function generateRecipeJsonLd(recipe, options = {}) {
       bestRating: '5',
       worstRating: '1'
     },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['#quick-dish-facts', '.quick-dish-summary']
+    },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': canonicalUrl
+      '@id': canonicalUrl,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#quick-dish-facts', '.quick-dish-summary']
+      }
     }
   };
 

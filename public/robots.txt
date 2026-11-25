@@ -1,5 +1,5 @@
 # Robots.txt for Zaayka (https://zaayka.in)
-# Standard Web Crawlers & Major Search Engines
+# Standard Web Crawlers, AI Search Bots & Major Search Engines
 
 # Explicit directives for Google Search & AdSense
 User-agent: Googlebot
@@ -18,12 +18,38 @@ Allow: /
 Disallow: /zaayka-control-786/
 Disallow: /admin/
 
-# Explicit directives for Microsoft Bingbot
+# Explicit directives for Microsoft Bingbot (ChatGPT Search Live Index)
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+# Explicit Directives for AI Search Bots & Generative Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /zaayka-control-786/
+Disallow: /zaayka-control-786
+
+User-agent: ClaudeBot
+Allow: /
 Disallow: /zaayka-control-786/
 Disallow: /zaayka-control-786
 
@@ -40,7 +66,7 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# Global rule for all other search engine web crawlers
+# Global rule for all other crawlers
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -55,5 +81,6 @@ Sitemap: https://zaayka.in/sitemap.xml
 Sitemap: https://zaayka.in/sitemap-pages.xml
 Sitemap: https://zaayka.in/sitemap-posts.xml
 
-# LLMs.txt for AI Search Engines (ChatGPT, Gemini, Perplexity, Claude)
+# AI Knowledge Base Specifications for Generative Search Engines
 LLMs-Txt: https://zaayka.in/llms.txt
+LLMs-Full-Txt: https://zaayka.in/llms-full.txt

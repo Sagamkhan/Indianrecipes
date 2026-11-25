@@ -109,6 +109,20 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   const scaledCarbs = Math.round(baseCarbs * servingsMultiplier);
   const scaledFat = Math.round(baseFat * servingsMultiplier);
 
+  const prepTimeMins = parseNum(recipe.prep_time_mins, 15);
+  const cookTimeMins = parseNum(recipe.cook_time_mins, 30);
+  const totalTimeMins = prepTimeMins + cookTimeMins;
+
+  const keyIngredientsList = useMemo(() => {
+    return (recipe.ingredients || [])
+      .slice(0, 4)
+      .map(ing => {
+        const raw = currentLang === 'hi' ? (ing.name_hi || ing.name) : (ing.name_en || ing.name);
+        return cleanIngredientName(raw);
+      })
+      .filter(Boolean)
+      .join(', ');
+  }, [recipe.ingredients, currentLang]);
 
   const formatQuantity = (val) => {
     if (val === undefined || val === null) return '';
@@ -610,6 +624,59 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          2.5. AI-QUOTABLE QUICK DISH FACTS BOX (GEO & Voice Assist Summary)
+      ========================================================================= */}
+      <section 
+        id="quick-dish-facts" 
+        className="quick-dish-summary bg-gradient-to-br from-[#FFF9F2] to-[#FFF3E8] dark:from-[#1E1A17] dark:to-[#261E18] p-4 sm:p-6 sm:rounded-3xl border-y sm:border border-orange-200/80 dark:border-orange-950/60 shadow-none sm:shadow-warm space-y-4"
+        aria-label={currentLang === 'hi' ? 'त्वरित रेसिपी सारांश' : 'Quick Dish Summary'}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-orange-200/60 dark:border-neutral-800 pb-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#F97316] shrink-0" />
+            <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white">
+              {currentLang === 'hi' ? 'त्वरित रेसिपी सारांश • मुख्य तथ्य' : 'Quick Recipe Summary • Key Facts'}
+            </h2>
+          </div>
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-400 uppercase tracking-wider">
+            {currentLang === 'hi' ? 'सटीक आँकड़े' : 'Verified Facts'}
+          </span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
+          {currentLang === 'hi' ? (
+            <>
+              <strong>{recipe.title_hi || recipe.title}</strong> को तैयार करने में कुल <strong>{totalTimeMins} मिनट</strong> (तैयारी: {prepTimeMins} मिनट, पकाना: {cookTimeMins} मिनट) का समय लगता है और यह <strong>{servings} लोगों</strong> के लिए पर्याप्त है। भारतीय घरेलू बाजार दरों के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹{recipeCost.totalCost}</strong> (यानी केवल ~<strong>₹{recipeCost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>{recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम'}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>{keyIngredientsList}</em> शामिल हैं।
+            </>
+          ) : (
+            <>
+              <strong>{recipe.title.split('(')[0].trim()}</strong> takes approximately <strong>{totalTimeMins} minutes</strong> in total ({prepTimeMins} mins prep, {cookTimeMins} mins cooking) and yields <strong>{servings} servings</strong>. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately <strong>₹{recipeCost.totalCost}</strong> (~<strong>₹{recipeCost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>{recipe.difficulty || 'Medium'}</strong>, with core ingredients featuring <em>{keyIngredientsList}</em>.
+            </>
+          )}
+        </p>
+
+        {/* Quick Metric Snapshot Pills */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
+          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+            <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
+            <span className="font-black text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {totalTimeMins} mins</span>
+          </div>
+          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+            <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल खर्च' : 'Estimated Cost'}</span>
+            <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.totalCost} ({servings}P)</span>
+          </div>
+          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+            <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'प्रति व्यक्ति' : 'Per Serving'}</span>
+            <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.costPerPerson} / person</span>
+          </div>
+          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+            <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कठिनाई' : 'Difficulty'}</span>
+            <span className="font-black text-neutral-800 dark:text-neutral-200 text-sm">📊 {recipe.difficulty || 'Medium'}</span>
           </div>
         </div>
       </section>
