@@ -12,6 +12,18 @@ const BASE_URL = 'https://zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**
+ * Ensures an image URL is a valid, full absolute URL (https://...)
+ */
+export function toAbsoluteImageUrl(url) {
+  if (!url || typeof url !== 'string') return DEFAULT_IMAGE;
+  const trimmed = url.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  return `${BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+}
+
+/**
  * Generate 3 Google-recommended aspect ratios (16x9, 4x3, 1x1) for dish photography
  */
 export function getRecipeImageUrls(imageUrl) {
@@ -56,14 +68,37 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     return `${displayQty} ${unitStr}${name}`.trim();
   }).filter(Boolean);
 
+  const recipeImages = getRecipeImageUrls(recipe.image_url || recipe.image);
+  const mainFeaturedImageUrl = recipeImages[0] || toAbsoluteImageUrl(recipe.image_url || recipe.image);
+
   // Format instructions as structured HowToStep objects
-  const recipeInstructions = (recipe.steps || []).map((step, idx) => ({
-    '@type': 'HowToStep',
-    name: (isHi ? step.title_hi : step.title_en) || step.title || `Step ${step.step_number || (idx + 1)}`,
-    text: (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '',
-    url: `${canonicalUrl}#step-${step.step_number || (idx + 1)}`,
-    position: idx + 1
-  }));
+  // Google Rich Result: ensures every HowToStep has an image (or real video)
+  const recipeInstructions = (recipe.steps || []).map((step, idx) => {
+    const stepSpecificImage = step.image_url || step.image || step.imageUrl || step.photo;
+    const stepImageUrl = stepSpecificImage ? toAbsoluteImageUrl(stepSpecificImage) : mainFeaturedImageUrl;
+
+    const stepObj = {
+      '@type': 'HowToStep',
+      name: (isHi ? step.title_hi : step.title_en) || step.title || `Step ${step.step_number || (idx + 1)}`,
+      text: (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '',
+      url: `${canonicalUrl}#step-${step.step_number || (idx + 1)}`,
+      image: stepImageUrl,
+      position: idx + 1
+    };
+
+    const stepVideo = step.video_url || step.video;
+    if (stepVideo && typeof stepVideo === 'string' && (stepVideo.startsWith('http://') || stepVideo.startsWith('https://'))) {
+      stepObj.video = {
+        '@type': 'VideoObject',
+        name: stepObj.name,
+        description: stepObj.text,
+        thumbnailUrl: stepImageUrl,
+        contentUrl: stepVideo
+      };
+    }
+
+    return stepObj;
+  });
 
   // Map category cleanly
   let category = 'Main Course';
@@ -100,7 +135,7 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     name: recipeTitle,
     headline: recipeTitle,
     inLanguage: isHi ? 'hi' : 'en',
-    image: getRecipeImageUrls(recipe.image_url),
+    image: getRecipeImageUrls(recipe.image_url || recipe.image),
     author: {
       '@type': 'Organization',
       name: 'Zaayka',
@@ -146,7 +181,24 @@ export function generateRecipeJsonLd(recipe, options = {}) {
         '@type': 'SpeakableSpecification',
         cssSelector: ['#quick-dish-facts', '.quick-dish-summary']
       }
-    }
+    },
+    // Real video support only: strictly NO placeholder/fake VideoObject per Google Rich Result Guidelines
+    ...((() => {
+      const rawVideo = recipe.video_url || recipe.videoUrl || recipe.video;
+      if (rawVideo && typeof rawVideo === 'string' && (rawVideo.startsWith('http://') || rawVideo.startsWith('https://'))) {
+        return {
+          video: {
+            '@type': 'VideoObject',
+            name: recipeTitle,
+            description: recipeDesc || `Step-by-step video guide for authentic ${recipeTitle}`,
+            thumbnailUrl: recipeImages,
+            contentUrl: rawVideo,
+            uploadDate: recipe.datePublished || '2024-01-15T08:00:00+05:30'
+          }
+        };
+      }
+      return {};
+    })())
   };
 
   return schema;

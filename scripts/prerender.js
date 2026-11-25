@@ -313,6 +313,7 @@ ${(recipe.ingredients || []).map(ing => {
 <ol itemprop="recipeInstructions" class="space-y-4">
 ${(recipe.steps || []).map((step, idx) => `
 <li id="step-${step.step_number || (idx + 1)}" itemprop="step" class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
+<meta itemprop="image" content="${step.image_url || step.image || recipe.image_url || 'https://zaayka.in/zaayka-logo.webp'}"/>
 <h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-1">${idx + 1}. ${escapeHtml(step.title || (isHindi ? `पकाने का चरण ${idx + 1}` : `Cooking Phase ${idx + 1}`))}</h3>
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-2">${escapeHtml(step.instruction)}</p>
 ${step.tip ? `<p class="text-xs text-[#C2410C] dark:text-orange-300 bg-[#FCEEE3] dark:bg-neutral-900 p-2 rounded"><strong>${isHindi ? 'शेफ टिप:' : 'Chef Tip:'}</strong> ${escapeHtml(step.tip)}</p>` : ''}
