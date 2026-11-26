@@ -13,9 +13,8 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: 'Home', path: '/' },
       { label: 'All Recipes', path: '/recipes' },
-      { label: "What's in My Fridge", path: '/fridge' },
+      { label: "What's in My Fridge", path: '/pantry/recipes-by-ingredients' },
       { label: 'Festival & Special Days', path: '/festivals' },
-      { label: 'Pantry Ingredients Finder', path: '/pantry/recipes-by-ingredients' },
       { label: '📲 Install Zaayka App', path: 'install' }
     ]
   },
@@ -68,7 +67,7 @@ export const POPULAR_KEYWORDS = [
   { label: 'Shahi Matar Paneer Recipe', path: '/recipe/matar-paneer' },
   { label: 'Restaurant Style Royal Mix Veg', path: '/recipe/mix-veg-sabzi' },
   { label: 'South Indian Curd Rice (Thayir Sadam)', path: '/recipe/curd-rice' },
-  { label: 'Smart Fridge Ingredient Finder', path: '/fridge' },
+  { label: 'Smart Fridge Ingredient Finder', path: '/pantry/recipes-by-ingredients' },
   { label: 'Indian Festival Calendar 2026', path: '/festivals' },
   { label: 'Dinner me kya banaye veg', path: '/recipes' },
   { label: 'Bina pyaz lahsun ki sabzi', path: '/recipes' },

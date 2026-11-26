@@ -25,10 +25,10 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
     {
       id: 'fridge',
       label: t('navFridge', 'My Fridge'),
-      path: '/fridge',
+      path: '/pantry/recipes-by-ingredients',
       icon: Refrigerator,
       badge: 'Zero-Waste',
-      isActive: currentRoute.startsWith('/fridge')
+      isActive: currentRoute.startsWith('/pantry') || currentRoute.startsWith('/fridge')
     },
     {
       id: 'favorites',

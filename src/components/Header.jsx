@@ -14,7 +14,7 @@ const LanguageSelectorModal = lazy(() => import('./LanguageSelectorModal'));
 export const NAV_KEYS = [
   { id: 'home', key: 'navHome', defaultLabel: 'Home', path: '/', icon: Utensils },
   { id: 'recipes', key: 'navRecipes', defaultLabel: 'Recipes', path: '/recipes', icon: BookOpen },
-  { id: 'fridge', key: 'navFridge', defaultLabel: 'My Fridge', path: '/fridge', icon: Refrigerator },
+  { id: 'fridge', key: 'navFridge', defaultLabel: 'My Fridge', path: '/pantry/recipes-by-ingredients', icon: Refrigerator },
   { id: 'family-favorites', key: 'navFamily', defaultLabel: 'Favorites', path: '/family-favorites', icon: Heart },
   { id: 'history', key: 'navHistory', defaultLabel: 'History', path: '/history', icon: Clock },
 ];

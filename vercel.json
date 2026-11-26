@@ -204,7 +204,9 @@
     { "source": "/festival/sunday-feast-special-recipes", "destination": "/festivals", "permanent": true },
     { "source": "/festival/monsoon-chai-special-recipes", "destination": "/festivals", "permanent": true },
     { "source": "/festival/kids-tiffin-special-recipes", "destination": "/festivals", "permanent": true },
-    { "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true }
+    { "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true },
+    { "source": "/fridge", "destination": "/pantry/recipes-by-ingredients", "permanent": true },
+    { "source": "/hi/fridge", "destination": "/hi/pantry/recipes-by-ingredients", "permanent": true }
   ],
   "rewrites": [
     {
@@ -256,10 +258,6 @@
       "destination": "/recipes/index.html"
     },
     {
-      "source": "/fridge",
-      "destination": "/fridge/index.html"
-    },
-    {
       "source": "/festivals",
       "destination": "/festivals/index.html"
     },
@@ -306,10 +304,6 @@
     {
       "source": "/hi/recipes",
       "destination": "/hi/recipes/index.html"
-    },
-    {
-      "source": "/hi/fridge",
-      "destination": "/hi/fridge/index.html"
     },
     {
       "source": "/hi/festivals",

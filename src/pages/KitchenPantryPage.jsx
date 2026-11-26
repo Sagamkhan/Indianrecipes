@@ -102,19 +102,18 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
     }
   };
 
-  const isPantry = typeof window !== 'undefined' && (window.location.pathname.includes('pantry') || window.location.hash.includes('pantry'));
-  const canonicalPath = isPantry ? '/pantry/recipes-by-ingredients' : '/fridge';
+  const canonicalPath = '/pantry/recipes-by-ingredients';
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title={isPantry ? "Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka" : "What's in My Fridge? Indian Sabzi & Recipe Finder"}
-        description={isPantry ? "Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly." : "Select any vegetables you have at home to find matching authentic Indian recipes instantly. Cook delicious sabzis and curries with zero grocery runs!"}
+        title="Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka"
+        description="Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly."
         canonical={canonicalPath}
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: isPantry ? 'Smart Pantry' : 'My Fridge', item: canonicalPath }
+          { name: 'Smart Pantry', item: canonicalPath }
         ]}
       />
       

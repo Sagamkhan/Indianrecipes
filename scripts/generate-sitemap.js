@@ -41,7 +41,6 @@ export async function generateSitemap() {
   const corePages = [
     { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
-    { enPath: '/fridge', hiPath: '/hi/fridge', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/about', hiPath: '/hi/about', priority: '0.8', changefreq: 'monthly' },

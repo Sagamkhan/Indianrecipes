@@ -355,7 +355,7 @@ export function generateSiteNavigationJsonLd(lang = 'en') {
         '@type': 'SiteNavigationElement',
         position: 3,
         name: isHi ? 'स्मार्ट फ्रिज' : 'Smart Fridge Finder',
-        url: `${prefix}/fridge`
+        url: `${prefix}/pantry/recipes-by-ingredients`
       },
       {
         '@type': 'SiteNavigationElement',

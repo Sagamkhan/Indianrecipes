@@ -38,24 +38,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipes"/>
   </url>
   <url>
-    <loc>https://www.zaayka.in/fridge</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/fridge"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/fridge"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/fridge"/>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/hi/fridge</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/fridge"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/fridge"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/fridge"/>
-  </url>
-  <url>
     <loc>https://www.zaayka.in/festivals</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>

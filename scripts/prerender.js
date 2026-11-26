@@ -115,13 +115,13 @@ function generateRecipeHtml(rawRecipe, lang = 'en') {
     ? `
 <a href="/hi">होम</a>
 <a href="/hi/recipes">सभी रेसिपीज़</a>
-<a href="/hi/fridge">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals">त्योहार</a>
 <a href="/hi/about">हमारे बारे में</a>`
     : `
 <a href="/">Home</a>
 <a href="/recipes">All Recipes</a>
-<a href="/fridge">Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients">Fridge Finder</a>
 <a href="/festivals">Festivals</a>
 <a href="/about">About</a>`;
 
@@ -208,7 +208,7 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
     ? `
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/recipes" class="hover:underline">सभी रेसिपीज़</a>
-<a href="/hi/fridge" class="hover:underline">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients" class="hover:underline">स्मार्ट फ्रिज</a>
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/contact" class="hover:underline">संपर्क</a>
 <a href="/hi/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
@@ -217,7 +217,7 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
     : `
 <a href="/about" class="hover:underline">About Zaayka</a>
 <a href="/recipes" class="hover:underline">All Recipes</a>
-<a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
 <a href="/contact" class="hover:underline">Contact Us</a>
 <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
 <a href="/terms" class="hover:underline">Terms of Service</a>
@@ -382,7 +382,7 @@ function generateHomepageContent() {
 <nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/" class="text-[#C2410C]">Home</a>
 <a href="/recipes">All Recipes</a>
-<a href="/fridge">Smart Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients">Smart Fridge Finder</a>
 <a href="/festivals">Festival Calendar</a>
 <a href="/about">About Us</a>
 </nav>
@@ -437,7 +437,7 @@ No need for sudden grocery store runs! Select vegetables and spices currently av
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
 Our smart algorithm searches 120+ authentic regional dishes based on the exact staples resting in your fridge or vegetable basket. Filter recipes by Pure Vegetarian, Jain (no onion, no garlic), or quick 25-minute weeknight dinners.
 </p>
-<a href="/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">Launch Smart Fridge Finder →</a>
+<a href="/pantry/recipes-by-ingredients" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">Launch Smart Fridge Finder →</a>
 </section>
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
 <h2 class="text-xl font-black text-[#1F2937] dark:text-white">Traditional Indian Festival & Occasion Recipes</h2>
@@ -534,7 +534,7 @@ Welcome to <strong>Zaayka (zaayka.in)</strong>, India's premier digital culinary
 <div class="flex justify-center gap-4 mt-2">
 <a href="/about" class="hover:underline">About Zaayka</a>
 <a href="/recipes" class="hover:underline">All Recipes</a>
-<a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
 <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
 <a href="/terms" class="hover:underline">Terms of Service</a>
 <a href="/contact" class="hover:underline">Contact</a>
@@ -552,7 +552,7 @@ function generateHindiHomepageContent() {
 <nav aria-label="मुख्य नेविगेशन" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/hi" class="text-[#C2410C]">होम</a>
 <a href="/hi/recipes">सभी रेसिपीज़</a>
-<a href="/hi/fridge">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals">त्योहार</a>
 <a href="/hi/about">हमारे बारे में</a>
 </nav>
@@ -603,7 +603,7 @@ ${INITIAL_RECIPES.map(rec => {
 <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
 बाज़ार जाने की ज़रूरत नहीं! अपनी रसोई या फ्रिज में मौजूद सब्जियां चुनें—जैसे आलू, प्याज़, टमाटर, पनीर, मटर, या गोभी—और ज़ायका तुरंत बताएगा कि आप उनसे कौन सा स्वादिष्ट भारतीय व्यंजन तैयार कर सकते हैं।
 </p>
-<a href="/hi/fridge" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">स्मार्ट फ्रिज फाइंडर शुरू करें →</a>
+<a href="/hi/pantry/recipes-by-ingredients" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-bold shadow-warm hover:bg-[#9A3412] transition">स्मार्ट फ्रिज फाइंडर शुरू करें →</a>
 </section>
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-3">
 <h2 class="text-xl font-black text-[#1F2937] dark:text-white">भारतीय त्योहारों और खास अवसरों के पारंपरिक पकवान</h2>
@@ -634,7 +634,7 @@ ${INITIAL_RECIPES.map(rec => {
 <div class="flex justify-center gap-4 mt-2">
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/recipes" class="hover:underline">सभी रेसिपीज़</a>
-<a href="/hi/fridge" class="hover:underline">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients" class="hover:underline">स्मार्ट फ्रिज</a>
 <a href="/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
 <a href="/terms" class="hover:underline">नियम व शर्तें</a>
 <a href="/contact" class="hover:underline">संपर्क</a>
@@ -668,7 +668,7 @@ ${INITIAL_RECIPES.map(r => {
 </ul>`
     },
     {
-      route: 'fridge',
+      route: 'pantry/recipes-by-ingredients',
       h1: 'Smart Fridge Ingredient Finder — Find Recipes With What You Have',
       title: 'Smart Fridge Recipe Finder — What to Cook | Zaayka',
       desc: 'Select vegetables in your fridge to discover matching authentic Indian recipes with live cooking timers on Zaayka.',
@@ -820,7 +820,7 @@ ${INITIAL_RECIPES.map(r => {
 </ul>`
     },
     {
-      route: 'fridge',
+      route: 'pantry/recipes-by-ingredients',
       h1: 'स्मार्ट फ्रिज सामग्री फाइंडर — मेरे घर में जो है',
       title: 'स्मार्ट फ्रिज फाइंडर — घर की सामग्री से बनाएं भारतीय रेसिपीज़ | Zaayka',
       desc: 'अपनी रसोई या फ्रिज में मौजूद सब्जियां चुनें और तुरंत पाएं स्वादिष्ट भारतीय व्यंजनों की रेसिपीज़।',
@@ -998,7 +998,7 @@ ${INDIAN_FESTIVALS.map(f => `
 <nav aria-label="Main Navigation" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/">Home</a>
 <a href="/recipes">All Recipes</a>
-<a href="/fridge">Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients">Fridge Finder</a>
 <a href="/festivals">Festivals</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a>
@@ -1013,7 +1013,7 @@ ${hub.content}
 <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-2">
 <a href="/about" class="hover:underline">About Zaayka</a>
 <a href="/recipes" class="hover:underline">All Recipes</a>
-<a href="/fridge" class="hover:underline">Fridge Finder</a>
+<a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
 <a href="/festivals" class="hover:underline">Festivals</a>
 <a href="/contact" class="hover:underline">Contact Us</a>
 <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
@@ -1089,7 +1089,7 @@ ${hub.content}
 <nav aria-label="मुख्य नेविगेशन" class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
 <a href="/hi">होम</a>
 <a href="/hi/recipes">सभी रेसिपीज़</a>
-<a href="/hi/fridge">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals">त्योहार</a>
 <a href="/hi/about">हमारे बारे में</a>
 <a href="/hi/contact">संपर्क</a>
@@ -1104,7 +1104,7 @@ ${hub.content}
 <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-2">
 <a href="/hi/about" class="hover:underline">हमारे बारे में</a>
 <a href="/hi/recipes" class="hover:underline">सभी रेसिपीज़</a>
-<a href="/hi/fridge" class="hover:underline">स्मार्ट फ्रिज</a>
+<a href="/hi/pantry/recipes-by-ingredients" class="hover:underline">स्मार्ट फ्रिज</a>
 <a href="/hi/festivals" class="hover:underline">त्योहार</a>
 <a href="/hi/contact" class="hover:underline">संपर्क</a>
 <a href="/hi/privacy-policy" class="hover:underline">प्राइवेसी पॉलिसी</a>
@@ -1126,7 +1126,38 @@ ${hub.content}
     fs.writeFileSync(path.resolve(hubDir, 'index.html'), html, 'utf8');
   });
 
-  console.log(`✓ Pre-rendered English & Hindi hub pages (/recipes, /fridge, /festivals, /about)`);
+  // 301 static redirect fallback for /fridge -> /pantry/recipes-by-ingredients
+  const fridgeDirEn = path.resolve(publicDir, 'fridge');
+  fs.mkdirSync(fridgeDirEn, { recursive: true });
+  fs.writeFileSync(path.resolve(fridgeDirEn, 'index.html'), `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=${BASE_URL}/pantry/recipes-by-ingredients">
+  <link rel="canonical" href="${BASE_URL}/pantry/recipes-by-ingredients" />
+  <title>Redirecting to Smart Pantry...</title>
+</head>
+<body>
+  <p>Redirecting to <a href="${BASE_URL}/pantry/recipes-by-ingredients">Smart Pantry Recipe Finder</a>...</p>
+</body>
+</html>`, 'utf8');
+
+  const fridgeDirHi = path.resolve(publicDir, 'hi', 'fridge');
+  fs.mkdirSync(fridgeDirHi, { recursive: true });
+  fs.writeFileSync(path.resolve(fridgeDirHi, 'index.html'), `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=${BASE_URL}/hi/pantry/recipes-by-ingredients">
+  <link rel="canonical" href="${BASE_URL}/hi/pantry/recipes-by-ingredients" />
+  <title>Redirecting to Smart Pantry...</title>
+</head>
+<body>
+  <p>Redirecting to <a href="${BASE_URL}/hi/pantry/recipes-by-ingredients">स्मार्ट पैंट्री</a>...</p>
+</body>
+</html>`, 'utf8');
+
+  console.log(`✓ Pre-rendered English & Hindi hub pages (/recipes, /pantry/recipes-by-ingredients, /festivals, /about)`);
 }
 
 // Main execution function

@@ -317,6 +317,12 @@ function AppContent() {
       coreRoute === '/kitchen' || 
       coreRoute === '/kitchen-pantry'
     ) {
+      if (coreRoute === '/fridge' && typeof window !== 'undefined') {
+        const isHi = currentLang === 'hi';
+        const target = isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients';
+        if (window.location.hash) window.location.hash = target;
+        else if (window.location.pathname.includes('/fridge')) window.history.replaceState(null, '', target);
+      }
       return <KitchenPantryPage onSelectRecipe={handleSelectRecipe} />;
     }
 

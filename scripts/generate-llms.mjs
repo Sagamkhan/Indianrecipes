@@ -31,7 +31,7 @@ export async function generateLlmsTxt() {
     '> Zaayka is India\'s smart, authentic home-cooking and Indian recipe platform featuring step-by-step culinary guides, a zero-waste "What\'s in My Fridge" ingredient finder, a 1–20 servings scaler, an INR (₹) dish cost estimator, multi-language support, and interactive voice/timer cooking mode.',
     '',
     '## Smart Kitchen Tools & Features',
-    `- [What's in My Fridge (Zero-Waste Recipe Finder)](${BASE_URL}/fridge): Select available household vegetables and pantry items to instantly find matching authentic Indian recipes.`,
+    `- [What's in My Fridge (Zero-Waste Recipe Finder)](${BASE_URL}/pantry/recipes-by-ingredients): Select available household vegetables and pantry items to instantly find matching authentic Indian recipes.`,
     `- [Dynamic Servings & INR Cost Estimator](${BASE_URL}/recipes): Adjust any recipe from 1 to 20 servings with automatic ingredient scaling and estimated cost in Indian Rupees (₹).`,
     `- [Interactive Hands-Free Cooking Mode](${BASE_URL}/): Step-by-step guided cooking view with built-in step timers and flame-control tips.`,
     `- [Multi-Language Indian Kitchen Engine](${BASE_URL}/): Read recipes seamlessly in English, Hindi, Urdu, and major regional languages.`,

@@ -180,7 +180,7 @@ function buildHomepageRootHtml(lang = 'en') {
     <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
       <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About Us'}</a>
       <a href="${isHi ? '/' : '/hi'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
@@ -207,7 +207,7 @@ function buildHomepageRootHtml(lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white font-bold text-xs hover:bg-[#9A3412] transition shadow-sm">
         ${isHi ? `सभी रेसिपीज़ देखें (${INITIAL_RECIPES.length}+)` : `Explore All Recipes (${INITIAL_RECIPES.length}+)`}
       </a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
         ${isHi ? 'स्मार्ट फ्रिज इंग्रेडिएंट मैच' : 'Smart Fridge Ingredient Matcher'}
       </a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
@@ -301,7 +301,7 @@ function buildHomepageRootHtml(lang = 'en') {
     <a href="/about-us" class="hover:underline">About Zaayka</a>
     <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Smart Fridge</a>
+    <a href="/pantry/recipes-by-ingredients" class="hover:underline">Smart Fridge</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
     <a href="/contact-us" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
@@ -482,7 +482,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     <nav class="flex gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/recipe/${recipe.slug}` : `/hi/recipe/${recipe.slug}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
@@ -679,7 +679,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     <a href="${isHi ? '/hi/about' : '/about'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About'}</a>
     <a href="${isHi ? '/hi/editorial-policy' : '/editorial-policy'}" class="hover:underline">${isHi ? 'संपादकीय नीति' : 'Editorial Policy'}</a>
     <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:underline">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-    <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:underline">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+    <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:underline">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
     <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:underline">${isHi ? 'त्योहार' : 'Festivals'}</a>
     <a href="${isHi ? '/hi/contact' : '/contact'}" class="hover:underline">${isHi ? 'संपर्क करें' : 'Contact'}</a>
     <a href="${isHi ? '/hi/privacy-policy' : '/privacy-policy'}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy Policy'}</a>
@@ -883,13 +883,6 @@ const hubPages = [
     descEn: 'Browse our full catalog of 100+ kitchen-tested Indian recipes with live cooking timers, cost calculator & exact pantry measurements.',
     titleHi: 'सभी भारतीय रेसिपीज़ — ज़ायका प्रामाणिक कुकिंग',
     descHi: 'ज़ायका की 100+ प्रामाणिक भारतीय रेसिपीज़ की सूची लाइव कुकिंग टाइमर और सटीक सामग्री माप के साथ।'
-  },
-  {
-    path: 'fridge',
-    titleEn: 'Smart Fridge Ingredient Finder — What Can I Cook? | Zaayka',
-    descEn: 'Select ingredients and vegetables from your refrigerator to discover authentic Indian dishes you can cook right now.',
-    titleHi: 'स्मार्ट फ्रिज इंग्रेडिएंट्स फाइंडर — आज क्या बनाएं? | ज़ायका',
-    descHi: 'अपने फ्रिज में रखी सब्जियों और मसालों को चुनें और तुरंत बनने वाली प्रामाणिक भारतीय रेसिपी खोजें।'
   },
   {
     path: 'festivals',
@@ -1104,7 +1097,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
       <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/${hub.path}` : `/hi/${hub.path}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
@@ -1127,7 +1120,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     <a href="/about-us" class="hover:underline">About Zaayka</a>
     <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Smart Fridge</a>
+    <a href="/pantry/recipes-by-ingredients" class="hover:underline">Smart Fridge</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
     <a href="/contact-us" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
@@ -1335,7 +1328,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
     <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'त्योहार' : 'Festivals'}</a>
       <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/festival/${slug}-special-recipes` : `/hi/festival/${slug}-special-recipes`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
@@ -1392,7 +1385,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
   <div class="flex flex-wrap justify-center gap-4 mt-2">
     <a href="/about" class="hover:underline">About</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
     <a href="/contact" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
@@ -1564,7 +1557,7 @@ function buildPantryRootHtml(lang = 'en') {
     <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
       <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? '/pantry/recipes-by-ingredients' : '/hi/pantry/recipes-by-ingredients'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
@@ -1625,7 +1618,7 @@ function buildPantryRootHtml(lang = 'en') {
   <div class="flex flex-wrap justify-center gap-4 mt-2">
     <a href="/about" class="hover:underline">About</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
     <a href="/contact" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
@@ -1695,6 +1688,40 @@ fs.writeFileSync(path.resolve(pHiDir2, 'index.html'), pantryHtmlHi, 'utf8');
 
 console.log('✓ Pre-rendered Smart Pantry route in English and Hindi');
 
+// 301 static redirect fallback for /fridge -> /pantry/recipes-by-ingredients
+const fridgeDirEn = path.resolve(distDir, 'fridge');
+fs.mkdirSync(fridgeDirEn, { recursive: true });
+const fridgeRedirectHtmlEn = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=${pantryCanonicalEn}">
+  <link rel="canonical" href="${pantryCanonicalEn}" />
+  <title>Redirecting to Smart Pantry...</title>
+</head>
+<body>
+  <p>Redirecting to <a href="${pantryCanonicalEn}">Smart Pantry Recipe Finder</a>...</p>
+</body>
+</html>`;
+fs.writeFileSync(path.resolve(fridgeDirEn, 'index.html'), fridgeRedirectHtmlEn, 'utf8');
+
+const fridgeDirHi = path.resolve(distDir, 'hi', 'fridge');
+fs.mkdirSync(fridgeDirHi, { recursive: true });
+const fridgeRedirectHtmlHi = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=${pantryCanonicalHi}">
+  <link rel="canonical" href="${pantryCanonicalHi}" />
+  <title>Redirecting to Smart Pantry...</title>
+</head>
+<body>
+  <p>Redirecting to <a href="${pantryCanonicalHi}">स्मार्ट पैंट्री</a>...</p>
+</body>
+</html>`;
+fs.writeFileSync(path.resolve(fridgeDirHi, 'index.html'), fridgeRedirectHtmlHi, 'utf8');
+console.log('✓ Generated permanent 301 redirect files for /fridge and /hi/fridge');
+
 // ---------------------------------------------------------------------------
 // 6. GENERATE PRE-RENDERED CATEGORY HUB PAGES (dist/category/:slug/index.html)
 // ---------------------------------------------------------------------------
@@ -1744,7 +1771,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
     <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
       <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/category/${catSlug}` : `/hi/category/${catSlug}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
@@ -1786,7 +1813,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   <div class="flex flex-wrap justify-center gap-4 mt-2">
     <a href="/about" class="hover:underline">About</a>
     <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Fridge Finder</a>
+    <a href="/pantry/recipes-by-ingredients" class="hover:underline">Fridge Finder</a>
     <a href="/festivals" class="hover:underline">Festivals</a>
     <a href="/contact" class="hover:underline">Contact</a>
     <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>

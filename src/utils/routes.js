@@ -49,10 +49,9 @@ export function normalizeRoute(rawPath) {
   
   // Universal aliases & Canonical Permalinks
   if (clean === '/today' || clean === '/aaj-ki-recipe') clean = '/';
-  else if (clean === '/kitchen' || clean === '/kitchen-pantry') clean = '/fridge';
+  else if (clean === '/fridge' || clean === '/kitchen' || clean === '/kitchen-pantry' || clean === '/pantry') clean = '/pantry/recipes-by-ingredients';
   else if (clean === '/festivals-calendar') clean = '/festivals';
   else if (clean === '/favorites') clean = '/family-favorites';
-  else if (clean === '/pantry') clean = '/fridge';
   else if (clean === '/privacy') clean = '/privacy-policy';
   else if (clean === '/about') clean = '/about-us';
   else if (clean === '/contact') clean = '/contact-us';
