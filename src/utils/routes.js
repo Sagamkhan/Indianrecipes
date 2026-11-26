@@ -67,6 +67,11 @@ export function normalizeRoute(rawPath) {
 export function getActiveRoute() {
   if (typeof window === 'undefined') return '/';
   
+  // Direct Hindi route loads (/hi/*) take immediate top priority
+  if (window.location.pathname && (window.location.pathname === '/hi' || window.location.pathname.startsWith('/hi/'))) {
+    return normalizeRoute(window.location.pathname);
+  }
+
   if (window.location.hash) {
     const fromHash = normalizeRoute(window.location.hash);
     if (fromHash && fromHash !== '/') return fromHash;

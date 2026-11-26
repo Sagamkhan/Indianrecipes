@@ -39,12 +39,21 @@ export async function translateRecipe(recipe, targetLang) {
 }
 
 import { getRouteLanguage, addLangPrefix, stripLangPrefix } from '../utils/routes';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 
 export function LanguageProvider({ children }) {
   const [currentLang, setCurrentLang] = useState(() => {
     if (typeof window !== 'undefined') {
-      const fromUrl = getRouteLanguage(window.location.hash || window.location.pathname);
-      if (fromUrl === 'hi') return 'hi';
+      const p = window.location.pathname || '';
+      const h = window.location.hash || '';
+      // 1. Pathname takes top priority for SSR/direct route loads
+      if (p === '/hi' || p.startsWith('/hi/')) return 'hi';
+      // 2. Hash routing inspection
+      if (h === '#/hi' || h.startsWith('#/hi/') || h === '/hi' || h.startsWith('/hi/')) return 'hi';
+      // 3. Helper check
+      if (getRouteLanguage(p) === 'hi' || getRouteLanguage(h) === 'hi') return 'hi';
+      // If directly on an explicit English subpath (not root), do not let localStorage force Hindi
+      if (p !== '/' && p !== '') return 'en';
     }
     return localStorage.getItem('zaayka_lang') || 'en'; // 100% Pure English default
   });
@@ -65,10 +74,16 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     const handleUrlChange = () => {
       if (typeof window === 'undefined') return;
-      const path = window.location.hash ? window.location.hash.replace(/^#/, '') : window.location.pathname;
-      const detected = getRouteLanguage(path);
-      if (detected && detected !== currentLang && (detected === 'hi' || (detected === 'en' && currentLang === 'hi'))) {
-        setCurrentLang(detected);
+      const p = window.location.pathname || '';
+      const h = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      const isHi = p === '/hi' || p.startsWith('/hi/') || h === '/hi' || h.startsWith('/hi/');
+      if (isHi && currentLang !== 'hi') {
+        setCurrentLang('hi');
+      } else if (!isHi && currentLang === 'hi' && (p !== '/' || h !== '/') && (p || h)) {
+        const detected = getRouteLanguage(h || p);
+        if (detected && detected !== currentLang) {
+          setCurrentLang(detected);
+        }
       }
     };
 
@@ -116,7 +131,9 @@ export function LanguageProvider({ children }) {
 
   const getRecipeTitle = (recipe) => {
     if (!recipe) return '';
-    if (currentLang === 'hi' && recipe.title_hi) return recipe.title_hi;
+    if (currentLang === 'hi') {
+      return getCleanRecipeTitle(recipe, 'hi') || recipe.title_hi || recipe.title || '';
+    }
     if (currentLang === 'ur' && recipe.title_ur) return recipe.title_ur;
     const cacheKey = `zaayka_tr_str_${currentLang}_${simpleHash(recipe.title || '')}`;
     if (memoryTranslationCache.has(cacheKey)) return memoryTranslationCache.get(cacheKey);
@@ -124,7 +141,15 @@ export function LanguageProvider({ children }) {
       const saved = localStorage.getItem(cacheKey);
       if (saved) return JSON.parse(saved);
     } catch (_) {}
-    return recipe.title || '';
+    return getCleanRecipeTitle(recipe, 'en') || recipe.title || '';
+  };
+
+  const getRecipeDescription = (recipe) => {
+    if (!recipe) return '';
+    if (currentLang === 'hi') {
+      return getCleanRecipeDescription(recipe, 'hi') || recipe.description_hi || recipe.description || '';
+    }
+    return getCleanRecipeDescription(recipe, 'en') || recipe.description || '';
   };
 
   return (
@@ -137,6 +162,7 @@ export function LanguageProvider({ children }) {
         t, 
         languages: LANGUAGES,
         getRecipeTitle,
+        getRecipeDescription,
         isTranslating,
         setIsTranslating,
         translateText: translateTextWithGemini,

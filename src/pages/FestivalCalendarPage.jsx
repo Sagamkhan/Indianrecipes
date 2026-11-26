@@ -8,6 +8,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 
 // Helper to compute dynamic calendar days for any given year and month
 function computeMonthCalendar(year, monthIndex) {
@@ -327,10 +328,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
       ========================================================================= */}
       <div className="space-y-1.5 pt-2 border-b border-[#F3E5D8] dark:border-[#2E2219] pb-4">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight">
-          Festival Calendar • 2025-2026 Festivals
+          {isHi ? "भारतीय त्योहार कैलेंडर • 2025-2026 त्योहार" : "Festival Calendar • 2025-2026 Festivals"}
         </h1>
         <p className="text-xs sm:text-sm text-[#6B7280] dark:text-neutral-400 font-medium">
-          Upcoming Indian Festivals, Dates & Festival Special Recipes
+          {isHi ? "आगामी भारतीय त्योहार, शुभ तिथियाँ एवं त्योहार स्पेशल रेसिपीज़" : "Upcoming Indian Festivals, Dates & Festival Special Recipes"}
         </p>
       </div>
 
@@ -356,16 +357,16 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   <CalendarIcon className="w-4 h-4 stroke-[2.5]" />
                 </div>
                 <h2 className="text-sm sm:text-base font-extrabold text-neutral-900 dark:text-white tracking-tight">
-                  October - April 2025-2026 • Festival Calendar
+                  {isHi ? "अक्टूबर - अप्रैल 2025-2026 • त्योहार कैलेंडर" : "October - April 2025-2026 • Festival Calendar"}
                 </h2>
               </div>
 
               <span className="text-[11px] font-bold text-[#F97316] bg-[#FCEEE3] dark:bg-amber-950/40 px-2.5 py-1 rounded-full">
-                Interactive
+                {isHi ? "इंटरैक्टिव" : "Interactive"}
               </span>
             </div>
 
-            {/* Month Switcher Bar: Centered soft-peach pill control < October 2025 > with clickable arrows */}
+            {/* Month Switcher Bar: Centered soft-peach pill control with clickable arrows */}
             <div className="flex items-center justify-center py-1">
               <div className="bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] dark:border-amber-900/40 rounded-full px-4 py-1.5 flex items-center justify-between gap-5 shadow-2xs select-none">
                 <button
@@ -378,7 +379,15 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                 </button>
 
                 <span className="text-xs sm:text-sm font-black text-[#7C2D12] dark:text-amber-200 tracking-tight min-w-[130px] text-center">
-                  {activeMonthData.monthName}
+                  {isHi ? ({
+                    '10-2025': 'अक्टूबर 2025',
+                    '11-2025': 'नवंबर 2025',
+                    '12-2025': 'दिसंबर 2025',
+                    '01-2026': 'जनवरी 2026',
+                    '02-2026': 'फरवरी 2026',
+                    '03-2026': 'मार्च 2026',
+                    '04-2026': 'अप्रैल 2026'
+                  }[activeMonthKey] || activeMonthData.monthName) : activeMonthData.monthName}
                 </span>
 
                 <button
@@ -392,9 +401,12 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
               </div>
             </div>
 
-            {/* Weekday Row: 7 solid orange rounded pill headers for Mon, Tue, Wed, Thu, Fri, Sat, Sun */}
+            {/* Weekday Row: 7 solid orange rounded pill headers */}
             <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center select-none">
-              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+              {(isHi 
+                ? ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'] 
+                : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+              ).map((day) => (
                 <div
                   key={day}
                   className="bg-[#F97316] text-white font-extrabold text-[11px] sm:text-xs py-1.5 rounded-full shadow-2xs tracking-wide"
@@ -495,14 +507,14 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
             {/* Upcoming Festivals List */}
             <div className="space-y-3 pt-1">
               <h3 className="text-sm font-black text-neutral-900 dark:text-white uppercase tracking-wider">
-                Upcoming Festivals
+                {isHi ? "आगामी प्रमुख त्योहार" : "Upcoming Festivals"}
               </h3>
 
               <div className="space-y-2.5">
                 
                 {/* 1. Colorful Splash Icon: Holi */}
                 <div
-                  onClick={() => handleSelectUpcomingFestival('03-2026', 14, 'Holi', '14 March 2026 • Friday', 'Holi')}
+                  onClick={() => handleSelectUpcomingFestival('03-2026', 14, isHi ? 'होली' : 'Holi', isHi ? '14 मार्च 2026 • शुक्रवार' : '14 March 2026 • Friday', 'Holi')}
                   className="p-3 sm:p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 hover:border-pink-300 dark:hover:border-pink-900/50 bg-[#FAF5EE] dark:bg-neutral-800/60 hover:bg-[#F5ECE0] cursor-pointer transition flex items-center gap-3.5 shadow-2xs group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 via-rose-400 to-amber-300 text-white flex items-center justify-center shrink-0 shadow-xs text-lg group-hover:scale-105 transition-transform">
@@ -510,10 +522,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white truncate">
-                      Holi – 14 March 2026 • Friday
+                      {isHi ? "होली – 14 मार्च 2026 • शुक्रवार" : "Holi – 14 March 2026 • Friday"}
                     </h4>
                     <p className="text-xs text-[#6B7280] dark:text-neutral-400 font-medium truncate mt-0.5">
-                      Festival of Colors • Holi Special Recipes
+                      {isHi ? "रंगों का त्योहार • होली स्पेशल गुजिया व ठंडाई" : "Festival of Colors • Holi Special Recipes"}
                     </p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-pink-500 shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -521,7 +533,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
 
                 {/* 2. Green Crescent Moon Icon: Eid al-Fitr */}
                 <div
-                  onClick={() => handleSelectUpcomingFestival('04-2026', 10, 'Eid al-Fitr', '10 April 2026 • Friday', 'Eid')}
+                  onClick={() => handleSelectUpcomingFestival('04-2026', 10, isHi ? 'ईद उल-फ़ितर' : 'Eid al-Fitr', isHi ? '10 अप्रैल 2026 • शुक्रवार' : '10 April 2026 • Friday', 'Eid')}
                   className="p-3 sm:p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 hover:border-emerald-300 dark:hover:border-emerald-900/50 bg-[#FAF5EE] dark:bg-neutral-800/60 hover:bg-[#F5ECE0] cursor-pointer transition flex items-center gap-3.5 shadow-2xs group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-xs text-lg group-hover:scale-105 transition-transform">
@@ -529,10 +541,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white truncate">
-                      Eid al-Fitr – 10 April 2026 • Friday
+                      {isHi ? "ईद उल-फ़ितर – 10 अप्रैल 2026 • शुक्रवार" : "Eid al-Fitr – 10 April 2026 • Friday"}
                     </h4>
                     <p className="text-xs text-[#6B7280] dark:text-neutral-400 font-medium truncate mt-0.5">
-                      Sweet Eid • Seviyan, Biryani Special
+                      {isHi ? "मीठी ईद • सेवइयां, शीर खुरमा व शाही दावत" : "Sweet Eid • Seviyan, Biryani Special"}
                     </p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -540,7 +552,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
 
                 {/* 3. Lit Diya Icon: Diwali */}
                 <div
-                  onClick={() => handleSelectUpcomingFestival('10-2025', 20, 'Diwali', '20 October 2025 • Monday', 'Diwali')}
+                  onClick={() => handleSelectUpcomingFestival('10-2025', 20, isHi ? 'दिवाली' : 'Diwali', isHi ? '20 अक्टूबर 2025 • सोमवार' : '20 October 2025 • Monday', 'Diwali')}
                   className="p-3 sm:p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 hover:border-orange-300 dark:hover:border-orange-900/50 bg-[#FAF5EE] dark:bg-neutral-800/60 hover:bg-[#F5ECE0] cursor-pointer transition flex items-center gap-3.5 shadow-2xs ring-1 ring-orange-300/40 group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-[#F97316] text-white flex items-center justify-center shrink-0 shadow-xs text-lg group-hover:scale-105 transition-transform">
@@ -548,10 +560,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white truncate">
-                      Diwali – 20 October 2025 • Monday
+                      {isHi ? "दिवाली – 20 अक्टूबर 2025 • सोमवार" : "Diwali – 20 October 2025 • Monday"}
                     </h4>
                     <p className="text-xs text-[#6B7280] dark:text-neutral-400 font-medium truncate mt-0.5">
-                      Festival of Lights • Gujiya, Ladoo Special
+                      {isHi ? "रोशनी का महापर्व • काजू कतली, बेसन लड्डू स्पेशल" : "Festival of Lights • Gujiya, Ladoo Special"}
                     </p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#F97316] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -572,7 +584,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           {/* Section Header Row */}
           <div className="flex items-center justify-between pb-1">
             <h2 className="text-base sm:text-lg font-black text-neutral-900 dark:text-white tracking-tight">
-              Festival Special Recipes
+              {isHi ? "त्योहार स्पेशल रेसिपीज़" : "Festival Special Recipes"}
             </h2>
 
             {/* Clickable Underlined Link: View All Festivals → */}
@@ -580,19 +592,19 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
               onClick={() => setRecipeFilterTag('')}
               className="text-xs font-bold text-[#F97316] hover:underline flex items-center gap-1 cursor-pointer transition"
             >
-              <span>View All Festivals →</span>
+              <span>{isHi ? "सभी त्योहार देखें →" : "View All Festivals →"}</span>
             </button>
           </div>
 
           {/* Active Filter Notice if filtered */}
           {recipeFilterTag && (
             <div className="flex items-center justify-between bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] dark:border-amber-900/40 px-3 py-1.5 rounded-xl text-xs font-bold text-[#7C2D12] dark:text-amber-200">
-              <span>Showing {recipeFilterTag} Specials ({displayedRecipes.length})</span>
+              <span>{isHi ? `${recipeFilterTag} खास व्यंजन (${displayedRecipes.length})` : `Showing ${recipeFilterTag} Specials (${displayedRecipes.length})`}</span>
               <button
                 onClick={() => setRecipeFilterTag('')}
                 className="text-[11px] underline hover:text-[#C2410C] cursor-pointer"
               >
-                Clear filter ✕
+                {isHi ? "फ़िल्टर हटाएं ✕" : "Clear filter ✕"}
               </button>
             </div>
           )}
@@ -601,6 +613,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           <div className="space-y-4">
             {displayedRecipes.map((recipe) => {
               const isSaved = isRecipeSaved(recipe.id);
+              const recTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
               return (
                 <div
                   key={recipe.id}
@@ -614,7 +627,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                     <img
                       src={recipe.image_url}
-                      alt={recipe.title}
+                      alt={recTitle}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
@@ -639,20 +652,20 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                     {/* Badge for Mutton Biryani (green pill title badge) */}
                     {recipe.badge_type === 'green' && (
                       <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 inline-flex items-center gap-1 shadow-2xs">
-                        {recipe.badge_text || 'Eid Special • Main Course'}
+                        {recipe.badge_text || (isHi ? 'ईद स्पेशल • मुख्य पकवान' : 'Eid Special • Main Course')}
                       </span>
                     )}
 
                     {/* Badge for Seviyan / Kheer (soft pink/magenta pill title badge) */}
                     {recipe.badge_type === 'pink' && (
                       <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-pink-100 text-pink-800 dark:bg-pink-950/80 dark:text-pink-300 border border-pink-200 dark:border-pink-800/60 inline-flex items-center gap-1 shadow-2xs">
-                        {recipe.badge_text || 'Holi Special • Sweet'}
+                        {recipe.badge_text || (isHi ? 'होली स्पेशल • मिठाई' : 'Holi Special • Sweet')}
                       </span>
                     )}
 
                     {/* Centered bold recipe title */}
                     <h3 className="text-lg font-black text-neutral-900 dark:text-white tracking-tight">
-                      {recipe.title}
+                      {recTitle}
                     </h3>
 
                     {/* Colored festival/course category subtitle */}
@@ -666,7 +679,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                         ★ {recipe.rating}
                       </span>
                       <span className="text-[#6B7280] dark:text-neutral-400 font-medium">
-                        ({recipe.reviews_count} reviews)
+                        ({recipe.reviews_count} {isHi ? 'रिव्यूज' : 'reviews'})
                       </span>
                     </div>
 
@@ -693,11 +706,15 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           {/* Bottom CTA Button: Centered solid orange rounded button labeled "View All Recipes →" */}
           <button
             onClick={() => {
-              window.location.hash = '/recipes';
+              if (onNavigate) {
+                onNavigate(isHi ? '/hi/recipes' : '/recipes');
+              } else {
+                window.location.hash = isHi ? '/hi/recipes' : '/recipes';
+              }
             }}
             className="w-full py-3.5 px-4 rounded-xl bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-warm hover:shadow-warm-hover transition flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>View All Recipes →</span>
+            <span>{isHi ? "सभी रेसिपीज़ देखें →" : "View All Recipes →"}</span>
           </button>
 
         </div>

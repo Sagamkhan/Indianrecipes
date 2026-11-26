@@ -1,45 +1,64 @@
 import React from 'react';
 import SEOHead from '../components/SEOHead';
+import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORIES = [
-  'North Indian / Awadhi', 'South Indian', 'Mughlai & Royal', 
-  'Gujarati & Kathiyawadi', 'Maharashtrian', 'Bengali & Sweets', 
-  'Jain & Satvik', 'Street Food & Chaat'
+  { nameEn: 'North Indian / Awadhi', nameHi: 'उत्तर भारतीय एवं अवधी', slug: 'north-indian-recipes' },
+  { nameEn: 'South Indian', nameHi: 'दक्षिण भारतीय खास पकवान', slug: 'south-indian-recipes' },
+  { nameEn: 'Mughlai & Royal', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' },
+  { nameEn: 'Gujarati & Kathiyawadi', nameHi: 'गुजराती एवं काठियावाड़ी व्यंजन', slug: 'gujarati-recipes' },
+  { nameEn: 'Maharashtrian', nameHi: 'महाराष्ट्रीयन पकवान', slug: 'maharashtrian-recipes' },
+  { nameEn: 'Bengali & Sweets', nameHi: 'पारंपरिक भारतीय मिठाइयाँ', slug: 'mithai-sweets-recipes' },
+  { nameEn: 'Dal & Sabzi Classics', nameHi: 'दाल एवं स्वादिष्ट सब्जी', slug: 'dal-sabzi-recipes' },
+  { nameEn: 'Street Food & Chaat', nameHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', slug: 'street-food-snacks-recipes' }
 ];
 
 export default function CategoriesPage({ onNavigate }) {
+  const { currentLang } = useLanguage();
+  const isHi = currentLang === 'hi';
+
   return (
     <div className="space-y-6">
       <SEOHead
-        title="Indian Culinary Regions & Categories — North, South, Mughlai & Street Food"
-        description="Explore traditional Indian culinary regions, from Awadhi biryanis and South Indian dosas to Gujarati snacks and Bengali festive sweets."
-        canonical="/recipes"
+        title={isHi 
+          ? "भारतीय क्षेत्रीय व्यंजन एवं श्रेणियाँ — ज़ायका प्रामाणिक रेसिपीज़"
+          : "Indian Culinary Regions & Categories — North, South, Mughlai & Street Food"}
+        description={isHi
+          ? "उत्तर भारतीय, दक्षिण भारतीय, मुगलई और पारंपरिक भारतीय पकवानों की प्रामाणिक रेसिपीज़ कुकिंग टाइमर के साथ खोजें।"
+          : "Explore traditional Indian culinary regions, from Awadhi biryanis and South Indian dosas to Gujarati snacks and Bengali festive sweets."}
+        canonical={isHi ? "/hi/categories" : "/categories"}
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: 'Recipes', item: '/recipes' }
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: isHi ? 'श्रेणियाँ' : 'Categories', item: isHi ? '/hi/categories' : '/categories' }
         ]}
       />
       <div className="border-b border-brand-border dark:border-brand-darkBorder pb-4">
         <h1 className="text-2xl font-black text-brand-charcoal dark:text-white">
-          Indian Culinary Regions & Categories
+          {isHi ? 'भारतीय क्षेत्रीय व्यंजन एवं श्रेणियाँ' : 'Indian Culinary Regions & Categories'}
         </h1>
         <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-          Browse authentic dishes by state, culture, and dietary style.
+          {isHi 
+            ? 'राज्य, संस्कृति और आहार शैली के अनुसार प्रामाणिक भारतीय पकवान खोजें।' 
+            : 'Browse authentic dishes by state, culture, and dietary style.'}
         </p>
       </div>
-      <h2 className="sr-only">Categories List</h2>
+      <h2 className="sr-only">{isHi ? 'श्रेणी सूची' : 'Categories List'}</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {CATEGORIES.map((cat, idx) => (
           <div 
             key={idx}
-            onClick={() => onNavigate && onNavigate('/recipes')}
+            onClick={() => onNavigate && onNavigate(isHi ? `/hi/category/${cat.slug}` : `/category/${cat.slug}`)}
             className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-border dark:border-brand-darkBorder hover:border-[#C2410C] shadow-warm cursor-pointer transition text-center space-y-1"
           >
             <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
               {idx + 1}
             </div>
-            <h3 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white">{cat}</h3>
-            <p className="text-[10px] text-neutral-600 dark:text-neutral-400">Explore curated dishes</p>
+            <h3 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white">
+              {isHi ? cat.nameHi : cat.nameEn}
+            </h3>
+            <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
+              {isHi ? 'चुनिंदा व्यंजन देखें' : 'Explore curated dishes'}
+            </p>
           </div>
         ))}
       </div>

@@ -7,6 +7,7 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVegetables';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 
@@ -14,7 +15,8 @@ const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f58
 
 export default function KitchenPantryPage({ onSelectRecipe }) {
   const { recipes } = useRecipes();
-  const { t } = useLanguage();
+  const { t, currentLang } = useLanguage();
+  const isHi = currentLang === 'hi';
 
   // Selected vegetables state: starts with 6 popular essentials
   const [selectedVegIds, setSelectedVegIds] = useState([
@@ -98,32 +100,37 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
     if (onSelectRecipe) {
       onSelectRecipe(recipe);
     } else {
-      window.location.hash = `/recipe/${recipe.slug || recipe.id}`;
+      const targetSlug = recipe.slug || recipe.id;
+      window.location.hash = isHi ? `/hi/recipe/${targetSlug}` : `/recipe/${targetSlug}`;
     }
   };
 
-  const canonicalPath = '/pantry/recipes-by-ingredients';
+  const canonicalPath = isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients';
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title="Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka"
-        description="Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly."
+        title={isHi ? "स्मार्ट फ्रिज व पैंट्री रेसिपी फाइंडर — आज क्या बनाएं? | Zaayka" : "Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka"}
+        description={isHi ? "अपने फ्रिज की सब्जियों से बनाएं प्रामाणिक भारतीय रेसिपी। कुकिंग टाइमर और बजट कैलकुलेटर के साथ स्वादिष्ट खाना बनाएं।" : "Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly."}
         canonical={canonicalPath}
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: 'Smart Pantry', item: canonicalPath }
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: isHi ? 'स्मार्ट पैंट्री' : 'Smart Pantry', item: canonicalPath }
         ]}
       />
       
       {/* 1. Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-2 pt-2">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 dark:text-white tracking-tight">
-          {t('fridgeTitle', "What's in My Fridge")}
+          {isHi ? "मेरे फ्रिज में क्या है — स्मार्ट पैंट्री रेसिपी फाइंडर" : (t('fridgeTitle', "What's in My Fridge"))}
         </h1>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-medium">
-          <strong className="text-[#C2410C] font-bold">{matchedRecipes.length} authentic recipes found</strong> from your selected kitchen ingredients • Cook right now with zero grocery runs!
+          {isHi ? (
+            <><strong className="text-[#C2410C] font-bold">{matchedRecipes.length} प्रामाणिक रेसिपीज़ उपलब्ध</strong> आपकी चुनी हुई सामग्री से • बिना बाजार जाए तुरंत बनाएं!</>
+          ) : (
+            <><strong className="text-[#C2410C] font-bold">{matchedRecipes.length} authentic recipes found</strong> from your selected kitchen ingredients • Cook right now with zero grocery runs!</>
+          )}
         </p>
       </div>
 
@@ -144,17 +151,17 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 </div>
                 <div>
                   <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
-                    Indian Kitchen Pantry
+                    {isHi ? "भारतीय किचन पैंट्री" : "Indian Kitchen Pantry"}
                   </h2>
                   <p className="text-[10px] sm:text-[11px] text-orange-100 font-medium">
-                    What's in My Fridge
+                    {isHi ? "मेरे फ्रिज में क्या है" : "What's in My Fridge"}
                   </p>
                 </div>
               </div>
 
               {/* White pill badge showing "X/23 Selected" */}
               <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#C2410C] shadow-xs select-none">
-                {selectedCount}/{totalCount} Selected
+                {isHi ? `${selectedCount}/${totalCount} चुनी गईं` : `${selectedCount}/${totalCount} Selected`}
               </span>
             </div>
 
@@ -168,7 +175,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   type="text"
                   value={searchVegQuery}
                   onChange={(e) => setSearchVegQuery(e.target.value)}
-                  placeholder="Search potato, bhindi, paneer..."
+                  placeholder={isHi ? "आलू, प्याज, भिंडी, पनीर खोजें..." : "Search potato, bhindi, paneer..."}
                   className="w-full pl-9 pr-4 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#C2410C]"
                 />
               </div>
@@ -177,10 +184,12 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
                 <div>
                   <h3 className="text-sm font-extrabold text-neutral-800 dark:text-neutral-100">
-                    Vegetables & Staples
+                    {isHi ? "सब्जियां एवं सामग्री" : "Vegetables & Staples"}
                   </h3>
                   <p className="text-[11px] text-neutral-600 dark:text-neutral-300 font-medium">
-                    {selectedCount === totalCount ? 'All 23 staples selected' : `${selectedCount} of ${totalCount} items selected`}
+                    {isHi
+                      ? (selectedCount === totalCount ? 'सभी 23 सामग्री चुनी गईं' : `${totalCount} में से ${selectedCount} सामग्री चुनी गईं`)
+                      : (selectedCount === totalCount ? 'All 23 staples selected' : `${selectedCount} of ${totalCount} items selected`)}
                   </p>
                 </div>
 
@@ -190,14 +199,14 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                       onClick={handleSelectAll}
                       className="text-xs font-bold text-[#C2410C] hover:underline cursor-pointer"
                     >
-                      Select All
+                      {isHi ? 'सभी चुनें' : 'Select All'}
                     </button>
                   ) : (
                     <button
                       onClick={handleResetToPopular}
                       className="text-xs font-bold text-neutral-500 hover:text-rose-500 cursor-pointer"
                     >
-                      Reset
+                      {isHi ? 'रीसेट' : 'Reset'}
                     </button>
                   )}
                 </div>
@@ -234,17 +243,17 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           </span>
                           <div>
                             <span className="text-xs font-bold text-neutral-800 dark:text-neutral-100">
-                              {veg.name}
+                              {isHi ? veg.hindiName : veg.name}
                             </span>
                             <span className="text-[10px] text-neutral-600 dark:text-neutral-300 ml-1.5 font-normal">
-                              ({veg.hindiName})
+                              ({isHi ? veg.name : veg.hindiName})
                             </span>
                           </div>
                         </div>
                       </div>
 
                       <span className="text-[10px] font-semibold text-neutral-600 dark:text-neutral-300">
-                        {isChecked ? 'Ready ✓' : '+ Add'}
+                        {isChecked ? (isHi ? 'शामिल ✓' : 'Ready ✓') : (isHi ? '+ जोड़ें' : '+ Add')}
                       </span>
                     </div>
                   );
@@ -261,8 +270,8 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   >
                     <span>
                       {showAllVeggies 
-                        ? 'Show Top 10 Essentials' 
-                        : `Show All 23 Vegetables (+${INDIAN_VEGETABLES.length - 10} more)`}
+                        ? (isHi ? 'प्रमुख 10 सामग्री दिखाएं' : 'Show Top 10 Essentials') 
+                        : (isHi ? `सभी 23 सब्जियां देखें (+${INDIAN_VEGETABLES.length - 10} और)` : `Show All 23 Vegetables (+${INDIAN_VEGETABLES.length - 10} more)`)}
                     </span>
                     {showAllVeggies ? (
                       <ChevronUp className="w-3.5 h-3.5" />
@@ -277,26 +286,28 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
               <div className="bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 rounded-2xl p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-black uppercase tracking-wider text-[#7C2D12] dark:text-amber-300 flex items-center gap-1">
-                    <span>₹</span> Grocery Cost Estimate
+                    <span>₹</span> {isHi ? "सामग्री राशन लागत अनुमान" : "Grocery Cost Estimate"}
                   </span>
                   <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400">
-                    Indian Market Index
+                    {isHi ? "भारतीय मंडी भाव इंडेक्स" : "Indian Market Index"}
                   </span>
                 </div>
 
                 <div className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white leading-tight font-mono">
-                  {selectedCount === totalCount ? '₹140–₹220 • For 4 people' : `${dynamicCost} • For 4 people`}
+                  {selectedCount === totalCount
+                    ? (isHi ? '₹140–₹220 • 4 लोगों के लिए' : '₹140–₹220 • For 4 people')
+                    : (isHi ? `${dynamicCost} • 4 लोगों के लिए` : `${dynamicCost} • For 4 people`)}
                 </div>
 
                 <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-snug">
-                  Estimated grocery cost • Based on current Indian retail market rates
+                  {isHi ? "अनुमानित राशन खर्च • वर्तमान भारतीय रिटेल मंडी भाव पर आधारित" : "Estimated grocery cost • Based on current Indian retail market rates"}
                 </p>
 
                 {/* Savings Pill */}
                 <div className="pt-1.5">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-300/80 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 stroke-[2.5]" />
-                    <span>Save: ~₹120 vs restaurant dining • Zero food waste</span>
+                    <span>{isHi ? "बचत: रेस्टोरेंट की तुलना में ~₹120 की बचत • शून्य भोजन बर्बादी" : "Save: ~₹120 vs restaurant dining • Zero food waste"}</span>
                   </div>
                 </div>
               </div>
@@ -308,12 +319,12 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   className="w-full bg-[#C2410C] hover:bg-[#9A3412] active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4 stroke-[2.5]" />
-                  <span>Reset to Popular Staples</span>
+                  <span>{isHi ? "लोकप्रिय बुनियादी सामग्री पर रीसेट करें" : "Reset to Popular Staples"}</span>
                 </button>
 
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 text-center font-medium">
                   <Info className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-                  <span>Instant sync: Recipe list updates with every tap</span>
+                  <span>{isHi ? "लाइव सिंक: हर क्लिक पर रेसिपी लिस्ट तुरंत अपडेट होती है" : "Instant sync: Recipe list updates with every tap"}</span>
                 </div>
               </div>
 
@@ -336,17 +347,17 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 </div>
                 <div>
                   <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
-                    Matching Recipes
+                    {isHi ? "बनने वाली रेसिपीज़" : "Matching Recipes"}
                   </h2>
                   <p className="text-[10px] sm:text-[11px] text-orange-100 font-medium">
-                    Ready to Cook with Your Ingredients
+                    {isHi ? "आपकी सामग्री से तुरंत बनने के लिए तैयार" : "Ready to Cook with Your Ingredients"}
                   </p>
                 </div>
               </div>
 
               {/* White pill badge showing "X recipes found" */}
               <span className="text-xs font-black px-3 py-1 rounded-full bg-white text-[#C2410C] shadow-xs select-none">
-                {matchedRecipes.length} recipes found
+                {isHi ? `${matchedRecipes.length} रेसिपीज़ मिलीं` : `${matchedRecipes.length} recipes found`}
               </span>
             </div>
 
@@ -363,7 +374,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
-                  All Matches ({matchedRecipes.length})
+                  {isHi ? `सभी मैच (${matchedRecipes.length})` : `All Matches (${matchedRecipes.length})`}
                 </button>
 
                 <button
@@ -374,7 +385,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
-                  Quick Under 30 Mins
+                  {isHi ? "⚡ 30 मिनट से कम" : "Quick Under 30 Mins"}
                 </button>
 
                 <button
@@ -385,7 +396,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200'
                   }`}
                 >
-                  Pure Vegetarian
+                  {isHi ? "🌱 शुद्ध शाकाहारी" : "Pure Vegetarian"}
                 </button>
               </div>
 
@@ -395,21 +406,22 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   <div className="p-8 text-center rounded-2xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#EFE5D8] dark:border-neutral-700/60 space-y-2">
                     <AlertCircle className="w-8 h-8 text-[#C2410C] dark:text-orange-400 mx-auto" />
                     <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
-                      No matching recipes found
+                      {isHi ? "कोई मैचिंग रेसिपी नहीं मिली" : "No matching recipes found"}
                     </p>
                     <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-sm mx-auto">
-                      Try selecting more vegetables on the left (like Potato, Onion, Tomato, or Paneer) to unlock delicious Indian meals!
+                      {isHi ? "बाईं ओर से और सब्जियां (जैसे आलू, प्याज, टमाटर या पनीर) चुनें ताकि स्वादिष्ट भारतीय रेसिपीज़ अनलॉक हों!" : "Try selecting more vegetables on the left (like Potato, Onion, Tomato, or Paneer) to unlock delicious Indian meals!"}
                     </p>
                     <button
                       onClick={handleResetToPopular}
                       className="mt-2 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] hover:underline cursor-pointer"
                     >
-                      Reset to popular essentials →
+                      {isHi ? "लोकप्रिय सामग्री पर रीसेट करें →" : "Reset to popular essentials →"}
                     </button>
                   </div>
                 ) : (
                   matchedRecipes.map((item) => {
                     const recipe = item.recipe;
+                    const recipeTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
                     const totalTime = (recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 20);
 
                     return (
@@ -420,7 +432,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                         {/* Left: Square rounded food photo with Zaayka branded fallback */}
                         <RecipeImage
                           src={recipe.image_url}
-                          alt={recipe.title}
+                          alt={recipeTitle}
                           className="w-full h-full object-cover"
                           containerClassName="w-full sm:w-28 sm:h-28 md:w-32 md:h-32 h-44 rounded-2xl shrink-0 border border-neutral-100 dark:border-neutral-700/60 shadow-xs"
                         />
@@ -431,12 +443,12 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           {/* Top Row: Title + Green pill badge */}
                           <div className="flex items-start sm:items-center justify-between gap-2 flex-wrap">
                             <h3 className="text-base font-black text-neutral-900 dark:text-white tracking-tight">
-                              {recipe.title}
+                              {recipeTitle}
                             </h3>
 
                             {/* Green Pill Badge: "Uses X of your veggies ✓" */}
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold shrink-0 shadow-2xs">
-                              <span>Uses {item.matchCount} veggies</span>
+                              <span>{isHi ? `${item.matchCount} सब्जियां शामिल` : `Uses ${item.matchCount} veggies`}</span>
                               <Check className="w-3 h-3 stroke-[3]" />
                             </span>
                           </div>
@@ -445,12 +457,12 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 font-medium">
                             <span className="flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5 text-[#C2410C] dark:text-orange-400" />
-                              {totalTime} mins
+                              {totalTime} {isHi ? 'मिनट' : 'mins'}
                             </span>
                             <span>•</span>
                             <span className="flex items-center gap-1">
                               <Users className="w-3.5 h-3.5 text-neutral-400" />
-                              Serves {recipe.servings || 4}
+                              {isHi ? `${recipe.servings || 4} लोग` : `Serves ${recipe.servings || 4}`}
                             </span>
                             <span>•</span>
                             <span className="capitalize">{recipe.difficulty || 'Medium'}</span>
@@ -463,7 +475,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                                 key={v.id}
                                 className="px-2 py-0.5 rounded-md bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 text-[10px] font-bold border border-orange-200/50"
                               >
-                                {v.icon} {v.hindiName}
+                                {v.icon} {isHi ? v.hindiName : v.name}
                               </span>
                             ))}
                           </div>
@@ -485,7 +497,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                               onClick={() => handleViewRecipe(recipe)}
                               className="px-4 py-1.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold transition flex items-center gap-1 active:scale-95 shadow-xs cursor-pointer"
                             >
-                              <span>Cook Recipe</span>
+                              <span>{isHi ? "विधि देखें" : "Cook Recipe"}</span>
                               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                             </button>
                           </div>

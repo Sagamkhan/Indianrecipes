@@ -42,6 +42,7 @@ export async function generateSitemap() {
     { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
     { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
+    { enPath: '/categories', hiPath: '/hi/categories', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/about', hiPath: '/hi/about', priority: '0.8', changefreq: 'monthly' },
     { enPath: '/contact', hiPath: '/hi/contact', priority: '0.8', changefreq: 'monthly' },
