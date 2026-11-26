@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { subscribeEmail } from '../utils/analyticsTracker';
+import { useLanguage } from '../context/LanguageContext';
 
 export const FOOTER_SECTIONS = [
   {
@@ -14,46 +15,44 @@ export const FOOTER_SECTIONS = [
       { label: 'All Recipes', path: '/recipes' },
       { label: "What's in My Fridge", path: '/fridge' },
       { label: 'Festival & Special Days', path: '/festivals' },
-      { label: 'Family Favorites', path: '/family-favorites' },
+      { label: 'Pantry Ingredients Finder', path: '/pantry/recipes-by-ingredients' },
       { label: '📲 Install Zaayka App', path: 'install' }
     ]
   },
   {
-    title: 'Popular Cuisines',
+    title: 'Recipe Categories',
     links: [
-      { label: 'Biryani & Royal Pulao', path: '/recipes' },
-      { label: 'Paneer & Dhaba Curries', path: '/recipes' },
-      { label: 'Festive Mithai & Sweets', path: '/festivals' },
-      { label: 'Street Food & Chaat', path: '/recipes' },
-      { label: 'Quick 20-Min Meals', path: '/recipes' },
-      { label: 'Jain & Satvik Dishes', path: '/recipes' }
+      { label: 'Biryani & Rice Dishes', path: '/category/biryani-rice-dishes-recipes' },
+      { label: 'Paneer & Veg Curries', path: '/category/paneer-curries-recipes' },
+      { label: 'Mithai & Festive Sweets', path: '/category/mithai-sweets-recipes' },
+      { label: 'Dal & Homestyle Sabzi', path: '/category/dal-sabzi-recipes' },
+      { label: 'Street Food & Snacks', path: '/category/street-food-snacks-recipes' },
+      { label: 'South Indian Classics', path: '/category/south-indian-recipes' },
+      { label: 'North Indian Curries', path: '/category/north-indian-recipes' },
+      { label: 'Royal Mughlai Specials', path: '/category/mughlai-recipes' }
     ]
   },
   {
     title: 'About & Editorial',
     links: [
-      { label: 'About Us', path: '/about-us' },
-      { label: 'Contact Us', path: '/contact-us' },
+      { label: 'About Zaayka', path: '/about' },
+      { label: 'Contact Us', path: '/contact' },
       { label: 'Editorial & Kitchen Policy', path: '/editorial-policy' },
-      { label: 'Food Safety & FSSAI', path: '/fssai-policy' },
-      { label: 'HTML Sitemap', path: '/sitemap' }
+      { label: 'XML Sitemap Index', path: '/sitemap.xml' }
     ]
   },
   {
     title: 'Trust & Legal Policies',
     links: [
       { label: 'Privacy Policy', path: '/privacy-policy' },
-      { label: 'Terms & Conditions', path: '/terms-and-conditions' },
-      { label: 'Recipe & Health Disclaimer', path: '/disclaimer' },
-      { label: 'Return & Refund Policy', path: '/return-refund-policy' },
-      { label: 'Cookie Policy', path: '/cookie-policy' },
-      { label: 'DMCA Copyright', path: '/dmca' }
+      { label: 'Terms & Conditions', path: '/terms' },
+      { label: 'Recipe & Health Disclaimer', path: '/disclaimer' }
     ]
   }
 ];
 
 export const POPULAR_KEYWORDS = [
-  { label: 'Hyderabadi Biryani Recipe', path: '/recipe/hyderabadi-chicken-dum-biryani-recipe' },
+  { label: 'Hyderabadi Biryani Recipe', path: '/recipe/hyderabadi-dum-biryani' },
   { label: 'Butter Chicken Murgh Makhani', path: '/recipe/butter-chicken' },
   { label: 'Paneer Butter Masala Restaurant Style', path: '/recipe/paneer-butter-masala' },
   { label: 'Crispy Punjabi Samosa at Home', path: '/recipe/crispy-samosa' },
@@ -78,9 +77,20 @@ export const POPULAR_KEYWORDS = [
 ];
 
 export default function Footer({ onNavigate }) {
+  const { currentLang } = useLanguage();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribeStatus, setSubscribeStatus] = useState(null); // { success: boolean, message: string }
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const resolveFooterPath = (path) => {
+    if (!path || path === 'install' || path.startsWith('http') || path.startsWith('#') || path.endsWith('.xml') || path.endsWith('.txt')) {
+      return path;
+    }
+    if (currentLang === 'hi') {
+      return path === '/' ? '/hi' : `/hi${path.startsWith('/') ? path : '/' + path}`;
+    }
+    return path;
+  };
 
   const handleNav = (path, e) => {
     if (path === 'install') {
@@ -101,8 +111,9 @@ export default function Footer({ onNavigate }) {
     if (e) {
       e.preventDefault();
     }
+    const targetPath = resolveFooterPath(path);
     if (onNavigate) {
-      onNavigate(path);
+      onNavigate(targetPath);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -313,7 +324,7 @@ export default function Footer({ onNavigate }) {
                 {section.links.map((link, lIdx) => (
                   <li key={lIdx}>
                     <a
-                      href={link.path === 'install' ? '#install' : link.path}
+                      href={link.path === 'install' ? '#install' : resolveFooterPath(link.path)}
                       onClick={(e) => handleNav(link.path, e)}
                       className="hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
                     >
@@ -344,7 +355,7 @@ export default function Footer({ onNavigate }) {
             {POPULAR_KEYWORDS.map((kw, idx) => (
               <a
                 key={idx}
-                href={kw.path}
+                href={resolveFooterPath(kw.path)}
                 onClick={(e) => handleNav(kw.path, e)}
                 className="px-2.5 py-1 rounded-lg bg-[#FFF8F1] dark:bg-neutral-800 hover:bg-[#C2410C] hover:text-white text-[11px] font-medium text-neutral-700 dark:text-neutral-300 border border-orange-100 dark:border-neutral-700 transition-all duration-150 cursor-pointer shadow-2xs hover:-translate-y-0.5 inline-block"
               >

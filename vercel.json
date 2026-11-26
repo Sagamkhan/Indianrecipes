@@ -188,6 +188,24 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/cookie-policy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/fssai-policy", "destination": "/editorial-policy", "permanent": true },
+    { "source": "/return-refund-policy", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/dmca", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/sitemap", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/categories", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/categories", "destination": "/hi/recipes", "permanent": true },
+    { "source": "/category/gujarati-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/category/maharashtrian-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/category/bengali-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/category/jain-satvik-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/festival/karwa-chauth-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/festival/sunday-feast-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/festival/monsoon-chai-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/festival/kids-tiffin-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/favicon.ico",
@@ -366,7 +384,47 @@
       "destination": "/hi/index.html"
     },
     {
-      "source": "/((?!api/|zaayka-control-786|.*\\.(?:xml|txt|json|ico|png|jpg|jpeg|webp|svg|js|css|woff2?)$).*)",
+      "source": "/family-favorites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hi/family-favorites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/meal-plan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zaayka-control-786/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zaayka-control-786",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:path*",
       "destination": "/index.html"
     }
   ]

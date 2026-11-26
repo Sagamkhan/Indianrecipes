@@ -63,7 +63,7 @@ const {
   generateWebPageJsonLd
 } = await import('../src/utils/schemaGenerator.js');
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 
 // Helper to escape HTML special characters
 function escapeHtml(str) {
@@ -326,22 +326,22 @@ const enHomeSchemas = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://zaayka.in/#website',
+      '@id': 'https://www.zaayka.in/#website',
       'name': 'Zaayka',
       'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
-      'url': 'https://zaayka.in/',
+      'url': 'https://www.zaayka.in/',
       'potentialAction': {
         '@type': 'SearchAction',
-        'target': 'https://zaayka.in/?q={search_term_string}',
+        'target': 'https://www.zaayka.in/?q={search_term_string}',
         'query-input': 'required name=search_term_string'
       }
     },
     {
       '@type': 'Organization',
-      '@id': 'https://zaayka.in/#organization',
+      '@id': 'https://www.zaayka.in/#organization',
       'name': 'Zaayka',
-      'url': 'https://zaayka.in/',
-      'logo': 'https://zaayka.in/zaayka-logo.png',
+      'url': 'https://www.zaayka.in/',
+      'logo': 'https://www.zaayka.in/zaayka-logo.png',
       'sameAs': [
         'https://www.trustpilot.com/review/zaayka.in',
         'https://www.pinterest.com/zaaykain/',
@@ -437,8 +437,14 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     )
     .join('');
 
-  // Related recipes in same category
-  const related = INITIAL_RECIPES.filter((r) => r.slug !== recipe.slug).slice(0, 3);
+  // Related recipes in same category/cuisine (up to 4 matching)
+  const sameCategory = INITIAL_RECIPES.filter(
+    (r) => r.slug !== recipe.slug && (r.category_label === recipe.category_label || r.cuisine_region === recipe.cuisine_region)
+  );
+  const otherRecipes = INITIAL_RECIPES.filter(
+    (r) => r.slug !== recipe.slug && !sameCategory.some((sc) => sc.slug === r.slug)
+  );
+  const related = [...sameCategory, ...otherRecipes].slice(0, 4);
   const relatedHtml = related
     .map(
       (r) => `
@@ -639,7 +645,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
         ${isHi ? 'अन्य स्वादिष्ट रेसिपीज़' : 'You Might Also Like'}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         ${relatedHtml}
       </div>
     </section>
@@ -650,14 +656,16 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   <h2 class="sr-only">Recipe Page Footer Navigation</h2>
   <p>© 2026 Zaayka (zaayka.in). Authentic Indian Recipes &amp; Live Cooking Guide.</p>
   <div class="flex flex-wrap justify-center gap-4 mt-2">
-    <a href="/about-us" class="hover:underline">About</a>
-    <a href="/editorial-policy" class="hover:underline">Editorial Policy</a>
-    <a href="/recipes" class="hover:underline">All Recipes</a>
-    <a href="/fridge" class="hover:underline">Fridge Finder</a>
-    <a href="/contact-us" class="hover:underline">Contact</a>
-    <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
-    <a href="/terms-and-conditions" class="hover:underline">Terms</a>
-    <a href="/disclaimer" class="hover:underline">Disclaimer</a>
+    <a href="${isHi ? '/hi/about' : '/about'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About'}</a>
+    <a href="${isHi ? '/hi/editorial-policy' : '/editorial-policy'}" class="hover:underline">${isHi ? 'संपादकीय नीति' : 'Editorial Policy'}</a>
+    <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:underline">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
+    <a href="${isHi ? '/hi/fridge' : '/fridge'}" class="hover:underline">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
+    <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:underline">${isHi ? 'त्योहार' : 'Festivals'}</a>
+    <a href="${isHi ? '/hi/contact' : '/contact'}" class="hover:underline">${isHi ? 'संपर्क करें' : 'Contact'}</a>
+    <a href="${isHi ? '/hi/privacy-policy' : '/privacy-policy'}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy Policy'}</a>
+    <a href="${isHi ? '/hi/terms' : '/terms'}" class="hover:underline">${isHi ? 'नियम एवं शर्तें' : 'Terms'}</a>
+    <a href="${isHi ? '/hi/disclaimer' : '/disclaimer'}" class="hover:underline">${isHi ? 'अस्वीकरण' : 'Disclaimer'}</a>
+    <a href="/sitemap.xml" class="hover:underline">${isHi ? 'साइटमैप' : 'Sitemap'}</a>
   </div>
 </footer>`;
 }
@@ -1203,22 +1211,22 @@ const hiHomeSchemas = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://zaayka.in/hi/#website',
+      '@id': 'https://www.zaayka.in/hi/#website',
       'name': 'Zaayka (ज़ायका)',
       'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका रेसिपीज़'],
-      'url': 'https://zaayka.in/hi',
+      'url': 'https://www.zaayka.in/hi',
       'potentialAction': {
         '@type': 'SearchAction',
-        'target': 'https://zaayka.in/hi/?q={search_term_string}',
+        'target': 'https://www.zaayka.in/hi/?q={search_term_string}',
         'query-input': 'required name=search_term_string'
       }
     },
     {
       '@type': 'Organization',
-      '@id': 'https://zaayka.in/#organization',
+      '@id': 'https://www.zaayka.in/#organization',
       'name': 'Zaayka',
-      'url': 'https://zaayka.in/',
-      'logo': 'https://zaayka.in/zaayka-logo.png',
+      'url': 'https://www.zaayka.in/',
+      'logo': 'https://www.zaayka.in/zaayka-logo.png',
       'sameAs': [
         'https://www.trustpilot.com/review/zaayka.in',
         'https://www.pinterest.com/zaaykain/',
@@ -1671,8 +1679,8 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   const catTitle = cleanKeyword.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
   const breadcrumbs = isHi
-    ? `<a href="/hi">होम</a> › <a href="/hi/categories">श्रेणियाँ</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`
-    : `<a href="/">Home</a> › <a href="/categories">Categories</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`;
+    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`
+    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`;
 
   const h1 = isHi
     ? `${catTitle} रेसिपीज़ — प्रामाणिक भारतीय स्वाद एवं विधि`

@@ -96,7 +96,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
       description: isHi 
         ? `ज़ायका (zaayka.in) के लिए ${getPageTitle(type)}। भारतीय नियमों व पारदर्शिता के अनुरूप प्रामाणिक पाक नीति।`
         : `${getPageTitle(type)} for Zaayka (zaayka.in). Authentic culinary standards and domestic kitchen verification.`,
-      url: `https://zaayka.in${getCanonicalPath(type)}`,
+      url: `https://www.zaayka.in${getCanonicalPath(type)}`,
       lang
     });
   };
@@ -1148,11 +1148,11 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     🍛 {isHi ? 'लोकप्रिय श्रेणियां' : 'Popular Categories'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Royal Pulao'}</a></li>
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
-                    <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">🪔 {isHi ? 'त्योहारों की पारंपरिक मिठाइयाँ' : 'Festive Mithai & Sweets'}</a></li>
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">⏱️ {isHi ? 'झटपट 20-मिनट भोजन' : 'Quick 20-Minute Meals'}</a></li>
+                    <li><a href={isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Royal Pulao'}</a></li>
+                    <li><a href={isHi ? '/hi/category/paneer-curries-recipes' : '/category/paneer-curries-recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
+                    <li><a href={isHi ? '/hi/category/mithai-sweets-recipes' : '/category/mithai-sweets-recipes'} className="hover:text-[#C2410C] block">🪔 {isHi ? 'त्योहारों की पारंपरिक मिठाइयाँ' : 'Festive Mithai & Sweets'}</a></li>
+                    <li><a href={isHi ? '/hi/category/street-food-snacks-recipes' : '/category/street-food-snacks-recipes'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>
+                    <li><a href={isHi ? '/hi/category/south-indian-recipes' : '/category/south-indian-recipes'} className="hover:text-[#C2410C] block">🥥 {isHi ? 'दक्षिण भारतीय व्यंजन' : 'South Indian Classics'}</a></li>
                   </ul>
                 </div>
 
@@ -1168,7 +1168,6 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (AdSense & IT Act)'}</a></li>
                     <li><a href={isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions'} className="hover:text-[#C2410C] block">{isHi ? 'नियम एवं शर्तें (Terms & Conditions)' : 'Terms & Conditions'}</a></li>
                     <li><a href={isHi ? '/hi/disclaimer' : '/disclaimer'} className="hover:text-[#C2410C] block">{isHi ? 'अस्वीकरण एवं पोषण दिशानिर्देश' : 'Recipe & Health Disclaimer'}</a></li>
-                    <li><a href={isHi ? '/hi/fssai-policy' : '/fssai-policy'} className="hover:text-[#C2410C] block">{isHi ? 'खाद्य सुरक्षा एवं एफएसएसएआई नीति' : 'FSSAI & Food Safety Policy'}</a></li>
                   </ul>
                 </div>
               </div>

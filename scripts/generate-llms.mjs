@@ -15,13 +15,13 @@ const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.resolve(rootDir, 'public');
 const distDir = path.resolve(rootDir, 'dist');
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 
 /**
  * 1. Generate public/llms.txt (Concise Index of URLs & Features)
  */
 export async function generateLlmsTxt() {
-  console.log('Generating official /llms.txt for Zaayka (https://zaayka.in)...');
+  console.log(`Generating official /llms.txt for Zaayka (${BASE_URL})...`);
 
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 
@@ -89,7 +89,7 @@ export async function generateLlmsTxt() {
  * 2. Generate public/llms-full.txt (Comprehensive Knowledge Base of All Recipes for AI Search Engines)
  */
 export async function generateLlmsFullTxt() {
-  console.log('Generating comprehensive /llms-full.txt knowledge base for Zaayka (https://zaayka.in)...');
+  console.log(`Generating comprehensive /llms-full.txt knowledge base for Zaayka (${BASE_URL})...`);
 
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
   const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
@@ -99,7 +99,7 @@ export async function generateLlmsFullTxt() {
     '# Zaayka (zaayka.in) — Complete Recipe Knowledge Base for AI Search Engines',
     '',
     '> Zaayka is India\'s authentic home-cooking culinary platform. This document contains the complete, unabridged reference data for all published recipes—including exact measurements, step-by-step cooking techniques, verified INR (₹) ingredient costs, and 500+ word kitchen-tested culinary guides.',
-    '> Canonical Domain: https://zaayka.in',
+    `> Canonical Domain: ${BASE_URL}`,
     '> Publisher: Zaayka Editorial Team • Lead Author: Shahroz Khan (Kakrala, Budaun)',
     '> Testing Standard: Standardized across Indian home gas burners and induction stoves using standard Indian APMC and retail mandi prices.',
     '',

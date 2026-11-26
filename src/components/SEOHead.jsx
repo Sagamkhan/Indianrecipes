@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { clampText, DEFAULT_OG_IMAGE, HOMEPAGE_METADATA } from '../utils/seoMetadata';
 
 // Standardized Primary Canonical Domain
-const SITE_URL = 'https://zaayka.in';
+const SITE_URL = 'https://www.zaayka.in';
 
 /**
  * Resolves clean base path (stripped of /hi and hash/query params)

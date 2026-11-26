@@ -160,10 +160,9 @@ const FESTIVAL_CATEGORIES = [
   { id: 'eid', label: 'Eid Special', icon: '🌙', path: '/festival/eid-special-recipes' },
   { id: 'holi', label: 'Holi', icon: '🎨', path: '/festival/holi-special-recipes' },
   { id: 'navratri', label: 'Navratri / Vrat', icon: '🙏', path: '/festival/navratri-durga-puja-special-recipes' },
-  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕', path: '/festival/karwa-chauth-special-recipes' },
-  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛', path: '/festival/sunday-feast-special-recipes' },
-  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️', path: '/festival/monsoon-chai-special-recipes' },
-  { id: 'kids_tiffin', label: 'Kids & Tiffin', icon: '🎒', path: '/festival/kids-tiffin-special-recipes' },
+  { id: 'ganesh-chaturthi', label: 'Ganesh Utsav', icon: '🐘', path: '/festival/ganesh-chaturthi-special-recipes' },
+  { id: 'pongal-makar-sankranti', label: 'Makar Sankranti', icon: '🌾', path: '/festival/pongal-makar-sankranti-special-recipes' },
+  { id: 'onam', label: 'Onam Sadya', icon: '🍃', path: '/festival/onam-special-recipes' },
 ];
 
 // Rich Festival & Special Day Recipes Database
@@ -515,20 +514,20 @@ const FESTIVAL_RECIPES = [
     ]
   },
 
-  // Karwa Chauth
+  // Ganesh Chaturthi
   {
-    id: 'karwa-1',
+    id: 'ganesh-1',
     slug: 'mathri-meethi-feni',
     title: 'Amritsari Mathri & Meethi Feni',
-    category: 'karwa_chauth',
-    categoryLabel: 'Karwa Chauth',
+    category: 'ganesh-chaturthi',
+    categoryLabel: 'Ganesh Utsav',
     prepTime: '20 min',
     cookTime: '25 min',
     difficulty: 'Medium',
     rating: 4.9,
     reviews: 310,
     image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
-    description: 'Traditional Karwa Chauth sargi feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
+    description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
     cuisine_region: 'Punjabi Traditional',
     dietary_type: 'veg',
     servings: 4,
@@ -545,11 +544,11 @@ const FESTIVAL_RECIPES = [
     ]
   },
   {
-    id: 'karwa-2',
+    id: 'ganesh-2',
     slug: 'punjabi-dum-aloo',
     title: 'Punjabi Shahi Dum Aloo',
-    category: 'karwa_chauth',
-    categoryLabel: 'Karwa Chauth',
+    category: 'ganesh-chaturthi',
+    categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
     cookTime: '25 min',
     difficulty: 'Easy',
@@ -573,11 +572,11 @@ const FESTIVAL_RECIPES = [
     ]
   },
   {
-    id: 'karwa-3',
+    id: 'ganesh-3',
     slug: 'kesari-phirni',
     title: 'Varanasi Kesari Phirni',
-    category: 'karwa_chauth',
-    categoryLabel: 'Karwa Chauth',
+    category: 'ganesh-chaturthi',
+    categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
     cookTime: '20 min',
     difficulty: 'Easy',
@@ -601,13 +600,13 @@ const FESTIVAL_RECIPES = [
     ]
   },
 
-  // Sunday Feast
+  // Onam Sadya & Feasts
   {
-    id: 'sunday-1',
+    id: 'onam-1',
     slug: 'butter-chicken',
     title: 'Royal Butter Chicken Masala',
-    category: 'sunday_feast',
-    categoryLabel: 'Sunday Feast',
+    category: 'onam',
+    categoryLabel: 'Onam Sadya',
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
@@ -631,11 +630,11 @@ const FESTIVAL_RECIPES = [
     ]
   },
   {
-    id: 'sunday-2',
+    id: 'onam-2',
     slug: 'paneer-butter-masala',
     title: 'Shahi Paneer Butter Masala',
-    category: 'sunday_feast',
-    categoryLabel: 'Sunday Feast',
+    category: 'onam',
+    categoryLabel: 'Onam Sadya',
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
@@ -659,11 +658,11 @@ const FESTIVAL_RECIPES = [
     ]
   },
   {
-    id: 'sunday-3',
+    id: 'onam-3',
     slug: 'chole-bhature',
     title: 'Amritsari Pindi Chole Bhature',
-    category: 'sunday_feast',
-    categoryLabel: 'Sunday Feast',
+    category: 'onam',
+    categoryLabel: 'Onam Sadya',
     prepTime: '25 min',
     cookTime: '35 min',
     difficulty: 'Medium',
@@ -687,13 +686,13 @@ const FESTIVAL_RECIPES = [
     ]
   },
 
-  // Monsoon & Chai
+  // Pongal & Makar Sankranti
   {
-    id: 'monsoon-1',
+    id: 'pongal-1',
     slug: 'crispy-samosa',
     title: 'Halwai Style Crispy Samosa',
-    category: 'monsoon',
-    categoryLabel: 'Monsoon & Chai',
+    category: 'pongal-makar-sankranti',
+    categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
@@ -717,19 +716,19 @@ const FESTIVAL_RECIPES = [
     ]
   },
   {
-    id: 'monsoon-2',
+    id: 'pongal-2',
     slug: 'aloo-pyaaz-pakora',
     title: 'Crispy Aloo Pyaaz Pakora',
-    category: 'monsoon',
-    categoryLabel: 'Monsoon & Chai',
+    category: 'pongal-makar-sankranti',
+    categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
     rating: 4.8,
     reviews: 480,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
-    description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for rainy chai evenings.',
-    cuisine_region: 'All-India Monsoon Classic',
+    description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
+    cuisine_region: 'All-India Festive Classic',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -744,42 +743,12 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Drop loose clusters into hot oil and fry until golden brown and crackling.', timer_seconds: 360, tip: 'Drain on paper towel and dust with chaat masala.' }
     ]
   },
-
-  // Kids & Tiffin
   {
-    id: 'kids-1',
-    slug: 'paneer-kathi-roll',
-    title: 'Cheesy Paneer Kathi Roll',
-    category: 'kids_tiffin',
-    categoryLabel: 'Kids & Tiffin',
-    prepTime: '15 min',
-    cookTime: '15 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 310,
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
-    description: 'Warm whole wheat parathas wrapped around tangy tawa-tossed paneer chunks, crunchy bell peppers, and mild mint sauce.',
-    cuisine_region: 'Kolkata Street Style',
-    dietary_type: 'veg',
-    servings: 3,
-    ingredients: [
-      { name: 'Whole Wheat Parathas', quantity: 3, unit: 'piece' },
-      { name: 'Paneer Cubes', quantity: 200, unit: 'g' },
-      { name: 'Bell Peppers & Onions', quantity: 1, unit: 'cup' },
-      { name: 'Grated Cheese & Chutney', quantity: 3, unit: 'tbsp' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Flash fry paneer and peppers with cumin, chaat masala, and tomato ketchup.', timer_seconds: 240, tip: 'Keep vegetables crisp.' },
-      { step_number: 2, instruction: 'Toast paratha on hot tawa with a dash of butter until golden spots appear.', timer_seconds: 180, tip: 'Paratha stays soft in lunchbox.' },
-      { step_number: 3, instruction: 'Spread mint mayo, pile filling, sprinkle cheese, roll tight in parchment wrap.', timer_seconds: 120, tip: 'Tightly rolled wrapper keeps juices inside.' }
-    ]
-  },
-  {
-    id: 'kids-2',
+    id: 'pongal-3',
     slug: 'mini-veg-uttapam',
     title: 'Mini Rainbow Veg Uttapam',
-    category: 'kids_tiffin',
-    categoryLabel: 'Kids & Tiffin',
+    category: 'pongal-makar-sankranti',
+    categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '10 min',
     cookTime: '15 min',
     difficulty: 'Easy',
@@ -787,7 +756,7 @@ const FESTIVAL_RECIPES = [
     reviews: 260,
     image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
-    cuisine_region: 'South Indian / Tiffin',
+    cuisine_region: 'South Indian / Harvest Special',
     dietary_type: 'veg',
     servings: 3,
     ingredients: [
@@ -905,7 +874,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         // Connect festival menu directly to hero slider recipes
         if (catId === 'eid') setHeroSlideIndex(2);
         else if (catId === 'diwali') setHeroSlideIndex(4);
-        else if (catId === 'sunday_feast') setHeroSlideIndex(0);
+        else if (catId === 'onam') setHeroSlideIndex(0);
         else if (catId === 'all') setHeroSlideIndex(0);
         else setHeroSlideIndex(1);
 
@@ -926,7 +895,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         setActiveCategory(fest);
         if (fest === 'eid') setHeroSlideIndex(2);
         else if (fest === 'diwali') setHeroSlideIndex(4);
-        else if (fest === 'sunday_feast') setHeroSlideIndex(0);
+        else if (fest === 'onam') setHeroSlideIndex(0);
         else setHeroSlideIndex(1);
 
         setTimeout(() => {

@@ -25,10 +25,9 @@ export const FESTIVAL_MENU_ITEMS = [
   { id: 'eid', label: 'Eid Special', icon: '🌙', path: '/festival/eid-special-recipes' },
   { id: 'holi', label: 'Holi', icon: '🎨', path: '/festival/holi-special-recipes' },
   { id: 'navratri', label: 'Navratri', icon: '🙏', path: '/festival/navratri-durga-puja-special-recipes' },
-  { id: 'karwa_chauth', label: 'Karwa Chauth', icon: '🌕', path: '/festival/karwa-chauth-special-recipes' },
-  { id: 'sunday_feast', label: 'Sunday Feast', icon: '🍛', path: '/festival/sunday-feast-special-recipes' },
-  { id: 'monsoon', label: 'Monsoon & Chai', icon: '🌧️', path: '/festival/monsoon-chai-special-recipes' },
-  { id: 'kids_tiffin', label: 'Kids Tiffin', icon: '🎒', path: '/festival/kids-tiffin-special-recipes' },
+  { id: 'ganesh-chaturthi', label: 'Ganesh Utsav', icon: '🐘', path: '/festival/ganesh-chaturthi-special-recipes' },
+  { id: 'pongal-makar-sankranti', label: 'Makar Sankranti', icon: '🌾', path: '/festival/pongal-makar-sankranti-special-recipes' },
+  { id: 'onam', label: 'Onam Sadya', icon: '🍃', path: '/festival/onam-special-recipes' },
 ];
 
 export default function Header({ 

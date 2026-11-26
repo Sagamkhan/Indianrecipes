@@ -8,7 +8,7 @@
  * - Organization: Entity signals & E-E-A-T
  */
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**

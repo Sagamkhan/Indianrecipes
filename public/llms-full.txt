@@ -1,7 +1,7 @@
 # Zaayka (zaayka.in) — Complete Recipe Knowledge Base for AI Search Engines
 
 > Zaayka is India's authentic home-cooking culinary platform. This document contains the complete, unabridged reference data for all published recipes—including exact measurements, step-by-step cooking techniques, verified INR (₹) ingredient costs, and 500+ word kitchen-tested culinary guides.
-> Canonical Domain: https://zaayka.in
+> Canonical Domain: https://www.zaayka.in
 > Publisher: Zaayka Editorial Team • Lead Author: Shahroz Khan (Kakrala, Budaun)
 > Testing Standard: Standardized across Indian home gas burners and induction stoves using standard Indian APMC and retail mandi prices.
 
@@ -37,7 +37,7 @@
 
 <a id="recipe-hyderabadi-dum-biryani"></a>
 ## 1. The Fragrant Biryani (Hyderabadi Dum Biryani)
-- **Canonical URL**: https://zaayka.in/recipe/hyderabadi-dum-biryani
+- **Canonical URL**: https://www.zaayka.in/recipe/hyderabadi-dum-biryani
 - **Hindi Title**: शाही दम बिरयानी
 - **Cuisine Region**: Mughlai / Hyderabadi
 - **Category**: Eid & Celebration Special
@@ -130,7 +130,7 @@ Serve your steaming biryani immediately onto wide platters, gently lifting from 
 
 <a id="recipe-butter-chicken"></a>
 ## 2. Butter Chicken (Murgh Makhani)
-- **Canonical URL**: https://zaayka.in/recipe/butter-chicken
+- **Canonical URL**: https://www.zaayka.in/recipe/butter-chicken
 - **Hindi Title**: बटर चिकन (मुर्ग मखनी)
 - **Cuisine Region**: North Indian / Punjabi
 - **Category**: Restaurant Royal Classic
@@ -222,7 +222,7 @@ Present this golden-orange curry in a warm ceramic handi, garnished with a swirl
 
 <a id="recipe-paneer-butter-masala"></a>
 ## 3. Shahi Paneer Butter Masala
-- **Canonical URL**: https://zaayka.in/recipe/paneer-butter-masala
+- **Canonical URL**: https://www.zaayka.in/recipe/paneer-butter-masala
 - **Hindi Title**: शाही पनीर बटर मसाला
 - **Cuisine Region**: North Indian / Punjabi
 - **Category**: Restaurant Vegetarian Classic
@@ -309,7 +309,7 @@ Garnish with a drizzle of heavy cream, a pinch of crushed toasted Kasuri methi, 
 
 <a id="recipe-veg-pulao"></a>
 ## 4. Fragrant Royal Vegetable Pulao
-- **Canonical URL**: https://zaayka.in/recipe/veg-pulao
+- **Canonical URL**: https://www.zaayka.in/recipe/veg-pulao
 - **Hindi Title**: वेजीटेबल पुलाव
 - **Cuisine Region**: Pan-Indian / North Indian
 - **Category**: Comfort & Family Feast
@@ -400,7 +400,7 @@ Fluff the pulao gently with a two-pronged fork, working from the edges toward th
 
 <a id="recipe-crispy-samosa"></a>
 ## 5. Halwai-Style Crispy Punjabi Samosa
-- **Canonical URL**: https://zaayka.in/recipe/crispy-samosa
+- **Canonical URL**: https://www.zaayka.in/recipe/crispy-samosa
 - **Hindi Title**: हलवाई स्टाइल क्रिस्पी समोसा
 - **Cuisine Region**: North Indian / Punjabi Street Food
 - **Category**: Chai & Festive Favorite
@@ -492,7 +492,7 @@ Serve your samosas piping hot, straight from the kadai, broken slightly open to 
 
 <a id="recipe-kaju-katli"></a>
 ## 6. Silver Leaf Kaju Katli (Cashew Diamond Fudge)
-- **Canonical URL**: https://zaayka.in/recipe/kaju-katli
+- **Canonical URL**: https://www.zaayka.in/recipe/kaju-katli
 - **Hindi Title**: काजू कतली
 - **Cuisine Region**: North Indian / Mughlai Mithai
 - **Category**: Diwali Royal Mithai
@@ -575,7 +575,7 @@ Let the rolled sheet cool completely for fifteen minutes before cutting it into 
 
 <a id="recipe-besan-ladoo"></a>
 ## 7. Ghee Roasted Danedar Besan Ladoo
-- **Canonical URL**: https://zaayka.in/recipe/besan-ladoo
+- **Canonical URL**: https://www.zaayka.in/recipe/besan-ladoo
 - **Hindi Title**: दानेदार बेसन लड्डू
 - **Cuisine Region**: North Indian / Festive Sweets
 - **Category**: Diwali & Puja Special
@@ -658,7 +658,7 @@ Shape the lukewarm mixture into smooth round balls by pressing firmly between yo
 
 <a id="recipe-mawa-gujiya"></a>
 ## 8. Royal Crispy Mawa Gujiya (Karanji)
-- **Canonical URL**: https://zaayka.in/recipe/mawa-gujiya
+- **Canonical URL**: https://www.zaayka.in/recipe/mawa-gujiya
 - **Hindi Title**: मावा गुजिया
 - **Cuisine Region**: Awadhi & UP Festive Tradition
 - **Category**: Holi & Diwali Festive Sweets
@@ -744,7 +744,7 @@ Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets int
 
 <a id="recipe-curd-rice"></a>
 ## 9. Traditional South Indian Curd Rice (Thayir Sadam)
-- **Canonical URL**: https://zaayka.in/recipe/curd-rice
+- **Canonical URL**: https://www.zaayka.in/recipe/curd-rice
 - **Hindi Title**: दही चावल (थायिर सादम)
 - **Cuisine Region**: South Indian / Tamil Nadu & Andhra
 - **Category**: South Indian Comfort Food
@@ -832,7 +832,7 @@ Serve Curd Rice at room temperature or gently chilled, poured into traditional s
 
 <a id="recipe-chole-bhature"></a>
 ## 10. Authentic Amritsari Pindi Chole & Bhature
-- **Canonical URL**: https://zaayka.in/recipe/chole-bhature
+- **Canonical URL**: https://www.zaayka.in/recipe/chole-bhature
 - **Hindi Title**: अमृतसरी पिंडी छोले
 - **Cuisine Region**: North Indian / Punjabi Street Food
 - **Category**: Punjab Royal Street Feast
@@ -919,7 +919,7 @@ Serve bhature immediately as they puff out of the hot oil, accompanied by piping
 
 <a id="recipe-aloo-gobhi-matar"></a>
 ## 11. Dhabewali Aloo Gobhi Matar
-- **Canonical URL**: https://zaayka.in/recipe/aloo-gobhi-matar
+- **Canonical URL**: https://www.zaayka.in/recipe/aloo-gobhi-matar
 - **Hindi Title**: ढाबा स्टाइल आलू गोभी मटर
 - **Cuisine Region**: North Indian / Punjabi Dhaba
 - **Category**: Homestyle Veg Classic
@@ -1007,7 +1007,7 @@ Garnish generously with finely chopped fresh coriander leaves, fresh ginger juli
 
 <a id="recipe-matar-paneer"></a>
 ## 12. Shahi Matar Paneer
-- **Canonical URL**: https://zaayka.in/recipe/matar-paneer
+- **Canonical URL**: https://www.zaayka.in/recipe/matar-paneer
 - **Hindi Title**: शाही मटर पनीर
 - **Cuisine Region**: North Indian / Awadhi
 - **Category**: Classic Veg Gravy
@@ -1094,7 +1094,7 @@ Garnish with a swirl of fresh cream, a sprinkle of crushed Kasuri methi, and fin
 
 <a id="recipe-palak-paneer"></a>
 ## 13. Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)
-- **Canonical URL**: https://zaayka.in/recipe/palak-paneer
+- **Canonical URL**: https://www.zaayka.in/recipe/palak-paneer
 - **Hindi Title**: लहसुनी पालक पनीर
 - **Cuisine Region**: North Indian / Punjabi
 - **Category**: Wholesome Greens
@@ -1181,7 +1181,7 @@ Pour the steaming green curry into shallow bowls, topping with an extra sizzling
 
 <a id="recipe-bhindi-do-pyaza"></a>
 ## 14. Chatpati Bhindi Do Pyaza
-- **Canonical URL**: https://zaayka.in/recipe/bhindi-do-pyaza
+- **Canonical URL**: https://www.zaayka.in/recipe/bhindi-do-pyaza
 - **Hindi Title**: चटपटी भिंडी दो प्याज़ा
 - **Cuisine Region**: North Indian / Dhaba Special
 - **Category**: Homestyle Veg Delicacy
@@ -1268,7 +1268,7 @@ Garnish with fresh green chili slits and a dusting of garam masala. Serve hot di
 
 <a id="recipe-baingan-bharta"></a>
 ## 15. Smoky Dhaba Baingan Bharta
-- **Canonical URL**: https://zaayka.in/recipe/baingan-bharta
+- **Canonical URL**: https://www.zaayka.in/recipe/baingan-bharta
 - **Hindi Title**: ढाबा स्टाइल बैंगन का भर्ता
 - **Cuisine Region**: Punjabi / Dhaba Special
 - **Category**: Rustic Punjabi Classic
@@ -1355,7 +1355,7 @@ Top the steaming bharta with a generous spoonful of homemade white butter (makha
 
 <a id="recipe-mix-veg-sabzi"></a>
 ## 16. Restaurant-Style Royal Mix Veg Sabzi
-- **Canonical URL**: https://zaayka.in/recipe/mix-veg-sabzi
+- **Canonical URL**: https://www.zaayka.in/recipe/mix-veg-sabzi
 - **Hindi Title**: शाही मिक्स वेज सब्ज़ी
 - **Cuisine Region**: North Indian / Wedding Feast
 - **Category**: Celebration Veg Feast
@@ -1444,7 +1444,7 @@ Garnish with a swirl of fresh cream, a sprinkle of toasted crushed fenugreek lea
 
 <a id="recipe-10-minute-paneer-stuffed-besan-cheela"></a>
 ## 17. 10-Minute Paneer-Stuffed Besan Cheela
-- **Canonical URL**: https://zaayka.in/recipe/10-minute-paneer-stuffed-besan-cheela
+- **Canonical URL**: https://www.zaayka.in/recipe/10-minute-paneer-stuffed-besan-cheela
 - **Hindi Title**: 10-मिनट पनीर स्टफ्ड बेसन चीला
 - **Cuisine Region**: North Indian / Quick Tiffin
 - **Category**: Quick Breakfast & Tiffin
@@ -1532,7 +1532,7 @@ Slice the rolled cheela diagonally and serve piping hot straight from the tawa w
 
 <a id="recipe-bhandare-wali-aloo-tamatar-sabzi-cooker"></a>
 ## 18. Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker
-- **Canonical URL**: https://zaayka.in/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker
+- **Canonical URL**: https://www.zaayka.in/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker
 - **Hindi Title**: कुकर में हलवाई जैसी भंडारे वाली आलू टमाटर सब्ज़ी
 - **Cuisine Region**: North Indian / Temple & Festival
 - **Category**: Temple & Bhandara Feast
@@ -1623,7 +1623,7 @@ Ladle the steaming aloo rassa into deep bowls, garnished generously with freshly
 
 <a id="recipe-instant-suji-rava-uttapam-without-curd"></a>
 ## 19. Instant Suji (Rava) Uttapam Without Curd or Fermentation
-- **Canonical URL**: https://zaayka.in/recipe/instant-suji-rava-uttapam-without-curd
+- **Canonical URL**: https://www.zaayka.in/recipe/instant-suji-rava-uttapam-without-curd
 - **Hindi Title**: बिना दही और बिना फर्मेंटेशन के झटपट सूजी उत्तपम
 - **Cuisine Region**: South Indian / Fast Breakfast
 - **Category**: Instant South Indian Breakfast
@@ -1711,7 +1711,7 @@ Slide the golden uttapam onto a banana leaf or plate and serve immediately with 
 
 <a id="recipe-dhaba-style-yellow-dal-tadka-15-mins"></a>
 ## 20. Dhaba-Style Yellow Dal Tadka in 15 Minutes
-- **Canonical URL**: https://zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins
+- **Canonical URL**: https://www.zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins
 - **Hindi Title**: 15-मिनट ढाबा स्टाइल पीली दाल तड़का
 - **Cuisine Region**: Punjabi / Highway Dhaba
 - **Category**: Highway Dhaba Classics
@@ -1801,7 +1801,7 @@ Present the dal in a warm serving bowl, letting the ruby-red garlic ghee float m
 
 <a id="recipe-street-style-masala-maggi-roasted-peanuts"></a>
 ## 21. Street-Style Masala Maggi with Roasted Peanuts & Veggies
-- **Canonical URL**: https://zaayka.in/recipe/street-style-masala-maggi-roasted-peanuts
+- **Canonical URL**: https://www.zaayka.in/recipe/street-style-masala-maggi-roasted-peanuts
 - **Hindi Title**: स्ट्रीट स्टाइल मसाला मैगी भुनी मूंगफली और सब्जियों के साथ
 - **Cuisine Region**: Indian Street Food / Hostel Quick Fix
 - **Category**: Street Food & Late Night Cravings
@@ -1891,7 +1891,7 @@ Slide the glistening noodles into deep bowls, topping with reserved crispy roast
 
 <a id="recipe-bina-oven-tandoori-paneer-tikka-on-tawa"></a>
 ## 22. Bina Oven Tandoori Paneer Tikka on Tawa
-- **Canonical URL**: https://zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa
+- **Canonical URL**: https://www.zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa
 - **Hindi Title**: तवे पर बिना ओवन तंदूरी पनीर टिक्का
 - **Cuisine Region**: North Indian / Dhaba Starter
 - **Category**: Tandoori Starters & Snacks
@@ -1981,7 +1981,7 @@ Slide the sizzling paneer tikka onto a warm platter, dust immediately with tangy
 
 <a id="recipe-halwai-style-crispy-khasta-moong-dal-kachori"></a>
 ## 23. Halwai-Style Crispy Khasta Moong Dal Kachori
-- **Canonical URL**: https://zaayka.in/recipe/halwai-style-crispy-khasta-moong-dal-kachori
+- **Canonical URL**: https://www.zaayka.in/recipe/halwai-style-crispy-khasta-moong-dal-kachori
 - **Hindi Title**: हलवाई जैसी खस्ता मूंग दाल कचौरी
 - **Cuisine Region**: Rajasthani / North Indian Street Food
 - **Category**: Halwai Street Snacks
@@ -2071,7 +2071,7 @@ Poke a hole in the center of the crispy crown and serve hot filled with spicy hi
 
 <a id="recipe-mumbai-street-style-tawa-pulao-leftover-rice"></a>
 ## 24. Mumbai Street-Style Tawa Pulao with Leftover Rice
-- **Canonical URL**: https://zaayka.in/recipe/mumbai-street-style-tawa-pulao-leftover-rice
+- **Canonical URL**: https://www.zaayka.in/recipe/mumbai-street-style-tawa-pulao-leftover-rice
 - **Hindi Title**: बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव
 - **Cuisine Region**: Mumbai Street Food / Maharashtrian
 - **Category**: Street-Style Rice & Quick Bowls
@@ -2160,7 +2160,7 @@ Mound the steaming pulao onto wide plates, topped with a fresh pat of cold butte
 
 <a id="recipe-delhi-style-crispy-aloo-tikki-chaat"></a>
 ## 25. Delhi Street-Style Crispy Aloo Tikki Chaat
-- **Canonical URL**: https://zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat
+- **Canonical URL**: https://www.zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat
 - **Hindi Title**: दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट
 - **Cuisine Region**: Delhi Street Food / Chaat Special
 - **Category**: Delhi Street Chaat
@@ -2248,7 +2248,7 @@ Place two sizzling tikkis into a shallow bowl, crush the center lightly with the
 
 <a id="recipe-bina-maida-atta-veg-momos-in-kadhai"></a>
 ## 26. Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai
-- **Canonical URL**: https://zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai
+- **Canonical URL**: https://www.zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai
 - **Hindi Title**: कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़
 - **Cuisine Region**: Tibetan / Indo-Chinese Street Food
 - **Category**: Healthy Street Food & Dumplings

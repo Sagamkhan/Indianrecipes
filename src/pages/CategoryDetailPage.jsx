@@ -31,7 +31,7 @@ export default function CategoryDetailPage({
         ogType="website"
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Categories', item: '/categories' },
+          { name: 'Recipes', item: '/recipes' },
           { name: `${catName} Recipes`, item: `/category/${catSlug}-recipes` }
         ]}
       />

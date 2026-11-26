@@ -167,10 +167,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
     return generateFaqPageJsonLd(faqs);
   }, [faqs]);
 
-  // Find 3-4 related recipes for smart internal linking
-  const relatedRecipes = (recipes || [])
-    .filter(r => (r.slug || r.id) !== (recipe.slug || recipe.id))
-    .slice(0, 4);
+  // Find 4 related recipes for smart internal linking (prioritizing category and cuisine)
+  const relatedRecipes = useMemo(() => {
+    const all = recipes || [];
+    const currentKey = recipe.slug || recipe.id;
+    const sameCategory = all.filter(
+      r => (r.slug || r.id) !== currentKey && 
+      (r.category_label === recipe.category_label || r.cuisine_region === recipe.cuisine_region)
+    );
+    const otherRecipes = all.filter(
+      r => (r.slug || r.id) !== currentKey && !sameCategory.some(sc => (sc.slug || sc.id) === (r.slug || r.id))
+    );
+    return [...sameCategory, ...otherRecipes].slice(0, 4);
+  }, [recipes, recipe]);
 
 
   // Handle Web Share API
@@ -1373,39 +1382,46 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-            {relatedRecipes.map((rel) => (
-              <div 
-                key={rel.id}
-                onClick={() => {
-                  if (onNavigate) onNavigate(`/recipe/${rel.slug || rel.id}`);
-                  else window.location.hash = `/recipe/${rel.slug || rel.id}`;
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-warm-hover cursor-pointer transition p-3.5 flex flex-col justify-between group"
-              >
-                <OptimizedImage
-                  src={rel.image_url}
-                  alt={`${rel.title} — Authentic Indian Recipe | Zaayka`}
-                  aspectRatio="aspect-[16/10]"
-                  className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
-                />
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
-                    {rel.cuisine_region}
-                  </span>
-                  <h3 className="text-xs font-bold text-[#1F2937] dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#F97316] transition">
-                    {rel.title}
-                  </h3>
-                  <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
-                    {rel.description}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
-                  <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} {t('mins', 'mins')}</span>
-                  <span className="text-[#F97316] font-bold">{t('cookNow', 'Cook Now →')}</span>
-                </div>
-              </div>
-            ))}
+            {relatedRecipes.map((rel) => {
+              const relPath = `/recipe/${rel.slug || rel.id}`;
+              const hrefPath = currentLang === 'hi' ? `/hi${relPath}` : relPath;
+              return (
+                <a 
+                  key={rel.id}
+                  href={hrefPath}
+                  onClick={(e) => {
+                    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                    e.preventDefault();
+                    if (onNavigate) onNavigate(hrefPath);
+                    else window.location.hash = hrefPath;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-warm-hover cursor-pointer transition p-3.5 flex flex-col justify-between group block text-left"
+                >
+                  <OptimizedImage
+                    src={rel.image_url}
+                    alt={`${rel.title} — Authentic Indian Recipe | Zaayka`}
+                    aspectRatio="aspect-[16/10]"
+                    className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
+                      {rel.cuisine_region}
+                    </span>
+                    <h3 className="text-xs font-bold text-[#1F2937] dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#F97316] transition">
+                      {rel.title}
+                    </h3>
+                    <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
+                      {rel.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
+                    <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} {t('mins', 'mins')}</span>
+                    <span className="text-[#F97316] font-bold">{t('cookNow', 'Cook Now →')}</span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
       )}
