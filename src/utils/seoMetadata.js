@@ -7,7 +7,7 @@
  * - Rich Open Graph (1200x630px) & Twitter summary_large_image cards
  */
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**

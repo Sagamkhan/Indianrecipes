@@ -106,7 +106,7 @@ export default function SEOHead({
         vp.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
       }
 
-      // 3. Robots Meta Tag (max-image-preview:large allows Google to display large food thumbnails)
+      // 3. Robots Meta Tag (Server-rendered on SSG; client only restricts private admin panels)
       const isNoIndex = noindex || 
         (typeof window !== 'undefined' && 
           (window.location.hash?.includes('zaayka-control-786') || 
@@ -116,48 +116,19 @@ export default function SEOHead({
       
       if (isNoIndex) {
         setMetaTag('name', 'robots', 'noindex, nofollow');
-      } else {
-        setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
       }
+      // NOTE: On public indexable pages, <meta name="robots">, <link rel="canonical">,
+      // and <link rel="alternate"> hreflang tags are rendered strictly on the server side (SSG)
+      // in the initial HTML response. Client-side JS intentionally does NOT modify or inject
+      // canonical or robots tags after hydration to eliminate "Canonical changed by JavaScript" warnings.
 
-      // 4. Strict Self-Referencing Canonical Tag
       const resolvedCanonical = resolveCanonicalUrl(canonical, currentLang);
-      let canonicalTag = document.querySelector('link[rel="canonical"]');
-      if (!isNoIndex) {
-        if (!canonicalTag) {
-          canonicalTag = document.createElement('link');
-          canonicalTag.setAttribute('rel', 'canonical');
-          document.head.appendChild(canonicalTag);
-        }
-        canonicalTag.setAttribute('href', resolvedCanonical);
-      } else if (canonicalTag && typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.hash.includes('admin'))) {
-        canonicalTag.remove();
-      }
-
-      // 5. Reciprocal Hreflang Link Annotations (en, hi, x-default)
-      const { enUrl, hiUrl, xDefaultUrl } = getAlternateUrls(canonical);
-      const setLinkTag = (rel, hreflang, href) => {
-        try {
-          let el = document.querySelector(`link[rel="${rel}"][hreflang="${hreflang}"]`);
-          if (!el) {
-            el = document.createElement('link');
-            el.setAttribute('rel', rel);
-            el.setAttribute('hreflang', hreflang);
-            document.head.appendChild(el);
-          }
-          el.setAttribute('href', href);
-        } catch (_) {}
-      };
-
-      setLinkTag('alternate', 'en', enUrl);
-      setLinkTag('alternate', 'hi', hiUrl);
-      setLinkTag('alternate', 'x-default', xDefaultUrl);
 
       // Safe image URL (Standardized to 1200x630 ratio asset)
       const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_OG_IMAGE;
       const resolvedImage = safeImage.startsWith('http') ? safeImage : `${SITE_URL}${safeImage.startsWith('/') ? '' : '/'}${safeImage}`;
 
-      // 5. Open Graph Meta Tags (WhatsApp, Facebook, LinkedIn, iMessage)
+      // 4. Open Graph Meta Tags (WhatsApp, Facebook, LinkedIn, iMessage)
       setMetaTag('property', 'og:title', formattedTitle);
       setMetaTag('property', 'og:description', formattedDescription);
       setMetaTag('property', 'og:image', resolvedImage);

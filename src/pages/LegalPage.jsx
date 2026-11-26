@@ -145,10 +145,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             ? `ज़ायका (zaayka.in) का आधिकारिक ${getPageTitle(normalizedPageType)} पृष्ठ। प्रामाणिक भारतीय रेसिपीज और पारदर्शिता।`
             : `${getPageTitle(normalizedPageType)} for Zaayka (zaayka.in). Home-kitchen tested Indian recipes, accurate measurements, and culinary standards.`
         }
-        canonical={getCanonicalPath(normalizedPageType)}
+        canonical={getCanonicalPath(pageType)}
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
-          { name: getPageTitle(normalizedPageType), item: getCanonicalPath(normalizedPageType) }
+          { name: getPageTitle(normalizedPageType), item: getCanonicalPath(pageType) }
         ]}
         schema={getSchema(normalizedPageType)}
       />

@@ -40,7 +40,7 @@ const {
   generateOrganizationJsonLd
 } = await import('../src/utils/schemaGenerator.js');
 
-const BASE_URL = 'https://zaayka.in';
+const BASE_URL = 'https://www.zaayka.in';
 
 // Helper to escape HTML entities
 function escapeHtml(str) {

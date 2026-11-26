@@ -365,6 +365,26 @@ const enHomeSchemas = {
 
 let injectedHomepageHtml = baseHtml;
 injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i,
+  `<link rel="canonical" href="${BASE_URL}/" />`
+);
+injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i,
+  `<link rel="alternate" hreflang="en" href="${BASE_URL}/" />`
+);
+injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i,
+  `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi" />`
+);
+injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i,
+  `<link rel="alternate" hreflang="x-default" href="${BASE_URL}/" />`
+);
+injectedHomepageHtml = injectedHomepageHtml.replace(
+  /<meta[^>]*name="robots"[^>]*content="[^"]*"[^>]*>/i,
+  '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />'
+);
+injectedHomepageHtml = injectedHomepageHtml.replace(
   /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
   `<script type="application/ld+json">\n${JSON.stringify(enHomeSchemas, null, 2)}\n    </script>`
 );
@@ -1205,6 +1225,11 @@ hiHomeHtml = hiHomeHtml.replace(/<html lang="en">/i, '<html lang="hi">');
 hiHomeHtml = hiHomeHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(HOMEPAGE_METADATA.hi.title)}</title>`);
 hiHomeHtml = hiHomeHtml.replace(/<meta[^>]*name="description"[^>]*content="[^"]*"[^>]*>/i, `<meta name="description" content="${escapeHtml(HOMEPAGE_METADATA.hi.description)}" />`);
 hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${BASE_URL}/hi" />`);
+hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${BASE_URL}/" />`);
+hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi" />`);
+hiHomeHtml = hiHomeHtml.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${BASE_URL}/" />`);
+hiHomeHtml = hiHomeHtml.replace(/<meta[^>]*property="og:url"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:url" content="${BASE_URL}/hi" />`);
+hiHomeHtml = hiHomeHtml.replace(/<meta[^>]*name="robots"[^>]*content="[^"]*"[^>]*>/i, '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
 
 const hiHomeSchemas = {
   '@context': 'https://schema.org',

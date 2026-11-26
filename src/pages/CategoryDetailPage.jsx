@@ -9,8 +9,9 @@ export default function CategoryDetailPage({
   onSelectRecipe, 
   onNavigate 
 }) {
-  const { currentLang } = useLanguage() || {};
-  const catSlug = currentRoute.replace('/category/', '').replace(/-recipes$/, '');
+  const isHi = currentLang === 'hi';
+  const cleanRoute = (currentRoute || '').replace(/^\/hi/, '');
+  const catSlug = cleanRoute.replace('/category/', '').replace(/-recipes$/, '');
   const catName = catSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   const cleanKeyword = catSlug.replace(/-/g, ' ');
   const filtered = recipes.filter(r => 
@@ -20,19 +21,20 @@ export default function CategoryDetailPage({
   );
   const displayRecipes = filtered.length > 0 ? filtered : recipes;
   const catMeta = getCategoryMetadata(catSlug, currentLang);
+  const canonicalPath = isHi ? `/hi/category/${catSlug}-recipes` : `/category/${catSlug}-recipes`;
 
   return (
     <div className="space-y-6">
       <SEOHead
         title={catMeta.title}
         description={catMeta.description}
-        canonical={`/category/${catSlug}-recipes`}
+        canonical={canonicalPath}
         ogImage={displayRecipes[0]?.image_url || catMeta.ogImage}
         ogType="website"
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: 'Recipes', item: '/recipes' },
-          { name: `${catName} Recipes`, item: `/category/${catSlug}-recipes` }
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: isHi ? 'रेसिपीज़' : 'Recipes', item: isHi ? '/hi/recipes' : '/recipes' },
+          { name: `${catName} ${isHi ? 'रेसिपीज़' : 'Recipes'}`, item: canonicalPath }
         ]}
       />
       <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4 flex items-center justify-between">
