@@ -3,11 +3,15 @@ import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import ListingSeoSection from '../components/ListingSeoSection';
+import { RECIPES_HUB_SEO } from '../data/listingSeoContent';
+import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
   const { currentLang } = useLanguage();
   const isHi = currentLang === 'hi';
   const safeRecipes = (Array.isArray(recipes) && recipes.length > 0) ? recipes : INITIAL_RECIPES;
+  const seoData = isHi ? RECIPES_HUB_SEO.hi : RECIPES_HUB_SEO.en;
 
   return (
     <div className="space-y-6">
@@ -19,6 +23,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'रेसिपीज़' : 'Recipes', item: isHi ? '/hi/recipes' : '/recipes' }
         ]}
+        schema={generateFaqPageJsonLd(seoData.faqs)}
       />
       <div className="flex items-center justify-between border-b border-brand-border dark:border-brand-darkBorder pb-4">
         <div>
@@ -72,6 +77,10 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
           );
         })}
       </div>
+
+      {/* Deep Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
+      <ListingSeoSection seoData={seoData} isHi={isHi} />
     </div>
   );
 }
+

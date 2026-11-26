@@ -9,6 +9,9 @@ import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import ListingSeoSection from '../components/ListingSeoSection';
+import { FESTIVALS_HUB_SEO } from '../data/listingSeoContent';
+import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 // Helper to compute dynamic calendar days for any given year and month
 function computeMonthCalendar(year, monthIndex) {
@@ -308,6 +311,8 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
     return cells;
   }, [activeMonthData]);
 
+  const seoData = isHi ? FESTIVALS_HUB_SEO.hi : FESTIVALS_HUB_SEO.en;
+
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
@@ -319,6 +324,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'त्योहार' : 'Festivals', item: isHi ? '/hi/festivals' : '/festivals' }
         ]}
+        schema={generateFaqPageJsonLd(seoData.faqs)}
       />
       
       {/* =========================================================================
@@ -767,6 +773,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
         </div>
       </section>
 
+      {/* In-Depth Festive Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
+      <ListingSeoSection seoData={seoData} isHi={isHi} />
+
     </div>
   );
 }
+

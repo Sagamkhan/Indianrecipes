@@ -3,6 +3,9 @@ import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { getCategoryMetadata } from '../utils/seoMetadata';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import ListingSeoSection from '../components/ListingSeoSection';
+import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
+import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 const CAT_NAMES_HI = {
   'biryani-rice-dishes': 'शाही बिरयानी एवं पुलाव',
@@ -47,6 +50,24 @@ export default function CategoryDetailPage({
   const catMeta = getCategoryMetadata(catSlug, currentLang);
   const canonicalPath = isHi ? `/hi/category/${catSlug}-recipes` : `/category/${catSlug}-recipes`;
 
+  const NORM_CAT_MAP = {
+    'biryani-rice-dishes': 'biryani-rice-dishes',
+    'biryani-rice': 'biryani-rice-dishes',
+    'paneer-curries': 'paneer-curries',
+    'paneer-curry': 'paneer-curries',
+    'mithai-sweets': 'mithai-sweets',
+    'mithai-dessert': 'mithai-sweets',
+    'dal-sabzi': 'dal-sabzi',
+    'street-food-snacks': 'street-food-snacks',
+    'south-indian': 'south-indian',
+    'north-indian': 'north-indian',
+    'mughlai': 'mughlai',
+    'awadhi': 'mughlai'
+  };
+  const normalizedCatKey = NORM_CAT_MAP[catSlug] || catSlug;
+  const rawSeo = CATEGORY_DETAIL_SEO[normalizedCatKey];
+  const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
+
   return (
     <div className="space-y-6">
       <SEOHead
@@ -60,6 +81,7 @@ export default function CategoryDetailPage({
           { name: isHi ? 'रेसिपीज़' : 'Recipes', item: isHi ? '/hi/recipes' : '/recipes' },
           { name: `${catName} ${isHi ? 'रेसिपीज़' : 'Recipes'}`, item: canonicalPath }
         ]}
+        schema={seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs) : null}
       />
       <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4 flex items-center justify-between">
         <div>
@@ -108,6 +130,10 @@ export default function CategoryDetailPage({
           </div>
         ))}
       </div>
+
+      {/* In-Depth Category Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
+      {seoData && <ListingSeoSection seoData={seoData} isHi={isHi} />}
     </div>
   );
 }
+

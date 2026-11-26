@@ -10,6 +10,9 @@ import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVeget
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
+import ListingSeoSection from '../components/ListingSeoSection';
+import { PANTRY_TOOL_SEO } from '../data/listingSeoContent';
+import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
@@ -106,6 +109,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
   };
 
   const canonicalPath = isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients';
+  const seoData = isHi ? PANTRY_TOOL_SEO.hi : PANTRY_TOOL_SEO.en;
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
@@ -118,6 +122,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'स्मार्ट पैंट्री' : 'Smart Pantry', item: canonicalPath }
         ]}
+        schema={generateFaqPageJsonLd(seoData.faqs)}
       />
       
       {/* 1. Page Header */}
@@ -516,6 +521,10 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
 
       </div>
 
+      {/* In-Depth Smart Pantry Tool Overview & Visible FAQs (350+ words, <20% overlap) */}
+      <ListingSeoSection seoData={seoData} isHi={isHi} />
+
     </div>
   );
 }
+

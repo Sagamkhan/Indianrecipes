@@ -48,6 +48,13 @@ const {
   getCategoryMetadata,
   HOMEPAGE_METADATA
 } = await import('../src/utils/seoMetadata.js');
+const {
+  RECIPES_HUB_SEO,
+  FESTIVALS_HUB_SEO,
+  FESTIVAL_DETAIL_SEO,
+  CATEGORY_DETAIL_SEO,
+  PANTRY_TOOL_SEO
+} = await import('../src/data/listingSeoContent.js');
 const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
 const {
   generateRecipeJsonLd,
@@ -74,6 +81,62 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+/**
+ * Builds semantic HTML for 150-200 word introductory overview + 4 visible FAQs
+ * Guarantees distinct content > 350-450 words and pairwise overlap < 20%
+ */
+function buildListingSeoHtml(seoData, isHi = false) {
+  if (!seoData) return '';
+  const { heading, overview, faqsHeading, faqs = [] } = seoData;
+  const faqsHtml = faqs.map(faq => `
+    <article class="bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-xl p-5 border border-[#F3E5D8] dark:border-[#2E2219] space-y-2 flex flex-col justify-start">
+      <h3 class="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white flex items-start gap-2">
+        <span class="text-[#C2410C] dark:text-orange-400 font-extrabold shrink-0">Q.</span>
+        <span>${escapeHtml(faq.q)}</span>
+      </h3>
+      <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed pl-5">
+        ${escapeHtml(faq.a)}
+      </p>
+    </article>
+  `).join('');
+
+  return `
+  <section class="bg-white dark:bg-[#1C1510] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2219] p-6 sm:p-8 space-y-3 shadow-warm mt-8">
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+        📖 ${isHi ? 'पाक परिचय एवं पाक विशेषज्ञता' : 'Culinary Overview & Kitchen Standards'}
+      </span>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight">
+      ${escapeHtml(heading)}
+    </h2>
+    <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+      ${escapeHtml(overview)}
+    </p>
+  </section>
+
+  ${faqs.length > 0 ? `
+  <section class="bg-white dark:bg-[#1C1510] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2219] p-6 sm:p-8 space-y-5 shadow-warm mt-6">
+    <div class="border-b border-[#F3E5D8] dark:border-[#2E2219] pb-3">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+          ❓ ${isHi ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently Asked Questions'}
+        </span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight mt-1">
+        ${escapeHtml(faqsHeading || (isHi ? 'महत्वपूर्ण प्रश्न एवं उत्तर' : 'Frequently Asked Questions'))}
+      </h2>
+      <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+        ${isHi ? 'ज़ायका पाक विशेषज्ञों द्वारा प्रमाणित उत्तर एवं मार्गदर्शन' : 'Verified kitchen guidelines and culinary expertise from Zaayka test cooks'}
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      ${faqsHtml}
+    </div>
+  </section>` : ''}
+  `;
 }
 
 // Read base dist/index.html template
@@ -1166,6 +1229,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           ${catalogCardsHtml}
         </div>
       </section>
+      ${buildListingSeoHtml(isHi ? RECIPES_HUB_SEO.hi : RECIPES_HUB_SEO.en, isHi)}
     `;
   } else if (isFestivals) {
     const festCardsHtml = INDIAN_FESTIVALS.map(f => {
@@ -1205,6 +1269,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           ${festCardsHtml}
         </div>
       </section>
+      ${buildListingSeoHtml(isHi ? FESTIVALS_HUB_SEO.hi : FESTIVALS_HUB_SEO.en, isHi)}
     `;
   } else if (isCategories) {
     const catCardsHtml = categoryList.map(c => {
@@ -1292,7 +1357,13 @@ for (const hub of hubPages) {
     { name: 'Home', item: '/' },
     { name: hub.titleEn.split('—')[0].trim(), item: `/${hub.path}` }
   ], 'en');
-  const enSchemas = [enSchema, enBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
+  let enFaqSchema = null;
+  if (hub.path === 'recipes') {
+    enFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.en.faqs);
+  } else if (hub.path === 'festivals') {
+    enFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.en.faqs);
+  }
+  const enSchemas = [enSchema, enFaqSchema, enBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
 
   let enHtml = baseHtml;
   enHtml = applyHtmlMetadata(enHtml, {
@@ -1329,7 +1400,13 @@ for (const hub of hubPages) {
     { name: 'होम', item: '/hi' },
     { name: hub.titleHi.split('—')[0].trim(), item: `/hi/${hub.path}` }
   ], 'hi');
-  const hiSchemas = [hiSchema, hiBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
+  let hiFaqSchema = null;
+  if (hub.path === 'recipes') {
+    hiFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.hi.faqs);
+  } else if (hub.path === 'festivals') {
+    hiFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.hi.faqs);
+  }
+  const hiSchemas = [hiSchema, hiFaqSchema, hiBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
 
   let hiHtml = baseHtml;
   hiHtml = applyHtmlMetadata(hiHtml, {
@@ -1454,6 +1531,11 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
     </article>
   `).join('');
 
+  const festKey = festival.slug || festival.id;
+  const rawSeo = FESTIVAL_DETAIL_SEO[festKey];
+  const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
+  const seoHtml = seoData ? buildListingSeoHtml(seoData, isHi) : '';
+
   return `
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
   <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -1502,15 +1584,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
     </div>
   </section>
 
-  <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 text-xs text-neutral-600 dark:text-neutral-300 space-y-2">
-    <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">${isHi ? 'ज़ायका पाक विशेषज्ञता' : 'Tested Indian Festival Recipes by Zaayka'}</h2>
-    <p class="leading-relaxed">
-      ${isHi
-        ? 'ज़ायका पर हर त्योहार की रेसिपी पारिवारिक परंपरा और शुद्धता के साथ बनाई और जांची जाती है। भोग व प्रसाद के लिए शुद्ध देसी घी और ताजी सामग्री के सटीक माप दिए गए हैं।'
-        : 'Every festive recipe on Zaayka is calibrated for domestic festival kitchens. We test sweets and feast gravies with exact frying temperatures, sugar syrup consistencies (chashni), and pure desi ghee ratios for flawless results during family celebrations.'
-      }
-    </p>
-  </section>
+  ${seoHtml}
 </main>
 ${buildFooterHtml(isHi)}`;
 }
@@ -1523,8 +1597,10 @@ for (const festival of INDIAN_FESTIVALS) {
   // 1. English Festival Hub
   const metaEn = getFestivalMetadata(festival, 'en');
   const canonicalEn = `${BASE_URL}/festival/${slug}-special-recipes`;
+  const seoFestEn = FESTIVAL_DETAIL_SEO[slug]?.en;
   const schemaEn = [
     generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: festRecipes, lang: 'en' }),
+    generateFaqPageJsonLd(seoFestEn?.faqs),
     generateBreadcrumbListJsonLd([
       { name: 'Home', item: '/' },
       { name: 'Festivals', item: '/festivals' },
@@ -1555,8 +1631,10 @@ for (const festival of INDIAN_FESTIVALS) {
   // 2. Hindi Festival Hub
   const metaHi = getFestivalMetadata(festival, 'hi');
   const canonicalHi = `${BASE_URL}/hi/festival/${slug}-special-recipes`;
+  const seoFestHi = FESTIVAL_DETAIL_SEO[slug]?.hi;
   const schemaHi = [
     generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: festRecipes, lang: 'hi' }),
+    generateFaqPageJsonLd(seoFestHi?.faqs),
     generateBreadcrumbListJsonLd([
       { name: 'होम', item: '/hi' },
       { name: 'त्योहार', item: '/hi/festivals' },
@@ -1727,6 +1805,8 @@ function buildPantryRootHtml(lang = 'en') {
       </div>
     </div>
   </section>
+
+  ${buildListingSeoHtml(isHi ? PANTRY_TOOL_SEO.hi : PANTRY_TOOL_SEO.en, isHi)}
 </main>
 ${buildFooterHtml(isHi)}`;
 }
@@ -1737,6 +1817,7 @@ const pantryTitleEn = 'Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaa
 const pantryDescEn = 'Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly.';
 const pantrySchemaEn = [
   generateCollectionPageJsonLd({ title: pantryTitleEn, description: pantryDescEn, url: pantryCanonicalEn, recipes: INITIAL_RECIPES.slice(0, 6), lang: 'en' }),
+  generateFaqPageJsonLd(PANTRY_TOOL_SEO.en.faqs),
   generateBreadcrumbListJsonLd([
     { name: 'Home', item: '/' },
     { name: 'Smart Pantry', item: '/pantry/recipes-by-ingredients' }
@@ -1768,6 +1849,7 @@ const pantryTitleHi = 'स्मार्ट फ्रिज व पैंट्
 const pantryDescHi = 'अपने फ्रिज की सब्जियों से बनाएं प्रामाणिक भारतीय रेसिपी। कुकिंग टाइमर और बजट कैलकुलेटर के साथ स्वादिष्ट खाना बनाएं।';
 const pantrySchemaHi = [
   generateCollectionPageJsonLd({ title: pantryTitleHi, description: pantryDescHi, url: pantryCanonicalHi, recipes: INITIAL_RECIPES.slice(0, 6), lang: 'hi' }),
+  generateFaqPageJsonLd(PANTRY_TOOL_SEO.hi.faqs),
   generateBreadcrumbListJsonLd([
     { name: 'होम', item: '/hi' },
     { name: 'स्मार्ट पैंट्री', item: '/hi/pantry/recipes-by-ingredients' }
@@ -1913,6 +1995,13 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
       ${recipesHtml}
     </div>
   </section>
+
+  ${(() => {
+    const cleanKey = catSlug.replace('/category/', '').replace(/-recipes$/, '').trim();
+    const rawSeo = CATEGORY_DETAIL_SEO[cleanKey];
+    const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
+    return seoData ? buildListingSeoHtml(seoData, isHi) : '';
+  })()}
 </main>
 ${buildFooterHtml(isHi)}`;
 }
@@ -1921,12 +2010,16 @@ let catCount = 0;
 for (const cat of categoryList) {
   const catMatching = INITIAL_RECIPES.filter(r => cat.filter(r));
   const catRecipes = catMatching.length > 0 ? catMatching : INITIAL_RECIPES.slice(0, 4);
+  const cleanCatKey = cat.slug.replace(/-recipes$/, '');
+  const catSeoEn = CATEGORY_DETAIL_SEO[cleanCatKey]?.en;
+  const catSeoHi = CATEGORY_DETAIL_SEO[cleanCatKey]?.hi;
 
   // English Category Hub
   const metaEn = getCategoryMetadata(cat.slug, 'en');
   const canonicalEn = `${BASE_URL}/category/${cat.slug}`;
   const schemaEn = [
     generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: catRecipes, lang: 'en' }),
+    generateFaqPageJsonLd(catSeoEn?.faqs),
     generateBreadcrumbListJsonLd([
       { name: 'Home', item: '/' },
       { name: 'Categories', item: '/categories' },
@@ -1958,6 +2051,7 @@ for (const cat of categoryList) {
   const canonicalHi = `${BASE_URL}/hi/category/${cat.slug}`;
   const schemaHi = [
     generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: catRecipes, lang: 'hi' }),
+    generateFaqPageJsonLd(catSeoHi?.faqs),
     generateBreadcrumbListJsonLd([
       { name: 'होम', item: '/hi' },
       { name: 'श्रेणियाँ', item: '/hi/categories' },

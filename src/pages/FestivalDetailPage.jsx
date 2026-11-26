@@ -5,6 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { useRecipes } from '../context/RecipeContext';
 import { findFestivalBySlug, getFestivalFilteredRecipes } from '../data/festivals';
 import { getFestivalMetadata } from '../utils/seoMetadata';
+import ListingSeoSection from '../components/ListingSeoSection';
+import { FESTIVAL_DETAIL_SEO } from '../data/listingSeoContent';
+import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 export default function FestivalDetailPage({
   currentRoute,
@@ -57,6 +60,10 @@ export default function FestivalDetailPage({
     ? `${cleanFestName} स्पेशल रेसिपीज़ 2026 — पारंपरिक पकवान एवं मिठाइयाँ`
     : `${cleanFestName} Special Recipes 2026 — Traditional Festive Feasts & Sweets`;
 
+  const festKey = festival.slug || festival.id || rawSlug;
+  const rawSeo = FESTIVAL_DETAIL_SEO[festKey] || FESTIVAL_DETAIL_SEO[rawSlug.replace(/-special-recipes$/, '')];
+  const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
+
   const handleBackToFestivals = () => {
     if (onNavigate) {
       onNavigate(isHi ? '/hi/festivals' : '/festivals');
@@ -77,6 +84,7 @@ export default function FestivalDetailPage({
           { name: isHi ? 'त्योहार' : 'Festivals', item: isHi ? '/hi/festivals' : '/festivals' },
           { name: cleanFestName, item: canonicalPath }
         ]}
+        schema={seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs) : null}
       />
 
       {/* Navigation & Breadcrumb Bar */}
@@ -241,19 +249,9 @@ export default function FestivalDetailPage({
         )}
       </section>
 
-      {/* Zaayka Culinary Standards Guarantee */}
-      <section className="bg-white dark:bg-[#1C1510] border border-[#F3E5D8] dark:border-[#2E2219] rounded-2xl p-6 text-xs text-neutral-600 dark:text-neutral-300 space-y-2">
-        <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
-          <CheckCircle2 className="w-4 h-4 text-[#C2410C]" />
-          <span>{isHi ? 'ज़ायका पाक विशेषज्ञता और शुद्धता गारंटी' : 'Tested Indian Festival Recipes by Zaayka'}</span>
-        </h2>
-        <p className="leading-relaxed">
-          {isHi
-            ? 'ज़ायका पर हर त्योहार की रेसिपी पारिवारिक परंपरा और शुद्धता के साथ बनाई और जांची जाती है। भोग व प्रसाद के लिए शुद्ध देसी घी और ताजी सामग्री के सटीक माप दिए गए हैं।'
-            : 'Every festive recipe on Zaayka is calibrated for domestic festival kitchens. We test sweets and feast gravies with exact frying temperatures, sugar syrup consistencies (chashni), and pure desi ghee ratios for flawless results during family celebrations.'
-          }
-        </p>
-      </section>
+      {/* Bespoke Festival Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
+      {seoData && <ListingSeoSection seoData={seoData} isHi={isHi} />}
     </div>
   );
 }
+
