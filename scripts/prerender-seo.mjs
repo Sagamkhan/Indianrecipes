@@ -41,7 +41,7 @@ const {
   SLUG_TO_HI_TITLE,
   RECIPE_HI_DESCRIPTIONS
 } = await import('../src/data/recipeI18n.js');
-const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
+const { INDIAN_FESTIVALS, getFestivalFilteredRecipes } = await import('../src/data/festivals.js');
 const {
   getRecipeMetadata,
   getFestivalMetadata,
@@ -1397,15 +1397,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
 let festivalCount = 0;
 for (const festival of INDIAN_FESTIVALS) {
   const slug = festival.slug || festival.id;
-  const festMatching = INITIAL_RECIPES.filter(r => {
-    const festLower = slug.toLowerCase();
-    const tags = (r.festival_tags || []).map(t => t.toLowerCase());
-    const title = (r.title || '').toLowerCase();
-    return tags.some(t => t.includes(festLower)) ||
-           (festival.traditional_dishes || []).some(d => title.includes(d.toLowerCase())) ||
-           (festival.featuredRecipeSlug && r.slug === festival.featuredRecipeSlug);
-  });
-  const festRecipes = festMatching.length >= 2 ? festMatching : INITIAL_RECIPES.slice(0, 4);
+  const festRecipes = getFestivalFilteredRecipes(festival, INITIAL_RECIPES);
 
   // 1. English Festival Hub
   const metaEn = getFestivalMetadata(festival, 'en');
@@ -1415,7 +1407,7 @@ for (const festival of INDIAN_FESTIVALS) {
     generateBreadcrumbListJsonLd([
       { name: 'Home', item: '/' },
       { name: 'Festivals', item: '/festivals' },
-      { name: festival.name, item: `/festival/${slug}-special-recipes` }
+      { name: (festival.name || 'Indian Festival').split('(')[0].trim(), item: `/festival/${slug}-special-recipes` }
     ], 'en')
   ].filter(Boolean);
 
@@ -1445,7 +1437,7 @@ for (const festival of INDIAN_FESTIVALS) {
     generateBreadcrumbListJsonLd([
       { name: 'होम', item: '/hi' },
       { name: 'त्योहार', item: '/hi/festivals' },
-      { name: festival.name_hi || festival.name, item: `/hi/festival/${slug}-special-recipes` }
+      { name: (festival.name_hi || festival.name || 'त्योहार').split('(')[0].trim(), item: `/hi/festival/${slug}-special-recipes` }
     ], 'hi')
   ].filter(Boolean);
 

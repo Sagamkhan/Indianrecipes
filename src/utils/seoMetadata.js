@@ -184,21 +184,72 @@ export function getCategoryMetadata(categorySlug, lang = 'en') {
  */
 export function getFestivalMetadata(festival, lang = 'en') {
   const isHindi = lang === 'hi';
-  const name = festival?.name?.split('(')[0]?.trim() || 'Indian Festival';
+  const slug = festival?.slug || 'special';
+  const cleanFestName = (isHindi && festival?.name_hi ? festival.name_hi : (festival?.name || 'Indian Festival')).split('(')[0].trim();
 
   let title = '';
   let description = '';
 
   if (isHindi) {
-    title = `${name} स्पेशल रेसिपी 2026 | Zaayka`;
-    description = `${name} के पारंपरिक पकवान, व्रत की थाली और आसान मिठाइयां बनाएं कुकिंग टाइमर के साथ।`;
-  } else {
-    title = `${name} Special Recipes 2026 | Zaayka`;
-    if (title.length > 58) {
-      title = `${name} Recipes | Zaayka`;
+    if (slug === 'navratri-durga-puja') {
+      title = 'नवरात्रि स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'नवरात्रि और दुर्गा पूजा के सात्विक पकवान, बिना प्याज-लहसुन की सब्जी, व्रत फलाहार और भोग प्रसाद की रेसिपीज़।';
+    } else if (slug === 'eid') {
+      title = 'ईद स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'ईद-उल-फ़ित्र के शाही पकवान, हैदराबादी दम बिरयानी और शीर खुरमा बनाएं आसान स्टेप्स और कुकिंग टाइमर के साथ।';
+    } else if (slug === 'diwali') {
+      title = 'दिवाली स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'दिवाली के पारंपरिक पकवान, काजू कतली, बेसन के लड्डू, चकली व आसान मिठाइयां बनाएं कुकिंग टाइमर के साथ।';
+    } else if (slug === 'holi') {
+      title = 'होली स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'होली के पारंपरिक पकवान, मावा गुजिया, खस्ता कचौड़ी और चटपटी चाट बनाएं आसान कुकिंग टाइमर के साथ।';
+    } else if (slug === 'ganesh-chaturthi') {
+      title = 'गणेश चतुर्थी स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'गणेश चतुर्थी के पावन पकवान, उकडीचे मोदक, बेसन लड्डू और पारंपरिक नैवेद्य बनाएं प्रामाणिक विधि से।';
+    } else if (slug === 'pongal-makar-sankranti') {
+      title = 'पोंगल व मकर संक्रांति रेसिपी 2026 | Zaayka';
+      description = 'मकर संक्रांति और पोंगल के पारंपरिक पकवान, खिचड़ी, तिल-गुड़ के लड्डू और दक्षिण भारतीय व्यंजन।';
+    } else if (slug === 'onam') {
+      title = 'ओणम स्पेशल रेसिपी 2026 | Zaayka';
+      description = 'केरल ओणम साद्या के पारंपरिक पकवान, अवियल, थयिर सादम और स्वादिष्ट पायसम बनाएं आसान विधि से।';
+    } else {
+      title = `${cleanFestName} स्पेशल रेसिपी 2026 | Zaayka`;
+      description = `${cleanFestName} के पारंपरिक पकवान, व्रत की थाली और आसान मिठाइयां बनाएं कुकिंग टाइमर के साथ।`;
     }
-    description = `Authentic ${name} recipes, traditional festive sweets, fasting vrat dishes & cooking timers on Zaayka.`;
+  } else {
+    if (slug === 'navratri-durga-puja') {
+      title = 'Navratri & Durga Puja Recipes 2026 | Zaayka';
+      description = 'Authentic Navratri & Durga Puja satvik recipes, fasting vrat dishes, sweets & bhog on Zaayka.';
+    } else if (slug === 'eid') {
+      title = 'Eid-ul-Fitr Special Recipes 2026 | Zaayka';
+      description = 'Authentic Eid recipes, royal dum biryani, rich kebabs, sheer khurma & festive dishes on Zaayka.';
+    } else if (slug === 'diwali') {
+      title = 'Diwali Special Recipes 2026 | Zaayka';
+      description = 'Authentic Diwali recipes, traditional festive sweets, savory snacks & celebration menus on Zaayka.';
+    } else if (slug === 'holi') {
+      title = 'Holi Special Recipes 2026 | Zaayka';
+      description = 'Authentic Holi recipes, crispy mawa gujiya, spicy chaat, khasta kachori & festive treats on Zaayka.';
+    } else if (slug === 'ganesh-chaturthi') {
+      title = 'Ganesh Chaturthi Recipes 2026 | Zaayka';
+      description = 'Authentic Ganesh Chaturthi recipes, traditional prasad modak, festive sweets & naivedya on Zaayka.';
+    } else if (slug === 'pongal-makar-sankranti') {
+      title = 'Makar Sankranti & Pongal Recipes 2026 | Zaayka';
+      description = 'Authentic Makar Sankranti & Pongal harvest recipes, traditional sweets, khichdi & feasts on Zaayka.';
+    } else if (slug === 'onam') {
+      title = 'Onam Sadya Special Recipes 2026 | Zaayka';
+      description = 'Authentic Kerala Onam Sadya feast recipes, traditional curries, payasam & banana leaf dishes on Zaayka.';
+    } else {
+      title = `${cleanFestName} Special Recipes 2026 | Zaayka`;
+      if (title.length > 58) {
+        title = `${cleanFestName} Recipes | Zaayka`;
+      }
+      description = `Authentic ${cleanFestName} recipes, traditional festive sweets, dishes & cooking timers on Zaayka.`;
+    }
   }
+
+  const canonical = isHindi
+    ? `/hi/festival/${slug}-special-recipes`
+    : `/festival/${slug}-special-recipes`;
 
   return {
     title: clampText(title, 58),
@@ -207,6 +258,6 @@ export function getFestivalMetadata(festival, lang = 'en') {
     ogDescription: description,
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonical: `/festival/${festival?.slug || 'special'}-special-recipes`
+    canonical
   };
 }

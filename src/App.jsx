@@ -42,6 +42,7 @@ const AdminBulkUploadPage = lazyWithRetry(() => import('./pages/AdminBulkUploadP
 const AdminUsersPage = lazyWithRetry(() => import('./pages/AdminUsersPage'));
 const KitchenPantryPage = lazyWithRetry(() => import('./pages/KitchenPantryPage'));
 const FestivalCalendarPage = lazyWithRetry(() => import('./pages/FestivalCalendarPage'));
+const FestivalDetailPage = lazyWithRetry(() => import('./pages/FestivalDetailPage'));
 const FamilyPreferencesPage = lazyWithRetry(() => import('./pages/FamilyPreferencesPage'));
 const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
@@ -326,8 +327,19 @@ function AppContent() {
       return <KitchenPantryPage onSelectRecipe={handleSelectRecipe} />;
     }
 
-    if (coreRoute === '/festivals' || coreRoute === '/festivals-calendar' || coreRoute.startsWith('/festival/')) {
-      return <FestivalCalendarPage onSelectRecipe={handleSelectRecipe} />;
+    if (coreRoute === '/festivals' || coreRoute === '/festivals-calendar') {
+      return <FestivalCalendarPage onSelectRecipe={handleSelectRecipe} onNavigate={navigate} />;
+    }
+
+    if (coreRoute.startsWith('/festival/')) {
+      return (
+        <FestivalDetailPage
+          currentRoute={currentRoute}
+          recipes={recipes}
+          onSelectRecipe={handleSelectRecipe}
+          onNavigate={navigate}
+        />
+      );
     }
 
     // Clean SEO-Friendly Category Permalinks: /category/:slug

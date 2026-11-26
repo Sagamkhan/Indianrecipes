@@ -7,6 +7,7 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
+import { INDIAN_FESTIVALS } from '../data/festivals';
 
 // Helper to compute dynamic calendar days for any given year and month
 function computeMonthCalendar(year, monthIndex) {
@@ -196,8 +197,10 @@ export const FESTIVAL_RECIPES = [
   }
 ];
 
-export default function FestivalCalendarPage({ onSelectRecipe }) {
+export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
   const { isRecipeSaved, toggleSaveRecipe } = useRecipes();
+  const { currentLang } = useLanguage();
+  const isHi = currentLang === 'hi';
 
   // Full October 2025 - April 2026 month sequence
   const monthKeys = ['10-2025', '11-2025', '12-2025', '01-2026', '02-2026', '03-2026', '04-2026'];
@@ -308,12 +311,12 @@ export default function FestivalCalendarPage({ onSelectRecipe }) {
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title="Indian Festival Recipes 2026 — Diwali, Eid, Holi & Navratri"
-        description="Explore auspicious Indian festival recipes with auspicious timings, traditional fasting (vrat) dishes, and authentic festive sweets for Diwali, Eid, Holi & Navratri."
-        canonical="/festivals"
+        title={isHi ? "भारतीय त्योहार रेसिपी 2026 — दिवाली, ईद, होली व नवरात्रि" : "Indian Festival Recipes 2026 — Diwali, Eid, Holi & Navratri"}
+        description={isHi ? "भारतीय त्योहारों के पारंपरिक पकवान, व्रत की थाली, शुभ मुहूर्त और प्रामाणिक मिठाइयों की रेसिपीज़।" : "Explore auspicious Indian festival recipes with auspicious timings, traditional fasting (vrat) dishes, and authentic festive sweets for Diwali, Eid, Holi & Navratri."}
+        canonical={isHi ? "/hi/festivals" : "/festivals"}
         breadcrumbs={[
-          { name: 'Home', item: '/' },
-          { name: 'Festivals', item: '/festivals' }
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: isHi ? 'त्योहार' : 'Festivals', item: isHi ? '/hi/festivals' : '/festivals' }
         ]}
       />
       
@@ -700,6 +703,52 @@ export default function FestivalCalendarPage({ onSelectRecipe }) {
         </div>
 
       </div>
+
+      {/* =========================================================================
+          3. DEDICATED FESTIVAL SPECIAL RECIPE HUBS DIRECTORY
+      ========================================================================= */}
+      <section className="bg-white dark:bg-[#1C1510] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2219] p-6 space-y-4 shadow-warm">
+        <div className="border-b border-[#F3E5D8] dark:border-[#2E2219] pb-3 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">
+              {isHi ? 'भारतीय त्योहार एवं उत्सव विशेष रेसिपी संग्रह' : 'Explore Dedicated Festival Special Recipes'}
+            </h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              {isHi ? 'हर त्योहार के लिए प्रामाणिक व परखे गए पारंपरिक पकवान और मिठाइयां' : 'Authentic kitchen-tested recipes, auspicious sweets, and fasting thalis for every celebration'}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pt-1">
+          {INDIAN_FESTIVALS.map(f => {
+            const cleanName = (isHi && f.name_hi ? f.name_hi : f.name).split('(')[0].trim();
+            const targetPath = isHi ? `/hi/festival/${f.slug}-special-recipes` : `/festival/${f.slug}-special-recipes`;
+            return (
+              <div
+                key={f.id}
+                onClick={() => onNavigate ? onNavigate(targetPath) : (window.location.hash = targetPath)}
+                className="p-4 rounded-xl border border-[#F3E5D8] dark:border-[#2E2219] hover:border-orange-300 dark:hover:border-orange-800 bg-[#FAF5EE] dark:bg-neutral-800/40 hover:bg-[#F5ECE0] cursor-pointer transition flex flex-col justify-between group"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-bold text-[#C2410C] dark:text-orange-400 uppercase tracking-wider">
+                    {f.date_display}
+                  </span>
+                  <h3 className="text-sm font-extrabold text-neutral-900 dark:text-white group-hover:text-[#C2410C] transition">
+                    {cleanName}
+                  </h3>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+                    {isHi && f.description_hi ? f.description_hi : f.description}
+                  </p>
+                </div>
+                <div className="pt-3 mt-2 border-t border-orange-100 dark:border-neutral-800 flex items-center justify-between text-xs font-bold text-[#C2410C] dark:text-orange-400">
+                  <span>{isHi ? 'रेसिपीज़ देखें →' : 'View Recipes →'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
     </div>
   );

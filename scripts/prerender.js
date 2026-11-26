@@ -692,7 +692,7 @@ Select 2 or more staples available in your pantry—like Potato (Aloo), Onion (P
 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-8">
 ${INDIAN_FESTIVALS.map(f => `
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
-<h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1">${escapeHtml(f.name)} (${escapeHtml(f.date_display)})</h3>
+<h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/festival/${f.slug}-special-recipes" class="hover:text-[#C2410C]">${escapeHtml(f.name)} (${escapeHtml(f.date_display)})</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(f.description)}</p>
 <span class="text-[#C2410C] font-semibold">Signature: ${escapeHtml(f.signature_dish || 'Festive Dishes')}</span>
 </li>`).join('')}
@@ -844,7 +844,7 @@ ${INITIAL_RECIPES.map(r => {
 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-8">
 ${INDIAN_FESTIVALS.map(f => `
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
-<h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1">${escapeHtml(f.name)} (${escapeHtml(f.date_display)})</h3>
+<h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/hi/festival/${f.slug}-special-recipes" class="hover:text-[#C2410C]">${escapeHtml(f.name_hi || f.name)} (${escapeHtml(f.date_display)})</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(f.description)}</p>
 <span class="text-[#C2410C] font-semibold">खास पकवान: ${escapeHtml(f.signature_dish || 'त्योहारी व्यंजन')}</span>
 </li>`).join('')}
