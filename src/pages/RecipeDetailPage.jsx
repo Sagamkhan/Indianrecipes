@@ -10,6 +10,7 @@ import { useLanguage, useTranslatedRecipe, useTranslatedFaqs } from '../context/
 import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCalculator';
 import { getRecipeFaqs } from '../utils/recipeSeoData';
 import { getLocalizedRecipe } from '../data/recipeI18n';
+import { getRecipeSensoryGuide, getStepSensoryCue, formatDualMeasurement } from '../data/recipeSensoryData';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -167,6 +168,15 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
     return generateFaqPageJsonLd(faqs);
   }, [faqs]);
 
+  // Sensory guide profile (Aroma, Texture, Visual, Doneness) & Timed Steps
+  const sensory = useMemo(() => {
+    return getRecipeSensoryGuide(recipe?.slug || recipe?.id, currentLang);
+  }, [recipe?.slug, recipe?.id, currentLang]);
+
+  const timedStepsCount = useMemo(() => {
+    return (recipe?.steps || []).filter(s => s.time_display || s.timer_seconds).length;
+  }, [recipe?.steps]);
+
   // Find 4 related recipes for smart internal linking (prioritizing category and cuisine)
   const relatedRecipes = useMemo(() => {
     const all = recipes || [];
@@ -203,7 +213,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   };
 
   const handleCopyLink = () => {
-    const permalink = `https://zaayka.in/recipe/${recipe.slug || recipe.id}`;
+    const permalink = `https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`;
     navigator.clipboard.writeText(permalink).then(() => {
       setCopiedLink(true);
       showToast('Recipe link copied!');
@@ -214,7 +224,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
   };
 
   const handleCopyEmbed = () => {
-    const snippet = `<p>Recipe via <a href="https://zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`;
+    const snippet = `<p>Recipe via <a href="https://www.zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`;
     navigator.clipboard.writeText(snippet).then(() => {
       setCopiedEmbed(true);
       showToast('Embed HTML copied to clipboard!');
@@ -436,6 +446,34 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1F2937] dark:text-white tracking-tight leading-snug">
                 {seoH1Title}
               </h1>
+
+              {/* Author Byline & Visible Updated Date (E-E-A-T) */}
+              <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 pt-0.5 flex-wrap">
+                <span className="inline-flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Organization">
+                  <span>{currentLang === 'hi' ? 'लेखक:' : 'By'}</span>
+                  <a
+                    href="/about-us"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('/about-us');
+                      }
+                    }}
+                    className="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline"
+                    rel="author"
+                    itemProp="url"
+                  >
+                    <span itemProp="name">{currentLang === 'hi' ? 'ज़ायका पाक कला डेस्क' : 'Zaayka Culinary Desk'}</span>
+                  </a>
+                </span>
+                <span>•</span>
+                <span className="inline-flex items-center gap-1">
+                  <span>{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Updated:'}</span>
+                  <time dateTime={recipe.date_modified || '2026-11-20'}>
+                    {recipe.date_modified || '2026-11-20'}
+                  </time>
+                </span>
+              </div>
 
               {/* Star Rating & Reviews */}
               <div className="flex items-center gap-2 pt-0.5">
@@ -667,6 +705,85 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       </section>
 
       {/* =========================================================================
+          2.4. STRUCTURED COOKING AT-A-GLANCE & SENSORY GUIDE (AEO / GEO Highlights)
+      ========================================================================= */}
+      <section 
+        id="sensory-cooking-guide" 
+        className="bg-white dark:bg-[#1C1510] border border-[#F3E5D8] dark:border-[#2E2219] p-4 sm:p-6 sm:rounded-3xl shadow-none sm:shadow-warm space-y-4"
+        aria-label={currentLang === 'hi' ? 'कुकिंग सारांश एवं सुगंध-संकेत गाइड' : 'Cooking At-a-Glance & Sensory Guide'}
+      >
+        <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2219] pb-3">
+          <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+            <span>🌿</span>
+            <span>{currentLang === 'hi' ? 'कुकिंग सारांश एवं सुगंध-संकेत गाइड' : 'Cooking At-a-Glance & Sensory Guide'}</span>
+          </h2>
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FCEEE3] text-[#9A3412] uppercase tracking-wider">
+            {timedStepsCount} {currentLang === 'hi' ? 'लाइव टाइमर' : 'Built-in Timers'}
+          </span>
+        </div>
+
+        {/* Quick Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs text-center">
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'तैयारी' : 'Prep Time'}</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {prepTimeMins}m</span>
+          </div>
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'पकाना' : 'Cook Time'}</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 {cookTimeMins}m</span>
+          </div>
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ {totalTimeMins}m</span>
+          </div>
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'सर्विंग्स' : 'Servings'}</span>
+            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ {servings}P</span>
+          </div>
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कठिनाई' : 'Difficulty'}</span>
+            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">{recipe.difficulty || 'Medium'}</span>
+          </div>
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
+            <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'स्टेप टाइमर' : 'Step Timers'}</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm">🔔 {timedStepsCount} Steps</span>
+          </div>
+        </div>
+
+        {/* Key Sensory Doneness Indicators Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+          <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
+              <span>👃</span>
+              <span>{currentLang === 'hi' ? 'सुगंध संकेत (Aroma)' : 'Key Aroma Profile'}</span>
+            </span>
+            <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.aroma}</p>
+          </div>
+          <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
+              <span>🥣</span>
+              <span>{currentLang === 'hi' ? 'बनावट संकेत (Texture)' : 'Texture & Consistency'}</span>
+            </span>
+            <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.texture}</p>
+          </div>
+          <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
+              <span>👁️</span>
+              <span>{currentLang === 'hi' ? 'दृश्य संकेत (Visual)' : 'Visual Doneness Milestone'}</span>
+            </span>
+            <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.visual}</p>
+          </div>
+          <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
+            <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+              <span>🎯</span>
+              <span>{currentLang === 'hi' ? 'पकाव की जांच (Doneness Test)' : 'Chef Doneness Verification'}</span>
+            </span>
+            <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.doneness}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           2.5. AI-QUOTABLE QUICK DISH FACTS BOX (GEO & Voice Assist Summary)
       ========================================================================= */}
       <section 
@@ -814,8 +931,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 pl-2">
-                  <span className="text-xs sm:text-sm font-black text-[#F97316] font-mono">
-                    {formattedQty} {formatUnit(ing.unit || '', currentLang)}
+                  <span className="text-xs sm:text-sm font-black text-[#F97316] font-mono text-right">
+                    {formatDualMeasurement(rawAmount, ing.unit || '', currentLang)}
                   </span>
                   <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 bg-white dark:bg-neutral-800 px-2 py-0.5 rounded-full border border-neutral-200/80 dark:border-neutral-700 shadow-2xs">
                     ~₹{estCost}
@@ -863,6 +980,31 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
           >
             {t('cookForPeople', `Cook for ${servings} People →`).replace('{servings}', servings)}
           </button>
+        </div>
+
+        {/* Contextual Fridge & Pantry Matcher Callout (Zero-Waste Internal Link) */}
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF8F3] to-[#FFF3E8] dark:from-[#251A14] dark:to-[#1E1712] border border-orange-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-400 flex items-center justify-center text-lg shrink-0">
+              🧊
+            </div>
+            <div>
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block text-xs sm:text-sm">
+                {currentLang === 'hi' ? 'फ्रिज में सामग्री बची है? दूसरी डिश बनाएं!' : 'Have Leftover Ingredients? Find Matching Indian Recipes!'}
+              </span>
+              <span className="text-neutral-600 dark:text-neutral-300 block text-[11px] sm:text-xs">
+                {currentLang === 'hi' 
+                  ? 'हमारे स्मार्ट फ्रिज व पैंट्री फाइंडर से अपनी बची सब्जियों और मसालों से तुरंत नई रेसिपी खोजें।'
+                  : 'Use Zaayka’s Indian Fridge & Pantry Matcher to turn whatever vegetables and staples you have into another delicious meal.'}
+              </span>
+            </div>
+          </div>
+          <a
+            href={currentLang === 'hi' ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs shrink-0 transition active:scale-95 shadow-xs"
+          >
+            <span>{currentLang === 'hi' ? 'स्मार्ट फ्रिज खोलें →' : 'Match My Fridge →'}</span>
+          </a>
         </div>
 
       </div>
@@ -932,6 +1074,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             return (
               <div 
                 key={idx}
+                id={`step-${step.step_number || idx + 1}`}
                 className={`p-5 sm:p-6 rounded-2xl border transition-all duration-200 space-y-3.5 ${
                   isDone
                     ? 'bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-200 dark:border-neutral-800 opacity-75'
@@ -955,9 +1098,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   {/* Soft-Peach Micro-Badges on the Right */}
                   <div className="flex items-center gap-2 ml-11 sm:ml-0">
                     {step.time_display && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700">
-                        ⏱️ {formatTimeDisplay(step.time_display, currentLang)}
-                      </span>
+                      <time 
+                        dateTime={`PT${step.timer_seconds ? Math.round(step.timer_seconds / 60) : (parseInt(step.time_display) || 5)}M`}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] border border-orange-200/60 dark:border-neutral-700"
+                      >
+                        ⏱️ {currentLang === 'hi' ? 'टाइमर' : 'Timer'}: {formatTimeDisplay(step.time_display, currentLang)}
+                      </time>
                     )}
 
                     {step.heat_level && (
@@ -973,6 +1119,18 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed pl-11 rtl:pr-11 rtl:pl-0">
                   {step.instruction}
                 </p>
+
+                {/* Inline Sensory Cue Callout Box */}
+                {(() => {
+                  const cue = getStepSensoryCue(step, recipe?.slug || recipe?.id, currentLang);
+                  if (!cue) return null;
+                  return (
+                    <div className="ml-11 rtl:mr-11 rtl:ml-0 p-3 rounded-xl bg-[#FFF8F3] dark:bg-[#2A1D15] border border-[#F3E5D8] dark:border-[#3E281C] text-xs text-[#9A3412] dark:text-orange-300 flex items-start gap-2">
+                      <span className="font-bold shrink-0">👁️ {currentLang === 'hi' ? 'सुगंध व बनावट संकेत' : 'Sensory Cue'}:</span>
+                      <span className="leading-relaxed">{cue}</span>
+                    </div>
+                  );
+                })()}
 
                 {/* Inline Chef's Pro Tip Box */}
                 {step.tip && (
@@ -1194,7 +1352,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                   onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
                   className="w-full flex items-center justify-between p-4 text-left font-bold text-xs sm:text-sm text-[#1F2937] dark:text-white hover:text-[#F97316] transition cursor-pointer"
                 >
-                  <span>{faq.question}</span>
+                  <span>{faq.question || faq.q}</span>
                   {isOpen ? (
                     <ChevronUp className="w-4 h-4 text-[#F97316] shrink-0 ml-2" />
                   ) : (
@@ -1203,7 +1361,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 </button>
                 {isOpen && (
                   <div className="px-4 pb-4 pt-1 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed border-t border-[#F3E5D8]/60 dark:border-neutral-800">
-                    <p>{faq.answer}</p>
+                    <p>{faq.answer || faq.a}</p>
                   </div>
                 )}
               </div>
@@ -1233,7 +1391,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {/* WhatsApp */}
           <a
-            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Check out this authentic Indian recipe for ${recipe.title} on Zaayka: https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Check out this authentic Indian recipe for ${recipe.title} on Zaayka: https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
@@ -1245,7 +1403,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
           {/* Pinterest */}
           <a
-            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_url || DEFAULT_RECIPE_IMAGE)}&description=${encodeURIComponent(recipe.title)}`}
+            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_url || DEFAULT_RECIPE_IMAGE)}&description=${encodeURIComponent(recipe.title)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
@@ -1257,7 +1415,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
           {/* Facebook */}
           <a
-            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
@@ -1268,7 +1426,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
           {/* X / Twitter */}
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Cooking authentic ${recipe.title} with @zaaykarecipes! #IndianFood #Recipe`)}&url=${encodeURIComponent(`https://zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Cooking authentic ${recipe.title} with @zaaykarecipes! #IndianFood #Recipe`)}&url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
@@ -1312,7 +1470,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               </button>
             </div>
             <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 font-mono text-[11px] text-neutral-800 dark:text-neutral-300 break-all select-all">
-              {`<p>Recipe via <a href="https://zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`}
+              {`<p>Recipe via <a href="https://www.zaayka.in/recipe/${recipe.slug || recipe.id}">Zaayka — Authentic Indian Recipes</a></p>`}
             </div>
           </div>
         )}

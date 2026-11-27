@@ -1,11 +1,11 @@
 # =========================================================================
-# Zaayka Production Redirect Rules (Standardize to https://zaayka.in)
+# Zaayka Production Redirect Rules (Standardize to https://www.zaayka.in)
 # =========================================================================
 
-# 1. Permanent 301 Redirect www to non-www (https://zaayka.in)
-http://www.zaayka.in/*   https://zaayka.in/:splat 301!
-https://www.zaayka.in/*  https://zaayka.in/:splat 301!
-http://zaayka.in/*       https://zaayka.in/:splat 301!
+# 1. Permanent 301 Redirect non-www & http to primary https://www.zaayka.in
+http://zaayka.in/*       https://www.zaayka.in/:splat 301!
+https://zaayka.in/*      https://www.zaayka.in/:splat 301!
+http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 
 # 2. Static Root Assets (Direct 200 Bypass)
 /favicon.ico              /favicon.ico                200
@@ -15,28 +15,44 @@ http://zaayka.in/*       https://zaayka.in/:splat 301!
 /sw.js                   /sw.js                      200
 /ads.txt                 /ads.txt                    200
 
-# 2.5 Permanent 301 Redirect duplicate fridge routes to pantry
+# 2.5 Permanent 301 Redirect duplicate, alias & retired routes
 /fridge                  /pantry/recipes-by-ingredients 301
 /hi/fridge               /hi/pantry/recipes-by-ingredients 301
+/pantry                  /pantry/recipes-by-ingredients 301
+/hi/pantry               /hi/pantry/recipes-by-ingredients 301
+/categories              /recipes                    301
+/hi/categories           /hi/recipes                 301
+/about                   /about-us                   301
+/hi/about                /hi/about-us                301
+/contact                 /contact-us                 301
+/hi/contact              /hi/contact-us              301
+/terms                   /terms-and-conditions       301
+/hi/terms                /hi/terms-and-conditions    301
 
 # 3. Static Pre-rendered SSG Routes
 /recipe/:slug            /recipe/:slug/index.html    200
 /recipes                 /recipes/index.html         200
 /pantry/recipes-by-ingredients /pantry/recipes-by-ingredients/index.html 200
 /festivals               /festivals/index.html       200
-/about                   /about/index.html           200
-/contact                 /contact/index.html         200
+/festival/:slug          /festival/:slug/index.html  200
+/category/:slug          /category/:slug/index.html  200
+/about-us                /about-us/index.html        200
+/contact-us              /contact-us/index.html      200
+/editorial-policy        /editorial-policy/index.html 200
 /privacy-policy          /privacy-policy/index.html  200
-/terms                   /terms/index.html           200
+/terms-and-conditions    /terms-and-conditions/index.html 200
 /disclaimer              /disclaimer/index.html      200
 /hi/recipe/:slug         /hi/recipe/:slug/index.html 200
 /hi/recipes              /hi/recipes/index.html      200
 /hi/pantry/recipes-by-ingredients /hi/pantry/recipes-by-ingredients/index.html 200
 /hi/festivals            /hi/festivals/index.html    200
-/hi/about                /hi/about/index.html        200
-/hi/contact              /hi/contact/index.html      200
+/hi/festival/:slug       /hi/festival/:slug/index.html 200
+/hi/category/:slug       /hi/category/:slug/index.html 200
+/hi/about-us             /hi/about-us/index.html     200
+/hi/contact-us           /hi/contact-us/index.html   200
+/hi/editorial-policy     /hi/editorial-policy/index.html 200
 /hi/privacy-policy       /hi/privacy-policy/index.html 200
-/hi/terms                /hi/terms/index.html        200
+/hi/terms-and-conditions /hi/terms-and-conditions/index.html 200
 /hi/disclaimer           /hi/disclaimer/index.html   200
 /hi                      /hi/index.html              200
 

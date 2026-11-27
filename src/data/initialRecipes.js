@@ -4,7 +4,9 @@ const RAW_RECIPES = [
   {
     id: 'rec-1',
     slug: 'hyderabadi-dum-biryani',
-    title: 'The Fragrant Biryani (Hyderabadi Dum Biryani)',
+    date_published: '2024-01-15',
+    date_modified: '2026-11-20',
+    title: 'Hyderabadi Chicken Dum Biryani',
     title_hi: 'शाही दम बिरयानी',
     title_ur: 'شاہی دم بریانی',
     description: 'The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices.',
@@ -25,7 +27,7 @@ const RAW_RECIPES = [
     reviews_count: 1420,
     featured_today: true,
     festival_tags: ['Eid Special', 'Sunday Feast', 'Celebration', 'Diwali'],
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'For a vegetarian version, substitute chicken with 400g paneer cubes or pressed soya chaap.',
     finishing_notes: {
       best_served_with: 'Chilled Burani Garlic Raita, spicy Mirchi ka Salan, and thinly sliced red onions with fresh lemon wedges.',
@@ -120,6 +122,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-butter-chicken',
     slug: 'butter-chicken',
+    date_published: '2024-01-22',
+    date_modified: '2026-11-21',
     title: 'Butter Chicken (Murgh Makhani)',
     title_hi: 'बटर चिकन (मुर्ग मखनी)',
     title_ur: 'بٹر چکن (مرغ مکھنی)',
@@ -141,7 +145,7 @@ const RAW_RECIPES = [
     reviews_count: 520,
     featured_today: false,
     festival_tags: ['Family Dinner', 'Sunday Feast', 'Celebration'],
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'No fresh cream? Use 3 tbsp of fresh malai whisked with 1 tbsp warm milk, or cashew cream for a dairy-light touch.',
     finishing_notes: {
       best_served_with: 'Crispy butter garlic naan, tandoori rotis, fragrant jeera rice, and pickled baby onions (sirka pyaz).',
@@ -235,6 +239,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-paneer-butter-masala',
     slug: 'paneer-butter-masala',
+    date_published: '2024-02-05',
+    date_modified: '2026-11-22',
     title: 'Shahi Paneer Butter Masala',
     title_hi: 'शाही पनीर बटर मसाला',
     title_ur: 'شاہی پنیر بٹر مصالحہ',
@@ -256,7 +262,7 @@ const RAW_RECIPES = [
     reviews_count: 512,
     featured_today: false,
     festival_tags: ['Diwali', 'Holi', 'Family Dinner', 'Festive Vegetarian'],
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'For a dairy-free or vegan adaptation, substitute paneer with firm pressed tofu and cream with cashew milk.',
     finishing_notes: {
       best_served_with: 'Butter naan, tandoori roti, steamed basmati rice, and fresh cucumber-tomato salad.',
@@ -340,6 +346,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-veg-pulao',
     slug: 'veg-pulao',
+    date_published: '2024-02-18',
+    date_modified: '2026-11-19',
     title: 'Fragrant Royal Vegetable Pulao',
     title_hi: 'वेजीटेबल पुलाव',
     title_ur: 'سبزی پلاؤ',
@@ -361,7 +369,7 @@ const RAW_RECIPES = [
     reviews_count: 280,
     featured_today: false,
     festival_tags: ['Lunch', 'Kids Friendly', 'Comfort Food', 'Sunday Meal'],
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Add fried paneer cubes or roasted cashews for an extra royal texture and protein boost.',
     finishing_notes: {
       best_served_with: 'Boondi Raita, mixed vegetable raita, roasted papad, and spicy mango pickle.',
@@ -454,6 +462,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-crispy-samosa',
     slug: 'crispy-samosa',
+    date_published: '2024-03-02',
+    date_modified: '2026-11-23',
     title: 'Halwai-Style Crispy Punjabi Samosa',
     title_hi: 'हलवाई स्टाइल क्रिस्पी समोसा',
     title_ur: 'کرسپی پنجابی سموسہ',
@@ -475,7 +485,7 @@ const RAW_RECIPES = [
     reviews_count: 410,
     featured_today: false,
     festival_tags: ['Diwali', 'Holi', 'Monsoon & Chai', 'Street Food'],
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Air-fry at 180°C (360°F) for 18 minutes brushed with ghee for a 70% lower-oil version.',
     finishing_notes: {
       best_served_with: 'Tangy tamarind-jaggery chutney (saunth), spicy mint-coriander green chutney, and fried salted green chilies.',
@@ -569,6 +579,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-kaju-katli',
     slug: 'kaju-katli',
+    date_published: '2024-03-15',
+    date_modified: '2026-11-24',
     title: 'Silver Leaf Kaju Katli (Cashew Diamond Fudge)',
     title_hi: 'काजू कतली',
     title_ur: 'کاجو قتلی',
@@ -590,7 +602,7 @@ const RAW_RECIPES = [
     reviews_count: 642,
     featured_today: false,
     festival_tags: ['Diwali Special', 'Festive Sweets', 'Celebration', 'Gift Special'],
-    image_url: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Substitute silver vark with crushed green pistachio dust for an elegant natural topping.',
     finishing_notes: {
       best_served_with: 'Served at room temperature with masala chai, savory namak pare, or festive dry fruit assortments.',
@@ -670,6 +682,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-besan-ladoo',
     slug: 'besan-ladoo',
+    date_published: '2024-04-01',
+    date_modified: '2026-11-18',
     title: 'Ghee Roasted Danedar Besan Ladoo',
     title_hi: 'दानेदार बेसन लड्डू',
     title_ur: 'دانے دار بیسن لڈو',
@@ -771,6 +785,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-mawa-gujiya',
     slug: 'mawa-gujiya',
+    date_published: '2024-04-14',
+    date_modified: '2026-11-20',
     title: 'Royal Crispy Mawa Gujiya (Karanji)',
     title_hi: 'मावा गुजिया',
     title_ur: 'ماوا گجیا',
@@ -875,6 +891,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-curd-rice',
     slug: 'curd-rice',
+    date_published: '2024-05-02',
+    date_modified: '2026-11-22',
     title: 'Traditional South Indian Curd Rice (Thayir Sadam)',
     title_hi: 'दही चावल (थायिर सादम)',
     title_ur: 'دہی چاول (تھائر سادم)',
@@ -896,7 +914,7 @@ const RAW_RECIPES = [
     reviews_count: 310,
     featured_today: false,
     festival_tags: ['Summer Special', 'Navratri Prasadam', 'Comfort Food', 'Kids Friendly'],
-    image_url: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Top with fresh pomegranate seeds (anar) and grated raw green mango for a refreshing festival presentation.',
     finishing_notes: {
       best_served_with: 'Spicy South Indian mango pickle (avakkai), fried mor milagai (sun-dried curd chilies), and crunchy appalam papad.',
@@ -981,6 +999,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-chole-bhature',
     slug: 'chole-bhature',
+    date_published: '2024-05-18',
+    date_modified: '2026-11-25',
     title: 'Authentic Amritsari Pindi Chole & Bhature',
     title_hi: 'अमृतसरी पिंडी छोले',
     title_ur: 'امرتسری پنڈی چھولے',
@@ -1002,7 +1022,7 @@ const RAW_RECIPES = [
     reviews_count: 730,
     featured_today: false,
     festival_tags: ['Sunday Feast', 'Brunch Special', 'Street Food'],
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Simmer with an amla (Indian gooseberry) or tea pouch for the authentic natural dark brown Amritsari color.',
     finishing_notes: {
       best_served_with: 'Crispy puffed bhature or kulchas, pickled green chilies, and sliced red onions soaked in lemon juice.',
@@ -1086,6 +1106,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-aloo-gobhi-matar',
     slug: 'aloo-gobhi-matar',
+    date_published: '2024-06-04',
+    date_modified: '2026-11-19',
     title: 'Dhabewali Aloo Gobhi Matar',
     title_hi: 'ढाबा स्टाइल आलू गोभी मटर',
     title_ur: 'آلو گوبھی مٹر',
@@ -1107,7 +1129,7 @@ const RAW_RECIPES = [
     reviews_count: 380,
     featured_today: false,
     festival_tags: ['Family Dinner', 'Comfort Food', 'Daily Rasoi'],
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Shallow fry or air fry the cauliflower and potato florets for 5 minutes before adding to the gravy to keep them crispy and prevent mushiness.',
     finishing_notes: {
       best_served_with: 'Piping hot phulkas with ghee, layered parathas, boondi raita, and green mango pickle.',
@@ -1192,6 +1214,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-matar-paneer',
     slug: 'matar-paneer',
+    date_published: '2024-06-20',
+    date_modified: '2026-11-21',
     title: 'Shahi Matar Paneer',
     title_hi: 'शाही मटर पनीर',
     title_ur: 'شاہی مٹر پنیر',
@@ -1213,7 +1237,7 @@ const RAW_RECIPES = [
     reviews_count: 510,
     featured_today: false,
     festival_tags: ['Sunday Lunch', 'Diwali Dinner', 'Dinner Party'],
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Soak paneer cubes in warm salted water for 10 minutes to make them exceptionally soft without any frying.',
     finishing_notes: {
       best_served_with: 'Butter naan, tandoori rotis, fragrant jeera rice, and sliced cucumber-onion salad.',
@@ -1297,6 +1321,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-palak-paneer',
     slug: 'palak-paneer',
+    date_published: '2024-07-08',
+    date_modified: '2026-11-23',
     title: 'Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)',
     title_hi: 'लहसुनी पालक पनीर',
     title_ur: 'لہسنی پالک پنیر',
@@ -1318,7 +1344,7 @@ const RAW_RECIPES = [
     reviews_count: 460,
     featured_today: false,
     festival_tags: ['Winter Special', 'Comfort Food', 'Healthy Living'],
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Blanch spinach with a pinch of baking soda and immediately plunge into ice-cold water to lock in the vibrant emerald green restaurant color.',
     finishing_notes: {
       best_served_with: 'Missi roti, garlic butter naan, makki ki roti, or steamed jeera rice with lemon wedges.',
@@ -1402,6 +1428,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-bhindi-do-pyaza',
     slug: 'bhindi-do-pyaza',
+    date_published: '2024-07-24',
+    date_modified: '2026-11-18',
     title: 'Chatpati Bhindi Do Pyaza',
     title_hi: 'चटपटी भिंडी दो प्याज़ा',
     title_ur: 'چٹپٹی بھنڈی دو پیازہ',
@@ -1423,7 +1451,7 @@ const RAW_RECIPES = [
     reviews_count: 320,
     featured_today: false,
     festival_tags: ['Lunch Box', 'Daily Sabzi', 'Comfort Meal'],
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Always ensure washed bhindi is 100% dry before cutting, and never cover with a lid while frying to avoid sliminess completely.',
     finishing_notes: {
       best_served_with: 'Warm butter phulkas, arhar dal tadka, steamed rice, and fresh boondi raita.',
@@ -1507,6 +1535,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-baingan-bharta',
     slug: 'baingan-bharta',
+    date_published: '2024-08-10',
+    date_modified: '2026-11-20',
     title: 'Smoky Dhaba Baingan Bharta',
     title_hi: 'ढाबा स्टाइल बैंगन का भर्ता',
     title_ur: 'بیگن کا بھرتہ',
@@ -1528,7 +1558,7 @@ const RAW_RECIPES = [
     reviews_count: 290,
     featured_today: false,
     festival_tags: ['Winter Comfort', 'Dhaba Feast', 'Homestyle Dinner'],
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Insert whole garlic cloves into deep slits in the eggplant before fire-roasting; the garlic roasts to sweet smoky perfection inside the eggplant flesh.',
     finishing_notes: {
       best_served_with: 'Crispy makki ki roti with white butter (makhan), tandoori roti, dal tadka, and raw onion rings with lemon.',
@@ -1612,6 +1642,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-mix-veg-sabzi',
     slug: 'mix-veg-sabzi',
+    date_published: '2024-08-26',
+    date_modified: '2026-11-22',
     title: 'Restaurant-Style Royal Mix Veg Sabzi',
     title_hi: 'शाही मिक्स वेज सब्ज़ी',
     title_ur: 'شاہی مکس ویج سبزی',
@@ -1633,7 +1665,7 @@ const RAW_RECIPES = [
     reviews_count: 410,
     featured_today: false,
     festival_tags: ['Wedding Special', 'Festive Feast', 'Sunday Dinner'],
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Add crunchy diced bell peppers (capsicum) towards the end of cooking so they retain their crisp texture and vibrant green color.',
     finishing_notes: {
       best_served_with: 'Crispy butter naan, tandoori paratha, jeera rice, and chilled cucumber raita.',
@@ -1719,6 +1751,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-paneer-besan-cheela',
     slug: '10-minute-paneer-stuffed-besan-cheela',
+    date_published: '2024-09-11',
+    date_modified: '2026-11-24',
     title: '10-Minute Paneer-Stuffed Besan Cheela',
     title_hi: '10-मिनट पनीर स्टफ्ड बेसन चीला',
     title_ur: '10 منٹ پنیر اسٹفڈ بیسن چیلا',
@@ -1740,7 +1774,7 @@ const RAW_RECIPES = [
     reviews_count: 340,
     featured_today: false,
     festival_tags: ['Quick Breakfast', 'Hostel Friendly', 'High Protein Morning'],
-    image_url: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'If paneer is unavailable, substitute with 100g grated firm tofu or seasoned mashed potatoes with boiled green peas.',
     finishing_notes: {
       best_served_with: 'Spicy green mint-coriander chutney, tangy tomato ketchup, and a steaming cup of ginger masala chai.',
@@ -1825,6 +1859,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-bhandare-aloo-tamatar',
     slug: 'bhandare-wali-aloo-tamatar-sabzi-cooker',
+    date_published: '2024-09-28',
+    date_modified: '2026-11-25',
     title: 'Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker',
     title_hi: 'कुकर में हलवाई जैसी भंडारे वाली आलू टमाटर सब्ज़ी',
     title_ur: 'بھنڈارے والی آلو ٹماٹر سبزی پریشر ککر میں',
@@ -1846,7 +1882,7 @@ const RAW_RECIPES = [
     reviews_count: 520,
     featured_today: false,
     festival_tags: ['Navratri Feast', 'Temple Bhandara', 'Sunday Puri Sabzi', 'Satvik Feast'],
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'If dry mango powder (amchur) is unavailable, substitute with 1 tsp fresh lemon juice or 1/2 tsp crushed anardana (pomegranate seed powder).',
     finishing_notes: {
       best_served_with: 'Piping hot puffed kuttu or whole-wheat puris, crisp boondi raita, and spicy green chilies fried with salt.',
@@ -1934,6 +1970,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-suji-uttapam-no-curd',
     slug: 'instant-suji-rava-uttapam-without-curd',
+    date_published: '2024-10-15',
+    date_modified: '2026-11-21',
     title: 'Instant Suji (Rava) Uttapam Without Curd or Fermentation',
     title_hi: 'बिना दही और बिना फर्मेंटेशन के झटपट सूजी उत्तपम',
     title_ur: 'بغیر دہی سوجی کا جھٹپٹ اتپم',
@@ -1955,7 +1993,7 @@ const RAW_RECIPES = [
     reviews_count: 285,
     featured_today: false,
     festival_tags: ['Hostel Friendly', 'Quick Breakfast', 'School Tiffin', 'Budget Feast'],
-    image_url: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'If fresh lemon juice is unavailable, substitute with 1/2 tsp dry mango powder (amchur) or 1 tsp white vinegar dissolved in warm water to replicate natural fermentation acidity.',
     finishing_notes: {
       best_served_with: 'Spicy roasted chana dal chutney, coconut chutney, fresh podi (gunpowder) mixed with warm sesame oil, or simple tomato ketchup.',
@@ -2040,6 +2078,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-dhaba-dal-tadka-15m',
     slug: 'dhaba-style-yellow-dal-tadka-15-mins',
+    date_published: '2024-10-30',
+    date_modified: '2026-11-23',
     title: 'Dhaba-Style Yellow Dal Tadka in 15 Minutes',
     title_hi: '15-मिनट ढाबा स्टाइल पीली दाल तड़का',
     title_ur: '15 منٹ ڈھابہ اسٹائل یلو دال تڑکہ',
@@ -2061,7 +2101,7 @@ const RAW_RECIPES = [
     reviews_count: 460,
     featured_today: false,
     festival_tags: ['Dhaba Feast', 'Everyday Comfort', 'Hostel Special', 'Quick Dinner'],
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil or fragrant peanut oil for the double tadka.',
     finishing_notes: {
       best_served_with: 'Steaming hot Jeera Rice, soft ghee-brushed phulkas, crisp fried papad, and spicy sliced red onions with green chilies.',
@@ -2148,6 +2188,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-street-masala-maggi',
     slug: 'street-style-masala-maggi-roasted-peanuts',
+    date_published: '2024-11-12',
+    date_modified: '2026-11-24',
     title: 'Street-Style Masala Maggi with Roasted Peanuts & Veggies',
     title_hi: 'स्ट्रीट स्टाइल मसाला मैगी भुनी मूंगफली और सब्जियों के साथ',
     title_ur: 'اسٹریٹ اسٹائل مصالحہ میگی بھنی مونگ پھلی اور سبزیوں کے ساتھ',
@@ -2169,7 +2211,7 @@ const RAW_RECIPES = [
     reviews_count: 610,
     featured_today: false,
     festival_tags: ['Hostel Late Night', 'Rainy Monsoon Treat', 'Hill Station Nostalgia', 'Quick Snack'],
-    image_url: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'For an extra protein punch, toss in 50g of pan-seared paneer cubes or half a boiled egg across the top.',
     finishing_notes: {
       best_served_with: 'A chilled fizzy lemon soda or piping hot cutting chai and extra roasted peanuts on top for crunch.',
@@ -2256,6 +2298,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-tawa-paneer-tikka',
     slug: 'bina-oven-tandoori-paneer-tikka-on-tawa',
+    date_published: '2024-11-28',
+    date_modified: '2026-11-25',
     title: 'Bina Oven Tandoori Paneer Tikka on Tawa',
     title_hi: 'तवे पर बिना ओवन तंदूरी पनीर टिक्का',
     title_ur: 'بغیر اوون توے پر تندوری پنिर ٹکہ',
@@ -2277,7 +2321,7 @@ const RAW_RECIPES = [
     reviews_count: 580,
     featured_today: false,
     festival_tags: ['Party Starter', 'Weekend Special', 'Diwali Feast', 'Barbecue Comfort'],
-    image_url: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'If paneer is unavailable, swap with firm pressed tofu or button mushrooms; for the live charcoal smoke, a drop of smoked paprika or liquid smoke in the mustard oil provides instant wood-fired depth.',
     finishing_notes: {
       best_served_with: 'Chilled mint-coriander yogurt chutney, thinly sliced onion rings (laccha pyaz) tossed in lemon and chaat masala, and charred lemon wedges.',
@@ -2364,6 +2408,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-khasta-moong-dal-kachori',
     slug: 'halwai-style-crispy-khasta-moong-dal-kachori',
+    date_published: '2024-12-10',
+    date_modified: '2026-11-22',
     title: 'Halwai-Style Crispy Khasta Moong Dal Kachori',
     title_hi: 'हलवाई जैसी खस्ता मूंग दाल कचौरी',
     title_ur: 'حلوائی اسٹائل خستہ مونگ دال کچوری',
@@ -2385,7 +2431,7 @@ const RAW_RECIPES = [
     reviews_count: 490,
     featured_today: false,
     festival_tags: ['Holi Special', 'Diwali Treat', 'Sunday Breakfast', 'Halwai Feast'],
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'For a gluten-free twist, replace all-purpose flour with a blend of fine rice flour and roasted gram flour; for stuffing, soaked yellow split peas (chana dal) can replace moong dal.',
     finishing_notes: {
       best_served_with: 'Piping hot spicy hing-aloo rassa sabzi, sweet tamarind saunth chutney, spicy green chili chutney, and fried salted green chilies.',
@@ -2472,6 +2518,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-mumbai-tawa-pulao',
     slug: 'mumbai-street-style-tawa-pulao-leftover-rice',
+    date_published: '2024-12-24',
+    date_modified: '2026-11-23',
     title: 'Mumbai Street-Style Tawa Pulao with Leftover Rice',
     title_hi: 'बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव',
     title_ur: 'بچے ہوئے چاول سے ممبئی توا پلاؤ',
@@ -2493,7 +2541,7 @@ const RAW_RECIPES = [
     reviews_count: 430,
     featured_today: false,
     festival_tags: ['Street Food Feast', 'Quick Dinner', 'Hostel Special', 'Monsoon Comfort'],
-    image_url: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'If leftover cooked rice is unavailable, cook fresh basmati rice, spread it across a wide tray, and refrigerate for 30 minutes to firm up the grains before tossing.',
     finishing_notes: {
       best_served_with: 'Chilled cucumber-onion raita, crispy roasted papad, and fresh lemon wedges.',
@@ -2579,6 +2627,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-delhi-crispy-aloo-tikki',
     slug: 'delhi-style-crispy-aloo-tikki-chaat',
+    date_published: '2025-01-10',
+    date_modified: '2026-11-25',
     title: 'Delhi Street-Style Crispy Aloo Tikki Chaat',
     title_hi: 'दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट',
     title_ur: 'دہلی اسٹائل کرکری آلو ٹکی چاٹ',
@@ -2600,7 +2650,7 @@ const RAW_RECIPES = [
     reviews_count: 650,
     featured_today: false,
     festival_tags: ['Chaat Party', 'Holi Special', 'Diwali Snack', 'Sunday Evening Street Food'],
-    image_url: 'https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1625398407796-82650a8c135f?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'Instead of washed flattened rice (poha) or rice flour for binding, use 2 tbsp arrowroot or roasted singhare ka atta for a Navratri fasting (vrat) variation.',
     finishing_notes: {
       best_served_with: 'Chilled whisked sweet yogurt, spicy mint-coriander chutney, tangy jaggery-tamarind saunth chutney, thin sev, and fresh pomegranate arils.',
@@ -2685,6 +2735,8 @@ const RAW_RECIPES = [
   {
     id: 'rec-atta-veg-momos-kadai',
     slug: 'bina-maida-atta-veg-momos-in-kadhai',
+    date_published: '2025-01-25',
+    date_modified: '2026-11-26',
     title: 'Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai',
     title_hi: 'कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़',
     title_ur: 'کڑھائی میں بغیر میدہ آٹے کے ویج موموز',
@@ -2706,7 +2758,7 @@ const RAW_RECIPES = [
     reviews_count: 370,
     featured_today: false,
     festival_tags: ['Healthy Snack', 'Evening Chai Treat', 'Hostel Special', 'Street Food Upgrade'],
-    image_url: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&auto=format&fit=crop&q=80',
+    image_url: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=85',
     substitution_tip: 'For stuffing variations, add 100g finely grated paneer, crumbled soya granules, or minced mushrooms with the cabbage and carrots.',
     finishing_notes: {
       best_served_with: 'Fiery red garlic-tomato momo chutney, clear vegetable thukpa broth, and sweet fruit punch.',

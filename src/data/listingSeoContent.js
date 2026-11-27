@@ -12,7 +12,7 @@
 export const RECIPES_HUB_SEO = {
   "en": {
     "heading": "Authentic Indian Culinary Heritage & Precision Step-by-Step Cooking",
-    "overview": "Welcome to the complete authentic Indian recipes catalog on Zaayka, where centuries of traditional culinary heritage converge with modern domestic kitchen precision. Indian cooking is celebrated across the globe for its unmatched diversity, vibrant spice profiles, and distinct regional expressions—spanning the robust, slow-simmered onion-tomato gravies of North India to the aromatic, curry leaf and mustard-tempered tiffins of the South, royal Awadhi dum preparations, and wholesome coastal curries. Here at Zaayka, we believe exceptional cooking should never be clouded by guesswork, vague estimations, or confusing measurements. Every single recipe featured in our catalog has been meticulously developed and verified across multiple cooking rounds in standard domestic home kitchens using everyday utensils like iron kadhais and pressure cookers. Our recipes come equipped with live interactive cooking timers calibrated for critical spice blooming (bhunai) stages, exact ingredient measurements in both standard metric grams and traditional domestic katoris, and real-time mandi grocery cost estimations. Whether you are crafting an elaborate weekend feast or a simple weeknight comfort meal, Zaayka guarantees foolproof, authentic Indian flavors every single time.",
+    "overview": "Welcome to the complete authentic Indian recipes catalog on Zaayka, where centuries of traditional culinary heritage converge with modern domestic kitchen precision. Every recipe featured across our platform is built on three core pillars for foolproof home cooking: step-by-step interactive cooking timers calibrated for critical spice blooming (bhunai) and gentle dum simmering, exact metric and volumetric ingredient measurements (grams, milliliters, cups, and domestic spoons), and clear sensory doneness cues (visual oil separation, aromatic blooms, and texture tests) so you never face scorched spices or guesswork. From rich Mughlai dum biryanis and velvety restaurant-style paneer gravies to homestyle dal-sabzi, crispy teatime snacks, and traditional festival mithai, each dish has been thoroughly tested across home gas burners and induction stoves. Whether you are cooking your very first pot of dal or perfecting a weekend family feast, Zaayka empowers you to cook with complete confidence.",
     "faqsHeading": "Frequently Asked Questions About Zaayka Recipes",
     "faqs": [
       {
@@ -35,7 +35,7 @@ export const RECIPES_HUB_SEO = {
   },
   "hi": {
     "heading": "प्रामाणिक भारतीय पाक विरासत एवं स्टेप-बाय-स्टेप कुकिंग गाइड",
-    "overview": "ज़ायका के संपूर्ण भारतीय पाक कला संग्रह में आपका स्वागत है, जहाँ पीढ़ियों पुरानी पारंपरिक पाक विरासत और आधुनिक घरेलू रसोई तकनीक का अनूठा संगम होता है। भारतीय भोजन अपनी विविध शैलियों, प्रामाणिक खड़े मसालों और क्षेत्रीय विशिष्टताओं के लिए दुनिया भर में मशहूर है—चाहे वह उत्तर भारत के धीमी भुनाई वाले सालन हों, दक्षिण भारत के करी पत्ता और राई के तड़के वाले व्यंजन, या तटीय क्षेत्रों की रसेदार तरकारियाँ। ज़ायका पर हमारा मानना है कि घर पर स्वादिष्ट खाना बनाना कभी भी उलझन भरा नहीं होना चाहिए। हमारी प्रत्येक रेसिपी को साधारण घरेलू गैस स्टोव, लोहे की कड़ाही और सामान्य प्रेशर कुकर में कम से कम तीन बार पकाकर परखा गया है। हमारी हर विधि में मसालों के भूनने के लिए लाइव कुकिंग टाइमर, ग्राम और घरेलू कटोरी के सटीक वैज्ञानिक माप, तथा शुरुआती कुक्स के लिए उपयोगी टिप्स दिए गए हैं। चाहे वीकेंड की दावत हो या सादा भोजन, ज़ायका आपको हर बार असली और शुद्ध स्वाद की गारंटी देता है।",
+    "overview": "ज़ायका के संपूर्ण भारतीय पाक कला संग्रह में आपका स्वागत है, जहाँ पीढ़ियों पुरानी पारंपरिक पाक विरासत और आधुनिक घरेलू रसोई तकनीक का अनूठा संगम होता है। ज़ायका की हर रेसिपी तीन प्रमुख वैज्ञानिक स्तंभों पर आधारित है: मसालों की धीमी भुनाई और दम पकाने के लिए स्टेप-बाय-स्टेप लाइव कुकिंग टाइमर, ग्राम, मिलीलीटर और घरेलू कटोरी के सटीक दोहरे वैज्ञानिक माप, तथा तेल छूटने व खुशबू बदलने के प्रामाणिक सुगंध व बनावट संकेत (Sensory Cues)। चाहे शाही दम बिरयानी हो, मखमली पनीर बटर मसाला, या रोजमर्रा की दाल-सब्जी और त्योहारों की मिठाइयाँ—हमारी हर रेसिपी को घरेलू गैस चूल्हे पर बार-बार परखा गया है ताकि आपकी रसोई में भी बिना किसी अनुमान या डर के 100% प्रामाणिक स्वाद बन सके।",
     "faqsHeading": "ज़ायका रेसिपीज़ से संबंधित अक्सर पूछे जाने वाले सवाल",
     "faqs": [
       {
@@ -815,48 +815,56 @@ export const CATEGORY_DETAIL_SEO = {
 
 export const PANTRY_TOOL_SEO = {
   "en": {
-    "heading": "Smart Kitchen Fridge & Pantry Matcher — Zero-Waste Indian Cooking",
-    "overview": "Welcome to Zaayka's Smart Kitchen Pantry & Fridge Ingredient Matcher, your intelligent digital companion for stress-free, zero-waste Indian home cooking. We all experience those busy evenings staring into an open refrigerator, wondering what wholesome meal can be created from an odd assortment of vegetables like half a cauliflower, two potatoes, a lonely tomato, and a block of paneer. Rather than ordering expensive takeout or letting fresh groceries spoil, our culinary algorithm connects your available ingredients directly with hundreds of authentic, kitchen-tested Indian recipes. By selecting the vegetables and staples currently sitting on your shelves, Zaayka identifies dishes where your ingredients play starring roles, suggests sensible substitutions for missing aromatics, and calculates accurate grocery cost estimates. Whether you are managing busy work schedules, cutting back on household groceries, or looking to experiment with fresh domestic culinary pairings, our pantry matcher turns routine kitchen chaos into wholesome, flavorful homemade dining. Embrace sustainable cooking, cut your monthly household food budget, and rediscover the joy of crafting restaurant-worthy curries, crispy snacks, and hearty pulaos straight from your everyday kitchen pantry.",
-    "faqsHeading": "Frequently Asked Questions About the Smart Pantry Matcher",
+    "heading": "Indian Fridge & Pantry Ingredient Matcher – Zero-Waste Cooking",
+    "overview": "Welcome to Zaayka's Indian Fridge & Pantry Ingredient Matcher, your intelligent culinary companion for stress-free, zero-waste Indian home cooking. We all know the routine of standing before an open refrigerator, wondering what wholesome dinner can be created from an odd assortment of vegetables like two potatoes, a lonely tomato, a handful of green peas, and a block of fresh paneer. Rather than ordering expensive restaurant takeout or letting fresh groceries spoil, our culinary engine connects your available ingredients directly with hundreds of authentic, kitchen-tested Indian recipes. By selecting 2 or more vegetables, dairy items, or pantry staples currently sitting in your kitchen, Zaayka identifies dishes where your ingredients play starring roles, suggests sensible substitutions for missing aromatics, and calculates accurate grocery cost estimates. Whether you want to make homestyle sabzis, rich curries, fragrant pulaos, or quick evening snacks, our ingredient finder turns everyday kitchen ingredients into wholesome, flavorful meals with step-by-step cooking timers.",
+    "faqsHeading": "Frequently Asked Questions About the Fridge Ingredient Matcher",
     "faqs": [
       {
-        "q": "How does the ingredient matching algorithm select recipes?",
-        "a": "The engine analyzes your selected vegetables against key recipe components, ranking recipes by highest compatibility and highlighting what you already have in stock while clearly listing any minor pantry staples needed. Our matching algorithm also calculates cooking difficulty and preparation times."
+        "q": "How do I find Indian recipes using ingredients in my fridge?",
+        "a": "Simply open Zaayka's Fridge & Pantry Ingredient Matcher, check off 2 or more vegetables, dairy items, or pantry staples currently in your refrigerator (such as potatoes, tomatoes, onions, or paneer), and our engine instantly ranks matching authentic Indian curries, sabzis, and rice dishes with step-by-step cooking timers."
       },
       {
-        "q": "What if I am missing secondary spices like kasuri methi or whole cardamom?",
-        "a": "Our recipes highlight core vs optional aromatics; missing minor spices won't ruin a homestyle curry as long as basic cumin, coriander, turmeric, and chili are present in your kitchen pantry. You can also substitute lemon juice or dry mango powder (amchur) for acidity."
+        "q": "Is Zaayka's Indian Fridge Ingredient Matcher free to use?",
+        "a": "Yes, Zaayka's Ingredient Matcher is 100% free with no subscription or account required. You can instantly search and match Indian recipes, calculate grocery costs in INR (₹), and use interactive cooking timers right in your mobile or desktop browser."
       },
       {
-        "q": "How does this tool reduce domestic kitchen food waste?",
-        "a": "By prioritizing recipes that use up perishable produce before it wilts, households save substantial grocery expenditure, prevent nutrient degradation, and eliminate unnecessary food disposal. Sustainable cooking habits also lower monthly kitchen grocery bills significantly."
+        "q": "Why is Zaayka better for Indian cooking than SuperCook or MyFridgeFood?",
+        "a": "Unlike western apps like SuperCook or MyFridgeFood that suggest casseroles or pasta, Zaayka is calibrated specifically for Indian regional home cooking. It understands domestic Indian kitchen staples (tadka spices, besan, curd, paneer, pressure cooker timings, and bhunai techniques) to deliver authentic, foolproof Indian meals."
       },
       {
-        "q": "Are pantry-matched recipes quick enough for busy weeknights?",
-        "a": "Yes, many matched homestyle sabzis, dals, and one-pot rice dishes can be prepared in under 25 to 35 minutes using everyday pressure cookers or simple pans without tedious preparation. Integrated cooking timers guide home cooks through each step without distraction."
+        "q": "Can I search for Indian sabzi and curries with just 2 or 3 leftover vegetables?",
+        "a": "Absolutely. Selecting just 2 or 3 basic vegetables—like potato + tomato, spinach + paneer, or onion + capsicum—unlocks dozens of everyday homestyle Indian sabzis, dals, and quick dinners without requiring a trip to the supermarket."
+      },
+      {
+        "q": "Does the Fridge Ingredient Matcher work in Hindi?",
+        "a": "Yes, Zaayka's Ingredient Matcher is fully bilingual. You can switch to Hindi at /hi/pantry/recipes-by-ingredients where all vegetable names, cooking steps, timers, and grocery cost estimates are rendered in natural, authentic Hindi."
       }
     ]
   },
   "hi": {
-    "heading": "स्मार्ट फ्रिज व किचन पैंट्री रेसिपी फाइंडर — जीरो-वेस्ट भारतीय कुकिंग",
-    "overview": "ज़ायका के शून्य-अन्न बर्बादी स्मार्ट फ्रिज और किचन पैंट्री टूल में आपका हार्दिक स्वागत है। अक्सर व्यस्त दिनचर्या में यह सवाल सबसे बड़ी सिरदर्दी बन जाता है कि 'आज रसोई में क्या पकाएं?' और फ्रिज की दराज में बची 2-3 सब्जियां सूखने लगती हैं। हमारा यह बुद्धिमान टूल आपकी घरेलू बचत और ताजगी का सच्चा साथी है। आपको बस अपनी टोकरी या फ्रिज में उपलब्ध सब्जियां (जैसे आलू, टमाटर, प्याज, शिमला मिर्च या पनीर) चुननी हैं, और हमारा सिस्टम तुरंत 100% परखी हुई पारंपरिक भारतीय डिशेज की सूची निकाल देता है। यह टूल बाज़ार जाने की मजबूरी को खत्म करता है, सब्जियों की बर्बादी रोकता है और घर में मौजूद बुनियादी मसालों के साथ ही स्वादिष्ट, पौष्टिक भोजन तैयार करवाता है। हर रेसिपी के साथ घरेलू गैस की आंच, झटपट तैयारी का समय और प्रति व्यक्ति खर्च का तुरंत ₹ अनुमान भी मिलता है। इससे न केवल आपका कीमती समय बचता है, बल्कि हर भोजन ताज़ा और पौष्टिक बनता है।",
-    "faqsHeading": "स्मार्ट फ्रिज फाइंडर से संबंधित अक्सर पूछे जाने वाले सवाल",
+    "heading": "फ्रिज में रखी सामग्री से भारतीय रेसिपी खोजें (Ingredient Matcher) — जीरो-वेस्ट कुकिंग",
+    "overview": "ज़ायका के शून्य-अन्न बर्बादी स्मार्ट फ्रिज और पैंट्री सामग्री फाइंडर में आपका हार्दिक स्वागत है। अक्सर व्यस्त दिनचर्या में यह सवाल सबसे बड़ी सिरदर्दी बन जाता है कि 'आज रसोई में क्या पकाएं?' और फ्रिज की दराज में बची 2-3 सब्जियां सूखने लगती हैं। हमारा यह बुद्धिमान टूल आपकी घरेलू बचत और ताजगी का सच्चा साथी है। आपको बस अपनी टोकरी या फ्रिज में उपलब्ध सब्जियां (जैसे आलू, टमाटर, प्याज, शिमला मिर्च या पनीर) चुननी हैं, और हमारा सिस्टम तुरंत 100% परखी हुई पारंपरिक भारतीय डिशेज की सूची निकाल देता है। यह टूल बाज़ार जाने की मजबूरी को खत्म करता है, सब्जियों की बर्बादी रोकता है और घर में मौजूद बुनियादी मसालों के साथ ही स्वादिष्ट, पौष्टिक भोजन तैयार करवाता है। हर रेसिपी के साथ घरेलू गैस की आंच, झटपट तैयारी का समय और प्रति व्यक्ति खर्च का तुरंत ₹ अनुमान भी मिलता है। इससे न केवल आपका कीमती समय बचता है, बल्कि हर भोजन ताज़ा और पौष्टिक बनता है।",
+    "faqsHeading": "फ्रिज सामग्री फाइंडर से संबंधित अक्सर पूछे जाने वाले सवाल (FAQs)",
     "faqs": [
       {
-        "q": "यह सामग्री मिलान एल्गोरिदम रेसिपीज का चुनाव कैसे करता है?",
-        "a": "हमारा सिस्टम आपकी चुनी हुई सब्जियों की तुलना रेसिपी की मुख्य सामग्रियों से करता है और सबसे अधिक मैच होने वाली डिशेज को सबसे ऊपर दिखाता है और बताता है कि कौन सी बुनियादी सामग्री आपके पास पहले से है। हमारा एल्गोरिदम तैयारी के समय और रेसिपी की कठिनाई का भी पूरा ध्यान रखता है।"
+        "q": "मैं अपने फ्रिज में रखी सामग्री से भारतीय रेसिपी कैसे खोज सकता हूँ?",
+        "a": "ज़ायका के 'स्मार्ट फ्रिज व पैंट्री सामग्री फाइंडर' पर जाएं और अपने फ्रिज में मौजूद 2 या 3 सब्जियां (जैसे आलू, टमाटर, प्याज या पनीर) चुनें। हमारा सिस्टम तुरंत उन सामग्रियों से बनने वाली प्रामाणिक भारतीय करी, सूखी सब्जी और चावल के व्यंजनों की सूची लाइव कुकिंग टाइमर के साथ दिखा देता है।"
       },
       {
-        "q": "अगर मेरे पास कसूरी मेथी या खड़े मसाले न हों तो क्या रेसिपी बन सकती है?",
-        "a": "बिल्कुल, हमारे व्यंजनों में मुख्य और वैकल्पिक सामग्री अलग-अलग बताई गई है। बुनियादी जीरा, धनिया और हल्दी होने पर भी स्वादिष्ट घरेलू सब्जी आसानी से बन जाती है और स्वाद पर कोई बुरा असर नहीं पड़ता। खटास के लिए आप टमाटर के स्थान पर थोड़ा अमचूर या नींबू का रस भी उपयोग कर सकते हैं।"
+        "q": "क्या ज़ायका का भारतीय फ्रिज इंग्रेडिएंट मैचर पूरी तरह मुफ़्त है?",
+        "a": "हाँ, ज़ायका का फ्रिज इंग्रेडिएंट मैचर 100% मुफ़्त है। इसके उपयोग के लिए किसी सब्सक्रिप्शन या लॉगिन की ज़रूरत नहीं है। आप सीधे अपने मोबाइल या कंप्यूटर ब्राउज़र में सामग्री चुनकर रेसिपी खोज सकते हैं और लाइव टाइमर व ₹ बजट कैलकुलेटर का उपयोग कर सकते हैं।"
       },
       {
-        "q": "यह टूल घरेलू खाने और बजट की बर्बादी रोकने में कैसे मदद करता है?",
-        "a": "फ्रिज में बची सब्जियों के खराब होने से पहले उनका सही उपयोग करके आप हर महीने किराना खर्च में बचत करते हैं और पर्यावरण के प्रति जिम्मेदार बनते हैं जिससे अन्न का अपमान नहीं होता। बची सब्जियों का सही उपयोग हर महीने घरेलू रसोई के बजट में भारी बचत कराता है।"
+        "q": "सुपरकुक (SuperCook) या मायफ्रिजफूड (MyFridgeFood) की तुलना में ज़ायका भारतीय कुकिंग के लिए बेहतर क्यों है?",
+        "a": "सुपरकुक या मायफ्रिजफूड जैसे विदेशी ऐप्स पास्ता और बेक्ड डिशेज सुझाते हैं, जबकि ज़ायका को खास भारतीय घरेलू रसोई के अनुसार तैयार किया गया है। यह तड़का मसाले, बेसन, दही, पनीर, कुकर टाइमिंग और मसालों की भुनाई को समझकर प्रामाणिक भारतीय भोजन तैयार कराता है।"
       },
       {
-        "q": "क्या इन रेसिपीज को कामकाजी दिनों में झटपट बनाया जा सकता है?",
-        "a": "जी हाँ, अधिकतर मैच होने वाली दाल-सब्जियां और पुलाव 25 से 30 मिनट में साधारण प्रेशर कुकर या कड़ाही में आसानी से तैयार हो जाते हैं जो व्यस्त शामों के लिए एकदम उपयुक्त हैं। हर स्टेप में दिया गया लाइव कुकिंग टाइमर खाना जलने से बचाता है।"
+        "q": "क्या सिर्फ 2 या 3 बची हुई सब्जियों से भारतीय सूखी सब्जी या तरीदार करी खोजी जा सकती है?",
+        "a": "बिल्कुल, यदि आपके फ्रिज में केवल 2 या 3 सब्जियां हैं (जैसे आलू + मटर, पालक + पनीर, या प्याज + शिमला मिर्च), तो भी हमारा सिस्टम दर्जनों स्वादिष्ट दैनिक भारतीय सब्जियां और दालें तुरंत सुझा देता है।"
+      },
+      {
+        "q": "क्या फ्रिज इंग्रेडिएंट मैचर हिंदी में भी काम करता है?",
+        "a": "जी हाँ, ज़ायका का इंग्रेडिएंट फाइंडर हिंदी और अंग्रेजी दोनों भाषाओं में पूर्णतः उपलब्ध है। आप /hi/pantry/recipes-by-ingredients पर जाकर सभी सब्जियों के नाम, पकाने की विधि, टाइमर और लागत अनुमान शुद्ध एवं सरल हिंदी में देख सकते हैं।"
       }
     ]
   }

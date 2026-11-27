@@ -1246,7 +1246,7 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
               {/* Realistic Google Search Card Snippet */}
               <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-black/50 border border-neutral-200 dark:border-neutral-800 space-y-1 font-sans">
                 <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block truncate font-medium">
-                  https://zaayka.in › recipe › {customSlug}
+                  https://www.zaayka.in › recipe › {customSlug}
                 </span>
                 <h4 className="text-sm font-semibold text-[#1A0DAB] dark:text-[#8AB4F8] hover:underline cursor-pointer line-clamp-2 leading-snug">
                   {recipeName} — Authentic Indian Recipe | Zaayka

@@ -29,7 +29,8 @@ export function getRecipePermalink(recipe) {
  */
 export function getCategoryPermalink(categoryName) {
   if (!categoryName) return '/recipes';
-  return `/category/${slugify(categoryName)}`;
+  const clean = slugify(categoryName).replace(/-recipes$/, '');
+  return `/category/${clean}-recipes`;
 }
 
 /**

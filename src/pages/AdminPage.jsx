@@ -366,12 +366,12 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
   const handleRegenerateSitemap = () => {
     const today = new Date().toISOString().split('T')[0];
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-    xml += `  <url><loc>https://zaayka.in/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n`;
-    xml += `  <url><loc>https://zaayka.in/recipes</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>\n`;
-    xml += `  <url><loc>https://zaayka.in/fridge</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
-    xml += `  <url><loc>https://zaayka.in/festivals</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
+    xml += `  <url><loc>https://www.zaayka.in/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n`;
+    xml += `  <url><loc>https://www.zaayka.in/recipes</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>\n`;
+    xml += `  <url><loc>https://www.zaayka.in/pantry/recipes-by-ingredients</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
+    xml += `  <url><loc>https://www.zaayka.in/festivals</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
     recipes.forEach(r => {
-      xml += `  <url><loc>https://zaayka.in/recipe/${r.slug || r.id}</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
+      xml += `  <url><loc>https://www.zaayka.in/recipe/${r.slug || r.id}</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
     });
     xml += `</urlset>`;
 
@@ -391,17 +391,17 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
     setIsPingingIndexNow(true);
     try {
       const urls = [
-        'https://zaayka.in/',
-        'https://zaayka.in/recipes',
-        'https://zaayka.in/fridge',
-        'https://zaayka.in/festivals',
-        ...recipes.map(r => `https://zaayka.in/recipe/${r.slug || r.id}`)
+        'https://www.zaayka.in/',
+        'https://www.zaayka.in/recipes',
+        'https://www.zaayka.in/pantry/recipes-by-ingredients',
+        'https://www.zaayka.in/festivals',
+        ...recipes.map(r => `https://www.zaayka.in/recipe/${r.slug || r.id}`)
       ];
 
       const payload = {
-        host: 'zaayka.in',
+        host: 'www.zaayka.in',
         key: 'zaayka786indexnow2026',
-        keyLocation: 'https://zaayka.in/zaayka786indexnow2026.txt',
+        keyLocation: 'https://www.zaayka.in/zaayka786indexnow2026.txt',
         urlList: urls
       };
 

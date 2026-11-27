@@ -34,8 +34,8 @@ export const FOOTER_SECTIONS = [
   {
     title: 'About & Editorial',
     links: [
-      { label: 'About Zaayka', path: '/about' },
-      { label: 'Contact Us', path: '/contact' },
+      { label: 'About Zaayka', path: '/about-us' },
+      { label: 'Contact Us', path: '/contact-us' },
       { label: 'Editorial & Kitchen Policy', path: '/editorial-policy' },
       { label: 'XML Sitemap Index', path: '/sitemap.xml' }
     ]
@@ -44,7 +44,7 @@ export const FOOTER_SECTIONS = [
     title: 'Trust & Legal Policies',
     links: [
       { label: 'Privacy Policy', path: '/privacy-policy' },
-      { label: 'Terms & Conditions', path: '/terms' },
+      { label: 'Terms & Conditions', path: '/terms-and-conditions' },
       { label: 'Recipe & Health Disclaimer', path: '/disclaimer' }
     ]
   }
@@ -164,7 +164,9 @@ export default function Footer({ onNavigate }) {
               </div>
 
               <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#A1A1AA] leading-relaxed max-w-2xl font-normal">
-                Zaayka brings the rich heritage of authentic Indian home cooking to modern rasois. Every recipe is meticulously kitchen-tested with accurate measurements, live cooking timers, cost estimators, and smart fridge ingredient matching.
+                {currentLang === 'hi'
+                  ? 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर, सटीक माप और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।'
+                  : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in ₹.'}
               </p>
 
               {/* Trust & Quality Badges & PWA Install Button */}
@@ -375,7 +377,7 @@ export default function Footer({ onNavigate }) {
             </div>
             <nav aria-label="E-E-A-T Trust and Statutory Policies" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 touch-row">
               <a
-                href="/about-us"
+                href={resolveFooterPath('/about-us')}
                 onClick={(e) => handleNav('/about-us', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="About Zaayka editorial standards and kitchen team"
@@ -384,7 +386,7 @@ export default function Footer({ onNavigate }) {
               </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="/editorial-policy"
+                href={resolveFooterPath('/editorial-policy')}
                 onClick={(e) => handleNav('/editorial-policy', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka kitchen testing and recipe verification editorial policy"
@@ -393,7 +395,7 @@ export default function Footer({ onNavigate }) {
               </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="/contact-us"
+                href={resolveFooterPath('/contact-us')}
                 onClick={(e) => handleNav('/contact-us', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Contact Zaayka culinary desk and customer support"
@@ -402,7 +404,7 @@ export default function Footer({ onNavigate }) {
               </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="/privacy-policy"
+                href={resolveFooterPath('/privacy-policy')}
                 onClick={(e) => handleNav('/privacy-policy', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Privacy Policy and data protection"
@@ -411,7 +413,7 @@ export default function Footer({ onNavigate }) {
               </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="/terms-and-conditions"
+                href={resolveFooterPath('/terms-and-conditions')}
                 onClick={(e) => handleNav('/terms-and-conditions', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Terms of Service and usage agreement"
@@ -420,7 +422,7 @@ export default function Footer({ onNavigate }) {
               </a>
               <span className="text-neutral-300 dark:text-neutral-700 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="/disclaimer"
+                href={resolveFooterPath('/disclaimer')}
                 onClick={(e) => handleNav('/disclaimer', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="Zaayka Recipe, nutrition, and health disclaimer"

@@ -53,7 +53,7 @@ export function getCleanRecipeName(recipe, lang = 'en') {
   // Curated clean names for high-traffic dish recognition
   const slug = recipe?.slug || recipe?.id || '';
   const knownNames = {
-    'hyderabadi-dum-biryani': 'Hyderabadi Dum Biryani',
+    'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
     'butter-chicken': 'Butter Chicken',
     'paneer-butter-masala': 'Paneer Butter Masala',
     'veg-pulao': 'Royal Veg Pulao',
@@ -166,6 +166,11 @@ export function getCategoryMetadata(categorySlug, lang = 'en') {
     description = `Explore authentic ${formattedName} recipes with cooking timers, ingredient cost & step-by-step chef guides on Zaayka.`;
   }
 
+  const cleanSlug = String(categorySlug || '')
+    .replace(/^\/(?:hi\/)?category\//, '')
+    .replace(/-recipes$/, '')
+    .trim();
+
   return {
     title: clampText(title, 58),
     description: clampText(description, 128),
@@ -173,7 +178,7 @@ export function getCategoryMetadata(categorySlug, lang = 'en') {
     ogDescription: description,
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonical: `/category/${categorySlug}-recipes`
+    canonical: isHindi ? `/hi/category/${cleanSlug}-recipes` : `/category/${cleanSlug}-recipes`
   };
 }
 

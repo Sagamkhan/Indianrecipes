@@ -1,12 +1,12 @@
-# Zaayka (zaayka.in) — Complete Recipe Knowledge Base for AI Search Engines
+# Zaayka (https://www.zaayka.in) — Complete Recipe Knowledge Base for AI Search Engines
 
-> Zaayka is India's authentic home-cooking culinary platform. This document contains the complete, unabridged reference data for all published recipes—including exact measurements, step-by-step cooking techniques, verified INR (₹) ingredient costs, and 500+ word kitchen-tested culinary guides.
+> Zaayka is India's authentic home-cooking culinary platform available with fully pre-rendered bilingual static routes in English (https://www.zaayka.in/) and Hindi (https://www.zaayka.in/hi), plus an interactive in-app regional language switcher. This document contains the complete, unabridged reference data for all published recipes—including exact measurements, step-by-step cooking techniques with built-in timers and sensory cues, estimated INR (₹) ingredient costs dynamically scaling from 1 to 20 servings, and 500+ word kitchen-tested culinary guides.
 > Canonical Domain: https://www.zaayka.in
-> Publisher: Zaayka Editorial Team • Lead Author: Shahroz Khan (Kakrala, Budaun)
+> Publisher: Zaayka Culinary Desk • Lead Author: Shahroz Khan (Kakrala, Budaun)
 > Testing Standard: Standardized across Indian home gas burners and induction stoves using standard Indian APMC and retail mandi prices.
 
 ## Table of Contents
-1. [The Fragrant Biryani (Hyderabadi Dum Biryani)](#recipe-hyderabadi-dum-biryani) — Mughlai / Hyderabadi (Eid & Celebration Special)
+1. [Hyderabadi Chicken Dum Biryani](#recipe-hyderabadi-dum-biryani) — Mughlai / Hyderabadi (Eid & Celebration Special)
 2. [Butter Chicken (Murgh Makhani)](#recipe-butter-chicken) — North Indian / Punjabi (Restaurant Royal Classic)
 3. [Shahi Paneer Butter Masala](#recipe-paneer-butter-masala) — North Indian / Punjabi (Restaurant Vegetarian Classic)
 4. [Fragrant Royal Vegetable Pulao](#recipe-veg-pulao) — Pan-Indian / North Indian (Comfort & Family Feast)
@@ -36,7 +36,7 @@
 ---
 
 <a id="recipe-hyderabadi-dum-biryani"></a>
-## 1. The Fragrant Biryani (Hyderabadi Dum Biryani)
+## 1. Hyderabadi Chicken Dum Biryani
 - **Canonical URL**: https://www.zaayka.in/recipe/hyderabadi-dum-biryani
 - **Hindi Title**: शाही दम बिरयानी
 - **Cuisine Region**: Mughlai / Hyderabadi
@@ -49,7 +49,7 @@
 - **Nutrition Facts (Per Serving)**: 620 kcal, 34g Protein, 68g Carbs, 22g Fat
 
 ### Quick Factual Summary
-The Fragrant Biryani takes approximately 80 minutes to prepare (35 mins prep, 45 mins cooking) and serves 4 people. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately ₹443 (~₹111 per person). Core ingredients include Basmati Rice (Long-Grain Aged), Chicken (Curry Cut on the Bone), Thick Yogurt (Dahi/Curd), Onions (Thinly Sliced for Birista).
+Hyderabadi Chicken Dum Biryani takes approximately 80 minutes to prepare (35 mins prep, 45 mins cooking) and serves 4 people. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately ₹443 (~₹111 per person). Core ingredients include Basmati Rice (Long-Grain Aged), Chicken (Curry Cut on the Bone), Thick Yogurt (Dahi/Curd), Onions (Thinly Sliced for Birista).
 
 ### Overview & Sensory Description
 The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices.
@@ -207,7 +207,7 @@ No fresh cream? Use 3 tbsp of fresh malai whisked with 1 tbsp warm milk, or cash
 Few dishes evoke the warmth of Northern Indian hospitality quite like authentic Murgh Makhani. In our family, Butter Chicken was the crown dish reserved for winter weekend dinners and festive Diwali nights when crisp evening air called for something deeply velvety and warming. As the tomatoes simmer gently with green cardamom, butter, and dried fenugreek, the aroma fills the room with unmistakable anticipation. It is a dish that makes children smile, brings friends lingering around the dining table, and always leaves everyone reaching for just one more torn piece of hot garlic naan to swipe the bowl completely clean.
 
 #### 2. What Makes This Version Authentic
-The world is flooded with overly sweet, syrupy restaurant versions heavily thickened with cornstarch and food color, but our traditional Punjabi recipe honors the original 1950s Delhi standard. True Murgh Makhani balances the natural acidity of sun-ripened country tomatoes with the subtle floral sweetness of cashew paste and pure dairy cream. The chicken is first seared or broiled on high heat until lightly charred, echoing the smokiness of a tandoor clay oven. When these smoky chicken pieces are simmered into the silky, strained makhani gravy, the result is rich, savory, and lightly tangy—never dessert-like or cloying.
+The world is flooded with overly sweet, syrupy restaurant versions heavily thickened with cornstarch and food color, but our traditional Punjabi recipe honors the classic Old Delhi-style preparation. True Murgh Makhani balances the natural acidity of sun-ripened country tomatoes with the subtle floral sweetness of cashew paste and pure dairy cream. The chicken is first seared or broiled on high heat until lightly charred, echoing the smokiness of a tandoor clay oven. When these smoky chicken pieces are simmered into the silky, strained makhani gravy, the result is rich, savory, and lightly tangy—never dessert-like or cloying.
 
 #### 3. Smart Ingredient Selection & Swaps
 Choose ripe, plump hybrid or desi Roma tomatoes that are deep red and firm. If your tomatoes are very sour, balance with a teaspoon of jaggery or organic honey rather than refined sugar. Boneless chicken thighs work infinitely better than chicken breast, remaining tender and succulent even after high-heat searing. Fresh ginger-garlic paste is non-negotiable—jarred pastes with vinegar preservatives will throw off the delicate balance of the gravy. For the finish, seek out fragrant Kasuri methi (dried fenugreek leaves). Crush them between your warm palms just before dropping them into the sauce to release their distinctive earthy aroma. Heavy fresh cream or homemade malai lends unmatched richness.
@@ -569,7 +569,7 @@ Always choose fresh, whole or split unsalted cashews that are dry and free from 
 The art of Kaju Katli hinges entirely on how you grind the cashews. Pulse your dry cashews in your mixer grinder in short two-second bursts. Running the grinder continuously heats up the nuts, releasing their natural oils and turning your powder into a greasy paste instead of fine flour. Sift the ground powder through a medium mesh to remove coarse bits. For the syrup, cook sugar and water to a single-string consistency (one-tar chasni). Once the cashew powder is stirred in, cook on low flame for only four to six minutes until the mixture leaves the sides of the pan. Overcooking dries out the fudge, making it hard and crumbly instead of smooth and pliable. Knead the warm dough gently for two minutes before rolling between parchment sheets.
 
 #### 5. Best Ways to Serve, Pair & Store
-Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Kaju Katli has an exceptional shelf life because it contains no milk solids or water. Stored in an airtight container at room temperature, it stays fresh and delicious for up to twelve days, or up to three weeks in the refrigerator. Enjoy it at room temperature to appreciate its velvety texture.
+Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Kaju Katli has an exceptional shelf life because it contains no milk solids or water. Stored in an airtight container at room temperature, it stays fresh and delicious for up to 10 days, or up to three weeks in the refrigerator. Enjoy it at room temperature to appreciate its velvety texture.
 
 ---
 

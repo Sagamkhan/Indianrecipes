@@ -50,9 +50,9 @@ export function getAnalyticsData() {
         viewsByPath: {
           '/': 620,
           '/recipes': 380,
-          '/fridge': 210,
+          '/pantry/recipes-by-ingredients': 210,
           '/festivals': 145,
-          '/recipe/hyderabadi-chicken-dum-biryani-recipe': 185,
+          '/recipe/hyderabadi-dum-biryani': 185,
           '/recipe/paneer-butter-masala': 130,
           '/recipe/butter-chicken': 115
         },
@@ -142,9 +142,9 @@ export function getLiveActiveVisitors() {
   const count = Math.max(5, baseVisitors + variance);
 
   const activePages = [
-    { title: 'Hyderabadi Chicken Dum Biryani', path: '/recipe/hyderabadi-chicken-dum-biryani-recipe', count: Math.ceil(count * 0.35) },
+    { title: 'Hyderabadi Dum Biryani', path: '/recipe/hyderabadi-dum-biryani', count: Math.ceil(count * 0.35) },
     { title: 'Restaurant Style Paneer Butter Masala', path: '/recipe/paneer-butter-masala', count: Math.ceil(count * 0.25) },
-    { title: 'Smart Fridge Ingredient Finder', path: '/fridge', count: Math.ceil(count * 0.20) },
+    { title: 'Smart Fridge Ingredient Finder', path: '/pantry/recipes-by-ingredients', count: Math.ceil(count * 0.20) },
     { title: 'All Recipes Discovery Hub', path: '/recipes', count: Math.ceil(count * 0.12) },
     { title: 'Zaayka Homepage', path: '/', count: Math.max(1, Math.ceil(count * 0.08)) }
   ];

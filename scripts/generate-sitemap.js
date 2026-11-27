@@ -7,8 +7,8 @@
  * 2. public/sitemap-pages.xml (All static, legal, tool, festival, and category pages)
  * 3. public/sitemap-posts.xml (All recipe posts with priority 0.9 and weekly changefreq)
  * 
- * Standardizes 100% on canonical https://zaayka.in (no www).
- * Strictly excludes private/admin routes (/zaayka-control-786, /admin, /api).
+ * Standardizes 100% on canonical https://www.zaayka.in.
+ * Strictly excludes private/admin routes (/zaayka-control-786, /admin, /api) and 301-redirected aliases.
  */
 
 import fs from 'fs';
@@ -37,18 +37,17 @@ export async function generateSitemap() {
   // -------------------------------------------------------------------------
   const pageUrls = [];
 
-  // Core Static Pages (English & Hindi Pairs)
+  // Core Static Pages (English & Hindi Pairs — exact canonical URLs only)
   const corePages = [
     { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
     { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
     { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
-    { enPath: '/categories', hiPath: '/hi/categories', priority: '0.8', changefreq: 'weekly' },
     { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', priority: '0.8', changefreq: 'weekly' },
-    { enPath: '/about', hiPath: '/hi/about', priority: '0.8', changefreq: 'monthly' },
-    { enPath: '/contact', hiPath: '/hi/contact', priority: '0.8', changefreq: 'monthly' },
+    { enPath: '/about-us', hiPath: '/hi/about-us', priority: '0.8', changefreq: 'monthly' },
+    { enPath: '/contact-us', hiPath: '/hi/contact-us', priority: '0.8', changefreq: 'monthly' },
     { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', priority: '0.7', changefreq: 'monthly' },
     { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/terms', hiPath: '/hi/terms', priority: '0.7', changefreq: 'monthly' },
+    { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', priority: '0.7', changefreq: 'monthly' },
     { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' }
   ];
 
@@ -147,7 +146,7 @@ export async function generateSitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => {
-  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>`;
+  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>`;
   if (u.alternates && Array.isArray(u.alternates)) {
     u.alternates.forEach(alt => {
       xmlEntry += `\n    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.href}"/>`;
@@ -178,22 +177,19 @@ ${urls.map(u => {
       { lang: 'hi', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
+    const recipeLastmod = recipe.date_modified || recipe.date_published || TODAY;
 
     // English Recipe Entry
     postUrls.push({
       loc: enUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.9',
+      lastmod: recipeLastmod,
       alternates
     });
 
     // Hindi Recipe Entry
     postUrls.push({
       loc: hiUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.9',
+      lastmod: recipeLastmod,
       alternates
     });
   });

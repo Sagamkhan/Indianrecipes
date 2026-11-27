@@ -12,7 +12,7 @@ import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { PANTRY_TOOL_SEO } from '../data/listingSeoContent';
-import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
+import { generateFaqPageJsonLd, generateWebApplicationJsonLd } from '../utils/schemaGenerator';
 
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
@@ -110,25 +110,27 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
 
   const canonicalPath = isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients';
   const seoData = isHi ? PANTRY_TOOL_SEO.hi : PANTRY_TOOL_SEO.en;
+  const webAppSchema = useMemo(() => generateWebApplicationJsonLd(isHi ? 'hi' : 'en'), [isHi]);
+  const faqSchema = useMemo(() => generateFaqPageJsonLd(seoData.faqs), [seoData]);
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 100% Google Rich Results SEO Head Manager */}
       <SEOHead
-        title={isHi ? "स्मार्ट फ्रिज व पैंट्री रेसिपी फाइंडर — आज क्या बनाएं? | Zaayka" : "Smart Fridge & Indian Kitchen Pantry Recipe Matcher | Zaayka"}
-        description={isHi ? "अपने फ्रिज की सब्जियों से बनाएं प्रामाणिक भारतीय रेसिपी। कुकिंग टाइमर और बजट कैलकुलेटर के साथ स्वादिष्ट खाना बनाएं।" : "Select ingredients in your refrigerator to discover matching authentic Indian recipes. Save money, reduce food waste & cook delicious meals instantly."}
+        title={isHi ? "फ्रिज में रखी सामग्री से भारतीय रेसिपी खोजें (Ingredient Matcher) | ज़ायका" : "Indian Fridge & Pantry Ingredient Matcher – Find Recipes by Ingredients | Zaayka"}
+        description={isHi ? "अपने फ्रिज में रखी सब्जियों और मसालों से बनाएं स्वादिष्ट भारतीय रेसिपी। जीरो-वेस्ट कुकिंग, लाइव टाइमर और सटीक सामग्री माप के साथ।" : "Match Indian recipes using available fridge vegetables and pantry staples. Find delicious curries, sabzis, and rice dishes with step-by-step cooking timers."}
         canonical={canonicalPath}
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'स्मार्ट पैंट्री' : 'Smart Pantry', item: canonicalPath }
         ]}
-        schema={generateFaqPageJsonLd(seoData.faqs)}
+        schema={[webAppSchema, faqSchema]}
       />
       
       {/* 1. Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-2 pt-2">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 dark:text-white tracking-tight">
-          {isHi ? "मेरे फ्रिज में क्या है — स्मार्ट पैंट्री रेसिपी फाइंडर" : (t('fridgeTitle', "What's in My Fridge"))}
+          {isHi ? "फ्रिज में रखी सामग्री से भारतीय रेसिपी खोजें (Ingredient Matcher)" : "Indian Fridge & Pantry Ingredient Matcher – Find Recipes by Ingredients"}
         </h1>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-medium">
           {isHi ? (
@@ -520,6 +522,168 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
         </div>
 
       </div>
+
+      {/* How It Works Section (Step-by-Step Fact Guide) */}
+      <section className="bg-white dark:bg-[#1E1E1E] border border-[#F2E8DC] dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="border-b border-[#F2E8DC] dark:border-neutral-800 pb-3">
+          <h2 className="text-lg sm:text-xl font-black text-neutral-900 dark:text-white">
+            {isHi ? "स्मार्ट फ्रिज व पैंट्री फाइंडर कैसे काम करता है?" : "How Zaayka's Indian Fridge & Pantry Matcher Works"}
+          </h2>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+            {isHi ? "बिना बाज़ार गए अपने घर में उपलब्ध सब्जियों से पौष्टिक और स्वादिष्ट भोजन तैयार करने के 3 आसान कदम:" : "Three simple steps to transform vegetables and pantry staples into authentic home-cooked meals:"}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-neutral-600 dark:text-neutral-300">
+          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+            <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">1</div>
+            <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "1. फ्रिज व पैंट्री सामग्री चुनें" : "1. Select Fridge & Pantry Items"}</h3>
+            <p className="leading-relaxed">
+              {isHi 
+                ? "अपनी रसोई, फ्रिज या सब्जी की टोकरी में उपलब्ध 2 या अधिक सामग्री (जैसे आलू, प्याज, टमाटर, पनीर, दही, या बची हुई सामग्री) पर टिक करें।"
+                : "Check off 2 or more vegetables, dairy items, or pantry staples currently in your refrigerator (such as potatoes, onions, tomatoes, spinach, or paneer)."}
+            </p>
+          </div>
+          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+            <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">2</div>
+            <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "2. स्मार्ट भारतीय रेसिपी मैचिंग" : "2. Instant Recipe Compatibility"}</h3>
+            <p className="leading-relaxed">
+              {isHi
+                ? "हमारा कलिनरी एल्गोरिदम तुरंत 100% परखी हुई भारतीय रेसिपीज को स्कोर करता है और अधिकतम मैच होने वाले व्यंजनों को सबसे ऊपर दिखाता है।"
+                : "Our culinary engine scores authentic Indian dishes against your selection, prioritizing meals you can prepare immediately without extra grocery runs."}
+            </p>
+          </div>
+          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+            <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">3</div>
+            <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "3. लाइव टाइमर के साथ पकाएं" : "3. Cook with Step Timers"}</h3>
+            <p className="leading-relaxed">
+              {isHi
+                ? "स्टेप-बाय-स्टेप निर्देशों, सटीक मसालों के माप और लाइव कुकिंग टाइमर के साथ प्रामाणिक स्वाद बनाएं ताकि कोई भी मसाला जले नहीं।"
+                : "Follow kitchen-tested step instructions with integrated countdown timers and sensory doneness cues so your spices never scorch."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Indian Fridge Ingredient Combinations (Semantic Crawlable Internal Links) */}
+      <section className="bg-white dark:bg-[#1E1E1E] border border-[#F2E8DC] dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="border-b border-[#F2E8DC] dark:border-neutral-800 pb-3">
+          <h2 className="text-lg sm:text-xl font-black text-neutral-900 dark:text-white">
+            {isHi ? "लोकप्रिय भारतीय फ्रिज सामग्री संयोजन (Popular Fridge Combos)" : "Popular Indian Fridge Ingredient Combinations"}
+          </h2>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+            {isHi ? "अक्सर भारतीय घरों के फ्रिज में उपलब्ध रहने वाली आम सामग्रियों से बनने वाले प्रामाणिक व्यंजन:" : "Quick culinary inspiration for common ingredient pairings found in Indian home kitchens:"}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Combo 1: Aloo + Matar + Tomato */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🥔 {isHi ? 'आलू + मटर + टमाटर' : 'Aloo + Matar + Tomato'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/aloo-gobhi-matar' : '/recipe/aloo-gobhi-matar'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'आलू गोभी मटर' : 'Aloo Gobhi Matar'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker' : '/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'भंडारे वाली आलू टमाटर सब्जी' : 'Bhandare Wali Aloo Tamatar'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 20m →</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Combo 2: Paneer + Capsicum + Onion */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🧀 {isHi ? 'पनीर + शिमला मिर्च + प्याज' : 'Paneer + Capsicum + Onion'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/paneer-butter-masala' : '/recipe/paneer-butter-masala'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही पनीर बटर मसाला' : 'Paneer Butter Masala'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 40m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/bina-oven-tandoori-paneer-tikka-on-tawa' : '/recipe/bina-oven-tandoori-paneer-tikka-on-tawa'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'तवा तंदूरी पनीर टिक्का' : 'Tandoori Paneer Tikka (Tawa)'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Combo 3: Besan + Curd (Dahi) */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🥣 {isHi ? 'बेसन + दही' : 'Besan + Curd (Dahi)'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/10-minute-paneer-stuffed-besan-cheela' : '/recipe/10-minute-paneer-stuffed-besan-cheela'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'पनीर स्टफ्ड बेसन चीला' : 'Paneer Stuffed Besan Cheela'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 15m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/besan-ladoo' : '/recipe/besan-ladoo'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'दानेदार बेसन लड्डू' : 'Ghee Roasted Besan Ladoo'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Combo 4: Leftover Cooked Rice + Mixed Veggies */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🍚 {isHi ? 'बचे चावल + मिक्स वेज' : 'Leftover Rice + Mixed Veggies'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/mumbai-street-style-tawa-pulao-leftover-rice' : '/recipe/mumbai-street-style-tawa-pulao-leftover-rice'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'मुंबई स्ट्रीट स्टाइल तवा पुलाव' : 'Mumbai Street Tawa Pulao'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 20m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/veg-pulao' : '/recipe/veg-pulao'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही वेज पुलाव' : 'Royal Vegetable Pulao'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Combo 5: Bread + Boiled Potato */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🥪 {isHi ? 'ब्रेड + उबले आलू' : 'Bread + Boiled Potato'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/delhi-style-crispy-aloo-tikki-chaat' : '/recipe/delhi-style-crispy-aloo-tikki-chaat'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'दिल्ली स्टाइल कुरकुरी आलू टिक्की' : 'Delhi Style Aloo Tikki Chaat'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/crispy-samosa' : '/recipe/crispy-samosa'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'कुरकुरा पंजाबी समोसा' : 'Crispy Punjabi Samosa'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 35m →</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Combo 6: Spinach (Palak) + Paneer / Dal */}
+          <div className="bg-[#FFFDF9] dark:bg-[#251A14] rounded-2xl border border-[#F3E5D8] dark:border-[#3E281C] p-4 space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
+              🥬 {isHi ? 'पालक + पनीर / दाल' : 'Spinach (Palak) + Paneer/Dal'}
+            </span>
+            <h3 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{isHi ? 'बनने वाले लोकप्रिय व्यंजन:' : 'Matching Dishes on Zaayka:'}</h3>
+            <div className="space-y-2">
+              <a href={isHi ? '/hi/recipe/palak-paneer' : '/recipe/palak-paneer'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'लहसुनी पालक पनीर' : 'Restaurant Style Palak Paneer'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+              </a>
+              <a href={isHi ? '/hi/recipe/dhaba-style-yellow-dal-tadka-15-mins' : '/recipe/dhaba-style-yellow-dal-tadka-15-mins'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'ढाबा स्टाइल पीली दाल तड़का' : 'Dhaba Style Dal Tadka'}</span>
+                <span className="text-[11px] text-neutral-500">⏱️ 15m →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* In-Depth Smart Pantry Tool Overview & Visible FAQs (350+ words, <20% overlap) */}
       <ListingSeoSection seoData={seoData} isHi={isHi} />

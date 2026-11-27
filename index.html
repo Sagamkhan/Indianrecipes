@@ -83,9 +83,14 @@
           "name": "Zaayka",
           "alternateName": ["Zaayka Recipes", "Zaayka PWA", "ज़ायका"],
           "url": "https://www.zaayka.in/",
+          "description": "Zaayka is an Indian cooking platform featuring step-by-step recipes with cooking timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in INR.",
+          "inLanguage": ["en", "hi"],
+          "publisher": {
+            "@id": "https://www.zaayka.in/#organization"
+          },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://www.zaayka.in/?q={search_term_string}",
+            "target": "https://www.zaayka.in/recipes?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
@@ -93,8 +98,20 @@
           "@type": "Organization",
           "@id": "https://www.zaayka.in/#organization",
           "name": "Zaayka",
+          "alternateName": ["ज़ायका", "Zaayka Recipes"],
           "url": "https://www.zaayka.in/",
-          "logo": "https://www.zaayka.in/zaayka-logo.png",
+          "logo": "https://www.zaayka.in/zaayka-logo.webp",
+          "description": "Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.",
+          "inLanguage": ["en", "hi"],
+          "areaServed": "India",
+          "knowsAbout": [
+            "Indian Cuisine",
+            "Step-by-Step Indian Recipes",
+            "Ingredient-Based Recipe Search",
+            "Indian Cooking Cost Calculation",
+            "Vegetarian Indian Cooking",
+            "Indian Festival Sweets"
+          ],
           "sameAs": [
             "https://www.trustpilot.com/review/zaayka.in",
             "https://www.pinterest.com/zaaykain/",
@@ -114,8 +131,10 @@
           }
         }
       ]
-    }
     </script>
+
+    <!-- WeBotApp Signal Analytics & Behavioral Tag -->
+    <script defer src="https://signal.webotapp.com/tracker.js" data-site-id="zaayka.in"></script>
   </head>
   <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
     <div id="root"></div>

@@ -8,6 +8,8 @@
  * - Organization: Entity signals & E-E-A-T
  */
 
+import { formatDualMeasurement, getStepSensoryCue } from '../data/recipeSensoryData.js';
+
 const BASE_URL = 'https://www.zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
@@ -57,33 +59,42 @@ export function generateRecipeJsonLd(recipe, options = {}) {
   const servings = options.servings || recipe.servings || 4;
   const multiplier = options.servingsMultiplier || 1;
 
-  // Format ingredients cleanly without undefined
+  // Format ingredients cleanly with dual metric & volumetric measurements
   const recipeIngredient = (recipe.ingredients || []).map(ing => {
     const qty = ing.quantity !== undefined ? ing.quantity : (ing.amount !== undefined ? ing.amount : 1);
     const scaled = (qty * multiplier);
     const displayQty = (scaled % 1 === 0) ? scaled.toString() : scaled.toFixed(1);
     const unit = isHi ? (ing.unit_hi || ing.unit || '') : (ing.unit || '');
-    const unitStr = unit ? `${unit} ` : '';
     const name = isHi ? (ing.name_hi || ing.name || '') : (ing.name_en || ing.name || '');
-    return `${displayQty} ${unitStr}${name}`.trim();
+    const dualMeasurement = formatDualMeasurement(displayQty, unit, isHi ? 'hi' : 'en');
+    return `${dualMeasurement} ${name}`.trim();
   }).filter(Boolean);
 
   const recipeImages = getRecipeImageUrls(recipe.image_url || recipe.image);
   const mainFeaturedImageUrl = recipeImages[0] || toAbsoluteImageUrl(recipe.image_url || recipe.image);
 
-  // Format instructions as structured HowToStep objects
-  // Google Rich Result: ensures every HowToStep has an image (or real video)
+  // Format instructions as structured HowToStep objects with explicit timers and sensory cues
+  // Google Rich Result: ensures every HowToStep has step number, name, url, position, image, and text
   const recipeInstructions = (recipe.steps || []).map((step, idx) => {
     const stepSpecificImage = step.image_url || step.image || step.imageUrl || step.photo;
     const stepImageUrl = stepSpecificImage ? toAbsoluteImageUrl(stepSpecificImage) : mainFeaturedImageUrl;
+    const stepNumber = step.step_number || (idx + 1);
+    const stepTitle = (isHi ? step.title_hi : step.title_en) || step.title || (isHi ? `चरण ${stepNumber}` : `Step ${stepNumber}`);
+    const rawInstruction = (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '';
+
+    // Incorporate timer cue and sensory doneness cue into step text
+    const timerCue = step.time_display ? (isHi ? `[टाइमर: ${step.time_display}] ` : `[Timer: ${step.time_display}] `) : '';
+    const sensoryCue = getStepSensoryCue(step, slug, isHi ? 'hi' : 'en');
+    const sensoryText = sensoryCue ? (isHi ? ` (संवेदी संकेत: ${sensoryCue})` : ` (Sensory cue: ${sensoryCue})`) : '';
+    const fullText = `${timerCue}${rawInstruction}${sensoryText}`.trim();
 
     const stepObj = {
       '@type': 'HowToStep',
-      name: (isHi ? step.title_hi : step.title_en) || step.title || `Step ${step.step_number || (idx + 1)}`,
-      text: (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '',
-      url: `${canonicalUrl}#step-${step.step_number || (idx + 1)}`,
-      image: stepImageUrl,
-      position: idx + 1
+      position: idx + 1,
+      name: stepTitle,
+      text: fullText,
+      url: `${canonicalUrl}#step-${stepNumber}`,
+      image: stepImageUrl
     };
 
     const stepVideo = step.video_url || step.video;
@@ -138,20 +149,20 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     image: getRecipeImageUrls(recipe.image_url || recipe.image),
     author: {
       '@type': 'Organization',
-      name: 'Zaayka',
-      url: BASE_URL
+      name: 'Zaayka Culinary Desk',
+      url: `${BASE_URL}/about-us`
     },
     publisher: {
       '@type': 'Organization',
       name: 'Zaayka',
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE_URL}/zaayka-logo.png`
+        url: `${BASE_URL}/zaayka-logo.webp`
       }
     },
-    datePublished: '2024-01-15T08:00:00+05:30',
-    dateModified: new Date().toISOString().split('T')[0],
+    datePublished: recipe.date_published || '2024-01-15',
+    dateModified: recipe.date_modified || new Date().toISOString().split('T')[0],
     description: recipeDesc || `Authentic ${recipeTitle} step-by-step recipe with ingredients, cooking timer, and chef tips.`,
     prepTime: `PT${prepTime}M`,
     cookTime: `PT${cookTime}M`,
@@ -251,6 +262,53 @@ export function generateWebSiteJsonLd(lang = 'en') {
 }
 
 /**
+ * 3.5. WebApplication JSON-LD Generator (Indian Fridge & Pantry Ingredient Matcher)
+ */
+export function generateWebApplicationJsonLd(lang = 'en') {
+  const isHi = lang === 'hi';
+  const url = isHi ? `${BASE_URL}/hi/pantry/recipes-by-ingredients` : `${BASE_URL}/pantry/recipes-by-ingredients`;
+  const name = isHi
+    ? 'ज़ायका भारतीय फ्रिज और पेंट्री रेसिपी खोजें'
+    : 'Zaayka Indian Fridge & Pantry Recipe Matcher';
+  const description = isHi
+    ? 'अपने फ्रिज में रखी सब्जियों और बुनियादी मसालों से तुरंत प्रामाणिक भारतीय रेसिपी खोजें। जीरो-वेस्ट कुकिंग, लाइव टाइमर और सटीक सामग्री माप।'
+    : 'Match Indian recipes using available fridge vegetables and pantry staples. Find delicious curries, sabzis, and rice dishes with step-by-step cooking timers.';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    url,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    inLanguage: isHi ? 'hi' : 'en',
+    description,
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR'
+    },
+    provider: {
+      '@type': 'Organization',
+      name: 'Zaayka',
+      url: BASE_URL
+    },
+    featureList: isHi ? [
+      'फ्रिज में बची सब्जियों से भारतीय लंच और डिनर रेसिपी खोजें',
+      'सब्जियों के संयोजन (आलू, पनीर, मटर, दाल) द्वारा स्मार्ट पैंट्री सर्च',
+      'इन-बिल्ट इंटरेक्टिव ऑडियो टाइमर के साथ स्टेप-बाय-स्टेप कुकिंग',
+      'भारतीय रसोई के लिए 100% मुफ़्त प्रामाणिक रेसिपी टूल'
+    ] : [
+      'Find Indian dinner & lunch recipes using leftovers in your fridge',
+      'Smart pantry search by vegetable combinations (Aloo, Paneer, Matar, Dal)',
+      'Step-by-step cooking steps with built-in interactive audio timers',
+      '100% free tool tailored for authentic Indian home kitchens'
+    ]
+  };
+}
+
+/**
  * 4. BreadcrumbList JSON-LD Generator
  */
 export function generateBreadcrumbListJsonLd(breadcrumbs) {
@@ -282,9 +340,22 @@ export function generateOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${BASE_URL}/#organization`,
     name: 'Zaayka',
+    alternateName: ['ज़ायका', 'Zaayka Recipes'],
     url: `${BASE_URL}/`,
     logo: `${BASE_URL}/zaayka-logo.webp`,
+    description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+    inLanguage: ['en', 'hi'],
+    areaServed: 'India',
+    knowsAbout: [
+      'Indian Cuisine',
+      'Step-by-Step Indian Recipes',
+      'Ingredient-Based Recipe Search',
+      'Indian Cooking Cost Calculation',
+      'Vegetarian Indian Cooking',
+      'Indian Festival Sweets'
+    ],
     sameAs: [
       'https://www.trustpilot.com/review/zaayka.in',
       'https://www.pinterest.com/zaaykain/',

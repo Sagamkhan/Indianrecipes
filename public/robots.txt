@@ -1,86 +1,38 @@
-# Robots.txt for Zaayka (https://zaayka.in)
-# Standard Web Crawlers, AI Search Bots & Major Search Engines
-
-# Explicit directives for Google Search & AdSense
-User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /dashboard/
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
-
-User-agent: Mediapartners-Google
+# Explicit allow for AI and search crawlers
+User-agent: GPTBot
 Allow: /
 
-User-agent: Googlebot-Image
-Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /admin/
-
-# Explicit directives for Microsoft Bingbot (ChatGPT Search Live Index)
-User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /dashboard/
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
-
-# Explicit Directives for AI Search Bots & Generative Engine Crawlers
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /zaayka-control-786/
-Disallow: /zaayka-control-786
 
-# Explicit directives for DuckDuckGo, Yahoo, Baidu, and Yandex
-User-agent: DuckDuckBot
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: Slurp
+User-agent: PerplexityBot
 Allow: /
 
-User-agent: Baiduspider
+User-agent: Meta-ExternalAgent
 Allow: /
 
-User-agent: YandexBot
+User-agent: Google-Extended
 Allow: /
 
-# Global rule for all other crawlers
+# Default rules for all other crawlers
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /dashboard/
-Disallow: /zaayka-control-786/
+Allow: /*.js$
+Allow: /*.css$
 Disallow: /zaayka-control-786
 
-# Host specification & XML Sitemap Locations (Canonical Domain)
-Host: https://zaayka.in
-Sitemap: https://zaayka.in/sitemap.xml
-Sitemap: https://zaayka.in/sitemap-pages.xml
-Sitemap: https://zaayka.in/sitemap-posts.xml
-
-# AI Knowledge Base Specifications for Generative Search Engines
-LLMs-Txt: https://zaayka.in/llms.txt
-LLMs-Full-Txt: https://zaayka.in/llms-full.txt
+# Sitemaps & AI Knowledge Files
+Sitemap: https://www.zaayka.in/sitemap.xml
+Sitemap: https://www.zaayka.in/sitemap-pages.xml
+Sitemap: https://www.zaayka.in/sitemap-posts.xml
+LLMs-Txt: https://www.zaayka.in/llms.txt
+LLMs-Full-Txt: https://www.zaayka.in/llms-full.txt

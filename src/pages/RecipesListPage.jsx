@@ -17,7 +17,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe }) {
     <div className="space-y-6">
       <SEOHead
         title={isHi ? "सभी भारतीय रेसिपीज़ — ज़ायका प्रामाणिक कुकिंग" : "All Authentic Indian Recipes — Traditional Curries, Biryani & Sweets"}
-        description={isHi ? "ज़ायका की 100+ प्रामाणिक भारतीय रेसिपीज़ की सूची लाइव कुकिंग टाइमर और सटीक सामग्री माप के साथ।" : "Browse 100+ authentic Indian recipes step by step. Complete measurements, cooking timers, ingredient cost calculators, and traditional regional cooking techniques."}
+        description={isHi ? "ज़ायका की प्रामाणिक भारतीय रेसिपीज़ लाइव कुकिंग टाइमर, सटीक सामग्री माप और सुगंध-संकेत गाइड के साथ।" : "Authentic Indian recipes with live step timers, dual metric measurements, and sensory doneness cues for foolproof cooking."}
         canonical={isHi ? "/hi/recipes" : "/recipes"}
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },

@@ -188,7 +188,7 @@ export default function SEOHead({
           '@type': 'BreadcrumbList',
           itemListElement: breadcrumbs.map((crumb, idx) => {
             const rawItem = crumb?.item || '/';
-            const cleanItem = resolveCanonicalUrl(rawItem);
+            const cleanItem = resolveCanonicalUrl(rawItem, currentLang);
             return {
               '@type': 'ListItem',
               position: idx + 1,
@@ -199,27 +199,102 @@ export default function SEOHead({
         };
       }
 
-      // Build schemas array to inject
-      const allSchemas = [];
-      if (breadcrumbSchema) allSchemas.push(breadcrumbSchema);
-      if (schema) {
-        if (Array.isArray(schema)) {
-          allSchemas.push(...schema.filter(Boolean));
-        } else {
-          allSchemas.push(schema);
+      // 8. JSON-LD Structured Data Schema & Hydration Deduplication
+      const ssrScripts = Array.from(
+        document.querySelectorAll('script[type="application/ld+json"]:not([data-zaayka-seo])')
+      );
+
+      // Inspect SSR scripts to check if they belong to current canonical route and what types are declared
+      let ssrMatchesCurrentRoute = false;
+      const ssrDeclaredTypes = new Set();
+
+      for (const el of ssrScripts) {
+        const text = (el.textContent || '').trim();
+        if (!text) continue;
+
+        try {
+          const parsed = JSON.parse(text);
+          const list = Array.isArray(parsed) 
+            ? parsed 
+            : (parsed?.['@graph'] ? parsed['@graph'] : [parsed]);
+
+          for (const item of list) {
+            if (!item) continue;
+            const t = item['@type'];
+            if (t) {
+              if (Array.isArray(t)) t.forEach(typeStr => ssrDeclaredTypes.add(typeStr));
+              else ssrDeclaredTypes.add(t);
+            }
+            const itemUrl = item.url || item['@id'] || item.mainEntityOfPage;
+            if (typeof itemUrl === 'string') {
+              const cleanItemUrl = itemUrl.split('#')[0].replace(/\/+$/, '');
+              const cleanCanonical = resolvedCanonical.replace(/\/+$/, '');
+              if (cleanItemUrl === cleanCanonical || (cleanCanonical === SITE_URL && (cleanItemUrl === SITE_URL || cleanItemUrl === ''))) {
+                ssrMatchesCurrentRoute = true;
+              }
+            }
+          }
+        } catch (_) {
+          if (text.includes(resolvedCanonical)) {
+            ssrMatchesCurrentRoute = true;
+          }
+          if (text.includes('"@type":"Recipe"') || text.includes('"@type": "Recipe"')) ssrDeclaredTypes.add('Recipe');
+          if (text.includes('"@type":"FAQPage"') || text.includes('"@type": "FAQPage"')) ssrDeclaredTypes.add('FAQPage');
+          if (text.includes('"@type":"BreadcrumbList"') || text.includes('"@type": "BreadcrumbList"')) ssrDeclaredTypes.add('BreadcrumbList');
+          if (text.includes('"@type":"Organization"') || text.includes('"@type": "Organization"')) ssrDeclaredTypes.add('Organization');
+          if (text.includes('"@type":"WebSite"') || text.includes('"@type": "WebSite"')) ssrDeclaredTypes.add('WebSite');
+          if (text.includes('"@type":"WebApplication"') || text.includes('"@type": "WebApplication"')) ssrDeclaredTypes.add('WebApplication');
         }
       }
-      // Ensure Organization entity is included
-      const hasOrg = allSchemas.some(s => s?.['@type'] === 'Organization');
+
+      // If SSR script belongs to a different route after client-side SPA navigation, remove stale SSR script
+      if (ssrScripts.length > 0 && !ssrMatchesCurrentRoute) {
+        ssrScripts.forEach(el => el.remove());
+        ssrDeclaredTypes.clear();
+      }
+
+      // Build schemas array to inject (skip types already declared in matching SSR script to eliminate duplicates)
+      const allSchemas = [];
+      if (breadcrumbSchema && !ssrDeclaredTypes.has('BreadcrumbList')) {
+        allSchemas.push(breadcrumbSchema);
+      }
+
+      if (schema) {
+        const items = Array.isArray(schema) ? schema.filter(Boolean) : [schema];
+        for (const item of items) {
+          const itemType = item?.['@type'];
+          if (itemType && ssrDeclaredTypes.has(itemType)) {
+            continue;
+          }
+          allSchemas.push(item);
+        }
+      }
+
+      // Only add Organization fallback if no Organization entity exists in SSR HTML or current schemas
+      const hasOrg = ssrDeclaredTypes.has('Organization') || allSchemas.some(s => s?.['@type'] === 'Organization');
       if (!hasOrg) {
-        allSchemas.push(organizationSchema);
+        allSchemas.push({
+          ...organizationSchema,
+          '@id': `${SITE_URL}/#organization`,
+          description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+          inLanguage: ['en', 'hi'],
+          areaServed: 'India',
+          knowsAbout: [
+            'Indian Cuisine',
+            'Step-by-Step Indian Recipes',
+            'Ingredient-Based Recipe Search',
+            'Indian Cooking Cost Calculation',
+            'Vegetarian Indian Cooking',
+            'Indian Festival Sweets'
+          ]
+        });
       }
 
       // Remove any previously injected schema scripts by this component
       const oldScripts = document.querySelectorAll('script[data-zaayka-seo]');
       oldScripts.forEach(el => el.remove());
 
-      // Inject all schemas safely
+      // Inject remaining non-SSR schemas safely
       allSchemas.forEach((sch, index) => {
         try {
           if (!sch) return;

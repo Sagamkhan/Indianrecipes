@@ -1,0 +1,421 @@
+/**
+ * Comprehensive Recipe Sensory Guides & Step Cues for Zaayka (zaayka.in)
+ * 
+ * Provides:
+ * 1. RECIPE_SENSORY_GUIDES: Machine-readable & human-friendly aroma, texture, visual, and doneness indicators for all 26 recipes.
+ * 2. getRecipeSensoryGuide(slug, lang): Localized sensory guide lookup.
+ * 3. getStepSensoryCue(step, slug, lang): Dynamic step-level sensory indicator.
+ * 4. formatDualMeasurement(qty, unit, lang): Dual metric & volumetric ingredient measurement formatting.
+ */
+
+export const RECIPE_SENSORY_GUIDES = {
+  'hyderabadi-dum-biryani': {
+    aroma: 'Toasted green cardamom, blooming saffron milk & slow-caramelized ghee',
+    aroma_hi: 'इलायची की भीनी महक, जाफरानी केसरिया दूध और देसी घी में भुने प्याज की खुशबू',
+    texture: 'Fluffy, distinct long grains layered over tender, bone-yielding chicken',
+    texture_hi: 'खिले-खिले लंबे बासमती चावल और अंदर से बेहद नरम व रसीला चिकन',
+    visual: 'Alternating streaks of saffron-golden and pearly white basmati with crisp dark-golden birista',
+    visual_hi: 'केसरिया सुनहरे और सफेद चावलों की सुंदर परतें तथा ऊपर कुरकुरा भूरा बरिस्ता',
+    doneness: 'Steam escapes with a faint crackle from pot base; rice grain snaps into 3 tender pieces without chalkiness',
+    doneness_hi: 'हांडी के पेंदे से हल्की चटकने की आवाज और दबाने पर चावल के दाने का 3 टुकड़ों में टूटना'
+  },
+  'butter-chicken': {
+    aroma: 'Earthy crushed kasuri methi, sweet green cardamom & smoky tandoor-roasted spices',
+    aroma_hi: 'हाथों से मसली कसूरी मेथी, हरी इलायची और तंदूरी धुएं की सौंधी सुगंध',
+    texture: 'Velvety, satin-smooth makhani gravy coating tender, charred chicken morsels',
+    texture_hi: 'मखमली चिकनी मखनी ग्रेवी में लिपटे हुए बेहद कोमल और रसदार चिकन के टुकड़े',
+    visual: 'Vibrant deep orange-red glossy gravy with swirls of fresh ivory cream and melted butter',
+    visual_hi: 'चमकदार नारंगी-लाल रंग की गाढ़ी तरी, ऊपर मलाई और पिघलते मक्खन की परत',
+    doneness: 'Glistening drops of butter bead along the edges; gravy coats the back of a spoon smoothly without separating',
+    doneness_hi: 'किनारों पर मक्खन की चमकदार बूंदें तैरने लगें और ग्रेवी चम्मच के पीछे एकसार टिके'
+  },
+  'paneer-butter-masala': {
+    aroma: 'Warm royal mace, crushed green cardamom & roasted dried fenugreek leaves',
+    aroma_hi: 'शाही जावित्री, कुटी हरी इलायची और तवे पर भुनी कसूरी मेथी की शाही महक',
+    texture: 'Pillowy-soft, melt-in-mouth paneer cubes suspended in thick, creamy cashew-tomato sauce',
+    texture_hi: 'मुलायम रुई जैसे पनीर के टुकड़े और काजू-टमाटर की रेशमी गाढ़ी ग्रेवी',
+    visual: 'Rich crimson-amber sauce finished with ivory cream drizzle and roasted kasuri methi flecks',
+    visual_hi: 'गहरे केसरिया-लाल रंग की ग्रेवी, ऊपर ताज़ा क्रीम की सफेद लकीरें और मेथी के दाने',
+    doneness: 'Fine beads of butter separate at the rim; paneer springs back gently without feeling rubbery',
+    doneness_hi: 'ग्रेवी के किनारों से मक्खन अलग होने लगे और पनीर छूने पर एकदम स्पंजी व नरम लगे'
+  },
+  'veg-pulao': {
+    aroma: 'Sweet star anise, cracked cloves, whole cinnamon & sizzling cumin in cow ghee',
+    aroma_hi: 'चक्रफूल, लौंग, दालचीनी और देसी घी में चटकते जीरे की मनभावन खुशबू',
+    texture: 'Separate, non-sticky long-grain basmati with crisp-tender vegetables',
+    texture_hi: 'एक-एक दाना खिला हुआ बासमती चावल और हल्की कुरकुरी ताज़ी हरी सब्जियां',
+    visual: 'Glistening ivory rice studded with bright orange carrots, emerald peas, and golden cashews',
+    visual_hi: 'मोती जैसे सफेद चावलों के बीच नारंगी गाजर, हरी मटर और सुनहरे भुने काजू',
+    doneness: 'Moisture craters fully absorb on pot surface; fluffed with a fork without a single clump',
+    doneness_hi: 'सतह के सारे भाप के छेद सूख जाएं और कांटे से छेड़ने पर दाने अलग-अलग बिखरें'
+  },
+  'crispy-samosa': {
+    aroma: 'Roasted carom seeds (ajwain), crushed coriander & tangy anardana potatoes',
+    aroma_hi: 'अजवाइन की खुशबूदार परत, दरदरा कुटा धनिया और अनारदाने से महकता चटपटा आलू',
+    texture: 'Shatteringly crisp, flaky khasta pastry exterior yielding to hot, chunky spiced potatoes',
+    texture_hi: 'मुंह में जाते ही टूटने वाली खस्ता कुरकुरी पपड़ी और अंदर गर्म दरदरे मसालेदार आलू',
+    visual: 'Uniform pale golden-amber crust completely free of dark oil blisters',
+    visual_hi: 'बिना किसी काले फफोले वाली एकसार हल्की बादामी सुनहरी खस्ता परत',
+    doneness: 'Tapping the crust produces a hollow, crisp sound; no raw dough ring at base',
+    doneness_hi: 'उंगली से थपथपाने पर खस्ता कुरकुरी आवाज आए और समोसे के जोड़ कच्चे न रहें'
+  },
+  'kaju-katli': {
+    aroma: 'Toasted nutty cashew aroma mingled with warm desi ghee and green cardamom',
+    aroma_hi: 'देसी घी में सिके ताज़ा काजू की सौंधी मिठास और हरी इलायची की भीनी सुगंध',
+    texture: 'Silky, melt-in-mouth diamond fudge that dissolves smoothly on the tongue',
+    texture_hi: 'जीभ पर रखते ही घुल जाने वाली बेहद मुलायम, चिकनी और रेशमी बनावट',
+    visual: 'Smooth ivory-beige diamond slices with a soft satin sheen',
+    visual_hi: 'हल्के बादामी-सफेद रंग के चमकदार चिकने डायमंड कट पीस',
+    doneness: 'Cashew paste pulls away cleanly from pan sides into a soft, non-sticky rolling ball',
+    doneness_hi: 'कड़ाही से काजू का मिश्रण पूरी तरह छूटने लगे और उंगलियों में चिपके बिना गोली बने'
+  },
+  'besan-ladoo': {
+    aroma: 'Intense nutty fragrance of slow-roasted gram flour enveloped in pure cow ghee',
+    aroma_hi: 'धीमी आंच पर देसी घी में भुने दानेदार बेसन की मनमोहक सोंधी खुशबू',
+    texture: "Signature 'danedar' sandy-grainy bite that melts effortlessly without sticking to palate",
+    texture_hi: 'मुंह में बिना चिपके आसानी से घुलने वाला पारंपरिक दानेदार स्वाद',
+    visual: 'Warm golden-brown rounded spheres glistening with pure ghee and studded with pistachios',
+    visual_hi: 'घी की चमक से दमकते हुए सुनहरे गोल लड्डू, ऊपर पिस्ता और बादाम की कतरन',
+    doneness: 'Water sprinkle sizzles and foams vigorously into millions of tiny crisp granules',
+    doneness_hi: 'पानी की बूंदें छिड़कते ही बेसन में तेज छनछनाहट हो और बारीक दाने उभर आएं'
+  },
+  'mawa-gujiya': {
+    aroma: 'Slow-roasted khoya, crushed chironji seeds, cardamom & warm ghee',
+    aroma_hi: 'गुलाबी भुने मावे, चिरौंजी, इलायची और देसी घी में सिकती मैदे की पारंपरिक महक',
+    texture: 'Crisp, multilayered flaky pastry shell filled with moist, crumbly sweet mawa and toasted nuts',
+    texture_hi: 'ऊपर से एकदम खस्ता परत और अंदर रसीला, दानेदार मीठा मावा और सूखे मेवे',
+    visual: 'Evenly fried pale golden-ivory crescent turnovers with delicate crimped edges',
+    visual_hi: 'हल्के सुनहरे रंग की अर्धचंद्राकार गुजिया, किनारे पर सुंदर गूंथी हुई डिजाइन',
+    doneness: 'Pastry bubbles settle; edges turn golden-ivory while remaining crisp and dry to touch',
+    doneness_hi: 'तेल के बुलबुले शांत हो जाएं और गुजिया की परत हल्की सुनहरी व खस्ता हो जाए'
+  },
+  'curd-rice': {
+    aroma: 'Crackling black mustard seeds, sizzling urad dal, fragrant hing & fresh curry leaves',
+    aroma_hi: 'देसी घी में तड़कती काली राई, उड़द दाल, हींग और ताज़े करी पत्तों का तड़का',
+    texture: 'Cool, velvety-soft mashed rice suspended in gentle yogurt and milk',
+    texture_hi: 'दही और दूध में घुले हुए बेहद ठंडे, मखमली और मुलायम मैश किए हुए चावल',
+    visual: 'Pearly white creamy rice speckled with emerald curry leaves, golden dal, and red pomegranate seeds',
+    visual_hi: 'दूधिया सफेद क्रीमी चावल जिन पर हरे करी पत्ते और लाल अनार के ताज़ा दाने चमकें',
+    doneness: 'Rice mashes completely with the back of a ladle; tempering sizzles and perfumes the entire bowl',
+    doneness_hi: 'चावल करछी से पूरी तरह मैश हो जाएं और तड़का डालते ही सुगंधित छनछनाहट हो'
+  },
+  'chole-bhature': {
+    aroma: 'Deep roasted cumin, pungent black salt, tea-tannins & sizzling ginger-ghee chhonk',
+    aroma_hi: 'भुना जीरा, काला नमक, चाय की पत्ती की सौंधी खुशबू और घी-अदरक का तड़का',
+    texture: 'Tender, melt-in-mouth dark chickpeas with puffy, hollow, crisp balloon bhature',
+    texture_hi: 'अंदर तक गले हुए मसालेदार काले छोले और हवा से फूले हुए क्रिस्पी भटूरे',
+    visual: 'Dark earthy-brown chole coated in thick spiced sauce next to inflated golden bhature',
+    visual_hi: 'गाढ़े मसाले से लिपटे गहरे भूरे पिंडी छोले और गुब्बारे जैसे फूले सुनहरे भटूरे',
+    doneness: 'Chickpeas crush completely between thumb and index finger; bhatura inflates into a taut dome in 10 seconds',
+    doneness_hi: 'अंगूठे से दबाने पर छोले मक्खन की तरह दब जाएं और भटूरा तेल में जाते ही फूल उठे'
+  },
+  'aloo-gobhi-matar': {
+    aroma: 'Smoky sarson ka tel (mustard oil), cracked cumin seeds & freshly julienned ginger',
+    aroma_hi: 'धुंआ उठते सरसों के तेल, साबुत जीरे और ताज़ी कटी अदरक के लच्छों की सोंधी महक',
+    texture: 'Tender cauliflower florets with intact bite, soft potato edges, and juicy sweet peas',
+    texture_hi: 'गोभी के साबुत नरम टुकड़े, पके हुए मुलायम आलू और रसीली मीठी मटर',
+    visual: 'Vibrant yellow turmeric-coated florets with caramelized golden-brown edges',
+    visual_hi: 'हल्दी की सुनहरी चमक में लिपटी गोभी और कड़ाही में भुने हुए सुनहरे किनारे',
+    doneness: 'A fork pierces the thickest cauliflower stalk smoothly with zero sogginess or mush',
+    doneness_hi: 'कांटा गोभी के डंठल में आसानी से धंस जाए और सब्जी में बिल्कुल भी गीलापन न रहे'
+  },
+  'matar-paneer': {
+    aroma: 'Sweet green peas simmering with ginger, whole cumin & roasted coriander powder',
+    aroma_hi: 'अदरक, जीरा और भुने धनिये के साथ धीमी आंच पर पकती मीठी हरी मटर की खुशबू',
+    texture: 'Tender green peas and soft paneer cubes bathed in homestyle onion-tomato gravy',
+    texture_hi: 'नरम रसीली मटर और स्पंजी पनीर के टुकड़े, घरेलू प्याज-टमाटर की रसीली तरी में',
+    visual: 'Warm reddish-brown gravy with pops of bright green peas and white paneer',
+    visual_hi: 'लालिमा युक्त भूरी तरी जिसमें खिली-खिली हरी मटर और सफेद पनीर के टुकड़े चमकें',
+    doneness: 'Oil droplets glisten at the surface; peas are tender and sweet to the bite',
+    doneness_hi: 'तरी की सतह पर तेल की चमकदार परत आ जाए और मटर दबाने पर पूरी तरह नरम लगे'
+  },
+  'palak-paneer': {
+    aroma: 'Smoky golden garlic (lehsuni tadka), roasted cumin & earthy blanched spinach',
+    aroma_hi: 'घी में भुने गुलाबी लहसुन, जीरे के तड़के और ताज़ा पिसी पालक की सोंधी महक',
+    texture: 'Silky, vibrant spinach puree embracing delicate, succulent paneer cubes',
+    texture_hi: 'मखमली चिकनी गाढ़ी पालक प्यूरी में डूबे हुए बेहद मुलायम पनीर के क्यूब्स',
+    visual: 'Brilliant emerald-green sauce retaining its fresh hue without turning army-brown',
+    visual_hi: 'चमकदार गहरा हरा रंग, जो काला या मटमैला पड़े बिना एकदम ताज़ा दिखे',
+    doneness: 'Garlic turns light golden in ghee; sauce coats paneer without releasing water rings',
+    doneness_hi: 'तड़के का लहसुन बादामी हो जाए और पालक की प्यूरी से अलग पानी न छूटे'
+  },
+  'bhindi-do-pyaza': {
+    aroma: 'Tangy amchur (dry mango powder), blooming ajwain & sweet caramelized onion petals',
+    aroma_hi: 'खटमीठे अमचूर, अजवाइन और तेल में कैरेमल होते प्याज की लाजवाब महक',
+    texture: 'Crisp-tender okra slices with zero stickiness, paired with sweet, crunchy onion squares',
+    texture_hi: 'बिना किसी चिपचिपापन के कुरकुरी भिंडी और कुरकुरे चौकोर प्याज के लच्छे',
+    visual: 'Bright olive-green okra tossed with translucent pink-brown onion layers and slit chilies',
+    visual_hi: 'चमकदार हरी भिंडी और हल्की गुलाबी भुनी हुई प्याज की दोहरी परतें',
+    doneness: 'Okra tips are tender when pressed; no slime or stringiness remains on the spatula',
+    doneness_hi: 'भिंडी का चिपचिपापन पूरी तरह खत्म हो जाए और वह दबाने पर आसानी से कट जाए'
+  },
+  'baingan-bharta': {
+    aroma: 'Deep woodsmoke and charred eggplant skin mingled with sizzling green chilies and garlic',
+    aroma_hi: 'चूल्हे पर भुने बैंगन के छिलके का धुआंधार सोंधापन, भुना लहसुन और हरी मिर्च',
+    texture: 'Rustic, chunky mashed eggplant pulp interwoven with soft sautéed onions and tomatoes',
+    texture_hi: 'दरदरा मैश किया हुआ रसीला बैंगन, तली हुई नरम प्याज और टमाटर का गाढ़ा मिश्रण',
+    visual: 'Rich rustic reddish-brown mash studded with roasted garlic and green coriander',
+    visual_hi: 'देसी गहरे लाल-भूरे रंग का भर्ता, ऊपर बारीक कटा हरा धनिया',
+    doneness: 'Eggplant collapses completely on open flame until skin is charred black and flesh is silky',
+    doneness_hi: 'आंच पर बैंगन का छिलका पूरी तरह काला होकर सिकुड़ जाए और गूदा मक्खन जैसा नरम हो'
+  },
+  'mix-veg-sabzi': {
+    aroma: 'Rich shahi garam masala, kasuri methi & sweet sauteed bell peppers in ghee',
+    aroma_hi: 'शाही गरम मसाला, भुनी कसूरी मेथी और शिमला मिर्च के साथ भुनते खड़े मसालों की महक',
+    texture: 'Crunchy-tender medley of beans, carrots, and cauliflower in rich, clinging masala',
+    texture_hi: 'सब्जियों का हल्का कुरकुरापन बरकरार, जो गाढ़े लिपटे हुए मसाले के साथ लाजवाब लगे',
+    visual: 'Colorful rainbow array of green, orange, and red vegetables coated in glistening gravy',
+    visual_hi: 'नारंगी गाजर, हरी बीन्स, गोभी और पनीर का रंग-बिरंगा खूबसूरत संगम',
+    doneness: 'Carrots and beans bend with a gentle snap; gravy clings tightly to every vegetable piece',
+    doneness_hi: 'गाजर और बीन्स हल्के दबते ही कट जाएं और मसाला पूरी सब्जी पर अच्छी तरह लिपटा हो'
+  },
+  '10-minute-paneer-stuffed-besan-cheela': {
+    aroma: 'Nutty roasted gram flour, carom seeds & grated paneer warming with green chilies',
+    aroma_hi: 'तवे पर सिकते बेसन की सोंधी खुशबू, अजवाइन और कद्दूकस किए पनीर की गर्माहट',
+    texture: 'Crispy golden crepe exterior wrapping a soft, savory crumbly paneer center',
+    texture_hi: 'बाहर से जालीदार कुरकुरी परत और अंदर नर्म, चटपटा कद्दूकस किया हुआ पनीर',
+    visual: 'Lace-edged golden-brown pancake folded over seasoned white paneer stuffing',
+    visual_hi: 'सुनहरे बादामी जालीदार चीले के बीच से झांकता सफेद ताजा पनीर और हरा धनिया',
+    doneness: 'Edges curl upward away from tawa; underside displays uniform golden-amber lacing',
+    doneness_hi: 'किनारे तवे को अपने आप छोड़ने लगें और नीचे की सतह पर सुनहरी जालीदार चित्तियां पड़ जाएं'
+  },
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': {
+    aroma: 'Pungent hing (asafoetida), roasted cumin, dried fenugreek & crushed coriander',
+    aroma_hi: 'तेज हींग का झोंक, भुना जीरा, कसूरी मेथी और कुटे धनिये की हलवाई जैसी महक',
+    texture: 'Coarsely hand-crushed potatoes naturally thickening a spicy, tangy tomato broth',
+    texture_hi: 'हाथ से फोड़े हुए आलू की रसेदार, लटपटी और खट्टी-तीखी तरी',
+    visual: 'Deep rusty-red thin gravy with floating golden potato chunks and fresh cilantro',
+    visual_hi: 'गहरे लाल-नारंगी रंग का रसा जिसमें आलू के टुकड़े और हरा धनिया तैरते दिखें',
+    doneness: 'Potatoes are soft enough to break with a spoon, releasing starch into the tangy broth',
+    doneness_hi: 'आलू चम्मच से आसानी से टूटें और उनका स्टार्च तरी को प्राकृतिक गाढ़ापन दे'
+  },
+  'instant-suji-rava-uttapam-without-curd': {
+    aroma: 'Toasted semolina, sizzling mustard seeds & sweet charred onions on iron tawa',
+    aroma_hi: 'तवे पर सिकती सूजी, चटकती राई और हल्की सिकती मीठी प्याज की सौंधी खुशबू',
+    texture: 'Crisp golden base with a soft, spongy honeycomb top studded with juicy vegetables',
+    texture_hi: 'नीचे से कुरकुरा सुनहरा और ऊपर से जालीदार स्पंजी, सब्जियों से भरपूर',
+    visual: 'Pancake speckled with ruby tomatoes, emerald capsicum, and golden-brown edges',
+    visual_hi: 'लाल टमाटर, हरी शिमला मिर्च और प्याज से सजा हुआ सुनहरा उत्तपम',
+    doneness: 'Center springs back when lightly pressed; base slides freely on the oiled griddle',
+    doneness_hi: 'बीच से छूने पर स्पंज जैसा लचीला लगे और नीचे से तवे को आसानी से छोड़ दे'
+  },
+  'dhaba-style-yellow-dal-tadka-15-mins': {
+    aroma: 'Sizzling desi ghee, crushed garlic cloves, whole red chilies & smoky cumin seeds',
+    aroma_hi: 'देसी घी में कड़कड़ाते लहसुन, साबुत सूखी लाल मिर्च और जीरे के धुंआधार तड़के की महक',
+    texture: 'Creamy, comforting yellow lentils emulsified into a velvety, spoon-coating soup',
+    texture_hi: 'एकसार घोंटी हुई मखमली अरहर की दाल जो चम्मच पर आराम से टिके',
+    visual: 'Bright sunshine-yellow toor dal crowned with a dramatic crimson chili-garlic oil swirl',
+    visual_hi: 'सुनहरी पीली दाल के ऊपर तैरता हुआ लाल मिर्च और घी का कड़कड़ाता रोगन',
+    doneness: 'Lentils break down completely without hard centers; the tadka hisses loudly when poured',
+    doneness_hi: 'दाल का एक-एक दाना पूरी तरह गल जाए और तड़का डालते ही तेज सनसनाहट हो'
+  },
+  'street-style-masala-maggi-roasted-peanuts': {
+    aroma: 'Toasted spicy tastemaker, crunchy roasted peanuts, blooming cumin & fresh butter',
+    aroma_hi: 'मसालेदार टेस्टमेकर, कुरकुरी भुनी मूंगफली और पिघलते बटर की चटपटी खुशबू',
+    texture: 'Springy, sauce-coated noodles punctuated by nutty peanut crunch and crisp onions',
+    texture_hi: 'मसाले में लिपटी लचीली नूडल्स और हर बाइट में मूंगफली का कुरकुरापन',
+    visual: 'Glossy golden-yellow noodles tossed with green peas, diced carrots, and roasted peanuts',
+    visual_hi: 'चमकदार सुनहरी नूडल्स जिन पर हरी मटर, गाजर और भुनी मूंगफली का रंग बिखरा हो',
+    doneness: 'Noodles are al dente with no watery puddle; sauce clings glossy and thick',
+    doneness_hi: 'नूडल्स पूरी तरह पक जाएं, पानी सूखकर गाढ़ा सॉस नूडल्स से चिपक जाए'
+  },
+  'bina-oven-tandoori-paneer-tikka-on-tawa': {
+    aroma: 'Smoky charcoal char, roasted besan marinade, carom seeds & tangy chaat masala',
+    aroma_hi: 'भुने बेसन का सोंधापन, अजवाइन, चाट मसाला और तवे पर सिकते तंदूरी धुएं की खुशबू',
+    texture: 'Succulent, juicy paneer cubes with blistered, crispy charred edges',
+    texture_hi: 'अंदर से रसदार और मुलायम, बाहर से मसालों की कुरकुरी सिकी हुई परत',
+    visual: 'Vibrant crimson-orange paneer cubes with authentic dark tandoor blister spots',
+    visual_hi: 'गहरे नारंगी रंग के पनीर टिक्के जिन पर ढाबा स्टाइल काले भुने हुए तंदूरी निशान हों',
+    doneness: 'Marinade sets firm and sizzles; paneer softens throughout while holding shape',
+    doneness_hi: 'पनीर पर मैरिनेड पूरी तरह सूखकर चिपक जाए और तवे पर काले सुनहरे स्पॉट्स बन जाएं'
+  },
+  'halwai-style-crispy-khasta-moong-dal-kachori': {
+    aroma: 'Heavily roasted moong dal with fennel seeds (saunf), hing & dry ginger',
+    aroma_hi: 'धीमी आंच पर भुनी सौंफ, तेज हींग, सोंठ और दरदरी मूंग दाल की हलवाई जैसी सुगंध',
+    texture: 'Ultra-flaky, hollow biscuit-crisp crust stuffed with aromatic spiced lentil paste',
+    texture_hi: 'मुंह में जाते ही बिखरने वाली खस्ता पपड़ी और अंदर सुगंधित तीखा दाल का मसाला',
+    visual: 'Puffy golden-brown rounds that stay inflated without wrinkling or softening',
+    visual_hi: 'गुब्बारे की तरह फूली हुई सुनहरी-बादामी कचौड़ी जिसकी पपड़ी एकदम सख्त और खस्ता हो',
+    doneness: 'Kachoris float to the surface and turn deeply golden on slow flame; crust shatters easily',
+    doneness_hi: 'कचौड़ी तेल पर तैरने लगे और धीमी आंच पर सिककर गहरी बादामी व खस्ता हो जाए'
+  },
+  'mumbai-street-style-tawa-pulao-leftover-rice': {
+    aroma: 'Pav bhaji masala, melting salted butter, sizzling garlic & sweet bell peppers',
+    aroma_hi: 'पाव भाजी मसाला, तवे पर पिघलते अमूल बटर, लहसुन और शिमला मिर्च की महक',
+    texture: 'Loose, individual grains of spicy butter-slicked basmati tossed with crisp veggies',
+    texture_hi: 'बटर में लिपटे हुए अलग-अलग खिले चावल और सब्जियों का हल्का कुरकुरापन',
+    visual: 'Fiery red-orange rice speckled with green capsicum, bright peas, and lemon wedges',
+    visual_hi: 'चटख लाल-नारंगी रंग का पुलाव, ऊपर हरा धनिया, शिमला मिर्च और नींबू का टुकड़ा',
+    doneness: 'Rice grains heat through without breaking; butter gloss coats every grain evenly',
+    doneness_hi: 'चावल के दाने बिना टूटे पूरी तरह गर्म हो जाएं और बटर की चमक हर दाने पर दिखे'
+  },
+  'delhi-style-crispy-aloo-tikki-chaat': {
+    aroma: 'Slow-roasted potato starch, desi ghee sizzle, roasted cumin & tangy saunth',
+    aroma_hi: 'तवे पर देसी घी में सिकते आलू की सोंधी खुशबू, भुना जीरा और मीठी सौंठ की महक',
+    texture: 'Glass-like crackling crunchy crust with a steaming, pillowy-soft spiced potato center',
+    texture_hi: 'कांच की तरह चटकने वाली बेहद कुरकुरी बाहरी परत और अंदर नर्म, गर्म आलू',
+    visual: 'Thick golden-brown discs topped with cool ivory curd, emerald mint, and ruby saunth',
+    visual_hi: 'गहरे बादामी रंग की सिकी टिक्की, ऊपर गाढ़ा सफेद दही, हरी चटनी और लाल सौंठ',
+    doneness: 'Edges turn deep golden-brown; tapping the surface makes a distinct crispy tapping sound',
+    doneness_hi: 'चम्मच से ठोकने पर कुरकुरी "खट-खट" आवाज आए और टिक्की का पेंदा एकदम कड़क हो'
+  },
+  'bina-maida-atta-veg-momos-in-kadhai': {
+    aroma: 'Steamed whole-wheat aroma, pungent garlic, fresh cabbage & spicy schezwan dip',
+    aroma_hi: 'भाप में पकते गेहूं के आटे की सोंधी महक, बारीक कटी पत्तागोभी और लहसुन की खुशबू',
+    texture: 'Thin, tender pleated dumpling skin wrapping a juicy, crunchy vegetable-ginger filling',
+    texture_hi: 'पतली और कोमल आउटर लेयर, जिसके अंदर ताज़ी सब्जियों का रसीला कुरकुरापन भरा हो',
+    visual: 'Glossy, translucent pale-tan pleated momos that look shiny and non-sticky',
+    visual_hi: 'चमकदार, हल्के बादामी रंग के मोमोज जो भाप से चमकते हुए दिखें और चिपके नहीं',
+    doneness: 'Skins turn shiny and slightly translucent; touching the pleat feels firm and non-sticky',
+    doneness_hi: 'मोमोज की परत चमकदार दिखने लगे और उंगली लगाने पर आटा बिल्कुल न चिपके'
+  }
+};
+
+/**
+ * Returns sensory cues guide for a given recipe slug
+ */
+export function getRecipeSensoryGuide(slug, lang = 'en') {
+  const guide = RECIPE_SENSORY_GUIDES[slug] || {
+    aroma: 'Fragrant roasted spices, blooming whole aromatics & warm desi ghee',
+    aroma_hi: 'देसी घी में भुनते खड़े मसालों और तड़के की मनभावन पारंपरिक सुगंध',
+    texture: 'Harmonious, balanced texture true to authentic Indian home cooking',
+    texture_hi: 'पारंपरिक भारतीय घरेलू स्वाद के अनुसार एकदम संतुलित और सटीक बनावट',
+    visual: 'Rich, appetizing colors with glistening ghee or oil separation',
+    visual_hi: 'आकर्षक प्राकृतिक रंग और मसालों से छूटती तेल या घी की चमकदार चमक',
+    doneness: 'Spices are fully bloomed without raw notes; textures are tender and cohesive',
+    doneness_hi: 'कच्चापन पूरी तरह खत्म हो चुका हो और व्यंजन का स्वाद एकसार हो'
+  };
+
+  const isHi = lang === 'hi';
+  return {
+    aroma: isHi ? guide.aroma_hi : guide.aroma,
+    texture: isHi ? guide.texture_hi : guide.texture,
+    visual: isHi ? guide.visual_hi : guide.visual,
+    doneness: isHi ? guide.doneness_hi : guide.doneness
+  };
+}
+
+/**
+ * Extracts or generates a concise, crawlable sensory doneness cue for a specific step
+ */
+export function getStepSensoryCue(step, slug, lang = 'en') {
+  const isHi = lang === 'hi';
+  const text = `${step.title || ''} ${step.instruction || ''} ${step.tip || ''} ${step.caution || ''}`.toLowerCase();
+
+  // 1. Check for specific cooking phases
+  if (text.includes('marinat') || text.includes('rest')) {
+    return isHi
+      ? 'मसाले अंदर तक समा जाते हैं और सामग्री का लचीलापन बढ़ जाता है।'
+      : 'Marinade penetrates meat/veggies thoroughly; surface glazes with spices.';
+  }
+  if (text.includes('birista') || text.includes('onion') && (text.includes('golden') || text.includes('brown'))) {
+    return isHi
+      ? 'प्याज हल्के गुलाबी से समान सुनहरे-भूरे रंग में बदल जाते हैं और हल्की मिठास छूटती है।'
+      : 'Onions transition from translucent to an even, deep golden-amber with sweet aroma.';
+  }
+  if (text.includes('parboil') || text.includes('rice') && text.includes('boil')) {
+    return isHi
+      ? 'चावल का दाना दबाने पर 3 टुकड़ों में टूटता है, दाने में कोई सख्त कच्चापन नहीं रहता।'
+      : 'Rice grain bends and breaks into 3 pieces without chalkiness; water smells fragrant.';
+  }
+  if (text.includes('dum') || text.includes('steam')) {
+    return isHi
+      ? 'हांडी से भाप की महकती खुशबू निकलती है और पेंदे से हल्की चटकने की आवाज आती है।'
+      : 'Intense aromatic steam billows; pot base emits a subtle crackle signaling doneness.';
+  }
+  if (text.includes('fry') || text.includes('deep fry') || text.includes('samosa') || text.includes('kachori')) {
+    return isHi
+      ? 'तेल के तेज बुलबुले शांत हो जाते हैं और परत खस्ता, सुनहरी-बादामी हो जाती है।'
+      : 'Vigorous oil bubbling subsides; crust turns evenly golden-amber and blister-free.';
+  }
+  if (text.includes('bhun') || text.includes('masala') || text.includes('oil separate') || text.includes('sear')) {
+    return isHi
+      ? 'मसाला कड़ाही के किनारों से तेल/घी छोड़ने लगता है और कच्चेपन की महक खत्म हो जाती है।'
+      : 'Glossy oil beads separate along the rim; raw tomato-garlic aroma yields to sweet, roasted notes.';
+  }
+  if (text.includes('tadka') || text.includes('temper') || text.includes('mustard')) {
+    return isHi
+      ? 'राई और जीरा तेज आवाज के साथ चटकते हैं और करी पत्ते कुरकुरे होकर महक छोड़ते हैं।'
+      : 'Mustard seeds crackle vigorously; curry leaves turn crisp, releasing pungent aroma.';
+  }
+  if (text.includes('dough') || text.includes('knead')) {
+    return isHi
+      ? 'आटा चिकना और लचीला हो जाता है, दबाने पर धीरे से वापस उभरता है।'
+      : 'Dough turns smooth, pliable, and springs back gently when pressed with a finger.';
+  }
+  if (text.includes('roast') || text.includes('besan') || text.includes('cashew')) {
+    return isHi
+      ? 'मिश्रण का रंग गहरा होकर झागदार हो जाता है और सोंधी नटी खुशबू फैलती है।'
+      : 'Mixture turns frothy, warm golden-brown, releasing an intoxicating toasted nutty aroma.';
+  }
+
+  // Fallback to recipe sensory guide
+  const guide = getRecipeSensoryGuide(slug, lang);
+  return isHi
+    ? `सुगंध: ${guide.aroma}; दृश्य संकेत: ${guide.visual}।`
+    : `Aroma: ${guide.aroma}; Visual cue: ${guide.visual}.`;
+}
+
+/**
+ * Returns formatted dual measurement (both volumetric and metric)
+ */
+export function formatDualMeasurement(quantity, unit, lang = 'en') {
+  if (quantity === undefined || quantity === null) return '';
+  const isHi = lang === 'hi';
+  const q = Number(quantity);
+  const u = (unit || '').toLowerCase().trim();
+
+  // Cup conversions
+  if (u.includes('cup') || u.includes('कप')) {
+    const grams = Math.round(q * 200); // Standard Indian flour/rice/lentil cup ~200g
+    return isHi
+      ? `${quantity} कप (~${grams} ग्राम)`
+      : `${quantity} ${q > 1 ? 'cups' : 'cup'} (~${grams}g)`;
+  }
+
+  // Tablespoon conversions
+  if (u.includes('tbsp') || u.includes('बड़ा चम्मच')) {
+    const ml = Math.round(q * 15);
+    return isHi
+      ? `${quantity} बड़ा चम्मच (~${ml} मिली)`
+      : `${quantity} tbsp (~${ml}ml)`;
+  }
+
+  // Teaspoon conversions
+  if (u.includes('tsp') || u.includes('छोटा चम्मच') || u.includes('चम्मच')) {
+    const ml = Math.round(q * 5);
+    return isHi
+      ? `${quantity} छोटा चम्मच (~${ml} मिली)`
+      : `${quantity} tsp (~${ml}ml)`;
+  }
+
+  // Grams
+  if (u === 'g' || u === 'gram' || u === 'grams' || u === 'ग्राम') {
+    return isHi
+      ? `${quantity} ग्राम`
+      : `${quantity}g`;
+  }
+
+  // Kilograms
+  if (u === 'kg' || u === 'किग्रा' || u === 'किलो') {
+    return isHi
+      ? `${quantity} किग्रा (~${q * 1000} ग्राम)`
+      : `${quantity} kg (~${q * 1000}g)`;
+  }
+
+  // Milliliters
+  if (u === 'ml' || u === 'मिली') {
+    return isHi
+      ? `${quantity} मिली`
+      : `${quantity}ml`;
+  }
+
+  // Pieces / count
+  if (u.includes('piece') || u.includes('pc') || u.includes('पीस') || u.includes('नग') || !unit) {
+    return isHi
+      ? `${quantity} ${q > 1 ? 'पीस' : 'पीस'}`
+      : `${quantity} ${q > 1 ? 'pcs' : 'pc'}`;
+  }
+
+  return `${quantity} ${unit}`;
+}

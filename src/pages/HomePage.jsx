@@ -1098,7 +1098,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
             {/* Subtitle */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
-              {t('heroSubtitle', '100% kitchen-tested authentic recipes trending across Indian kitchens right now. Cook with ingredients you already have!')}
+              {currentLang === 'hi'
+                ? 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।'
+                : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in ₹.'}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
@@ -1206,7 +1208,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 {HERO_SLIDER_RECIPES.map((recipe, index) => (
                   <a 
                     key={recipe.id}
-                    href={`/recipe/${recipe.slug}`}
+                    href={currentLang === 'hi' ? `/hi/recipe/${recipe.slug}` : `/recipe/${recipe.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectRecipe(recipe);
@@ -1458,7 +1460,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             
             <div className="flex items-center gap-3">
               <a
-                href="/pantry/recipes-by-ingredients"
+                href={currentLang === 'hi' ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline"
               >
                 <span>{currentLang === 'hi' ? 'संपूर्ण पैंट्री मैचर खोलें' : 'Open Full Pantry Matcher'}</span>
@@ -1483,7 +1485,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 return (
                   <a
                     key={r.id || r.slug}
-                    href={`/recipe/${r.slug}`}
+                    href={currentLang === 'hi' ? `/hi/recipe/${r.slug}` : `/recipe/${r.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectRecipe(r);
@@ -1657,7 +1659,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             return (
               <a
                 key={cat.id}
-                href={cat.path}
+                href={currentLang === 'hi' ? (cat.path === '/' ? '/hi' : `/hi${cat.path}`) : cat.path}
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveCategory(cat.id);
@@ -1714,7 +1716,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             return (
               <a
                 key={rec.id}
-                href={`/recipe/${rec.slug}`}
+                href={currentLang === 'hi' ? `/hi/recipe/${rec.slug}` : `/recipe/${rec.slug}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleCookThisRecipe(rec);
@@ -1972,7 +1974,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               {currentLang === 'hi' ? 'स्मार्ट मात्रा परिवर्तक' : 'Smart Serving Auto-Scaler'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {currentLang === 'hi' ? '2 लोगों के लिए बनाएं या 10 के लिए? सामग्री की मात्रा बिना किसी अनुमान के तुरंत बदल जाती है।' : 'Cooking for 2 or 10? Ingredients automatically adjust with zero guesswork.'}
+              {currentLang === 'hi' ? '1 से 20 लोगों के लिए बनाएं? सामग्री की मात्रा बिना किसी अनुमान के तुरंत बदल जाती है।' : 'Cooking for 1 to 20 servings? Ingredients automatically adjust with zero guesswork.'}
             </p>
           </div>
 

@@ -1,16 +1,51 @@
-# Zaayka (zaayka.in)
+# Zaayka (https://www.zaayka.in)
 
-> Zaayka is India's smart, authentic home-cooking and Indian recipe platform featuring step-by-step culinary guides, a zero-waste "What's in My Fridge" ingredient finder, a 1–20 servings scaler, an INR (₹) dish cost estimator, multi-language support, and interactive voice/timer cooking mode.
+> Zaayka is an authentic Indian home-cooking platform and interactive kitchen utility available with fully pre-rendered bilingual static routes in English (https://www.zaayka.in/) and Hindi (https://www.zaayka.in/hi), along with an in-app regional language switcher (supporting Hindi, Bengali, Tamil, Telugu, Marathi, and Gujarati). The platform features kitchen-tested Indian recipes with built-in countdown timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in INR (₹) that dynamically scales from 1 to 20 servings.
 
-## Smart Kitchen Tools & Features
-- [What's in My Fridge (Zero-Waste Recipe Finder)](https://www.zaayka.in/pantry/recipes-by-ingredients): Select available household vegetables and pantry items to instantly find matching authentic Indian recipes.
-- [Dynamic Servings & INR Cost Estimator](https://www.zaayka.in/recipes): Adjust any recipe from 1 to 20 servings with automatic ingredient scaling and estimated cost in Indian Rupees (₹).
-- [Interactive Hands-Free Cooking Mode](https://www.zaayka.in/): Step-by-step guided cooking view with built-in step timers and flame-control tips.
-- [Multi-Language Indian Kitchen Engine](https://www.zaayka.in/): Read recipes seamlessly in English, Hindi, Urdu, and major regional languages.
+## Brand Overview
+- **Name:** Zaayka (ज़ायका)
+- **Website:** https://www.zaayka.in/
+- **Hindi Edition:** https://www.zaayka.in/hi
+- **Languages:** Bilingual pre-rendered static routes in English (/) and Hindi (/hi), plus in-app regional switcher for 6 Indian languages (Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati).
+- **Founded By:** Shahroz Khan (Kakrala, Budaun, Uttar Pradesh, India)
+- **Focus:** Kitchen-tested authentic Indian recipes with standardized gram/ml/katori measurements, live countdown timers, sensory cooking cues, ingredient-based recipe matching, and INR grocery cost estimation.
 
-## Authentic Indian Recipes
+## Core Value Propositions & Unique Tools
+1. **Step-by-Step Indian Recipes with Cooking Timers & Sensory Cues** ([Explore Recipes](https://www.zaayka.in/recipes)): Multi-trial home-kitchen recipes featuring exact quantities, step countdown timers, and aroma/visual cues so spices never scorch.
+2. **Fridge & Pantry Ingredient Matcher** ([Find Recipes by Ingredients](https://www.zaayka.in/pantry/recipes-by-ingredients)): Zero-waste tool matching vegetables, dals, dairy, and spices already in your refrigerator to instant Indian recipes.
+3. **Indian Grocery & Serving Cost Calculator (₹)** ([Calculate Dish Costs](https://www.zaayka.in/recipes)): Dynamically scales recipe ingredient quantities from 1 to 20 servings and estimates real-world Indian grocery costs in INR (₹).
+4. **Vegetarian Paneer Curries & Everyday Sabzi Collections** ([Paneer Curries](https://www.zaayka.in/category/paneer-curries-recipes) | [Dal & Sabzi](https://www.zaayka.in/category/dal-sabzi-recipes)): Curated daily vegetarian Indian meals and satvik/Jain-friendly guidance.
+5. **Traditional Indian Festival Recipes & Sweets** ([Festival Hub](https://www.zaayka.in/festivals)): Dedicated collections for Diwali, Holi, Eid, Navratri, Ganesh Chaturthi, Pongal / Makar Sankranti, and Onam.
+
+## Key Canonical URLs
+- [Homepage (English)](https://www.zaayka.in/)
+- [Homepage (Hindi / हिंदी)](https://www.zaayka.in/hi)
+- [All Indian Recipes & Serving Cost Calculator](https://www.zaayka.in/recipes)
+- [All Indian Recipes (Hindi)](https://www.zaayka.in/hi/recipes)
+- [Fridge & Pantry Ingredient Matcher](https://www.zaayka.in/pantry/recipes-by-ingredients)
+- [Fridge & Pantry Ingredient Matcher (Hindi)](https://www.zaayka.in/hi/pantry/recipes-by-ingredients)
+- [Biryani & Rice Dishes Category](https://www.zaayka.in/category/biryani-rice-dishes-recipes)
+- [Paneer Curries Category](https://www.zaayka.in/category/paneer-curries-recipes)
+- [Mithai & Festive Sweets Category](https://www.zaayka.in/category/mithai-sweets-recipes)
+- [Homestyle Dal & Sabzi Category](https://www.zaayka.in/category/dal-sabzi-recipes)
+- [Street Food & Snacks Category](https://www.zaayka.in/category/street-food-snacks-recipes)
+- [South Indian Classics Category](https://www.zaayka.in/category/south-indian-recipes)
+- [North Indian Classics Category](https://www.zaayka.in/category/north-indian-recipes)
+- [Mughlai & Royal Feasts Category](https://www.zaayka.in/category/mughlai-recipes)
+- [Indian Festival Recipes Calendar 2026](https://www.zaayka.in/festivals)
+- [Diwali Special Recipes](https://www.zaayka.in/festival/diwali-special-recipes)
+- [Eid Special Recipes](https://www.zaayka.in/festival/eid-special-recipes)
+- [Holi Special Recipes](https://www.zaayka.in/festival/holi-special-recipes)
+- [Navratri & Durga Puja Recipes](https://www.zaayka.in/festival/navratri-durga-puja-special-recipes)
+- [Ganesh Chaturthi Recipes](https://www.zaayka.in/festival/ganesh-chaturthi-special-recipes)
+- [Pongal & Makar Sankranti Recipes](https://www.zaayka.in/festival/pongal-makar-sankranti-special-recipes)
+- [Onam Sadya Special Recipes](https://www.zaayka.in/festival/onam-special-recipes)
+- [About Zaayka (English)](https://www.zaayka.in/about-us)
+- [About Zaayka (Hindi)](https://www.zaayka.in/hi/about-us)
+
+## Authentic Indian Recipes Catalog
 <!-- Automatically generated list of kitchen-tested authentic Indian recipes -->
-- [The Fragrant Biryani (Hyderabadi Dum Biryani)](https://www.zaayka.in/recipe/hyderabadi-dum-biryani): The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices. (Eid & Celebration Special | Prep: 35m, Cook: 45m | Non-Vegetarian).
+- [Hyderabadi Chicken Dum Biryani](https://www.zaayka.in/recipe/hyderabadi-dum-biryani): The crown jewel of Indian royal cuisine. Long-grain fragrant basmati rice slow-cooked on gentle charcoal dum with succulent marinated chicken, saffron milk, crispy golden fried onions (birista), and aromatic royal spices. (Eid & Celebration Special | Prep: 35m, Cook: 45m | Non-Vegetarian).
 - [Butter Chicken (Murgh Makhani)](https://www.zaayka.in/recipe/butter-chicken): Tender marinated chicken pieces roasted until smoky, then simmered in a velvety, satin-smooth tomato, cashew, and butter makhani gravy delicately finished with toasted kasuri methi and fresh cream. (Restaurant Royal Classic | Prep: 20m, Cook: 35m | Non-Vegetarian).
 - [Shahi Paneer Butter Masala](https://www.zaayka.in/recipe/paneer-butter-masala): Velvety, creamy, and mildly sweet tomato-cashew makhani gravy studded with pillowy soft fresh cottage cheese cubes, golden butter, and aromatic ground cardamom. (Restaurant Vegetarian Classic | Prep: 15m, Cook: 25m | Vegetarian).
 - [Fragrant Royal Vegetable Pulao](https://www.zaayka.in/recipe/veg-pulao): Aromatic long-grain basmati rice gently cooked with colorful garden vegetables, whole fragrant spices, sweet green peas, golden fried onions, and pure desi ghee. (Comfort & Family Feast | Prep: 15m, Cook: 20m | Vegetarian).
@@ -37,11 +72,6 @@
 - [Delhi Street-Style Crispy Aloo Tikki Chaat](https://www.zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat): Shatteringly crisp golden potato tikkis stuffed with spiced green peas, shallow-fried in desi ghee on a heavy tawa, and assembled with chilled sweetened curd, tangy tamarind saunth, spicy green mint chutney, and roasted cumin. (Delhi Street Chaat | Prep: 15m, Cook: 15m | Vegetarian).
 - [Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai](https://www.zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai): Translucent, soft whole wheat (atta) momos packed with crunchy salted vegetables, steamed in a regular deep kadhai using a simple steel strainer. 100% Maida-free, gut-friendly, and paired with an instant spicy red chili-garlic chutney. (Healthy Street Food & Dumplings | Prep: 20m, Cook: 12m | Vegetarian).
 
-## Indian Festival & Special Menus
-- [Diwali Special Recipes](https://www.zaayka.in/festivals): Traditional Indian sweets, mithai, and festive snacks.
-- [Eid Special Recipes](https://www.zaayka.in/festivals): Royal biryanis, sheer khurma, and celebratory feasts.
-- [Holi & Navratri Specials](https://www.zaayka.in/festivals): Festive drinks, chaats, and fasting-friendly dishes.
-
 ## Official & Editorial Information
 - [About Zaayka](https://www.zaayka.in/about-us): Editorial standards, kitchen testing process, and mission.
 - [Editorial & Recipe Testing Policy](https://www.zaayka.in/editorial-policy): 4-stage kitchen verification workflow and nutritional standards.
@@ -49,5 +79,5 @@
 - [Privacy Policy](https://www.zaayka.in/privacy-policy): Data protection and user privacy standards.
 - [Terms & Conditions](https://www.zaayka.in/terms-and-conditions): Platform usage terms.
 - [Disclaimer & Food Safety](https://www.zaayka.in/disclaimer): Nutritional estimates and allergen guidance.
-- [XML Sitemap](https://www.zaayka.in/sitemap.xml): Complete machine-readable sitemap index.
+- [XML Sitemap Index](https://www.zaayka.in/sitemap.xml): Complete machine-readable sitemap index.
 - [Full Recipe Knowledge Base](https://www.zaayka.in/llms-full.txt): Complete unabridged text of all recipes, costs, ingredients, and steps for AI crawlers.

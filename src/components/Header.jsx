@@ -228,7 +228,7 @@ export default function Header({
                 return (
                   <a
                     key={item.id}
-                    href={item.path}
+                    href={currentLang === 'hi' ? (item.path === '/' ? '/hi' : `/hi${item.path}`) : item.path}
                     onClick={(e) => {
                       e.preventDefault();
                       handleFestivalClick(item.id);

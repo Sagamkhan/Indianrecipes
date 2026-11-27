@@ -183,30 +183,89 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://signal.webotapp.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://signal.webotapp.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"
         }
       ]
     }
   ],
   "redirects": [
     { "source": "/cookie-policy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/hi/cookie-policy", "destination": "/hi/privacy-policy", "permanent": true },
     { "source": "/fssai-policy", "destination": "/editorial-policy", "permanent": true },
+    { "source": "/hi/fssai-policy", "destination": "/hi/editorial-policy", "permanent": true },
     { "source": "/return-refund-policy", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/hi/return-refund-policy", "destination": "/hi/terms-and-conditions", "permanent": true },
     { "source": "/dmca", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/hi/dmca", "destination": "/hi/terms-and-conditions", "permanent": true },
     { "source": "/sitemap", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/about", "destination": "/about-us", "permanent": true },
+    { "source": "/hi/about", "destination": "/hi/about-us", "permanent": true },
+    { "source": "/contact", "destination": "/contact-us", "permanent": true },
+    { "source": "/hi/contact", "destination": "/hi/contact-us", "permanent": true },
+    { "source": "/terms", "destination": "/terms-and-conditions", "permanent": true },
+    { "source": "/hi/terms", "destination": "/hi/terms-and-conditions", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/hi/privacy", "destination": "/hi/privacy-policy", "permanent": true },
+    { "source": "/editorial", "destination": "/editorial-policy", "permanent": true },
+    { "source": "/hi/editorial", "destination": "/hi/editorial-policy", "permanent": true },
+    { "source": "/all-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/all-recipes", "destination": "/hi/recipes", "permanent": true },
+    { "source": "/festivals-calendar", "destination": "/festivals", "permanent": true },
+    { "source": "/hi/festivals-calendar", "destination": "/hi/festivals", "permanent": true },
     { "source": "/categories", "destination": "/recipes", "permanent": true },
     { "source": "/hi/categories", "destination": "/hi/recipes", "permanent": true },
     { "source": "/category/gujarati-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/category/gujarati-recipes", "destination": "/hi/recipes", "permanent": true },
     { "source": "/category/maharashtrian-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/category/maharashtrian-recipes", "destination": "/hi/recipes", "permanent": true },
     { "source": "/category/bengali-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/category/bengali-recipes", "destination": "/hi/recipes", "permanent": true },
     { "source": "/category/jain-satvik-recipes", "destination": "/recipes", "permanent": true },
+    { "source": "/hi/category/jain-satvik-recipes", "destination": "/hi/recipes", "permanent": true },
+    { "source": "/category/biryani-rice-dishes", "destination": "/category/biryani-rice-dishes-recipes", "permanent": true },
+    { "source": "/hi/category/biryani-rice-dishes", "destination": "/hi/category/biryani-rice-dishes-recipes", "permanent": true },
+    { "source": "/category/paneer-curries", "destination": "/category/paneer-curries-recipes", "permanent": true },
+    { "source": "/hi/category/paneer-curries", "destination": "/hi/category/paneer-curries-recipes", "permanent": true },
+    { "source": "/category/mithai-sweets", "destination": "/category/mithai-sweets-recipes", "permanent": true },
+    { "source": "/hi/category/mithai-sweets", "destination": "/hi/category/mithai-sweets-recipes", "permanent": true },
+    { "source": "/category/dal-sabzi", "destination": "/category/dal-sabzi-recipes", "permanent": true },
+    { "source": "/hi/category/dal-sabzi", "destination": "/hi/category/dal-sabzi-recipes", "permanent": true },
+    { "source": "/category/street-food-snacks", "destination": "/category/street-food-snacks-recipes", "permanent": true },
+    { "source": "/hi/category/street-food-snacks", "destination": "/hi/category/street-food-snacks-recipes", "permanent": true },
+    { "source": "/category/south-indian", "destination": "/category/south-indian-recipes", "permanent": true },
+    { "source": "/hi/category/south-indian", "destination": "/hi/category/south-indian-recipes", "permanent": true },
+    { "source": "/category/north-indian", "destination": "/category/north-indian-recipes", "permanent": true },
+    { "source": "/hi/category/north-indian", "destination": "/hi/category/north-indian-recipes", "permanent": true },
+    { "source": "/category/mughlai", "destination": "/category/mughlai-recipes", "permanent": true },
+    { "source": "/hi/category/mughlai", "destination": "/hi/category/mughlai-recipes", "permanent": true },
     { "source": "/festival/karwa-chauth-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/hi/festival/karwa-chauth-special-recipes", "destination": "/hi/festivals", "permanent": true },
     { "source": "/festival/sunday-feast-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/hi/festival/sunday-feast-special-recipes", "destination": "/hi/festivals", "permanent": true },
     { "source": "/festival/monsoon-chai-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/hi/festival/monsoon-chai-special-recipes", "destination": "/hi/festivals", "permanent": true },
     { "source": "/festival/kids-tiffin-special-recipes", "destination": "/festivals", "permanent": true },
+    { "source": "/hi/festival/kids-tiffin-special-recipes", "destination": "/hi/festivals", "permanent": true },
+    { "source": "/festival/diwali", "destination": "/festival/diwali-special-recipes", "permanent": true },
+    { "source": "/hi/festival/diwali", "destination": "/hi/festival/diwali-special-recipes", "permanent": true },
+    { "source": "/festival/eid", "destination": "/festival/eid-special-recipes", "permanent": true },
+    { "source": "/hi/festival/eid", "destination": "/hi/festival/eid-special-recipes", "permanent": true },
+    { "source": "/festival/holi", "destination": "/festival/holi-special-recipes", "permanent": true },
+    { "source": "/hi/festival/holi", "destination": "/hi/festival/holi-special-recipes", "permanent": true },
+    { "source": "/festival/navratri-durga-puja", "destination": "/festival/navratri-durga-puja-special-recipes", "permanent": true },
+    { "source": "/hi/festival/navratri-durga-puja", "destination": "/hi/festival/navratri-durga-puja-special-recipes", "permanent": true },
+    { "source": "/festival/ganesh-chaturthi", "destination": "/festival/ganesh-chaturthi-special-recipes", "permanent": true },
+    { "source": "/hi/festival/ganesh-chaturthi", "destination": "/hi/festival/ganesh-chaturthi-special-recipes", "permanent": true },
+    { "source": "/festival/pongal-makar-sankranti", "destination": "/festival/pongal-makar-sankranti-special-recipes", "permanent": true },
+    { "source": "/hi/festival/pongal-makar-sankranti", "destination": "/hi/festival/pongal-makar-sankranti-special-recipes", "permanent": true },
+    { "source": "/festival/onam", "destination": "/festival/onam-special-recipes", "permanent": true },
+    { "source": "/hi/festival/onam", "destination": "/hi/festival/onam-special-recipes", "permanent": true },
     { "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true },
+    { "source": "/hi/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/hi/recipe/hyderabadi-dum-biryani", "permanent": true },
     { "source": "/fridge", "destination": "/pantry/recipes-by-ingredients", "permanent": true },
-    { "source": "/hi/fridge", "destination": "/hi/pantry/recipes-by-ingredients", "permanent": true }
+    { "source": "/hi/fridge", "destination": "/hi/pantry/recipes-by-ingredients", "permanent": true },
+    { "source": "/pantry", "destination": "/pantry/recipes-by-ingredients", "permanent": true },
+    { "source": "/hi/pantry", "destination": "/hi/pantry/recipes-by-ingredients", "permanent": true }
   ],
   "rewrites": [
     {
@@ -266,15 +325,7 @@
       "destination": "/about-us/index.html"
     },
     {
-      "source": "/about",
-      "destination": "/about-us/index.html"
-    },
-    {
       "source": "/contact-us",
-      "destination": "/contact-us/index.html"
-    },
-    {
-      "source": "/contact",
       "destination": "/contact-us/index.html"
     },
     {
@@ -287,10 +338,6 @@
     },
     {
       "source": "/terms-and-conditions",
-      "destination": "/terms-and-conditions/index.html"
-    },
-    {
-      "source": "/terms",
       "destination": "/terms-and-conditions/index.html"
     },
     {
@@ -314,15 +361,7 @@
       "destination": "/hi/about-us/index.html"
     },
     {
-      "source": "/hi/about",
-      "destination": "/hi/about-us/index.html"
-    },
-    {
       "source": "/hi/contact-us",
-      "destination": "/hi/contact-us/index.html"
-    },
-    {
-      "source": "/hi/contact",
       "destination": "/hi/contact-us/index.html"
     },
     {
@@ -338,10 +377,6 @@
       "destination": "/hi/terms-and-conditions/index.html"
     },
     {
-      "source": "/hi/terms",
-      "destination": "/hi/terms-and-conditions/index.html"
-    },
-    {
       "source": "/hi/disclaimer",
       "destination": "/hi/disclaimer/index.html"
     },
@@ -351,10 +386,6 @@
     },
     {
       "source": "/pantry/recipes-by-ingredients",
-      "destination": "/pantry/recipes-by-ingredients/index.html"
-    },
-    {
-      "source": "/pantry",
       "destination": "/pantry/recipes-by-ingredients/index.html"
     },
     {

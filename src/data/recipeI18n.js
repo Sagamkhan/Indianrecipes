@@ -15,6 +15,7 @@ import {
   formatTimeDisplay, 
   cleanIngredientName 
 } from '../utils/localizationFormatters.js';
+import { getRecipeSensoryGuide } from './recipeSensoryData.js';
 
 export function hasDevanagari(str) {
   return /[\u0900-\u097F]/.test(str || '');
@@ -433,31 +434,55 @@ export const RECIPE_HI_ARTICLES = {
 
 /**
  * 100% Pure Language Recipe FAQ Generator
+ * Covers 4 core areas for AI search optimization (AEO/GEO):
+ * 1. Exact cook/prep time & step timers
+ * 2. Sensory cues for doneness (visual/aroma)
+ * 3. Exact measurements & substitutions
+ * 4. Storage & reheating guidelines
  */
 export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
   const isHi = lang === 'hi';
+  const slug = recipe?.slug || recipe?.id || '';
   const title = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en');
-  const cost = typeof estCost === 'object' ? (estCost.totalCost || 180) : estCost;
   const servings = recipe?.servings || 4;
-  const perPerson = Math.round(cost / servings);
+  const prep = recipe?.prep_time_mins || 15;
+  const cook = recipe?.cook_time_mins || 30;
+  const total = prep + cook;
+  const sensory = getRecipeSensoryGuide(slug, isHi ? 'hi' : 'en');
+
+  const keyIngredientsList = (recipe?.ingredients || [])
+    .slice(0, 4)
+    .map(ing => (isHi ? (ing.name_hi || cleanIngredientName(ing.name, 'hi')) : (ing.name_en || ing.name)))
+    .filter(Boolean)
+    .join(isHi ? ', ' : ', ');
+
+  const subTip = isHi
+    ? (RECIPE_HI_SUBSTITUTIONS[slug] || recipe?.substitution_tip || '')
+    : (recipe?.substitution_tip || '');
+
+  const finishingNotes = isHi
+    ? (RECIPE_HI_FINISHING[slug] || recipe?.finishing_notes || {})
+    : (recipe?.finishing_notes || {});
+
+  const storageTip = finishingNotes?.storage_and_reheating || '';
 
   if (isHi) {
     return [
       {
-        question: `घर पर ${title} बनाने में कितना खर्च आता है?`,
-        answer: `घर पर शुद्ध और स्वादिष्ट ${title} बनाने में ${servings} लोगों के लिए लगभग ₹${cost} का खर्च आता है (यानी प्रति व्यक्ति केवल लगभग ₹${perPerson})। यह किसी भी रेस्टोरेंट से लगभग 65% सस्ता और 100% शुद्ध घरेलू सामग्री से तैयार होता है।`
+        question: `${title} बनाने में कुल कितना समय लगता है और कुकिंग टाइमर का उपयोग कैसे करें?`,
+        answer: `${title} को तैयार करने में कुल ${total} मिनट (लगभग ${prep} मिनट तैयारी और ${cook} मिनट पकाने में) का समय लगता है, जो ${servings} लोगों के लिए पर्याप्त है। ज़ायका पर हर मुख्य चरण (जैसे मसालों की भुनाई और धीमी आंच पर पकाना) के लिए लाइव काउंटडाउन टाइमर दिए गए हैं ताकि कोई भी मसाला जले नहीं और प्रामाणिक स्वाद मिले।`
       },
       {
-        question: `क्या हम बिना प्याज और लहसुन के (जैन / सात्विक) ${title} बना सकते हैं?`,
-        answer: `हाँ! आप बिना प्याज और लहसुन के भी बहुत आसानी से स्वादिष्ट सात्विक ${title} बना सकते हैं। गर्म देसी घी में एक चुटकी हींग का तड़का लगाएं और गाढ़ी ग्रेवी के लिए ताज़ा टमाटर प्यूरी के साथ भीगे हुए काजू का पेस्ट या ताज़ा दही मिलाएं।`
+        question: `${title} के पूरी तरह पकने और तैयार होने के मुख्य सुगंध व दृश्य संकेत क्या हैं?`,
+        answer: `${title} के एकदम सही बनने के प्रमुख संवेदी संकेत: (1) खुशबू: ${sensory.aroma}; (2) दृश्य संकेत: ${sensory.visual}; और (3) पकाव की जांच: ${sensory.doneness}। इन संकेतों के दिखते ही समझें कि व्यंजन अपने सर्वोत्तम स्वाद पर पहुँच चुका है।`
       },
       {
-        question: `${title} को कितने दिन तक स्टोर कर सकते हैं और दोबारा गर्म करने का सही तरीका क्या है?`,
-        answer: `${title} फ्रिज में एयरटाइट कंटेनर में 3 दिनों तक बिल्कुल ताज़ा रहता है। दोबारा गर्म करते समय धीमी आंच पर 2 चम्मच पानी या दूध छिड़क कर ढककर गर्म करें ताकि इसका स्वाद, खुशबू और नमी बरकरार रहे।`
+        question: `${title} के लिए सही सामग्री माप और सर्वोत्तम विकल्प (Substitutions) क्या हैं?`,
+        answer: `${servings} लोगों के लिए मुख्य सामग्री में ${keyIngredientsList || 'ताज़ा खड़े मसाले और बुनियादी सामग्री'} शामिल हैं। सभी माप ग्राम, मिलीलीटर और घरेलू चम्मच/कटोरी में दिए गए हैं। ${subTip ? `शेफ विकल्प टिप: ${subTip}` : `यदि कोई सामग्री न हो, तो आप ताज़ी मलाई या काजू के पेस्ट का इस्तेमाल कर सकते हैं और मसालों का तीखापन अपने स्वादानुसार रख सकते हैं।`}`
       },
       {
-        question: `रेस्टोरेंट और ढाबा जैसा असली स्वाद पाने के लिए शेफ के क्या सीक्रेट टिप्स हैं?`,
-        answer: `असली ढाबा और हलवाई जैसा स्वाद पाने के लिए: (1) मसालों को धीमी आंच पर तब तक भूनें जब तक किनारों से तेल या घी अलग न होने लगे (भुनाई); (2) बाज़ार के पाउडर की जगह ताज़ा कुटे खड़े मसालों का प्रयोग करें; और (3) परोसने से ठीक पहले भुनी हुई कसूरी मेथी और एक चम्मच देसी घी या मक्खन मिलाएं।`
+        question: `बचे हुए ${title} को स्टोर करने और दोबारा गर्म (Reheat) करने का सही तरीका क्या है?`,
+        answer: `${storageTip || `${title} को ठंडा करके एयरटाइट कंटेनर में फ्रिज में 3 दिनों तक सुरक्षित रखा जा सकता है। दोबारा गर्म करते समय धीमी आंच पर ढक्कन लगाकर 2 चम्मच पानी या दूध छिड़कें और 5-6 मिनट गर्म करें ताकि ग्रेवी की बनावट, खुशबू और नमी बरकरार रहे।`}`
       }
     ];
   }
@@ -465,20 +490,20 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
   // English FAQs
   return [
     {
-      question: `How much does it cost to make ${title} at home?`,
-      answer: `Making authentic ${title} at home in India costs approximately ₹${cost} for ${servings} servings. That is around ₹${perPerson} per person, which is nearly 65% cheaper than ordering from a restaurant while using 100% fresh, hygienic pantry ingredients.`
+      question: `How long does it take to make ${title} and how do the built-in step timers work?`,
+      answer: `${title} requires a total of ${total} minutes (${prep} minutes of active prep and ${cook} minutes of gentle cooking) for ${servings} servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.`
     },
     {
-      question: `Can I make ${title} without onion and garlic (Jain/Satvik style)?`,
-      answer: `Yes! You can easily prepare a delicious Satvik/Jain version of ${title} by omitting onions and garlic. Use a pinch of premium Hing (Asafoetida) in hot desi ghee or oil, and add fresh tomato puree with soaked cashew paste to create an equally rich, velvety sauce.`
+      question: `What are the key sensory cues and visual signs to know when ${title} is perfectly cooked?`,
+      answer: `Look for three key sensory milestones: (1) Aroma: ${sensory.aroma}; (2) Visual cue: ${sensory.visual}; and (3) Doneness test: ${sensory.doneness}. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.`
     },
     {
-      question: `How long can I store ${title} and what is the best way to reheat it?`,
-      answer: `${title} stays fresh in an airtight container in the refrigerator for up to 3 days. To reheat, warm it on low flame in a covered pan with 2 tablespoons of water or milk to restore its original silky texture, aroma, and moisture.`
+      question: `What are the key ingredient measurements and recommended substitutions for ${title}?`,
+      answer: `Core ingredients for ${servings} servings feature ${keyIngredientsList || 'essential whole spices and pantry staples'}. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). ${subTip ? `Chef Substitution Tip: ${subTip}` : `If dairy cream or fresh aromatics are unavailable, you can substitute with whisked cashew cream or fresh homemade malai and adjust spices to personal taste.`}`
     },
     {
-      question: `What are the chef's secret tips for authentic restaurant-style ${title}?`,
-      answer: `For genuine dhaba and restaurant flavour: (1) Slow cook the masala base until oil or ghee separates cleanly from the edges; (2) Use freshly ground whole spices rather than pre-packaged powder; and (3) Finish with a gentle crush of roasted Kasuri Methi and a dollop of homemade white butter or desi ghee just before serving.`
+      question: `How do I store leftover ${title} and what is the best reheating method?`,
+      answer: `${storageTip || `Store cooled ${title} in an airtight glass container in the refrigerator for up to 3 days. To reheat without losing moisture or separating the gravy, warm on low flame in a covered pan with 2 tablespoons of warm water or milk for 5-6 minutes, stirring gently.`}`
     }
   ];
 }

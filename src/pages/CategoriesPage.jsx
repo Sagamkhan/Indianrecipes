@@ -3,14 +3,14 @@ import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORIES = [
-  { nameEn: 'North Indian / Awadhi', nameHi: 'उत्तर भारतीय एवं अवधी', slug: 'north-indian-recipes' },
-  { nameEn: 'South Indian', nameHi: 'दक्षिण भारतीय खास पकवान', slug: 'south-indian-recipes' },
-  { nameEn: 'Mughlai & Royal', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' },
-  { nameEn: 'Gujarati & Kathiyawadi', nameHi: 'गुजराती एवं काठियावाड़ी व्यंजन', slug: 'gujarati-recipes' },
-  { nameEn: 'Maharashtrian', nameHi: 'महाराष्ट्रीयन पकवान', slug: 'maharashtrian-recipes' },
-  { nameEn: 'Bengali & Sweets', nameHi: 'पारंपरिक भारतीय मिठाइयाँ', slug: 'mithai-sweets-recipes' },
-  { nameEn: 'Dal & Sabzi Classics', nameHi: 'दाल एवं स्वादिष्ट सब्जी', slug: 'dal-sabzi-recipes' },
-  { nameEn: 'Street Food & Chaat', nameHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', slug: 'street-food-snacks-recipes' }
+  { nameEn: 'Biryani & Rice Dishes', nameHi: 'शाही बिरयानी एवं पुलाव', slug: 'biryani-rice-dishes-recipes' },
+  { nameEn: 'Paneer Curries', nameHi: 'शाही पनीर करी', slug: 'paneer-curries-recipes' },
+  { nameEn: 'Traditional Mithai & Sweets', nameHi: 'पारंपरिक भारतीय मिठाइयाँ', slug: 'mithai-sweets-recipes' },
+  { nameEn: 'Homestyle Dal & Sabzi', nameHi: 'दाल एवं स्वादिष्ट सब्जी', slug: 'dal-sabzi-recipes' },
+  { nameEn: 'Street Food & Snacks', nameHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', slug: 'street-food-snacks-recipes' },
+  { nameEn: 'South Indian Classics', nameHi: 'दक्षिण भारतीय खास पकवान', slug: 'south-indian-recipes' },
+  { nameEn: 'North Indian Classics', nameHi: 'उत्तर भारतीय एवं अवधी', slug: 'north-indian-recipes' },
+  { nameEn: 'Mughlai & Royal Feasts', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' }
 ];
 
 export default function CategoriesPage({ onNavigate }) {
@@ -25,11 +25,11 @@ export default function CategoriesPage({ onNavigate }) {
           : "Indian Culinary Regions & Categories — North, South, Mughlai & Street Food"}
         description={isHi
           ? "उत्तर भारतीय, दक्षिण भारतीय, मुगलई और पारंपरिक भारतीय पकवानों की प्रामाणिक रेसिपीज़ कुकिंग टाइमर के साथ खोजें।"
-          : "Explore traditional Indian culinary regions, from Awadhi biryanis and South Indian dosas to Gujarati snacks and Bengali festive sweets."}
-        canonical={isHi ? "/hi/categories" : "/categories"}
+          : "Explore traditional Indian culinary regions, from Awadhi biryanis and South Indian dosas to crispy street food snacks and festive sweets."}
+        canonical={isHi ? "/hi/recipes" : "/recipes"}
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
-          { name: isHi ? 'श्रेणियाँ' : 'Categories', item: isHi ? '/hi/categories' : '/categories' }
+          { name: isHi ? 'रेसिपीज़' : 'Recipes', item: isHi ? '/hi/recipes' : '/recipes' }
         ]}
       />
       <div className="border-b border-brand-border dark:border-brand-darkBorder pb-4">
@@ -44,23 +44,32 @@ export default function CategoriesPage({ onNavigate }) {
       </div>
       <h2 className="sr-only">{isHi ? 'श्रेणी सूची' : 'Categories List'}</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {CATEGORIES.map((cat, idx) => (
-          <div 
-            key={idx}
-            onClick={() => onNavigate && onNavigate(isHi ? `/hi/category/${cat.slug}` : `/category/${cat.slug}`)}
-            className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-border dark:border-brand-darkBorder hover:border-[#C2410C] shadow-warm cursor-pointer transition text-center space-y-1"
-          >
-            <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
-              {idx + 1}
-            </div>
-            <h3 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white">
-              {isHi ? cat.nameHi : cat.nameEn}
-            </h3>
-            <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
-              {isHi ? 'चुनिंदा व्यंजन देखें' : 'Explore curated dishes'}
-            </p>
-          </div>
-        ))}
+        {CATEGORIES.map((cat, idx) => {
+          const targetUrl = isHi ? `/hi/category/${cat.slug}` : `/category/${cat.slug}`;
+          return (
+            <a
+              key={cat.slug}
+              href={targetUrl}
+              onClick={(e) => {
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0 && onNavigate) {
+                  e.preventDefault();
+                  onNavigate(targetUrl);
+                }
+              }}
+              className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-border dark:border-brand-darkBorder hover:border-[#C2410C] shadow-warm cursor-pointer transition text-center space-y-1 block"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
+                {idx + 1}
+              </div>
+              <h3 className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-white">
+                {isHi ? cat.nameHi : cat.nameEn}
+              </h3>
+              <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
+                {isHi ? 'चुनिंदा व्यंजन देखें' : 'Explore curated dishes'}
+              </p>
+            </a>
+          );
+        })}
       </div>
     </div>
   );

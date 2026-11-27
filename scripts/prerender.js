@@ -313,7 +313,7 @@ ${(recipe.ingredients || []).map(ing => {
 <ol itemprop="recipeInstructions" class="space-y-4">
 ${(recipe.steps || []).map((step, idx) => `
 <li id="step-${step.step_number || (idx + 1)}" itemprop="step" class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
-<meta itemprop="image" content="${step.image_url || step.image || recipe.image_url || 'https://zaayka.in/zaayka-logo.webp'}"/>
+<meta itemprop="image" content="${step.image_url || step.image || recipe.image_url || 'https://www.zaayka.in/zaayka-logo.webp'}"/>
 <h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-1">${idx + 1}. ${escapeHtml(step.title || (isHindi ? `पकाने का चरण ${idx + 1}` : `Cooking Phase ${idx + 1}`))}</h3>
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-2">${escapeHtml(step.instruction)}</p>
 ${step.tip ? `<p class="text-xs text-[#C2410C] dark:text-orange-300 bg-[#FCEEE3] dark:bg-neutral-900 p-2 rounded"><strong>${isHindi ? 'शेफ टिप:' : 'Chef Tip:'}</strong> ${escapeHtml(step.tip)}</p>` : ''}
@@ -501,7 +501,7 @@ Celebrate India's rich festive heritage with authentic regional recipes. From au
 </div>
 <div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">Are all Zaayka recipes verified for cost and affordability in India?</h3></dt>
-<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Every recipe on Zaayka features an estimated ingredient cost calculator based on real Indian market prices, demonstrating that authentic home cooking is up to 65% more economical than restaurant takeout.</p></dd>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Every recipe on Zaayka features an estimated ingredient cost calculator based on real Indian market prices, helping home cooks plan a budget-friendly homemade meal compared to restaurant takeout.</p></dd>
 </div>
 </dl>
 </section>
@@ -525,7 +525,7 @@ Celebrate India's rich festive heritage with authentic regional recipes. From au
 <section class="p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] space-y-2 text-xs">
 <h2 class="text-sm font-bold text-neutral-900 dark:text-white">About Zaayka Indian Culinary Heritage & Testing Standards</h2>
 <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
-Welcome to <strong>Zaayka (zaayka.in)</strong>, India's premier digital culinary platform dedicated to celebrating, preserving, and simplifying authentic Indian culinary traditions. Founded with a heartfelt mission by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka empowers home cooks of all skill levels to cook fresh, delicious, and heritage-inspired Indian meals without confusion or culinary stress. Every recipe on our platform is standardized in home kitchens with exact cooking temperatures, aroma cues, and verified nutritional values.
+Welcome to <strong>Zaayka (zaayka.in)</strong>, India's premier digital culinary platform dedicated to celebrating, preserving, and simplifying authentic Indian culinary traditions. Founded with a heartfelt mission by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka empowers home cooks of all skill levels to cook fresh, delicious, and heritage-inspired Indian meals without confusion or culinary stress. Every recipe on our platform is standardized in home kitchens with exact cooking temperatures, aroma cues, and estimated nutritional values.
 </p>
 </section>
 </main>
@@ -624,7 +624,7 @@ ${INITIAL_RECIPES.map(rec => {
 </div>
 <div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">क्या सभी रेसिपीज़ की लागत भारतीय बाज़ार के अनुसार आंकी गई है?</h3></dt>
-<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">हाँ, हर रेसिपी में सामग्री की वास्तविक भारतीय बाज़ार दर के आधार पर ₹ लागत कैलकुलेटर दिया गया है, जिससे पता चलता है कि घर का खाना बाहर से 65% तक सस्ता पड़ता है।</p></dd>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">हाँ, हर रेसिपी में सामग्री की वास्तविक भारतीय बाज़ार दर के आधार पर ₹ लागत कैलकुलेटर दिया गया है, जिससे घर पर किफ़ायती व बजट-अनुकूल भोजन तैयार करने में मदद मिलती है।</p></dd>
 </div>
 </dl>
 </section>
@@ -767,7 +767,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
       desc: 'Review official Terms of Service for Zaayka (zaayka.in): intellectual property, content reuse, cooking disclaimers & legal venue.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Terms of Service — Zaayka Platform Usage & Legal Agreement</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. Welcome to Zaayka (https://zaayka.in). By accessing or browsing our recipe repository, interactive cooking timers, cost calculator, and smart fridge tools, you agree to comply with and be bound by the following Terms of Service. If you do not accept these terms, please discontinue use of the platform.</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. Welcome to Zaayka (https://www.zaayka.in). By accessing or browsing our recipe repository, interactive cooking timers, cost calculator, and smart fridge tools, you agree to comply with and be bound by the following Terms of Service. If you do not accept these terms, please discontinue use of the platform.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Intellectual Property & Recipe Copyright Protection</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All original recipe articles, photography, kitchen testing notes, custom spice ratios, and proprietary algorithm tools published on Zaayka are the exclusive intellectual property of Zaayka and its proprietor Shahroz Aslam Kakrala. Content is protected under the Indian Copyright Act, 1957 and international copyright treaties. You may print individual recipes for private home cooking; automated scraping, bulk copying, or commercial republication without prior written authorization is strictly prohibited.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Permitted Platform Use & Prohibited Actions</h2>
@@ -784,7 +784,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
       desc: 'Essential food safety, allergy cautions, nutritional estimation disclaimers & kitchen safety standards for all Zaayka recipes.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Recipe & Health Disclaimer — Zaayka Culinary Safety Notice</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. The recipes, cooking times, nutritional estimations, and culinary advice published on Zaayka (https://zaayka.in) are designed to provide authentic guidance for home cooks. Please review this safety disclaimer before preparing any dish in your kitchen.</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. The recipes, cooking times, nutritional estimations, and culinary advice published on Zaayka (https://www.zaayka.in) are designed to provide authentic guidance for home cooks. Please review this safety disclaimer before preparing any dish in your kitchen.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Food Allergy & Dietary Sensitivity Warning</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Indian cuisine relies on a diverse array of aromatic whole spices, legumes, dairy (paneer, ghee, curd), nuts (cashews, almonds, peanuts), mustard oil, and wheat. Readers are strictly responsible for checking food allergies and medical intolerances for themselves and dining companions. Always inspect packaged ingredient labels before cooking.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Nutritional Estimations & Medical Advice Disclaimer</h2>
@@ -917,7 +917,7 @@ ${INDIAN_FESTIVALS.map(f => `
       desc: 'ज़ायका (zaayka.in) के उपयोग की कानूनी शर्तें: कॉपीराइट, सामग्री पुनर्प्रकाशन नीति, जिम्मेदारी की सीमा और कानूनी अधिकार क्षेत्र।',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">नियम और शर्तें — ज़ायका वेबसाइट उपयोग एवं कानूनी समझौता</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://zaayka.in) पर आपका स्वागत है। इस वेबसाइट, रेसिपी संग्रह, लाइव टाइमर और फ्रिज टूल का उपयोग करके आप इन नियमों और शर्तों का पालन करने के लिए बाध्य हैं। यदि आप इन शर्तों से असहमत हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर आपका स्वागत है। इस वेबसाइट, रेसिपी संग्रह, लाइव टाइमर और फ्रिज टूल का उपयोग करके आप इन नियमों और शर्तों का पालन करने के लिए बाध्य हैं। यदि आप इन शर्तों से असहमत हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">बौद्धिक संपदा एवं कॉपीराइट संरक्षण</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">ज़ायका पर प्रकाशित सभी मूल रेसिपी लेख, तस्वीरें, मसालों के विशेष अनुपात, और कैलकुलेटर टूल ज़ायका एवं संस्थापक शाहरोज असलम ककराला की विशेष बौद्धिक संपदा हैं। यह भारतीय कॉपीराइट अधिनियम 1957 के तहत संरक्षित है। घर पर खाना पकाने के लिए आप इन्हें निजी तौर पर सहेज सकते हैं, परंतु बिना लिखित अनुमति के व्यावसायिक नकल पूर्णतः प्रतिबंधित है।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">जिम्मेदारी की सीमा एवं कुकिंग अस्वीकरण</h2>
@@ -932,7 +932,7 @@ ${INDIAN_FESTIVALS.map(f => `
       desc: 'खाद्य सुरक्षा, एलर्जी चेतावनी, पोषण गणना और सुरक्षित कुकिंग हेतु आवश्यक दिशानिर्देश। ज़ायका की आधिकारिक अस्वीकरण नीति।',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">रेसिपी एवं स्वास्थ्य अस्वीकरण — ज़ायका पाककला सुरक्षा दिशानिर्देश</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://zaayka.in) पर दी गई सभी रेसिपीज़, पकाने का समय, कैलोरी आंकड़े और पोषण जानकारी घरेलू रसोइयों के मार्गदर्शन के लिए तैयार की गई है। कृपया रसोई में कोई भी व्यंजन बनाने से पूर्व इन सुरक्षा दिशानिर्देशों को ध्यान से पढ़ें।</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (https://www.zaayka.in) पर दी गई सभी रेसिपीज़, पकाने का समय, कैलोरी आंकड़े और पोषण जानकारी घरेलू रसोइयों के मार्गदर्शन के लिए तैयार की गई है। कृपया रसोई में कोई भी व्यंजन बनाने से पूर्व इन सुरक्षा दिशानिर्देशों को ध्यान से पढ़ें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">खाद्य एलर्जी एवं व्यक्तिगत संवेदनशीलता</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">भारतीय भोजन में विभिन्न प्रकार के साबुत मसाले, मेवे (काजू, बादाम, मूंगफली), दुग्ध उत्पाद (पनीर, घी, दही), और सरसों का तेल प्रयुक्त होता है। यदि आपको या आपके परिवार के किसी सदस्य को किसी सामग्री से एलर्जी है, तो सामग्री का उपयोग करने से पहले पैकेट पर दिए गए विवरण की जांच अवश्य करें।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">पोषण संबंधी आंकड़े एवं चिकित्सीय सलाह</h2>

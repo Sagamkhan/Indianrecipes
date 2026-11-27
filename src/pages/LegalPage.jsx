@@ -145,10 +145,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             ? `ज़ायका (zaayka.in) का आधिकारिक ${getPageTitle(normalizedPageType)} पृष्ठ। प्रामाणिक भारतीय रेसिपीज और पारदर्शिता।`
             : `${getPageTitle(normalizedPageType)} for Zaayka (zaayka.in). Home-kitchen tested Indian recipes, accurate measurements, and culinary standards.`
         }
-        canonical={getCanonicalPath(pageType)}
+        canonical={getCanonicalPath(normalizedPageType)}
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
-          { name: getPageTitle(normalizedPageType), item: getCanonicalPath(pageType) }
+          { name: getPageTitle(normalizedPageType), item: getCanonicalPath(normalizedPageType) }
         ]}
         schema={getSchema(normalizedPageType)}
       />
@@ -250,7 +250,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               {isHi ? (
                 <>
                   <p>
-                    <strong>ज़ायका (zaayka.in)</strong> की शुरुआत एक बहुत ही सरल और आत्मीय सोच के साथ हुई थी: भारतीय खाना सिर्फ पेट भरने का साधन नहीं, बल्कि हमारी संस्कृति, दादी-नानी के प्यार और मसालों के जादू की एक जीवित विरासत है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <strong>शाहरोज खान</strong> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।
+                    <strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <strong>शाहरोज खान</strong> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">भारतीय कुकिंग में "अंदाज़" का समाधान</h3>
@@ -317,7 +317,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               ) : (
                 <>
                   <p>
-                    Welcome to <strong>Zaayka (zaayka.in)</strong>, India’s dedicated digital culinary home where authentic heritage cooking meets modern kitchen precision. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.
+                    Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Bridging the Gap Between "Andaaza" and Science</h3>
@@ -1136,7 +1136,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <ul className="space-y-2 text-xs pl-1">
                     <li><a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C] block">{isHi ? 'होम पेज (मुख्य व्यंजन)' : 'Home (Featured Dishes)'}</a></li>
                     <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 100+ प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (100+)'}</a></li>
-                    <li><a href={isHi ? '/hi/fridge' : '/fridge'} className="hover:text-[#C2410C] block">{isHi ? 'स्मार्ट फ्रिज (सामग्री फाइंडर)' : 'What’s in My Fridge (Pantry Finder)'}</a></li>
+                    <li><a href={isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'} className="hover:text-[#C2410C] block">{isHi ? 'स्मार्ट फ्रिज (सामग्री फाइंडर)' : 'What’s in My Fridge (Pantry Finder)'}</a></li>
                     <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">{isHi ? 'भारतीय त्योहार कैलेंडर 2026' : 'Indian Festival Calendar 2026'}</a></li>
                     <li><a href={isHi ? '/hi/family-favorites' : '/family-favorites'} className="hover:text-[#C2410C] block">{isHi ? 'पारिवारिक पसंदीदा व्यंजन' : 'Family Favorites & Preferences'}</a></li>
                   </ul>
