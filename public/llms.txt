@@ -46,8 +46,8 @@
 - [Onam Sadya Special Recipes](https://www.zaayka.in/festival/onam-special-recipes)
 - [Author: Shahroz Khan (Founder & Culinary Editor)](https://www.zaayka.in/author/shahroz-khan)
 - [Author: Shahroz Khan (Hindi / हिंदी)](https://www.zaayka.in/hi/author/shahroz-khan)
-- [About Zaayka (English)](https://www.zaayka.in/about-us)
-- [About Zaayka (Hindi)](https://www.zaayka.in/hi/about-us)
+- [About Zaayka (English)](https://www.zaayka.in/about)
+- [About Zaayka (Hindi)](https://www.zaayka.in/hi/about)
 
 ## Authentic Indian Recipes Catalog
 <!-- Automatically generated list of kitchen-tested authentic Indian recipes -->
@@ -84,7 +84,7 @@
 - [Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast)](https://www.zaayka.in/recipe/indori-kanda-poha-10-min-breakfast): Iconic Indori and Mumbai street-style Kanda Poha ready in 10 minutes. Soft, pillowy flattened rice flakes tossed with crunchy peanuts, sweet translucent onions, tender potatoes, turmeric, and crisp sev. (Quick Breakfast & Snack | Prep: 5m, Cook: 8m | Vegetarian).
 
 ## Official & Editorial Information
-- [About Zaayka](https://www.zaayka.in/about-us): Editorial standards, kitchen testing process, and mission.
+- [About Zaayka](https://www.zaayka.in/about): Editorial standards, kitchen testing process, and mission.
 - [Editorial & Recipe Testing Policy](https://www.zaayka.in/editorial-policy): 4-stage kitchen verification workflow and nutritional standards.
 - [Contact & Support](https://www.zaayka.in/contact-us): Reach the Zaayka team at hello@zaayka.in.
 - [Privacy Policy](https://www.zaayka.in/privacy-policy): Data protection and user privacy standards.

@@ -22,12 +22,16 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/pantry               /hi/pantry/recipes-by-ingredients 301
 /categories              /recipes                    301
 /hi/categories           /hi/recipes                 301
-/about                   /about-us                   301
-/hi/about                /hi/about-us                301
+/about-us                /about                      301
+/hi/about-us             /hi/about                   301
 /contact                 /contact-us                 301
 /hi/contact              /hi/contact-us              301
 /terms                   /terms-and-conditions       301
 /hi/terms                /hi/terms-and-conditions    301
+/recipe/hyderabadi-chicken-dum-biryani /recipe/hyderabadi-dum-biryani 301
+/hi/recipe/hyderabadi-chicken-dum-biryani /hi/recipe/hyderabadi-dum-biryani 301
+/recipe/hyderabadi-chicken-dum-biryani-recipe /recipe/hyderabadi-dum-biryani 301
+/hi/recipe/hyderabadi-chicken-dum-biryani-recipe /hi/recipe/hyderabadi-dum-biryani 301
 
 # 3. Static Pre-rendered SSG Routes
 /recipe/:slug            /recipe/:slug/index.html    200
@@ -36,7 +40,8 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /festivals               /festivals/index.html       200
 /festival/:slug          /festival/:slug/index.html  200
 /category/:slug          /category/:slug/index.html  200
-/about-us                /about-us/index.html        200
+/about                   /about/index.html           200
+/about-us                /about/index.html           200
 /contact-us              /contact-us/index.html      200
 /editorial-policy        /editorial-policy/index.html 200
 /privacy-policy          /privacy-policy/index.html  200
@@ -48,7 +53,8 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/festivals            /hi/festivals/index.html    200
 /hi/festival/:slug       /hi/festival/:slug/index.html 200
 /hi/category/:slug       /hi/category/:slug/index.html 200
-/hi/about-us             /hi/about-us/index.html     200
+/hi/about                /hi/about/index.html        200
+/hi/about-us             /hi/about/index.html        200
 /hi/contact-us           /hi/contact-us/index.html   200
 /hi/editorial-policy     /hi/editorial-policy/index.html 200
 /hi/privacy-policy       /hi/privacy-policy/index.html 200

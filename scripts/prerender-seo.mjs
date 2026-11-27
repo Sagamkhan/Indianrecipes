@@ -178,7 +178,7 @@ function buildFooterHtml(isHi) {
     : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹.'}</p>
   <p>© 2026 Zaayka (www.zaayka.in). ${isHi ? 'प्रामाणिक भारतीय रेसिपी, स्टेप-बाय-स्टेप कुकिंग एवं लागत कैलकुलेटर।' : 'Authentic Indian Recipes, Step-by-Step Cooking &amp; Cost Calculator.'}</p>
   <div class="flex flex-wrap justify-center gap-4 mt-3">
-    <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About Zaayka'}</a>
+    <a href="${isHi ? '/hi/about' : '/about'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About Zaayka'}</a>
     <a href="${isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}" class="hover:underline">${isHi ? 'लेखक: शहरोज़ खान' : 'Author: Shahroz Khan'}</a>
     <a href="${isHi ? '/hi/editorial-policy' : '/editorial-policy'}" class="hover:underline">${isHi ? 'संपादकीय नीति' : 'Editorial Policy'}</a>
     <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:underline">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
@@ -374,7 +374,7 @@ function buildHomepageRootHtml(lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About Us'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About Us'}</a>
       <a href="${isHi ? '/' : '/hi'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -384,7 +384,7 @@ function buildHomepageRootHtml(lang = 'en') {
   <!-- Hero Section with Single Heading -->
   <section class="text-center max-w-3xl mx-auto space-y-4">
     <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
-      ✨ ${isHi ? '100% परखी हुई प्रामाणिक भारतीय रेसिपीज़' : '100% Kitchen-Tested Indian Recipes'}
+      ✨ ${isHi ? 'घरेलू रसोई में परखी प्रामाणिक भारतीय रेसिपीज़' : 'Home-Kitchen Tested Recipes'}
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
       ${isHi ? 'प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड' : 'Authentic Indian Recipes &amp; Smart Step-by-Step Cooking'}
@@ -420,7 +420,7 @@ function buildHomepageRootHtml(lang = 'en') {
       </div>
       <div>
         <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">₹ ${isHi ? 'सटीक सामग्री लागत कैलकुलेटर' : 'Accurate Ingredient Cost Calculator'}</h3>
-        <p>${isHi ? 'भारतीय मंडी और सुपरमार्केट भाव के अनुसार 1 से 12 लोगों के भोजन खर्च का सटीक अनुमान।' : 'Dynamic ingredient price estimates calibrated to Indian mandi and supermarket rates. Scale servings from 1 to 12 persons instantly.'}</p>
+        <p>${isHi ? 'भारतीय मंडी और सुपरमार्केट भाव के अनुसार 1 से 20 लोगों के भोजन खर्च का सटीक अनुमान।' : 'Dynamic ingredient price estimates calibrated to Indian mandi and supermarket rates. Scale servings from 1 to 20 servings instantly.'}</p>
       </div>
       <div>
         <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">🧊 ${isHi ? 'स्मार्ट फ्रिज इंग्रेडिएंट फाइंडर' : 'Smart Fridge Ingredient Matcher'}</h3>
@@ -700,7 +700,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <a href="${isHi ? '/hi' : '/'}" class="hover:text-[#C2410C]">${isHi ? 'होम' : 'Home'}</a>
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/recipe/${recipe.slug}` : `/hi/recipe/${recipe.slug}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -1531,7 +1531,7 @@ function buildHubRootHtml(hub, lang = 'en') {
   }
 
   const canonicalHubPath =
-    hub.path === 'about' ? 'about-us'
+    hub.path === 'about-us' ? 'about'
     : hub.path === 'contact' ? 'contact-us'
     : hub.path === 'terms' ? 'terms-and-conditions'
     : hub.path === 'categories' ? 'recipes'
@@ -1546,7 +1546,7 @@ function buildHubRootHtml(hub, lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/${canonicalHubPath}` : `/hi/${canonicalHubPath}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -1565,7 +1565,7 @@ ${buildFooterHtml(isHi)}`;
 
 for (const hub of hubPages) {
   const canonicalPath =
-    hub.path === 'about' ? 'about-us'
+    hub.path === 'about-us' ? 'about'
     : hub.path === 'contact' ? 'contact-us'
     : hub.path === 'terms' ? 'terms-and-conditions'
     : hub.path === 'categories' ? 'recipes'
@@ -1823,7 +1823,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/festival/${slug}-special-recipes` : `/hi/festival/${slug}-special-recipes`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -2031,7 +2031,7 @@ function buildPantryRootHtml(lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? '/pantry/recipes-by-ingredients' : '/hi/pantry/recipes-by-ingredients'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -2244,7 +2244,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
       <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
       <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
       <a href="${isHi ? `/category/${catSlug}` : `/hi/category/${catSlug}`}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
     </nav>
   </div>
@@ -2373,7 +2373,7 @@ try {
     await generateSitemap();
   }
 } catch (e) {
-  // If generate-sitemap runs as a standalone script
+  console.error('Error generating sitemaps in prerender:', e);
 }
 
 // Copy public sitemaps and robots.txt to dist if present

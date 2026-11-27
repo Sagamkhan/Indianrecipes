@@ -34,7 +34,7 @@ export const FOOTER_SECTIONS = [
   {
     title: 'About & Editorial',
     links: [
-      { label: 'About Zaayka', path: '/about-us' },
+      { label: 'About Zaayka', path: '/about' },
       { label: 'Author: Shahroz Khan', path: '/author/shahroz-khan' },
       { label: 'Contact Us', path: '/contact-us' },
       { label: 'Editorial & Kitchen Policy', path: '/editorial-policy' },
@@ -378,8 +378,8 @@ export default function Footer({ onNavigate }) {
             </div>
             <nav aria-label="E-E-A-T Trust and Statutory Policies" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 touch-row">
               <a
-                href={resolveFooterPath('/about-us')}
-                onClick={(e) => handleNav('/about-us', e)}
+                href={resolveFooterPath('/about')}
+                onClick={(e) => handleNav('/about', e)}
                 className="min-h-[48px] px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#C2410C] dark:hover:text-[#F97316] transition-colors inline-flex items-center cursor-pointer"
                 aria-label="About Zaayka editorial standards and kitchen team"
               >

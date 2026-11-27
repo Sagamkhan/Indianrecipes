@@ -396,7 +396,7 @@ function AppContent() {
 
     if (legalRoutes.includes(coreRoute)) {
       let pageType = coreRoute.replace('/', '');
-      if (pageType === 'about') pageType = 'about-us';
+      if (pageType === 'about-us') pageType = 'about';
       if (pageType === 'contact') pageType = 'contact-us';
       if (pageType === 'terms') pageType = 'terms-and-conditions';
       if (pageType === 'privacy') pageType = 'privacy-policy';

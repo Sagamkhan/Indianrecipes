@@ -198,8 +198,8 @@
     { "source": "/dmca", "destination": "/terms-and-conditions", "permanent": true },
     { "source": "/hi/dmca", "destination": "/hi/terms-and-conditions", "permanent": true },
     { "source": "/sitemap", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/about", "destination": "/about-us", "permanent": true },
-    { "source": "/hi/about", "destination": "/hi/about-us", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/hi/about-us", "destination": "/hi/about", "permanent": true },
     { "source": "/contact", "destination": "/contact-us", "permanent": true },
     { "source": "/hi/contact", "destination": "/hi/contact-us", "permanent": true },
     { "source": "/terms", "destination": "/terms-and-conditions", "permanent": true },
@@ -260,6 +260,8 @@
     { "source": "/hi/festival/pongal-makar-sankranti", "destination": "/hi/festival/pongal-makar-sankranti-special-recipes", "permanent": true },
     { "source": "/festival/onam", "destination": "/festival/onam-special-recipes", "permanent": true },
     { "source": "/hi/festival/onam", "destination": "/hi/festival/onam-special-recipes", "permanent": true },
+    { "source": "/recipe/hyderabadi-chicken-dum-biryani", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true },
+    { "source": "/hi/recipe/hyderabadi-chicken-dum-biryani", "destination": "/hi/recipe/hyderabadi-dum-biryani", "permanent": true },
     { "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/recipe/hyderabadi-dum-biryani", "permanent": true },
     { "source": "/hi/recipe/hyderabadi-chicken-dum-biryani-recipe", "destination": "/hi/recipe/hyderabadi-dum-biryani", "permanent": true },
     { "source": "/fridge", "destination": "/pantry/recipes-by-ingredients", "permanent": true },
@@ -321,8 +323,12 @@
       "destination": "/festivals/index.html"
     },
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
       "source": "/about-us",
-      "destination": "/about-us/index.html"
+      "destination": "/about/index.html"
     },
     {
       "source": "/contact-us",
@@ -357,8 +363,12 @@
       "destination": "/hi/festivals/index.html"
     },
     {
+      "source": "/hi/about",
+      "destination": "/hi/about/index.html"
+    },
+    {
       "source": "/hi/about-us",
-      "destination": "/hi/about-us/index.html"
+      "destination": "/hi/about/index.html"
     },
     {
       "source": "/hi/contact-us",

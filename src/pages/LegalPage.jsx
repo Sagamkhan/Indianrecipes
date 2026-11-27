@@ -27,7 +27,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
   // Normalize aliases to canonical permalink keys
   const normalizedPageType = (() => {
-    if (pageType === 'about') return 'about-us';
+    if (pageType === 'about-us' || pageType === 'about') return 'about';
     if (pageType === 'contact') return 'contact-us';
     if (pageType === 'editorial') return 'editorial-policy';
     if (pageType === 'terms') return 'terms-and-conditions';
@@ -52,6 +52,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const getPageTitle = (type) => {
     if (isHi) {
       switch (type) {
+        case 'about':
         case 'about-us': return 'हमारे बारे में (About Us)';
         case 'editorial-policy': return 'संपादकीय एवं पाक परीक्षण नीति';
         case 'contact-us': return 'हमसे संपर्क करें (Contact Us)';
@@ -67,6 +68,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
       }
     }
     switch (type) {
+      case 'about':
       case 'about-us': return 'About Us';
       case 'editorial-policy': return 'Editorial & Recipe Testing Policy';
       case 'contact-us': return 'Contact Us';
@@ -89,7 +91,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
   const getSchema = (type) => {
     const lang = isHi ? 'hi' : 'en';
-    if (type === 'about-us') return generateAboutPageJsonLd(lang);
+    if (type === 'about' || type === 'about-us') return generateAboutPageJsonLd(lang);
     if (type === 'contact-us') return generateContactPageJsonLd(lang);
     return generateWebPageJsonLd({
       title: `${getPageTitle(type)} — Zaayka`,
@@ -205,7 +207,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             <span className="text-[11px] font-black uppercase tracking-wider text-neutral-500 dark:text-neutral-400 px-2 pb-1 block">
               {isHi ? 'महत्वपूर्ण नीतियां एवं विवरण' : 'Core Policies & Guidelines'}
             </span>
-            {navItem('about-us', 'About Us', 'हमारे बारे में', Info)}
+            {navItem('about', 'About Us', 'हमारे बारे में', Info)}
             {navItem('editorial-policy', 'Editorial & Kitchen Testing Policy', 'संपादकीय एवं पाक परीक्षण नीति', BookOpen)}
             {navItem('contact-us', 'Contact Us', 'हमसे संपर्क करें', Mail)}
             {navItem('privacy-policy', 'Privacy Policy', 'गोपनीयता नीति', ShieldCheck)}
@@ -234,9 +236,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
         <article className="lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-sm text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm leading-relaxed space-y-6">
 
           {/* =========================================================================
-              1. ABOUT US (/about-us) — 750+ words
+              1. ABOUT US (/about) — 750+ words
              ========================================================================= */}
-          {normalizedPageType === 'about-us' && (
+          {(normalizedPageType === 'about' || normalizedPageType === 'about-us') && (
             <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
                 <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
@@ -1162,7 +1164,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     📜 {isHi ? 'नीतियां एवं कानूनी विवरण' : 'Trust & Legal Policies'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><a href={isHi ? '/hi/about-us' : '/about-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमारे बारे में (About Us)' : 'About Us (Zaayka & Shahroz Khan)'}</a></li>
+                    <li><a href={isHi ? '/hi/about' : '/about'} className="hover:text-[#C2410C] block">{isHi ? 'हमारे बारे में (About Us)' : 'About Us (Zaayka & Shahroz Khan)'}</a></li>
                     <li><a href={isHi ? '/hi/editorial-policy' : '/editorial-policy'} className="hover:text-[#C2410C] block">{isHi ? 'संपादकीय एवं पाक परीक्षण नीति' : 'Editorial & Kitchen Testing Policy'}</a></li>
                     <li><a href={isHi ? '/hi/contact-us' : '/contact-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमसे संपर्क करें (Contact Desk)' : 'Contact Us (Kitchen Desk)'}</a></li>
                     <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (AdSense & IT Act)'}</a></li>

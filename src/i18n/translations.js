@@ -212,7 +212,7 @@ export const TRANSLATIONS = {
     viewAll: "View All",
     trustSectionTitle: "Why 1,200+ Indian Families Trust Zaayka",
     trustSectionSubtitle: "Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.",
-    trustBadgeVerified: "✓ 100% Kitchen-Tested & Verified"
+    trustBadgeVerified: "✓ Home-Kitchen Tested Recipes"
   },
 
   // 2. Hinglish (Hindi in English letters)
@@ -527,7 +527,7 @@ export const TRANSLATIONS = {
     viewAll: "सभी देखें",
     trustSectionTitle: "1,200+ भारतीय परिवार ज़ायका पर क्यों भरोसा करते हैं",
     trustSectionSubtitle: "प्रत्येक रेसिपी घरेलू रसोई में सटीक माप, एलर्जी सुरक्षा और बिना किसी झंझट के परखी गई है।",
-    trustBadgeVerified: "✓ 100% रसोई में परखी और सत्यापित"
+    trustBadgeVerified: "✓ घरेलू रसोई में परखी प्रामाणिक रेसिपीज़"
   },
 
   // 4. اردو (Urdu - RTL)

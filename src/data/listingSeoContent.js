@@ -546,7 +546,7 @@ export const CATEGORY_DETAIL_SEO = {
         },
         {
           "q": "How should homemade Indian mithai be stored for maximum freshness?",
-          "a": "Store dry sweets like Ladoo and Kaju Katli in airtight containers at cool room temperature for 10-14 days; milk-based sweets like Rasgulla and Gulab Jamun should be refrigerated in their syrup for up to a week. Always use dry wooden spoons when handling preserved homemade Indian sweets."
+          "a": "Store dry sweets like Kaju Katli and Ladoo in airtight containers at cool room temperature for up to 10 days; milk-based sweets like Rasgulla and Gulab Jamun should be refrigerated in their syrup for up to a week. Always use dry wooden spoons when handling preserved homemade Indian sweets."
         },
         {
           "q": "Why is coarse besan (laddu besan) preferred for Besan Ladoos?",

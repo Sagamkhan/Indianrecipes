@@ -496,7 +496,7 @@ export function generateAboutPageJsonLd(lang = 'en') {
     description: isHi 
       ? 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
       : 'Learn about Zaayka, founded by Shahroz Khan to empower home cooks with authentic, kitchen-tested Indian recipes, smart cooking timers, and zero-waste cooking.',
-    url: isHi ? `${BASE_URL}/hi/about-us` : `${BASE_URL}/about-us`,
+    url: isHi ? `${BASE_URL}/hi/about` : `${BASE_URL}/about`,
     inLanguage: isHi ? 'hi' : 'en',
     mainEntity: {
       '@type': 'Organization',

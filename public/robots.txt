@@ -1,27 +1,35 @@
 # Explicit allow for AI and search crawlers
 User-agent: GPTBot
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /zaayka-control-786
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /zaayka-control-786
 
 # Default rules for all other crawlers
 User-agent: *

@@ -53,7 +53,7 @@ export function normalizeRoute(rawPath) {
   else if (clean === '/festivals-calendar') clean = '/festivals';
   else if (clean === '/favorites') clean = '/family-favorites';
   else if (clean === '/privacy') clean = '/privacy-policy';
-  else if (clean === '/about') clean = '/about-us';
+  else if (clean === '/about-us') clean = '/about';
   else if (clean === '/contact') clean = '/contact-us';
   else if (clean === '/terms') clean = '/terms-and-conditions';
   else if (clean === '/editorial') clean = '/editorial-policy';

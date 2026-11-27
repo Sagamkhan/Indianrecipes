@@ -39,17 +39,17 @@ export async function generateSitemap() {
 
   // Core Static Pages (English & Hindi Pairs — exact canonical URLs only)
   const corePages = [
-    { enPath: '', hiPath: '/hi', priority: '1.0', changefreq: 'daily' },
-    { enPath: '/recipes', hiPath: '/hi/recipes', priority: '0.9', changefreq: 'daily' },
-    { enPath: '/festivals', hiPath: '/hi/festivals', priority: '0.8', changefreq: 'weekly' },
-    { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', priority: '0.8', changefreq: 'weekly' },
-    { enPath: '/about-us', hiPath: '/hi/about-us', priority: '0.8', changefreq: 'monthly' },
-    { enPath: '/contact-us', hiPath: '/hi/contact-us', priority: '0.8', changefreq: 'monthly' },
-    { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/author/shahroz-khan', hiPath: '/hi/author/shahroz-khan', priority: '0.8', changefreq: 'monthly' }
+    { enPath: '', hiPath: '/hi', lastmod: '2026-11-27' },
+    { enPath: '/recipes', hiPath: '/hi/recipes', lastmod: '2026-11-27' },
+    { enPath: '/festivals', hiPath: '/hi/festivals', lastmod: '2026-11-25' },
+    { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', lastmod: '2026-11-25' },
+    { enPath: '/about', hiPath: '/hi/about', lastmod: '2026-11-24' },
+    { enPath: '/contact-us', hiPath: '/hi/contact-us', lastmod: '2026-11-20' },
+    { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', lastmod: '2026-11-22' },
+    { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', lastmod: '2026-11-15' },
+    { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', lastmod: '2026-11-15' },
+    { enPath: '/disclaimer', hiPath: '/hi/disclaimer', lastmod: '2026-11-18' },
+    { enPath: '/author/shahroz-khan', hiPath: '/hi/author/shahroz-khan', lastmod: '2026-11-24' }
   ];
 
   corePages.forEach(p => {
@@ -63,20 +63,27 @@ export async function generateSitemap() {
 
     pageUrls.push({
       loc: enUrl,
-      lastmod: TODAY,
-      changefreq: p.changefreq,
-      priority: p.priority,
+      lastmod: p.lastmod,
       alternates
     });
 
     pageUrls.push({
       loc: hiUrl,
-      lastmod: TODAY,
-      changefreq: p.changefreq,
-      priority: p.priority,
+      lastmod: p.lastmod,
       alternates
     });
   });
+
+  const FESTIVAL_LASTMODS = {
+    'diwali': '2026-11-25',
+    'eid': '2026-11-22',
+    'holi': '2026-11-20',
+    'navratri': '2026-11-26',
+    'navratri-durga-puja': '2026-11-26',
+    'ganesh-chaturthi': '2026-11-19',
+    'pongal-makar-sankranti': '2026-11-18',
+    'onam': '2026-11-17'
+  };
 
   // Active Festival Special Hubs (Verified 7 Festivals in English & Hindi)
   INDIAN_FESTIVALS.forEach(festival => {
@@ -88,18 +95,15 @@ export async function generateSitemap() {
       { lang: 'hi', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
+    const festivalLastmod = FESTIVAL_LASTMODS[slug] || '2026-11-22';
     pageUrls.push({
       loc: enUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.8',
+      lastmod: festivalLastmod,
       alternates
     });
     pageUrls.push({
       loc: hiUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.8',
+      lastmod: festivalLastmod,
       alternates
     });
   });
@@ -120,6 +124,21 @@ export async function generateSitemap() {
     'street-food-chaat'
   ];
 
+  const CATEGORY_LASTMODS = {
+    'biryani-rice-dishes-recipes': '2026-11-26',
+    'paneer-curries-recipes': '2026-11-24',
+    'mithai-sweets-recipes': '2026-11-25',
+    'dal-sabzi-recipes': '2026-11-26',
+    'street-food-snacks-recipes': '2026-11-22',
+    'south-indian-recipes': '2026-11-23',
+    'north-indian-recipes': '2026-11-25',
+    'mughlai-recipes': '2026-11-21',
+    'paneer-recipes': '2026-11-24',
+    'vrat-fasting-recipes': '2026-11-26',
+    'dal-lentil-recipes': '2026-11-26',
+    'street-food-chaat': '2026-11-22'
+  };
+
   validCategories.forEach(cat => {
     const enUrl = `${BASE_URL}/category/${cat}`;
     const hiUrl = `${BASE_URL}/hi/category/${cat}`;
@@ -129,19 +148,16 @@ export async function generateSitemap() {
       { lang: 'x-default', href: enUrl }
     ];
 
+    const catLastmod = CATEGORY_LASTMODS[cat] || '2026-11-24';
     pageUrls.push({
       loc: enUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.8',
+      lastmod: catLastmod,
       alternates
     });
 
     pageUrls.push({
       loc: hiUrl,
-      lastmod: TODAY,
-      changefreq: 'weekly',
-      priority: '0.8',
+      lastmod: catLastmod,
       alternates
     });
   });

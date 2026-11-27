@@ -1937,7 +1937,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{t('trustBadgeVerified', '✓ 100% Kitchen-Tested & Verified')}</span>
+            <span>{t('trustBadgeVerified', '✓ Home-Kitchen Tested Recipes')}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">

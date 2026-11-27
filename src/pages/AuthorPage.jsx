@@ -71,7 +71,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         ogType="profile"
         breadcrumbs={[
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
-          { name: isHi ? 'संपादकीय टीम' : 'Editorial Team', item: isHi ? '/hi/about-us' : '/about-us' },
+          { name: isHi ? 'संपादकीय टीम' : 'Editorial Team', item: isHi ? '/hi/about' : '/about' },
           { name: isHi ? 'शहरोज़ खान' : 'Shahroz Khan', item: canonicalUrl }
         ]}
         schema={[authorSchema]}
@@ -81,8 +81,8 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
       <div className="flex items-center justify-between">
         <button
           onClick={() => {
-            if (onNavigate) onNavigate(isHi ? '/hi/about-us' : '/about-us');
-            else window.location.hash = isHi ? '/hi/about-us' : '/about-us';
+            if (onNavigate) onNavigate(isHi ? '/hi/about' : '/about');
+            else window.location.hash = isHi ? '/hi/about' : '/about';
           }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition active:scale-95 cursor-pointer"
         >
@@ -93,7 +93,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 hidden sm:flex items-center gap-1.5 font-medium">
           <a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C]">{isHi ? 'होम' : 'Home'}</a>
           <span>›</span>
-          <a href={isHi ? '/hi/about-us' : '/about-us'} className="hover:text-[#C2410C]">{isHi ? 'हमारे बारे में' : 'About'}</a>
+          <a href={isHi ? '/hi/about' : '/about'} className="hover:text-[#C2410C]">{isHi ? 'हमारे बारे में' : 'About'}</a>
           <span>›</span>
           <span className="text-[#C2410C] font-semibold">Shahroz Khan</span>
         </nav>
