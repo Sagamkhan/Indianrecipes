@@ -142,6 +142,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/disclaimer"/>
   </url>
   <url>
+    <loc>https://www.zaayka.in/author/shahroz-khan</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/author/shahroz-khan"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/author/shahroz-khan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/author/shahroz-khan"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/author/shahroz-khan</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/author/shahroz-khan"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/author/shahroz-khan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/author/shahroz-khan"/>
+  </url>
+  <url>
     <loc>https://www.zaayka.in/festival/diwali-special-recipes</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/festival/diwali-special-recipes"/>
@@ -350,5 +364,61 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/mughlai-recipes"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/mughlai-recipes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/mughlai-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/paneer-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/paneer-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/paneer-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/paneer-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/category/paneer-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/paneer-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/paneer-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/paneer-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/vrat-fasting-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/vrat-fasting-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/vrat-fasting-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/vrat-fasting-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/category/vrat-fasting-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/vrat-fasting-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/vrat-fasting-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/vrat-fasting-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/dal-lentil-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/dal-lentil-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/dal-lentil-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/dal-lentil-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/category/dal-lentil-recipes</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/dal-lentil-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/dal-lentil-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/dal-lentil-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/category/street-food-chaat</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/street-food-chaat"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/street-food-chaat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/street-food-chaat"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/category/street-food-chaat</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/category/street-food-chaat"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/category/street-food-chaat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/street-food-chaat"/>
   </url>
 </urlset>

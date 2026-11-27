@@ -42,6 +42,29 @@ export const HOMEPAGE_METADATA = {
   }
 };
 
+// Curated clean names for high-traffic dish recognition
+export const KNOWN_RECIPE_NAMES = {
+  'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
+  'butter-chicken': 'Butter Chicken',
+  'paneer-butter-masala': 'Paneer Butter Masala',
+  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 35 Min)',
+  'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
+  'kaju-katli': 'Kaju Katli Mithai',
+  'besan-ladoo': 'Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)',
+  'mawa-gujiya': 'Royal Mawa Gujiya',
+  'curd-rice': 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
+  'chole-bhature': 'Amritsari Chole Bhature',
+  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min)',
+  'matar-paneer': 'Shahi Matar Paneer Recipe (Restaurant Style)',
+  'palak-paneer': 'Lehsuni Palak Paneer',
+  'bhindi-do-pyaza': 'Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)',
+  'baingan-bharta': 'Dhaba Style Baingan Bharta (Smoky Direct Flame)',
+  'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
+  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
+  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
+  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)'
+};
+
 /**
  * Clean recipe title by removing nested bracket clarifications for high CTR
  */
@@ -50,28 +73,8 @@ export function getCleanRecipeName(recipe, lang = 'en') {
     return recipe.title_hi.replace(/\s*\([^)]*\)/g, '').trim();
   }
 
-  // Curated clean names for high-traffic dish recognition
   const slug = recipe?.slug || recipe?.id || '';
-  const knownNames = {
-    'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
-    'butter-chicken': 'Butter Chicken',
-    'paneer-butter-masala': 'Paneer Butter Masala',
-    'veg-pulao': 'Royal Veg Pulao',
-    'crispy-samosa': 'Crispy Punjabi Samosa',
-    'kaju-katli': 'Kaju Katli Mithai',
-    'besan-ladoo': 'Danedar Besan Ladoo',
-    'mawa-gujiya': 'Royal Mawa Gujiya',
-    'curd-rice': 'South Indian Curd Rice',
-    'chole-bhature': 'Amritsari Chole Bhature',
-    'aloo-gobhi-matar': 'Aloo Gobhi Matar',
-    'matar-paneer': 'Shahi Matar Paneer',
-    'palak-paneer': 'Lehsuni Palak Paneer',
-    'bhindi-do-pyaza': 'Chatpati Bhindi Do Pyaza',
-    'baingan-bharta': 'Dhaba Baingan Bharta',
-    'mix-veg-sabzi': 'Royal Mix Veg Sabzi'
-  };
-
-  if (knownNames[slug]) return knownNames[slug];
+  if (KNOWN_RECIPE_NAMES[slug]) return KNOWN_RECIPE_NAMES[slug];
 
   const raw = recipe?.title || 'Delicious Indian Dish';
   return raw.replace(/\s*\([^)]*\)/g, '').trim();
@@ -108,17 +111,24 @@ export function getRecipeMetadata(recipe, lang = 'en') {
       description = clampText(description, 128);
     }
   } else {
-    // English Title: e.g. "Butter Chicken Recipe in 55 Mins | Zaayka" (< 58 chars)
-    title = `${cleanName} Recipe in ${totalTime} Mins | Zaayka`;
-    if (title.length > 58) {
-      title = `${cleanName} Recipe in ${totalTime}m | Zaayka`;
-    }
-    if (title.length > 58) {
-      title = `${cleanName} Recipe | Zaayka`;
+    // English Title: Target high-intent Indian search keywords
+    const slug = recipe?.slug || recipe?.id || '';
+    const isKnown = Boolean(KNOWN_RECIPE_NAMES[slug]);
+    if (isKnown || cleanName.toLowerCase().includes('recipe') || cleanName.includes('Biryani')) {
+      title = `${cleanName} | Zaayka`;
+    } else {
+      title = `${cleanName} Recipe in ${totalTime} Mins | Zaayka`;
+      if (title.length > 58) {
+        title = `${cleanName} Recipe in ${totalTime}m | Zaayka`;
+      }
+      if (title.length > 58) {
+        title = `${cleanName} Recipe | Zaayka`;
+      }
     }
 
     // English Description: prep/cook time, taste, key ingredients (< 128 chars)
-    description = `Cook delicious ${cleanName} in ${totalTime} mins! Authentic taste, fresh ingredients, step-by-step timers & chef secrets.`;
+    const baseName = cleanName.split('(')[0].replace(/Recipe/i, '').trim();
+    description = `Cook delicious ${baseName} in ${totalTime} mins! Authentic taste, fresh ingredients, step-by-step timers & chef secrets.`;
     if (description.length > 128) {
       description = clampText(description, 128);
     }

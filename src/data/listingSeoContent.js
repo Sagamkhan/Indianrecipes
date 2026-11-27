@@ -591,12 +591,12 @@ export const CATEGORY_DETAIL_SEO = {
           "a": "Wash and completely dry okra with a kitchen towel before chopping, cook uncovered on medium-high flame first, and add salt only towards the end of cooking so moisture is not drawn out prematurely. Slicing okra into uniform rounds ensures even heat distribution during frying."
         },
         {
-          "q": "Which dal is lightest and easiest on digestion for daily meals?",
-          "a": "Yellow Moong Dal (split green gram) is universally recognized in Ayurvedic tradition as the most easily digestible, protein-rich lentil for daily family dining, making it ideal for young children and convalescents. Moong dal cooks quickly without requiring prolonged prior soaking."
+          "q": "Which dal is lightest and quickest to prepare for daily meals?",
+          "a": "Yellow Moong Dal (split green gram) is celebrated across Indian homes as a light, quick-cooking lentil with a mild, comforting sweetness, making it ideal for daily family meals. Moong dal cooks quickly without requiring prolonged prior soaking."
         },
         {
           "q": "Why is Hing (asafoetida) always bloomed in hot ghee for lentils?",
-          "a": "Hing neutralizes natural oligosaccharides in lentils, aiding smooth digestion while imparting an essential allium-like savory depth to the dish without overpowering the delicate taste of pulses. Always bloom hing in medium-hot ghee to release its sweet, savory aroma."
+          "a": "Hing neutralizes sulfurous tones in lentils while imparting an essential allium-like savory depth to the dish without overpowering the delicate taste of pulses. Always bloom hing in medium-hot ghee to release its sweet, savory aroma."
         }
       ]
     },

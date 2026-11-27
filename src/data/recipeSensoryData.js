@@ -410,6 +410,34 @@ export function formatDualMeasurement(quantity, unit, lang = 'en') {
       : `${quantity}ml`;
   }
 
+  // Strands (Saffron / Kesar)
+  if (u.includes('strand') || u.includes('धागे') || u.includes('लच्छे')) {
+    return isHi
+      ? `${quantity} धागे (लच्छे)`
+      : `${quantity} strands`;
+  }
+
+  // Tea Bags
+  if (u.includes('tea bag') || u.includes('bag') || u.includes('बैग')) {
+    return isHi
+      ? `${quantity} टी बैग्स`
+      : `${quantity} tea bags`;
+  }
+
+  // Sachets / Tastemakers
+  if (u.includes('sachet') || u.includes('packet') || u.includes('सैशे') || u.includes('पैकेट')) {
+    return isHi
+      ? `${quantity} सैशे (पैकेट)`
+      : `${quantity} sachets`;
+  }
+
+  // Cloves (Garlic / Spices)
+  if (u.includes('clove') || u.includes('कली') || u.includes('कलियाँ')) {
+    return isHi
+      ? `${quantity} कलियाँ`
+      : `${quantity} cloves`;
+  }
+
   // Pieces / count
   if (u.includes('piece') || u.includes('pc') || u.includes('पीस') || u.includes('नग') || !unit) {
     return isHi

@@ -14,6 +14,8 @@ import { getRecipeSensoryGuide, getStepSensoryCue, formatDualMeasurement } from 
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
+import { INITIAL_RECIPES } from '../data/initialRecipes';
+import { getRecipeCategoryInfo } from '../utils/recipeCategoryMap';
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
 import OptimizedImage from '../components/OptimizedImage';
@@ -32,13 +34,17 @@ const PrintPreviewModal = lazy(() => import('../components/PrintPreviewModal'));
 
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
-export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavigate }) {
-  const { recipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
+export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propRecipes = [], onBack, onNavigate }) {
+  const { recipes: contextRecipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
   const { t, currentLang } = useLanguage();
   const localizedBase = useMemo(() => {
     return getLocalizedRecipe(initialRecipe, currentLang) || initialRecipe;
   }, [initialRecipe, currentLang]);
   const recipe = useTranslatedRecipe(localizedBase);
+
+  const categoryInfo = useMemo(() => {
+    return getRecipeCategoryInfo(recipe, currentLang);
+  }, [recipe, currentLang]);
 
   const seoH1Title = useMemo(() => {
     if (!recipe?.title) return 'Authentic Indian Recipe';
@@ -179,7 +185,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
 
   // Find 4 related recipes for smart internal linking (prioritizing category and cuisine)
   const relatedRecipes = useMemo(() => {
-    const all = recipes || [];
+    const all = (contextRecipes && contextRecipes.length > 0)
+      ? contextRecipes 
+      : ((propRecipes && propRecipes.length > 0) ? propRecipes : INITIAL_RECIPES);
     const currentKey = recipe.slug || recipe.id;
     const sameCategory = all.filter(
       r => (r.slug || r.id) !== currentKey && 
@@ -189,7 +197,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
       r => (r.slug || r.id) !== currentKey && !sameCategory.some(sc => (sc.slug || sc.id) === (r.slug || r.id))
     );
     return [...sameCategory, ...otherRecipes].slice(0, 4);
-  }, [recipes, recipe]);
+  }, [contextRecipes, propRecipes, recipe]);
 
 
   // Handle Web Share API
@@ -262,11 +270,43 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
         ogType="article"
         breadcrumbs={[
           { name: currentLang === 'hi' ? 'होम' : 'Home', item: currentLang === 'hi' ? '/hi' : '/' },
-          { name: currentLang === 'hi' ? 'व्यंजन' : 'Recipes', item: currentLang === 'hi' ? '/hi/recipes' : '/recipes' },
-          { name: recipeMeta.title, item: currentLang === 'hi' ? `/hi/recipe/${recipe.slug || recipe.id}` : `/recipe/${recipe.slug || recipe.id}` }
+          { name: currentLang === 'hi' ? 'रेसिपीज़' : 'Recipes', item: currentLang === 'hi' ? '/hi/recipes' : '/recipes' },
+          { name: categoryInfo.name, item: categoryInfo.url },
+          { name: recipe.title, item: currentLang === 'hi' ? `/hi/recipe/${recipe.slug || recipe.id}` : `/recipe/${recipe.slug || recipe.id}` }
         ]}
         schema={[recipeSchema, faqPageSchema]}
       />
+
+      {/* Visible Crawlable Breadcrumbs (Parent Cluster Hub linking) */}
+      <nav aria-label="Breadcrumbs" className="px-3 sm:px-0 text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5 flex-wrap font-medium">
+        <a 
+          href={currentLang === 'hi' ? '/hi' : '/'} 
+          onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(currentLang === 'hi' ? '/hi' : '/'); } }}
+          className="hover:text-[#C2410C] transition"
+        >
+          {currentLang === 'hi' ? 'होम' : 'Home'}
+        </a>
+        <span>›</span>
+        <a 
+          href={currentLang === 'hi' ? '/hi/recipes' : '/recipes'} 
+          onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(currentLang === 'hi' ? '/hi/recipes' : '/recipes'); } }}
+          className="hover:text-[#C2410C] transition"
+        >
+          {currentLang === 'hi' ? 'रेसिपीज़' : 'Recipes'}
+        </a>
+        <span>›</span>
+        <a 
+          href={categoryInfo.url} 
+          onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(categoryInfo.url); } }}
+          className="hover:text-[#C2410C] font-semibold text-neutral-700 dark:text-neutral-300 transition"
+        >
+          {categoryInfo.name}
+        </a>
+        <span>›</span>
+        <span className="text-[#C2410C] dark:text-orange-400 font-semibold truncate max-w-[200px] sm:max-w-none">
+          {recipe.title}
+        </span>
+      </nav>
 
       {/* Subtle Translating Indicator Banner */}
       {recipe?._isTranslating && (
@@ -422,9 +462,18 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
               
               {/* Badges Strip */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-extrabold uppercase tracking-wider border border-orange-200/50 dark:border-neutral-700">
-                  {recipe.category_label || recipe.festival_tags?.[0] || 'Signature Recipe'}
-                </span>
+                <a
+                  href={categoryInfo.url}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(categoryInfo.url);
+                    }
+                  }}
+                  className="px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#F97316] text-[11px] font-extrabold uppercase tracking-wider border border-orange-200/50 dark:border-neutral-700 hover:bg-[#F97316] hover:text-white transition"
+                >
+                  {categoryInfo.name}
+                </a>
 
                 <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
                   recipe.dietary_type === 'veg'
@@ -447,28 +496,35 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 {seoH1Title}
               </h1>
 
-              {/* Author Byline & Visible Updated Date (E-E-A-T) */}
+              {/* Author Byline & Visible Published / Updated Dates (E-E-A-T) */}
               <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 pt-0.5 flex-wrap">
-                <span className="inline-flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Organization">
-                  <span>{currentLang === 'hi' ? 'लेखक:' : 'By'}</span>
+                <span className="inline-flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Person">
+                  <span>{currentLang === 'hi' ? 'द्वारा:' : 'By'}</span>
                   <a
-                    href="/about-us"
+                    href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
                     onClick={(e) => {
                       if (onNavigate) {
                         e.preventDefault();
-                        onNavigate('/about-us');
+                        onNavigate(currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan');
                       }
                     }}
-                    className="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline"
+                    className="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline inline-flex items-center gap-1"
                     rel="author"
                     itemProp="url"
                   >
-                    <span itemProp="name">{currentLang === 'hi' ? 'ज़ायका पाक कला डेस्क' : 'Zaayka Culinary Desk'}</span>
+                    <span itemProp="name">{currentLang === 'hi' ? 'शहरोज़ खान • ज़ायका पाक कला डेस्क' : 'Shahroz Khan • Zaayka Culinary Desk'}</span>
                   </a>
                 </span>
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">
-                  <span>{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Updated:'}</span>
+                  <span>{currentLang === 'hi' ? 'प्रकाशित:' : 'Published:'}</span>
+                  <time dateTime={recipe.date_published || '2026-11-20'}>
+                    {recipe.date_published || '2026-11-20'}
+                  </time>
+                </span>
+                <span>•</span>
+                <span className="inline-flex items-center gap-1">
+                  <span>{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last Updated:'}</span>
                   <time dateTime={recipe.date_modified || '2026-11-20'}>
                     {recipe.date_modified || '2026-11-20'}
                   </time>
@@ -640,6 +696,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             </div>
           </div>
         </div>
+
+        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic text-center sm:text-left pt-1">
+          {t('nutritionDisclaimer', 'Estimated nutritional values (calculated using Indian Food Composition Tables — IFCT 2017).')}
+        </p>
       </div>
 
       {/* =========================================================================
@@ -1243,14 +1303,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
                 </div>
               )}
 
-              {/* Part 4: Secrets to Getting the Taste & Texture Right */}
+              {/* Part 4: 3 Critical Kitchen Mistakes to Avoid & How to Fix Them */}
               {recipe.detailedArticle.techniqueSecrets && (
-                <div className="space-y-2">
-                  <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white flex items-center gap-2">
-                    <span className="text-base">🔥</span>
-                    <span>{t('guideTechniqueTitle', 'Secrets to Getting the Taste & Texture Right')}</span>
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800/50 border border-orange-200/60 dark:border-neutral-700 space-y-2">
+                  <h3 className="text-sm sm:text-base font-black text-[#C2410C] dark:text-orange-400 flex items-center gap-2">
+                    <span className="text-base">⚠️</span>
+                    <span>{t('guideTechniqueTitle', '3 Critical Kitchen Mistakes to Avoid & How to Fix Them')}</span>
                   </h3>
-                  <p>{recipe.detailedArticle.techniqueSecrets}</p>
+                  <div className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed whitespace-pre-line">
+                    {recipe.detailedArticle.techniqueSecrets}
+                  </div>
                 </div>
               )}
 
@@ -1495,25 +1557,50 @@ export default function RecipeDetailPage({ recipe: initialRecipe, onBack, onNavi
             <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
               {t('testedByTeam', 'Tested & Written by Zaayka Kitchen Team')}
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/50">
+            <a
+              href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan');
+                }
+              }}
+              className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/50 hover:underline"
+            >
               {t('publishedBy', 'Published by Shahroz Khan (Kakrala, Budaun)')}
-            </span>
+            </a>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
             {t('authorTrustBio', 'Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.')}
           </p>
-          <div className="pt-1">
-            <button
-              onClick={() => {
-                if (onNavigate) onNavigate('/about');
-                else window.location.hash = '/about';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+          <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4">
+            <a
+              href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan');
+                }
               }}
               className="text-xs font-bold text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>{t('editorialPolicyLink', 'Learn about our Editorial Policy & Kitchen Testing Standards')}</span>
+              <span>{t('meetAuthorLink', 'Meet Founder & Culinary Editor Shahroz Khan')}</span>
               <span>→</span>
-            </button>
+            </a>
+            <span className="text-neutral-300 dark:text-neutral-700">•</span>
+            <a
+              href={currentLang === 'hi' ? '/hi/editorial-policy' : '/editorial-policy'}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(currentLang === 'hi' ? '/hi/editorial-policy' : '/editorial-policy');
+                }
+              }}
+              className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>{t('editorialPolicyLink', 'Editorial Policy & Testing Standards')}</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
       </section>

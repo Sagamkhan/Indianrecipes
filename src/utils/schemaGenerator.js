@@ -147,11 +147,19 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     headline: recipeTitle,
     inLanguage: isHi ? 'hi' : 'en',
     image: getRecipeImageUrls(recipe.image_url || recipe.image),
-    author: {
-      '@type': 'Organization',
-      name: 'Zaayka Culinary Desk',
-      url: `${BASE_URL}/about-us`
-    },
+    author: [
+      {
+        '@type': 'Person',
+        name: 'Shahroz Khan',
+        jobTitle: 'Founder & Culinary Editor',
+        url: `${BASE_URL}/author/shahroz-khan`
+      },
+      {
+        '@type': 'Organization',
+        name: 'Zaayka Culinary Desk',
+        url: `${BASE_URL}/author/shahroz-khan`
+      }
+    ],
     publisher: {
       '@type': 'Organization',
       name: 'Zaayka',

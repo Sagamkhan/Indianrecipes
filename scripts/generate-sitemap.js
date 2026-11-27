@@ -48,7 +48,8 @@ export async function generateSitemap() {
     { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', priority: '0.7', changefreq: 'monthly' },
     { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', priority: '0.7', changefreq: 'monthly' },
     { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', priority: '0.7', changefreq: 'monthly' },
-    { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' }
+    { enPath: '/disclaimer', hiPath: '/hi/disclaimer', priority: '0.7', changefreq: 'monthly' },
+    { enPath: '/author/shahroz-khan', hiPath: '/hi/author/shahroz-khan', priority: '0.8', changefreq: 'monthly' }
   ];
 
   corePages.forEach(p => {
@@ -103,7 +104,7 @@ export async function generateSitemap() {
     });
   });
 
-  // Active Recipe Category Hubs (Strictly the 8 Valid Pre-rendered Categories in English & Hindi)
+  // Active Recipe Category Hubs (Strictly the Valid Pre-rendered Categories in English & Hindi)
   const validCategories = [
     'biryani-rice-dishes-recipes',
     'paneer-curries-recipes',
@@ -112,7 +113,11 @@ export async function generateSitemap() {
     'street-food-snacks-recipes',
     'south-indian-recipes',
     'north-indian-recipes',
-    'mughlai-recipes'
+    'mughlai-recipes',
+    'paneer-recipes',
+    'vrat-fasting-recipes',
+    'dal-lentil-recipes',
+    'street-food-chaat'
   ];
 
   validCategories.forEach(cat => {

@@ -146,7 +146,7 @@ Preparation Time: <strong>${prepTime} minutes</strong> • Cooking Time: <strong
 </p>
 <h3 class="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">Nutritional Macro Breakdown Per Serving</h3>
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-Energy: <strong>${recipe.calories || 320} kcal</strong> | Dietary Protein: <strong>${recipe.protein_g || 12}g</strong> | Total Carbohydrates: <strong>${recipe.carbs_g || 35}g</strong> | Wholesome Fats: <strong>${recipe.fat_g || 14}g</strong>. All nutritional statistics are verified against standardized regional portion weights and authentic spice mixes.
+Energy: <strong>${recipe.calories || 320} kcal</strong> | Dietary Protein: <strong>${recipe.protein_g || 12}g</strong> | Total Carbohydrates: <strong>${recipe.carbs_g || 35}g</strong> | Wholesome Fats: <strong>${recipe.fat_g || 14}g</strong>. Estimated nutritional values (calculated using Indian Food Composition Tables — IFCT 2017).
 </p>`;
 
   const kitchenAdviceHtml = isHindi

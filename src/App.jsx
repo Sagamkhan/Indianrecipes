@@ -43,6 +43,7 @@ const AdminUsersPage = lazyWithRetry(() => import('./pages/AdminUsersPage'));
 const KitchenPantryPage = lazyWithRetry(() => import('./pages/KitchenPantryPage'));
 const FestivalCalendarPage = lazyWithRetry(() => import('./pages/FestivalCalendarPage'));
 const FestivalDetailPage = lazyWithRetry(() => import('./pages/FestivalDetailPage'));
+const AuthorPage = lazyWithRetry(() => import('./pages/AuthorPage'));
 const FamilyPreferencesPage = lazyWithRetry(() => import('./pages/FamilyPreferencesPage'));
 const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
@@ -240,6 +241,7 @@ function AppContent() {
       return (
         <RecipeDetailPage
           recipe={matched || recipes[0]}
+          recipes={recipes}
           onBack={() => {
             setSelectedRecipe(null);
             if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -257,6 +259,7 @@ function AppContent() {
       return (
         <RecipeDetailPage
           recipe={selectedRecipe}
+          recipes={recipes}
           onBack={() => {
             setSelectedRecipe(null);
             if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -382,6 +385,15 @@ function AppContent() {
       '/disclaimer', '/return-refund-policy', '/fssai-policy', 
       '/cookie-policy', '/dmca', '/sitemap'
     ];
+    if (coreRoute === '/author/shahroz-khan' || coreRoute.startsWith('/author/')) {
+      return (
+        <AuthorPage
+          onSelectRecipe={handleSelectRecipe}
+          onNavigate={navigate}
+        />
+      );
+    }
+
     if (legalRoutes.includes(coreRoute)) {
       let pageType = coreRoute.replace('/', '');
       if (pageType === 'about') pageType = 'about-us';

@@ -1,0 +1,318 @@
+import React from 'react';
+import { 
+  Award, ChefHat, CheckCircle2, ShieldCheck, Flame, Scale, 
+  BookOpen, Sparkles, Heart, ArrowLeft, Mail, MapPin, ExternalLink,
+  Clock, Utensils
+} from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { useLanguage } from '../context/LanguageContext';
+import { INITIAL_RECIPES } from '../data/initialRecipes';
+
+export default function AuthorPage({ onNavigate, onSelectRecipe }) {
+  const { currentLang } = useLanguage();
+  const isHi = currentLang === 'hi';
+
+  const canonicalUrl = isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan';
+  const pageTitle = isHi 
+    ? 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka'
+    : 'Shahroz Khan — Founder & Culinary Editor | Zaayka';
+  const pageDesc = isHi
+    ? 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 पोषण गणना और घरेलू गैस-इंडक्शन तापमान मानक।'
+    : 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017 nutritional calculations, and stove heat calibration.';
+
+  // ProfilePage & Person Schema for Google E-E-A-T
+  const authorSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Shahroz Khan',
+      jobTitle: 'Founder & Culinary Editor',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Zaayka',
+        url: 'https://www.zaayka.in'
+      },
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Kakrala, Budaun, Uttar Pradesh, India'
+      },
+      description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017 nutritional modeling.',
+      knowsAbout: [
+        'Authentic Indian Regional Cuisine',
+        'Traditional Spice Blends (Masalas)',
+        'Domestic Gas & Induction Cooktop Calibration',
+        'Indian Food Composition Tables (IFCT 2017)',
+        'Culinary Sensory Doneness Indicators'
+      ],
+      url: `https://www.zaayka.in${canonicalUrl}`
+    }
+  };
+
+  // Curated Signature Recipes authored & tested by Shahroz
+  const signatureSlugs = [
+    'hyderabadi-dum-biryani',
+    'butter-chicken',
+    'paneer-butter-masala',
+    'veg-pulao',
+    'crispy-samosa',
+    'dhaba-style-yellow-dal-tadka-15-mins',
+    'besan-ladoo',
+    'matar-paneer'
+  ];
+  const signatureRecipes = INITIAL_RECIPES.filter(r => signatureSlugs.includes(r.slug));
+
+  return (
+    <div className="max-w-5xl mx-auto space-y-8 pb-12">
+      <SEOHead
+        title={pageTitle}
+        description={pageDesc}
+        canonical={canonicalUrl}
+        ogType="profile"
+        breadcrumbs={[
+          { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
+          { name: isHi ? 'संपादकीय टीम' : 'Editorial Team', item: isHi ? '/hi/about-us' : '/about-us' },
+          { name: isHi ? 'शहरोज़ खान' : 'Shahroz Khan', item: canonicalUrl }
+        ]}
+        schema={[authorSchema]}
+      />
+
+      {/* Top Breadcrumb & Navigation Bar */}
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => {
+            if (onNavigate) onNavigate(isHi ? '/hi/about-us' : '/about-us');
+            else window.location.hash = isHi ? '/hi/about-us' : '/about-us';
+          }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition active:scale-95 cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+          <span>{isHi ? 'संपादकीय बोर्ड पर वापस' : 'Back to About & Editorial'}</span>
+        </button>
+
+        <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 hidden sm:flex items-center gap-1.5 font-medium">
+          <a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C]">{isHi ? 'होम' : 'Home'}</a>
+          <span>›</span>
+          <a href={isHi ? '/hi/about-us' : '/about-us'} className="hover:text-[#C2410C]">{isHi ? 'हमारे बारे में' : 'About'}</a>
+          <span>›</span>
+          <span className="text-[#C2410C] font-semibold">Shahroz Khan</span>
+        </nav>
+      </div>
+
+      {/* Author Profile Header Card */}
+      <header className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] p-6 sm:p-10 shadow-warm space-y-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+          {/* Avatar / Badge */}
+          <div className="relative shrink-0">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-[#FCEEE3] to-orange-200 dark:from-[#2E1A11] dark:to-[#452317] border-2 border-orange-300 dark:border-orange-800 flex items-center justify-center text-4xl sm:text-5xl shadow-md">
+              👨‍🍳
+            </div>
+            <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1.5 rounded-full shadow" title="Verified Author & Culinary Editor">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+          </div>
+
+          {/* Author Details */}
+          <div className="space-y-3 flex-1">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/60">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{isHi ? 'संस्थापक एवं प्रधान पाक संपादक' : 'Founder & Head Culinary Editor'}</span>
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight">
+                {isHi ? 'शहरोज़ खान' : 'Shahroz Khan'}
+              </h1>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-center sm:justify-start gap-1.5 font-medium">
+                <MapPin className="w-3.5 h-3.5 text-[#F97316]" />
+                <span>Kakrala, District Budaun, Uttar Pradesh, India</span>
+                <span>•</span>
+                <span>hello@zaayka.in</span>
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
+              {isHi
+                ? 'शहरोज़ खान भारतीय डिजिटल पाक कला मंच ज़ायका (zaayka.in) के संस्थापक और प्रधान संपादक हैं। ऐतिहासिक शहर ककराला (बदायूं, उत्तर प्रदेश) में जन्मे शहरोज़ ने पारंपरिक उत्तर भारतीय, अवधी, हैदराबादी और दक्षिण भारतीय पारिवारिक व्यंजनों को वैज्ञानिक व घरेलू रसोई मानकों के अनुसार मानकीकृत किया है। इनका मुख्य उद्देश्य भारतीय कुकिंग को हर शुरुआती गृहणी और शौकिया कुक के लिए शत-प्रतिशत आसान, तनावमुक्त और स्वादिष्ट बनाना है।'
+                : 'Shahroz Khan is the founder and culinary editor behind Zaayka (zaayka.in). Raised in the culinary heartland of Kakrala, District Budaun (Uttar Pradesh), Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and verified IFCT nutritional benchmarks.'}
+            </p>
+          </div>
+        </div>
+
+        {/* Quick Highlights Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
+          <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Tested Recipes</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">26 Core Classics</span>
+          </div>
+          <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Nutrition Source</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">IFCT 2017</span>
+          </div>
+          <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Flame Calibration</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">LPG & Induction</span>
+          </div>
+          <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Independence</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">100% Unbiased</span>
+          </div>
+        </div>
+      </header>
+
+      {/* 4-Stage Kitchen Testing Workflow */}
+      <section className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] p-6 sm:p-8 shadow-warm space-y-6">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <ChefHat className="w-5 h-5 text-[#F97316]" />
+            <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">
+              {isHi ? 'ज़ायका की 4-स्तरीय पाक परीक्षण विधि' : 'The Zaayka 4-Stage Kitchen Testing Standard'}
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+            {isHi 
+              ? 'हर रेसिपी हमारे ककराला किचन लैब में 4 कड़े चरणों से गुजरती है ताकि किसी भी घर में पहली बार में सही परिणाम मिले।'
+              : 'Every single recipe published under Shahroz’s byline undergoes this rigorous 4-step testing workflow before going live.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Stage 1 */}
+          <div className="p-5 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800/50 border border-[#F3E5D8] dark:border-neutral-700 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">1</span>
+              <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
+                {isHi ? 'पारंपरिक स्रोत एवं अनुपात सत्यापन' : 'Heritage Sourcing & Ingredient Ratio Locking'}
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              {isHi
+                ? 'व्यंजन की प्रामाणिक क्षेत्रीय पहचान के अनुसार खड़े मसालों, तेल/घी और मुख्य सब्जियों के सटीक ग्राम/चम्मच अनुपात तय किए जाते हैं।'
+                : 'Heirloom family recipes and regional traditions are translated into exact gram, milliliter, and domestic spoon measurements, locking in authentic flavor balances.'}
+            </p>
+          </div>
+
+          {/* Stage 2 */}
+          <div className="p-5 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800/50 border border-[#F3E5D8] dark:border-neutral-700 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">2</span>
+              <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
+                {isHi ? 'गैस व इंडक्शन आंच अंशांकन (Calibration)' : 'Domestic Gas & Induction Flame Calibration'}
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              {isHi
+                ? 'रेसिपी को सामान्य घरेलू एलपीजी गैस चूल्हे (धीमी, मध्यम, तेज आंच) और 1200W-1800W इंडक्शन पर बार-बार पकाकर परखा जाता है।'
+                : 'Dishes are cooked across domestic 2-burner/3-burner LPG gas stoves and 1200W–1800W induction cooktops to verify thermal tolerance and cooking duration.'}
+            </p>
+          </div>
+
+          {/* Stage 3 */}
+          <div className="p-5 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800/50 border border-[#F3E5D8] dark:border-neutral-700 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">3</span>
+              <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
+                {isHi ? 'सुगंध व बनावट के सटीक संकेत' : 'Sensory Aroma & Auditory Doneness Cues'}
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              {isHi
+                ? 'केवल घड़ी के समय पर निर्भर रहने के बजाय, भूनने की सौंधी महक, घी अलग होने और सतह पर भाप के छिद्रों जैसे ठोस संकेत दिए जाते हैं।'
+                : 'Rather than relying strictly on arbitrary clock timers, instructions detail real sensory indicators: blooming spice aroma, fat bead separation, and simmer sound shifts.'}
+            </p>
+          </div>
+
+          {/* Stage 4 */}
+          <div className="p-5 rounded-2xl bg-[#FFFDF9] dark:bg-neutral-800/50 border border-[#F3E5D8] dark:border-neutral-700 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">4</span>
+              <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
+                {isHi ? 'IFCT 2017 पोषण एवं राशन लागत गणना' : 'IFCT 2017 Nutrition & Mandi Cost Modeling'}
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              {isHi
+                ? 'आईसीएमआर (ICMR) की राष्ट्रीय पोषण संस्थान द्वारा जारी भारतीय खाद्य संरचना तालिका (IFCT 2017) से पोषण मूल्य और स्थानीय मंडी दरों से खर्च आंका जाता है।'
+                : 'Nutritional macros (calories, protein, carbs, fat) are calculated using the Indian Food Composition Tables (IFCT 2017, ICMR-NIN), paired with weekly APMC retail pricing.'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Signature Tested Recipes by Shahroz Khan */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#F97316]" />
+              <span>{isHi ? 'शहरोज़ खान द्वारा मानकीकृत प्रमुख व्यंजन' : 'Signature Recipes Standardized by Shahroz Khan'}</span>
+            </h2>
+            <p className="text-xs text-neutral-500">
+              {isHi ? 'घरेलू गैस चूल्हों पर शत-प्रतिशत परखे गए प्रामाणिक व्यंजन' : 'Tested and approved for home kitchens across India'}
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              if (onNavigate) onNavigate(isHi ? '/hi/recipes' : '/recipes');
+              else window.location.hash = isHi ? '/hi/recipes' : '/recipes';
+            }}
+            className="text-xs font-bold text-[#F97316] hover:underline"
+          >
+            {isHi ? 'सभी 26 रेसिपीज़ देखें →' : 'View All Recipes →'}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {signatureRecipes.map(recipe => (
+            <div
+              key={recipe.id || recipe.slug}
+              onClick={() => {
+                if (onSelectRecipe) onSelectRecipe(recipe);
+                else if (onNavigate) onNavigate(isHi ? `/hi/recipe/${recipe.slug}` : `/recipe/${recipe.slug}`);
+                else window.location.hash = isHi ? `/hi/recipe/${recipe.slug}` : `/recipe/${recipe.slug}`;
+              }}
+              className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden hover:border-[#F97316] hover:shadow-warm transition group cursor-pointer flex flex-col justify-between"
+            >
+              <div className="p-4 space-y-2">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300">
+                  {recipe.cuisine_region || 'Authentic Indian'}
+                </span>
+                <h3 className="font-bold text-sm text-[#1F2937] dark:text-white group-hover:text-[#F97316] transition line-clamp-2">
+                  {isHi && recipe.title_hi ? recipe.title_hi : recipe.title}
+                </h3>
+                <p className="text-xs text-neutral-500 line-clamp-2">
+                  {recipe.description}
+                </p>
+              </div>
+              <div className="px-4 py-2.5 bg-[#FAF5EE] dark:bg-neutral-800/40 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-[11px] text-neutral-600 dark:text-neutral-400">
+                <span>⏱️ {recipe.prep_time_mins + recipe.cook_time_mins}m</span>
+                <span className="font-bold text-[#C2410C]">₹{recipe.cost_per_serving}/serving</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial Transparency & Contact */}
+      <section className="bg-gradient-to-br from-[#FFF8F3] to-[#FCEEE3] dark:from-[#251A14] dark:to-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#3E281C] p-6 sm:p-8 space-y-4 text-center sm:text-left">
+        <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white flex items-center justify-center sm:justify-start gap-2">
+          <Mail className="w-5 h-5 text-[#F97316]" />
+          <span>{isHi ? 'संपादक से सीधे संपर्क एवं पाक सुझाव' : 'Direct Editorial Contact & Reader Inquiries'}</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
+          {isHi
+            ? 'क्या आप किसी रेसिपी में सामग्री के विकल्प, मसालों के संतुलन या आंच नियंत्रण पर सलाह चाहते हैं? आप संस्थापक शहरोज़ खान को सीधे hello@zaayka.in पर लिख सकते हैं। हमारी पाक डेस्क प्रत्येक ईमेल का व्यक्तिगत रूप से उत्तर देती है।'
+            : 'Have questions about recipe scaling, flame control on your particular stove, or spice substitutions? Write directly to Shahroz Khan at hello@zaayka.in. Every reader query receives personal attention from our culinary testing desk.'}
+        </p>
+        <div className="pt-2">
+          <a
+            href="mailto:hello@zaayka.in"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold transition shadow-warm cursor-pointer"
+          >
+            <Mail className="w-4 h-4" />
+            <span>hello@zaayka.in</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}

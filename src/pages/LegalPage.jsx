@@ -224,7 +224,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               {isHi ? 'आधिकारिक पंजीकृत स्वामित्व' : 'Official Registered Entity'}
             </span>
             <p><strong>{isHi ? 'प्लेटफॉर्म:' : 'Platform:'}</strong> Zaayka (zaayka.in)</p>
-            <p><strong>{isHi ? 'संस्थापक एवं स्वामी:' : 'Founder & Proprietor:'}</strong> Shahroz Khan</p>
+            <p><strong>{isHi ? 'संस्थापक एवं स्वामी:' : 'Founder & Proprietor:'}</strong> <a href={isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'} onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'); } }} className="text-[#C2410C] font-bold hover:underline">Shahroz Khan ({isHi ? 'लेखक प्रोफाइल देखें →' : 'View Author Profile →'})</a></p>
             <p><strong>{isHi ? 'पंजीकृत पता:' : 'Registered Address:'}</strong> {isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</p>
             <p><strong>{isHi ? 'आधिकारिक संपर्क ईमेल:' : 'Official Inquiries:'}</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
           </div>

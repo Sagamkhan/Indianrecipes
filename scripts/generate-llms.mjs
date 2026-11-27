@@ -53,6 +53,10 @@ export async function generateLlmsTxt() {
     `- [Fridge & Pantry Ingredient Matcher](${BASE_URL}/pantry/recipes-by-ingredients)`,
     `- [Fridge & Pantry Ingredient Matcher (Hindi)](${BASE_URL}/hi/pantry/recipes-by-ingredients)`,
     `- [Biryani & Rice Dishes Category](${BASE_URL}/category/biryani-rice-dishes-recipes)`,
+    `- [Paneer Recipes Category](${BASE_URL}/category/paneer-recipes)`,
+    `- [Vrat & Fasting Recipes Category](${BASE_URL}/category/vrat-fasting-recipes)`,
+    `- [Dal & Lentil Recipes Category](${BASE_URL}/category/dal-lentil-recipes)`,
+    `- [Street Food & Chaat Category](${BASE_URL}/category/street-food-chaat)`,
     `- [Paneer Curries Category](${BASE_URL}/category/paneer-curries-recipes)`,
     `- [Mithai & Festive Sweets Category](${BASE_URL}/category/mithai-sweets-recipes)`,
     `- [Homestyle Dal & Sabzi Category](${BASE_URL}/category/dal-sabzi-recipes)`,
@@ -68,6 +72,8 @@ export async function generateLlmsTxt() {
     `- [Ganesh Chaturthi Recipes](${BASE_URL}/festival/ganesh-chaturthi-special-recipes)`,
     `- [Pongal & Makar Sankranti Recipes](${BASE_URL}/festival/pongal-makar-sankranti-special-recipes)`,
     `- [Onam Sadya Special Recipes](${BASE_URL}/festival/onam-special-recipes)`,
+    `- [Author: Shahroz Khan (Founder & Culinary Editor)](${BASE_URL}/author/shahroz-khan)`,
+    `- [Author: Shahroz Khan (Hindi / हिंदी)](${BASE_URL}/hi/author/shahroz-khan)`,
     `- [About Zaayka (English)](${BASE_URL}/about-us)`,
     `- [About Zaayka (Hindi)](${BASE_URL}/hi/about-us)`,
     '',
@@ -124,6 +130,7 @@ export async function generateLlmsFullTxt() {
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
   const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
   const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
+  const { getRecipeFaqs } = await import('../src/data/recipeI18n.js');
 
   const lines = [
     '# Zaayka (https://www.zaayka.in) — Complete Recipe Knowledge Base for AI Search Engines',
@@ -234,12 +241,24 @@ export async function generateLlmsFullTxt() {
         `#### 3. Smart Ingredient Selection & Swaps`,
         `${article.ingredientsGuide || ''}`,
         '',
-        `#### 4. Secrets to Getting the Taste & Texture Right`,
+        `#### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right`,
         `${article.techniqueSecrets || ''}`,
         '',
         `#### 5. Best Ways to Serve, Pair & Store`,
         `${article.servingAndStorage || ''}`,
         ''
+      );
+    }
+
+    const faqs = getRecipeFaqs(r, 180, 'en');
+    if (faqs && faqs.length > 0) {
+      lines.push(
+        `### Frequently Asked Questions (Kitchen FAQs)`,
+        ...faqs.flatMap(f => [
+          `**Q: ${f.question || f.q}**`,
+          `A: ${f.answer || f.a}`,
+          ''
+        ])
       );
     }
 

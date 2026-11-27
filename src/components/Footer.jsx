@@ -22,19 +22,20 @@ export const FOOTER_SECTIONS = [
     title: 'Recipe Categories',
     links: [
       { label: 'Biryani & Rice Dishes', path: '/category/biryani-rice-dishes-recipes' },
-      { label: 'Paneer & Veg Curries', path: '/category/paneer-curries-recipes' },
+      { label: 'Paneer Recipes', path: '/category/paneer-recipes' },
+      { label: 'Vrat & Fasting Recipes', path: '/category/vrat-fasting-recipes' },
+      { label: 'Dal & Lentil Recipes', path: '/category/dal-lentil-recipes' },
+      { label: 'Street Food & Chaat', path: '/category/street-food-chaat' },
       { label: 'Mithai & Festive Sweets', path: '/category/mithai-sweets-recipes' },
-      { label: 'Dal & Homestyle Sabzi', path: '/category/dal-sabzi-recipes' },
-      { label: 'Street Food & Snacks', path: '/category/street-food-snacks-recipes' },
       { label: 'South Indian Classics', path: '/category/south-indian-recipes' },
-      { label: 'North Indian Curries', path: '/category/north-indian-recipes' },
-      { label: 'Royal Mughlai Specials', path: '/category/mughlai-recipes' }
+      { label: 'Royal Mughlai Feasts', path: '/category/mughlai-recipes' }
     ]
   },
   {
     title: 'About & Editorial',
     links: [
       { label: 'About Zaayka', path: '/about-us' },
+      { label: 'Author: Shahroz Khan', path: '/author/shahroz-khan' },
       { label: 'Contact Us', path: '/contact-us' },
       { label: 'Editorial & Kitchen Policy', path: '/editorial-policy' },
       { label: 'XML Sitemap Index', path: '/sitemap.xml' }

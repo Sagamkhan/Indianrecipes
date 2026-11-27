@@ -75,6 +75,7 @@ const {
   generateWebPageJsonLd,
   generateWebApplicationJsonLd
 } = await import('../src/utils/schemaGenerator.js');
+const { getRecipeCategoryInfo } = await import('../src/utils/recipeCategoryMap.js');
 
 const BASE_URL = 'https://www.zaayka.in';
 
@@ -154,6 +155,10 @@ console.log(`✓ Loaded base dist/index.html (${baseHtml.length} bytes)`);
 // Shared Category Definitions for hub & pre-rendering
 const categoryList = [
   { slug: 'biryani-rice-dishes-recipes', titleEn: 'Biryani & Rice Dishes', titleHi: 'शाही बिरयानी एवं पुलाव', filter: r => r.slug.includes('biryani') || r.slug.includes('pulao') || r.slug.includes('rice') },
+  { slug: 'paneer-recipes', titleEn: 'Paneer Recipes', titleHi: 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)', filter: r => r.slug.includes('paneer') },
+  { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') },
+  { slug: 'dal-lentil-recipes', titleEn: 'Dal & Lentil Recipes', titleHi: 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा)', filter: r => r.slug.includes('dal') || r.slug.includes('chole') || r.slug.includes('kachori') },
+  { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') },
   { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') },
   { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
   { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') },
@@ -174,6 +179,7 @@ function buildFooterHtml(isHi) {
   <p>© 2026 Zaayka (www.zaayka.in). ${isHi ? 'प्रामाणिक भारतीय रेसिपी, स्टेप-बाय-स्टेप कुकिंग एवं लागत कैलकुलेटर।' : 'Authentic Indian Recipes, Step-by-Step Cooking &amp; Cost Calculator.'}</p>
   <div class="flex flex-wrap justify-center gap-4 mt-3">
     <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About Zaayka'}</a>
+    <a href="${isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}" class="hover:underline">${isHi ? 'लेखक: शहरोज़ खान' : 'Author: Shahroz Khan'}</a>
     <a href="${isHi ? '/hi/editorial-policy' : '/editorial-policy'}" class="hover:underline">${isHi ? 'संपादकीय नीति' : 'Editorial Policy'}</a>
     <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:underline">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
     <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:underline">${isHi ? 'स्मार्ट फ्रिज' : 'Smart Fridge'}</a>
@@ -601,9 +607,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     .filter(Boolean)
     .join(', ');
 
+  const catInfo = getRecipeCategoryInfo(recipe, lang);
   const breadcrumbs = isHi
-    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`
-    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
+    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`
+    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
 
   const h1 = isHi
     ? `${escapeHtml(recipe.title)} रेसिपी बनाने की प्रामाणिक विधि`
@@ -706,16 +713,18 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
 
   <article class="space-y-6">
     <header class="space-y-3">
-      <span class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412]">
-        ${escapeHtml(recipe.cuisine_region || 'Authentic Indian')}
-      </span>
+      <a href="${catInfo.url}" class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition">
+        ${escapeHtml(catInfo.name)}
+      </a>
       <h1 class="text-2xl sm:text-4xl font-black text-neutral-900 dark:text-neutral-100 leading-tight">
         ${h1}
       </h1>
       <div class="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 pt-0.5 flex-wrap">
-        <span>${isHi ? 'लेखक:' : 'By'} <a href="${isHi ? '/hi/about-us' : '/about-us'}" class="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline" rel="author">${isHi ? 'ज़ायका पाक कला डेस्क' : 'Zaayka Culinary Desk'}</a></span>
+        <span>${isHi ? 'द्वारा:' : 'By'} <a href="${isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}" class="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline" rel="author">${isHi ? 'शहरोज़ खान • ज़ायका पाक कला डेस्क' : 'Shahroz Khan • Zaayka Culinary Desk'}</a></span>
         <span>•</span>
-        <span>${isHi ? 'अंतिम अपडेट:' : 'Updated:'} <time datetime="${recipe.date_modified || '2026-11-20'}">${recipe.date_modified || '2026-11-20'}</time></span>
+        <span>${isHi ? 'प्रकाशित:' : 'Published:'} <time datetime="${recipe.date_published || '2026-11-20'}">${recipe.date_published || '2026-11-20'}</time></span>
+        <span>•</span>
+        <span>${isHi ? 'अंतिम अपडेट:' : 'Last Updated:'} <time datetime="${recipe.date_modified || '2026-11-20'}">${recipe.date_modified || '2026-11-20'}</time></span>
       </div>
       <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
         ${escapeHtml(recipe.description)}
@@ -845,7 +854,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <!-- Ingredients Column -->
       <section class="lg:col-span-1 bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-5 sm:p-6 space-y-4">
         <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 border-b border-[#F3E5D8] pb-2">
-          ${isHi ? 'प्रामाणिक सामग्री' : 'Authentic Ingredients'}
+          ${isHi ? 'सामग्री (Ingredients)' : 'Ingredients (Samagri)'}
         </h2>
         <ul class="text-xs space-y-1">
           ${ingredientsList}
@@ -880,13 +889,16 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
               </tr>
             </tbody>
           </table>
+          <p class="text-[10px] text-neutral-500 italic pt-1 leading-snug">
+            ${isHi ? 'अनुमानित पोषण मूल्य (भारतीय खाद्य संरचना तालिका — IFCT 2017 के आधार पर गणना)' : 'Estimated nutritional values (calculated using Indian Food Composition Tables — IFCT 2017).'}
+          </p>
         </div>
       </section>
 
       <!-- Cooking Steps Column -->
       <section class="lg:col-span-2 space-y-4">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">
-          ${isHi ? 'कदम दर कदम पकाने की विधि' : 'Step-by-Step Cooking Instructions'}
+          ${isHi ? 'बनाने की विधि (Step-by-Step Method)' : 'Step-by-Step Cooking Method (Banane Ka Tarika)'}
         </h2>
         <ol class="space-y-4 text-xs">
           ${stepsList}
@@ -965,7 +977,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       </div>` : ''}
       ${article.techniqueSecrets ? `
       <div class="space-y-2">
-        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">4. ${isHi ? 'स्वाद और बनावट के गुप्त नियम' : 'Secrets to Getting the Taste & Texture Right'}</h3>
+        <h3 class="text-base font-bold text-[#C2410C] dark:text-orange-400">4. ${isHi ? '3 प्रमुख गलतियाँ जिनसे बचें और शेफ सीक्रेट्स' : '3 Critical Kitchen Mistakes to Avoid & How to Fix Them'}</h3>
         <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(article.techniqueSecrets)}</p>
       </div>` : ''}
       ${article.servingAndStorage ? `
@@ -1005,9 +1017,11 @@ for (const rawRecipe of INITIAL_RECIPES) {
 
   const enRecipeSchema = generateRecipeJsonLd(enRecipe, { servings: enRecipe.servings || 4, lang: 'en' });
   const enFaqSchema = generateFaqPageJsonLd(enFaqs, 'en');
+  const enCatInfo = getRecipeCategoryInfo(enRecipe, 'en');
   const enBreadcrumbSchema = generateBreadcrumbListJsonLd([
     { name: 'Home', item: '/' },
     { name: 'Recipes', item: '/recipes' },
+    { name: enCatInfo.name, item: enCatInfo.url },
     { name: enRecipe.title, item: `/recipe/${slug}` }
   ], 'en');
   const enOrgSchema = generateOrganizationJsonLd();
@@ -1043,9 +1057,11 @@ for (const rawRecipe of INITIAL_RECIPES) {
 
   const hiRecipeSchema = generateRecipeJsonLd(hiRecipe, { servings: hiRecipe.servings || 4, lang: 'hi' });
   const hiFaqSchema = generateFaqPageJsonLd(hiFaqs, 'hi');
+  const hiCatInfo = getRecipeCategoryInfo(hiRecipe, 'hi');
   const hiBreadcrumbSchema = generateBreadcrumbListJsonLd([
     { name: 'होम', item: '/hi' },
     { name: 'रेसिपीज़', item: '/hi/recipes' },
+    { name: hiCatInfo.name, item: hiCatInfo.url },
     { name: hiRecipe.title, item: `/hi/recipe/${slug}` }
   ], 'hi');
   const hiSchemas = [hiRecipeSchema, hiFaqSchema, hiBreadcrumbSchema, enOrgSchema].filter(Boolean);
@@ -1079,6 +1095,13 @@ console.log(`✓ Pre-rendered ${countHi} Hindi recipe pages in dist/hi/recipe/:s
 // 3. GENERATE HUB & TRUST PAGES (About, Contact, Privacy, Terms, Disclaimer, Festivals, Fridge)
 // ---------------------------------------------------------------------------
 const hubPages = [
+  {
+    path: 'author/shahroz-khan',
+    titleEn: 'Shahroz Khan — Founder & Culinary Editor | Zaayka',
+    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017 nutritional calculations, and stove heat calibration.',
+    titleHi: 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka',
+    descHi: 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 पोषण गणना और घरेलू गैस-इंडक्शन तापमान मानक।'
+  },
   {
     path: 'about-us',
     titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
@@ -1170,6 +1193,7 @@ function buildHubRootHtml(hub, lang = 'en') {
   const title = isHi ? hub.titleHi : hub.titleEn;
   const desc = isHi ? hub.descHi : hub.descEn;
   const isAbout = hub.path === 'about' || hub.path === 'about-us';
+  const isAuthor = hub.path === 'author/shahroz-khan';
   const isEditorial = hub.path === 'editorial-policy';
   const isContact = hub.path === 'contact' || hub.path === 'contact-us';
   const isPrivacy = hub.path === 'privacy-policy';
@@ -1181,7 +1205,45 @@ function buildHubRootHtml(hub, lang = 'en') {
 
   let bodyContent = '';
 
-  if (isAbout) {
+  if (isAuthor) {
+    bodyContent = isHi ? `
+      <article class="space-y-6 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h1>
+          <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
+          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है।</p>
+        </header>
+        <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
+          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी 4-स्तरीय पाक परीक्षण विधि</h2>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>चरण 1: सांस्कृतिक व मसाला अनुपात निर्धारण:</strong> पारंपरिक खड़े मसालों के सही अनुपात का ग्राम/चम्मच में निर्धारण।</li>
+            <li><strong>चरण 2: घरेलू गैस चूल्हा व इंडक्शन अंशांकन:</strong> धीमी, मध्यम और तेज आंच पर बार-बार प्रत्यक्ष परीक्षण।</li>
+            <li><strong>चरण 3: संवेदी व सुगंध के ठोस संकेत:</strong> रोगन अलग होने और खुशबूदार भुनाई के स्पष्ट संकेत।</li>
+            <li><strong>चरण 4: IFCT 2017 पोषण एवं मंडी दरें:</strong> आईसीएमआर की भारतीय खाद्य संरचना तालिका से सटीक पोषण मूल्य और स्थानीय किराना दरों से ₹ खर्च।</li>
+          </ul>
+        </section>
+      </article>
+    ` : `
+      <article class="space-y-6 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
+          <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and verified IFCT 2017 nutritional benchmarks.</p>
+        </header>
+        <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
+          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">The Zaayka 4-Stage Kitchen Testing Standard</h2>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Stage 1: Heritage Sourcing & Ratio Locking:</strong> Traditional proportions converted into exact grams, milliliters, and domestic spoon metrics.</li>
+            <li><strong>Stage 2: Domestic LPG & Induction Calibration:</strong> Multi-round trials across household gas burners (low, medium, high) and induction cooktops.</li>
+            <li><strong>Stage 3: Sensory Aroma & Texture Doneness Cues:</strong> Clear milestone markers for spice blooming, bhunai, and fat separation.</li>
+            <li><strong>Stage 4: IFCT 2017 Nutrition & Mandi Cost Modeling:</strong> Nutritional breakdowns derived from the Indian Food Composition Tables (IFCT 2017, ICMR-NIN).</li>
+          </ul>
+        </section>
+      </article>
+    `;
+  } else if (isAbout) {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू</h2>
@@ -1514,7 +1576,20 @@ for (const hub of hubPages) {
   fs.mkdirSync(enDir, { recursive: true });
 
   let enSchema;
-  if (hub.path === 'about' || hub.path === 'about-us') {
+  if (hub.path === 'author/shahroz-khan') {
+    enSchema = {
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Shahroz Khan',
+        jobTitle: 'Founder & Culinary Editor',
+        worksFor: { '@type': 'Organization', name: 'Zaayka', url: `${BASE_URL}/` },
+        url: `${BASE_URL}/author/shahroz-khan`,
+        homeLocation: { '@type': 'Place', name: 'Kakrala, Budaun, Uttar Pradesh, India' },
+        description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017 nutritional modeling.'
+      }
+    };
+  } else if (hub.path === 'about' || hub.path === 'about-us') {
     enSchema = generateAboutPageJsonLd('en');
   } else if (hub.path === 'contact' || hub.path === 'contact-us') {
     enSchema = generateContactPageJsonLd('en');
@@ -1557,7 +1632,20 @@ for (const hub of hubPages) {
   fs.mkdirSync(hiDir, { recursive: true });
 
   let hiSchema;
-  if (hub.path === 'about' || hub.path === 'about-us') {
+  if (hub.path === 'author/shahroz-khan') {
+    hiSchema = {
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Shahroz Khan',
+        jobTitle: 'Founder & Culinary Editor',
+        worksFor: { '@type': 'Organization', name: 'Zaayka', url: `${BASE_URL}/` },
+        url: `${BASE_URL}/hi/author/shahroz-khan`,
+        homeLocation: { '@type': 'Place', name: 'Kakrala, Budaun, Uttar Pradesh, India' },
+        description: 'ज़ायका के संस्थापक एवं प्रधान पाक संपादक।'
+      }
+    };
+  } else if (hub.path === 'about' || hub.path === 'about-us') {
     hiSchema = generateAboutPageJsonLd('hi');
   } else if (hub.path === 'contact' || hub.path === 'contact-us') {
     hiSchema = generateContactPageJsonLd('hi');

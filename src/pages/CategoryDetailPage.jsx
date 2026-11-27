@@ -8,10 +8,14 @@ import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 
 const CAT_NAMES_HI = {
-  'biryani-rice-dishes': 'शाही बिरयानी एवं पुलाव',
-  'biryani-rice': 'शाही बिरयानी एवं पुलाव',
+  'paneer': 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)',
   'paneer-curries': 'शाही पनीर करी',
   'paneer-curry': 'शाही पनीर करी',
+  'vrat-fasting': 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)',
+  'dal-lentil': 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा स्टाइल)',
+  'street-food-chaat': 'स्ट्रीट फूड एवं चाट रेसिपीज़',
+  'biryani-rice-dishes': 'शाही बिरयानी एवं पुलाव',
+  'biryani-rice': 'शाही बिरयानी एवं पुलाव',
   'mithai-sweets': 'पारंपरिक भारतीय मिठाइयाँ',
   'mithai-dessert': 'पारंपरिक भारतीय मिठाइयाँ',
   'dal-sabzi': 'दाल एवं स्वादिष्ट सब्जी',
@@ -41,20 +45,34 @@ export default function CategoryDetailPage({
     ? CAT_NAMES_HI[catSlug] 
     : catSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   const cleanKeyword = catSlug.replace(/-/g, ' ');
-  const filtered = recipes.filter(r => 
-    (r.category_label && r.category_label.toLowerCase().includes(cleanKeyword)) ||
-    (r.cuisine_region && r.cuisine_region.toLowerCase().includes(cleanKeyword)) ||
-    (r.title && r.title.toLowerCase().includes(cleanKeyword))
-  );
+
+  const filtered = recipes.filter(r => {
+    const slug = (r.slug || '').toLowerCase();
+    const catLabel = (r.category_label || '').toLowerCase();
+    const title = (r.title || '').toLowerCase();
+    
+    if (catSlug === 'paneer') return slug.includes('paneer') || title.includes('paneer');
+    if (catSlug === 'vrat-fasting') return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('curd-rice') || catLabel.includes('vrat') || catLabel.includes('festival');
+    if (catSlug === 'dal-lentil') return slug.includes('dal') || slug.includes('chole') || slug.includes('kachori');
+    if (catSlug === 'street-food-chaat') return slug.includes('samosa') || slug.includes('maggi') || slug.includes('tikki') || slug.includes('momos') || slug.includes('uttapam') || slug.includes('cheela');
+    
+    return catLabel.includes(cleanKeyword) ||
+      (r.cuisine_region && r.cuisine_region.toLowerCase().includes(cleanKeyword)) ||
+      title.includes(cleanKeyword);
+  });
   const displayRecipes = filtered.length > 0 ? filtered : recipes;
   const catMeta = getCategoryMetadata(catSlug, currentLang);
   const canonicalPath = isHi ? `/hi/category/${catSlug}-recipes` : `/category/${catSlug}-recipes`;
 
   const NORM_CAT_MAP = {
-    'biryani-rice-dishes': 'biryani-rice-dishes',
-    'biryani-rice': 'biryani-rice-dishes',
+    'paneer': 'paneer-curries',
     'paneer-curries': 'paneer-curries',
     'paneer-curry': 'paneer-curries',
+    'vrat-fasting': 'mithai-sweets',
+    'dal-lentil': 'dal-sabzi',
+    'street-food-chaat': 'street-food-snacks',
+    'biryani-rice-dishes': 'biryani-rice-dishes',
+    'biryani-rice': 'biryani-rice-dishes',
     'mithai-sweets': 'mithai-sweets',
     'mithai-dessert': 'mithai-sweets',
     'dal-sabzi': 'dal-sabzi',
