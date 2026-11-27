@@ -351,39 +351,186 @@ export function getRecipeSensoryGuide(slug, lang = 'en') {
 export function getStepSensoryCue(step, slug, lang = 'en') {
   const isHi = lang === 'hi';
   const text = `${step.title || ''} ${step.instruction || ''} ${step.tip || ''} ${step.caution || ''}`.toLowerCase();
+  const stepNum = step.step_number;
 
-  // 1. Check for specific cooking phases
-  if (text.includes('marinat') || text.includes('rest')) {
-    return isHi
-      ? 'मसाले अंदर तक समा जाते हैं और सामग्री का लचीलापन बढ़ जाता है।'
-      : 'Marinade penetrates meat/veggies thoroughly; surface glazes with spices.';
+  // 1. Dedicated Dish-Specific Milestones for High-Priority Missing Clusters
+  if (slug === 'sabudana-khichdi-navratri-vrat') {
+    if (stepNum === 1) {
+      return isHi 
+        ? 'धोने पर पानी बिल्कुल साफ निकले और साबूदाने से ढीला स्टार्च अलग हो जाए।'
+        : 'Water drains crystal clear without milky cloudiness; rinsed pearls feel clean and separate.';
+    }
+    if (stepNum === 2) {
+      return isHi
+        ? 'अंगूठे और उंगली से दबाने पर दाना बिना किसी सख्त सफेद केंद्र के पूरी तरह मैश हो जाए।'
+        : 'Pressed firmly between thumb and forefinger, pearl mashes completely flat with zero hard white core.';
+    }
+    if (stepNum === 3) {
+      return isHi
+        ? 'प्रत्येक दाने पर दरदरी भुनी मूंगफली का सूखा सुरक्षात्मक लेप चढ़ जाए जो चिपकने से रोके।'
+        : 'Every pearl is evenly dusted with coarse roasted peanut powder, keeping pearls separate and dry.';
+    }
+    if (stepNum === 4) {
+      return isHi
+        ? 'देसी घी में जीरा सुनहरे रंग में चटकने लगे और आलू के टुकड़े किनारों से हल्के कुरकुरे हो जाएं।'
+        : 'Cumin seeds crackle to deep golden in fragrant cow ghee; potato edges turn crisp and lightly golden.';
+    }
+    if (stepNum === 5) {
+      return isHi
+        ? 'साबूदाने के सफेद दाने पारदर्शी कांच की गोलियों जैसे चमकने लगें और कढ़ाई में बिल्कुल न चिपकें।'
+        : 'All chalky white centers vanish as pearls turn glistening translucent like glass marbles, sliding easily off the pan.';
+    }
+    if (stepNum === 6) {
+      return isHi
+        ? 'धीमी भाप में दाने रुई जैसे कोमल हो जाएं और नींबू-धनिया की ताज़ा महक फैल जाए।'
+        : 'Khichdi locks in steam-soft texture; lemon juice and fresh coriander impart bright, uplifting aroma.';
+    }
   }
-  if (text.includes('birista') || text.includes('onion') && (text.includes('golden') || text.includes('brown'))) {
+
+  if (slug === 'restaurant-style-dal-makhani-cooker') {
+    if (stepNum === 1 || text.includes('soak') || text.includes('scrub')) {
+      return isHi
+        ? 'दाल का पानी पारदर्शी हो जाए और उड़द दाल के दाने फूलकर मुलायम हो जाएं।'
+        : 'Water drains clean after firm palm scrubbing; black urad lentils feel plump and hydrated.';
+    }
+    if (stepNum === 2 || text.includes('pressure') || text.includes('whistle')) {
+      return isHi
+        ? 'उड़द और राजमा उंगलियों से दबाने पर मक्खन की तरह मुलायम पिस जाएं।'
+        : 'Lentils and kidney beans yield to gentle finger pressure, completely buttery soft without graininess.';
+    }
+    if (stepNum === 3 || text.includes('bhunai') || text.includes('butter')) {
+      return isHi
+        ? 'मक्खन में टमाटर और लहसुन-अदरक का पेस्ट भुनकर किनारों पर चमक छोड़ने लगे।'
+        : 'Tomato-butter bhunai releases fragrant sweet aroma; glossy butter drops bead along the pan edges.';
+    }
+    if (stepNum === 4 || text.includes('combine') || text.includes('mash')) {
+      return isHi
+        ? 'दाल और टमाटर का मसाला एकसार मिलकर गहरा महोगनी रंग ले लें।'
+        : 'Lentils bind cohesively with the aromatic tomato base, developing a deep mahogany-red hue.';
+    }
+    if (stepNum === 5 || text.includes('simmer')) {
+      return isHi
+        ? 'दाल चम्मच के पीछे मखमली लेप की तरह जमने लगे और धीमी आंच पर रेशमी बन जाए।'
+        : 'Slow simmer emulsifies natural bean starches into a glossy, velvety gravy that coats a wooden spoon.';
+    }
+    if (stepNum === 6 || text.includes('cream') || text.includes('methi')) {
+      return isHi
+        ? 'कसूरी मेथी की सोंधी खुशबू फैले और ताजी क्रीम की धार से ग्रेवी रेशमी हो जाए।'
+        : 'Toasted kasuri methi releases sweet earthy aroma; cream swirl melts into a luxurious satin finish.';
+    }
+  }
+
+  if (slug === 'dhaba-style-rajma-chawal-cooker') {
+    if (stepNum === 2 || text.includes('bhunai') || text.includes('onion')) {
+      return isHi
+        ? 'सरसों के तेल में कसे हुए प्याज गहरे बादामी-लाल हो जाएं और कच्चापन खत्म हो जाए।'
+        : 'Grated onions caramelize into an even, deep reddish-amber paste in pungent mustard oil.';
+    }
+    if (stepNum === 4 || text.includes('mash') || text.includes('thicken')) {
+      return isHi
+        ? 'मैश किए हुए राजमा से तरी गाढ़ी, मलाईदार और एकसार बन जाए।'
+        : 'Ladle-mashed kidney beans naturally bind the broth into a rich, velvety restaurant-style gravy.';
+    }
+  }
+
+  if (slug === 'restaurant-style-jeera-rice-fluffy') {
+    if (stepNum === 1 || stepNum === 2 || text.includes('soak')) {
+      return isHi
+        ? 'चावल का दाना दूधिया सफेद और लंबा दिखे, अतिरिक्त स्टार्च धुल जाए।'
+        : 'Grains turn milky opaque white; water drains crystal clear to prevent post-cooking stickiness.';
+    }
+    if (stepNum === 3 || text.includes('jeera') || text.includes('ghee')) {
+      return isHi
+        ? 'देसी घी में जीरा गहरे सुनहरे रंग में चटककर भीनी खुशबू फैलाने लगे।'
+        : 'Whole cumin crackles to deep nutty amber in foaming desi ghee without darkening.';
+    }
+    if (stepNum === 4 || stepNum === 5 || text.includes('boil')) {
+      return isHi
+        ? 'चावल की सतह पर भाप के छोटे-छोटे गड्ढे दिखने लगें और पानी सूख जाए।'
+        : 'Liquid absorbs until steam craters appear across the surface; grains elongate dramatically.';
+    }
+    if (stepNum === 6 || text.includes('fluff') || text.includes('rest')) {
+      return isHi
+        ? 'कांटे से छेड़ने पर एक-एक दाना अलग-अलग बिखरे और घी की चमक झलके।'
+        : 'Fork fluffs extra-long, non-sticky grains that separate effortlessly with a delicate buttery sheen.';
+    }
+  }
+
+  if (slug === 'indori-kanda-poha-10-min-breakfast') {
+    if (stepNum === 1 || text.includes('rinse')) {
+      return isHi
+        ? 'पोहा पानी सोखकर रुई जैसा कोमल हो जाए लेकिन आपस में चिपके नहीं।'
+        : 'Flakes hydrate into soft, separate individual flakes without turning mushy or sticky.';
+    }
+    if (stepNum === 2 || text.includes('peanut')) {
+      return isHi
+        ? 'मूंगफली के दाने चटककर कुरकुरे और लाल-सुनहरे हो जाएं।'
+        : 'Raw peanuts crackle and toast to an even deep mahogany-gold with audible snaps.';
+    }
+    if (stepNum === 3 || text.includes('onion') || text.includes('potato')) {
+      return isHi
+        ? 'राई चटके और कटे प्याज पारदर्शी व मीठे हो जाएं।'
+        : 'Mustard seeds pop vigorously; sweet onions soften to translucent tenderness without browning.';
+    }
+    if (stepNum === 4 || stepNum === 5 || text.includes('toss') || text.includes('steam')) {
+      return isHi
+        ? 'पोहा चमकीला पीला हो जाए और भाप की गर्माहट से एकदम मुलायम लगे।'
+        : 'Flakes take on an even sunshine-yellow hue; gentle steam renders every flake pillowy-soft.';
+    }
+  }
+
+  // 2. Contextual Cooking Phase Checks
+  if (text.includes('marinat') && (slug.includes('chicken') || slug.includes('tikka') || slug.includes('biryani') || text.includes('curd'))) {
+    return isHi
+      ? 'मसाले अंदर तक समा जाते हैं और सामग्री पर एक समान चमकदार परत चढ़ जाती है।'
+      : 'Marinade coats evenly; ground spices cling tightly without watery runoff.';
+  }
+  if (text.includes('rest') && (text.includes('dough') || text.includes('atta') || text.includes('knead') || text.includes('batter'))) {
+    return isHi
+      ? 'आटे का खिंचाव शांत हो जाता है, सतह चिकनी और बेलने के लिए एकदम लचीली हो जाती है।'
+      : 'Gluten relaxes; dough turns smooth, supple, and rolls out effortlessly without springing back.';
+  }
+  if (text.includes('rest') && (text.includes('rice') || text.includes('pulao') || text.includes('biryani'))) {
+    return isHi
+      ? 'भाप चावल के दानों के अंदर समा जाती है और दाने छूने पर टूटते नहीं बल्कि खिले रहते हैं।'
+      : 'Residual steam settles into grains; rice grains firm up slightly so they fork-fluff without breaking.';
+  }
+  if (text.includes('birista') || (text.includes('onion') && (text.includes('golden') || text.includes('brown')))) {
     return isHi
       ? 'प्याज हल्के गुलाबी से समान सुनहरे-भूरे रंग में बदल जाते हैं और हल्की मिठास छूटती है।'
       : 'Onions transition from translucent to an even, deep golden-amber with sweet aroma.';
   }
-  if (text.includes('parboil') || text.includes('rice') && text.includes('boil')) {
+  if (text.includes('parboil') || (text.includes('rice') && text.includes('boil'))) {
     return isHi
       ? 'चावल का दाना दबाने पर 3 टुकड़ों में टूटता है, दाने में कोई सख्त कच्चापन नहीं रहता।'
       : 'Rice grain bends and breaks into 3 pieces without chalkiness; water smells fragrant.';
   }
-  if (text.includes('dum') || text.includes('steam')) {
+  if (text.includes('dum') && (slug.includes('biryani') || text.includes('handi') || text.includes('seal'))) {
     return isHi
       ? 'हांडी से भाप की महकती खुशबू निकलती है और पेंदे से हल्की चटकने की आवाज आती है।'
       : 'Intense aromatic steam billows; pot base emits a subtle crackle signaling doneness.';
   }
-  if (text.includes('fry') || text.includes('deep fry') || text.includes('samosa') || text.includes('kachori')) {
+  if (text.includes('steam') && (slug.includes('momos') || text.includes('strainer'))) {
+    return isHi
+      ? 'मोमोज़ की परत पारदर्शी, चमकदार दिखने लगे और उंगली लगाने पर आटा बिल्कुल न चिपके।'
+      : 'Wrapper turns translucent and glossy; touching the surface reveals a firm, non-sticky texture.';
+  }
+  if (text.includes('fry') || text.includes('deep fry') || text.includes('samosa') || text.includes('kachori') || text.includes('tikki')) {
     return isHi
       ? 'तेल के तेज बुलबुले शांत हो जाते हैं और परत खस्ता, सुनहरी-बादामी हो जाती है।'
       : 'Vigorous oil bubbling subsides; crust turns evenly golden-amber and blister-free.';
   }
-  if (text.includes('bhun') || text.includes('masala') || text.includes('oil separate') || text.includes('sear')) {
+  if (text.includes('bhun') || text.includes('oil separate') || text.includes('ghee separate') || text.includes('roghan') || text.includes('sear')) {
     return isHi
       ? 'मसाला कड़ाही के किनारों से तेल/घी छोड़ने लगता है और कच्चेपन की महक खत्म हो जाती है।'
-      : 'Glossy oil beads separate along the rim; raw tomato-garlic aroma yields to sweet, roasted notes.';
+      : 'Glossy oil beads separate along the rim; raw aromatics yield to sweet, roasted notes.';
   }
-  if (text.includes('tadka') || text.includes('temper') || text.includes('mustard')) {
+  if (text.includes('tadka') || text.includes('temper')) {
+    if (text.includes('cumin') || text.includes('jeera') && !text.includes('mustard')) {
+      return isHi
+        ? 'जीरा देसी घी में चटककर सुनहरा हो जाता है और सौंधी भीनी खुशबू छोड़ता है।'
+        : 'Cumin seeds crackle to a fragrant golden-brown in warm ghee without burning.';
+    }
     return isHi
       ? 'राई और जीरा तेज आवाज के साथ चटकते हैं और करी पत्ते कुरकुरे होकर महक छोड़ते हैं।'
       : 'Mustard seeds crackle vigorously; curry leaves turn crisp, releasing pungent aroma.';

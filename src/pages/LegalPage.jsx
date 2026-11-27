@@ -267,7 +267,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Utensils className="w-4 h-4 text-[#C2410C]" /> 100% घरेलू रसोई में परीक्षण
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> घरेलू रसोई में परखी प्रामाणिक रेसिपीज़
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
                         हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।
@@ -285,10 +285,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Scale className="w-4 h-4 text-[#C2410C]" /> सटीक सामग्री लागत कैलकुलेटर (₹)
+                        <Scale className="w-4 h-4 text-[#C2410C]" /> अनुमानित किराना लागत कैलकुलेटर (₹)
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 12 लोगों के भोजन खर्च का सटीक ₹ अनुमान मिलता है।
+                        भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 20 लोगों के भोजन खर्च का अनुमानित ₹ विवरण मिलता है।
                       </p>
                     </div>
 
@@ -312,14 +312,14 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       पारदर्शिता एवं पंजीकृत स्वामित्व सूचना
                     </span>
                     <p className="text-xs text-neutral-900 dark:text-neutral-200">
-                      <strong>ज़ायका (zaayka.in)</strong> का संचालन <strong>शाहरोज खान</strong> द्वारा एकल स्वामित्व (Proprietorship) के तहत किया जाता है। हमारा पंजीकृत कार्यालय <strong>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</strong> में स्थित है। किसी भी सहयोग, सुझाव या संपादकीय पूछताछ के लिए सीधे <strong>hello@zaayka.in</strong> पर लिखें।
+                      <strong>ज़ायका (zaayka.in)</strong> का संचालन <a href="/hi/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/hi/author/shahroz-khan'); else window.location.hash = '/hi/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">शाहरोज खान</a> द्वारा एकल स्वामित्व (Proprietorship) के तहत किया जाता है। हमारा पंजीकृत कार्यालय <strong>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</strong> में स्थित है। किसी भी सहयोग, सुझाव या संपादकीय पूछताछ के लिए सीधे <strong>hello@zaayka.in</strong> पर लिखें।
                     </p>
                   </div>
                 </>
               ) : (
                 <>
                   <p>
-                    Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.
+                    Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="font-bold underline text-[#C2410C] hover:text-[#9A3412]">Shahroz Khan</a> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Bridging the Gap Between "Andaaza" and Science</h3>
@@ -334,7 +334,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Utensils className="w-4 h-4 text-[#C2410C]" /> 100% Home Kitchen Verification
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> Home-Kitchen Tested Recipes
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
                         Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.
@@ -352,10 +352,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Scale className="w-4 h-4 text-[#C2410C]" /> Real Mandi Cost Estimator (₹)
+                        <Scale className="w-4 h-4 text-[#C2410C]" /> Estimated Grocery Cost Calculator (₹)
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        Dynamic per-serving cost breakdowns calibrated to weekly Indian retail vegetable and grocery mandi price indices for family budgeting.
+                        Dynamic per-serving cost breakdowns calibrated to estimated household grocery costs across Indian markets for family budgeting.
                       </p>
                     </div>
 
@@ -379,7 +379,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       Registered Business & Editorial Transparency
                     </span>
                     <p className="text-xs text-neutral-900 dark:text-neutral-200">
-                      <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <strong>Shahroz Khan</strong>. The registered headquarters is located at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For press inquiries, culinary collaborations, or editorial submissions, write to us directly at <strong>hello@zaayka.in</strong>.
+                      <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">Shahroz Khan</a>. The registered headquarters is located at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For press inquiries, culinary collaborations, or editorial submissions, write to us directly at <strong>hello@zaayka.in</strong>.
                     </p>
                   </div>
                 </>
@@ -453,7 +453,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">पोषण एवं लागत गणना की कार्यप्रणाली</h3>
                   <p>
-                    रेसिपी में दी गई कैलोरी, प्रोटीन, कार्ब्स और फैट की गणना <em>भारतीय चिकित्सा अनुसंधान परिषद (ICMR - National Institute of Nutrition)</em> के खाद्य संरचना तालिकाओं के आधार पर की जाती है। लागत का अनुमान उत्तर प्रदेश, दिल्ली और महाराष्ट्र की प्रमुख कृषि उपज मंडी समितियों (APMC) के औसत थोक व खुदरा मूल्य सूचकांक से तैयार किया जाता है।
+                    रेसिपी में दी गई कैलोरी, प्रोटीन, कार्ब्स और फैट की गणना <em>भारतीय चिकित्सा अनुसंधान परिषद (ICMR - National Institute of Nutrition)</em> के <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> के आधार पर सामान्य मार्गदर्शन हेतु की जाती है। लागत का अनुमान भारतीय शहरों के अनुमानित घरेलू किराना खर्च और मौसमी खुदरा दरों के आधार पर तैयार किया जाता है।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
@@ -513,7 +513,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Nutritional & Cost Calculation Methodology</h3>
                   <p>
-                    Nutritional values (Calories, Protein, Carbohydrates, Dietary Fiber, Fats) are calculated referencing the <em>Indian Food Composition Tables (IFCT)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em>. Our ingredient cost estimator is calibrated using weekly mandi wholesale and retail price indices from regional APMCs across North and Central India.
+                    Nutritional values (Calories, Protein, Carbohydrates, Dietary Fiber, Fats) are calculated referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Our ingredient cost estimator is calibrated using estimated household grocery costs and seasonal retail market averages across Indian cities.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
@@ -909,7 +909,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. पोषण एवं स्वास्थ्य संबंधी अस्वीकरण</h3>
                   <p>
-                    हमारी वेबसाइट पर प्रदर्शित कैलोरी, प्रोटीन, कार्बोहाइड्रेट और वसा (फैट) की गणना सामान्य संदर्भ तालिकाओं पर आधारित अनुमान मात्र है। <strong>यह किसी भी प्रकार की चिकित्सीय, नैदानिक या आहार विशेषज्ञ (Dietitian) की सलाह नहीं है।</strong> यदि आप मधुमेह (डायबिटीज), उच्च रक्तचाप, या हृदय संबंधी किसी रोग से पीड़ित हैं, तो तेल, घी और चीनी की मात्रा में बदलाव करने से पहले अपने चिकित्सक से परामर्श लें।
+                    हमारी वेबसाइट पर प्रदर्शित कैलोरी, प्रोटीन, कार्बोहाइड्रेट और वसा (फैट) की गणना <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> पर आधारित अनुमान मात्र है, जो सामान्य घरेलू मार्गदर्शन के लिए प्रदान की गई है। <strong>यह किसी भी प्रकार की चिकित्सीय, नैदानिक या आहार विशेषज्ञ (Dietitian) की सलाह नहीं है।</strong> पोषण संबंधी मानकों और रेसिपी विवरण की देखरेख हमारे संस्थापक एवं पाक संपादक <a href="/hi/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/hi/author/shahroz-khan'); else window.location.hash = '/hi/author/shahroz-khan'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">शाहरोज खान</a> द्वारा की जाती है। यदि आप मधुमेह या रक्तचाप से पीड़ित हैं, तो आहार में परिवर्तन करने से पहले अपने चिकित्सक से परामर्श अवश्य लें।
                   </p>
 
                   <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
@@ -938,7 +938,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Nutritional, Dietary & Medical Disclaimer</h3>
                   <p>
-                    All nutritional figures (including total calories, saturated fats, carbohydrates, and proteins) displayed on our recipe cards are computational estimates derived from standard food databases. <strong>They do not represent certified clinical laboratory assays, nor do they constitute medical nutrition therapy or personalized dietary prescriptions.</strong> Home cooks managing clinical conditions (such as diabetes, hyperlipidemia, or renal ailments) must consult qualified healthcare providers before adjusting fat or sodium intake.
+                    All nutritional figures (including total calories, saturated fats, carbohydrates, and proteins) displayed on our recipe cards are estimated referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Detailed culinary profiles and nutritional benchmarks are overseen by culinary editor <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">Shahroz Khan</a>. <strong>They do not represent certified clinical laboratory assays, nor do they constitute medical nutrition therapy or personalized dietary prescriptions.</strong> Home cooks managing clinical conditions (such as diabetes, hyperlipidemia, or renal ailments) must consult qualified healthcare providers before adjusting fat or sodium intake.
                   </p>
 
                   <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">

@@ -503,10 +503,30 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
   }
 
   // English FAQs
+  const stagesText = slug.includes('biryani')
+    ? 'spice blooming, simmering, and fragrant dum layering'
+    : (slug.includes('sabudana') || slug.includes('poha'))
+    ? 'ghee tempering, tossing aromatics, and gentle covered resting'
+    : (slug.includes('samosa') || slug.includes('kachori') || slug.includes('tikki'))
+    ? 'dough resting, filling preparation, and low-flame frying'
+    : (slug.includes('dal') || slug.includes('rajma') || slug.includes('chole'))
+    ? 'pressure cooking, spice blooming (bhunai), and tadka tempering'
+    : (slug.includes('paneer-tikka'))
+    ? 'spiced yogurt marination, tawa searing, and smoky charring'
+    : (slug.includes('momos'))
+    ? 'dough resting, pleating, and gentle kadhai steaming'
+    : (slug.includes('uttapam') || slug.includes('cheela'))
+    ? 'batter resting, griddle pouring, and dual-side crisping'
+    : (slug.includes('maggi'))
+    ? 'vegetable sautéing, broth simmering, and noodle tenderizing'
+    : (slug.includes('rice') || slug.includes('pulao'))
+    ? 'ghee blooming, rice toasting, and covered simmering'
+    : 'spice blooming (bhunai), sautéing aromatics, and gentle simmering';
+
   return [
     {
       question: `How long does it take to make ${title} and how do the built-in step timers work?`,
-      answer: `${title} requires a total of ${total} minutes (${prep} minutes of active prep and ${cook} minutes of gentle cooking) for ${servings} servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.`
+      answer: `${title} requires a total of ${total} minutes (${prep} minutes of active prep and ${cook} minutes of gentle cooking) for ${servings} servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ${stagesText}—so you never overcook or scorch delicate aromatics.`
     },
     {
       question: `What are the key sensory cues and visual signs to know when ${title} is perfectly cooked?`,

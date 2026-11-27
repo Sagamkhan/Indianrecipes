@@ -61,6 +61,7 @@ const {
   PANTRY_TOOL_SEO
 } = await import('../src/data/listingSeoContent.js');
 const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
+const { getRelatedRecipes } = await import('../src/utils/recipeCategoryMap.js');
 const {
   generateRecipeJsonLd,
   generateFaqPageJsonLd,
@@ -419,7 +420,7 @@ function buildHomepageRootHtml(lang = 'en') {
         <p>${isHi ? 'अंदाजा लगाने या जलने का कोई डर नहीं। हर चरण में सटीक काउंटडाउन टाइमर और अलर्ट।' : 'No more guessing or burnt spices. Every single step features dedicated countdown timers with acoustic bell alerts and visual progress rings.'}</p>
       </div>
       <div>
-        <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">₹ ${isHi ? 'सटीक सामग्री लागत कैलकुलेटर' : 'Accurate Ingredient Cost Calculator'}</h3>
+        <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">₹ ${isHi ? 'अनुमानित सामग्री लागत कैलकुलेटर' : 'Estimated Ingredient Cost Calculator'}</h3>
         <p>${isHi ? 'भारतीय मंडी और सुपरमार्केट भाव के अनुसार 1 से 20 लोगों के भोजन खर्च का सटीक अनुमान।' : 'Dynamic ingredient price estimates calibrated to Indian mandi and supermarket rates. Scale servings from 1 to 20 servings instantly.'}</p>
       </div>
       <div>
@@ -674,14 +675,8 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     )
     .join('');
 
-  // Related recipes in same category/cuisine (up to 4 matching)
-  const sameCategory = INITIAL_RECIPES.filter(
-    (r) => r.slug !== recipe.slug && (r.category_label === recipe.category_label || r.cuisine_region === recipe.cuisine_region)
-  );
-  const otherRecipes = INITIAL_RECIPES.filter(
-    (r) => r.slug !== recipe.slug && !sameCategory.some((sc) => sc.slug === r.slug)
-  );
-  const related = [...sameCategory, ...otherRecipes].slice(0, 4);
+  // Related recipes in same category/cluster (up to 4 matching via curated clusters)
+  const related = getRelatedRecipes(recipe, INITIAL_RECIPES, 4);
   const relatedHtml = related
     .map(
       (r) => `
@@ -821,7 +816,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
           <span>${isHi ? 'त्वरित रेसिपी सारांश • मुख्य तथ्य' : 'Quick Recipe Summary • Key Facts'}</span>
         </h2>
         <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FCEEE3] text-[#9A3412] uppercase tracking-wider">
-          ${isHi ? 'सत्यापित आँकड़े' : 'Verified Facts'}
+          ${isHi ? 'मुख्य रेसिपी तथ्य' : 'Quick Recipe Facts'}
         </span>
       </div>
       <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
@@ -946,7 +941,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
           ${isHi ? `${escapeHtml(recipe.title)}: महत्वपूर्ण प्रश्न एवं उत्तर` : `Frequently Asked Questions: ${escapeHtml(recipe.title)}`}
         </h2>
         <p class="text-xs text-neutral-500 mt-0.5">
-          ${isHi ? 'कुकिंग टाइम, सुगंध-संकेत, सामग्री माप एवं रीहीटिंग दिशानिर्देश' : 'Verified cooking times, sensory doneness cues, measurement tips & storage guidance'}
+          ${isHi ? 'अनुमानित कुकिंग टाइम, सुगंध-संकेत, सामग्री माप एवं रीहीटिंग दिशानिर्देश' : 'Estimated cooking times, sensory doneness cues, measurement tips & storage guidance'}
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1247,35 +1242,35 @@ function buildHubRootHtml(hub, lang = 'en') {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू</h2>
-        <p><strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <strong>शाहरोज खान</strong> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।</p>
+        <p><strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।</p>
         <h3 class="text-base font-bold text-[#C2410C]">भारतीय कुकिंग में "अंदाज़" का वैज्ञानिक समाधान</h3>
         <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।</p>
         <h3 class="text-base font-bold text-[#C2410C]">ज़ायका के चार मुख्य स्तंभ</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>100% घरेलू रसोई में परीक्षण:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
+          <li><strong>घरेलू रसोई में परखी प्रामाणिक रेसिपीज़:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
           <li><strong>लाइव इंटरैक्टिव कुकिंग टाइमर:</strong> धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं।</li>
-          <li><strong>सटीक सामग्री लागत कैलकुलेटर (₹):</strong> भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 12 लोगों के भोजन खर्च का सटीक ₹ अनुमान मिलता है।</li>
+          <li><strong>अनुमानित किराना लागत कैलकुलेटर (₹):</strong> भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 20 लोगों के भोजन खर्च का अनुमानित ₹ विवरण मिलता है।</li>
           <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
-          <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <strong>शाहरोज खान</strong> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
+          <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
         </div>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">The Zaayka Story: Preserving Authentic Flavors in Every Indian Home</h2>
-        <p>Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <strong>Shahroz Khan</strong> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.</p>
+        <p>Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.</p>
         <h3 class="text-base font-bold text-[#C2410C]">Bridging the Gap Between "Andaaza" and Science</h3>
         <p>For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>. At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers.</p>
         <h3 class="text-base font-bold text-[#C2410C]">The Four Cornerstones of Zaayka</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>100% Home Kitchen Verification:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
+          <li><strong>Home-Kitchen Tested Recipes:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
           <li><strong>Built-in Live Cooking Timers:</strong> Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages.</li>
-          <li><strong>Real Mandi Cost Estimator (₹):</strong> Dynamic per-serving cost breakdowns calibrated to weekly Indian retail vegetable and grocery mandi price indices.</li>
+          <li><strong>Estimated Grocery Cost Calculator (₹):</strong> Dynamic per-serving cost breakdowns calibrated to estimated household grocery costs across Indian markets.</li>
           <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
-          <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <strong>Shahroz Khan</strong>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
+          <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
         </div>
       </section>
     `;
@@ -1395,7 +1390,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">अस्वीकरण एवं पोषण दिशानिर्देश</h2>
         <p>ज़ायका पर उपलब्ध कराई जाने वाली सभी रेसिपीज़ घरेलू पाक शिक्षा और मार्गदर्शन के लिए हैं।</p>
         <ul class="list-disc list-inside space-y-1.5">
-          <li><strong>पोषण संबंधी अनुमान:</strong> कैलोरी और पोषक तत्वों की गणना अनुमान मात्र है और यह चिकित्सीय सलाह नहीं है।</li>
+          <li><strong>पोषण संबंधी अनुमान:</strong> पोषण मूल्यों की गणना <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> के आधार पर सामान्य मार्गदर्शन के लिए की जाती है, जो चिकित्सीय सलाह नहीं है। पाक संपादक <a href="/hi/author/shahroz-khan" class="text-[#C2410C] font-semibold underline">शाहरोज खान</a> द्वारा मार्गदर्शित।</li>
           <li><strong>गंभीर एलर्जी चेतावनी:</strong> मूंगफली, मेवे, दूध, ग्लूटेन या सरसों से एलर्जी होने पर सामग्री के मूल लेबल की जांच अवश्य करें।</li>
           <li><strong>लागत अनुमान:</strong> सामग्री खर्च मंडी भाव के अनुसार अनुमानित है और शहर व मौसम के अनुसार बदल सकता है।</li>
         </ul>
@@ -1405,7 +1400,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Recipe, Health & Nutritional Disclaimer</h2>
         <p>All recipes and culinary guides on Zaayka are intended for informational, educational, and domestic home-cooking purposes.</p>
         <ul class="list-disc list-inside space-y-1.5">
-          <li><strong>Nutritional Estimates:</strong> Calorie and macronutrient estimates are computational domestic approximations, not clinical dietary advice.</li>
+          <li><strong>Nutritional Estimates:</strong> Nutritional values are estimated using the Indian Food Composition Tables (IFCT 2017) for general informational guidance, not clinical dietary advice. Authored and overseen by culinary editor <a href="/author/shahroz-khan" class="text-[#C2410C] font-semibold underline">Shahroz Khan</a>.</li>
           <li><strong>Critical Allergy Notice:</strong> Cooks with diagnosed allergies (peanuts, tree nuts, dairy, gluten, mustard) must verify original ingredient packaging.</li>
           <li><strong>Cost Calculator Variation:</strong> Mandi and grocery estimates fluctuate based on regional seasons and retail markups.</li>
         </ul>

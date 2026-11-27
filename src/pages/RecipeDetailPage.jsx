@@ -15,7 +15,7 @@ import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
-import { getRecipeCategoryInfo } from '../utils/recipeCategoryMap';
+import { getRecipeCategoryInfo, getRelatedRecipes } from '../utils/recipeCategoryMap';
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
 import OptimizedImage from '../components/OptimizedImage';
@@ -183,20 +183,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     return (recipe?.steps || []).filter(s => s.time_display || s.timer_seconds).length;
   }, [recipe?.steps]);
 
-  // Find 4 related recipes for smart internal linking (prioritizing category and cuisine)
+  // Find 4 related recipes for smart internal linking (prioritizing category and curated topic clusters)
   const relatedRecipes = useMemo(() => {
     const all = (contextRecipes && contextRecipes.length > 0)
       ? contextRecipes 
       : ((propRecipes && propRecipes.length > 0) ? propRecipes : INITIAL_RECIPES);
-    const currentKey = recipe.slug || recipe.id;
-    const sameCategory = all.filter(
-      r => (r.slug || r.id) !== currentKey && 
-      (r.category_label === recipe.category_label || r.cuisine_region === recipe.cuisine_region)
-    );
-    const otherRecipes = all.filter(
-      r => (r.slug || r.id) !== currentKey && !sameCategory.some(sc => (sc.slug || sc.id) === (r.slug || r.id))
-    );
-    return [...sameCategory, ...otherRecipes].slice(0, 4);
+    return getRelatedRecipes(recipe, all, 4);
   }, [contextRecipes, propRecipes, recipe]);
 
 
@@ -859,7 +851,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             </h2>
           </div>
           <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-400 uppercase tracking-wider">
-            {currentLang === 'hi' ? 'सटीक आँकड़े' : 'Verified Facts'}
+            {currentLang === 'hi' ? 'मुख्य रेसिपी तथ्य' : 'Quick Recipe Facts'}
           </span>
         </div>
 

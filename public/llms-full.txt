@@ -133,7 +133,7 @@ Serve your steaming biryani immediately onto wide platters, gently lifting from 
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Hyderabadi Chicken Dum Biryani and how do the built-in step timers work?**
-A: Hyderabadi Chicken Dum Biryani requires a total of 80 minutes (35 minutes of active prep and 45 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Hyderabadi Chicken Dum Biryani requires a total of 80 minutes (35 minutes of active prep and 45 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming, simmering, and fragrant dum layering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Hyderabadi Chicken Dum Biryani is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Toasted green cardamom, blooming saffron milk & slow-caramelized ghee; (2) Visual cue: Alternating streaks of saffron-golden and pearly white basmati with crisp dark-golden birista; and (3) Doneness test: Steam escapes with a faint crackle from pot base; rice grain snaps into 3 tender pieces without chalkiness. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -238,7 +238,7 @@ Present this golden-orange curry in a warm ceramic handi, garnished with a swirl
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Restaurant Style Butter Chicken and how do the built-in step timers work?**
-A: Restaurant Style Butter Chicken requires a total of 55 minutes (20 minutes of active prep and 35 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Restaurant Style Butter Chicken requires a total of 55 minutes (20 minutes of active prep and 35 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Restaurant Style Butter Chicken is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Earthy crushed kasuri methi, sweet green cardamom & smoky tandoor-roasted spices; (2) Visual cue: Vibrant deep orange-red glossy gravy with swirls of fresh ivory cream and melted butter; and (3) Doneness test: Glistening drops of butter bead along the edges; gravy coats the back of a spoon smoothly without separating. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -338,7 +338,7 @@ Garnish with a drizzle of heavy cream, a pinch of crushed toasted Kasuri methi, 
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Shahi Paneer Butter Masala and how do the built-in step timers work?**
-A: Shahi Paneer Butter Masala requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Shahi Paneer Butter Masala requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Shahi Paneer Butter Masala is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Warm royal mace, crushed green cardamom & roasted dried fenugreek leaves; (2) Visual cue: Rich crimson-amber sauce finished with ivory cream drizzle and roasted kasuri methi flecks; and (3) Doneness test: Fine beads of butter separate at the rim; paneer springs back gently without feeling rubbery. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -442,7 +442,7 @@ Fluff the pulao gently with a two-pronged fork, working from the edges toward th
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Veg Pulao Recipe (Ghee Basmati, 35 Min) and how do the built-in step timers work?**
-A: Veg Pulao Recipe (Ghee Basmati, 35 Min) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Veg Pulao Recipe (Ghee Basmati, 35 Min) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Veg Pulao Recipe (Ghee Basmati, 35 Min) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Sweet star anise, cracked cloves, whole cinnamon & sizzling cumin in cow ghee; (2) Visual cue: Glistening ivory rice studded with bright orange carrots, emerald peas, and golden cashews; and (3) Doneness test: Moisture craters fully absorb on pot surface; fluffed with a fork without a single clump. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -547,7 +547,7 @@ Serve your samosas piping hot, straight from the kadai, broken slightly open to 
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Samosa Recipe (Crispy, No Blisters) and how do the built-in step timers work?**
-A: Halwai Style Samosa Recipe (Crispy, No Blisters) requires a total of 60 minutes (25 minutes of active prep and 35 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Halwai Style Samosa Recipe (Crispy, No Blisters) requires a total of 60 minutes (25 minutes of active prep and 35 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as dough resting, filling preparation, and low-flame frying—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Halwai Style Samosa Recipe (Crispy, No Blisters) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Roasted carom seeds (ajwain), crushed coriander & tangy anardana potatoes; (2) Visual cue: Uniform pale golden-amber crust completely free of dark oil blisters; and (3) Doneness test: Tapping the crust produces a hollow, crisp sound; no raw dough ring at base. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -643,7 +643,7 @@ Let the rolled sheet cool completely for fifteen minutes before cutting it into 
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Kaju Katli and how do the built-in step timers work?**
-A: Halwai Style Kaju Katli requires a total of 30 minutes (15 minutes of active prep and 15 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Halwai Style Kaju Katli requires a total of 30 minutes (15 minutes of active prep and 15 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Halwai Style Kaju Katli is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Toasted nutty cashew aroma mingled with warm desi ghee and green cardamom; (2) Visual cue: Smooth ivory-beige diamond slices with a soft satin sheen; and (3) Doneness test: Cashew paste pulls away cleanly from pan sides into a soft, non-sticky rolling ball. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -739,7 +739,7 @@ Shape the lukewarm mixture into smooth round balls by pressing firmly between yo
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) and how do the built-in step timers work?**
-A: Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Intense nutty fragrance of slow-roasted gram flour enveloped in pure cow ghee; (2) Visual cue: Warm golden-brown rounded spheres glistening with pure ghee and studded with pistachios; and (3) Doneness test: Water sprinkle sizzles and foams vigorously into millions of tiny crisp granules. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -838,7 +838,7 @@ Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets int
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Royal Crispy Mawa Gujiya and how do the built-in step timers work?**
-A: Royal Crispy Mawa Gujiya requires a total of 55 minutes (30 minutes of active prep and 25 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Royal Crispy Mawa Gujiya requires a total of 55 minutes (30 minutes of active prep and 25 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Royal Crispy Mawa Gujiya is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Slow-roasted khoya, crushed chironji seeds, cardamom & warm ghee; (2) Visual cue: Evenly fried pale golden-ivory crescent turnovers with delicate crimped edges; and (3) Doneness test: Pastry bubbles settle; edges turn golden-ivory while remaining crisp and dry to touch. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -939,7 +939,7 @@ Serve Curd Rice at room temperature or gently chilled, poured into traditional s
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Curd Rice Recipe (Thayir Sadam, Lunchbox Ready) and how do the built-in step timers work?**
-A: Curd Rice Recipe (Thayir Sadam, Lunchbox Ready) requires a total of 25 minutes (10 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Curd Rice Recipe (Thayir Sadam, Lunchbox Ready) requires a total of 25 minutes (10 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Curd Rice Recipe (Thayir Sadam, Lunchbox Ready) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Crackling black mustard seeds, sizzling urad dal, fragrant hing & fresh curry leaves; (2) Visual cue: Pearly white creamy rice speckled with emerald curry leaves, golden dal, and red pomegranate seeds; and (3) Doneness test: Rice mashes completely with the back of a ladle; tempering sizzles and perfumes the entire bowl. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1039,7 +1039,7 @@ Serve bhature immediately as they puff out of the hot oil, accompanied by piping
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Amritsari Pindi Chole Bhature and how do the built-in step timers work?**
-A: Amritsari Pindi Chole Bhature requires a total of 60 minutes (20 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Amritsari Pindi Chole Bhature requires a total of 60 minutes (20 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Amritsari Pindi Chole Bhature is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Deep roasted cumin, pungent black salt, tea-tannins & sizzling ginger-ghee chhonk; (2) Visual cue: Dark earthy-brown chole coated in thick spiced sauce next to inflated golden bhature; and (3) Doneness test: Chickpeas crush completely between thumb and index finger; bhatura inflates into a taut dome in 10 seconds. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1140,7 +1140,7 @@ Garnish generously with finely chopped fresh coriander leaves, fresh ginger juli
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min) and how do the built-in step timers work?**
-A: Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Smoky sarson ka tel (mustard oil), cracked cumin seeds & freshly julienned ginger; (2) Visual cue: Vibrant yellow turmeric-coated florets with caramelized golden-brown edges; and (3) Doneness test: A fork pierces the thickest cauliflower stalk smoothly with zero sogginess or mush. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1240,7 +1240,7 @@ Garnish with a swirl of fresh cream, a sprinkle of crushed Kasuri methi, and fin
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Shahi Matar Paneer Recipe (Restaurant Style) and how do the built-in step timers work?**
-A: Shahi Matar Paneer Recipe (Restaurant Style) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Shahi Matar Paneer Recipe (Restaurant Style) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Shahi Matar Paneer Recipe (Restaurant Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Sweet green peas simmering with ginger, whole cumin & roasted coriander powder; (2) Visual cue: Warm reddish-brown gravy with pops of bright green peas and white paneer; and (3) Doneness test: Oil droplets glisten at the surface; peas are tender and sweet to the bite. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1340,7 +1340,7 @@ Pour the steaming green curry into shallow bowls, topping with an extra sizzling
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Lehsuni Palak Paneer and how do the built-in step timers work?**
-A: Lehsuni Palak Paneer requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Lehsuni Palak Paneer requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Lehsuni Palak Paneer is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Smoky golden garlic (lehsuni tadka), roasted cumin & earthy blanched spinach; (2) Visual cue: Brilliant emerald-green sauce retaining its fresh hue without turning army-brown; and (3) Doneness test: Garlic turns light golden in ghee; sauce coats paneer without releasing water rings. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1440,7 +1440,7 @@ Garnish with fresh green chili slits and a dusting of garam masala. Serve hot di
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) and how do the built-in step timers work?**
-A: Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Tangy amchur (dry mango powder), blooming ajwain & sweet caramelized onion petals; (2) Visual cue: Bright olive-green okra tossed with translucent pink-brown onion layers and slit chilies; and (3) Doneness test: Okra tips are tender when pressed; no slime or stringiness remains on the spatula. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1540,7 +1540,7 @@ Top the steaming bharta with a generous spoonful of homemade white butter (makha
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Dhaba Style Baingan Bharta (Smoky Direct Flame) and how do the built-in step timers work?**
-A: Dhaba Style Baingan Bharta (Smoky Direct Flame) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Dhaba Style Baingan Bharta (Smoky Direct Flame) requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Dhaba Style Baingan Bharta (Smoky Direct Flame) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Deep woodsmoke and charred eggplant skin mingled with sizzling green chilies and garlic; (2) Visual cue: Rich rustic reddish-brown mash studded with roasted garlic and green coriander; and (3) Doneness test: Eggplant collapses completely on open flame until skin is charred black and flesh is silky. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1642,7 +1642,7 @@ Garnish with a swirl of fresh cream, a sprinkle of toasted crushed fenugreek lea
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Mix Veg Recipe Restaurant Style (Shahi Makhani) and how do the built-in step timers work?**
-A: Mix Veg Recipe Restaurant Style (Shahi Makhani) requires a total of 45 minutes (20 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Mix Veg Recipe Restaurant Style (Shahi Makhani) requires a total of 45 minutes (20 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Mix Veg Recipe Restaurant Style (Shahi Makhani) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Rich shahi garam masala, kasuri methi & sweet sauteed bell peppers in ghee; (2) Visual cue: Colorful rainbow array of green, orange, and red vegetables coated in glistening gravy; and (3) Doneness test: Carrots and beans bend with a gentle snap; gravy clings tightly to every vegetable piece. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1743,7 +1743,7 @@ Slice the rolled cheela diagonally and serve piping hot straight from the tawa w
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make 10-Minute Paneer-Stuffed Besan Cheela and how do the built-in step timers work?**
-A: 10-Minute Paneer-Stuffed Besan Cheela requires a total of 10 minutes (5 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: 10-Minute Paneer-Stuffed Besan Cheela requires a total of 10 minutes (5 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as batter resting, griddle pouring, and dual-side crisping—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when 10-Minute Paneer-Stuffed Besan Cheela is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Nutty roasted gram flour, carom seeds & grated paneer warming with green chilies; (2) Visual cue: Lace-edged golden-brown pancake folded over seasoned white paneer stuffing; and (3) Doneness test: Edges curl upward away from tawa; underside displays uniform golden-amber lacing. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1847,7 +1847,7 @@ Ladle the steaming aloo rassa into deep bowls, garnished generously with freshly
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Bhandare Wali Aloo Tamatar Sabzi and how do the built-in step timers work?**
-A: Bhandare Wali Aloo Tamatar Sabzi requires a total of 20 minutes (5 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Bhandare Wali Aloo Tamatar Sabzi requires a total of 20 minutes (5 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Bhandare Wali Aloo Tamatar Sabzi is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Pungent hing (asafoetida), roasted cumin, dried fenugreek & crushed coriander; (2) Visual cue: Deep rusty-red thin gravy with floating golden potato chunks and fresh cilantro; and (3) Doneness test: Potatoes are soft enough to break with a spoon, releasing starch into the tangy broth. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -1948,7 +1948,7 @@ Slide the golden uttapam onto a banana leaf or plate and serve immediately with 
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Rava Uttapam Recipe Without Curd (5 Min Batter) and how do the built-in step timers work?**
-A: Rava Uttapam Recipe Without Curd (5 Min Batter) requires a total of 15 minutes (5 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Rava Uttapam Recipe Without Curd (5 Min Batter) requires a total of 15 minutes (5 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as batter resting, griddle pouring, and dual-side crisping—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Rava Uttapam Recipe Without Curd (5 Min Batter) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Toasted semolina, sizzling mustard seeds & sweet charred onions on iron tawa; (2) Visual cue: Pancake speckled with ruby tomatoes, emerald capsicum, and golden-brown edges; and (3) Doneness test: Center springs back when lightly pressed; base slides freely on the oiled griddle. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2051,7 +2051,7 @@ Present the dal in a warm serving bowl, letting the ruby-red garlic ghee float m
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Dhaba Dal Tadka Recipe in Cooker (Double Tadka) and how do the built-in step timers work?**
-A: Dhaba Dal Tadka Recipe in Cooker (Double Tadka) requires a total of 15 minutes (3 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Dhaba Dal Tadka Recipe in Cooker (Double Tadka) requires a total of 15 minutes (3 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Dhaba Dal Tadka Recipe in Cooker (Double Tadka) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Sizzling desi ghee, crushed garlic cloves, whole red chilies & smoky cumin seeds; (2) Visual cue: Bright sunshine-yellow toor dal crowned with a dramatic crimson chili-garlic oil swirl; and (3) Doneness test: Lentils break down completely without hard centers; the tadka hisses loudly when poured. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2154,7 +2154,7 @@ Slide the glistening noodles into deep bowls, topping with reserved crispy roast
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Masala Maggi Recipe Street Style (Under ₹35) and how do the built-in step timers work?**
-A: Masala Maggi Recipe Street Style (Under ₹35) requires a total of 7 minutes (2 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Masala Maggi Recipe Street Style (Under ₹35) requires a total of 7 minutes (2 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as vegetable sautéing, broth simmering, and noodle tenderizing—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Masala Maggi Recipe Street Style (Under ₹35) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Toasted spicy tastemaker, crunchy roasted peanuts, blooming cumin & fresh butter; (2) Visual cue: Glossy golden-yellow noodles tossed with green peas, diced carrots, and roasted peanuts; and (3) Doneness test: Noodles are al dente with no watery puddle; sauce clings glossy and thick. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2257,7 +2257,7 @@ Slide the sizzling paneer tikka onto a warm platter, dust immediately with tangy
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Bina Oven Tandoori Paneer Tikka on Tawa and how do the built-in step timers work?**
-A: Bina Oven Tandoori Paneer Tikka on Tawa requires a total of 25 minutes (15 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Bina Oven Tandoori Paneer Tikka on Tawa requires a total of 25 minutes (15 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spiced yogurt marination, tawa searing, and smoky charring—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Bina Oven Tandoori Paneer Tikka on Tawa is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Smoky charcoal char, roasted besan marinade, carom seeds & tangy chaat masala; (2) Visual cue: Vibrant crimson-orange paneer cubes with authentic dark tandoor blister spots; and (3) Doneness test: Marinade sets firm and sizzles; paneer softens throughout while holding shape. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2360,7 +2360,7 @@ Poke a hole in the center of the crispy crown and serve hot filled with spicy hi
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Khasta Moong Dal Kachori and how do the built-in step timers work?**
-A: Halwai Style Khasta Moong Dal Kachori requires a total of 45 minutes (25 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Halwai Style Khasta Moong Dal Kachori requires a total of 45 minutes (25 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as dough resting, filling preparation, and low-flame frying—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Halwai Style Khasta Moong Dal Kachori is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Heavily roasted moong dal with fennel seeds (saunf), hing & dry ginger; (2) Visual cue: Puffy golden-brown rounds that stay inflated without wrinkling or softening; and (3) Doneness test: Kachoris float to the surface and turn deeply golden on slow flame; crust shatters easily. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2462,7 +2462,7 @@ Mound the steaming pulao onto wide plates, topped with a fresh pat of cold butte
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Mumbai Street Style Tawa Pulao and how do the built-in step timers work?**
-A: Mumbai Street Style Tawa Pulao requires a total of 15 minutes (8 minutes of active prep and 7 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Mumbai Street Style Tawa Pulao requires a total of 15 minutes (8 minutes of active prep and 7 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Mumbai Street Style Tawa Pulao is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Pav bhaji masala, melting salted butter, sizzling garlic & sweet bell peppers; (2) Visual cue: Fiery red-orange rice speckled with green capsicum, bright peas, and lemon wedges; and (3) Doneness test: Rice grains heat through without breaking; butter gloss coats every grain evenly. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2563,7 +2563,7 @@ Place two sizzling tikkis into a shallow bowl, crush the center lightly with the
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Delhi Street Style Crispy Aloo Tikki Chaat and how do the built-in step timers work?**
-A: Delhi Street Style Crispy Aloo Tikki Chaat requires a total of 30 minutes (15 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Delhi Street Style Crispy Aloo Tikki Chaat requires a total of 30 minutes (15 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as dough resting, filling preparation, and low-flame frying—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Delhi Street Style Crispy Aloo Tikki Chaat is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Slow-roasted potato starch, desi ghee sizzle, roasted cumin & tangy saunth; (2) Visual cue: Thick golden-brown discs topped with cool ivory curd, emerald mint, and ruby saunth; and (3) Doneness test: Edges turn deep golden-brown; tapping the surface makes a distinct crispy tapping sound. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2593,7 +2593,7 @@ A: Pre-form shaped raw tikkis and keep refrigerated for up to 24 hours before fr
 Bina Maida Whole Wheat takes approximately 32 minutes to prepare (20 mins prep, 12 mins cooking) and serves 3 people. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately ₹135 (~₹45 per person). Core ingredients include Fine Whole Wheat Flour (Chakki Atta), Cabbage (Patta Gobhi - Extremely finely minced), Carrots (Gajar - Finely grated), Red Onion (Pyaz - Extremely finely minced).
 
 ### Overview & Sensory Description
-Translucent, soft whole wheat (atta) momos packed with crunchy salted vegetables, steamed in a regular deep kadhai using a simple steel strainer. 100% Maida-free, gut-friendly, and paired with an instant spicy red chili-garlic chutney.
+Translucent, soft whole wheat (atta) momos packed with crunchy salted vegetables, steamed in a regular deep kadhai using a simple steel strainer. 100% Maida-free, wholesome, and paired with an instant spicy red chili-garlic chutney.
 
 ### Ingredients List (for 3 Servings)
 - 1.5 cups Fine Whole Wheat Flour (Chakki Atta) [Grains]
@@ -2665,7 +2665,7 @@ Lift the steaming dumplings carefully with tongs and serve immediately on a warm
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Whole Wheat Atta Veg Momos in Kadhai and how do the built-in step timers work?**
-A: Whole Wheat Atta Veg Momos in Kadhai requires a total of 32 minutes (20 minutes of active prep and 12 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Whole Wheat Atta Veg Momos in Kadhai requires a total of 32 minutes (20 minutes of active prep and 12 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as dough resting, pleating, and gentle kadhai steaming—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Whole Wheat Atta Veg Momos in Kadhai is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Steamed whole-wheat aroma, pungent garlic, fresh cabbage & spicy schezwan dip; (2) Visual cue: Glossy, translucent pale-tan pleated momos that look shiny and non-sticky; and (3) Doneness test: Skins turn shiny and slightly translucent; touching the pleat feels firm and non-sticky. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2726,9 +2726,9 @@ Fluff the soaked sabudana with a fork into a wide bowl. Add coarsely crushed roa
 - **Chef Pro Tip**: The crushed peanut coating acts as an oil-resistant barrier, stopping pearls from clumping or sticking to hot ghee.
 - **Kitchen Caution**: Ensure peanuts are coarsely crushed, not ground into oily butter.
 
-#### Step 4: Temper Aromatics & Crisp Potatoes in Ghee (4 mins) [Heat: Medium Flame]
-Heat 2 tbsp pure cow ghee in a heavy-bottomed kadhai. Add cumin seeds and let them crackle for 15 seconds. Slide in chopped green chilies and fresh curry leaves. Add boiled potato cubes and sauté for 3 minutes until light golden and crisp at the edges.
-- **Chef Pro Tip**: Cow ghee adds authentic divine aroma and golden color suitable for vrat fasting.
+#### Step 4: Temper Cumin & Crisp Potatoes in Cow Ghee (4 mins) [Heat: Medium Flame]
+Heat 2 tbsp pure cow ghee in a heavy-bottomed kadhai. Add whole cumin seeds and let them crackle for 15 seconds. Slide in chopped green chilies and fresh curry leaves. Add boiled potato cubes and sauté for 3 minutes until light golden and crisp at the edges.
+- **Chef Pro Tip**: Cow ghee adds authentic divine aroma and golden color suitable for vrat fasting without any mustard seeds.
 - **Kitchen Caution**: Lower flame if cumin seeds darken too quickly.
 
 #### Step 5: Gentle Stir-Fry to Translucent Doneness (4 mins) [Heat: Medium-Low Flame]
@@ -2737,9 +2737,9 @@ Slide the peanut-coated sabudana into the kadhai. Toss gently from the bottom wi
 - **Kitchen Caution**: Do not overcook or leave on high flame, or tapioca will turn rubbery and sticky.
 
 #### Step 6: Steam Rest & Lemon Finish (2 mins) [Heat: Lowest Flame]
-Cover the kadhai with a tight lid on lowest heat for exactly 1 minute to lock internal moisture. Turn off heat, remove lid, and drizzle fresh lemon juice and chopped green coriander. Toss softly one final time before serving.
+Cover the kadhai with a tight lid on lowest heat for 1 to 1.5 minutes on low heat to lock internal moisture. Turn off heat, remove lid, and drizzle fresh lemon juice and chopped green coriander. Toss softly one final time before serving.
 - **Chef Pro Tip**: Fresh lemon juice balances the nutty peanuts and rich ghee with gentle brightness.
-- **Kitchen Caution**: Do not keep covered longer than 1 minute to avoid heavy steam condensation.
+- **Kitchen Caution**: Do not keep covered longer than 1 to 1.5 minutes on low heat to avoid heavy steam condensation.
 
 ### Smart Ingredient Substitutions
 For regular breakfast days outside fasting, you can toss in 1/4 cup boiled green peas and a pinch of mustard seeds.
@@ -2759,14 +2759,14 @@ The true test of authentic Maharashtrian and North Indian vrat-style Sabudana Kh
 Always choose medium-sized, uniform, chalky-white sabudana (tapioca pearls); tiny nylon sago cooks too quickly into glue, while extra-large varieties remain hard at the core. For the peanuts, dry-roast whole raw peanuts in an ungreased pan until their skins blister and darken, then crush them coarsely in a mortar and pestle or mixer pulse—never grind into fine flour. Boiled potatoes should be peeled and diced into neat half-centimeter cubes so they crisp up gently in ghee. Pure cow ghee is essential for vrat compliance and authentic aroma. Use mineral-rich sendha namak (Himalayan rock salt) instead of regular table salt, fresh green curry leaves, spicy country green chilies, and juicy lemons squeezed fresh at the very end.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-Mastering non-sticky sabudana begins at the sink. Wash the raw pearls three to four times in cold water, rubbing gently between fingers until the rinse water turns crystal clear and free of cloudy loose starch. Drain completely, then add fresh water in an exact 1:1 ratio—one cup of water for one cup of sabudana. The water level should just barely submerge the pearls. Let it rest for four hours undisturbed. Test a soaked pearl by pressing it firmly between your thumb and forefinger: it must mash completely flat with zero hard white core. Now the golden secret: mix your roasted crushed peanuts, rock salt, and a pinch of sugar directly into the drained sabudana in a wide bowl before it hits the pan. Sauté the cumin and boiled potatoes in ghee until light golden, slide in the peanut-coated pearls, and cook on gentle medium-low heat for three to four minutes until pearls turn translucent like glass marbles. Three critical kitchen mistakes to avoid: soaking in too much water which waterlogs the starch into mush; stirring aggressively with a sharp spoon which crushes hot pearls; and covering with a tight lid for more than two minutes which causes excess condensation to drip back into the khichdi.
+Mastering non-sticky sabudana begins at the sink. Wash the raw pearls three to four times in cold water, rubbing gently between fingers until the rinse water turns crystal clear and free of cloudy loose starch. Drain completely, then add fresh water in an exact 1:1 ratio—one cup of water for one cup of sabudana. The water level should just barely submerge the pearls. Let it rest for four hours undisturbed. Test a soaked pearl by pressing it firmly between your thumb and forefinger: it must mash completely flat with zero hard white core. Now the golden secret: mix your roasted crushed peanuts, rock salt, and a pinch of sugar directly into the drained sabudana in a wide bowl before it hits the pan. Sauté the cumin and boiled potatoes in ghee until light golden, slide in the peanut-coated pearls, and cook on gentle medium-low heat for three to four minutes until pearls turn translucent like glass marbles. Three critical kitchen mistakes to avoid: soaking in too much water which waterlogs the starch into mush; stirring aggressively with a sharp spoon which crushes hot pearls; and covering with a tight lid for more than 1 to 1.5 minutes on low heat which causes excess condensation to drip back into the khichdi.
 
 #### 5. Best Ways to Serve, Pair & Store
 Spoon the steaming, glistening pearls into warm bowls, garnished generously with chopped green coriander and roasted peanut halves. Serve hot with a wedge of fresh lime and a side of chilled homemade curd lightly sprinkled with roasted cumin powder and rock salt. For non-fasting days, you can toss in sweet green peas or diced carrots for added color. Sabudana khichdi is best enjoyed fresh from the kadhai while the pearls are soft and tender. If saving leftovers, store in an airtight container in the refrigerator for up to twenty-four hours. To reheat without drying out or clumping, sprinkle a tablespoon of water or milk over the pearls and steam covered in a pan on the lowest flame for four minutes.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special) and how do the built-in step timers work?**
-A: Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special) requires a total of 22 minutes (10 minutes of active prep and 12 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special) requires a total of 22 minutes (10 minutes of active prep and 12 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee tempering, tossing aromatics, and gentle covered resting—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Sizzling cumin in pure cow ghee, crackling curry leaves & nutty roasted peanut warmth; (2) Visual cue: Translucent glistening pearls speckled with golden crushed peanuts, emerald chilies, and fresh coriander; and (3) Doneness test: All white centers vanish and pearls turn translucent; pearls slide effortlessly off the kadhai without sticking. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2868,7 +2868,7 @@ Ladle the rich, dark-crimson dal into a pre-warmed ceramic or copper handi. Crow
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Creamy Dal Makhani Recipe in Cooker (Restaurant Style) and how do the built-in step timers work?**
-A: Creamy Dal Makhani Recipe in Cooker (Restaurant Style) requires a total of 55 minutes (15 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Creamy Dal Makhani Recipe in Cooker (Restaurant Style) requires a total of 55 minutes (15 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Creamy Dal Makhani Recipe in Cooker (Restaurant Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Rich slow-simmered butter, earthy crushed kasuri methi & sweet green cardamom notes; (2) Visual cue: Deep mahogany-red glossy gravy crowned with a swirl of fresh ivory cream and melting white butter; and (3) Doneness test: Glistening butter beads along the pot edge; dal forms a rich, cohesive gravy that coats the spoon back without separating. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -2974,7 +2974,7 @@ Serve your hot, velvety rajma generously ladled over a bed of freshly steamed lo
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker and how do the built-in step timers work?**
-A: Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Pungent mustard oil bhunai, caramelized grated onions, roasted cumin & robust Punjabi spices; (2) Visual cue: Vibrant rustic rust-red gravy with tender maroon rajma beans garnished with fresh green coriander; and (3) Doneness test: Rajma collapses with zero resistance when pressed; mashed bean starch binds the gravy into a velvety sauce. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -3075,7 +3075,7 @@ Gently fluff the rice using a two-pronged fork, working softly from the outer ri
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati) and how do the built-in step timers work?**
-A: Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati) requires a total of 22 minutes (10 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati) requires a total of 22 minutes (10 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Warm desi ghee, deeply toasted cumin seeds, fragrant bay leaf & floral green cardamom; (2) Visual cue: Pearly white long basmati grains speckled with dark-golden toasted cumin seeds and green coriander; and (3) Doneness test: All steam craters disappear from surface; fluffed with a fork, each grain drops completely separate and intact. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
@@ -3180,7 +3180,7 @@ Mound the steaming, golden-yellow poha onto breakfast plates or traditional news
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast) and how do the built-in step timers work?**
-A: Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast) requires a total of 13 minutes (5 minutes of active prep and 8 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), simmering, and dum steaming—so you never overcook or scorch delicate aromatics.
+A: Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast) requires a total of 13 minutes (5 minutes of active prep and 8 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee tempering, tossing aromatics, and gentle covered resting—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Crackling black mustard seeds, sizzling curry leaves, sweet onions & fresh lemon zest; (2) Visual cue: Bright sunshine-yellow fluffy flakes garnished with emerald coriander, golden sev, and ruby pomegranate; and (3) Doneness test: Flakes feel steam-soft and warm throughout without clumps or dryness; pressing a flake yields instantly like silk. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
