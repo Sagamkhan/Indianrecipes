@@ -65,7 +65,12 @@ export const SLUG_TO_EN_TITLE = {
   'halwai-style-crispy-khasta-moong-dal-kachori': 'Halwai Style Khasta Moong Dal Kachori',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'Mumbai Street Style Tawa Pulao',
   'delhi-style-crispy-aloo-tikki-chaat': 'Delhi Street Style Crispy Aloo Tikki Chaat',
-  'bina-maida-atta-veg-momos-in-kadhai': 'Whole Wheat Atta Veg Momos in Kadhai'
+  'bina-maida-atta-veg-momos-in-kadhai': 'Whole Wheat Atta Veg Momos in Kadhai',
+  'sabudana-khichdi-navratri-vrat': 'Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)',
+  'restaurant-style-dal-makhani-cooker': 'Creamy Dal Makhani Recipe in Cooker (Restaurant Style)',
+  'dhaba-style-rajma-chawal-cooker': 'Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker',
+  'restaurant-style-jeera-rice-fluffy': 'Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)',
+  'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast)'
 };
 
 export const SLUG_TO_HI_TITLE = {
@@ -108,7 +113,12 @@ export const SLUG_TO_HI_TITLE = {
   'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाई जैसी खस्ता मूंग दाल कचौरी',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव',
   'delhi-style-crispy-aloo-tikki-chaat': 'दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट',
-  'bina-maida-atta-veg-momos-in-kadhai': 'कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़'
+  'bina-maida-atta-veg-momos-in-kadhai': 'कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़',
+  'sabudana-khichdi-navratri-vrat': 'खिली-खिली साबूदाना खिचड़ी (नवरात्रि व्रत स्पेशल)',
+  'restaurant-style-dal-makhani-cooker': 'क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल)',
+  'dhaba-style-rajma-chawal-cooker': 'ढाबा स्टाइल पंजाबी राजमा चावल कुकर में',
+  'restaurant-style-jeera-rice-fluffy': 'रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल)',
+  'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (10 मिनट में सॉफ्ट नाश्ता)'
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
@@ -151,7 +161,12 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाईयों का सीक्रेट खस्ता कचौरी फॉर्मूला। शुद्ध देसी घी के मोयन वाली कुरकुरी परत में दरदरी पिसी मूंग दाल, भुनी सौंफ, हींग और खड़े मसालों की चटपटी सूखी भरावन। धीमी आंच पर तली हुई बिना फटने वाली कचौरी।',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'मुंबई जुहू बीच का मशहूर चटपटा तवा पुलाव। बचे हुए ठंडे बासमती चावल को अमूल बटर, शिमला मिर्च, उबले आलू, हरी मटर और पाव भाजी मसाले के साथ तेज़ आंच पर 15 मिनट में तैयार किया गया स्वादिष्ट भोजन।',
   'delhi-style-crispy-aloo-tikki-chaat': 'चांदनी चौक जैसी करारी और कुरकुरी आलू टिक्की। ठंडे उबले आलुओं में भीगे पोहे की बाइंडिंग, अंदर भुनी हरी मटर की स्टफिंग, ऊपर से ठंडा मीठा दही, सोंठ और तीखी हरी चटनी का लाजवाब स्वाद।',
-  'bina-maida-atta-veg-momos-in-kadhai': 'बिना स्टीमर और बिना मैदा के घर की कढ़ाई में साधारण छलनी पर भाप में पकाए गए पौष्टिक गेहूं के आटे के वेज मोमोज़। अंदर क्रंची सब्जियों की चटपटी स्टफिंग और तीखी लाल मोमोज़ चटनी के साथ।'
+  'bina-maida-atta-veg-momos-in-kadhai': 'बिना स्टीमर और बिना मैदा के घर की कढ़ाई में साधारण छलनी पर भाप में पकाए गए पौष्टिक गेहूं के आटे के वेज मोमोज़। अंदर क्रंची सब्जियों की चटपटी स्टफिंग और तीखी लाल मोमोज़ चटनी के साथ।',
+  'sabudana-khichdi-navratri-vrat': 'नवरात्रि व्रत स्पेशल खिली-खिली साबूदाना खिचड़ी। 1:1 के सही पानी में भीगा साबूदाना, दरदरी भुनी मूंगफली का सुरक्षात्मक लेप, जीरा, कढ़ी पत्ता और देसी घी में सिंकते आलू। बिना चिपके मोतियों जैसी खिली रेसिपी।',
+  'restaurant-style-dal-makhani-cooker': 'ढाबा और रेस्टोरेंट जैसी मखमली दाल मखनी अब प्रेशर कुकर में 40 मिनट में। हथेलियों से रगड़कर धोई गई काली उड़द और राजमा, टमाटर की प्यूरी, ढेर सारा मक्खन, कसूरी मेथी और मलाई का जादुई संगम।',
+  'dhaba-style-rajma-chawal-cooker': 'असली पंजाबी ढाबा स्टाइल रसेदार राजमा चावल कुकर में। कद्दूकस किए प्याज की धीमी भुनाई, साबुत खड़े मसाले और पके राजमा को मैश करके बनाई गई गाढ़ी मखमली तरी बिना किसी कॉर्नफ्लोर के।',
+  'restaurant-style-jeera-rice-fluffy': 'शादियों और रेस्टोरेंट जैसा एक-एक दाना खिला हुआ जीरा राइस। पुराने बासमती चावल, देसी घी में चटकते जीरे व खड़े मसालों की खुशबू, और नींबू की कुछ बूंदों से चमकते हुए लंबे-लंबे मोती जैसे चावल।',
+  'indori-kanda-poha-10-min-breakfast': 'इंदौर और मुंबई की गलियों का मशहूर सॉफ्ट कांदा पोहा। जाड़े पोहे को छलनी में धोकर पहले से सीज़न करने की ट्रिक, तली मूंगफली, मुलायम प्याज, उबले आलू और 2 मिनट की हल्की भाप से बनता है रुई जैसा कोमल नाश्ता।'
 };
 
 // Clean Title & Description Resolver

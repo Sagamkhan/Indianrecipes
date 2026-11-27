@@ -268,6 +268,56 @@ export const RECIPE_SENSORY_GUIDES = {
     visual_hi: 'चमकदार, हल्के बादामी रंग के मोमोज जो भाप से चमकते हुए दिखें और चिपके नहीं',
     doneness: 'Skins turn shiny and slightly translucent; touching the pleat feels firm and non-sticky',
     doneness_hi: 'मोमोज की परत चमकदार दिखने लगे और उंगली लगाने पर आटा बिल्कुल न चिपके'
+  },
+  'sabudana-khichdi-navratri-vrat': {
+    aroma: 'Sizzling cumin in pure cow ghee, crackling curry leaves & nutty roasted peanut warmth',
+    aroma_hi: 'देसी घी में चटकता जीरा, कढ़ी पत्ता और भुनी मूंगफली की सौंधी सुगंध',
+    texture: 'Separate, soft pearl-like moti grains with a crunchy peanut bite and tender potatoes',
+    texture_hi: 'मोती जैसी खिली-खिली नरम साबूदाना बॉल्स, साथ में कुरकुरी मूंगफली और नर्म आलू',
+    visual: 'Translucent glistening pearls speckled with golden crushed peanuts, emerald chilies, and fresh coriander',
+    visual_hi: 'कांच जैसे पारदर्शी चमकते दाने, सुनहरी कुटी मूंगफली और हरी धनिया की ताज़गी',
+    doneness: 'All white centers vanish and pearls turn translucent; pearls slide effortlessly off the kadhai without sticking',
+    doneness_hi: 'सफेद दाने पारदर्शी दिखने लगें और कढ़ाई के पेंदे पर साबूदाना बिल्कुल न चिपके'
+  },
+  'restaurant-style-dal-makhani-cooker': {
+    aroma: 'Rich slow-simmered butter, earthy crushed kasuri methi & sweet green cardamom notes',
+    aroma_hi: 'मक्खन में धीमी आंच पर पकती दाल, हाथों से मसली कसूरी मेथी और सौंधी इलायची की महक',
+    texture: 'Velvety, creamy slow-cooked black lentils that melt effortlessly on the tongue',
+    texture_hi: 'मखमली, गाढ़ी और रेशमी ग्रेवी में घुली हुई मक्खन जैसी नरम काली उड़द दाल',
+    visual: 'Deep mahogany-red glossy gravy crowned with a swirl of fresh ivory cream and melting white butter',
+    visual_hi: 'गहरे लाल-भूरे रंग की चमकदार दाल, ऊपर ताज़ी सफेद मलाई और पिघलता मक्खन',
+    doneness: 'Glistening butter beads along the pot edge; dal forms a rich, cohesive gravy that coats the spoon back without separating',
+    doneness_hi: 'किनारों पर मक्खन की बूंदें तैरने लगें और दाल पानी से अलग न होकर गाढ़ी एकसार रहे'
+  },
+  'dhaba-style-rajma-chawal-cooker': {
+    aroma: 'Pungent mustard oil bhunai, caramelized grated onions, roasted cumin & robust Punjabi spices',
+    aroma_hi: 'सरसों के तेल में भुनते प्याज, भुना जीरा, लहसुन और पंजाबी गरम मसाले की जोरदार खुशबू',
+    texture: 'Melt-in-mouth creamy kidney beans resting in a thick, velvety onion-tomato gravy',
+    texture_hi: 'मुंह में घुल जाने वाले कोमल राजमा और प्याज-टमाटर की गाढ़ी, लिपटी हुई ग्रेवी',
+    visual: 'Vibrant rustic rust-red gravy with tender maroon rajma beans garnished with fresh green coriander',
+    visual_hi: 'चटख लाल-भूरे रंग की गाढ़ी तरी, सुर्ख राजमा के दाने और ऊपर ताजा हरा धनिया',
+    doneness: 'Rajma collapses with zero resistance when pressed; mashed bean starch binds the gravy into a velvety sauce',
+    doneness_hi: 'उंगलियों से दबाने पर राजमा मक्खन की तरह दब जाए और तरी गाढ़ी मलाईदार बन जाए'
+  },
+  'restaurant-style-jeera-rice-fluffy': {
+    aroma: 'Warm desi ghee, deeply toasted cumin seeds, fragrant bay leaf & floral green cardamom',
+    aroma_hi: 'देसी घी में चटकते जीरे की भीनी सुगंध, तेजपत्ता और छोटी इलायची की महक',
+    texture: 'Extra-long, individual, non-sticky basmati grains with a delicate buttery gloss',
+    texture_hi: 'एक-एक दाना अलग खिला हुआ, लंबा और घी की हल्की चिकनाई वाला बासमती चावल',
+    visual: 'Pearly white long basmati grains speckled with dark-golden toasted cumin seeds and green coriander',
+    visual_hi: 'मोती जैसे चमकदार सफेद लंबे चावल, जिन पर सुनहरे भुने जीरे के दाने बिखरे हों',
+    doneness: 'All steam craters disappear from surface; fluffed with a fork, each grain drops completely separate and intact',
+    doneness_hi: 'चावल की सतह के सारे भाप वाले छेद सूख जाएं और कांटे से छेड़ने पर दाने अलग बिखरें'
+  },
+  'indori-kanda-poha-10-min-breakfast': {
+    aroma: 'Crackling black mustard seeds, sizzling curry leaves, sweet onions & fresh lemon zest',
+    aroma_hi: 'चटकती राई, कढ़ी पत्ता, मीठे प्याज की भाप और ताजे नींबू की खट्टी-मीठी खुशबू',
+    texture: 'Pillowy-soft, moist flattened rice flakes with crunchy fried peanuts and tender potato cubes',
+    texture_hi: 'रुई जैसे बेहद कोमल और रसीले पोहे, कुरकुरी तली मूंगफली और उबले आलू का स्वाद',
+    visual: 'Bright sunshine-yellow fluffy flakes garnished with emerald coriander, golden sev, and ruby pomegranate',
+    visual_hi: 'चमकीला पीला खिला-खिला पोहा, ऊपर बारीक भुजिया सेव, हरा धनिया और नींबू का टुकड़ा',
+    doneness: 'Flakes feel steam-soft and warm throughout without clumps or dryness; pressing a flake yields instantly like silk',
+    doneness_hi: 'पोहा छूने पर एकदम मुलायम व गर्म लगे और कढ़ाई में नीचे बिल्कुल चिपका न हो'
   }
 };
 

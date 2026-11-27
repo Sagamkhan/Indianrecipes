@@ -26,7 +26,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   }
 
   // 2. Dal & Lentils topic cluster
-  if (slug.includes('dal') || slug === 'chole-bhature' || slug.includes('kachori')) {
+  if (slug.includes('dal') || slug === 'chole-bhature' || slug.includes('kachori') || slug.includes('rajma')) {
     return {
       slug: 'dal-lentil-recipes',
       name: isHi ? 'दाल एवं तड़का रेसिपीज़' : 'Dal & Lentil Recipes',
@@ -44,7 +44,8 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('cheela') ||
     slug.includes('chaat') ||
     slug.includes('pakora') ||
-    slug.includes('kathi-roll')
+    slug.includes('kathi-roll') ||
+    slug.includes('poha')
   ) {
     return {
       slug: 'street-food-chaat',
@@ -72,7 +73,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   }
 
   // 5. Biryani & Rice Dishes topic cluster
-  if (slug.includes('biryani') || slug.includes('pulao') || slug.includes('curd-rice')) {
+  if (slug.includes('biryani') || slug.includes('pulao') || slug.includes('curd-rice') || slug.includes('jeera-rice') || slug.includes('rice')) {
     return {
       slug: 'biryani-rice-dishes-recipes',
       name: isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Rice Dishes',

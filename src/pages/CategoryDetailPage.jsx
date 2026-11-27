@@ -52,9 +52,9 @@ export default function CategoryDetailPage({
     const title = (r.title || '').toLowerCase();
     
     if (catSlug === 'paneer') return slug.includes('paneer') || title.includes('paneer');
-    if (catSlug === 'vrat-fasting') return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('curd-rice') || catLabel.includes('vrat') || catLabel.includes('festival');
-    if (catSlug === 'dal-lentil') return slug.includes('dal') || slug.includes('chole') || slug.includes('kachori');
-    if (catSlug === 'street-food-chaat') return slug.includes('samosa') || slug.includes('maggi') || slug.includes('tikki') || slug.includes('momos') || slug.includes('uttapam') || slug.includes('cheela');
+    if (catSlug === 'vrat-fasting') return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('curd-rice') || slug.includes('sabudana') || catLabel.includes('vrat') || catLabel.includes('festival');
+    if (catSlug === 'dal-lentil') return slug.includes('dal') || slug.includes('chole') || slug.includes('kachori') || slug.includes('rajma');
+    if (catSlug === 'street-food-chaat') return slug.includes('samosa') || slug.includes('maggi') || slug.includes('tikki') || slug.includes('momos') || slug.includes('uttapam') || slug.includes('cheela') || slug.includes('poha');
     
     return catLabel.includes(cleanKeyword) ||
       (r.cuisine_region && r.cuisine_region.toLowerCase().includes(cleanKeyword)) ||

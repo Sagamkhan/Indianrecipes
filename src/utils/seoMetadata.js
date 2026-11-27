@@ -62,7 +62,12 @@ export const KNOWN_RECIPE_NAMES = {
   'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
   'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
   'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
-  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)'
+  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)',
+  'sabudana-khichdi-navratri-vrat': 'Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)',
+  'restaurant-style-dal-makhani-cooker': 'Creamy Dal Makhani Recipe in Cooker (Restaurant Style)',
+  'dhaba-style-rajma-chawal-cooker': 'Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker',
+  'restaurant-style-jeera-rice-fluffy': 'Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)',
+  'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast)'
 };
 
 /**
