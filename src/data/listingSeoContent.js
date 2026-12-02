@@ -810,6 +810,198 @@ export const CATEGORY_DETAIL_SEO = {
         }
       ]
     }
+  },
+  "paneer": {
+    "en": {
+      "heading": "Paneer Recipes — Shahi Paneer Gravy, Lehsuni Palak Paneer & Tawa Tikka",
+      "overview": "Fresh cottage cheese (paneer) sits at the center of celebratory vegetarian dining across India, transforming everyday home lunches and weekend dinners into comforting restaurant-grade spreads. Within Zaayka's dedicated Paneer Recipes collection, every technique is tuned specifically for domestic gas burners and induction stoves so paneer stays pillowy-soft rather than chewy or rubbery. Master velvety cashew-tomato makhani gravies like Shahi Paneer Butter Masala (whose smooth base also doubles gracefully for festive Malai Kofta or Veg Kofta Curry), aromatic Lehsuni Palak Paneer with an ice-bath spinach blanch and sizzling burnt-garlic ghee tadka, homestyle Shahi Matar Paneer, and smoky No-Oven Tandoori Paneer Tikka seared on a heavy tawa with hung curd and coal dhungar. Each recipe comes with built-in bhunai timers, sensory oil-separation cues, gram-and-katori measurements, and dynamic 1-to-20 serving cost calculation in INR.",
+      "faqsHeading": "Paneer Cooking Secrets & Frequently Asked Questions",
+      "faqs": [
+        {
+          "q": "How do restaurants keep paneer cubes soft and juicy instead of chewy?",
+          "a": "After light golden searing (or using fresh raw paneer directly), soak paneer cubes in lukewarm salted water for 10 minutes before folding them into hot gravy during the final 3 minutes of gentle simmering."
+        },
+        {
+          "q": "Can Shahi Paneer Butter Masala gravy be used for Kofta Curry or Paneer Tikka Masala?",
+          "a": "Yes! Blending sautéed onions, ripe red tomatoes, soaked cashews, and melon seeds into a strained silky makhani base works identically for Paneer Butter Masala, Paneer Tikka Gravy, or poured fresh over crisp fried Malai Kofta."
+        },
+        {
+          "q": "What prevents Lehsuni Palak Paneer puree from turning dull brown?",
+          "a": "Blanch spinach leaves in rolling boiling water for exactly 2 minutes, immediately plunge into ice-cold water to lock chlorophyll green, blend cold, and simmer briefly before finishing with golden burnt-garlic ghee tadka."
+        },
+        {
+          "q": "How do you get smoky tandoor flavor in Tawa Paneer Tikka without an oven?",
+          "a": "Coat paneer in thick hung curd, roasted besan, mustard oil, and Kashmiri chili, char cleanly on a hot cast-iron tawa, then cover for 3 minutes over a glowing charcoal piece drizzled with pure desi ghee (dhungar)."
+        }
+      ]
+    },
+    "hi": {
+      "heading": "पनीर रेसिपीज़ — शाही पनीर ग्रेवी, लहसुनी पालक पनीर एवं तवा टिक्का",
+      "overview": "भारतीय शाकाहारी दावतों और खास पारिवारिक भोजन की शान ताजे नरम पनीर के बिना अधूरी मानी जाती है। ज़ायका के इस विशेष पनीर संग्रह में रेस्टोरेंट स्टाइल मखमली शाही पनीर बटर मसाला, ढाबा स्टाइल लहसुनी पालक पनीर, घरेलू शाही मटर पनीर और बिना ओवन तवे पर धुआंधार तंदूरी पनीर टिक्का बनाने की शत-प्रतिशत परखी हुई विधियाँ संकलित हैं। हमारी विधियों में आपको सीखने को मिलता है कि टमाटर-काजू की मखनी ग्रेवी को रेशमी कैसे छानें (जिसे आप मलाई कोफ्ता या कोफ्ता करी में भी उपयोग कर सकते हैं), पालक को 2 मिनट ब्लांच करके उसका चमकीला हरा रंग कैसे बचाएं और पनीर को रबड़ जैसा सख्त होने से रोकने के लिए हल्के गुनगुने नमकीन पानी का उपयोग कैसे करें। हर स्टेप में लाइव भुनाई टाइमर, ग्राम-कटोरी माप और ₹ खर्च अनुमान शामिल है।",
+      "faqsHeading": "पनीर की सब्ज़ी और ग्रेवी से जुड़े अक्सर पूछे जाने वाले सवाल",
+      "faqs": [
+        {
+          "q": "ग्रेवी में पनीर के टुकड़े एकदम मुलायम और स्पंजी कैसे रखें?",
+          "a": "पनीर को हल्का तलने के बाद 10 मिनट गुनगुने नमकीन पानी में भिगोकर रखें और हमेशा सबसे अंत में केवल 2-3 मिनट के लिए धीमी आंच की ग्रेवी में मिलाएं—पनीर कभी सख्त या च्यूई नहीं होगा।"
+        },
+        {
+          "q": "क्या शाही पनीर की मखनी ग्रेवी से कोफ्ता करी (Kofta Curry Kaise Banaye) भी बन सकती है?",
+          "a": "जी हाँ! टमाटर, काजू, मक्खन और कसूरी मेथी वाली यही मखनी ग्रेवी मलाई कोफ्ता और वेज कोफ्ता करी का भी आधार है—बस कोफ्तों को हमेशा परोसते समय गरमा-गरम ग्रेवी में डालें।"
+        },
+        {
+          "q": "लहसुनी पालक पनीर का रंग हरा और ताज़ा कैसे बना रहता है?",
+          "a": "उबलते पानी में पालक को ठीक 2 मिनट उबालकर तुरंत बर्फ के पानी में ठंडा करें और फिर पीसें। प्यूरी को कम समय पकाएं और अंत में देसी घी में भुने सुनहरे लहसुन का तड़का लगाएं।"
+        },
+        {
+          "q": "बिना ओवन घर के तवे पर तंदूरी पनीर टिक्का में धुएं का स्वाद कैसे लाएं?",
+          "a": "टंगे हुए गाढ़े दही (हंग कर्ड), भुने बेसन और सरसों के तेल में पनीर मैरिनेट करके लोहे के तवे पर सेकें, फिर कटोरी में जलते कोयले पर घी डालकर 3 मिनट ढककर धुंगार दें।"
+        }
+      ]
+    }
+  },
+  "dal-lentil": {
+    "en": {
+      "heading": "Dal & Lentil Recipes — Yellow Dal Tadka, Creamy Dal Makhani & Amritsari Chole",
+      "overview": "Slow-cooked dals, hearty rajma, and spiced chickpeas form the nourishing daily backbone of Indian home cooking. Zaayka's Dal & Lentil collection demystifies pressure-cooker hydration ratios, spice blooming (bhunai), and sizzling ghee tempers so every bowl tastes unmistakably like a classic Punjabi highway dhaba. Master Double-Tadka Yellow Dal Tadka in just 15 minutes using a silky 75:25 toor-and-moong lentil blend, Creamy Dal Makhani slow-emulsified with tomato butter and kasuri methi in 55 minutes without shortcuts, Dhaba Punjabi Rajma Chawal naturally thickened by mashing whole beans instead of flour, and dark Pindi Amritsari Chole Bhature brewed with tea-leaf tannins and anardana. Built-in pressure whistle guides, dual gram/katori measurements, and INR cost estimates make weeknight dal prep effortless.",
+      "faqsHeading": "Dal, Rajma & Chole Cooking FAQs",
+      "faqs": [
+        {
+          "q": "Why do highway dhabas mix toor and moong dal in Yellow Dal Tadka?",
+          "a": "Combining 75% toor (arhar) dal with 25% yellow moong dal gives authentic body and creamy thickness naturally, preventing watery separation when topped with hot garlic-cumin ghee tadka."
+        },
+        {
+          "q": "How do I get authentic dark color in Amritsari Pindi Chole without artificial dye?",
+          "a": "Boil overnight-soaked chickpeas in the pressure cooker alongside a tied muslin potli of black tea leaves (or dried amla), black cardamom, and bay leaf—tea tannins deepen the color cleanly and balance amchur tang."
+        },
+        {
+          "q": "How can Creamy Dal Makhani taste restaurant-rich in a pressure cooker?",
+          "a": "Scrub whole black urad dal firmly between palms until rinse water turns clear, pressure cook until buttery soft, then simmer gently with tomato puree, butter, toasted kasuri methi, and warm cream for 15 minutes."
+        },
+        {
+          "q": "How do you thicken Punjabi Rajma gravy naturally without cornflour?",
+          "a": "After slow-browning grated onions in mustard oil and cooking soaked rajma to melt-in-mouth softness, crush roughly 15% of cooked kidney beans against the pot side with the back of your ladle."
+        }
+      ]
+    },
+    "hi": {
+      "heading": "दाल एवं तड़का रेसिपीज़ — पीली दाल तड़का, दाल मखनी, राजमा व अमृतसरी छोले",
+      "overview": "भारतीय घर की थाली की असली पहचान गरमा-गरम तड़का दाल, रसीले राजमा और मसालेदार पिंडी छोलों से होती है। ज़ायका के इस दाल एवं तड़का संग्रह में कुकर में 15 मिनट में बनने वाली डबल तड़के वाली ढाबा स्टाइल पीली दाल तड़का, मखमली क्रीमी दाल मखनी, पंजाबी राजमा चावल और अमृतसरी पिंडी छोले भटूरे की प्रामाणिक विधियाँ दी गई हैं। हर विधि में दाल को भिगोने के सही समय, कुकर की सीटी की गिनती, धीमी आंच पर मसालों की भुनाई और बिना किसी कॉर्नफ्लोर के ग्रेवी गाढ़ी करने के घरेलू नुस्खे शामिल हैं। चाहे रोज़ के खाने के लिए हल्की अरहर-मूंग दाल बनानी हो या रविवार की दावत के लिए दाल मखनी व छोले—लाइव टाइमर और ₹ लागत कैलकुलेटर हर चरण को आसान बनाते हैं।",
+      "faqsHeading": "दाल, राजमा और छोले बनाने से जुड़े अक्सर पूछे जाने वाले सवाल",
+      "faqs": [
+        {
+          "q": "ढाबा स्टाइल पीली दाल तड़का बनाने का असली सीक्रेट क्या है?",
+          "a": "75% अरहर (तूर) दाल में 25% धुली मूंग दाल मिलाकर उबालें—इससे दाल पानी नहीं छोड़ती। फिर पहले प्याज-टमाटर में भुनाई करें और परोसते समय ऊपर से देसी घी में लंबे कटे लहसुन, साबुत लाल मिर्च और हींग का दूसरा तड़का लगाएं।"
+        },
+        {
+          "q": "अमृतसरी पिंडी छोलों में गहरा काला-भूरा रंग बिना किसी केमिकल के कैसे लाएं?",
+          "a": "रात भर भीगे काबुली चनों को उबालते समय कुकर में 2 चम्मच चाय की पत्ती की साफ सूती पोटली (या सूखा आंवला) और बड़ी इलायची डाल दें—इससे असली अमृतसरी रंग और गहरा स्वाद आता है।"
+        },
+        {
+          "q": "कुकर में रेस्टोरेंट जैसी क्रीमी दाल मखनी जल्दी और स्वादिष्ट कैसे बनाएं?",
+          "a": "काली साबुत उड़द को हथेलियों से रगड़कर अच्छी तरह धोएं ताकि कालापन निकल जाए। उबालने के बाद टमाटर प्यूरी, ढेर सारे मक्खन, कसूरी मेथी और ताजी क्रीम के साथ 15 मिनट धीमी आंच पर पकाएं।"
+        },
+        {
+          "q": "पंजाबी राजमा की तरी बिना कॉर्नफ्लोर मिलाए गाढ़ी कैसे होती है?",
+          "a": "कद्दूकस की हुई प्याज को सरसों के तेल में गहरा लाल भूनें और राजमा गलने के बाद कलछी के पीछे से लगभग 15-20% राजमा के दाने कड़ाही के किनारे मसल दें—तरी अपने आप गाढ़ी व रेशमी हो जाएगी।"
+        }
+      ]
+    }
+  },
+  "street-food-chaat": {
+    "en": {
+      "heading": "Street Food & Chaat — Halwai Samosa, Khasta Kachori, Aloo Tikki & Breakfast",
+      "overview": "From Chandni Chowk aloo tikki stalls and halwai samosa counters to Indore's morning poha carts and quick tawa uttapam griddles, Indian street food captures crisp textures, sweet-tart chutneys, and warming spices in every bite. Zaayka's Street Food & Chaat collection brings clean, blister-free halwai craftsmanship into your home kitchen: flaky Punjabi Samosas and 7-day-crisp Khasta Moong Dal Kachoris cooked gently on low oil heat, crisp ghee-seared Delhi Aloo Tikki Chaat crowned with homemade sweet tamarind-jaggery imli chutney and cool dahi, 100% maida-free Whole Wheat Atta Veg Momos steamed inside an ordinary kadhai, 15-minute Instant Suji Rava Uttapam without any curd, and soft Indori Kanda Poha.",
+      "faqsHeading": "Street Food, Halwai Snacks & Chutney FAQs",
+      "faqs": [
+        {
+          "q": "How do I make quick sweet imli ki chutney at home to pair with Samosa and Chaat?",
+          "a": "Soak 50g seedless tamarind in hot water for 15 minutes, strain the smooth pulp, and simmer with 60g grated jaggery, 1/2 tsp roasted cumin, dry ginger powder (saunth), black salt, and Kashmiri red chili for 8–10 minutes until glossy."
+        },
+        {
+          "q": "Why do homemade Samosas get bubbles on the crust and how do halwais prevent blisters?",
+          "a": "Bubbles appear when samosas hit hot oil. Rub 20% melted ghee into stiff maida dough (moyan), rest 30 minutes, and slide filled samosas into barely warm oil on the lowest flame for 12–15 minutes before raising heat slightly."
+        },
+        {
+          "q": "How do I get spongy Instant Suji Rava Uttapam without curd or overnight fermentation?",
+          "a": "Whisk fine sooji with lukewarm water and 1 tbsp fresh lemon juice, rest 10 minutes to hydrate, then fold in a tiny pinch of baking soda just before pouring—lemon acid and soda create instant fluffy aeration on a medium-hot tawa."
+        },
+        {
+          "q": "What is the secret to making Indori Kanda Poha pillowy soft instead of mushy or dry?",
+          "a": "Use thick-flake (jada) poha, rinse gently in a colander without soaking in standing water, pre-season flakes with salt, turmeric, and a pinch of sugar, and finish with a covered 2-minute steam after tossing."
+        }
+      ]
+    },
+    "hi": {
+      "heading": "स्ट्रीट फूड एवं चाट रेसिपीज़ — हलवाई समोसा, खस्ता कचौरी, आलू टिक्की व नाश्ता",
+      "overview": "पुरानी दिल्ली की करारी आलू टिक्की चाट हो या सुबह हलवाई की दुकान से उठती खस्ता मूंग दाल कचौरी और समोसे की सोंधी खुशबू—भारतीय स्ट्रीट फूड का स्वाद घर पर भी उतनी ही सफाई और परफेक्शन के साथ बनाया जा सकता है। ज़ायका की इस श्रेणी में बिना बुलबुले वाला हलवाई स्टाइल समोसा, बिना फटे हफ्तों तक कुरकुरी रहने वाली खस्ता कचौरी, खट्टी-मीठी इमली की सोंठ चटनी के साथ दिल्ली आलू टिक्की चाट, बिना मैदे के कढ़ाई में बने आटा वेज मोमोज़, बिना दही 15 मिनट में बनने वाला सूजी रवा उत्तपम और रुई जैसा सॉफ्ट इंदौरी कांदा पोहा शामिल हैं। सटीक मोयन अनुपात, तेल के तापमान की पहचान और लाइव टाइमर आपकी हर स्नैक रेसिपी को सफल बनाते हैं।",
+      "faqsHeading": "समोसा, कचौरी, चाट और इमली चटनी से जुड़े सवाल",
+      "faqs": [
+        {
+          "q": "समोसा और चाट के लिए घर पर खट्टी-मीठी इमली की चटनी (Imli ki Chutney Kaise Banaye) कैसे बनाएं?",
+          "a": "50 ग्राम बिना बीज की इमली को 15 मिनट गर्म पानी में भिगोकर गूदा छान लें। कड़ाही में 60 ग्राम गुड़, आधा चम्मच भुना जीरा, सोंठ पाउडर, काला नमक और कश्मीरी मिर्च मिलाकर 8-10 मिनट धीमी आंच पर पकाएं जब तक चटनी चमकदार व गाढ़ी न हो जाए।"
+        },
+        {
+          "q": "हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि में कचौरी नरम या फटने से कैसे रोकें?",
+          "a": "दाल के मसाले को भूनकर पूरी तरह सूखा करें, आटे में 20% देसी घी का मोयन दें और कचौरियों को हमेशा बहुत हल्के गुनगुने तेल में बिल्कुल धीमी आंच पर 15-20 मिनट तक तैरने व सुनहरा होने दें।"
+        },
+        {
+          "q": "बिना दही के झटपट सूजी रवा उत्तपम जालीदार और नरम कैसे बनता है?",
+          "a": "बारीक सूजी में गुनगुना पानी और 1 बड़ा चम्मच नींबू का रस घोलकर 10 मिनट रखें। तवे पर डालने से ठीक पहले चुटकी भर बेकिंग सोडा मिलाएं—नींबू और सोडा तुरंत जाली बना देते हैं।"
+        },
+        {
+          "q": "समोसे की पपड़ी पर तलते समय बुलबुले क्यों आते हैं और उन्हें कैसे रोकें?",
+          "a": "तेज़ गर्म तेल में डालने से समोसे पर फफोले पड़ जाते हैं। सख्त आटा गूंधकर 30 मिनट ढकें और समोसों को हमेशा गुनगुने तेल में धीमी आंच पर धीरे-धीरे सेकें।"
+        }
+      ]
+    }
+  },
+  "vrat-fasting": {
+    "en": {
+      "heading": "Vrat & Fasting Recipes — Non-Sticky Sabudana Khichdi, Bhandara Aloo & Satvik Dishes",
+      "overview": "Observed across Navratri, Ekadashi, Maha Shivratri, and temple feasts, Indian fasting and satvik cooking proves that meals cooked without onion, garlic, or refined additives can still taste deeply comforting and festive. Zaayka's Vrat & Fasting collection gives exact, failure-proof ratios for every household kitchen: Non-Sticky Sabudana Khichdi soaked in a 1:1 water ratio and dusted with coarse roasted peanuts so tapioca pearls glisten like separate glass beads without clumping, No-Onion No-Garlic Bhandare Wali Aloo Tamatar Sabzi tempered in pure cow ghee with crushed coriander seeds, hing, and hand-crushed potatoes, cooling South Indian Curd Rice, and pure-ghee traditional sweets including Kaju Katli and Besan Ladoo.",
+      "faqsHeading": "Navratri Vrat & Satvik Cooking FAQs",
+      "faqs": [
+        {
+          "q": "Why does Sabudana Khichdi turn sticky and gummy, and how do I keep every pearl separate?",
+          "a": "Wash sabudana 3 times until rinse water runs clear to strip excess surface starch, soak strictly with water just barely covering the pearls (1:1 ratio) for 4–5 hours, coat drained pearls with coarse roasted peanut powder, and never cover longer than 1 to 1.5 minutes on low heat."
+        },
+        {
+          "q": "How do temple kitchens make Bhandare Wali Aloo Tamatar Sabzi flavorful without onion or garlic?",
+          "a": "Crushing a third of boiled potatoes thickens the spiced tomato broth naturally, while coarsely pounded whole coriander seeds, cumin, hing (asafoetida), green chili, ginger, amchur, and kasuri methi bloomed in cow ghee create signature bhandara aroma."
+        },
+        {
+          "q": "Should mustard seeds be added to Navratri Vrat Sabudana Khichdi?",
+          "a": "No—authentic Navratri vrat recipes omit mustard seeds (rai) and turmeric, tempering strictly with whole cumin seeds (jeera), green chilies, curry leaves, boiled potatoes, pure cow ghee, and sendha namak (rock salt)."
+        },
+        {
+          "q": "Can Kaju Katli and Sabudana Khichdi be stored safely for fasting travel?",
+          "a": "Prepared cleanly in pure ghee, Kaju Katli stays fresh in an airtight box at room temperature for up to 10 days, while Sabudana Khichdi is best enjoyed warm within 4 hours or gently steamed with a few drops of water."
+        }
+      ]
+    },
+    "hi": {
+      "heading": "व्रत एवं फलाहारी रेसिपीज़ — खिली-खिली साबूदाना खिचड़ी, भंडारे की सब्जी व सात्विक मिठाई",
+      "overview": "नवरात्रि, एकादशी, महाशिवरात्रि और पावन भंडारों में सात्विक व फलाहारी भोजन की शुद्धता और स्वाद का विशेष महत्व होता है। ज़ायका के इस व्रत एवं सात्विक संग्रह में बिना प्याज-लहसुन और बिना किसी मिलावट के बनने वाले पारंपरिक व्यंजनों के एकदम सटीक माप संकलित हैं। मोतियों जैसी अलग-अलग खिली-खिली साबूदाना खिचड़ी (1:1 पानी के भिगोने और दरदरी मूंगफली की कोटिंग के साथ), बिना प्याज-लहसुन कुकर में बनने वाली हलवाई स्टाइल भंडारे वाली आलू टमाटर की सब्जी, ठंडा दही चावल और शुद्ध देसी घी से बनी काजू कतली व दानेदार बेसन के लड्डू—हर विधि में स्पष्ट व्रत नियम, सेंधा नमक का उपयोग और लाइव कुकिंग टाइमर शामिल हैं।",
+      "faqsHeading": "नवरात्रि व्रत और सात्विक भोजन से जुड़े अक्सर पूछे जाने वाले सवाल",
+      "faqs": [
+        {
+          "q": "साबूदाना खिचड़ी चिपचिपी क्यों हो जाती है और इसे मोतियों जैसा खिला-खिला कैसे बनाएं?",
+          "a": "साबूदाने को 3 बार साफ पानी से धोकर अतिरिक्त स्टार्च निकाल दें और केवल बराबर स्तर (1:1) के पानी में 4-5 घंटे भिगोएं। छानने के बाद सूखी दरदरी भुनी मूंगफली मिलाकर जीरे व देसी घी में पकाएं और ढक्कन 1 से 1.5 मिनट से ज्यादा न लगाएं।"
+        },
+        {
+          "q": "बिना प्याज-लहसुन के भंडारे वाली आलू टमाटर की सब्जी (Aloo Tamatar Ki Sabzi Bhandare Wali) गाढ़ी और चटपटी कैसे बनती है?",
+          "a": "एक-तिहाई उबले आलू हाथ से मसलकर तरी में मिलाने से ग्रेवी गाढ़ी होती है, और देसी घी में कुटा साबुत धनिया, जीरा, हींग, अदरक, हरी मिर्च व अमचूर का तड़का असली मंदिर जैसा स्वाद लाता है।"
+        },
+        {
+          "q": "क्या नवरात्रि व्रत की साबूदाना खिचड़ी में राई या हल्दी डाली जाती है?",
+          "a": "नहीं, पारंपरिक व्रत की साबूदाना खिचड़ी में राई और हल्दी नहीं डाली जाती—इसमें केवल साबुत जीरा, हरी मिर्च, कढ़ी पत्ता, देसी घी और सेंधा नमक का प्रयोग किया जाता है।"
+        },
+        {
+          "q": "व्रत व त्योहार के लिए बनी काजू कतली कितने दिन तक ताज़ा रहती है?",
+          "a": "शुद्ध काजू और एक-तार की चाशनी से बनी काजू कतली एयरटाइट डिब्बे में सामान्य तापमान पर 10 दिनों तक सुरक्षित और नरम बनी रहती है।"
+        }
+      ]
+    }
   }
 };
 

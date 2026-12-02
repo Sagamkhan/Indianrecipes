@@ -104,12 +104,12 @@ export default function CategoryDetailPage({
   const canonicalPath = catMeta.canonical;
 
   const NORM_CAT_MAP = {
-    'paneer': 'paneer-curries',
+    'paneer': 'paneer',
     'paneer-curries': 'paneer-curries',
     'paneer-curry': 'paneer-curries',
-    'vrat-fasting': 'mithai-sweets',
-    'dal-lentil': 'dal-sabzi',
-    'street-food-chaat': 'street-food-snacks',
+    'vrat-fasting': 'vrat-fasting',
+    'dal-lentil': 'dal-lentil',
+    'street-food-chaat': 'street-food-chaat',
     'biryani-rice-dishes': 'biryani-rice-dishes',
     'biryani-rice': 'biryani-rice-dishes',
     'mithai-sweets': 'mithai-sweets',

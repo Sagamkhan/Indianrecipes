@@ -451,6 +451,37 @@ function buildHomepageRootHtml(lang = 'en') {
   <!-- Categorized Recipe Catalog with Real Internal Links -->
   ${categoriesHtml}
 
+  <!-- Popular & Trending Searches + Bilingual Recipe Discovery -->
+  <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 sm:p-8 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] pb-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#1F2937] dark:text-white">
+          ${isHi ? 'लोकप्रिय रसोई खोज — भारत में आज सबसे ज्यादा क्या बन रहा है' : 'Popular &amp; Trending Indian Recipe Searches'}
+        </h2>
+        <p class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
+          ${isHi ? 'ढाबा स्टाइल ग्रेवी, हलवाई स्नैक्स, झटपट नाश्ता व हिंदी विधि संग्रह' : 'Dhaba-style gravies, halwai snacks, quick 15-minute breakfasts, and Hindi recipe guides'}
+        </p>
+      </div>
+      <a href="${isHi ? '/' : '/hi'}" class="text-xs font-bold text-[#C2410C] hover:underline shrink-0">
+        ${isHi ? 'Switch to English Recipes →' : 'ज़ायका हिंदी में पढ़ें (Zaayka in Hindi) →'}
+      </a>
+    </div>
+    <div class="flex flex-wrap gap-2 text-xs">
+      <a href="${isHi ? '/hi' : ''}/recipe/chole-bhature" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'अमृतसरी छोले भटूरे कैसे बनाएं' : 'Amritsari Chole Bhature Recipe'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/hyderabadi-dum-biryani" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'हैदराबादी दम बिरयानी रेसिपी' : 'Hyderabadi Dum Biryani'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/paneer-butter-masala" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'शाही पनीर ग्रेवी रेसिपी' : 'Shahi Paneer Gravy Recipe'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/dhaba-style-yellow-dal-tadka-15-mins" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'पीली दाल तड़का (15 मिनट)' : 'Yellow Dal Tadka (15 Min)'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/bhindi-do-pyaza" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'ढाबा स्टाइल भिंडी दो प्याज़ा' : 'Bhindi Do Pyaza Dhaba Style'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/aloo-gobhi-matar" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'आलू गोभी मटर ढाबा स्टाइल' : 'Aloo Gobi Matar Dhaba Style'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/mix-veg-sabzi" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'रेस्टोरेंट स्टाइल मिक्स वेज सब्ज़ी' : 'Mix Veg Sabzi Recipe'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/palak-paneer" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'लहसुनी पालक पनीर रेसिपी' : 'Lehsuni Palak Paneer Recipe'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/crispy-samosa" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'हलवाई स्टाइल समोसा व इमली चटनी' : 'Halwai Style Samosa Recipe'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/halwai-style-crispy-khasta-moong-dal-kachori" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'हलवाई जैसी खस्ता कचौरी बनाने की विधि' : 'Halwai Khasta Moong Dal Kachori'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/instant-suji-rava-uttapam-without-curd" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'बिना दही सूजी रवा उत्तपम रेसिपी' : 'Instant Suji Rava Uttapam Without Curd'}</a>
+      <a href="${isHi ? '/hi' : ''}/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker" class="px-3 py-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8] font-bold text-neutral-800 hover:text-[#C2410C]">${isHi ? 'भंडारे वाली आलू टमाटर की सब्जी' : 'Bhandare Wali Aloo Tamatar Sabzi'}</a>
+    </div>
+  </section>
+
   <!-- FAQ Section for Rich Search Snippets -->
   <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 sm:p-8 space-y-6">
     <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white border-b border-[#F3E5D8] pb-3">
@@ -2329,23 +2360,8 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   </section>
 
   ${(() => {
-    const NORM_CAT_MAP = {
-      'paneer': 'paneer-curries',
-      'paneer-curries': 'paneer-curries',
-      'vrat-fasting': 'mithai-sweets',
-      'dal-lentil': 'dal-sabzi',
-      'street-food-chaat': 'street-food-snacks',
-      'biryani-rice-dishes': 'biryani-rice-dishes',
-      'mithai-sweets': 'mithai-sweets',
-      'dal-sabzi': 'dal-sabzi',
-      'street-food-snacks': 'street-food-snacks',
-      'south-indian': 'south-indian',
-      'north-indian': 'north-indian',
-      'mughlai': 'mughlai'
-    };
     const rawKey = catSlug.replace('/category/', '').replace(/-recipes$/, '').trim();
-    const cleanKey = NORM_CAT_MAP[rawKey] || rawKey;
-    const rawSeo = CATEGORY_DETAIL_SEO[cleanKey];
+    const rawSeo = CATEGORY_DETAIL_SEO[rawKey];
     const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
     return seoData ? buildListingSeoHtml(seoData, isHi) : '';
   })()}
@@ -2353,19 +2369,11 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
 ${buildFooterHtml(isHi)}`;
 }
 
-const NORM_CAT_SEO_MAP = {
-  'paneer': 'paneer-curries',
-  'vrat-fasting': 'mithai-sweets',
-  'dal-lentil': 'dal-sabzi',
-  'street-food-chaat': 'street-food-snacks'
-};
-
 let catCount = 0;
 for (const cat of categoryList) {
   const catMatching = INITIAL_RECIPES.filter(r => cat.filter(r));
   const catRecipes = catMatching.length > 0 ? catMatching : INITIAL_RECIPES.slice(0, 4);
-  const rawCatKey = cat.slug.replace(/-recipes$/, '');
-  const cleanCatKey = NORM_CAT_SEO_MAP[rawCatKey] || rawCatKey;
+  const cleanCatKey = cat.slug.replace(/-recipes$/, '');
   const catSeoEn = CATEGORY_DETAIL_SEO[cleanCatKey]?.en;
   const catSeoHi = CATEGORY_DETAIL_SEO[cleanCatKey]?.hi;
 

@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
+import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { RECIPES_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
 
@@ -150,6 +151,9 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
           );
         })}
       </div>
+
+      {/* Popular & Trending Recipe Discovery */}
+      <TrendingDiscoverySection onNavigate={onNavigate} />
 
       {/* Deep Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
       <ListingSeoSection seoData={seoData} isHi={isHi} />

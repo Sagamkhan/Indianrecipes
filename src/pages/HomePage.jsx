@@ -10,6 +10,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVegetables';
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
+import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
 import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJsonLd } from '../utils/schemaGenerator';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
@@ -1855,11 +1856,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {featuredCards.map((card) => {
             const isSaved = isRecipeSaved(card.id);
             const isPopped = poppedHeartId === card.id;
+            const cardHref = currentLang === 'hi' ? `/hi/recipe/${card.slug || card.id}` : `/recipe/${card.slug || card.id}`;
 
             return (
-              <div
+              <a
                 key={card.id}
-                onClick={() => onSelectRecipe(card)}
+                href={cardHref}
+                onClick={(e) => {
+                  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                  e.preventDefault();
+                  onSelectRecipe(card);
+                }}
                 className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
@@ -1873,7 +1880,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   
                   <button
                     type="button"
-                    onClick={(e) => handleHeartClick(e, card.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleHeartClick(e, card.id);
+                    }}
                     className={`absolute top-3 left-3 z-10 p-2 rounded-full backdrop-blur-md transition-all duration-200 cursor-pointer ${
                       isSaved
                         ? 'bg-[#C2410C] text-white shadow-md'
@@ -1921,12 +1931,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 </div>
 
                 <div className="h-0.5 w-0 group-hover:w-full bg-[#C2410C] transition-all duration-300" />
-              </div>
+              </a>
             );
           })}
         </div>
 
       </section>
+
+      {/* =========================================================================
+          SECTION 4.5: POPULAR & TRENDING SEARCHES / QUICK DISCOVERY
+      ========================================================================= */}
+      <TrendingDiscoverySection onNavigate={onNavigate} className="animate-fade-up below-fold-section" />
 
       {/* =========================================================================
           SECTION 5: "TRUSTED BY INDIAN FAMILIES" (Trust & Credibility Block)
