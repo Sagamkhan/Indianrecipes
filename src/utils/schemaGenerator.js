@@ -140,6 +140,31 @@ export function generateRecipeJsonLd(recipe, options = {}) {
   const recipeTitle = isHi ? (recipe.title_hi || recipe.title) : (recipe.title_en || recipe.title);
   const recipeDesc = isHi ? (recipe.description_hi || recipe.description) : (recipe.description_en || recipe.description);
 
+  const tags = Array.isArray(recipe.dietary_tags) ? recipe.dietary_tags.map(t => String(t).toLowerCase()) : [];
+  const suitableForDiet = [];
+  if (recipe.dietary_type === 'veg' || tags.includes('vegetarian')) {
+    suitableForDiet.push('https://schema.org/VegetarianDiet');
+  }
+  if (tags.includes('vegan')) {
+    suitableForDiet.push('https://schema.org/VeganDiet');
+  }
+  if (tags.includes('gluten-free')) {
+    suitableForDiet.push('https://schema.org/GlutenFreeDiet');
+  }
+
+  const keywordParts = [
+    recipeTitle,
+    recipe.title_en && recipe.title_en !== recipeTitle ? recipe.title_en : '',
+    recipe.cuisine_region || '',
+    recipe.category_label || '',
+    ...(recipe.dietary_tags || []).slice(0, 3),
+    isHi ? 'ज़ायका हिंदी रेसिपी' : 'Zaayka Indian Cuisine',
+    isHi ? 'भारतीय कुकिंग रेसिपी' : 'authentic Indian recipe'
+  ].filter(Boolean);
+
+  const reviewCountVal = recipe.reviews_count || recipe.rating_count || recipe.reviews;
+  const hasRealRating = Boolean(recipe.rating && reviewCountVal && Number(reviewCountVal) > 0);
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
@@ -178,17 +203,20 @@ export function generateRecipeJsonLd(recipe, options = {}) {
     recipeYield: `${servings} servings`,
     recipeCategory: category,
     recipeCuisine: 'Indian',
-    keywords: `${recipeTitle}, Indian recipes, traditional cooking, authentic Indian food, step-by-step recipe`,
+    keywords: Array.from(new Set(keywordParts)).join(', '),
+    ...(suitableForDiet.length > 0 ? { suitableForDiet } : {}),
     recipeIngredient,
     recipeInstructions,
     nutrition,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: String(recipe.rating || 4.9),
-      reviewCount: String(recipe.reviews_count || recipe.rating_count || recipe.reviews || 320),
-      bestRating: '5',
-      worstRating: '1'
-    },
+    ...(hasRealRating ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: String(recipe.rating),
+        reviewCount: String(reviewCountVal),
+        bestRating: '5',
+        worstRating: '1'
+      }
+    } : {}),
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['#quick-dish-facts', '.quick-dish-summary']

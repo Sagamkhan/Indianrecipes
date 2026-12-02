@@ -9,7 +9,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useLanguage, useTranslatedRecipe, useTranslatedFaqs } from '../context/LanguageContext';
 import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCalculator';
 import { getRecipeFaqs } from '../utils/recipeSeoData';
-import { getLocalizedRecipe } from '../data/recipeI18n';
+import { getLocalizedRecipe, getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import { getRecipeSensoryGuide, getStepSensoryCue, formatDualMeasurement } from '../data/recipeSensoryData';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
@@ -1607,21 +1607,27 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               <Sparkles className="w-5 h-5 text-[#F97316]" />
               <span>{t('relatedRecipesTitle', "Related Recipes You'll Love")}</span>
             </h2>
-            <button 
-              onClick={() => {
-                if (onNavigate) onNavigate('/recipes');
-                else window.location.hash = '/recipes';
+            <a
+              href={currentLang === 'hi' ? '/hi/recipes' : '/recipes'}
+              onClick={(e) => {
+                if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                e.preventDefault();
+                const target = currentLang === 'hi' ? '/hi/recipes' : '/recipes';
+                if (onNavigate) onNavigate(target);
+                else window.location.hash = target;
               }}
               className="text-xs font-bold text-[#F97316] hover:underline"
             >
               {t('viewAllRecipes', 'View All Recipes →')}
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
             {relatedRecipes.map((rel) => {
               const relPath = `/recipe/${rel.slug || rel.id}`;
               const hrefPath = currentLang === 'hi' ? `/hi${relPath}` : relPath;
+              const relTitle = getCleanRecipeTitle(rel, currentLang === 'hi' ? 'hi' : 'en') || rel.title;
+              const relDesc = getCleanRecipeDescription(rel, currentLang === 'hi' ? 'hi' : 'en') || rel.description;
               return (
                 <a 
                   key={rel.id}
@@ -1637,7 +1643,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 >
                   <OptimizedImage
                     src={rel.image_url}
-                    alt={`${rel.title} — Authentic Indian Recipe | Zaayka`}
+                    alt={`${relTitle} — ${currentLang === 'hi' ? 'ज़ायका प्रामाणिक भारतीय रेसिपी' : 'Authentic Indian Recipe | Zaayka'}`}
                     aspectRatio="aspect-[16/10]"
                     className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
                   />
@@ -1646,10 +1652,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                       {rel.cuisine_region}
                     </span>
                     <h3 className="text-xs font-bold text-[#1F2937] dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#F97316] transition">
-                      {rel.title}
+                      {relTitle}
                     </h3>
                     <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
-                      {rel.description}
+                      {relDesc}
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
@@ -1659,6 +1665,51 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 </a>
               );
             })}
+          </div>
+
+          {/* Cluster Hub Internal Linking Strip (Biryani, Paneer, Dal & Sabzi, Snacks, Hindi Edition) */}
+          <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-bold text-neutral-600 dark:text-neutral-300 mr-1">
+              {currentLang === 'hi' ? 'अन्य श्रेणियाँ:' : 'Explore Collections:'}
+            </span>
+            {[
+              { path: '/category/biryani-rice-dishes-recipes', en: 'Biryani & Pulao', hi: 'बिरयानी व पुलाव' },
+              { path: '/category/paneer-recipes', en: 'Paneer Recipes', hi: 'पनीर रेसिपीज़' },
+              { path: '/category/dal-sabzi-recipes', en: 'Dal & Sabzi', hi: 'दाल व सब्जी' },
+              { path: '/category/dal-lentil-recipes', en: 'Dal Tadka & Chole', hi: 'दाल तड़का व छोले' },
+              { path: '/category/street-food-chaat', en: 'Samosa, Kachori & Chaat', hi: 'समोसा, कचौरी व चाट' },
+              { path: '/category/vrat-fasting-recipes', en: 'Vrat & Fasting', hi: 'व्रत व फलाहारी' }
+            ].map((item) => {
+              const target = currentLang === 'hi' ? `/hi${item.path}` : item.path;
+              return (
+                <a
+                  key={item.path}
+                  href={target}
+                  onClick={(e) => {
+                    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                    e.preventDefault();
+                    if (onNavigate) onNavigate(target);
+                    else window.location.hash = target;
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-[#FFF8F3] dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition"
+                >
+                  {currentLang === 'hi' ? item.hi : item.en}
+                </a>
+              );
+            })}
+            <a
+              href={currentLang === 'hi' ? `/recipe/${recipe.slug || recipe.id}` : `/hi/recipe/${recipe.slug || recipe.id}`}
+              onClick={(e) => {
+                if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+                e.preventDefault();
+                const alt = currentLang === 'hi' ? `/recipe/${recipe.slug || recipe.id}` : `/hi/recipe/${recipe.slug || recipe.id}`;
+                if (onNavigate) onNavigate(alt);
+                else window.location.hash = alt;
+              }}
+              className="px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-orange-950/40 text-[11px] font-bold text-[#C2410C] dark:text-orange-400 hover:underline"
+            >
+              {currentLang === 'hi' ? 'Read in English' : 'हिंदी में पढ़ें (Zaayka Hindi)'}
+            </a>
           </div>
         </section>
       )}

@@ -23,8 +23,9 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: 'Biryani & Rice Dishes', path: '/category/biryani-rice-dishes-recipes' },
       { label: 'Paneer Recipes', path: '/category/paneer-recipes' },
-      { label: 'Vrat & Fasting Recipes', path: '/category/vrat-fasting-recipes' },
+      { label: 'Dal & Sabzi Recipes', path: '/category/dal-sabzi-recipes' },
       { label: 'Dal & Lentil Recipes', path: '/category/dal-lentil-recipes' },
+      { label: 'Vrat & Fasting Recipes', path: '/category/vrat-fasting-recipes' },
       { label: 'Street Food & Chaat', path: '/category/street-food-chaat' },
       { label: 'Mithai & Festive Sweets', path: '/category/mithai-sweets-recipes' },
       { label: 'South Indian Classics', path: '/category/south-indian-recipes' },
@@ -52,28 +53,27 @@ export const FOOTER_SECTIONS = [
 ];
 
 export const POPULAR_KEYWORDS = [
-  { label: 'Hyderabadi Biryani Recipe', path: '/recipe/hyderabadi-dum-biryani' },
-  { label: 'Butter Chicken Murgh Makhani', path: '/recipe/butter-chicken' },
-  { label: 'Paneer Butter Masala Restaurant Style', path: '/recipe/paneer-butter-masala' },
-  { label: 'Crispy Punjabi Samosa at Home', path: '/recipe/crispy-samosa' },
-  { label: 'Fragrant Veg Pulao in Cooker', path: '/recipe/veg-pulao' },
-  { label: 'Silver Leaf Kaju Katli Halwai Style', path: '/recipe/kaju-katli' },
-  { label: 'Danedar Besan Ladoo Ghee Roasted', path: '/recipe/besan-ladoo' },
-  { label: 'Mawa Gujiya Diwali & Holi Special', path: '/recipe/mawa-gujiya' },
-  { label: 'Amritsari Chole Bhature Dhaba Style', path: '/recipe/chole-bhature' },
-  { label: 'Dhabewali Aloo Gobhi Matar Sabzi', path: '/recipe/aloo-gobhi-matar' },
+  { label: 'Hyderabadi Dum Biryani Recipe', path: '/recipe/hyderabadi-dum-biryani' },
+  { label: 'Amritsari Chole Bhature Recipe', path: '/recipe/chole-bhature' },
+  { label: 'Shahi Paneer Butter Masala Gravy', path: '/recipe/paneer-butter-masala' },
   { label: 'Lehsuni Palak Paneer Recipe', path: '/recipe/palak-paneer' },
-  { label: 'Chatpati Bhindi Do Pyaza', path: '/recipe/bhindi-do-pyaza' },
-  { label: 'Smoky Dhaba Baingan Bharta', path: '/recipe/baingan-bharta' },
-  { label: 'Shahi Matar Paneer Recipe', path: '/recipe/matar-paneer' },
-  { label: 'Restaurant Style Royal Mix Veg', path: '/recipe/mix-veg-sabzi' },
-  { label: 'South Indian Curd Rice (Thayir Sadam)', path: '/recipe/curd-rice' },
+  { label: 'Yellow Dal Tadka in Cooker (15 Min)', path: '/recipe/dhaba-style-yellow-dal-tadka-15-mins' },
+  { label: 'Bhindi Do Pyaza Dhaba Style', path: '/recipe/bhindi-do-pyaza' },
+  { label: 'Aloo Gobi Matar Dhaba Style', path: '/recipe/aloo-gobhi-matar' },
+  { label: 'Mix Veg Sabzi Restaurant Style', path: '/recipe/mix-veg-sabzi' },
+  { label: 'Instant Suji Rava Uttapam Without Curd', path: '/recipe/instant-suji-rava-uttapam-without-curd' },
+  { label: 'Halwai Style Samosa Recipe', path: '/recipe/crispy-samosa' },
+  { label: 'Halwai Style Khasta Moong Dal Kachori', path: '/recipe/halwai-style-crispy-khasta-moong-dal-kachori' },
+  { label: 'Bhandare Wali Aloo Tamatar Sabzi', path: '/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker' },
+  { label: 'Tandoori Paneer Tikka on Tawa', path: '/recipe/bina-oven-tandoori-paneer-tikka-on-tawa' },
+  { label: 'Butter Chicken Murgh Makhani', path: '/recipe/butter-chicken' },
+  { label: 'Creamy Dal Makhani in Cooker', path: '/recipe/restaurant-style-dal-makhani-cooker' },
+  { label: 'Dhaba Punjabi Rajma Chawal', path: '/recipe/dhaba-style-rajma-chawal-cooker' },
+  { label: 'Non-Sticky Sabudana Khichdi Vrat', path: '/recipe/sabudana-khichdi-navratri-vrat' },
+  { label: 'Silver Leaf Kaju Katli', path: '/recipe/kaju-katli' },
+  { label: 'Danedar Besan Ladoo', path: '/recipe/besan-ladoo' },
   { label: 'Smart Fridge Ingredient Finder', path: '/pantry/recipes-by-ingredients' },
-  { label: 'Indian Festival Calendar 2026', path: '/festivals' },
-  { label: 'Dinner me kya banaye veg', path: '/recipes' },
-  { label: 'Bina pyaz lahsun ki sabzi', path: '/recipes' },
-  { label: 'Healthy Indian Recipes', path: '/recipes' },
-  { label: 'Quick 20-Minute Indian Dinners', path: '/recipes' }
+  { label: 'Zaayka in Hindi (हिंदी रेसिपीज़)', path: '/hi' }
 ];
 
 export default function Footer({ onNavigate }) {

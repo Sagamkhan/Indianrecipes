@@ -79,10 +79,10 @@ export const SLUG_TO_HI_TITLE = {
   'paneer-butter-masala': 'शाही पनीर बटर मसाला',
   'mutton-dum-biryani': 'कोलकाता शाही मटन दम बिरयानी',
   'sheer-khurma': 'शाही केसरी शीर खुरमा',
-  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 35 Min)',
-  'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
+  'veg-pulao': 'वेजीटेबल पुलाव रेसिपी (देसी घी बासमती)',
+  'crispy-samosa': 'हलवाई स्टाइल क्रिस्पी समोसा बनाने की विधि',
   'kaju-katli': 'हलवाई स्टाइल काजू कतली',
-  'besan-ladoo': 'Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)',
+  'besan-ladoo': 'दानेदार बेसन के लड्डू बनाने की विधि',
   'mawa-gujiya': 'शाही मावा गुजिया',
   'kesari-thandai': 'केसरी बादाम ठंडाई',
   'dahi-bhalla-chaat': 'दिल्ली स्पेशल दही भल्ला चाट',
@@ -96,21 +96,21 @@ export const SLUG_TO_HI_TITLE = {
   'aloo-pyaaz-pakora': 'कुरकुरे आलू प्याज पकौड़े',
   'paneer-kathi-roll': 'चीज़ी पनीर काठी रोल',
   'mini-veg-uttapam': 'मिनी वेज उत्तपम',
-  'curd-rice': 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
-  'chole-bhature': 'अमृतसरी पिंडी छोले भटूरे',
-  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min)',
-  'matar-paneer': 'Shahi Matar Paneer Recipe (Restaurant Style)',
-  'palak-paneer': 'लहसुनी पालक पनीर',
-  'bhindi-do-pyaza': 'Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)',
-  'baingan-bharta': 'Dhaba Style Baingan Bharta (Smoky Direct Flame)',
-  'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
+  'curd-rice': 'दही चावल (थायिर सादम) रेसिपी',
+  'chole-bhature': 'अमृतसरी पिंडी छोले भटूरे रेसिपी',
+  'aloo-gobhi-matar': 'ढाबा स्टाइल आलू गोभी मटर की सूखी सब्जी',
+  'matar-paneer': 'शाही मटर पनीर ग्रेवी रेसिपी',
+  'palak-paneer': 'लहसुनी पालक पनीर रेसिपी',
+  'bhindi-do-pyaza': 'ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा',
+  'baingan-bharta': 'ढाबा स्टाइल स्मोकी बैंगन का भर्ता',
+  'mix-veg-sabzi': 'रेस्टोरेंट स्टाइल मिक्स वेज सब्जी रेसिपी',
   '10-minute-paneer-stuffed-besan-cheela': '10-मिनट पनीर स्टफ्ड बेसन चीला',
-  'bhandare-wali-aloo-tamatar-sabzi-cooker': 'भंडारे वाली आलू टमाटर सब्ज़ी',
-  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
-  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
-  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)',
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': 'भंडारे वाली आलू टमाटर की सब्जी (कुकर विधि)',
+  'instant-suji-rava-uttapam-without-curd': 'बिना दही झटपट सूजी रवा उत्तपम रेसिपी',
+  'dhaba-style-yellow-dal-tadka-15-mins': '15-मिनट ढाबा स्टाइल पीली दाल तड़का रेसिपी',
+  'street-style-masala-maggi-roasted-peanuts': 'स्ट्रीट स्टाइल मसाला मैगी (मूंगफली और सब्जियाँ)',
   'bina-oven-tandoori-paneer-tikka-on-tawa': 'तवे पर बिना ओवन तंदूरी पनीर टिक्का',
-  'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाई जैसी खस्ता मूंग दाल कचौरी',
+  'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव',
   'delhi-style-crispy-aloo-tikki-chaat': 'दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट',
   'bina-maida-atta-veg-momos-in-kadhai': 'कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़',
@@ -127,10 +127,10 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'paneer-butter-masala': 'उत्तर भारतीय शाकाहारी दावतों का सबसे लोकप्रिय व्यंजन। ताज़ा नरम पनीर के टुकड़ों को मक्खन और काजू की मखमली ग्रेवी में हल्की मिठास और सुगंधित कसूरी मेथी के साथ तैयार किया जाता है।',
   'mutton-dum-biryani': 'धीमी आंच पर पका मखमली मटन, खुशबूदार केसरिया बासमती चावल, सुनहरे भुने आलू और मीठे इत्र की शाही सुगंध से भरपूर कोलकाता बिरयानी।',
   'sheer-khurma': 'ईद का पारंपरिक शाही मीठा पकवान। गाढ़े मलाईदार दूध में देसी घी में भुनी बारीक सेंवई, भीगे छुआरे और मेवों के साथ धीमी आंच पर पकाया गया।',
-  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 35 Min)',
-  'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
+  'veg-pulao': 'शुद्ध देसी घी, खिले-खिले बासमती चावल, साबुत खड़े मसाले और ताज़ी रंग-बिरंगी सब्जियों से 35 मिनट में तैयार सुगंधित वेज पुलाव। रायता और पनीर करी के साथ बेहतरीन जोड़ी।',
+  'crispy-samosa': 'असली हलवाई स्टाइल कुरकुरा समोसा बिना किसी बुलबुले (no blisters) के। शुद्ध घी के मोयन वाली खस्ता पपड़ी में हींग-अदरक, भुने धनिया और चटपटे आलू-मटर की भरवां स्टफिंग।',
   'kaju-katli': 'शाही भारतीय त्योहारों की सबसे प्रिय मिठाई। उच्च गुणवत्ता वाले काजू के बारीक पाउडर को एक-तार की चाशनी में पकाकर, चांदी के वर्क से सजाकर तैयार की गई मुंह में घुल जाने वाली कतली।',
-  'besan-ladoo': 'Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)',
+  'besan-ladoo': 'देसी घी में धीमी आंच पर सिका दानेदार मोटे बेसन का लड्डू, खुशबूदार इलायची और तगार के कुरकुरेपन के साथ। बिना फ्रिज 4 हफ्ते तक ताज़ा रहने वाली दिवाली स्पेशल मिठाई।',
   'mawa-gujiya': 'होली और दीवाली का पारंपरिक शाही पकवान। शुद्ध देसी घी के मोयन वाली खस्ता सुनहरी परत में भुने हुए मावे (खोया), सूखे मेवों और नारियल की मीठी स्टफिंग।',
   'kesari-thandai': 'होली का ताज़गी भरा पारंपरिक पेय। भीगे बादाम, सौंफ, मगज के बीज, काली मिर्च और केसर के साथ ठंडे दूध में घोंटी गई बनारसी ठंडाई।',
   'dahi-bhalla-chaat': 'मुंह में घुल जाने वाले रुई जैसे उड़द दाल के भल्ले, मीठे फेंटे हुए ठंडे दही, खट्टी-मीठी सोंठ और भुने जीरे के साथ तैयार दिल्ली की प्रसिद्ध चाट।',
@@ -144,19 +144,19 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'aloo-pyaaz-pakora': 'बारिश और शाम की चाय के लिए लच्छेदार कुरकुरे आलू-प्याज के पकौड़े। अजवाइन और बेसन के कुरकुरे घोल में तले हुए।',
   'paneer-kathi-roll': 'गरमा-गरम पराठे में लिपटे चटपटे तवा पनीर के टुकड़े, शिमला मिर्च और पुदीने की तीखी चटनी। बच्चों के टिफिन का पसंदीदा रोल।',
   'mini-veg-uttapam': 'हल्के, फूले हुए छोटे चावल-दाल के उत्तपम, ऊपर से मीठी मकई, गाजर और पनीर की रंग-बिरंगी टॉपिंग के साथ।',
-  'curd-rice': 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
+  'curd-rice': 'दक्षिण भारत का प्रसिद्ध दही चावल (थायिर सादम)। नरम मैश किए चावल, ताज़ा दही-दूध और देसी घी में राई, उड़द दाल, कढ़ी पत्ते व काजू के तड़के के साथ।',
   'chole-bhature': 'पंजाब का सबसे पसंदीदा स्ट्रीट फूड। गहरे रंग के चटपटे पिंडी छोले, चाय पत्ती की पोटली, अनारदाना और हींग-अदरक के लच्छों के तड़के के साथ तैयार किए गए।',
-  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min)',
-  'matar-paneer': 'Shahi Matar Paneer Recipe (Restaurant Style)',
+  'aloo-gobhi-matar': 'हाईवे ढाबा स्टाइल सूखी आलू गोभी मटर की सब्जी। सरसों के तेल में भुने सुनहरे गोभी के फूल, कुरकुरे आलू, मीठी हरी मटर और ताज़ा अदरक के लच्छों के साथ 40 मिनट में तैयार।',
+  'matar-paneer': 'रेस्टोरेंट स्टाइल शाही मटर पनीर। प्याज-टमाटर, काजू और भुनी कसूरी मेथी की गाढ़ी मखमली ग्रेवी में मीठी हरी मटर और मुलायम पनीर के टुकड़े।',
   'palak-paneer': 'पौष्टिकता और स्वाद से भरपूर ढाबा स्पेशल डिश। ताज़ा हरी पालक की मखमली प्यूरी में नरम पनीर के टुकड़े और ऊपर से देसी घी में भुने हुए लहसुन का शानदार तड़का।',
-  'bhindi-do-pyaza': 'Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)',
-  'baingan-bharta': 'Dhaba Style Baingan Bharta (Smoky Direct Flame)',
-  'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
+  'bhindi-do-pyaza': 'बिना किसी चिपचिपापन के ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा। दो बार भुने प्याज, अमचूर की खटास, अजवाइन और नींबू के रस के साथ 35 मिनट में तैयार।',
+  'baingan-bharta': 'सीधी आंच पर भुने बैंगन से बना स्मोकी ढाबा स्टाइल बैंगन का भर्ता। भुने लहसुन, हरी मिर्च, प्याज-टमाटर की धीमी भुनाई और सरसों के तेल की सोंधी महक।',
+  'mix-veg-sabzi': 'शादियों और रेस्टोरेंट जैसा शाही मिक्स वेज। गाजर, बीन्स, गोभी, मटर, शिमला मिर्च और सुनहरे पनीर को मखमली मखनी ग्रेवी में मिलाकर तैयार।',
   '10-minute-paneer-stuffed-besan-cheela': 'अजवाइन और हींग के स्वाद से भरपूर कुरकुरा बेसन चीला, जिसके अंदर भरा है ताज़ा चटपटा पनीर और हरा धनिया। 10 मिनट में तैयार हाई-प्रोटीन और ग्लूटेन-फ्री नाश्ता।',
   'bhandare-wali-aloo-tamatar-sabzi-cooker': 'बिना प्याज और बिना लहसुन के मंदिर और भंडारे वाली असली रसेदार आलू टमाटर की सब्जी। हाथ से फोड़े गए आलू, साबुत भुने धनिए, हींग और अमचूर के चटपटे तड़के में तैयार।',
-  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
-  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
-  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)',
+  'instant-suji-rava-uttapam-without-curd': 'बिना दही और बिना घंटों फर्मेंटेशन के सिर्फ 15 मिनट में झटपट सूजी (रवा) उत्तपम। प्याज, टमाटर, शिमला मिर्च और कढ़ी पत्ते की टॉपिंग के साथ जालीदार सॉफ्ट नाश्ता।',
+  'dhaba-style-yellow-dal-tadka-15-mins': '15 मिनट में कुकर और डबल तड़के वाली ढाबा स्टाइल पीली दाल तड़का (तूर व मूंग दाल)। देसी घी में लहसुन, साबुत लाल मिर्च और कश्मीरी मिर्च का स्मोकी छौंक।',
+  'street-style-masala-maggi-roasted-peanuts': 'पहाड़ों और स्ट्रीट स्टाइल चटपटी मसाला मैगी मात्र ₹35 में। मक्खन में भुनी सब्जियां, पाव भाजी या मैजिक मसाला और ऊपर से कुरकुरी भुनी मूंगफली का अनोखा स्वाद।',
   'bina-oven-tandoori-paneer-tikka-on-tawa': 'घर के तवे पर बनाएं असली धुआंधार ढाबा स्टाइल तंदूरी पनीर टिक्का। गाढ़े टंगे दही, भुने बेसन, सरसों के तेल और कसूरी मेथी के मसाले में लिपटे रसीले पनीर के टुकड़े और जलते कोयले के असली धुंगार तड़के के साथ।',
   'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाईयों का सीक्रेट खस्ता कचौरी फॉर्मूला। शुद्ध देसी घी के मोयन वाली कुरकुरी परत में दरदरी पिसी मूंग दाल, भुनी सौंफ, हींग और खड़े मसालों की चटपटी सूखी भरावन। धीमी आंच पर तली हुई बिना फटने वाली कचौरी।',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'मुंबई जुहू बीच का मशहूर चटपटा तवा पुलाव। बचे हुए ठंडे बासमती चावल को अमूल बटर, शिमला मिर्च, उबले आलू, हरी मटर और पाव भाजी मसाले के साथ तेज़ आंच पर 15 मिनट में तैयार किया गया स्वादिष्ट भोजन।',
@@ -455,6 +455,149 @@ export const RECIPE_HI_ARTICLES = {
  * 3. Exact measurements & substitutions
  * 4. Storage & reheating guidelines
  */
+const LONG_TAIL_FAQS = {
+  'chole-bhature': {
+    en: {
+      question: 'How do halwais get the dark Pindi color and puffy bhatura in Amritsari Chole Bhature?',
+      answer: 'Soaked chickpeas are pressure-cooked with a tied tea-leaf potli (or dried amla) and whole black cardamom to get authentic dark brown Pindi chole without artificial colors. For balloon-puffy bhature, rest the fermented dough for 2 hours and fry in smoking-hot oil while gently pressing with a slotted ladle.'
+    },
+    hi: {
+      question: 'अमृतसरी पिंडी छोले भटूरे में गहरा काला रंग और गुब्बारे जैसे फूले भटूरे कैसे बनाएं?',
+      answer: 'भीगे हुए काबुली चनों को उबालते समय चाय की पत्ती की पोटली (या सूखा आंवला) और बड़ी इलायची डालें—इससे बिना किसी कृत्रिम रंग के असली पिंडी छोले का रंग आता है। फूले हुए भटूरों के लिए मैदे को दही व सूजी के साथ 2 घंटे रेस्ट दें और तेज़ गर्म तेल में कलछी से हल्का दबाते हुए तलें।'
+    }
+  },
+  'hyderabadi-dum-biryani': {
+    en: {
+      question: 'Can I make Chicken or Paneer Tikka Dum Biryani using this Hyderabadi dum layering method?',
+      answer: 'Yes! For Tikka Dum Biryani, sear marinated chicken tikka or paneer tikka on a hot tawa until lightly charred, simmer briefly in spiced onion-tomato masala, and layer with 70% parboiled saffron basmati rice, crispy birista onions, mint, and desi ghee on a heavy tawa dum for 15 minutes.'
+    },
+    hi: {
+      question: 'क्या इस हैदराबादी दम विधि से चिकन या पनीर टिक्का दम बिरयानी (Tikka Dum Biryani) भी बनाई जा सकती है?',
+      answer: 'जी हाँ! टिक्का दम बिरयानी के लिए मैरिनेट किए हुए चिकन या पनीर टिक्का को तवे पर हल्का सेक लें, हल्की भुनी प्याज-टमाटर ग्रेवी में मिलाएं और ऊपर से 70% उबले केसरिया बासमती चावल, तली प्याज (बरिस्ता), पुदीना और देसी घी की परत लगाकर तवे पर 15 मिनट दम पर पकाएं।'
+    }
+  },
+  'bina-oven-tandoori-paneer-tikka-on-tawa': {
+    en: {
+      question: 'Can leftover Tawa Paneer Tikka be used to make Paneer Tikka Dum Biryani?',
+      answer: 'Absolutely. Toss the smoky charred paneer tikka cubes with a quick tomato-ginger bhunai base and layer between 70% boiled basmati rice, saffron milk, and fried onions on low dum heat for 12 minutes to create restaurant-style Paneer Tikka Dum Biryani at home.'
+    },
+    hi: {
+      question: 'तवे पर बने तंदूरी पनीर टिक्का से पनीर टिक्का दम बिरयानी कैसे बनाएं?',
+      answer: 'बचे या ताज़े बने स्मोकी पनीर टिक्का को हल्की प्याज-टमाटर मसाला ग्रेवी में मिलाकर 70% पके बासमती चावल, केसरिया दूध और बरिस्ता प्याज के साथ हांडी में 12 मिनट दम पर रखें—घर पर लाजवाब पनीर टिक्का दम बिरयानी तैयार हो जाएगी।'
+    }
+  },
+  'paneer-butter-masala': {
+    en: {
+      question: 'Can this Shahi Paneer makhani gravy recipe also be used for Malai Kofta or Veg Kofta Curry?',
+      answer: 'Yes! This velvety tomato-cashew butter gravy is the classic North Indian restaurant base. While paneer cubes simmer gently inside the gravy, if you are making Kofta Curry, always pour warm makhani gravy over crisp fried koftas right before serving so they stay tender without turning soggy.'
+    },
+    hi: {
+      question: 'क्या इस शाही पनीर बटर मसाला ग्रेवी से मलाई कोफ्ता या कोफ्ता करी (Kofta Curry Kaise Banaye) भी बन सकती है?',
+      answer: 'हाँ, यह टमाटर-काजू की मखमली मखनी ग्रेवी उत्तर भारतीय रेस्टोरेंट कोफ्ता करी का भी असली आधार है। पनीर को ग्रेवी के साथ उबाला जाता है, जबकि कोफ्ता करी बनाते समय तले हुए गरम कोफ्तों को प्लेट में रखकर ऊपर से गुनगुनी ग्रेवी डालें ताकि कोफ्ते टूटें नहीं।'
+    }
+  },
+  'palak-paneer': {
+    en: {
+      question: 'How do dhabas keep Lehsuni Palak Paneer bright emerald green without turning dark?',
+      answer: 'Blanch washed spinach leaves in boiling salted water for just 2 minutes, then immediately plunge them into ice-cold water before blending. Never overcook the spinach puree after grinding, and finish with a crisp burnt garlic and whole red chili desi ghee tadka right before serving.'
+    },
+    hi: {
+      question: 'लहसुनी पालक पनीर का हरा रंग काला पड़ने से कैसे बचाएं?',
+      answer: 'पालक के पत्तों को उबलते पानी में केवल 2 मिनट ब्लांच करके तुरंत बर्फ के ठंडे पानी में डाल दें, फिर बारीक पीसें। प्यूरी को पैन में बहुत देर तक न पकाएं और अंत में देसी घी में सुनहरे भुने लहसुन व साबुत लाल मिर्च का तड़का लगाएं।'
+    }
+  },
+  'crispy-samosa': {
+    en: {
+      question: 'How do I make quick sweet imli ki chutney (tamarind saunth) at home to serve with Halwai Style Samosa?',
+      answer: 'To make quick imli ki chutney, soak 50g seedless tamarind in hot water for 15 minutes, extract the pulp, and simmer with 60g grated jaggery, 1/2 tsp roasted cumin powder, ginger powder (saunth), black salt, and Kashmiri chili for 8–10 minutes until glossy and lightly syrupy.'
+    },
+    hi: {
+      question: 'हलवाई स्टाइल समोसे के साथ परोसने के लिए घर पर खट्टी-मीठी इमली की चटनी (Imli ki Chutney Kaise Banaye) कैसे बनाएं?',
+      answer: 'इमली की चटनी बनाने के लिए 50 ग्राम बीज रहित इमली को 15 मिनट गर्म पानी में भिगोकर गूदा छान लें। इसे 60 ग्राम गुड़, आधा चम्मच भुना जीरा पाउडर, सोंठ पाउडर, काला नमक और कश्मीरी लाल मिर्च के साथ 8-10 मिनट धीमी आंच पर पकाएं जब तक चटनी चमकदार व गाढ़ी न हो जाए।'
+    }
+  },
+  'delhi-style-crispy-aloo-tikki-chaat': {
+    en: {
+      question: 'How do I prepare street-style sweet tamarind imli chutney for Aloo Tikki Chaat?',
+      answer: 'Simmer strained seedless tamarind pulp with equal jaggery (gur), dry ginger powder, roasted cumin, fennel powder, and black salt on low heat for 10 minutes until it coats the back of a spoon cleanly—giving your Aloo Tikki Chaat authentic Chandni Chowk balance.'
+    },
+    hi: {
+      question: 'आलू टिक्की चाट के लिए बाज़ार जैसी इमली की मीठी चटनी (Imli ki Chutney Kaise Banaye) घर पर कैसे बनाएं?',
+      answer: 'छने हुए इमली के गूदे को बराबर मात्रा में गुड़, सोंठ (सूखी अदरक) पाउडर, भुना जीरा, सौंफ पाउडर और काले नमक के साथ धीमी आंच पर 10 मिनट पकाएं। ठंडा होने पर यह गाढ़ी सोंठ चटनी आलू टिक्की और दही के साथ चांदनी चौक जैसा स्वाद देती है।'
+    }
+  },
+  'halwai-style-crispy-khasta-moong-dal-kachori': {
+    en: {
+      question: 'What is the secret to flaky, non-bursting Halwai Style Khasta Moong Dal Kachori?',
+      answer: 'Two rules ensure halwai-grade flakiness: roast the spiced moong dal filling completely dry so zero steam builds inside, and always drop stuffed kachoris into barely warm oil (around 130°C) on the lowest flame so they rise slowly and crisp evenly over 15–20 minutes.'
+    },
+    hi: {
+      question: 'हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि (Halwai Jaisi Kachori Banane Ki Vidhi) में कचौरी फूटने से कैसे बचाएं?',
+      answer: 'दो बातें सबसे ज़रूरी हैं: पहला, भुनी हुई मूंग दाल की भरावन पूरी तरह सूखी और भुरभुरी हो ताकि तलते समय अंदर भाप न बने; दूसरा, कचौरियों को बिल्कुल गुनगुने तेल में धीमी आंच पर 15-20 मिनट सेकें ताकि वे बिना फटे गुब्बारे जैसी फूलें और हफ्तों खस्ता रहें।'
+    }
+  },
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': {
+    en: {
+      question: 'How does Bhandare Wali Aloo Tamatar Sabzi get a thick, flavorful gravy without onion or garlic?',
+      answer: 'Roughly crushing a third of the boiled potatoes directly into the simmering tomato-coriander broth naturally thickens the curry. Blooming crushed whole coriander seeds, hing (asafoetida), cumin, ginger, and kasuri methi in hot ghee builds deep temple-style aroma.'
+    },
+    hi: {
+      question: 'बिना प्याज-लहसुन के भंडारे वाली आलू टमाटर की सब्जी (Aloo Tamatar Ki Sabzi Bhandare Wali) गाढ़ी और चटपटी कैसे बनती है?',
+      answer: 'एक-तिहाई उबले आलुओं को हाथ से बारीक मसलकर टमाटर की तरी में मिलाने से बिना प्याज-लहसुन के ही गाढ़ी ग्रेवी बनती है। देसी घी में कुटा साबुत धनिया, तेज़ हींग, अदरक, अमचूर और कसूरी मेथी का तड़का असली भंडारे वाली खुशबू देता है।'
+    }
+  },
+  'bhindi-do-pyaza': {
+    en: {
+      question: 'How do you cook Bhindi Do Pyaza Dhaba Style without turning the okra slimy?',
+      answer: 'Wash and wipe every okra pod bone-dry with a kitchen towel before chopping, sauté over medium-high flame first without covering with a lid, and add salt plus dry mango powder (amchur) only after the okra is 80% cooked so zero stickiness develops.'
+    },
+    hi: {
+      question: 'ढाबा स्टाइल भिंडी दो प्याज़ा बनाते समय भिंडी का चिपचिपापन कैसे दूर करें?',
+      answer: 'भिंडी को धोकर कपड़े से पूरी तरह सुखाने के बाद ही काटें। कड़ाही में बिना ढक्कन लगाए मध्यम-तेज़ आंच पर भूनें और नमक व अमचूर (या नींबू का रस) भिंडी के 80% पकने के बाद डालें—भिंडी बिल्कुल खिली-खिली और करारी बनेगी।'
+    }
+  },
+  'aloo-gobhi-matar': {
+    en: {
+      question: 'How do you keep cauliflower florets intact and crisp in Dhaba Style Aloo Gobhi Matar?',
+      answer: 'Pan-sear or shallow-roast cauliflower florets in hot mustard oil first until golden at the edges before cooking with spiced tomato-ginger masala on low covered heat without adding water—this prevents mushiness and locks in highway dhaba flavor.'
+    },
+    hi: {
+      question: 'ढाबा स्टाइल आलू गोभी मटर की सूखी सब्जी में गोभी के फूल साबुत और सुनहरे कैसे रखें?',
+      answer: 'सबसे पहले गोभी और आलू को गरम सरसों के तेल में बिना ढके सुनहरा होने तक भून लें, फिर प्याज-टमाटर के मसाले में बिना पानी डाले धीमी भाप पर पकाएं—इससे गोभी घुलेगी नहीं और ढाबे जैसा सोंधा स्वाद आएगा।'
+    }
+  },
+  'dhaba-style-yellow-dal-tadka-15-mins': {
+    en: {
+      question: 'What makes restaurant-style Double Tadka Yellow Dal Tadka taste richer than plain boiled dal?',
+      answer: 'A blend of 75% toor (arhar) dal with 25% moong dal gives creamy body without heaviness. Pressure cook with turmeric and salt first, then apply two ghee tempers: an onion-tomato bhunai base followed by a sizzling final tadka of sliced garlic, dry red chilies, hing, and Kashmiri chili powder.'
+    },
+    hi: {
+      question: 'ढाबा स्टाइल पीली दाल तड़का में डबल तड़का लगाने का सही तरीका क्या है?',
+      answer: '75% अरहर (तूर) दाल और 25% मूंग दाल मिलाकर पकाने से दाल बेहद क्रीमी बनती है। पहले प्याज-टमाटर की भुनाई में दाल मिलाएं, फिर परोसते समय ऊपर से देसी घी में लंबे कटे लहसुन, साबुत लाल मिर्च, हींग और कश्मीरी मिर्च का दूसरा तड़का लगाएं।'
+    }
+  },
+  'instant-suji-rava-uttapam-without-curd': {
+    en: {
+      question: 'How does Instant Suji Rava Uttapam turn soft and porous without using any curd or Eno?',
+      answer: 'Whisk fine semolina (sooji) with warm water and 1 tablespoon of fresh lemon juice, then let the batter rest for 10 minutes to hydrate completely. Right before pouring onto the hot tawa, fold in a pinch of baking soda—it reacts instantly with lemon juice to form spongy air pockets.'
+    },
+    hi: {
+      question: 'बिना दही के सूजी रवा उत्तपम को जालीदार और सॉफ्ट कैसे बनाएं?',
+      answer: 'बारीक सूजी को गुनगुने पानी और 1 बड़े चम्मच ताजे नींबू के रस के साथ फेंटकर 10 मिनट फूलने दें। तवे पर डालने से ठीक पहले एक चुटकी मीठा सोडा मिलाएं—नींबू और सोडा मिलकर तुरंत जालीदार खमीर पैदा करते हैं।'
+    }
+  },
+  'mix-veg-sabzi': {
+    en: {
+      question: 'How do you keep each vegetable colorful and crisp in Restaurant Style Mix Veg Sabzi?',
+      answer: 'Avoid pressure-cooking all vegetables together. Shallow-fry or stir-fry firmer carrots, cauliflower, beans, and green peas separately on medium-high flame until 80% tender, then fold them into the rich onion-tomato cashew gravy right at the end with paneer cubes.'
+    },
+    hi: {
+      question: 'रेस्टोरेंट स्टाइल मिक्स वेज सब्जी में सभी सब्जियां रंगीन और खिली-खिली कैसे रखें?',
+      answer: 'सब्जियों को कुकर में एक साथ न उबालें। गाजर, बीन्स, गोभी और शिमला मिर्च को अलग से कड़ाही में 80% तक भूनकर पकाएं और अंत में तैयार प्याज-टमाटर-काजू की मखनी ग्रेवी और पनीर के साथ मिलाएं।'
+    }
+  }
+};
+
 export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
   const isHi = lang === 'hi';
   const slug = recipe?.slug || recipe?.id || '';
@@ -480,9 +623,10 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
     : (recipe?.finishing_notes || {});
 
   const storageTip = finishingNotes?.storage_and_reheating || '';
+  const extraFaq = LONG_TAIL_FAQS[slug]?.[isHi ? 'hi' : 'en'];
 
   if (isHi) {
-    return [
+    const hiFaqs = [
       {
         question: `${title} बनाने में कुल कितना समय लगता है और कुकिंग टाइमर का उपयोग कैसे करें?`,
         answer: `${title} को तैयार करने में कुल ${total} मिनट (लगभग ${prep} मिनट तैयारी और ${cook} मिनट पकाने में) का समय लगता है, जो ${servings} लोगों के लिए पर्याप्त है। ज़ायका पर हर मुख्य चरण (जैसे मसालों की भुनाई और धीमी आंच पर पकाना) के लिए लाइव काउंटडाउन टाइमर दिए गए हैं ताकि कोई भी मसाला जले नहीं और प्रामाणिक स्वाद मिले।`
@@ -500,6 +644,8 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
         answer: `${storageTip || `${title} को ठंडा करके एयरटाइट कंटेनर में फ्रिज में 3 दिनों तक सुरक्षित रखा जा सकता है। दोबारा गर्म करते समय धीमी आंच पर ढक्कन लगाकर 2 चम्मच पानी या दूध छिड़कें और 5-6 मिनट गर्म करें ताकि ग्रेवी की बनावट, खुशबू और नमी बरकरार रहे।`}`
       }
     ];
+    if (extraFaq) hiFaqs.push(extraFaq);
+    return hiFaqs;
   }
 
   // English FAQs
@@ -523,7 +669,7 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
     ? 'ghee blooming, rice toasting, and covered simmering'
     : 'spice blooming (bhunai), sautéing aromatics, and gentle simmering';
 
-  return [
+  const enFaqs = [
     {
       question: `How long does it take to make ${title} and how do the built-in step timers work?`,
       answer: `${title} requires a total of ${total} minutes (${prep} minutes of active prep and ${cook} minutes of gentle cooking) for ${servings} servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ${stagesText}—so you never overcook or scorch delicate aromatics.`
@@ -541,6 +687,8 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
       answer: `${storageTip || `Store cooled ${title} in an airtight glass container in the refrigerator for up to 3 days. To reheat without losing moisture or separating the gravy, warm on low flame in a covered pan with 2 tablespoons of warm water or milk for 5-6 minutes, stirring gently.`}`
     }
   ];
+  if (extraFaq) enFaqs.push(extraFaq);
+  return enFaqs;
 }
 
 /**

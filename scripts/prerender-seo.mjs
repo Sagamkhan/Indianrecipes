@@ -37,6 +37,8 @@ const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const {
   getRecipeFaqs,
   getLocalizedRecipe,
+  getCleanRecipeTitle,
+  getCleanRecipeDescription,
   SLUG_TO_EN_TITLE,
   SLUG_TO_HI_TITLE,
   RECIPE_HI_DESCRIPTIONS
@@ -157,16 +159,16 @@ console.log(`✓ Loaded base dist/index.html (${baseHtml.length} bytes)`);
 const categoryList = [
   { slug: 'biryani-rice-dishes-recipes', titleEn: 'Biryani & Rice Dishes', titleHi: 'शाही बिरयानी एवं पुलाव', filter: r => r.slug.includes('biryani') || r.slug.includes('pulao') || r.slug.includes('rice') },
   { slug: 'paneer-recipes', titleEn: 'Paneer Recipes', titleHi: 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)', filter: r => r.slug.includes('paneer') },
-  { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') || r.slug.includes('sabudana') },
+  { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') || r.slug.includes('sabudana') || r.slug.includes('bhandare') },
   { slug: 'dal-lentil-recipes', titleEn: 'Dal & Lentil Recipes', titleHi: 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा)', filter: r => r.slug.includes('dal') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('rajma') },
-  { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') },
+  { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('kachori') },
   { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') },
   { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
-  { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') },
-  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') },
-  { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') },
-  { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') },
-  { slug: 'mughlai-recipes', titleEn: 'Royal Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') }
+  { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('dal') || r.slug.includes('rajma') || r.slug.includes('chole') || r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') || r.slug.includes('sabudana') },
+  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') },
+  { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') || r.slug.includes('uttapam') },
+  { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') || r.slug.includes('dal') || r.slug.includes('rajma') },
+  { slug: 'mughlai-recipes', titleEn: 'Royal Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') }
 ];
 
 // Shared Footer generator for 100% localization & internal linking
@@ -283,28 +285,33 @@ function buildHomepageRootHtml(lang = 'en') {
   const categories = [
     {
       id: 'biryani',
-      title: isHi ? 'शाही बिरयानी एवं मुगलई खास पकवान' : 'Mughlai & Biryani Specials',
-      filter: (r) => r.slug.includes('biryani') || r.category_label?.includes('Eid') || r.cuisine_region?.includes('Mughlai')
+      url: isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes',
+      title: isHi ? 'शाही बिरयानी एवं पुलाव' : 'Hyderabadi Dum Biryani & Pulao Specials',
+      filter: (r) => r.slug.includes('biryani') || r.slug.includes('pulao') || r.slug.includes('rice')
     },
     {
       id: 'paneer',
-      title: isHi ? 'स्वादिष्ट पनीर एवं शाकाहारी करी' : 'Rich Paneer & Vegetarian Curries',
-      filter: (r) => r.slug.includes('paneer') || r.slug.includes('chole') || r.slug.includes('matar')
+      url: isHi ? '/hi/category/paneer-recipes' : '/category/paneer-recipes',
+      title: isHi ? 'शाही पनीर एवं मखनी करी' : 'Rich Paneer Curries & North Indian Classics',
+      filter: (r) => r.slug.includes('paneer') || r.slug.includes('butter-chicken')
+    },
+    {
+      id: 'dal-sabzi',
+      url: isHi ? '/hi/category/dal-sabzi-recipes' : '/category/dal-sabzi-recipes',
+      title: isHi ? 'दाल तड़का, छोले व ढाबा स्टाइल सब्जी' : 'Homestyle Dal Tadka, Chole & Dhaba Sabzi',
+      filter: (r) => r.slug.includes('dal') || r.slug.includes('rajma') || r.slug.includes('chole') || r.slug.includes('mix-veg') || r.slug.includes('aloo-gobhi') || r.slug.includes('bhindi') || r.slug.includes('baingan') || r.slug.includes('bhandare')
     },
     {
       id: 'snacks',
-      title: isHi ? 'मशहूर स्ट्रीट फूड एवं कुरकुरे स्नैक्स' : 'Iconic Indian Street Food & Crispy Snacks',
-      filter: (r) => r.slug.includes('samosa') || r.slug.includes('bhindi') || r.slug.includes('baingan')
+      url: isHi ? '/hi/category/street-food-chaat' : '/category/street-food-chaat',
+      title: isHi ? 'मशहूर स्ट्रीट फूड, चाट व झटपट नाश्ता' : 'Street Food, Chaat & Quick Breakfast',
+      filter: (r) => r.slug.includes('samosa') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('maggi')
     },
     {
       id: 'sweets',
-      title: isHi ? 'पारंपरिक भारतीय मिठाइयाँ एवं त्योहार स्पेशल' : 'Traditional Indian Mithai & Festive Sweets',
-      filter: (r) => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya')
-    },
-    {
-      id: 'homestyle',
-      title: isHi ? 'स्वादिष्ट दाल, पुलाव एवं क्षेत्रीय भोजन' : 'Homestyle Dal, Pulao & Regional Classics',
-      filter: (r) => r.slug.includes('pulao') || r.slug.includes('rice') || r.slug.includes('mix-veg') || r.slug.includes('chicken')
+      url: isHi ? '/hi/category/vrat-fasting-recipes' : '/category/vrat-fasting-recipes',
+      title: isHi ? 'पारंपरिक भारतीय मिठाइयाँ एवं व्रत स्पेशल' : 'Traditional Indian Mithai & Vrat Specials',
+      filter: (r) => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.slug.includes('sabudana')
     }
   ];
 
@@ -319,24 +326,31 @@ function buildHomepageRootHtml(lang = 'en') {
 
     categoriesHtml += `
     <section class="mb-10">
-      <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white mb-4 border-b border-[#F3E5D8] pb-2">${escapeHtml(cat.title)}</h2>
+      <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2 mb-4">
+        <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white">${escapeHtml(cat.title)}</h2>
+        <a href="${cat.url}" class="text-xs font-bold text-[#C2410C] hover:underline">${isHi ? 'श्रेणी देखें →' : 'Explore Category →'}</a>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${recipes
           .map(
-            (r) => `
+            (r) => {
+              const cardTitle = getCleanRecipeTitle(r, lang) || r.title;
+              const cardDesc = getCleanRecipeDescription(r, lang) || r.description;
+              return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition">
           <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="block group">
             <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian')}</span>
-            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-2">${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}</h3>
-            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}</p>
+            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-2">${escapeHtml(cardTitle)}</h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">${escapeHtml(cardDesc)}</p>
             <div class="flex items-center gap-3 text-xs font-medium text-neutral-600 dark:text-neutral-300">
-              <span>⏱️ ${escapeHtml(r.cook_time_display || `${r.cook_time_mins || 30} min`)}</span>
+              <span>⏱️ ${(r.prep_time_mins || 15) + (r.cook_time_mins || 30)} ${isHi ? 'मिनट' : 'min'}</span>
               <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
               <span>📊 ${escapeHtml(r.difficulty || 'Medium')}</span>
             </div>
             <span class="inline-block mt-3 text-xs font-bold text-[#C2410C] group-hover:underline">${isHi ? 'पूरी विधि देखें →' : 'View Step-by-Step Recipe →'}</span>
           </a>
-        </article>`
+        </article>`;
+            }
           )
           .join('')}
       </div>
@@ -352,14 +366,18 @@ function buildHomepageRootHtml(lang = 'en') {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${remaining
           .map(
-            (r) => `
+            (r) => {
+              const cardTitle = getCleanRecipeTitle(r, lang) || r.title;
+              const cardDesc = getCleanRecipeDescription(r, lang) || r.description;
+              return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm">
           <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="block group">
-            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] mb-2">${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}</h3>
-            <p class="text-xs text-neutral-600 dark:text-neutral-300 mb-3">${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}</p>
+            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] mb-2">${escapeHtml(cardTitle)}</h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 mb-3">${escapeHtml(cardDesc)}</p>
             <span class="text-xs font-bold text-[#C2410C]">${isHi ? 'रेसिपी देखें →' : 'View Recipe →'}</span>
           </a>
-        </article>`
+        </article>`;
+            }
           )
           .join('')}
       </div>
@@ -614,7 +632,9 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
 
   const h1 = isHi
-    ? `${escapeHtml(recipe.title)} रेसिपी बनाने की प्रामाणिक विधि`
+    ? (recipe.title.includes('रेसिपी') || recipe.title.includes('विधि')
+        ? escapeHtml(recipe.title)
+        : `${escapeHtml(recipe.title)} रेसिपी बनाने की विधि`)
     : `${escapeHtml(recipe.title)}`;
 
   const ingredientsList = (recipe.ingredients || [])
@@ -679,11 +699,15 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   const related = getRelatedRecipes(recipe, INITIAL_RECIPES, 4);
   const relatedHtml = related
     .map(
-      (r) => `
+      (r) => {
+        const relTitle = getCleanRecipeTitle(r, lang) || r.title;
+        const relDesc = getCleanRecipeDescription(r, lang) || r.description;
+        return `
     <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="p-3 bg-white dark:bg-[#1E1E1E] rounded-lg border border-[#F3E5D8] hover:border-[#C2410C] transition block group">
-      <h3 class="font-bold text-xs text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-1">${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}</h3>
-      <p class="text-[11px] text-neutral-600 dark:text-neutral-400 line-clamp-2">${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}</p>
-    </a>`
+      <h3 class="font-bold text-xs text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-1">${escapeHtml(relTitle)}</h3>
+      <p class="text-[11px] text-neutral-600 dark:text-neutral-400 line-clamp-2">${escapeHtml(relDesc)}</p>
+    </a>`;
+      }
     )
     .join('');
 
@@ -984,11 +1008,26 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
 
     <!-- Related Recipes -->
     <section class="space-y-3 pt-4">
-      <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
-        ${isHi ? 'अन्य स्वादिष्ट रेसिपीज़' : 'You Might Also Like'}
-      </h2>
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+          ${isHi ? 'अन्य स्वादिष्ट रेसिपीज़' : 'You Might Also Like'}
+        </h2>
+        <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="text-xs font-bold text-[#C2410C] hover:underline">
+          ${isHi ? 'सभी रेसिपीज़ देखें →' : 'View All Recipes →'}
+        </a>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         ${relatedHtml}
+      </div>
+      <div class="pt-3 border-t border-[#F3E5D8] flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-neutral-600">${isHi ? 'अन्य श्रेणियाँ:' : 'Explore Collections:'}</span>
+        <a href="${isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'बिरयानी व पुलाव' : 'Biryani &amp; Pulao'}</a>
+        <a href="${isHi ? '/hi/category/paneer-recipes' : '/category/paneer-recipes'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'पनीर रेसिपीज़' : 'Paneer Recipes'}</a>
+        <a href="${isHi ? '/hi/category/dal-sabzi-recipes' : '/category/dal-sabzi-recipes'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'दाल व सब्जी' : 'Dal &amp; Sabzi'}</a>
+        <a href="${isHi ? '/hi/category/dal-lentil-recipes' : '/category/dal-lentil-recipes'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'दाल तड़का व छोले' : 'Dal Tadka &amp; Chole'}</a>
+        <a href="${isHi ? '/hi/category/street-food-chaat' : '/category/street-food-chaat'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'समोसा, कचौरी व चाट' : 'Samosa, Kachori &amp; Chaat'}</a>
+        <a href="${isHi ? '/hi/category/vrat-fasting-recipes' : '/category/vrat-fasting-recipes'}" class="px-2.5 py-1 rounded-full bg-[#FFF8F3] border border-[#F3E5D8] font-semibold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'व्रत व फलाहारी' : 'Vrat &amp; Fasting'}</a>
+        <a href="${isHi ? `/recipe/${escapeHtml(recipe.slug)}` : `/hi/recipe/${escapeHtml(recipe.slug)}`}" class="px-2.5 py-1 rounded-full bg-[#FCEEE3] font-bold text-[#C2410C] hover:underline">${isHi ? 'Read in English' : 'हिंदी में पढ़ें (Zaayka Hindi)'}</a>
       </div>
     </section>
   </article>
@@ -1162,10 +1201,10 @@ const hubPages = [
   },
   {
     path: 'recipes',
-    titleEn: 'All Indian Recipes Catalog — Biryani, Paneer, Mithai | Zaayka',
-    descEn: 'Explore Zaayka’s complete catalog of kitchen-tested Indian recipes featuring step-by-step interactive cooking timers, exact metric & volumetric measurements, and sensory cues for foolproof home cooking.',
-    titleHi: 'सभी भारतीय रेसिपीज़ — ज़ायका प्रामाणिक कुकिंग',
-    descHi: 'ज़ायका के संपूर्ण भारतीय रेसिपी संग्रह को खोजें, जहाँ हर विधि में स्टेप-बाय-स्टेप लाइव कुकिंग टाइमर, ग्राम व कटोरी के सटीक वैज्ञानिक माप, और असली सुगंध व बनावट संकेत शामिल हैं।'
+    titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
+    descEn: 'Browse 31+ kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
+    titleHi: 'सभी भारतीय रेसिपीज़ — बिरयानी, पनीर व दाल | Zaayka',
+    descHi: 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
   },
   {
     path: 'festivals',
@@ -1551,7 +1590,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     ✨ ${isHi ? 'ज़ायका प्रामाणिक भारतीय कुकिंग' : 'Zaayka Authentic Indian Cooking'}
   </span>
   <h1 class="text-3xl sm:text-4xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
-    ${escapeHtml(title)}
+    ${escapeHtml(title.replace(/\s*\|\s*(Zaayka|ज़ायका)$/i, '').trim())}
   </h1>
   ${bodyContent}
 </main>
@@ -2193,31 +2232,37 @@ console.log('✓ Generated permanent 301 redirect files for /fridge and /hi/frid
 // ---------------------------------------------------------------------------
 function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   const isHi = lang === 'hi';
+  const matchedCat = categoryList.find(c => c.slug === catSlug || c.slug.replace(/-recipes$/, '') === catSlug);
   const cleanKeyword = catSlug.replace('/category/', '').replace(/-recipes$/, '').replace(/-/g, ' ');
-  const catTitle = cleanKeyword.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const fallbackTitle = cleanKeyword.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const catTitle = matchedCat ? (isHi ? matchedCat.titleHi : matchedCat.titleEn) : fallbackTitle;
 
   const breadcrumbs = isHi
     ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`
     : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <span class="text-[#C2410C] font-semibold">${escapeHtml(catTitle)}</span>`;
 
   const h1 = isHi
-    ? `${catTitle} रेसिपीज़ — प्रामाणिक भारतीय स्वाद एवं विधि`
-    : `Authentic ${catTitle} Recipes — Step-by-Step Cooking Guide`;
+    ? `${catTitle} — प्रामाणिक भारतीय स्वाद एवं विधि`
+    : `${catTitle} — Step-by-Step Indian Cooking Guide`;
 
-  const recipesHtml = matchingRecipes.map(r => `
+  const recipesHtml = matchingRecipes.map(r => {
+    const recTitle = getCleanRecipeTitle(r, lang) || r.title;
+    const recDesc = getCleanRecipeDescription(r, lang) || r.description;
+    const totalMins = (r.prep_time_mins || 15) + (r.cook_time_mins || 30);
+    return `
     <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
       <div>
         <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian Classic')}</span>
         <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="hover:text-[#C2410C] transition">
-            ${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}
+            ${escapeHtml(recTitle)}
           </a>
         </h3>
         <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">
-          ${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}
+          ${escapeHtml(recDesc)}
         </p>
         <div class="flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
-          <span>⏱️ ${escapeHtml(r.cook_time_display || `${r.cook_time_mins || 30} min`)}</span>
+          <span>⏱️ ${totalMins} ${isHi ? 'मिनट' : 'mins'}</span>
           <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
           <span>📊 ${escapeHtml(r.difficulty || 'Easy')}</span>
         </div>
@@ -2228,7 +2273,8 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
         </a>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   return `
 <header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
@@ -2264,6 +2310,15 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
     </p>
   </section>
 
+  <div class="flex flex-wrap items-center gap-2 text-xs">
+    <a href="${isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'बिरयानी व पुलाव' : 'Biryani &amp; Rice'}</a>
+    <a href="${isHi ? '/hi/category/paneer-recipes' : '/category/paneer-recipes'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'पनीर रेसिपीज़' : 'Paneer Recipes'}</a>
+    <a href="${isHi ? '/hi/category/dal-sabzi-recipes' : '/category/dal-sabzi-recipes'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'दाल व सब्जी' : 'Dal &amp; Sabzi'}</a>
+    <a href="${isHi ? '/hi/category/dal-lentil-recipes' : '/category/dal-lentil-recipes'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'दाल तड़का व राजमा' : 'Dal &amp; Lentils'}</a>
+    <a href="${isHi ? '/hi/category/street-food-chaat' : '/category/street-food-chaat'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'समोसा व स्ट्रीट फूड' : 'Street Food &amp; Chaat'}</a>
+    <a href="${isHi ? '/hi/category/vrat-fasting-recipes' : '/category/vrat-fasting-recipes'}" class="px-3 py-1 rounded-full bg-white border border-[#F3E5D8] font-bold text-neutral-700 hover:text-[#C2410C]">${isHi ? 'व्रत व फलाहारी' : 'Vrat &amp; Fasting'}</a>
+  </div>
+
   <section class="space-y-4">
     <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white border-b border-[#F3E5D8] pb-2">
       ${isHi ? `${catTitle} की प्रसिद्ध रेसिपीज़` : `Curated ${catTitle} Dishes`}
@@ -2274,7 +2329,22 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   </section>
 
   ${(() => {
-    const cleanKey = catSlug.replace('/category/', '').replace(/-recipes$/, '').trim();
+    const NORM_CAT_MAP = {
+      'paneer': 'paneer-curries',
+      'paneer-curries': 'paneer-curries',
+      'vrat-fasting': 'mithai-sweets',
+      'dal-lentil': 'dal-sabzi',
+      'street-food-chaat': 'street-food-snacks',
+      'biryani-rice-dishes': 'biryani-rice-dishes',
+      'mithai-sweets': 'mithai-sweets',
+      'dal-sabzi': 'dal-sabzi',
+      'street-food-snacks': 'street-food-snacks',
+      'south-indian': 'south-indian',
+      'north-indian': 'north-indian',
+      'mughlai': 'mughlai'
+    };
+    const rawKey = catSlug.replace('/category/', '').replace(/-recipes$/, '').trim();
+    const cleanKey = NORM_CAT_MAP[rawKey] || rawKey;
     const rawSeo = CATEGORY_DETAIL_SEO[cleanKey];
     const seoData = rawSeo ? (isHi ? rawSeo.hi : rawSeo.en) : null;
     return seoData ? buildListingSeoHtml(seoData, isHi) : '';
@@ -2283,11 +2353,19 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
 ${buildFooterHtml(isHi)}`;
 }
 
+const NORM_CAT_SEO_MAP = {
+  'paneer': 'paneer-curries',
+  'vrat-fasting': 'mithai-sweets',
+  'dal-lentil': 'dal-sabzi',
+  'street-food-chaat': 'street-food-snacks'
+};
+
 let catCount = 0;
 for (const cat of categoryList) {
   const catMatching = INITIAL_RECIPES.filter(r => cat.filter(r));
   const catRecipes = catMatching.length > 0 ? catMatching : INITIAL_RECIPES.slice(0, 4);
-  const cleanCatKey = cat.slug.replace(/-recipes$/, '');
+  const rawCatKey = cat.slug.replace(/-recipes$/, '');
+  const cleanCatKey = NORM_CAT_SEO_MAP[rawCatKey] || rawCatKey;
   const catSeoEn = CATEGORY_DETAIL_SEO[cleanCatKey]?.en;
   const catSeoHi = CATEGORY_DETAIL_SEO[cleanCatKey]?.hi;
 
