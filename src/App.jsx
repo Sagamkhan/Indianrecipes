@@ -35,6 +35,7 @@ const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'));
 const CookingModeModal = lazyWithRetry(() => import('./components/CookingModeModal'));
 const AdminLoginGate = lazyWithRetry(() => import('./components/AdminLoginGate'));
 const LegalPage = lazyWithRetry(() => import('./pages/LegalPage'));
+const MethodologyPage = lazyWithRetry(() => import('./pages/MethodologyPage'));
 const CookingModePage = lazyWithRetry(() => import('./pages/CookingModePage'));
 const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'));
 const AdminRecipeFormPage = lazyWithRetry(() => import('./pages/AdminRecipeFormPage'));
@@ -106,7 +107,7 @@ function AppContent() {
 
   const { activeCookingRecipe, closeCookingMode, recipes } = useRecipes();
   const { user } = useAuth();
-  const { currentLang } = useLanguage();
+  const { currentLang, changeLanguage } = useLanguage();
   const coreRoute = stripLangPrefix(currentRoute);
 
   useEffect(() => {
@@ -177,32 +178,48 @@ function AppContent() {
   // Intercept all internal <a> links across the app so they navigate cleanly
   useEffect(() => {
     const handleGlobalLinkClick = (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
       const anchor = e.target.closest('a');
       if (!anchor) return;
       const href = anchor.getAttribute('href');
-      // If internal link starting with / or #/
+      // If internal link starting with / or #/ (skip static XML/TXT SEO files)
       if (
         href &&
         (href.startsWith('/') || href.startsWith('#/')) &&
         !anchor.target &&
-        !href.startsWith('//')
+        !href.startsWith('//') &&
+        !href.endsWith('.xml') &&
+        !href.endsWith('.txt')
       ) {
         e.preventDefault();
-        navigate(href);
+        const targetLang = anchor.getAttribute('data-lang-switch');
+        navigate(
+          href,
+          targetLang ? { forceExactPath: true, targetLang } : {}
+        );
       }
     };
 
     document.addEventListener('click', handleGlobalLinkClick);
     return () => document.removeEventListener('click', handleGlobalLinkClick);
-  }, []);
+  }, [currentLang, currentRoute]);
 
-  const navigate = (path) => {
+  const navigate = (path, options = {}) => {
+    const { forceExactPath = false, targetLang } = options;
     let clean = normalizeRoute(path);
-    const isHindi = currentLang === 'hi' || currentRoute.startsWith('/hi');
+    if (targetLang) {
+      changeLanguage(targetLang, false);
+    }
+    const effectiveLang = targetLang || currentLang;
+    const isHindi = !forceExactPath && (effectiveLang === 'hi' || currentRoute.startsWith('/hi'));
     if (isHindi && !clean.startsWith('/hi') && !clean.startsWith(ADMIN_BASE_ROUTE) && !clean.startsWith('/admin')) {
       clean = addLangPrefix(clean, 'hi');
     }
-    window.location.hash = clean;
+    if (typeof window !== 'undefined' && window.history && window.history.pushState) {
+      window.history.pushState({}, '', clean);
+    } else {
+      window.location.hash = clean;
+    }
     setCurrentRoute(clean);
     setSelectedRecipe(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -392,6 +409,10 @@ function AppContent() {
           onNavigate={navigate}
         />
       );
+    }
+
+    if (coreRoute === '/methodology') {
+      return <MethodologyPage onNavigate={navigate} />;
     }
 
     if (legalRoutes.includes(coreRoute)) {

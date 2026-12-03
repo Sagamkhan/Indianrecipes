@@ -324,7 +324,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'त्योहार' : 'Festivals', item: isHi ? '/hi/festivals' : '/festivals' }
         ]}
-        schema={generateFaqPageJsonLd(seoData.faqs)}
+        schema={generateFaqPageJsonLd(seoData.faqs, isHi ? 'hi' : 'en')}
       />
       
       {/* =========================================================================

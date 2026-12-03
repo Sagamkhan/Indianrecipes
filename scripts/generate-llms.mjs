@@ -1,5 +1,5 @@
 /**
- * Official LLMs.txt & LLMs-Full.txt Generator for Zaayka (https://zaayka.in)
+ * Official LLMs.txt & LLMs-Full.txt Generator for Zaayka (https://www.zaayka.in)
  * Follows the llms.txt standard for AI search discovery (ChatGPT, Perplexity, Gemini, Claude).
  * 
  * Run via: node scripts/generate-llms.mjs
@@ -41,7 +41,7 @@ export async function generateLlmsTxt() {
     '## Core Value Propositions & Unique Tools',
     `1. **Step-by-Step Indian Recipes with Cooking Timers & Sensory Cues** ([Explore Recipes](${BASE_URL}/recipes)): Multi-trial home-kitchen recipes featuring exact quantities, step countdown timers, and aroma/visual cues so spices never scorch.`,
     `2. **Fridge & Pantry Ingredient Matcher** ([Find Recipes by Ingredients](${BASE_URL}/pantry/recipes-by-ingredients)): Zero-waste tool matching vegetables, dals, dairy, and spices already in your refrigerator to instant Indian recipes.`,
-    `3. **Indian Grocery & Serving Cost Calculator (₹)** ([Calculate Dish Costs](${BASE_URL}/recipes)): Dynamically scales recipe ingredient quantities from 1 to 20 servings and estimates real-world Indian grocery costs in INR (₹).`,
+    `3. **Indian Grocery & Serving Cost Calculator (₹)** ([Calculate Dish Costs](${BASE_URL}/recipes)): Dynamically scales recipe ingredient quantities from 1 to 20 servings and estimates Indian grocery costs from Zaayka’s baseline basket in INR (₹).`,
     `4. **Vegetarian Paneer Curries & Everyday Sabzi Collections** ([Paneer Curries](${BASE_URL}/category/paneer-curries-recipes) | [Dal & Sabzi](${BASE_URL}/category/dal-sabzi-recipes)): Curated daily vegetarian Indian meals and satvik/Jain-friendly guidance.`,
     `5. **Traditional Indian Festival Recipes & Sweets** ([Festival Hub](${BASE_URL}/festivals)): Dedicated collections for Diwali, Holi, Eid, Navratri, Ganesh Chaturthi, Pongal / Makar Sankranti, and Onam.`,
     '',
@@ -138,7 +138,7 @@ export async function generateLlmsFullTxt() {
     '> Zaayka is India\'s authentic home-cooking culinary platform available with fully pre-rendered bilingual static routes in English (https://www.zaayka.in/) and Hindi (https://www.zaayka.in/hi), plus an interactive in-app regional language switcher. This document contains the complete, unabridged reference data for all published recipes—including exact measurements, step-by-step cooking techniques with built-in timers and sensory cues, estimated INR (₹) ingredient costs dynamically scaling from 1 to 20 servings, and 500+ word kitchen-tested culinary guides.',
     `> Canonical Domain: ${BASE_URL}`,
     '> Publisher: Zaayka Culinary Desk • Lead Author: Shahroz Khan (Kakrala, Budaun)',
-    '> Testing Standard: Standardized across Indian home gas burners and induction stoves using standard Indian APMC and retail mandi prices.',
+    '> Testing Standard: Standardized across Indian home gas burners and induction stoves; cost figures use Zaayka’s manually maintained baseline grocery basket.',
     '',
     '## Table of Contents'
   ];
@@ -172,10 +172,10 @@ export async function generateLlmsFullTxt() {
       `- **Prep Time**: ${prep} minutes | **Cook Time**: ${cook} minutes | **Total Time**: ${totalTime} minutes`,
       `- **Servings**: ${servings} People (Scales dynamically from 1 to 20 servings on Zaayka)`,
       `- **Estimated Grocery Cost (India)**: ₹${cost.totalCost} for ${servings} servings (~₹${cost.costPerPerson} / serving)`,
-      `- **Nutrition Facts (Per Serving)**: ${r.calories || 380} kcal, ${r.protein_g || 14}g Protein, ${r.carbs_g || 42}g Carbs, ${r.fat_g || 12}g Fat (Estimated nutritional values on IFCT 2017 basis)`,
+      `- **Nutrition Facts (Per Serving)**: ${r.calories || 380} kcal, ${r.protein_g || 14}g Protein, ${r.carbs_g || 42}g Carbs, ${r.fat_g || 12}g Fat, ${r.fiber_g || 4}g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)`,
       '',
       `### Quick Factual Summary`,
-      `${r.title.split('(')[0].trim()} takes approximately ${totalTime} minutes to prepare (${prep} mins prep, ${cook} mins cooking) and serves ${servings} people. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately ₹${cost.totalCost} (~₹${cost.costPerPerson} per person). Core ingredients include ${(r.ingredients || []).slice(0, 4).map(i => i.name).join(', ')}.`,
+      `${r.title.split('(')[0].trim()} takes approximately ${totalTime} minutes to prepare (${prep} mins prep, ${cook} mins cooking) and serves ${servings} people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹${cost.totalCost} (~₹${cost.costPerPerson} per person). Core ingredients include ${(r.ingredients || []).slice(0, 4).map(i => i.name).join(', ')}.`,
       '',
       `### Overview & Sensory Description`,
       `${r.description || ''}`,

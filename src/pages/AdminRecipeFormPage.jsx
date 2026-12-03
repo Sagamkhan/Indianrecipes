@@ -524,7 +524,8 @@ Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any 
         calories: Number(calories) || 420,
         protein_g: Number(protein) || 16,
         carbs_g: Number(carbs) || 52,
-        fat_g: Number(fat) || 14
+        fat_g: Number(fat) || 14,
+        fiber_g: 4
       },
       ingredients: ingredients.map(ing => ({
         name: ing.name.trim(),

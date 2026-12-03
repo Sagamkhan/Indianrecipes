@@ -1,3 +1,3 @@
-# Google AdSense Publisher verification file for Zaayka (https://zaayka.in)
+# Google AdSense Publisher verification file for Zaayka (https://www.zaayka.in)
 # Replace pub-XXXXXXXXXXXXXXXX with your approved AdSense Publisher ID
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

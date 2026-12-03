@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { clampText, DEFAULT_OG_IMAGE, HOMEPAGE_METADATA } from '../utils/seoMetadata';
+import { getZaaykaOrganization } from '../utils/recipeJsonLd';
 
 // Standardized Primary Canonical Domain
 const SITE_URL = 'https://www.zaayka.in';
@@ -42,20 +43,20 @@ export function getAlternateUrls(explicitPath) {
 }
 
 /**
- * Resolves a pristine canonical URL standardized to https://zaayka.in
+ * Resolves a pristine canonical URL standardized to https://www.zaayka.in
  * Self-references the active language (English vs Hindi)
  */
 export function resolveCanonicalUrl(explicitCanonical, lang = 'en') {
-  const { enUrl, hiUrl, basePath } = getAlternateUrls(explicitCanonical);
+  const { enUrl, hiUrl } = getAlternateUrls(explicitCanonical);
   const isHi = lang === 'hi' || (typeof explicitCanonical === 'string' && (explicitCanonical === '/hi' || explicitCanonical.startsWith('/hi/')));
   return isHi ? hiUrl : enUrl;
 }
 
 /**
- * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://zaayka.in)
+ * 100% Safe, Zero-Dependency SEO Head Manager for Zaayka (https://www.zaayka.in)
  * Guarantees zero snippet truncation across Google mobile & desktop:
- * - Titles strictly under 58 characters
- * - Descriptions strictly under 128 characters
+ * - Titles strictly under 60 characters
+ * - Descriptions up to 160 characters (recipe pages target 150–160)
  * - Rich Open Graph (1200x630) & Twitter summary_large_image cards
  * - Search engine large thumbnail directive: max-image-preview:large
  */
@@ -67,19 +68,21 @@ export default function SEOHead({
   ogType = 'website',
   noindex = false,
   schema = null,
-  breadcrumbs = null
+  breadcrumbs = null,
+  publishedTime = null,
+  modifiedTime = null
 }) {
   const { currentLang } = useLanguage() || {};
 
   useEffect(() => {
     try {
-      // 1. Dynamic Title (Strictly <= 58 characters for zero mobile snippet truncation)
+      // 1. Dynamic Title (Strictly < 60 characters for zero mobile snippet truncation)
       let safeTitle = (title && typeof title === 'string') ? title.trim() : HOMEPAGE_METADATA.en.title;
       if (!safeTitle.includes('Zaayka')) {
         const appended = `${safeTitle} | Zaayka`;
-        safeTitle = appended.length <= 58 ? appended : safeTitle;
+        safeTitle = appended.length <= 59 ? appended : safeTitle;
       }
-      const formattedTitle = clampText(safeTitle, 58);
+      const formattedTitle = clampText(safeTitle, 59);
       document.title = formattedTitle;
 
       // Helper to get or create a meta tag
@@ -95,9 +98,9 @@ export default function SEOHead({
         } catch (_) {}
       };
 
-      // 2. Meta Description (Strictly <= 128 characters for mobile search results)
+      // 2. Meta Description (recipe pages target 150–160; cap prevents runaway copy)
       const safeDesc = (description && typeof description === 'string') ? description.trim() : HOMEPAGE_METADATA.en.description;
-      const formattedDescription = clampText(safeDesc, 128);
+      const formattedDescription = clampText(safeDesc, 160);
       setMetaTag('name', 'description', formattedDescription);
 
       // Ensure mobile-friendly responsive viewport without restrictive zoom disabling
@@ -114,15 +117,45 @@ export default function SEOHead({
            window.location.hash?.includes('/admin') ||
            window.location.pathname?.includes('/admin')));
       
-      if (isNoIndex) {
-        setMetaTag('name', 'robots', 'noindex, nofollow');
-      }
-      // NOTE: On public indexable pages, <meta name="robots">, <link rel="canonical">,
-      // and <link rel="alternate"> hreflang tags are rendered strictly on the server side (SSG)
-      // in the initial HTML response. Client-side JS intentionally does NOT modify or inject
-      // canonical or robots tags after hydration to eliminate "Canonical changed by JavaScript" warnings.
+      // Always reset robots so navigating from a private/admin page never leaves a stale noindex
+      setMetaTag(
+        'name',
+        'robots',
+        isNoIndex
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
 
       const resolvedCanonical = resolveCanonicalUrl(canonical, currentLang);
+      const { enUrl, hiUrl, xDefaultUrl } = getAlternateUrls(canonical);
+
+      // Canonical + hreflang are always reconciled on SPA navigation.
+      // Private/noindex routes drop any stale canonical inherited from the static shell.
+      if (typeof document !== 'undefined') {
+        if (isNoIndex) {
+          ['link[rel="canonical"]', 'link[rel="alternate"][hreflang]'].forEach(selector => {
+            try { document.querySelectorAll(selector).forEach(el => el.remove()); } catch (_) {}
+          });
+        } else {
+          const setHeadLink = (selector, attrs, targetHref) => {
+            try {
+              let link = document.querySelector(selector);
+              const currentHref = link?.getAttribute('href') || '';
+              if (currentHref === targetHref) return;
+              if (!link) {
+                link = document.createElement('link');
+                Object.entries(attrs).forEach(([k, v]) => link.setAttribute(k, v));
+                document.head.appendChild(link);
+              }
+              link.setAttribute('href', targetHref);
+            } catch (_) {}
+          };
+          setHeadLink('link[rel="canonical"]', { rel: 'canonical' }, resolvedCanonical);
+          setHeadLink('link[rel="alternate"][hreflang="en"]', { rel: 'alternate', hreflang: 'en' }, enUrl);
+          setHeadLink('link[rel="alternate"][hreflang="hi"]', { rel: 'alternate', hreflang: 'hi' }, hiUrl);
+          setHeadLink('link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default' }, xDefaultUrl);
+        }
+      }
 
       // Safe image URL (Standardized to 1200x630 ratio asset)
       const safeImage = (ogImage && typeof ogImage === 'string') ? ogImage : DEFAULT_OG_IMAGE;
@@ -140,12 +173,15 @@ export default function SEOHead({
       setMetaTag('property', 'og:type', ogType || 'website');
       setMetaTag('property', 'og:site_name', 'Zaayka');
       setMetaTag('property', 'og:locale', currentLang === 'hi' ? 'hi_IN' : 'en_IN');
+      setMetaTag('property', 'og:locale:alternate', currentLang === 'hi' ? 'en_IN' : 'hi_IN');
 
       // If article (recipe), add rich article metadata
       if (ogType === 'article') {
         setMetaTag('property', 'article:publisher', SITE_URL);
         setMetaTag('property', 'article:section', 'Indian Recipes');
         setMetaTag('property', 'article:tag', 'Indian Food, Recipe, Cooking');
+        if (publishedTime) setMetaTag('property', 'article:published_time', publishedTime);
+        if (modifiedTime) setMetaTag('property', 'article:modified_time', modifiedTime);
       }
 
       // 6. Twitter Card Meta Tags (X Previews)
@@ -159,26 +195,7 @@ export default function SEOHead({
       document.documentElement.lang = currentLang || 'en';
 
       // 8. JSON-LD Structured Data Schema
-      const organizationSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Zaayka',
-        url: SITE_URL,
-        logo: `${SITE_URL}/zaayka-logo.webp`,
-        email: 'help@zaayka.in',
-        founder: {
-          '@type': 'Person',
-          name: 'Shahroz Khan'
-        },
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Ward No. 17, Near Majar Shareef, Kakrala',
-          addressLocality: 'Budaun',
-          addressRegion: 'Uttar Pradesh',
-          postalCode: '243637',
-          addressCountry: 'IN'
-        }
-      };
+      // Organization entity lives in src/utils/recipeJsonLd.js (single source of truth).
 
       // BreadcrumbList Schema with Clean Non-Hash URLs
       let breadcrumbSchema = null;
@@ -225,7 +242,10 @@ export default function SEOHead({
               if (Array.isArray(t)) t.forEach(typeStr => ssrDeclaredTypes.add(typeStr));
               else ssrDeclaredTypes.add(t);
             }
-            const itemUrl = item.url || item['@id'] || item.mainEntityOfPage;
+            const itemUrl = item.url || item['@id'] ||
+              (typeof item.mainEntityOfPage === 'string'
+                ? item.mainEntityOfPage
+                : item.mainEntityOfPage?.['@id']);
             if (typeof itemUrl === 'string') {
               const cleanItemUrl = itemUrl.split('#')[0].replace(/\/+$/, '');
               const cleanCanonical = resolvedCanonical.replace(/\/+$/, '');
@@ -273,21 +293,7 @@ export default function SEOHead({
       // Only add Organization fallback if no Organization entity exists in SSR HTML or current schemas
       const hasOrg = ssrDeclaredTypes.has('Organization') || allSchemas.some(s => s?.['@type'] === 'Organization');
       if (!hasOrg) {
-        allSchemas.push({
-          ...organizationSchema,
-          '@id': `${SITE_URL}/#organization`,
-          description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
-          inLanguage: ['en', 'hi'],
-          areaServed: 'India',
-          knowsAbout: [
-            'Indian Cuisine',
-            'Step-by-Step Indian Recipes',
-            'Ingredient-Based Recipe Search',
-            'Indian Cooking Cost Calculation',
-            'Vegetarian Indian Cooking',
-            'Indian Festival Sweets'
-          ]
-        });
+        allSchemas.push(getZaaykaOrganization());
       }
 
       // Remove any previously injected schema scripts by this component
@@ -308,7 +314,7 @@ export default function SEOHead({
     } catch (err) {
       console.warn('SEOHead update error caught safely:', err);
     }
-  }, [title, description, canonical, ogImage, ogType, noindex, schema, breadcrumbs, currentLang]);
+  }, [title, description, canonical, ogImage, ogType, noindex, schema, breadcrumbs, currentLang, publishedTime, modifiedTime]);
 
   return null;
 }

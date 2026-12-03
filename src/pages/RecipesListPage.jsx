@@ -49,7 +49,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
           { name: isHi ? 'होम' : 'Home', item: isHi ? '/hi' : '/' },
           { name: isHi ? 'रेसिपीज़' : 'Recipes', item: isHi ? '/hi/recipes' : '/recipes' }
         ]}
-        schema={[collectionSchema, generateFaqPageJsonLd(seoData.faqs)].filter(Boolean)}
+        schema={[collectionSchema, generateFaqPageJsonLd(seoData.faqs, currentLang)].filter(Boolean)}
       />
 
       <nav aria-label="Breadcrumbs" className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5 font-medium">

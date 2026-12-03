@@ -25,7 +25,7 @@ export const RECIPES_HUB_SEO = {
       },
       {
         "q": "Does Zaayka provide nutritional values and calorie breakdowns?",
-        "a": "Yes, every dish provides estimated calories, protein, carbohydrates, and dietary fats per portion, enabling health-conscious cooks to maintain balanced domestic meal planning with confidence."
+        "a": "Yes, every recipe displays estimated calories, protein, carbohydrates, fat, and fiber per serving, calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017). These are estimates for general informational guidance, not clinical dietary advice."
       },
       {
         "q": "Can I filter recipes by dietary preferences, fasting rules, and regional cuisines?",

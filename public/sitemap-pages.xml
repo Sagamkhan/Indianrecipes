@@ -100,6 +100,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/editorial-policy"/>
   </url>
   <url>
+    <loc>https://www.zaayka.in/methodology</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/methodology"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/methodology"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/methodology"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/methodology</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/methodology"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.zaayka.in/hi/methodology"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/methodology"/>
+  </url>
+  <url>
     <loc>https://www.zaayka.in/privacy-policy</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zaayka.in/privacy-policy"/>

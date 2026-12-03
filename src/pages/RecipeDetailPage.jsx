@@ -11,6 +11,7 @@ import { estimateIngredientCost, estimateRecipeTotalCost } from '../utils/costCa
 import { getRecipeFaqs } from '../utils/recipeSeoData';
 import { getLocalizedRecipe, getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import { getRecipeSensoryGuide, getStepSensoryCue, formatDualMeasurement } from '../data/recipeSensoryData';
+import { getRecipeImageAltOptions } from '../data/recipeImageAlt';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -18,7 +19,10 @@ import { INITIAL_RECIPES } from '../data/initialRecipes';
 import { getRecipeCategoryInfo, getRelatedRecipes } from '../utils/recipeCategoryMap';
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
+import NutritionTable from '../components/NutritionTable';
 import OptimizedImage from '../components/OptimizedImage';
+import RecipeHelpfulGuides from '../components/RecipeHelpfulGuides';
+import { getRecipeHelpfulGuide } from '../data/recipeHelpfulGuides';
 import { 
   formatUnit, 
   formatFlame, 
@@ -61,6 +65,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const recipeMeta = useMemo(() => {
     return getRecipeMetadata(initialRecipe || recipe, currentLang);
   }, [initialRecipe, recipe, currentLang]);
+
+  const heroAlt = useMemo(() => {
+    const options = getRecipeImageAltOptions(recipe || initialRecipe, currentLang);
+    return options[0] || seoH1Title;
+  }, [recipe, initialRecipe, currentLang, seoH1Title]);
 
   const [servings, setServings] = useState(recipe?.servings || 4);
   const [checkedIngredients, setCheckedIngredients] = useState({});
@@ -105,16 +114,6 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     }
     return def;
   };
-
-  const baseCalories = parseNum(recipe.calories, 380);
-  const baseProtein = parseNum(recipe.protein_g, 14);
-  const baseCarbs = parseNum(recipe.carbs_g, 42);
-  const baseFat = parseNum(recipe.fat_g, 12);
-
-  const scaledCalories = Math.round(baseCalories * servingsMultiplier);
-  const scaledProtein = Math.round(baseProtein * servingsMultiplier);
-  const scaledCarbs = Math.round(baseCarbs * servingsMultiplier);
-  const scaledFat = Math.round(baseFat * servingsMultiplier);
 
   const prepTimeMins = parseNum(recipe.prep_time_mins, 15);
   const cookTimeMins = parseNum(recipe.cook_time_mins, 30);
@@ -166,13 +165,15 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     return generateRecipeJsonLd(recipe, {
       servings,
       servingsMultiplier,
-      lang: currentLang
+      lang: currentLang,
+      // Keep schema `name` byte-for-byte identical to the visible H1.
+      name: seoH1Title
     });
-  }, [recipe, servings, servingsMultiplier, currentLang]);
+  }, [recipe, servings, servingsMultiplier, currentLang, seoH1Title]);
 
   const faqPageSchema = useMemo(() => {
-    return generateFaqPageJsonLd(faqs);
-  }, [faqs]);
+    return generateFaqPageJsonLd(faqs, currentLang);
+  }, [faqs, currentLang]);
 
   // Sensory guide profile (Aroma, Texture, Visual, Doneness) & Timed Steps
   const sensory = useMemo(() => {
@@ -182,6 +183,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const timedStepsCount = useMemo(() => {
     return (recipe?.steps || []).filter(s => s.time_display || s.timer_seconds).length;
   }, [recipe?.steps]);
+
+  // Optional practical guide blocks (mistakes, swaps, storage, serving, troubleshooting)
+  const helpfulGuide = useMemo(() => {
+    return getRecipeHelpfulGuide(recipe, currentLang);
+  }, [recipe, currentLang]);
 
   // Find 4 related recipes for smart internal linking (prioritizing category and curated topic clusters)
   const relatedRecipes = useMemo(() => {
@@ -260,6 +266,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         canonical={recipeMeta.canonical}
         ogImage={recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE}
         ogType="article"
+        publishedTime={recipe.date_published || recipe.datePublished || null}
+        modifiedTime={recipe.date_modified || recipe.date_published || recipe.datePublished || null}
         breadcrumbs={[
           { name: currentLang === 'hi' ? 'होम' : 'Home', item: currentLang === 'hi' ? '/hi' : '/' },
           { name: currentLang === 'hi' ? 'रेसिपीज़' : 'Recipes', item: currentLang === 'hi' ? '/hi/recipes' : '/recipes' },
@@ -401,7 +409,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
             <RecipeImage
               src={recipe.image_url}
-              alt={seoH1Title}
+              alt={heroAlt}
               priority={true}
               width={1200}
               height={750}
@@ -632,67 +640,20 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       </div>
 
       {/* =========================================================================
-          NUTRITION FACTS BREAKDOWN CARD (Calories, Protein, Carbs, Fat - No NaN)
+          NUTRITION FACTS — reusable, conditional component (renders only with
+          real values; no fabricated defaults or empty 0 placeholders)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#F97316]" />
-            <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-              {t('nutritionTitle', 'Estimated Nutritional Values')}
-            </h2>
-          </div>
-          <span className="text-[11px] text-neutral-500 font-medium">
-            {t('perServing', 'For')} {servings} {servings === 1 ? 'person' : 'people'}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          {/* Calories */}
-          <div className="p-3.5 rounded-2xl bg-[#FCEEE3]/60 dark:bg-neutral-800/60 border border-orange-200/50 dark:border-neutral-700 text-center">
-            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
-              {t('calories', 'Calories')}
-            </span>
-            <div className="text-base sm:text-lg font-black text-[#F97316] mt-0.5 font-mono">
-              {scaledCalories} <span className="text-xs font-semibold">{t('kcal', 'kcal')}</span>
-            </div>
-          </div>
-
-          {/* Protein */}
-          <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-neutral-800/60 border border-blue-200/50 dark:border-neutral-700 text-center">
-            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
-              {t('protein', 'Protein')}
-            </span>
-            <div className="text-base sm:text-lg font-black text-blue-600 dark:text-blue-400 mt-0.5 font-mono">
-              {scaledProtein}<span className="text-xs font-semibold">g</span>
-            </div>
-          </div>
-
-          {/* Carbs */}
-          <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-neutral-800/60 border border-amber-200/50 dark:border-neutral-700 text-center">
-            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
-              {t('carbs', 'Carbs')}
-            </span>
-            <div className="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5 font-mono">
-              {scaledCarbs}<span className="text-xs font-semibold">g</span>
-            </div>
-          </div>
-
-          {/* Fat */}
-          <div className="p-3.5 rounded-2xl bg-rose-50/60 dark:bg-neutral-800/60 border border-rose-200/50 dark:border-neutral-700 text-center">
-            <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider block">
-              {t('fat', 'Fat')}
-            </span>
-            <div className="text-base sm:text-lg font-black text-rose-600 dark:text-rose-400 mt-0.5 font-mono">
-              {scaledFat}<span className="text-xs font-semibold">g</span>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic text-center sm:text-left pt-1">
-          {t('nutritionDisclaimer', 'Estimated nutritional values (calculated using Indian Food Composition Tables — IFCT 2017).')}
-        </p>
-      </div>
+      <NutritionTable
+        nutrition={{
+          calories: recipe.calories ?? recipe.nutrition?.calories,
+          protein_g: recipe.protein_g ?? recipe.nutrition?.protein_g,
+          carbs_g: recipe.carbs_g ?? recipe.nutrition?.carbs_g,
+          fat_g: recipe.fat_g ?? recipe.nutrition?.fat_g,
+          fiber_g: recipe.fiber_g ?? recipe.nutrition?.fiber_g
+        }}
+        servings={servings}
+        multiplier={servingsMultiplier}
+      />
 
       {/* =========================================================================
           FROM OUR KITCHEN: WHY THIS RECIPE WORKS & CULINARY INSIGHTS
@@ -858,11 +819,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
           {currentLang === 'hi' ? (
             <>
-              <strong>{recipe.title_hi || recipe.title}</strong> को तैयार करने में कुल <strong>{totalTimeMins} मिनट</strong> (तैयारी: {prepTimeMins} मिनट, पकाना: {cookTimeMins} मिनट) का समय लगता है और यह <strong>{servings} लोगों</strong> के लिए पर्याप्त है। भारतीय घरेलू बाजार दरों के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹{recipeCost.totalCost}</strong> (यानी केवल ~<strong>₹{recipeCost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>{recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम'}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>{keyIngredientsList}</em> शामिल हैं।
+              <strong>{recipe.title_hi || recipe.title}</strong> को तैयार करने में कुल <strong>{totalTimeMins} मिनट</strong> (तैयारी: {prepTimeMins} मिनट, पकाना: {cookTimeMins} मिनट) का समय लगता है और यह <strong>{servings} लोगों</strong> के लिए पर्याप्त है। ज़ायका की आधारभूत किराना दरों के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹{recipeCost.totalCost}</strong> (यानी केवल ~<strong>₹{recipeCost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>{recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम'}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>{keyIngredientsList}</em> शामिल हैं।
             </>
           ) : (
             <>
-              <strong>{recipe.title.split('(')[0].trim()}</strong> takes approximately <strong>{totalTimeMins} minutes</strong> in total ({prepTimeMins} mins prep, {cookTimeMins} mins cooking) and yields <strong>{servings} servings</strong>. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately <strong>₹{recipeCost.totalCost}</strong> (~<strong>₹{recipeCost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>{recipe.difficulty || 'Medium'}</strong>, with core ingredients featuring <em>{keyIngredientsList}</em>.
+              <strong>{recipe.title.split('(')[0].trim()}</strong> takes approximately <strong>{totalTimeMins} minutes</strong> in total ({prepTimeMins} mins prep, {cookTimeMins} mins cooking) and yields <strong>{servings} servings</strong>. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately <strong>₹{recipeCost.totalCost}</strong> (~<strong>₹{recipeCost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>{recipe.difficulty || 'Medium'}</strong>, with core ingredients featuring <em>{keyIngredientsList}</em>.
             </>
           )}
         </p>
@@ -995,15 +956,21 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           })}
         </div>
 
+        {/* Nutrition & Cost Estimate H2 */}
+        <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 text-[#F97316]" />
+          <span>Nutrition & Cost Estimate</span>
+        </h2>
+
         {/* Dynamic Summary Cost Card */}
         <div className="p-4 sm:p-5 rounded-2xl bg-[#FCEEE3] dark:bg-[#251D18] border border-orange-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-[#F97316]">
-                {t('costEstimatorTitle', '₹ Live Grocery Cost Estimator')}
+                {t('costEstimatorTitle', '₹ Estimated Grocery Cost')}
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-[#1E1E1E] text-neutral-600 dark:text-neutral-300 border border-orange-200/60 font-semibold">
-                {t('localMarketRates', 'Local Market Rates')}
+                {t('localMarketRates', 'Baseline Reference Rates')}
               </span>
             </div>
             <div className="flex items-baseline gap-2.5">
@@ -1015,8 +982,24 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               </span>
             </div>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic">
-              {t('costDisclaimer', '*Approx. Indian local market price estimate (excluding basic salt & water).')}
+              {t('costDisclaimer', "*Approx. estimate based on Zaayka's baseline grocery basket (excluding salt, water & fuel).")}
             </p>
+            <a
+              href={currentLang === 'hi' ? '/hi/methodology' : '/methodology'}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+                e.preventDefault();
+                if (onNavigate) {
+                  onNavigate('/methodology');
+                } else {
+                  window.location.hash = currentLang === 'hi' ? '/hi/methodology' : '/methodology';
+                }
+              }}
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C2410C] dark:text-orange-300 hover:underline underline-offset-2"
+            >
+              <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              {t('howIsThisCalculated', 'How is this calculated?')}
+            </a>
           </div>
           <button
             onClick={() => {
@@ -1380,6 +1363,13 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       )}
 
       {/* =========================================================================
+          5b. OPTIONAL PRACTICAL GUIDE (Mistakes, Substitutions, Storage,
+              Serving Suggestions & Troubleshooting) — rendered only when
+              structured content exists for this recipe + language.
+      ========================================================================= */}
+      <RecipeHelpfulGuides guide={helpfulGuide} lang={currentLang} />
+
+      {/* =========================================================================
           6. FREQUENTLY ASKED QUESTIONS (Google FAQPage Schema & People Also Ask)
          ========================================================================= */}
       <section className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-4">
@@ -1563,7 +1553,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             </a>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            {t('authorTrustBio', 'Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.')}
+            {t('authorTrustBio', 'Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been kitchen-tested on home gas stoves and induction cooktops. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates and traditional spice proportions.')}
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4">
             <a
@@ -1699,11 +1689,13 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             })}
             <a
               href={currentLang === 'hi' ? `/recipe/${recipe.slug || recipe.id}` : `/hi/recipe/${recipe.slug || recipe.id}`}
+              data-lang-switch={currentLang === 'hi' ? 'en' : 'hi'}
               onClick={(e) => {
                 if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
                 e.preventDefault();
+                const targetLang = currentLang === 'hi' ? 'en' : 'hi';
                 const alt = currentLang === 'hi' ? `/recipe/${recipe.slug || recipe.id}` : `/hi/recipe/${recipe.slug || recipe.id}`;
-                if (onNavigate) onNavigate(alt);
+                if (onNavigate) onNavigate(alt, { forceExactPath: true, targetLang });
                 else window.location.hash = alt;
               }}
               className="px-2.5 py-1 rounded-full bg-[#FCEEE3] dark:bg-orange-950/40 text-[11px] font-bold text-[#C2410C] dark:text-orange-400 hover:underline"

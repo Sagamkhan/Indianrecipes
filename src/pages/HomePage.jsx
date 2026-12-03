@@ -1007,7 +1007,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Veg Pulao',
       rating: 4.5,
       reviews_count: 198,
-      cook_time_display: '20 min',
+      cook_time_display: '30 min',
       difficulty: 'Easy',
       image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80'
     },
@@ -1097,11 +1097,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </p>
             </div>
 
-            {/* Subtitle */}
+            {/* Subtitle — unique value-prop copy (no longer repeats the About/Footer mission paragraph) */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
               {currentLang === 'hi'
-                ? 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।'
-                : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in ₹.'}
+                ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
+                : 'Tested in real kitchens, timed to the minute, and scaled to your family.'}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}

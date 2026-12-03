@@ -1,5 +1,5 @@
 /**
- * Schema.org Structured Data (JSON-LD) Generator for Zaayka (https://zaayka.in)
+ * Schema.org Structured Data (JSON-LD) Generator for Zaayka (https://www.zaayka.in)
  * Adheres 100% to Google Search Central Rich Results Guidelines:
  * - Recipe Rich Result: Cooking times, ingredients, HowToSteps, nutrition, ratings
  * - FAQPage Rich Result: 100% parity with visible accordion content
@@ -8,7 +8,7 @@
  * - Organization: Entity signals & E-E-A-T
  */
 
-import { formatDualMeasurement, getStepSensoryCue } from '../data/recipeSensoryData.js';
+import { buildRecipeJsonLd, getZaaykaOrganization } from './recipeJsonLd.js';
 
 const BASE_URL = 'https://www.zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
@@ -51,215 +51,23 @@ export function getRecipeImageUrls(imageUrl) {
  * 1. Comprehensive Schema.org/Recipe JSON-LD Generator
  */
 export function generateRecipeJsonLd(recipe, options = {}) {
-  if (!recipe) return null;
-
-  const slug = recipe.slug || recipe.id || '';
-  const isHi = options.lang === 'hi';
-  const canonicalUrl = isHi ? `${BASE_URL}/hi/recipe/${slug}` : `${BASE_URL}/recipe/${slug}`;
-  const servings = options.servings || recipe.servings || 4;
-  const multiplier = options.servingsMultiplier || 1;
-
-  // Format ingredients cleanly with dual metric & volumetric measurements
-  const recipeIngredient = (recipe.ingredients || []).map(ing => {
-    const qty = ing.quantity !== undefined ? ing.quantity : (ing.amount !== undefined ? ing.amount : 1);
-    const scaled = (qty * multiplier);
-    const displayQty = (scaled % 1 === 0) ? scaled.toString() : scaled.toFixed(1);
-    const unit = isHi ? (ing.unit_hi || ing.unit || '') : (ing.unit || '');
-    const name = isHi ? (ing.name_hi || ing.name || '') : (ing.name_en || ing.name || '');
-    const dualMeasurement = formatDualMeasurement(displayQty, unit, isHi ? 'hi' : 'en');
-    return `${dualMeasurement} ${name}`.trim();
-  }).filter(Boolean);
-
-  const recipeImages = getRecipeImageUrls(recipe.image_url || recipe.image);
-  const mainFeaturedImageUrl = recipeImages[0] || toAbsoluteImageUrl(recipe.image_url || recipe.image);
-
-  // Format instructions as structured HowToStep objects with explicit timers and sensory cues
-  // Google Rich Result: ensures every HowToStep has step number, name, url, position, image, and text
-  const recipeInstructions = (recipe.steps || []).map((step, idx) => {
-    const stepSpecificImage = step.image_url || step.image || step.imageUrl || step.photo;
-    const stepImageUrl = stepSpecificImage ? toAbsoluteImageUrl(stepSpecificImage) : mainFeaturedImageUrl;
-    const stepNumber = step.step_number || (idx + 1);
-    const stepTitle = (isHi ? step.title_hi : step.title_en) || step.title || (isHi ? `चरण ${stepNumber}` : `Step ${stepNumber}`);
-    const rawInstruction = (isHi ? step.instruction_hi : step.instruction_en) || step.instruction || '';
-
-    // Incorporate timer cue and sensory doneness cue into step text
-    const timerCue = step.time_display ? (isHi ? `[टाइमर: ${step.time_display}] ` : `[Timer: ${step.time_display}] `) : '';
-    const sensoryCue = getStepSensoryCue(step, slug, isHi ? 'hi' : 'en');
-    const sensoryText = sensoryCue ? (isHi ? ` (संवेदी संकेत: ${sensoryCue})` : ` (Sensory cue: ${sensoryCue})`) : '';
-    const fullText = `${timerCue}${rawInstruction}${sensoryText}`.trim();
-
-    const stepObj = {
-      '@type': 'HowToStep',
-      position: idx + 1,
-      name: stepTitle,
-      text: fullText,
-      url: `${canonicalUrl}#step-${stepNumber}`,
-      image: stepImageUrl
-    };
-
-    const stepVideo = step.video_url || step.video;
-    if (stepVideo && typeof stepVideo === 'string' && (stepVideo.startsWith('http://') || stepVideo.startsWith('https://'))) {
-      stepObj.video = {
-        '@type': 'VideoObject',
-        name: stepObj.name,
-        description: stepObj.text,
-        thumbnailUrl: stepImageUrl,
-        contentUrl: stepVideo
-      };
-    }
-
-    return stepObj;
+  return buildRecipeJsonLd(recipe, options.lang || "en", {
+    servings: options.servings,
+    servingsMultiplier: options.servingsMultiplier,
+    name: options.name
   });
-
-  // Map category cleanly
-  let category = 'Main Course';
-  const label = (recipe.category_label || '').toLowerCase();
-  const slugLower = slug.toLowerCase();
-  if (label.includes('mithai') || label.includes('sweet') || slugLower.includes('katli') || slugLower.includes('ladoo') || slugLower.includes('gujiya')) {
-    category = 'Dessert';
-  } else if (label.includes('snack') || label.includes('street') || slugLower.includes('samosa')) {
-    category = 'Snack';
-  } else if (label.includes('breakfast')) {
-    category = 'Breakfast';
-  }
-
-  const prepTime = recipe.prep_time_mins || 15;
-  const cookTime = recipe.cook_time_mins || 30;
-  const totalTime = prepTime + cookTime;
-
-  // Scaled Nutrition
-  const nutrition = {
-    '@type': 'NutritionInformation',
-    calories: `${Math.round((recipe.calories || 420) * multiplier)} calories`,
-    proteinContent: `${Math.round((recipe.protein_g || 14) * multiplier)} g`,
-    carbohydrateContent: `${Math.round((recipe.carbs_g || 35) * multiplier)} g`,
-    fatContent: `${Math.round((recipe.fat_g || 12) * multiplier)} g`,
-    servingSize: `1 serving (${servings} total)`
-  };
-
-  const recipeTitle = isHi ? (recipe.title_hi || recipe.title) : (recipe.title_en || recipe.title);
-  const recipeDesc = isHi ? (recipe.description_hi || recipe.description) : (recipe.description_en || recipe.description);
-
-  const tags = Array.isArray(recipe.dietary_tags) ? recipe.dietary_tags.map(t => String(t).toLowerCase()) : [];
-  const suitableForDiet = [];
-  if (recipe.dietary_type === 'veg' || tags.includes('vegetarian')) {
-    suitableForDiet.push('https://schema.org/VegetarianDiet');
-  }
-  if (tags.includes('vegan')) {
-    suitableForDiet.push('https://schema.org/VeganDiet');
-  }
-  if (tags.includes('gluten-free')) {
-    suitableForDiet.push('https://schema.org/GlutenFreeDiet');
-  }
-
-  const keywordParts = [
-    recipeTitle,
-    recipe.title_en && recipe.title_en !== recipeTitle ? recipe.title_en : '',
-    recipe.cuisine_region || '',
-    recipe.category_label || '',
-    ...(recipe.dietary_tags || []).slice(0, 3),
-    isHi ? 'ज़ायका हिंदी रेसिपी' : 'Zaayka Indian Cuisine',
-    isHi ? 'भारतीय कुकिंग रेसिपी' : 'authentic Indian recipe'
-  ].filter(Boolean);
-
-  const reviewCountVal = recipe.reviews_count || recipe.rating_count || recipe.reviews;
-  const hasRealRating = Boolean(recipe.rating && reviewCountVal && Number(reviewCountVal) > 0);
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Recipe',
-    name: recipeTitle,
-    headline: recipeTitle,
-    inLanguage: isHi ? 'hi' : 'en',
-    image: getRecipeImageUrls(recipe.image_url || recipe.image),
-    author: [
-      {
-        '@type': 'Person',
-        name: 'Shahroz Khan',
-        jobTitle: 'Founder & Culinary Editor',
-        url: `${BASE_URL}/author/shahroz-khan`
-      },
-      {
-        '@type': 'Organization',
-        name: 'Zaayka Culinary Desk',
-        url: `${BASE_URL}/author/shahroz-khan`
-      }
-    ],
-    publisher: {
-      '@type': 'Organization',
-      name: 'Zaayka',
-      url: `${BASE_URL}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/zaayka-logo.webp`
-      }
-    },
-    datePublished: recipe.date_published || '2024-01-15',
-    dateModified: recipe.date_modified || new Date().toISOString().split('T')[0],
-    description: recipeDesc || `Authentic ${recipeTitle} step-by-step recipe with ingredients, cooking timer, and chef tips.`,
-    prepTime: `PT${prepTime}M`,
-    cookTime: `PT${cookTime}M`,
-    totalTime: `PT${totalTime}M`,
-    recipeYield: `${servings} servings`,
-    recipeCategory: category,
-    recipeCuisine: 'Indian',
-    keywords: Array.from(new Set(keywordParts)).join(', '),
-    ...(suitableForDiet.length > 0 ? { suitableForDiet } : {}),
-    recipeIngredient,
-    recipeInstructions,
-    nutrition,
-    ...(hasRealRating ? {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: String(recipe.rating),
-        reviewCount: String(reviewCountVal),
-        bestRating: '5',
-        worstRating: '1'
-      }
-    } : {}),
-    speakable: {
-      '@type': 'SpeakableSpecification',
-      cssSelector: ['#quick-dish-facts', '.quick-dish-summary']
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl,
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['#quick-dish-facts', '.quick-dish-summary']
-      }
-    },
-    // Real video support only: strictly NO placeholder/fake VideoObject per Google Rich Result Guidelines
-    ...((() => {
-      const rawVideo = recipe.video_url || recipe.videoUrl || recipe.video;
-      if (rawVideo && typeof rawVideo === 'string' && (rawVideo.startsWith('http://') || rawVideo.startsWith('https://'))) {
-        return {
-          video: {
-            '@type': 'VideoObject',
-            name: recipeTitle,
-            description: recipeDesc || `Step-by-step video guide for authentic ${recipeTitle}`,
-            thumbnailUrl: recipeImages,
-            contentUrl: rawVideo,
-            uploadDate: recipe.datePublished || '2024-01-15T08:00:00+05:30'
-          }
-        };
-      }
-      return {};
-    })())
-  };
-
-  return schema;
 }
 
 /**
  * 2. Dynamic FAQPage JSON-LD Generator
  */
-export function generateFaqPageJsonLd(faqs) {
+export function generateFaqPageJsonLd(faqs, lang = 'en') {
   if (!Array.isArray(faqs) || faqs.length === 0) return null;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: lang === 'hi' ? 'hi' : 'en',
     mainEntity: faqs.map(faq => ({
       '@type': 'Question',
       name: faq.question || faq.q || '',
@@ -373,43 +181,7 @@ export function generateBreadcrumbListJsonLd(breadcrumbs) {
  * 5. Organization JSON-LD Generator
  */
 export function generateOrganizationJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${BASE_URL}/#organization`,
-    name: 'Zaayka',
-    alternateName: ['ज़ायका', 'Zaayka Recipes'],
-    url: `${BASE_URL}/`,
-    logo: `${BASE_URL}/zaayka-logo.webp`,
-    description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
-    inLanguage: ['en', 'hi'],
-    areaServed: 'India',
-    knowsAbout: [
-      'Indian Cuisine',
-      'Step-by-Step Indian Recipes',
-      'Ingredient-Based Recipe Search',
-      'Indian Cooking Cost Calculation',
-      'Vegetarian Indian Cooking',
-      'Indian Festival Sweets'
-    ],
-    sameAs: [
-      'https://www.trustpilot.com/review/zaayka.in',
-      'https://www.pinterest.com/zaaykain/',
-      'https://www.youtube.com/@zaaykain',
-      'https://www.instagram.com/zaayka.in',
-      'https://www.facebook.com/zaayka.in'
-    ],
-    founder: {
-      '@type': 'Person',
-      name: 'Shahroz Khan'
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      email: 'help@zaayka.in',
-      contactType: 'Customer Support',
-      areaServed: 'IN'
-    }
-  };
+  return getZaaykaOrganization();
 }
 
 /**

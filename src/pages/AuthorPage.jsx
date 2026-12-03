@@ -17,8 +17,8 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
     ? 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka'
     : 'Shahroz Khan — Founder & Culinary Editor | Zaayka';
   const pageDesc = isHi
-    ? 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 पोषण गणना और घरेलू गैस-इंडक्शन तापमान मानक।'
-    : 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017 nutritional calculations, and stove heat calibration.';
+    ? 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 आधारित पोषण अनुमान और घरेलू गैस-इंडक्शन तापमान मानक।'
+    : 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017-based nutritional estimates, and stove heat calibration.';
 
   // ProfilePage & Person Schema for Google E-E-A-T
   const authorSchema = {
@@ -37,7 +37,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         '@type': 'Place',
         name: 'Kakrala, Budaun, Uttar Pradesh, India'
       },
-      description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017 nutritional modeling.',
+      description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017-based nutrition estimates.',
       knowsAbout: [
         'Authentic Indian Regional Cuisine',
         'Traditional Spice Blends (Masalas)',
@@ -133,7 +133,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
               {isHi
                 ? 'शहरोज़ खान भारतीय डिजिटल पाक कला मंच ज़ायका (zaayka.in) के संस्थापक और प्रधान संपादक हैं। ऐतिहासिक शहर ककराला (बदायूं, उत्तर प्रदेश) में जन्मे शहरोज़ ने पारंपरिक उत्तर भारतीय, अवधी, हैदराबादी और दक्षिण भारतीय पारिवारिक व्यंजनों को वैज्ञानिक व घरेलू रसोई मानकों के अनुसार मानकीकृत किया है। इनका मुख्य उद्देश्य भारतीय कुकिंग को हर शुरुआती गृहणी और शौकिया कुक के लिए शत-प्रतिशत आसान, तनावमुक्त और स्वादिष्ट बनाना है।'
-                : 'Shahroz Khan is the founder and culinary editor behind Zaayka (zaayka.in). Raised in the culinary heartland of Kakrala, District Budaun (Uttar Pradesh), Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and verified IFCT nutritional benchmarks.'}
+                : 'Shahroz Khan is the founder and culinary editor behind Zaayka (zaayka.in). Raised in the culinary heartland of Kakrala, District Budaun (Uttar Pradesh), Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutrition estimates.'}
             </p>
           </div>
         </div>
@@ -226,13 +226,13 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">4</span>
               <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
-                {isHi ? 'IFCT 2017 पोषण एवं राशन लागत गणना' : 'IFCT 2017 Nutrition & Mandi Cost Modeling'}
+                {isHi ? 'IFCT 2017 पोषण एवं आधारभूत लागत अनुमान' : 'IFCT 2017 Nutrition & Baseline Cost Estimation'}
               </h3>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               {isHi
-                ? 'आईसीएमआर (ICMR) की राष्ट्रीय पोषण संस्थान द्वारा जारी भारतीय खाद्य संरचना तालिका (IFCT 2017) से पोषण मूल्य और स्थानीय मंडी दरों से खर्च आंका जाता है।'
-                : 'Nutritional macros (calories, protein, carbs, fat) are calculated using the Indian Food Composition Tables (IFCT 2017, ICMR-NIN), paired with weekly APMC retail pricing.'}
+                ? 'आईसीएमआर (ICMR) की राष्ट्रीय पोषण संस्थान द्वारा जारी भारतीय खाद्य संरचना तालिका (IFCT 2017) से पोषण मूल्य और ज़ायका की आधारभूत किराना दरों से खर्च का अनुमान लगाया जाता है।'
+                : 'Nutritional macros (calories, protein, carbs, fat) are calculated using the Indian Food Composition Tables (IFCT 2017, ICMR-NIN), paired with Zaayka’s baseline Indian grocery rates.'}
             </p>
           </div>
         </div>

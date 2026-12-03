@@ -69,7 +69,7 @@ const TRENDING_DISCOVERY_ITEMS = [
     hiTitle: 'ढाबा स्टाइल आलू गोभी मटर बनाने की विधि',
     enTag: 'Dry Sabzi',
     hiTag: 'सूखी सब्ज़ी',
-    mins: 40
+    mins: 35
   },
   {
     id: 'palak-paneer',
@@ -149,17 +149,17 @@ const TRENDING_DISCOVERY_ITEMS = [
     hiTitle: 'देसी घी वेज पुलाव बनाने की आसान विधि',
     enTag: 'One-Pot Rice',
     hiTag: 'खिला पुलाव',
-    mins: 35
+    mins: 50
   },
   {
     id: 'indori-kanda-poha-10-min-breakfast',
     tab: 'snacks',
     path: '/recipe/indori-kanda-poha-10-min-breakfast',
-    enTitle: 'Indori Kanda Poha (10-Min Soft Breakfast)',
+    enTitle: 'Indori Kanda Poha (15-Min Soft Breakfast)',
     hiTitle: 'इंदौरी व मुंबई स्टाइल कांदा पोहा विधि',
-    enTag: '10-Min Meal',
-    hiTag: '10-मिनट नाश्ता',
-    mins: 13
+    enTag: '15-Min Meal',
+    hiTag: '15-मिनट नाश्ता',
+    mins: 15
   },
   {
     id: 'sabudana-khichdi-navratri-vrat',
@@ -170,6 +170,46 @@ const TRENDING_DISCOVERY_ITEMS = [
     enTag: 'Navratri Vrat',
     hiTag: 'व्रत स्पेशल',
     mins: 22
+  },
+  {
+    id: 'royal-shahi-pulao',
+    tab: 'biryani',
+    path: '/recipe/royal-shahi-pulao',
+    enTitle: 'Royal Shahi Pulao (Nawabi Saffron Rice)',
+    hiTitle: 'शाही रॉयल पुलाव बनाने की विधि',
+    enTag: 'Royal Feast',
+    hiTag: 'नवाबी पुलाव',
+    mins: 50
+  },
+  {
+    id: 'tikka-dum-biryani',
+    tab: 'biryani',
+    path: '/recipe/tikka-dum-biryani',
+    enTitle: 'Paneer Tikka Dum Biryani (Smoky Layers)',
+    hiTitle: 'पनीर टिक्का दम बिरयानी कैसे बनाएं',
+    enTag: 'Sealed Dum',
+    hiTag: 'स्मोकी दम',
+    mins: 70
+  },
+  {
+    id: 'imli-ki-chutney',
+    tab: 'snacks',
+    path: '/recipe/imli-ki-chutney',
+    enTitle: 'Imli Ki Chutney (Sweet & Tangy Saunth)',
+    hiTitle: 'इमली की खट्टी-मीठी चटनी विधि',
+    enTag: 'Chaat Essential',
+    hiTag: 'चाट की जान',
+    mins: 45
+  },
+  {
+    id: 'malai-kofta-curry',
+    tab: 'dhaba',
+    path: '/recipe/malai-kofta-curry',
+    enTitle: 'Malai Kofta Curry (Restaurant Style)',
+    hiTitle: 'मलाई कोफ्ता करी बनाने की विधि',
+    enTag: 'Shahi Makhani',
+    hiTag: 'रेस्टोरेंट स्टाइल',
+    mins: 65
   }
 ];
 
@@ -193,11 +233,11 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
       ? TRENDING_DISCOVERY_ITEMS.slice(0, 12)
       : TRENDING_DISCOVERY_ITEMS.filter(item => item.tab === activeTab);
 
-  const handleLinkClick = (e, targetPath) => {
+  const handleLinkClick = (e, targetPath, targetLang) => {
     if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
     if (onNavigate) {
       e.preventDefault();
-      onNavigate(targetPath);
+      onNavigate(targetPath, targetLang ? { forceExactPath: true, targetLang } : {});
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -226,7 +266,8 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
 
         <a
           href={isHi ? '/' : '/hi'}
-          onClick={(e) => handleLinkClick(e, isHi ? '/' : '/hi')}
+          data-lang-switch={isHi ? 'en' : 'hi'}
+          onClick={(e) => handleLinkClick(e, isHi ? '/' : '/hi', isHi ? 'en' : 'hi')}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF8F3] dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-xs font-bold text-[#C2410C] dark:text-orange-400 hover:bg-[#FCEEE3] transition shrink-0 self-start md:self-auto"
         >
           <Globe className="w-3.5 h-3.5" />

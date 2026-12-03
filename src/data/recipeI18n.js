@@ -31,7 +31,7 @@ export const SLUG_TO_EN_TITLE = {
   'paneer-butter-masala': 'Shahi Paneer Butter Masala',
   'mutton-dum-biryani': 'Kolkata Shahi Mutton Dum Biryani',
   'sheer-khurma': 'Shahi Kesari Sheer Khurma',
-  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 35 Min)',
+  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 50 Min)',
   'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
   'kaju-katli': 'Halwai Style Kaju Katli',
   'besan-ladoo': 'Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)',
@@ -50,7 +50,7 @@ export const SLUG_TO_EN_TITLE = {
   'mini-veg-uttapam': 'Mini Rainbow Veg Uttapam',
   'curd-rice': 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
   'chole-bhature': 'Amritsari Pindi Chole Bhature',
-  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min)',
+  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)',
   'matar-paneer': 'Shahi Matar Paneer Recipe (Restaurant Style)',
   'palak-paneer': 'Lehsuni Palak Paneer',
   'bhindi-do-pyaza': 'Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)',
@@ -70,7 +70,11 @@ export const SLUG_TO_EN_TITLE = {
   'restaurant-style-dal-makhani-cooker': 'Creamy Dal Makhani Recipe in Cooker (Restaurant Style)',
   'dhaba-style-rajma-chawal-cooker': 'Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker',
   'restaurant-style-jeera-rice-fluffy': 'Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)',
-  'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (10-Minute Soft Breakfast)'
+  'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)',
+  'royal-shahi-pulao': 'Royal Shahi Pulao Recipe (Nawabi Saffron Rice)',
+  'tikka-dum-biryani': 'Paneer Tikka Dum Biryani Recipe (Smoky & Layered)',
+  'imli-ki-chutney': 'Imli Ki Chutney Recipe (Sweet & Tangy Saunth)',
+  'malai-kofta-curry': 'Malai Kofta Curry Recipe (Restaurant Style)'
 };
 
 export const SLUG_TO_HI_TITLE = {
@@ -118,7 +122,11 @@ export const SLUG_TO_HI_TITLE = {
   'restaurant-style-dal-makhani-cooker': 'क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल)',
   'dhaba-style-rajma-chawal-cooker': 'ढाबा स्टाइल पंजाबी राजमा चावल कुकर में',
   'restaurant-style-jeera-rice-fluffy': 'रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल)',
-  'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (10 मिनट में सॉफ्ट नाश्ता)'
+  'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता)',
+  'royal-shahi-pulao': 'शाही रॉयल पुलाव (नवाबी केसरिया चावल)',
+  'tikka-dum-biryani': 'पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)',
+  'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ चटनी)',
+  'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)'
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
@@ -127,7 +135,7 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'paneer-butter-masala': 'उत्तर भारतीय शाकाहारी दावतों का सबसे लोकप्रिय व्यंजन। ताज़ा नरम पनीर के टुकड़ों को मक्खन और काजू की मखमली ग्रेवी में हल्की मिठास और सुगंधित कसूरी मेथी के साथ तैयार किया जाता है।',
   'mutton-dum-biryani': 'धीमी आंच पर पका मखमली मटन, खुशबूदार केसरिया बासमती चावल, सुनहरे भुने आलू और मीठे इत्र की शाही सुगंध से भरपूर कोलकाता बिरयानी।',
   'sheer-khurma': 'ईद का पारंपरिक शाही मीठा पकवान। गाढ़े मलाईदार दूध में देसी घी में भुनी बारीक सेंवई, भीगे छुआरे और मेवों के साथ धीमी आंच पर पकाया गया।',
-  'veg-pulao': 'शुद्ध देसी घी, खिले-खिले बासमती चावल, साबुत खड़े मसाले और ताज़ी रंग-बिरंगी सब्जियों से 35 मिनट में तैयार सुगंधित वेज पुलाव। रायता और पनीर करी के साथ बेहतरीन जोड़ी।',
+  'veg-pulao': 'शुद्ध देसी घी, खिले-खिले बासमती चावल, साबुत खड़े मसाले और ताज़ी रंग-बिरंगी सब्जियों से 50 मिनट में तैयार सुगंधित वेज पुलाव। रायता और पनीर करी के साथ बेहतरीन जोड़ी।',
   'crispy-samosa': 'असली हलवाई स्टाइल कुरकुरा समोसा बिना किसी बुलबुले (no blisters) के। शुद्ध घी के मोयन वाली खस्ता पपड़ी में हींग-अदरक, भुने धनिया और चटपटे आलू-मटर की भरवां स्टफिंग।',
   'kaju-katli': 'शाही भारतीय त्योहारों की सबसे प्रिय मिठाई। उच्च गुणवत्ता वाले काजू के बारीक पाउडर को एक-तार की चाशनी में पकाकर, चांदी के वर्क से सजाकर तैयार की गई मुंह में घुल जाने वाली कतली।',
   'besan-ladoo': 'देसी घी में धीमी आंच पर सिका दानेदार मोटे बेसन का लड्डू, खुशबूदार इलायची और तगार के कुरकुरेपन के साथ। बिना फ्रिज 4 हफ्ते तक ताज़ा रहने वाली दिवाली स्पेशल मिठाई।',
@@ -146,7 +154,7 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'mini-veg-uttapam': 'हल्के, फूले हुए छोटे चावल-दाल के उत्तपम, ऊपर से मीठी मकई, गाजर और पनीर की रंग-बिरंगी टॉपिंग के साथ।',
   'curd-rice': 'दक्षिण भारत का प्रसिद्ध दही चावल (थायिर सादम)। नरम मैश किए चावल, ताज़ा दही-दूध और देसी घी में राई, उड़द दाल, कढ़ी पत्ते व काजू के तड़के के साथ।',
   'chole-bhature': 'पंजाब का सबसे पसंदीदा स्ट्रीट फूड। गहरे रंग के चटपटे पिंडी छोले, चाय पत्ती की पोटली, अनारदाना और हींग-अदरक के लच्छों के तड़के के साथ तैयार किए गए।',
-  'aloo-gobhi-matar': 'हाईवे ढाबा स्टाइल सूखी आलू गोभी मटर की सब्जी। सरसों के तेल में भुने सुनहरे गोभी के फूल, कुरकुरे आलू, मीठी हरी मटर और ताज़ा अदरक के लच्छों के साथ 40 मिनट में तैयार।',
+  'aloo-gobhi-matar': 'हाईवे ढाबा स्टाइल सूखी आलू गोभी मटर की सब्जी। सरसों के तेल में भुने सुनहरे गोभी के फूल, कुरकुरे आलू, मीठी हरी मटर और ताज़ा अदरक के लच्छों के साथ 35 मिनट में तैयार।',
   'matar-paneer': 'रेस्टोरेंट स्टाइल शाही मटर पनीर। प्याज-टमाटर, काजू और भुनी कसूरी मेथी की गाढ़ी मखमली ग्रेवी में मीठी हरी मटर और मुलायम पनीर के टुकड़े।',
   'palak-paneer': 'पौष्टिकता और स्वाद से भरपूर ढाबा स्पेशल डिश। ताज़ा हरी पालक की मखमली प्यूरी में नरम पनीर के टुकड़े और ऊपर से देसी घी में भुने हुए लहसुन का शानदार तड़का।',
   'bhindi-do-pyaza': 'बिना किसी चिपचिपापन के ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा। दो बार भुने प्याज, अमचूर की खटास, अजवाइन और नींबू के रस के साथ 35 मिनट में तैयार।',
@@ -163,10 +171,14 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'delhi-style-crispy-aloo-tikki-chaat': 'चांदनी चौक जैसी करारी और कुरकुरी आलू टिक्की। ठंडे उबले आलुओं में भीगे पोहे की बाइंडिंग, अंदर भुनी हरी मटर की स्टफिंग, ऊपर से ठंडा मीठा दही, सोंठ और तीखी हरी चटनी का लाजवाब स्वाद।',
   'bina-maida-atta-veg-momos-in-kadhai': 'बिना स्टीमर और बिना मैदा के घर की कढ़ाई में साधारण छलनी पर भाप में पकाए गए पौष्टिक गेहूं के आटे के वेज मोमोज़। अंदर क्रंची सब्जियों की चटपटी स्टफिंग और तीखी लाल मोमोज़ चटनी के साथ।',
   'sabudana-khichdi-navratri-vrat': 'नवरात्रि व्रत स्पेशल खिली-खिली साबूदाना खिचड़ी। 1:1 के सही पानी में भीगा साबूदाना, दरदरी भुनी मूंगफली का सुरक्षात्मक लेप, जीरा, कढ़ी पत्ता और देसी घी में सिंकते आलू। बिना चिपके मोतियों जैसी खिली रेसिपी।',
-  'restaurant-style-dal-makhani-cooker': 'ढाबा और रेस्टोरेंट जैसी मखमली दाल मखनी अब प्रेशर कुकर में 40 मिनट में। हथेलियों से रगड़कर धोई गई काली उड़द और राजमा, टमाटर की प्यूरी, ढेर सारा मक्खन, कसूरी मेथी और मलाई का जादुई संगम।',
+  'restaurant-style-dal-makhani-cooker': 'ढाबा और रेस्टोरेंट जैसी मखमली दाल मखनी अब प्रेशर कुकर में 55 मिनट में। हथेलियों से रगड़कर धोई गई काली उड़द और राजमा, टमाटर की प्यूरी, ढेर सारा मक्खन, कसूरी मेथी और मलाई का जादुई संगम।',
   'dhaba-style-rajma-chawal-cooker': 'असली पंजाबी ढाबा स्टाइल रसेदार राजमा चावल कुकर में। कद्दूकस किए प्याज की धीमी भुनाई, साबुत खड़े मसाले और पके राजमा को मैश करके बनाई गई गाढ़ी मखमली तरी बिना किसी कॉर्नफ्लोर के।',
   'restaurant-style-jeera-rice-fluffy': 'शादियों और रेस्टोरेंट जैसा एक-एक दाना खिला हुआ जीरा राइस। पुराने बासमती चावल, देसी घी में चटकते जीरे व खड़े मसालों की खुशबू, और नींबू की कुछ बूंदों से चमकते हुए लंबे-लंबे मोती जैसे चावल।',
-  'indori-kanda-poha-10-min-breakfast': 'इंदौर और मुंबई की गलियों का मशहूर सॉफ्ट कांदा पोहा। जाड़े पोहे को छलनी में धोकर पहले से सीज़न करने की ट्रिक, तली मूंगफली, मुलायम प्याज, उबले आलू और 2 मिनट की हल्की भाप से बनता है रुई जैसा कोमल नाश्ता।'
+  'indori-kanda-poha-10-min-breakfast': 'इंदौर और मुंबई की गलियों का मशहूर सॉफ्ट कांदा पोहा। जाड़े पोहे को छलनी में धोकर पहले से सीज़न करने की ट्रिक, तली मूंगफली, मुलायम प्याज, उबले आलू और 2 मिनट की हल्की भाप से बनता है रुई जैसा कोमल नाश्ता।',
+  'royal-shahi-pulao': 'नवाबी दावतों जैसा शाही रॉयल पुलाव। पुराने बासमती चावल की परतों में केसरिया दूध, देसी घी में तली बरिस्ता, कुरकुरे काजू-किशमिश, मुलायम पनीर और रंग-बिरंगी सब्जियों की शाही खुशबू।',
+  'tikka-dum-biryani': 'रेस्टोरेंट स्टाइल पनीर टिक्का दम बिरयानी घर पर। तवे पर सेके स्मोकी मसाला पनीर, 70% उबले केसरिया बासमती चावल, तली प्याज और पुदीने की परतें, फिर धीमी दम आंच पर सीलबंद पकाई गई।',
+  'imli-ki-chutney': 'समोसा, कचौरी, आलू टिक्की और दही भल्ले का स्वाद दोगुना करने वाली चमकदार खट्टी-मीठी इमली की चटनी। इमली, गुड़, भुना जीरा, सौंफ और सोंठ से बनी बाज़ार जैसी सोंठ चटनी।',
+  'malai-kofta-curry': 'शादियों और रेस्टोरेंट जैसी मलाई कोफ्ता करी। काजू-किशमिश भरी मुलायम पनीर-आलू की कोफ्तियां, मखमली टमाटर-काजू की मखनी ग्रेवी, ताज़ी मलाई और कसूरी मेथी की भीनी खुशबू।'
 };
 
 // Clean Title & Description Resolver
@@ -264,6 +276,22 @@ export const RECIPE_HI_WHY_WORKS = {
   'bina-maida-atta-veg-momos-in-kadhai': {
     lead: 'बिना मैदा गेहूं के आटे के मोमोज़ को पतला और चमकदार बनाने का राज़ आटे को 20 मिनट रेस्ट देना और सब्जियों का पानी निचोड़ना है। कटी पत्तागोभी और गाजर में नमक डालकर 5 मिनट बाद मुट्ठी से दबाकर सारा पानी निकाल दिया जाता है।',
     paragraph2: 'सब्जियों का पानी निचोड़ने से मोमोज़ अंदर से गीले होकर फटते नहीं और सब्जियां क्रंची रहती हैं। कढ़ाई में उबलते पानी के ऊपर ग्रीस की हुई स्टील की छलनी रखकर ढकने से मोमोज़ 10 मिनट में भाप में पककर ट्रांसलूसेंट हो जाते हैं।'
+  },
+  'royal-shahi-pulao': {
+    lead: 'शाही पुलाव की असली खूबसूरती उसकी परतों में है—देसी घी में भुने प्याज की मिठास, केसरिया दूध की सुनहरी लकीरें और हर दाने पर चमकता घी। पुराने बासमती चावल को सिर्फ 20 मिनट भिगोकर पकाने से दाने लंबे और एकदम अलग-अलग रहते हैं।',
+    paragraph2: 'हमारे परीक्षणों में सबसे बड़ा फर्क तवे पर पुलाव को दम देना रहा। नीचे तवा लगाने से केसरिया भाप चावल के हर दाने तक पहुंचती है और पेंदा बिना जले सुनहरा बनता है।'
+  },
+  'tikka-dum-biryani': {
+    lead: 'टिक्का दम बिरयानी का जादू दो चीजों में है—भुने बेसन वाले गाढ़े मैरिनेड से तवे पर सेका पनीर, और 70% उबले चावल की सीलबंद दम परत। भुना बेसन मसाले को पनीर पर पकड़ बनाकर चिपकाए रखता है।',
+    paragraph2: 'अगर चावल पूरा उबाल दिया जाए तो दम में वह टूटकर चिपचिपा हो जाता है। जब दाना दबाने पर तीन टुकड़ों में टूटे, तभी आंच बंद करें और बाकी पकाव धीमी दम भाप पर छोड़ दें।'
+  },
+  'imli-ki-chutney': {
+    lead: 'बाज़ार जैसी इमली की चटनी का राज़ इमली और गुड़ का सही अनुपात है। इमली की तेज़ खटास को गुड़ की गहरी मिठास और भुने जीरे-सौंफ की सोंधी महक संतुलित करती है।',
+    paragraph2: 'चटनी को जितना ठंडा होने देंगे, उतनी ही गाढ़ी होगी। इसलिए आंच से उतारते समय उसे थोड़ा पतला रखें ताकि ठंडा होकर चम्मच से बहने लायक सही गाढ़ापन आए।'
+  },
+  'malai-kofta-curry': {
+    lead: 'मलाई कोफ्ता का असली स्वाद मुलायम कोफ्ते और रेशमी मखनी ग्रेवी के मेल में है। पनीर और उबले आलू को हल्के हाथ से मिलाना जरूरी है—ज्यादा गूंथने से कोफ्ते सख्त और रबर जैसे बन जाते हैं।',
+    paragraph2: 'ग्रेवी को छानने से उसमें रेस्टोरेंट जैसी मखमली चमक आती है। कोफ्तों को आखिर में गरम ग्रेवी में डालें, वरना वे फूलकर टूट जाते हैं और ग्रेवी में घुल जाते हैं।'
   }
 };
 
@@ -286,19 +314,23 @@ export const RECIPE_HI_SUBSTITUTIONS = {
   'hyderabadi-dum-biryani': 'शाकाहारी विकल्प के लिए चिकन की जगह 400 ग्राम ताज़ा पनीर के चौकोर टुकड़े या सोया चाप का प्रयोग करें।',
   'butter-chicken': 'ताज़ी क्रीम न होने पर 3 बड़े चम्मच गाढ़ी मलाई में 1 चम्मच गुनगुना दूध फेंटकर मिलाएं, या काजू का पेस्ट प्रयोग करें।',
   'paneer-butter-masala': 'काजू न होने पर भीगे हुए तरबूज के बीज (मगज) का पेस्ट या ताज़ी घर की मलाई का उपयोग कर सकते हैं।',
-  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 35 Min)',
-  'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
-  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 40 Min)',
+  'veg-pulao': 'पनीर या मटर न होने पर मौसमी सब्जियां, भुने काजू और किशमिश डालकर भी शाही स्वाद लाया जा सकता है। बासमती न हो तो लंबे दाने वाला पुलाव चावल इस्तेमाल करें।',
+  'crispy-samosa': 'मैदे की जगह आधा मैदा और आधा बारीक गेहूं का आटा लें। आलू-मटर की जगह मटर-पनीर या सोया की भरावन भी बनाई जा सकती है।',
+  'aloo-gobhi-matar': 'गोभी न होने पर आलू-मटर में शिमला मिर्च और गाजर डालें। सरसों का तेल न हो तो देसी घी या सूरजमुखी तेल में जीरा और अदरक का तड़का लगाएं।',
   '10-minute-paneer-stuffed-besan-cheela': 'पनीर न होने पर आप कद्दूकस किया हुआ टोफू या उबले आलू और मटर का चटपटा मसाला भी भर सकते हैं।',
   'bhandare-wali-aloo-tamatar-sabzi-cooker': 'अमचूर पाउडर की जगह आधा चम्मच अनारदाना पाउडर या ताज़ा नींबू का रस इस्तेमाल कर सकते हैं।',
-  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
-  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
-  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)',
+  'instant-suji-rava-uttapam-without-curd': 'सूजी की जगह बारीक पिसा हुआ चावल या ओट्स का आटा लें। नींबू न हो तो आधा चम्मच दही या छाछ मिलाकर बैटर को 5 मिनट रेस्ट दें।',
+  'dhaba-style-yellow-dal-tadka-15-mins': 'अरहर दाल न होने पर मसूर या चना दाल का प्रयोग करें। देसी घी की जगह मक्खन लें और कश्मीरी मिर्च न हो तो आधा चम्मच लाल मिर्च पाउडर मिलाएं।',
+  'street-style-masala-maggi-roasted-peanuts': 'मूंगफली की जगह भुने चने या काजू लें। मैगी मसाला कम हो तो चाट मसाला, पाव भाजी मसाला और थोड़ा गरम मसाला मिलाकर स्वाद बढ़ाएं।',
   'bina-oven-tandoori-paneer-tikka-on-tawa': 'पनीर की जगह कड़े टोफू या बटन मशरूम का इस्तेमाल कर सकते हैं। स्मोकी फ्लेवर के लिए तेल में 1 चुटकी स्मोक्ड पेपरिका मिलाएं।',
   'halwai-style-crispy-khasta-moong-dal-kachori': 'मैदे की जगह बारीक गेहूं का आटा और भुना बेसन इस्तेमाल कर सकते हैं; मूंग दाल की जगह भीगी उड़द या चना दाल भी भर सकते हैं।',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'बचे चावल न होने पर ताज़ा बासमती चावल बनाकर 30 मिनट फ्रिज में ठंडा करके इस्तेमाल करें ताकि दाने खिले रहें।',
   'delhi-style-crispy-aloo-tikki-chaat': 'पोहे की जगह 2 चम्मच अरारोट या सिंघाड़े का आटा मिलाकर व्रत वाली फलाहारी टिक्की बना सकते हैं।',
-  'bina-maida-atta-veg-momos-in-kadhai': 'सब्जियों के साथ 100 ग्राम कद्दूकस किया हुआ पनीर, सोया चूरा या बारीक कटे मशरूम भी भर सकते हैं।'
+  'bina-maida-atta-veg-momos-in-kadhai': 'सब्जियों के साथ 100 ग्राम कद्दूकस किया हुआ पनीर, सोया चूरा या बारीक कटे मशरूम भी भर सकते हैं।',
+  'royal-shahi-pulao': 'केसर न हो तो 2 चम्मच गुनगुने दूध में चुटकी भर हल्दी घोलकर सुनहरा रंग लाएं। पनीर हटाकर सब्जियां दोगुनी कर दें या भुने काजू-किशमिश बढ़ा दें।',
+  'tikka-dum-biryani': 'पनीर की जगह सोया चाप या बटन मशरूम लें। गाढ़ा दही न हो तो साधारण दही को मलमल में 30 मिनट लटकाकर हंग कर्ड बनाएं।',
+  'imli-ki-chutney': 'गुड़ न हो तो 4 बड़े चम्मच चीनी या 3 बड़े चम्मच शहद लें और 2 मिनट ज्यादा पकाएं। 4 मुलायम बीज रहित खजूर मिलाने से चटनी में गहरी मिठास आती है।',
+  'malai-kofta-curry': 'बिना प्याज-लहसुन बनाने के लिए प्याज हटाकर काजू का पेस्ट दोगुना करें। हल्का संस्करण चाहिए तो कोफ्ते एयरफ्रायर में सेंकें और क्रीम की जगह दूध लें।'
 };
 
 export const RECIPE_HI_FINISHING = {
@@ -357,6 +389,22 @@ export const RECIPE_HI_FINISHING = {
   'bina-maida-atta-veg-momos-in-kadhai': {
     best_served_with: 'तीखी लाल मिर्च-लहसुन-टमाटर की मोमोज़ चटनी और गरमा-गरम वेज थुकपा सूप के साथ परोसें।',
     storage_and_reheating: 'स्टीम मोमोज़ 24 घंटे फ्रिज में ताज़ा रहते हैं। दोबारा गर्म करने के लिए 3 मिनट भाप दें या तिल के तेल में कोथे मोमोज़ की तरह सेकें।'
+  },
+  'royal-shahi-pulao': {
+    best_served_with: 'ठंडे बूंदी रायते, शाही पनीर या दाल मखनी और खीरा-प्याज के सलाद के साथ परोसें।',
+    storage_and_reheating: 'फ्रिज में एयरटाइट डिब्बे में 2 दिन तक ताज़ा रहता है। दोबारा गर्म करते समय 1 बड़ा चम्मच दूध या पानी छिड़ककर 5 मिनट ढककर भाप दें।'
+  },
+  'tikka-dum-biryani': {
+    best_served_with: 'बुरानी रायता, मिर्ची का सालन और नींबू-प्याज के सलाद के साथ गरमा-गरम परोसें।',
+    storage_and_reheating: 'फ्रिज में 3 दिन तक सुरक्षित रहती है। दोबारा गर्म करने से पहले 2 बड़े चम्मच दूध छिड़कें और 6 मिनट ढककर धीमी आंच पर भाप दें।'
+  },
+  'imli-ki-chutney': {
+    best_served_with: 'हलवाई स्टाइल समोसा, खस्ता कचौरी, आलू टिक्की चाट, दही भल्ला और पकौड़ों के साथ परोसें।',
+    storage_and_reheating: 'पूरी तरह ठंडा करके साफ कांच के जार में फ्रिज में 3 हफ्ते तक रखें। गाढ़ी हो जाए तो 1 चम्मच गर्म पानी मिलाकर चलाएं।'
+  },
+  'malai-kofta-curry': {
+    best_served_with: 'बटर नान, लच्छा पराठा, जीरा राइस और ठंडे प्याज के सलाद के साथ परोसें।',
+    storage_and_reheating: 'ग्रेवी और कोफ्ते अलग-अलग डिब्बों में फ्रिज में 2 दिन रखें। ग्रेवी को धीमी आंच पर गर्म करें और कोफ्ते परोसने से ठीक पहले डालें।'
   }
 };
 
@@ -444,6 +492,34 @@ export const RECIPE_HI_ARTICLES = {
     ingredientsGuide: 'बारीक पिसा हुआ 100% साबुत गेहूं का आटा लें। स्टफिंग के लिए बारीक कद्दूकस की हुई पत्तागोभी, गाजर, हरी शिमला मिर्च, बारीक कटे प्याज, अदरक और लहसुन लें। असली रसीलेपन के लिए 1 चम्मच मक्खन या तिल का तेल, थोड़ी कुटी काली मिर्च और चुटकी भर सोया सॉस मिलाएं। मोमोज़ की तीखी चटनी के लिए साबुत सूखी लाल मिर्च, पके टमाटर और ढेर सारा लहसुन चाहिए।',
     techniqueSecrets: 'सबसे महत्वपूर्ण स्टेप: कद्दूकस की हुई पत्तागोभी और गाजर में आधा चम्मच नमक मिलाकर 5 मिनट रखें, फिर सूती कपड़े में डालकर दोनों हाथों से निचोड़कर सारा पानी निकाल दें! अगर पानी नहीं निचोड़ा तो मोमोज़ बेलते समय फट जाएंगे और अंदर से गीले हो जाएंगे। पूरी को किनारों से बिल्कुल पतला और बीच में से थोड़ा मोटा बेलें। कढ़ाई में पानी उबलने के बाद छन्नी को तेल से अच्छी तरह ग्रीस करें। मोमोज़ को तेज़ भाप पर ठीक 10 से 12 मिनट पकाएं। जब मोमोज़ का रंग हल्का चमकदार और छूने पर चिपचिपा न लगे, तब वे पूरी तरह पक चुके हैं।',
     servingAndStorage: 'कढ़ाई से उतारते ही गरमा-गरम तीखी लाल मिर्च-टमाटर-लहसुन की मोमोज़ चटनी और मेयोनीज़ के साथ परोसें। साथ में गर्मागर्म क्लियर वेजिटेबल सूप लें। पके हुए मोमोज़ को 24 घंटे फ्रिज में रख सकते हैं। दोबारा गर्म करने के लिए 2 मिनट भाप दें या तवे पर 1 चम्मच तेल डालकर 2 मिनट सेक लें (कोथे मोमोज़ स्टाइल)।'
+  },
+  'royal-shahi-pulao': {
+    story: 'लखनऊ के पुराने नवाबी घरानों की दावतों में जब बड़ी सुनहरी हांडी का ढक्कन खुलता था, तो पहले केसर और घी की खुशबू पूरे दालान में फैलती थी, फिर एक-एक करके काजू, किशमिश और तली प्याज की परतें नज़र आती थीं। शाही पुलाव वही दस्तरख्वान है जहां चावल सिर्फ अनाज नहीं, बल्कि मेहमाननवाज़ी का प्रतीक बन जाता है।',
+    authenticity: 'आजकल कई जगह पुलाव को बिरयानी की तरह भारी मसालों में डुबो दिया जाता है, लेकिन असली शाही पुलाव हल्का, मीठा और सुगंधित होता है। इसकी पहचान शाही जीरा, हरी इलायची और केसर की नाज़ुक खुशबू है। हम इसमें प्याज-टमाटर की भारी ग्रेवी नहीं, बल्कि दही और घी में हल्का भुना मसाला इस्तेमाल करते हैं ताकि हर दाना अलग चमके।',
+    ingredientsGuide: 'पुलाव के लिए कम से कम एक साल पुराना लंबा बासमती चावल चुनें। काजू छोटे और किशमिश बड़ी लें ताकि वे घी में फूलकर स्वाद दें। केसर को 2 चम्मच गुनगुने दूध में 10 मिनट भिगोएं। पनीर के टुकड़े 1 इंच के रखें ताकि दम में टूटें नहीं।',
+    techniqueSecrets: 'चावल को सिर्फ 20 मिनट भिगोएं, ज्यादा देर भिगोने पर दाने फूलकर टूट जाते हैं। पुलाव में पानी का अनुपात 1:1.5 रखें और पानी पहले से गर्म डालें। दम से पहले एक बार हल्की कलछी से नीचे से ऊपर उठाएं, फिर ढक्कन बंद करके आंच बिल्कुल धीमी कर दें।',
+    servingAndStorage: 'ठंडे बूंदी रायते और शाही पनीर के साथ परोसें। बचा पुलाव फ्रिज में 2 दिन ताज़ा रहता है; दोबारा गर्म करते समय थोड़ा दूध छिड़ककर ढककर भाप दें।'
+  },
+  'tikka-dum-biryani': {
+    story: 'घर पर बच्चों के जन्मदिन या दोस्तों की शाम की पार्टी में जब सबको बिरयानी चाहिए लेकिन कोई नॉन-वेज नहीं खाता, तब पनीर टिक्का दम बिरयानी सबसे शानदार जवाब है। तवे पर सेके टिक्के के काले धब्बे और केसरिया चावल की परतें मिलकर पूरे घर को रेस्टोरेंट जैसी महक से भर देती हैं।',
+    authenticity: 'असली टिक्का दम बिरयानी में पनीर पहले मैरिनेट होकर तवे पर सिकता है, फिर दम में अपने रस में पकता है। अगर पनीर को सीधे चावल के नीचे कच्चा रख दें, तो वह पानी छोड़ देगा और बिरयानी गीली हो जाएगी। भुना बेसन और हंग कर्ड वाला मैरिनेड यही नमी रोकता है।',
+    ingredientsGuide: 'पनीर ठोस और ताज़ा लें, नरम पनीर दम में टूट जाता है। हंग कर्ड के लिए साधारण दही को मलमल में 30 मिनट लटकाएं। कश्मीरी मिर्च रंग देगी और तीखापन कम रखेगी। बासमती चावल पुराना लें और उबालते पानी में नमक अच्छा डालें।',
+    techniqueSecrets: 'चावल 70% ही उबालें; दाना दबाने पर तीन टुकड़ों में टूटे। टिक्के को तवे पर सिर्फ रंग लाने तक सेकें, पूरा न पकाएं। परत लगाने के बाद हांडी के नीचे तवा रखकर दम दें ताकि पेंदा न जले। गैस बंद करके 5 मिनट ढककर रखना बहुत जरूरी है।',
+    servingAndStorage: 'बुरानी रायता और मिर्ची के सालन के साथ गरमा-गरम परोसें। 3 दिन फ्रिज में रख सकते हैं; दोबारा गर्म करते समय दूध छिड़ककर धीमी भाप दें।'
+  },
+  'imli-ki-chutney': {
+    story: 'दिल्ली के किसी नुक्कड़ पर समोसे के साथ जो पतली, चमकदार और खट्टी-मीठी चटनी मिलती है, वही गुड़-इमली की सोंठ किसी भी चाट की जान है। घर पर जब एक बार यह जार भरकर बन जाए, तो समोसा, कचौरी, पकौड़ा और दही भल्ला—सब कुछ बाज़ार जैसा लगने लगता है।',
+    authenticity: 'बाज़ार की चटनी में कई बार सिर्फ चीनी और सिंथेटिक रंग होते हैं। हमारी रसोई में इमली का असली गूदा, देसी गुड़, भुना जीरा और सोंठ ही रंग और स्वाद देते हैं। गुड़ की मिठास इमली की तेज़ खटास को ऐसे संतुलित करती है कि चटनी मुंह में पानी ला दे।',
+    ingredientsGuide: 'बीज रहित इमली लें ताकि छानने में मेहनत कम लगे। गुड़ पुराना और सूखा हो तो चटनी में गहरा रंग आता है। भुना जीरा पहले से कुटा हुआ लें तो सुगंध तेज़ रहती है। काला नमक चटनी को चाट वाला असली स्वाद देता है।',
+    techniqueSecrets: 'इमली को गर्म पानी में 15 मिनट से कम न भिगोएं। गूदा निचोड़कर छलनी से छानें, रेशे न रखें। चटनी को धीमी आंच पर पकाएं और लगातार चलाएं। आंच से उतारते समय थोड़ी पतली रखें क्योंकि ठंडी होकर वह गाढ़ी होती है।',
+    servingAndStorage: 'समोसा, कचौरी, आलू टिक्की और दही भल्ला के साथ परोसें। साफ जार में फ्रिज में 3 हफ्ते तक रख सकते हैं।'
+  },
+  'malai-kofta-curry': {
+    story: 'शादी के बड़े डिनर में जब सोने की कटोरी में मलाई कोफ्ता आता था, तो बच्चे पहले कोफ्ता ढूंढते और बड़े उसकी मखमली ग्रेवी को नान से साफ करते। आज वही शाही व्यंजन घर की रसोई में भी बन सकता है—बस कोफ्ते मुलायम और ग्रेवी रेशम जैसी होनी चाहिए।',
+    authenticity: 'रेस्टोरेंट में कोफ्ते अक्सर मैदा और आलू के ज्यादा अनुपात में बनते हैं जिससे वे भारी लगते हैं। हमारी रेसीपी में पनीर की मात्रा अधिक है और उबले आलू सिर्फ बाइंडिंग के लिए हैं। ग्रेवी को छानने से उसमें वह मखमली चमक आती है जो रेस्टोरेंट की पहचान है।',
+    ingredientsGuide: 'ताज़ा मलाईदार पनीर कद्दूकस करें। आलू उबलकर पूरी तरह ठंडे हों तभी मिलाएं, वरना नमी से कोफ्ते फटते हैं। स्टफिंग के लिए काजू और किशमिश छोटे टुकड़ों में लें। काजू की ग्रेवी के लिए 15 मिनट गर्म पानी में भिगोएं ताकि पेस्ट चिकना बने।',
+    techniqueSecrets: 'कोफ्ते का मिश्रण हल्के हाथ से बांधें, ज्यादा गूंथने से वे सख्त हो जाते हैं। तेल मध्यम गर्म रखें; तेज़ तेल में कोफ्ते बाहर से जल्दी ब्राउन होकर अंदर कच्चे रह जाते हैं। ग्रेवी उबाल आने के बाद ही मलाई मिलाएं और आंच धीमी रखें। परोसने से पहले ही कोफ्ते ग्रेवी में डालें।',
+    servingAndStorage: 'बटर नान, लच्छा पराठा और जीरा राइस के साथ परोसें। ग्रेवी और कोफ्ते अलग रखें; 2 दिन के अंदर खा लें।'
   }
 };
 
@@ -492,8 +568,8 @@ const LONG_TAIL_FAQS = {
       answer: 'Yes! This velvety tomato-cashew butter gravy is the classic North Indian restaurant base. While paneer cubes simmer gently inside the gravy, if you are making Kofta Curry, always pour warm makhani gravy over crisp fried koftas right before serving so they stay tender without turning soggy.'
     },
     hi: {
-      question: 'क्या इस शाही पनीर बटर मसाला ग्रेवी से मलाई कोफ्ता या कोफ्ता करी (Kofta Curry Kaise Banaye) भी बन सकती है?',
-      answer: 'हाँ, यह टमाटर-काजू की मखमली मखनी ग्रेवी उत्तर भारतीय रेस्टोरेंट कोफ्ता करी का भी असली आधार है। पनीर को ग्रेवी के साथ उबाला जाता है, जबकि कोफ्ता करी बनाते समय तले हुए गरम कोफ्तों को प्लेट में रखकर ऊपर से गुनगुनी ग्रेवी डालें ताकि कोफ्ते टूटें नहीं।'
+      question: 'क्या इस शाही पनीर बटर मसाला ग्रेवी से मलाई कोफ्ता या कोफ्ता करी कैसे बनाएं?',
+      answer: 'हाँ, इस टमाटर-काजू की मखमली मखनी ग्रेवी से आप घर पर कोफ्ता करी बना सकते हैं। पनीर को ग्रेवी के साथ उबाला जाता है, जबकि कोफ्ता करी बनाते समय तले हुए गरम कोफ्तों को प्लेट में रखकर ऊपर से गुनगुनी ग्रेवी डालें ताकि कोफ्ते टूटें नहीं।'
     }
   },
   'palak-paneer': {
@@ -512,7 +588,7 @@ const LONG_TAIL_FAQS = {
       answer: 'To make quick imli ki chutney, soak 50g seedless tamarind in hot water for 15 minutes, extract the pulp, and simmer with 60g grated jaggery, 1/2 tsp roasted cumin powder, ginger powder (saunth), black salt, and Kashmiri chili for 8–10 minutes until glossy and lightly syrupy.'
     },
     hi: {
-      question: 'हलवाई स्टाइल समोसे के साथ परोसने के लिए घर पर खट्टी-मीठी इमली की चटनी (Imli ki Chutney Kaise Banaye) कैसे बनाएं?',
+      question: 'हलवाई स्टाइल समोसे के साथ परोसने के लिए घर पर खट्टी-मीठी इमली की चटनी कैसे बनाएं?',
       answer: 'इमली की चटनी बनाने के लिए 50 ग्राम बीज रहित इमली को 15 मिनट गर्म पानी में भिगोकर गूदा छान लें। इसे 60 ग्राम गुड़, आधा चम्मच भुना जीरा पाउडर, सोंठ पाउडर, काला नमक और कश्मीरी लाल मिर्च के साथ 8-10 मिनट धीमी आंच पर पकाएं जब तक चटनी चमकदार व गाढ़ी न हो जाए।'
     }
   },
@@ -522,7 +598,7 @@ const LONG_TAIL_FAQS = {
       answer: 'Simmer strained seedless tamarind pulp with equal jaggery (gur), dry ginger powder, roasted cumin, fennel powder, and black salt on low heat for 10 minutes until it coats the back of a spoon cleanly—giving your Aloo Tikki Chaat authentic Chandni Chowk balance.'
     },
     hi: {
-      question: 'आलू टिक्की चाट के लिए बाज़ार जैसी इमली की मीठी चटनी (Imli ki Chutney Kaise Banaye) घर पर कैसे बनाएं?',
+      question: 'आलू टिक्की चाट के लिए बाज़ार जैसी इमली की चटनी कैसे बनाएं?',
       answer: 'छने हुए इमली के गूदे को बराबर मात्रा में गुड़, सोंठ (सूखी अदरक) पाउडर, भुना जीरा, सौंफ पाउडर और काले नमक के साथ धीमी आंच पर 10 मिनट पकाएं। ठंडा होने पर यह गाढ़ी सोंठ चटनी आलू टिक्की और दही के साथ चांदनी चौक जैसा स्वाद देती है।'
     }
   },
@@ -532,8 +608,8 @@ const LONG_TAIL_FAQS = {
       answer: 'Two rules ensure halwai-grade flakiness: roast the spiced moong dal filling completely dry so zero steam builds inside, and always drop stuffed kachoris into barely warm oil (around 130°C) on the lowest flame so they rise slowly and crisp evenly over 15–20 minutes.'
     },
     hi: {
-      question: 'हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि (Halwai Jaisi Kachori Banane Ki Vidhi) में कचौरी फूटने से कैसे बचाएं?',
-      answer: 'दो बातें सबसे ज़रूरी हैं: पहला, भुनी हुई मूंग दाल की भरावन पूरी तरह सूखी और भुरभुरी हो ताकि तलते समय अंदर भाप न बने; दूसरा, कचौरियों को बिल्कुल गुनगुने तेल में धीमी आंच पर 15-20 मिनट सेकें ताकि वे बिना फटे गुब्बारे जैसी फूलें और हफ्तों खस्ता रहें।'
+      question: 'हलवाई जैसी कचौड़ी बनाने की विधि (खस्ता मूंग दाल कचौरी) में कचौड़ी फूटने से कैसे बचाएं?',
+      answer: 'दो बातें सबसे ज़रूरी हैं: पहला, भुनी हुई मूंग दाल की भरावन पूरी तरह सूखी और भुरभुरी हो ताकि तलते समय अंदर भाप न बने; दूसरा, कचौड़ी को बिल्कुल गुनगुने तेल में धीमी आंच पर 15-20 मिनट सेकें ताकि वे बिना फटे गुब्बारे जैसी फूलें और हफ्तों खस्ता रहें।'
     }
   },
   'bhandare-wali-aloo-tamatar-sabzi-cooker': {
@@ -542,8 +618,8 @@ const LONG_TAIL_FAQS = {
       answer: 'Roughly crushing a third of the boiled potatoes directly into the simmering tomato-coriander broth naturally thickens the curry. Blooming crushed whole coriander seeds, hing (asafoetida), cumin, ginger, and kasuri methi in hot ghee builds deep temple-style aroma.'
     },
     hi: {
-      question: 'बिना प्याज-लहसुन के भंडारे वाली आलू टमाटर की सब्जी (Aloo Tamatar Ki Sabzi Bhandare Wali) गाढ़ी और चटपटी कैसे बनती है?',
-      answer: 'एक-तिहाई उबले आलुओं को हाथ से बारीक मसलकर टमाटर की तरी में मिलाने से बिना प्याज-लहसुन के ही गाढ़ी ग्रेवी बनती है। देसी घी में कुटा साबुत धनिया, तेज़ हींग, अदरक, अमचूर और कसूरी मेथी का तड़का असली भंडारे वाली खुशबू देता है।'
+      question: 'बिना प्याज-लहसुन के आलू टमाटर की सब्जी भंडारे वाली गाढ़ी और चटपटी कैसे बनती है?',
+      answer: 'एक-तिहाई उबले आलुओं को हाथ से बारीक मसलकर टमाटर की तरी में मिलाने से बिना प्याज-लहसुन के ही गाढ़ी आलू टमाटर की सब्जी भंडारे वाली स्टाइल में बनती है। देसी घी में कुटा साबुत धनिया, तेज़ हींग, अदरक, अमचूर और कसूरी मेथी का तड़का असली खुशबू देता है।'
     }
   },
   'bhindi-do-pyaza': {
@@ -594,6 +670,216 @@ const LONG_TAIL_FAQS = {
     hi: {
       question: 'रेस्टोरेंट स्टाइल मिक्स वेज सब्जी में सभी सब्जियां रंगीन और खिली-खिली कैसे रखें?',
       answer: 'सब्जियों को कुकर में एक साथ न उबालें। गाजर, बीन्स, गोभी और शिमला मिर्च को अलग से कड़ाही में 80% तक भूनकर पकाएं और अंत में तैयार प्याज-टमाटर-काजू की मखनी ग्रेवी और पनीर के साथ मिलाएं।'
+    }
+  },
+  'royal-shahi-pulao': {
+    en: {
+      question: 'What is the difference between Royal Shahi Pulao and Hyderabadi Dum Biryani?',
+      answer: 'Shahi pulao is a lighter, mildly sweet Nawabi rice dish where soaked rice cooks directly with saffron milk, ghee, nuts and vegetables in one pot. Dum biryani is a layered dish of parboiled rice and a rich marinated meat or paneer base, sealed and slow-cooked for a stronger, smoky flavour.'
+    },
+    hi: {
+      question: 'रॉयल शाही पुलाव और हैदराबादी दम बिरयानी में क्या अंतर है?',
+      answer: 'शाही पुलाव हल्का और हल्का मीठा नवाबी पुलाव है जिसमें भीगे चावल सीधे केसरिया दूध, घी, मेवों और सब्जियों के साथ एक ही बर्तन में पकते हैं। दम बिरयानी में 70% उबले चावल और मैरिनेट किए मीट या पनीर की परतें लगाकर सीलबंद दम पर पकाया जाता है, जिससे धुआंदार गहरा स्वाद आता है।'
+    }
+  },
+  'tikka-dum-biryani': {
+    en: {
+      question: 'Can I make Tikka Dum Biryani without a handi or charcoal?',
+      answer: 'Yes. Use any heavy-bottomed pot with a tight lid. Place it on a flat tawa over the lowest flame so the base does not scorch, and seal the rim with foil or dough. For smoke, place a small steel bowl with a live coal and a teaspoon of ghee inside the pot for the last 2 minutes, then cover immediately.'
+    },
+    hi: {
+      question: 'क्या बिना हांडी और कोयले के टिक्का दम बिरयानी बन सकती है?',
+      answer: 'जी हाँ। किसी भी भारी तले वाले बर्तन का ढक्कन कसकर बंद करके इस्तेमाल करें। बर्तन को तवे पर रखकर सबसे धीमी आंच पर पकाएं ताकि पेंदा न जले और किनारों को फॉयल या आटे से सील करें। धुएं के लिए आखिरी 2 मिनट में बर्तन के अंदर जलता कोयला और आधा चम्मच घी वाली छोटी कटोरी रखकर तुरंत ढक दें।'
+    }
+  },
+  'imli-ki-chutney': {
+    en: {
+      question: 'How long does homemade imli ki chutney last, and how do I fix a bitter or too-thick chutney?',
+      answer: 'Stored in a clean glass jar in the fridge, it stays fresh for 2 to 3 weeks. If it turns bitter, the jaggery was likely scorched—add 1 teaspoon of tamarind pulp and a pinch of salt to balance it. If it becomes too thick, stir in 1 to 2 tablespoons of hot water.'
+    },
+    hi: {
+      question: 'घर की इमली की चटनी कितने दिन चलती है और कड़वी या ज्यादा गाढ़ी हो जाए तो क्या करें?',
+      answer: 'साफ कांच के जार में फ्रिज में रखने पर यह 2 से 3 हफ्ते तक ताज़ा रहती है। अगर चटनी कड़वी लगे तो गुड़ जल गया होगा—1 चम्मच इमली का गूदा और चुटकी भर नमक मिलाकर स्वाद संतुलित करें। ज्यादा गाढ़ी हो जाए तो 1-2 चम्मच गर्म पानी मिलाकर चलाएं।'
+    }
+  },
+  'malai-kofta-curry': {
+    en: {
+      question: 'Why do malai koftas break while frying or in the gravy, and how do I prevent it?',
+      answer: 'Koftas break when the paneer-potato mix is too wet, over-kneaded, or fried in very hot oil. Squeeze grated paneer lightly, add cornflour to bind, shape gently, and fry on medium heat. Always add fried koftas to warm gravy just before serving instead of boiling them.'
+    },
+    hi: {
+      question: 'मलाई कोफ्ते तलते समय या ग्रेवी में क्यों टूट जाते हैं और इसे कैसे रोकें?',
+      answer: 'कोफ्ते तब टूटते हैं जब पनीर-आलू का मिश्रण ज्यादा गीला हो, बहुत ज्यादा गूंथा गया हो या तेल बहुत गर्म हो। कद्दूकस पनीर को हल्का निचोड़ें, बांधने के लिए कॉर्नफ्लोर मिलाएं, हल्के हाथ से आकार दें और मध्यम आंच पर तलें। तले हुए कोफ्ते हमेशा गुनगुनी ग्रेवी में परोसने से ठीक पहले डालें, उबालें नहीं।'
+    }
+  },
+  'butter-chicken': {
+    en: {
+      question: 'Can I make Butter Chicken ahead for a party, and how do I keep the gravy from splitting?',
+      answer: 'Yes. Marinate and grill the chicken up to a day ahead, then simmer the tomato-cashew gravy separately and cool both. Reheat the gravy on low heat with 1–2 tbsp milk, stir continuously, and add the chicken only in the last 5 minutes so it stays tender and the gravy stays silky.'
+    },
+    hi: {
+      question: 'क्या बटर चिकन पहले से बनाकर पार्टी के लिए रख सकते हैं, और ग्रेवी फटने से कैसे बचाएं?',
+      answer: 'जी हाँ। चिकन को एक दिन पहले मैरिनेट करके सेक लें और टमाटर-काजू की ग्रेवी अलग पका कर ठंडी करें। दोबारा गर्म करते समय ग्रेवी में 1-2 चम्मच दूध डालकर धीमी आंच पर लगातार चलाएं और चिकन सिर्फ आखिरी 5 मिनट में डालें—ग्रेवी मखमली और चिकन मुलायम रहेगा।'
+    }
+  },
+  'veg-pulao': {
+    en: {
+      question: 'How do I keep the rice grains separate and the vegetables crisp in Veg Pulao?',
+      answer: 'Rinse and soak aged basmati for exactly 20 minutes, drain fully, then sauté the rice in ghee for 2 minutes before adding water. Cook covered on the lowest flame for 12–15 minutes without stirring, and fold in blanched vegetables only at the end.'
+    },
+    hi: {
+      question: 'वेज पुलाव में चावल के दाने अलग-अलग और सब्जियां खिली-खिली कैसे रखें?',
+      answer: 'पुरानी बासमती को धोकर ठीक 20 मिनट भिगोएं, पूरा पानी छान लें, फिर घी में 2 मिनट भूनकर पानी डालें। ढक्कर सबसे धीमी आंच पर 12-15 मिनट बिना चलाए पकाएं और अंत में ही ब्लांच की सब्जियां हल्के हाथ से मिलाएं।'
+    }
+  },
+  'kaju-katli': {
+    en: {
+      question: 'Why did my Kaju Katli turn hard or chewy, and how can I fix it?',
+      answer: 'Hard katli usually means the sugar syrup crossed one-string consistency or the mixture was cooked too long. If the dough is still warm, knead in 1–2 tsp warm milk and a little powdered cashew; if it has set hard, pulse it back with a splash of milk and reshape.'
+    },
+    hi: {
+      question: 'काजू कतली सख्त या चबाने वाली क्यों बनती है और उसे कैसे ठीक करें?',
+      answer: 'सख्त कतली तब बनती है जब चाशनी एक-तार से ज्यादा पक जाए या मिश्रण देर तक पके। गरम मिश्रण में 1-2 चम्मच गुनगुना दूध और थोड़ा काजू पाउडर मिलाकर गूंथें; पूरी तरह जम गई हो तो दूध की छींट के साथ फिर पीसकर आकार दें।'
+    }
+  },
+  'besan-ladoo': {
+    en: {
+      question: 'How do I fix Besan Ladoo that won\u2019t bind, and how do I know the besan is roasted?',
+      answer: 'If the mixture crumbles, add 2–3 tsp warm ghee, mix well, and press while still warm. The besan is ready when it turns deep golden, smells nutty, and ghee starts leaving the sides of the kadai—roast on low heat for 18–20 minutes.'
+    },
+    hi: {
+      question: 'बेसन लड्डू न बंधें तो क्या करें, और बेसन भुना हुआ कैसे पहचानें?',
+      answer: 'मिश्रण भुरभुरा लगे तो 2-3 चम्मच गुनगुना घी मिलाकर गरम रहते ही लड्डू बांधें। बेसन तब तैयार है जब वह गहरा सुनहरा हो, सोंधी खुशबू आए और कढ़ाई के किनारों से घी छूटने लगे—धीमी आंच पर 18-20 मिनट भूनें।'
+    }
+  },
+  'mawa-gujiya': {
+    en: {
+      question: 'How do I seal Mawa Gujiya so it does not open or burst while frying?',
+      answer: 'Roll the puri slightly thick, place the filling in the centre, and press out all air before folding. Seal with a flour-water paste and crimp the edge with a fork or gujiya mould. Fry on low-medium heat so the pastry cooks through without bursting.'
+    },
+    hi: {
+      question: 'मावा गुजिया की सीलिंग कैसे करें ताकि तलते समय खुले या फटे नहीं?',
+      answer: 'पूरी थोड़ी मोटी बेलें, भरावन बीच में रखें और मोड़ने से पहले पूरी हवा निकाल दें। आटे-पानी के पेस्ट से किनारे चिपकाएं और कांटे या गुजिया मोल्ड से क्रिम्प करें। धीमी-मध्यम आंच पर तलें ताकि परत अंदर तक पके और फटे नहीं।'
+    }
+  },
+  'curd-rice': {
+    en: {
+      question: 'How do I stop Curd Rice from turning sour or watery in a lunchbox?',
+      answer: 'Use fresh, slightly thick curd and add it only after the rice has cooled to lukewarm—never hot. Stir in 1 tsp butter or a splash of milk, temper the tadka just before packing, and keep the lunchbox cool; stir cold milk before serving if it thickens.'
+    },
+    hi: {
+      question: 'लंचबॉक्स में दही चावल खट्टे या पानी जैसे क्यों हो जाते हैं?',
+      answer: 'ताज़ा और थोड़ा गाढ़ा दही इस्तेमाल करें और चावल गुनगुने ठंडे होने के बाद ही दही मिलाएं—गरम चावल में कभी नहीं। 1 छोटा चम्मच मक्खन या थोड़ा दूध मिलाएं, टिफिन पैक करने से ठीक पहले तड़का लगाएं और बॉक्स ठंडा रखें; गाढ़ा हो जाए तो परोसने से पहले ठंडा दूध मिलाएं।'
+    }
+  },
+  'matar-paneer': {
+    en: {
+      question: 'How do I keep paneer soft and the Matar Paneer gravy from turning oily?',
+      answer: 'Soak the paneer cubes in warm salted water for 10 minutes and add them only in the last 5 minutes of cooking. Bhunai the onion-tomato-cashew base until the ghee separates, then add a little warm water—not cold—to keep the gravy smooth and non-greasy.'
+    },
+    hi: {
+      question: 'मटर पनीर में पनीर मुलायम और ग्रेवी बिना तेल छोड़े कैसे बनाएं?',
+      answer: 'पनीर के टुकड़ों को 10 मिनट गुनगुने नमकीन पानी में भिगोएं और पकाने के आखिरी 5 मिनट में ही डालें। प्याज-टमाटर-काजू की भुनाई तब तक करें जब तक घी किनारों से न छूटे, फिर ठंडे की जगह गुनगुना पानी डालें—ग्रेवी चिकनी और कम तैलीय रहेगी।'
+    }
+  },
+  'baingan-bharta': {
+    en: {
+      question: 'How do I get the smoky dhaba flavour in Baingan Bharta without burning the eggplant?',
+      answer: 'Roast the whole eggplant directly over a medium flame, turning every 3–4 minutes, until the skin blisters and the flesh collapses—about 12–15 minutes. Rest it covered for 5 minutes, peel under running water, and mash the smoky flesh with the garlic that roasted inside.'
+    },
+    hi: {
+      question: 'बैंगन जलाए बिना भर्ते में ढाबे जैसा धुआंदार स्वाद कैसे लाएं?',
+      answer: 'साबुत बैंगन को मध्यम आंच पर सीधे तवे या चूल्हे पर रखें और हर 3-4 मिनट में पलटें, जब तक छाल फटे और गूदा बैठ जाए—करीब 12-15 मिनट। 5 मिनट ढककर रखें, पानी के नीचे छाल छीलें और अंदर भुने लहसुन के साथ गूदा मैश करें।'
+    }
+  },
+  '10-minute-paneer-stuffed-besan-cheela': {
+    en: {
+      question: 'How do I keep the besan cheela from sticking or breaking while flipping?',
+      answer: 'Whisk the batter to a pouring consistency and rest it for 5 minutes so the besan hydrates. Heat the tawa well, smear it with a few drops of oil, pour a thin ladleful, and flip only after the edges lift and the base turns golden—about 90 seconds.'
+    },
+    hi: {
+      question: 'बेसन चीला तवे पर चिपके या पलटते समय टूटे नहीं, इसके लिए क्या करें?',
+      answer: 'बैटर को डालने लायक पतला फेंटें और 5 मिनट रखें ताकि बेसन फूले। तवा अच्छी तरह गरम करें, कुछ बूंदें तेल लगाएं, पतला करछुल भर बैटर फैलाएं और किनारे उठने व नीचे सुनहरा होने पर ही पलटें—करीब 90 सेकंड।'
+    }
+  },
+  'street-style-masala-maggi-roasted-peanuts': {
+    en: {
+      question: 'How do I make street-style Masala Maggi taste rich without it turning soggy?',
+      answer: 'Toast the peanuts and vegetables first, then add just 1.5 cups of water for two cakes and cook uncovered on high for 2 minutes. Add the tastemaker in the last minute, toss hard, and serve immediately—the noodles should still have a slight bite.'
+    },
+    hi: {
+      question: 'स्ट्रीट स्टाइल मसाला मैगी को सॉगी हुए बिना चटपटा और रिच कैसे बनाएं?',
+      answer: 'पहले मूंगफली और सब्जियां भूनें, फिर दो केक के लिए सिर्फ 1.5 कप पानी डालकर तेज़ आंच पर 2 मिनट बिना ढके पकाएं। आखिरी मिनट में मसाला मिलाकर ज़ोर से टॉस करें और तुरंत परोसें—नूडल्स में हल्का बाइट रहना चाहिए।'
+    }
+  },
+  'mumbai-street-style-tawa-pulao-leftover-rice': {
+    en: {
+      question: 'Can I make Tawa Pulao with freshly cooked rice instead of leftover rice?',
+      answer: 'Yes, but spread the hot rice on a wide tray, drizzle a little oil, and refrigerate it for 30 minutes so the grains firm up. Break up all clumps before adding to the tawa, and toss on high heat so the rice does not turn mushy.'
+    },
+    hi: {
+      question: 'क्या तवा पुलाव बचे चावल की जगह ताज़े पके चावल से बना सकते हैं?',
+      answer: 'हाँ, लेकिन गरम चावल को चौड़ी ट्रे में फैलाकर थोड़ा तेल छिड़कें और 30 मिनट फ्रिज में ठंडा करें ताकि दाने कड़े हों। तवे पर डालने से पहले सारे गुच्छे अलग करें और तेज़ आंच पर टॉस करें ताकि चावल चिपचिपे न हों।'
+    }
+  },
+  'bina-maida-atta-veg-momos-in-kadhai': {
+    en: {
+      question: 'How do I steam momos in a kadhai without a bamboo steamer?',
+      answer: 'Place a steel ring or an inverted bowl in the kadhai, add water below the ring, and set a greased perforated plate on top. Cover tightly and steam on high for 10–12 minutes; the momos are done when the wrapper turns translucent and lifts cleanly.'
+    },
+    hi: {
+      question: 'बांस के स्टीमर के बिना कढ़ाई में मोमोज़ को भाप कैसे दें?',
+      answer: 'कढ़ाई में स्टील की रिंग या उलटा कटोरा रखें, नीचे पानी डालें और ऊपर चिकनी छिद्रित प्लेट रखें। ढक्कन कसकर बंद करके तेज़ आंच पर 10-12 मिनट भाप दें; आटा पारदर्शी होकर प्लेट से आसानी से छूटने लगे तो मोमोज़ तैयार हैं।'
+    }
+  },
+  'sabudana-khichdi-navratri-vrat': {
+    en: {
+      question: 'Why does Sabudana Khichdi turn sticky, and how do I get fluffy pearls?',
+      answer: 'Sticky khichdi usually comes from over-soaking or too much water. Rinse the pearls until the water runs clear, soak with just 1:1 water for 4–5 hours, drain completely, and toss the drained pearls with 1 tsp ghee before cooking on low heat.'
+    },
+    hi: {
+      question: 'साबूदाना खिचड़ी चिपचिपी क्यों बनती है और दाने खिले-खिले कैसे आएं?',
+      answer: 'चिपचिपी खिचड़ी ज्यादा भिगोने या ज्यादा पानी से बनती है। साबूदाने को पानी साफ होने तक धोएं, सिर्फ 1:1 पानी में 4-5 घंटे भिगोएं, पूरा पानी छानें और पकाने से पहले 1 छोटा चम्मच घी में हल्के हाथ मिलाएं, फिर धीमी आंच पर पकाएं।'
+    }
+  },
+  'restaurant-style-dal-makhani-cooker': {
+    en: {
+      question: 'How do I get creamy, restaurant-style Dal Makhani in a pressure cooker without overnight cooking?',
+      answer: 'Pressure-cook the soaked urad dal and rajma until completely soft, then mash one-third of the lentils back into the dal. Simmer with butter, tomato puree, and a splash of milk on the lowest flame for 15–20 minutes, stirring often, until the dal turns glossy and thick.'
+    },
+    hi: {
+      question: 'कुकर में रातभर पकाए बिना रेस्टोरेंट जैसी क्रीमी दाल मखनी कैसे बनाएं?',
+      answer: 'भीगी उड़द दाल और राजमा को पूरी तरह नरम होने तक कुकर में पकाएं, फिर एक-तिहाई दाल मसलकर वापस मिला दें। मक्खन, टमाटर प्यूरी और थोड़े दूध के साथ सबसे धीमी आंच पर 15-20 मिनट चलाते हुए पकाएं, जब तक दाल चमकदार और गाढ़ी न हो जाए।'
+    }
+  },
+  'dhaba-style-rajma-chawal-cooker': {
+    en: {
+      question: 'How do I make rajma gravy thick like a dhaba without using cream or cornflour?',
+      answer: 'Sauté grated onion until deep golden, then mash about 10 boiled rajma beans into the masala before adding the rest. Simmer uncovered for the last 10 minutes and finish with a knob of butter—the mashed beans thicken the gravy naturally.'
+    },
+    hi: {
+      question: 'क्रीम या कॉर्नफ्लोर के बिना ढाबे जैसी गाढ़ी राजमा ग्रेवी कैसे बनाएं?',
+      answer: 'कद्दूकस प्याज को गहरा सुनहरा होने तक भूनें, फिर लगभग 10 उबले राजमा दाने मसलकर मसाले में मिला दें। आखिरी 10 मिनट बिना ढके पकाएं और अंत में थोड़ा मक्खन डालें—मसे हुए दाने ग्रेवी को स्वाभाविक रूप से गाढ़ा कर देते हैं।'
+    }
+  },
+  'restaurant-style-jeera-rice-fluffy': {
+    en: {
+      question: 'What is the correct rice-to-water ratio for fluffy Jeera Rice?',
+      answer: 'For 1 cup of aged basmati, use 1.5 cups of water when cooking in a heavy-bottomed pot, or 1.25 cups in a rice cooker. Soak the rice for 20 minutes, drain fully, and let it rest covered for 5 minutes after cooking before fluffing with a fork.'
+    },
+    hi: {
+      question: 'खिले-खिले जीरा राइस के लिए चावल और पानी का सही अनुपात क्या है?',
+      answer: '1 कप पुरानी बासमती के लिए भारी तले वाले बर्तन में 1.5 कप पानी और राइस कुकर में 1.25 कप पानी लें। चावल 20 मिनट भिगोकर पूरा पानी छानें और पकने के बाद 5 मिनट ढककर रखें, फिर कांटे से हल्के हाथ फुलाएं।'
+    }
+  },
+  'indori-kanda-poha-10-min-breakfast': {
+    en: {
+      question: 'How do I keep Kanda Poha soft and fluffy instead of dry or soggy?',
+      answer: 'Use thick poha and rinse it in a colander under running water for just 25–30 seconds, then let it drain for 5 minutes. Toss gently with salt and sugar while still in the colander, and fold it into the hot tadka on low heat without stirring too much.'
+    },
+    hi: {
+      question: 'कांदा पोहा सूखा या गीला न हो, बल्कि नरम और रुई जैसा कैसे बने?',
+      answer: 'मोटा पोहा लें और छननी में रखकर सिर्फ 25-30 सेकंड बहते पानी के नीचे धोएं, फिर 5 मिनट पानी निचोड़ें। छननी में ही नमक-चीनी मिलाकर हल्के हाथ टॉस करें और गरम तड़के में धीमी आंच पर बिना ज्यादा चलाए मिलाएं।'
     }
   }
 };
@@ -711,6 +997,10 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
   const localizedIngredients = (recipe.ingredients || []).map(ing => {
     return {
       ...ing,
+      // Preserve canonical English name/unit for price lookup. The visible
+      // `name` and `unit` can be localized without changing the estimate.
+      cost_name: ing.cost_name || ing.name,
+      cost_unit: ing.cost_unit || ing.unit,
       name: isHi ? cleanIngredientName(ing.name, 'hi') : ing.name,
       unit: formatUnit(ing.unit, lang),
       category: formatCategory(ing.category, lang)

@@ -8,6 +8,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { getLocalizedFestivalLabel } from '../utils/localizationFormatters';
+import { stripLangPrefix, addLangPrefix } from '../utils/routes';
 
 const LanguageSelectorModal = lazy(() => import('./LanguageSelectorModal'));
 
@@ -147,6 +148,17 @@ export default function Header({
               >
                 <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
               </button>
+
+              {/* Direct Crawl-Friendly Bilingual Toggle (EN <-> Hindi) */}
+              <a
+                href={currentLang === 'hi' ? (stripLangPrefix(currentRoute || '/') || '/') : addLangPrefix(stripLangPrefix(currentRoute || '/') || '/', 'hi')}
+                hrefLang={currentLang === 'hi' ? 'en' : 'hi'}
+                data-lang-switch={currentLang === 'hi' ? 'en' : 'hi'}
+                className="h-8 sm:h-[38px] px-2.5 sm:px-3 rounded-full bg-[#FCEEE3] dark:bg-orange-950/40 hover:bg-[#F9DEC9] dark:hover:bg-orange-900/50 text-[#C2410C] dark:text-orange-300 border border-[#F3E5D8] dark:border-orange-800/40 flex items-center gap-1 text-xs font-extrabold whitespace-nowrap transition-all duration-200"
+                title={currentLang === 'hi' ? 'Switch to English' : 'हिंदी में पढ़ें (Zaayka Hindi)'}
+              >
+                <span>{currentLang === 'hi' ? 'EN' : 'हिंदी'}</span>
+              </a>
 
               {/* Dynamic Smart Language Selector Button */}
               <button
@@ -321,6 +333,19 @@ export default function Header({
                 </button>
               </div>
 
+              {/* Mobile Drawer Quick EN <-> Hindi Switcher */}
+              <a
+                href={currentLang === 'hi' ? (stripLangPrefix(currentRoute || '/') || '/') : addLangPrefix(stripLangPrefix(currentRoute || '/') || '/', 'hi')}
+                data-lang-switch={currentLang === 'hi' ? 'en' : 'hi'}
+                onClick={() => setMobileDrawerOpen(false)}
+                className="w-full flex items-center justify-between p-3 mt-3 rounded-2xl bg-[#FFF8F3] dark:bg-orange-950/30 text-[#C2410C] dark:text-orange-300 text-xs font-extrabold border border-[#F3E5D8] dark:border-orange-800/40 shadow-xs"
+              >
+                <span>{currentLang === 'hi' ? 'Read in English (EN)' : 'हिंदी में पढ़ें (Zaayka Hindi)'}</span>
+                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-neutral-900 text-[11px] border border-[#F3E5D8] dark:border-neutral-700">
+                  {currentLang === 'hi' ? 'EN' : 'हिंदी'}
+                </span>
+              </a>
+
               {/* Mobile Drawer Language Button */}
               <button
                 type="button"
@@ -328,7 +353,7 @@ export default function Header({
                   setMobileDrawerOpen(false);
                   setLanguageModalOpen(true);
                 }}
-                className="w-full flex items-center justify-between p-3 mt-3 mb-1 rounded-2xl bg-[#FCEEE3] dark:bg-[#2E2E2E] text-brand-charcoal dark:text-white text-xs font-bold border border-brand-border dark:border-neutral-700 shadow-xs"
+                className="w-full flex items-center justify-between p-3 mt-2 mb-1 rounded-2xl bg-[#FCEEE3] dark:bg-[#2E2E2E] text-brand-charcoal dark:text-white text-xs font-bold border border-brand-border dark:border-neutral-700 shadow-xs"
               >
                 <div className="flex items-center gap-2.5">
                   <Globe className="w-4 h-4 text-[#C2410C]" />

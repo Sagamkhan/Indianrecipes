@@ -209,6 +209,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             </span>
             {navItem('about', 'About Us', 'हमारे बारे में', Info)}
             {navItem('editorial-policy', 'Editorial & Kitchen Testing Policy', 'संपादकीय एवं पाक परीक्षण नीति', BookOpen)}
+            {navItem('methodology', 'Cost Calculator Methodology', 'लागत कैलकुलेटर कार्यप्रणाली', Scale)}
             {navItem('contact-us', 'Contact Us', 'हमसे संपर्क करें', Mail)}
             {navItem('privacy-policy', 'Privacy Policy', 'गोपनीयता नीति', ShieldCheck)}
             {navItem('terms-and-conditions', 'Terms & Conditions', 'नियम एवं शर्तें', FileText)}
@@ -288,7 +289,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                         <Scale className="w-4 h-4 text-[#C2410C]" /> अनुमानित किराना लागत कैलकुलेटर (₹)
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 20 लोगों के भोजन खर्च का अनुमानित ₹ विवरण मिलता है।
+                        भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 20 लोगों के भोजन खर्च का अनुमानित ₹ विवरण मिलता है। <a href="/hi/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/hi/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">कार्यप्रणाली देखें →</a>
                       </p>
                     </div>
 
@@ -355,7 +356,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                         <Scale className="w-4 h-4 text-[#C2410C]" /> Estimated Grocery Cost Calculator (₹)
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        Dynamic per-serving cost breakdowns calibrated to estimated household grocery costs across Indian markets for family budgeting.
+                        Per-serving estimates from Zaayka’s baseline grocery basket, scaled to the servings you select. <a href="/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">See the methodology →</a>
                       </p>
                     </div>
 
@@ -397,7 +398,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   {isHi ? 'संपादकीय एवं पाक परीक्षण नीति: शुद्धता और प्रामाणिकता की गारंटी' : 'Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? '4-चरणीय परीक्षण प्रक्रिया, आंच का नियंत्रण, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : '4-Stage Testing Workflow, Flame Calibration, Nutritional Accuracy & Human-Tested Recipes'}
+                  {isHi ? '4-चरणीय परीक्षण प्रक्रिया, आंच का नियंत्रण, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : '4-Stage Testing Workflow, Flame Calibration, Nutrition Transparency & Human-Tested Recipes'}
                 </p>
               </div>
 
@@ -451,9 +452,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     ज़ायका पर उपयोग की जाने वाली सभी तस्वीरें और प्रस्तुतियाँ वास्तविक भोजन की हैं। हम भोजन को आकर्षक दिखाने के लिए मोटर ऑयल, शेविंग क्रीम, या कृत्रिम रंगों जैसे फूड-स्टाइलिंग ट्रिक्स का पूर्ण बहिष्कार करते हैं। हमारी तस्वीरें वैसी ही दिखती हैं जैसा भोजन आपकी थाली में परोसा जाएगा।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">पोषण एवं लागत गणना की कार्यप्रणाली</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">पोषण एवं लागत अनुमान की कार्यप्रणाली</h3>
                   <p>
-                    रेसिपी में दी गई कैलोरी, प्रोटीन, कार्ब्स और फैट की गणना <em>भारतीय चिकित्सा अनुसंधान परिषद (ICMR - National Institute of Nutrition)</em> के <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> के आधार पर सामान्य मार्गदर्शन हेतु की जाती है। लागत का अनुमान भारतीय शहरों के अनुमानित घरेलू किराना खर्च और मौसमी खुदरा दरों के आधार पर तैयार किया जाता है।
+                    रेसिपी में दी गई कैलोरी, प्रोटीन, कार्ब्स, फैट और फाइबर के मान <em>भारतीय चिकित्सा अनुसंधान परिषद (ICMR - National Institute of Nutrition)</em> के <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> के आधार पर सूचीबद्ध सामग्री से अनुमानित किए जाते हैं और केवल सामान्य मार्गदर्शन के लिए हैं। सटीक ब्रांड, सर्विंग साइज़ और पकाने के तरीके से वास्तविक मान बदल सकते हैं। लागत का अनुमान ज़ायका की आधारभूत किराना सूची और चयनित सर्विंग के आधार पर लगाया जाता है; पूरा तरीका <a href="/hi/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/hi/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">लागत कार्यप्रणाली पृष्ठ</a> पर दिया गया है।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
@@ -511,9 +512,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     We maintain an uncompromising ethical stance: Zaayka never uses synthetic styling chemicals (such as motor oil on pancakes, glue in dairy, or shoe polish on roasted meats). The food you see photographed on our platform is 100% edible, cooked in real home pans, and consumed by our testing team immediately after photography.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Nutritional & Cost Calculation Methodology</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Nutritional & Cost Estimation Methodology</h3>
                   <p>
-                    Nutritional values (Calories, Protein, Carbohydrates, Dietary Fiber, Fats) are calculated referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Our ingredient cost estimator is calibrated using estimated household grocery costs and seasonal retail market averages across Indian cities.
+                    Nutritional values (Calories, Protein, Carbohydrates, Dietary Fiber, Fat) are estimates calculated from the listed ingredients referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Actual values may vary depending on exact brands, portion sizes, and cooking methods. Ingredient cost estimates use Zaayka’s baseline grocery basket and the servings you select; the full method is documented on the <a href="/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">Cost Calculator Methodology page</a>.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
@@ -921,7 +922,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">3. सामग्री लागत कैलकुलेटर अस्वीकरण</h3>
                   <p>
-                    हमारा लागत कैलकुलेटर (Cost Calculator in ₹) सब्जी मंडियों के औसत थोक व खुदरा दामों के अनुसार अनुमान लगाता है। मौसमी उतार-चढ़ाव (जैसे बरसात में टमाटर का महंगा होना), आपके शहर और आप सामान्य मंडी से खरीद रहे हैं या प्रीमियम सुपरमार्केट से—इसके आधार पर वास्तविक खर्च भिन्न हो सकता है।
+                    हमारा लागत कैलकुलेटर (Cost Calculator in ₹) ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री इकाई दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान लगाता है। यह कोई लाइव या रीयल-टाइम मूल्य फ़ीड नहीं है। मौसमी उतार-चढ़ाव (जैसे बरसात में टमाटर का महंगा होना), आपका शहर और आप सामान्य मंडी से खरीद रहे हैं या प्रीमियम सुपरमार्केट से—इसके आधार पर वास्तविक खर्च भिन्न हो सकता है। पूरा तरीका <a href="/hi/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/hi/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">लागत कार्यप्रणाली पृष्ठ</a> पर देखें।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बाहरी लिंक एवं विज्ञापन अस्वीकरण</h3>
@@ -938,7 +939,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Nutritional, Dietary & Medical Disclaimer</h3>
                   <p>
-                    All nutritional figures (including total calories, saturated fats, carbohydrates, and proteins) displayed on our recipe cards are estimated referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Detailed culinary profiles and nutritional benchmarks are overseen by culinary editor <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">Shahroz Khan</a>. <strong>They do not represent certified clinical laboratory assays, nor do they constitute medical nutrition therapy or personalized dietary prescriptions.</strong> Home cooks managing clinical conditions (such as diabetes, hyperlipidemia, or renal ailments) must consult qualified healthcare providers before adjusting fat or sodium intake.
+                    All nutritional figures (including total calories, dietary fiber, carbohydrates, and proteins) displayed on our recipe cards are estimates calculated from the listed ingredients referencing the <em>Indian Food Composition Tables (IFCT 2017)</em> published by the <em>National Institute of Nutrition (ICMR-NIN)</em> for general informational guidance. Actual values may vary depending on exact brands, portion sizes, and cooking methods. Nutrition estimates are overseen by culinary editor <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">Shahroz Khan</a>. <strong>They do not represent certified clinical laboratory assays, nor do they constitute medical nutrition therapy or personalized dietary prescriptions.</strong> Home cooks managing clinical conditions (such as diabetes, hyperlipidemia, or renal ailments) must consult qualified healthcare providers before adjusting fat or sodium intake.
                   </p>
 
                   <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
@@ -950,7 +951,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Ingredient Cost Calculator Variance</h3>
                   <p>
-                    The per-serving budget estimates produced by our ingredient calculator are derived from baseline APMC commodity market indices. Actual grocery receipts will vary based on geographic location (Tier 1 metros vs. regional towns), seasonal crop cycles (e.g. monsoon tomato and onion surges), and whether staples are purchased from local mandis or premium organic retailers.
+                    The per-serving budget estimates produced by our ingredient calculator use Zaayka’s manually maintained baseline grocery basket, scaled to the servings you select. This is not a live or real-time price feed. Actual grocery receipts will vary based on geographic location (Tier 1 metros vs. regional towns), seasonal crop cycles (e.g. monsoon tomato and onion surges), and whether staples are purchased from local mandis or premium organic retailers. The full method, reference dates and update cycle are documented on the <a href="/methodology" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/methodology'); else window.location.hash = '/methodology'; }} className="text-[#C2410C] font-bold underline hover:text-[#9A3412]">Cost Calculator Methodology page</a>.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Third-Party Commercial Advertising Disclaimer</h3>

@@ -66,20 +66,16 @@ export function normalizeRoute(rawPath) {
 
 export function getActiveRoute() {
   if (typeof window === 'undefined') return '/';
-  
-  // Direct Hindi route loads (/hi/*) take immediate top priority
-  if (window.location.pathname && (window.location.pathname === '/hi' || window.location.pathname.startsWith('/hi/'))) {
-    return normalizeRoute(window.location.pathname);
-  }
 
+  // Legacy hash bookmark support when explicitly present
   if (window.location.hash) {
     const fromHash = normalizeRoute(window.location.hash);
     if (fromHash && fromHash !== '/') return fromHash;
   }
-  
+
   if (window.location.pathname && window.location.pathname !== '/') {
     return normalizeRoute(window.location.pathname);
   }
-  
+
   return '/';
 }

@@ -51,6 +51,7 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
       protein_g: 14,
       carbs_g: 40,
       fat_g: 16,
+      fiber_g: 5,
       description: description || 'Delicious homemade Indian recipe shared by community chef.',
       image_url: imageUrl || 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
       ingredients: ingredients.filter(i => i.name.trim()),

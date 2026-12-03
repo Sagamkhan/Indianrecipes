@@ -34,6 +34,7 @@ if (!fs.existsSync(templatePath)) {
 // Import project datasets and utilities
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
+const { COST_METHODOLOGY } = await import('../src/data/costMethodology.js');
 const {
   getRecipeFaqs,
   getLocalizedRecipe,
@@ -48,6 +49,7 @@ const {
   getStepSensoryCue,
   formatDualMeasurement
 } = await import('../src/data/recipeSensoryData.js');
+const { getRecipeImageAltOptions } = await import('../src/data/recipeImageAlt.js');
 const { INDIAN_FESTIVALS, getFestivalFilteredRecipes } = await import('../src/data/festivals.js');
 const {
   getRecipeMetadata,
@@ -63,6 +65,7 @@ const {
   PANTRY_TOOL_SEO
 } = await import('../src/data/listingSeoContent.js');
 const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
+const { getRecipeHelpfulGuide } = await import('../src/data/recipeHelpfulGuides.js');
 const { getRelatedRecipes } = await import('../src/utils/recipeCategoryMap.js');
 const {
   generateRecipeJsonLd,
@@ -158,40 +161,44 @@ console.log(`✓ Loaded base dist/index.html (${baseHtml.length} bytes)`);
 // Shared Category Definitions for hub & pre-rendering
 const categoryList = [
   { slug: 'biryani-rice-dishes-recipes', titleEn: 'Biryani & Rice Dishes', titleHi: 'शाही बिरयानी एवं पुलाव', filter: r => r.slug.includes('biryani') || r.slug.includes('pulao') || r.slug.includes('rice') },
-  { slug: 'paneer-recipes', titleEn: 'Paneer Recipes', titleHi: 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)', filter: r => r.slug.includes('paneer') },
+  { slug: 'paneer-recipes', titleEn: 'Paneer Recipes', titleHi: 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)', filter: r => r.slug.includes('paneer') || r.slug.includes('kofta') },
   { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') || r.slug.includes('sabudana') || r.slug.includes('bhandare') },
   { slug: 'dal-lentil-recipes', titleEn: 'Dal & Lentil Recipes', titleHi: 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा)', filter: r => r.slug.includes('dal') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('rajma') },
-  { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('kachori') },
-  { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') },
+  { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('kachori') || r.slug.includes('chutney') },
+  { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') || r.slug.includes('kofta') },
   { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
   { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('dal') || r.slug.includes('rajma') || r.slug.includes('chole') || r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') || r.slug.includes('sabudana') },
-  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') },
+  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') || r.slug.includes('chutney') },
   { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') || r.slug.includes('uttapam') },
   { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') || r.slug.includes('dal') || r.slug.includes('rajma') },
   { slug: 'mughlai-recipes', titleEn: 'Royal Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') }
 ];
 
 // Shared Footer generator for 100% localization & internal linking
+// Compact 5-element footer: brand/tagline + nav + copyright + language switch
 function buildFooterHtml(isHi) {
+  const homePath = isHi ? '/hi' : '/';
+  const allRecipesPath = isHi ? '/hi/recipes' : '/recipes';
+  const aboutPath = isHi ? '/hi/about' : '/about';
+  const methodologyPath = isHi ? '/hi/methodology' : '/methodology';
+  const contactPath = isHi ? '/hi/contact-us' : '/contact-us';
+  const tagline = isHi ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.';
+  const languageLabel = isHi ? 'English' : 'हिंदी (Hindi)';
+
   return `
 <footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
   <h2 class="sr-only">${isHi ? 'ज़ायका फुटर नेविगेशन एवं संपादकीय लिंक' : 'Zaayka Footer Navigation &amp; Editorial Links'}</h2>
-  <p class="max-w-3xl mx-auto mb-2 font-medium text-neutral-700 dark:text-neutral-200">${isHi
-    ? 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।'
-    : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹.'}</p>
-  <p>© 2026 Zaayka (www.zaayka.in). ${isHi ? 'प्रामाणिक भारतीय रेसिपी, स्टेप-बाय-स्टेप कुकिंग एवं लागत कैलकुलेटर।' : 'Authentic Indian Recipes, Step-by-Step Cooking &amp; Cost Calculator.'}</p>
-  <div class="flex flex-wrap justify-center gap-4 mt-3">
-    <a href="${isHi ? '/hi/about' : '/about'}" class="hover:underline">${isHi ? 'हमारे बारे में' : 'About Zaayka'}</a>
-    <a href="${isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}" class="hover:underline">${isHi ? 'लेखक: शहरोज़ खान' : 'Author: Shahroz Khan'}</a>
-    <a href="${isHi ? '/hi/editorial-policy' : '/editorial-policy'}" class="hover:underline">${isHi ? 'संपादकीय नीति' : 'Editorial Policy'}</a>
-    <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:underline">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-    <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:underline">${isHi ? 'स्मार्ट फ्रिज' : 'Smart Fridge'}</a>
-    <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:underline">${isHi ? 'त्योहार' : 'Festivals'}</a>
-    <a href="${isHi ? '/hi/contact-us' : '/contact-us'}" class="hover:underline">${isHi ? 'संपर्क करें' : 'Contact'}</a>
-    <a href="${isHi ? '/hi/privacy-policy' : '/privacy-policy'}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy Policy'}</a>
-    <a href="${isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions'}" class="hover:underline">${isHi ? 'नियम एवं शर्तें' : 'Terms of Service'}</a>
-    <a href="${isHi ? '/hi/disclaimer' : '/disclaimer'}" class="hover:underline">${isHi ? 'अस्वीकरण' : 'Disclaimer'}</a>
-    <a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${isHi ? 'English' : 'हिंदी (Hindi)'}</a>
+  <div class="max-w-3xl mx-auto space-y-3 text-center">
+    <p class="font-black text-[#C2410C] text-sm sm:text-base">${tagline}</p>
+    <nav class="flex flex-wrap justify-center gap-4" aria-label="Footer navigation">
+      <a href="${homePath}" class="hover:underline">Home</a>
+      <a href="${allRecipesPath}" class="hover:underline">All Recipes</a>
+      <a href="${aboutPath}" class="hover:underline">About</a>
+      <a href="${methodologyPath}" class="hover:underline">${isHi ? 'कार्यप्रणाली' : 'Methodology'}</a>
+      <a href="${contactPath}" class="hover:underline">Contact</a>
+    </nav>
+    <p>© 2026 Zaayka. All rights reserved.</p>
+    <p class="pt-1"><a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${languageLabel}</a></p>
   </div>
 </footer>`;
 }
@@ -206,7 +213,9 @@ function applyHtmlMetadata(html, {
   alternateHiUrl,
   imageUrl,
   ogType = 'website',
-  schemaJson = null
+  schemaJson = null,
+  publishedTime = null,
+  modifiedTime = null
 }) {
   let res = html;
   if (lang === 'hi') {
@@ -258,6 +267,7 @@ function applyHtmlMetadata(html, {
   }
 
   const locale = lang === 'hi' ? 'hi_IN' : 'en_IN';
+  const alternateLocale = lang === 'hi' ? 'en_IN' : 'hi_IN';
   if (res.includes('property="og:locale"')) {
     res = res.replace(/<meta[^>]*property="og:locale"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:locale" content="${locale}" />`);
   } else {
@@ -265,6 +275,21 @@ function applyHtmlMetadata(html, {
       /(<meta[^>]*property="og:site_name"[^>]*>)/i,
       `$1\n    <meta property="og:locale" content="${locale}" />`
     );
+  }
+  if (res.includes('property="og:locale:alternate"')) {
+    res = res.replace(/<meta[^>]*property="og:locale:alternate"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:locale:alternate" content="${alternateLocale}" />`);
+  } else if (res.includes('property="og:locale"')) {
+    res = res.replace(
+      /(<meta[^>]*property="og:locale"[^>]*>)/i,
+      `$1\n    <meta property="og:locale:alternate" content="${alternateLocale}" />`
+    );
+  }
+
+  if (ogType === 'article' && publishedTime) {
+    res = res.replace(/<\/head>/i, `  <meta property="article:published_time" content="${publishedTime}" />\n  </head>`);
+  }
+  if (ogType === 'article' && modifiedTime) {
+    res = res.replace(/<\/head>/i, `  <meta property="article:modified_time" content="${modifiedTime}" />\n  </head>`);
   }
 
   if (schemaJson) {
@@ -293,7 +318,7 @@ function buildHomepageRootHtml(lang = 'en') {
       id: 'paneer',
       url: isHi ? '/hi/category/paneer-recipes' : '/category/paneer-recipes',
       title: isHi ? 'शाही पनीर एवं मखनी करी' : 'Rich Paneer Curries & North Indian Classics',
-      filter: (r) => r.slug.includes('paneer') || r.slug.includes('butter-chicken')
+      filter: (r) => r.slug.includes('paneer') || r.slug.includes('kofta') || r.slug.includes('butter-chicken')
     },
     {
       id: 'dal-sabzi',
@@ -305,7 +330,7 @@ function buildHomepageRootHtml(lang = 'en') {
       id: 'snacks',
       url: isHi ? '/hi/category/street-food-chaat' : '/category/street-food-chaat',
       title: isHi ? 'मशहूर स्ट्रीट फूड, चाट व झटपट नाश्ता' : 'Street Food, Chaat & Quick Breakfast',
-      filter: (r) => r.slug.includes('samosa') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('maggi')
+      filter: (r) => r.slug.includes('samosa') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('maggi') || r.slug.includes('chutney')
     },
     {
       id: 'sweets',
@@ -410,8 +435,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।'
-        : 'Zaayka is an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Explore 100+ kitchen-tested recipes for Biryani, Paneer curries, vegetarian sabzis, street food, and traditional Indian festival sweets.'
+        ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
+        : 'Tested in real kitchens, timed to the minute, and scaled to your family.'
       }
     </p>
     <div class="flex flex-wrap justify-center gap-3 pt-2">
@@ -439,7 +464,7 @@ function buildHomepageRootHtml(lang = 'en') {
       </div>
       <div>
         <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">₹ ${isHi ? 'अनुमानित सामग्री लागत कैलकुलेटर' : 'Estimated Ingredient Cost Calculator'}</h3>
-        <p>${isHi ? 'भारतीय मंडी और सुपरमार्केट भाव के अनुसार 1 से 20 लोगों के भोजन खर्च का सटीक अनुमान।' : 'Dynamic ingredient price estimates calibrated to Indian mandi and supermarket rates. Scale servings from 1 to 20 servings instantly.'}</p>
+        <p>${isHi ? 'ज़ायका की आधारभूत किराना सूची से सामग्री-आधारित अनुमान। 1 से 20 सर्विंग तक स्केल करें और हर ₹ आँकड़े का तरीका देखें।' : 'Ingredient-based estimates from Zaayka’s baseline grocery basket. Scale servings from 1 to 20 and see the method behind every ₹ figure.'}</p>
       </div>
       <div>
         <h3 class="font-bold text-sm text-[#C2410C] dark:text-orange-400 mb-1">🧊 ${isHi ? 'स्मार्ट फ्रिज इंग्रेडिएंट फाइंडर' : 'Smart Fridge Ingredient Matcher'}</h3>
@@ -506,8 +531,8 @@ function buildHomepageRootHtml(lang = 'en') {
         </h3>
         <p class="leading-relaxed">
           ${isHi
-            ? 'हमारा कैलकुलेटर बुनियादी सामग्री (पनीर, बासमती चावल, देसी घी, मसाले) की औसत कीमतों के आधार पर प्रति सर्विंग खर्च ₹ में बताता है।'
-            : 'Our cost calculator uses average Indian grocery prices for staples (paneer, basmati rice, desi ghee, spices) and multiplies ingredient quantities based on your selected servings, giving you a reliable cost estimate in ₹.'
+            ? 'हमारा कैलकुलेटर ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री इकाई दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान लगाता है। यह लाइव मूल्य फ़ीड नहीं है; पूरा तरीका <a href="/hi/methodology" class="text-[#C2410C] font-semibold underline">कार्यप्रणाली पृष्ठ</a> पर देखें।'
+            : 'Our calculator prices each listed ingredient from Zaayka’s manually maintained baseline grocery basket, then scales quantities to your selected servings. It is not a live price feed; the full method and reference dates are on the <a href="/methodology" class="text-[#C2410C] font-semibold underline">Methodology page</a>.'
           }
         </p>
       </div>
@@ -529,8 +554,8 @@ function buildHomepageRootHtml(lang = 'en') {
   <section class="text-xs text-neutral-600 dark:text-neutral-300 border-t border-[#F3E5D8] pt-6 leading-relaxed">
     <p>
       <strong>${isHi ? 'ज़ायका (zaayka.in) के बारे में:' : 'About Zaayka (zaayka.in):'}</strong> ${isHi
-        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है।'
-        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. All nutritional values and cooking times are standardized across domestic kitchens.'
+        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हमारी घरेलू रसोई में परखा गया है। पोषण मान अनुमान हैं।'
+        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are tested in our home kitchen. Nutrition values are estimates.'
       }
     </p>
   </section>
@@ -557,7 +582,7 @@ const enHomeSchemas = {
       'name': 'Zaayka',
       'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
       'url': 'https://www.zaayka.in/',
-      'description': 'Zaayka is an Indian cooking platform featuring step-by-step recipes with cooking timers and sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian Grocery & Serving Cost Calculator in INR.',
+      'description': 'Live cooking timers, smart kitchen measurements and cost-aware Indian recipes for home cooks.',
       'inLanguage': ['en', 'hi'],
       'publisher': {
         '@id': 'https://www.zaayka.in/#organization'
@@ -639,6 +664,125 @@ console.log(`✓ Injected semantic crawlable HTML & schemas into dist/index.html
 // ---------------------------------------------------------------------------
 // 2. GENERATE PRE-RENDERED RECIPE PAGES (dist/recipe/<slug>/index.html)
 // ---------------------------------------------------------------------------
+/**
+ * Single source of truth for the prerendered recipe H1.
+ * The JSON-LD `name` is passed this exact string so schema and visible H1 match.
+ */
+function getPrerenderRecipeH1(recipe, lang = 'en') {
+  if (lang === 'hi') {
+    return recipe.title.includes('रेसिपी') || recipe.title.includes('विधि')
+      ? recipe.title
+      : `${recipe.title} रेसिपी बनाने की विधि`;
+  }
+  return recipe.title;
+}
+
+function buildHelpfulGuideHtml(guide, isHi) {
+  if (!guide) return '';
+
+  const mistakes = guide.commonMistakes;
+  const substitutions = guide.substitutions;
+  const storage = guide.storageAndReheating;
+  const serving = guide.servingSuggestions;
+  const troubleshooting = guide.troubleshooting;
+
+  const mistakesHtml = mistakes?.items?.length ? `
+    <section id="common-mistakes" class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(mistakes.heading)}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        ${mistakes.items.map((item, idx) => `
+          <div class="rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-[#181818] p-4 space-y-2">
+            <p class="text-sm font-bold text-neutral-900 dark:text-white">${idx + 1}. ${escapeHtml(item.mistake)}</p>
+            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed"><strong class="text-emerald-700 dark:text-emerald-400">${isHi ? 'उपाय:' : 'Fix:'}</strong> ${escapeHtml(item.fix)}</p>
+          </div>`).join('')}
+      </div>
+    </section>` : '';
+
+  const substitutionsHtml = substitutions?.items?.length ? `
+    <section id="ingredient-substitutions" class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(substitutions.heading)}</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0">
+        ${substitutions.items.map((item) => `
+          <li class="rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-[#181818] p-4 space-y-1">
+            <p class="text-sm font-bold text-neutral-900 dark:text-white">${escapeHtml(item.ingredient)} <span class="text-[#C2410C] dark:text-orange-400">→</span> ${escapeHtml(item.swap)}</p>
+            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(item.impact)}</p>
+          </li>`).join('')}
+      </ul>
+    </section>` : '';
+
+  const storageHtml = storage ? `
+    <section id="storage-reheating" class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(storage.heading)}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/20 p-4">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">${isHi ? 'फ्रिज में' : 'In the fridge'}</span>
+          <span class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">${escapeHtml(storage.fridgeDays || '')}</span>
+        </div>
+        <div class="rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/70 dark:bg-sky-950/20 p-4">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-sky-800 dark:text-sky-300">${isHi ? 'फ्रीज़र में' : 'In the freezer'}</span>
+          <span class="block text-sm font-bold text-sky-900 dark:text-sky-200">${escapeHtml(storage.freezerDays || '')}</span>
+        </div>
+      </div>
+      ${storage.storageNotes ? `<p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(storage.storageNotes)}</p>` : ''}
+      ${storage.reheatingSteps?.length ? `
+        <div class="space-y-2">
+          <h3 class="text-xs font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300">${isHi ? 'दोबारा गर्म करने का तरीका' : 'How to reheat'}</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            ${storage.reheatingSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+          </ol>
+        </div>` : ''}
+    </section>` : '';
+
+  const servingHtml = serving?.items?.length ? `
+    <section id="serving-suggestions" class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(serving.heading)}</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0">
+        ${serving.items.map((item) => `
+          <li class="rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-[#181818] p-4 space-y-1">
+            <p class="text-sm font-bold text-neutral-900 dark:text-white">${escapeHtml(item.pairing)}</p>
+            <p class="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(item.why)}</p>
+          </li>`).join('')}
+      </ul>
+    </section>` : '';
+
+  const troubleshootingHtml = troubleshooting?.rows?.length ? `
+    <section id="troubleshooting" class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(troubleshooting.heading)}</h2>
+      <div class="overflow-x-auto rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E]">
+        <table class="w-full min-w-[620px] text-left text-xs border-collapse">
+          <caption class="sr-only">${isHi ? 'समस्या, कारण और समाधान की तालिका' : 'Troubleshooting table: problem, cause and fix'}</caption>
+          <thead><tr class="bg-[#FCEEE3] dark:bg-[#241C16]">
+            ${(troubleshooting.columns || ['Problem', 'Cause', 'Fix']).map((column) => `<th scope="col" class="px-4 py-3 text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300">${escapeHtml(column)}</th>`).join('')}
+          </tr></thead>
+          <tbody>
+            ${troubleshooting.rows.map((row) => `
+              <tr class="border-t border-[#F3E5D8] dark:border-[#2E2E2E] align-top">
+                <th scope="row" class="px-4 py-3 font-bold text-neutral-900 dark:text-white text-left">${escapeHtml(row.problem)}</th>
+                <td class="px-4 py-3 text-neutral-700 dark:text-neutral-300">${escapeHtml(row.cause)}</td>
+                <td class="px-4 py-3 text-neutral-700 dark:text-neutral-300">${escapeHtml(row.fix)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>` : '';
+
+  if (!mistakesHtml && !substitutionsHtml && !storageHtml && !servingHtml && !troubleshootingHtml) return '';
+
+  return `
+    <div class="space-y-4 pt-2" aria-labelledby="practical-kitchen-guide">
+      <div class="rounded-2xl border border-orange-200 dark:border-[#3A2A1E] bg-[#FCEEE3] dark:bg-[#241C16] p-5 sm:p-6 space-y-2">
+        <p class="text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300">${escapeHtml(guide.eyebrow || (isHi ? 'व्यावहारिक रसोई गाइड' : 'Practical Kitchen Guide'))}</p>
+        <h2 id="practical-kitchen-guide" class="text-xl font-bold text-neutral-900 dark:text-white">${isHi ? 'इस रेसिपी को बेहतर बनाने के लिए' : 'Cook It Better: Mistakes, Swaps & Leftovers'}</h2>
+        ${guide.intro ? `<p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(guide.intro)}</p>` : ''}
+      </div>
+      ${mistakesHtml}
+      ${substitutionsHtml}
+      ${storageHtml}
+      ${servingHtml}
+      ${troubleshootingHtml}
+    </div>`;
+}
+
 function buildRecipeRootHtml(recipe, lang = 'en') {
   const isHi = lang === 'hi';
   const prep = recipe.prep_time_mins || 15;
@@ -649,6 +793,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   const article = RECIPE_ARTICLES[recipe.slug] || {};
   const faqs = getRecipeFaqs(recipe, cost.totalCost || 180, lang);
   const sensory = getRecipeSensoryGuide(recipe.slug, lang);
+  const helpfulGuideHtml = buildHelpfulGuideHtml(getRecipeHelpfulGuide(recipe, lang), isHi);
   const timedStepsCount = (recipe.steps || []).filter(s => s.time_display || s.timer_seconds).length;
 
   const keyIngredientsList = (recipe.ingredients || [])
@@ -662,11 +807,9 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`
     : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
 
-  const h1 = isHi
-    ? (recipe.title.includes('रेसिपी') || recipe.title.includes('विधि')
-        ? escapeHtml(recipe.title)
-        : `${escapeHtml(recipe.title)} रेसिपी बनाने की विधि`)
-    : `${escapeHtml(recipe.title)}`;
+  const h1 = escapeHtml(getPrerenderRecipeH1(recipe, lang));
+  const heroAlt = getRecipeImageAltOptions(recipe, lang)[0]
+    || (isHi ? `${recipe.title} की ताज़ी बनी तस्वीर` : `Freshly made ${recipe.title}`);
 
   const ingredientsList = (recipe.ingredients || [])
     .map((ing) => {
@@ -762,6 +905,9 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   </nav>
 
   <article class="space-y-6">
+    <figure class="rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FCEEE3] dark:bg-neutral-800">
+      <img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" width="1200" height="750" loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />
+    </figure>
     <header class="space-y-3">
       <a href="${catInfo.url}" class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition">
         ${escapeHtml(catInfo.name)}
@@ -785,7 +931,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍳 <strong>${isHi ? 'पकाना' : 'Cook'}:</strong> ${cook}m</span>
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">⌛ <strong>${isHi ? 'कुल समय' : 'Total'}:</strong> ${total}m</span>
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍽️ <strong>${isHi ? 'सर्विंग्स' : 'Yield'}:</strong> ${servings}</span>
-        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🔥 <strong>${isHi ? 'कैलोरी' : 'Calories'}:</strong> ${recipe.calories || 350} kcal</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🔥 <strong>${isHi ? 'कैलोरी' : 'Calories'}:</strong> ${recipe.calories} kcal</span>
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">📊 <strong>${isHi ? 'कठिनाई' : 'Difficulty'}:</strong> ${escapeHtml(recipe.difficulty || 'Medium')}</span>
       </div>
     </header>
@@ -876,8 +1022,8 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       </div>
       <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
         ${isHi
-          ? `<strong>${escapeHtml(recipe.title_hi || recipe.title)}</strong> को तैयार करने में कुल <strong>${total} मिनट</strong> (तैयारी: ${prep} मिनट, पकाना: ${cook} मिनट) का समय लगता है और यह <strong>${servings} लोगों</strong> के लिए पर्याप्त है। भारतीय घरेलू बाजार दरों के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹${cost.totalCost}</strong> (यानी केवल ~<strong>₹${cost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>${escapeHtml(recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम')}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>${escapeHtml(keyIngredientsList)}</em> शामिल हैं।`
-          : `<strong>${escapeHtml(recipe.title.split('(')[0].trim())}</strong> takes approximately <strong>${total} minutes</strong> in total (${prep} mins prep, ${cook} mins cooking) and yields <strong>${servings} servings</strong>. Based on prevailing Indian grocery retail rates, the estimated total ingredient cost is approximately <strong>₹${cost.totalCost}</strong> (~<strong>₹${cost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>${escapeHtml(recipe.difficulty || 'Medium')}</strong>, with core ingredients featuring <em>${escapeHtml(keyIngredientsList)}</em>.`
+          ? `<strong>${escapeHtml(recipe.title_hi || recipe.title)}</strong> को तैयार करने में कुल <strong>${total} मिनट</strong> (तैयारी: ${prep} मिनट, पकाना: ${cook} मिनट) का समय लगता है और यह <strong>${servings} लोगों</strong> के लिए पर्याप्त है। ज़ायका की आधारभूत किराना सूची के अनुसार कुल अनुमानित सामग्री खर्च लगभग <strong>₹${cost.totalCost}</strong> (यानी केवल ~<strong>₹${cost.costPerPerson} प्रति व्यक्ति</strong>) आता है। इसकी तैयारी <strong>${escapeHtml(recipe.difficulty === 'Easy' ? 'सरल' : recipe.difficulty === 'Hard' ? 'कठिन' : 'मध्यम')}</strong> श्रेणी में आती है और प्रमुख सामग्रियों में <em>${escapeHtml(keyIngredientsList)}</em> शामिल हैं।`
+          : `<strong>${escapeHtml(recipe.title.split('(')[0].trim())}</strong> takes approximately <strong>${total} minutes</strong> in total (${prep} mins prep, ${cook} mins cooking) and yields <strong>${servings} servings</strong>. Using Zaayka’s baseline grocery basket, the estimated total ingredient cost is approximately <strong>₹${cost.totalCost}</strong> (~<strong>₹${cost.costPerPerson} per serving</strong>). The difficulty level is rated <strong>${escapeHtml(recipe.difficulty || 'Medium')}</strong>, with core ingredients featuring <em>${escapeHtml(keyIngredientsList)}</em>.`
         }
       </p>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
@@ -898,6 +1044,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
           <span class="font-bold text-neutral-800 dark:text-neutral-200 text-sm">${escapeHtml(recipe.difficulty || 'Medium')}</span>
         </div>
       </div>
+      <p class="text-[10px] text-neutral-500 dark:text-neutral-400 italic pt-1">
+        ${isHi ? '*अनुमानित दरें, वास्तविक बाज़ार भाव नहीं।' : '*Estimated rates, not live market prices.'}
+        <a href="${isHi ? '/hi/methodology' : '/methodology'}" class="text-[#C2410C] dark:text-orange-400 font-bold not-italic underline underline-offset-2">${isHi ? 'यह कैसे निकाला जाता है?' : 'How is this calculated?'}</a>
+      </p>
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
@@ -914,33 +1064,43 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
           <p>💡 <strong>${isHi ? 'विकल्प' : 'Substitution Tip'}:</strong> ${escapeHtml(recipe.substitution_tip)}</p>
         </div>` : ''}
 
-        <!-- Pre-rendered Nutrition Facts Table -->
+        <!-- Pre-rendered Nutrition Facts Table (per serving) -->
         <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
           <h3 class="text-xs font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
             ${isHi ? 'पोषण संबंधी जानकारी (प्रति सर्विंग)' : 'Nutrition Facts (Per Serving)'}
           </h3>
           <table class="w-full text-xs text-left border-collapse">
+            <caption class="sr-only">${isHi ? 'इस रेसिपी के प्रति-सर्विंग पोषण मान' : 'Per-serving nutrition values for this recipe'}</caption>
             <tbody>
               <tr class="border-b border-neutral-100 dark:border-neutral-800">
-                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कैलोरी' : 'Calories'}</th>
-                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.calories || 350} kcal</td>
+                <th scope="row" class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कैलोरी' : 'Calories'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.calories} kcal</td>
               </tr>
               <tr class="border-b border-neutral-100 dark:border-neutral-800">
-                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'प्रोटीन' : 'Protein'}</th>
-                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.protein_g || 12} g</td>
+                <th scope="row" class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'प्रोटीन' : 'Protein'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.protein_g} g</td>
               </tr>
               <tr class="border-b border-neutral-100 dark:border-neutral-800">
-                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कार्बोहाइड्रेट' : 'Carbs'}</th>
-                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.carbs_g || 35} g</td>
+                <th scope="row" class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'कार्बोहाइड्रेट' : 'Carbohydrates'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.carbs_g} g</td>
               </tr>
               <tr class="border-b border-neutral-100 dark:border-neutral-800">
-                <th class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'वसा (फैट)' : 'Total Fat'}</th>
-                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.fat_g || 14} g</td>
+                <th scope="row" class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'वसा (फैट)' : 'Fat'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.fat_g} g</td>
+              </tr>
+              <tr class="border-b border-neutral-100 dark:border-neutral-800">
+                <th scope="row" class="py-1 font-medium text-neutral-600 dark:text-neutral-400">${isHi ? 'फाइबर (रेशा)' : 'Fiber'}</th>
+                <td class="py-1 font-bold text-[#C2410C] dark:text-orange-400 text-right">${recipe.fiber_g} g</td>
               </tr>
             </tbody>
           </table>
-          <p class="text-[10px] text-neutral-500 italic pt-1 leading-snug">
-            ${isHi ? 'अनुमानित पोषण मूल्य (भारतीय खाद्य संरचना तालिका — IFCT 2017 के आधार पर गणना)' : 'Estimated nutritional values (calculated using Indian Food Composition Tables — IFCT 2017).'}
+          <p class="text-[10px] font-semibold text-neutral-600 dark:text-neutral-300 pt-1">
+            ${isHi ? 'डेटा स्रोत:' : 'Data Source:'} ${isHi ? 'भारतीय खाद्य संरचना तालिका (IFCT 2017)' : 'Indian Food Composition Tables (IFCT 2017)'}
+          </p>
+          <p class="text-[10px] text-neutral-500 italic leading-snug">
+            ${isHi
+              ? 'मान प्रति सर्विंग हैं और सूचीबद्ध सामग्री से भारतीय खाद्य संरचना तालिका (IFCT 2017) के आधार पर अनुमानित हैं। सटीक ब्रांड, सर्विंग साइज़ और पकाने के तरीके के अनुसार वास्तविक मान बदल सकते हैं।'
+              : 'Values are per serving and are estimates calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017). Actual values may vary depending on exact brands, portion sizes, and cooking methods.'}
           </p>
         </div>
       </section>
@@ -965,6 +1125,8 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
           : `The authentic soul of ${escapeHtml(recipe.title)} comes from patience during the initial bhunai stage. Bloom whole spices in hot desi ghee on medium-low flame until fragrant aroma envelopes your kitchen before adding liquids.`
         }
       </p>
+    </section>
+
     <!-- Contextual Fridge & Pantry Matcher Callout (Zero-Waste Internal Link) -->
     <section class="bg-[#FFF8F3] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
@@ -983,6 +1145,9 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         ${isHi ? 'स्मार्ट फ्रिज खोलें →' : 'Match My Fridge →'}
       </a>
     </section>
+
+    <!-- Optional Practical Kitchen Guide (mistakes, swaps, storage, serving, troubleshooting) -->
+    ${helpfulGuideHtml}
 
     <!-- Kitchen FAQs Section (Matching FAQPage Schema) -->
     <section class="bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-6 space-y-4 shadow-warm">
@@ -1080,7 +1245,11 @@ for (const rawRecipe of INITIAL_RECIPES) {
   const enCanonical = `${BASE_URL}/recipe/${slug}`;
   const enFaqs = getRecipeFaqs(enRecipe, 180, 'en');
 
-  const enRecipeSchema = generateRecipeJsonLd(enRecipe, { servings: enRecipe.servings || 4, lang: 'en' });
+  const enRecipeSchema = generateRecipeJsonLd(enRecipe, {
+    servings: enRecipe.servings || 4,
+    lang: 'en',
+    name: getPrerenderRecipeH1(enRecipe, 'en')
+  });
   const enFaqSchema = generateFaqPageJsonLd(enFaqs, 'en');
   const enCatInfo = getRecipeCategoryInfo(enRecipe, 'en');
   const enBreadcrumbSchema = generateBreadcrumbListJsonLd([
@@ -1102,7 +1271,9 @@ for (const rawRecipe of INITIAL_RECIPES) {
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
     imageUrl: enRecipe.image_url,
     ogType: 'article',
-    schemaJson: enSchemas
+    schemaJson: enSchemas,
+    publishedTime: enRecipe.date_published || '2024-01-15',
+    modifiedTime: enRecipe.date_modified || enRecipe.date_published || '2024-01-15'
   });
 
   // Inject English Recipe Content into #root
@@ -1120,7 +1291,11 @@ for (const rawRecipe of INITIAL_RECIPES) {
   const hiCanonical = `${BASE_URL}/hi/recipe/${slug}`;
   const hiFaqs = getRecipeFaqs(hiRecipe, 180, 'hi');
 
-  const hiRecipeSchema = generateRecipeJsonLd(hiRecipe, { servings: hiRecipe.servings || 4, lang: 'hi' });
+  const hiRecipeSchema = generateRecipeJsonLd(hiRecipe, {
+    servings: hiRecipe.servings || 4,
+    lang: 'hi',
+    name: getPrerenderRecipeH1(hiRecipe, 'hi')
+  });
   const hiFaqSchema = generateFaqPageJsonLd(hiFaqs, 'hi');
   const hiCatInfo = getRecipeCategoryInfo(hiRecipe, 'hi');
   const hiBreadcrumbSchema = generateBreadcrumbListJsonLd([
@@ -1141,7 +1316,9 @@ for (const rawRecipe of INITIAL_RECIPES) {
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
     imageUrl: hiRecipe.image_url,
     ogType: 'article',
-    schemaJson: hiSchemas
+    schemaJson: hiSchemas,
+    publishedTime: hiRecipe.date_published || '2024-01-15',
+    modifiedTime: hiRecipe.date_modified || hiRecipe.date_published || '2024-01-15'
   });
 
   const hiRootContent = buildRecipeRootHtml(hiRecipe, 'hi');
@@ -1163,7 +1340,7 @@ const hubPages = [
   {
     path: 'author/shahroz-khan',
     titleEn: 'Shahroz Khan — Founder & Culinary Editor | Zaayka',
-    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017 nutritional calculations, and stove heat calibration.',
+    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017-based nutritional estimates, and stove heat calibration.',
     titleHi: 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka',
     descHi: 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 पोषण गणना और घरेलू गैस-इंडक्शन तापमान मानक।'
   },
@@ -1184,9 +1361,16 @@ const hubPages = [
   {
     path: 'editorial-policy',
     titleEn: 'Editorial & Kitchen Testing Policy — Zaayka Culinary Integrity',
-    descEn: 'Discover Zaayka’s 4-stage kitchen verification workflow, domestic flame calibration, sensory aroma cues, and ICMR nutritional accuracy.',
+    descEn: 'Discover Zaayka’s 4-stage kitchen verification workflow, domestic flame calibration, sensory aroma cues, and ICMR-informed nutritional estimates.',
     titleHi: 'संपादकीय एवं पाक परीक्षण नीति — ज़ायका प्रामाणिकता और शुद्धता',
     descHi: 'ज़ायका की 4-चरणीय पाक परीक्षण प्रक्रिया, घरेलू आंच नियंत्रण, खुशबूदार संकेत और पोषण शुद्धता की विस्तृत जानकारी।'
+  },
+  {
+    path: 'methodology',
+    titleEn: 'Cost Calculator Methodology & Data Sources — Zaayka',
+    descEn: 'How Zaayka calculates ₹ ingredient cost estimates: baseline basket, unit prices, serving scaling, city basis, update frequency and price-variation limits.',
+    titleHi: 'लागत कैलकुलेटर कार्यप्रणाली एवं डेटा स्रोत — ज़ायका',
+    descHi: 'ज़ायका ₹ सामग्री लागत अनुमान कैसे निकालता है: आधार सूची, इकाई दरें, सर्विंग स्केलिंग, शहर आधार, अपडेट आवृत्ति और मूल्य भिन्नता की सीमाएँ।'
   },
   {
     path: 'contact-us',
@@ -1226,7 +1410,7 @@ const hubPages = [
   {
     path: 'disclaimer',
     titleEn: 'Recipe, Health & Nutritional Disclaimer — Zaayka',
-    descEn: 'Read Zaayka culinary disclaimers regarding allergen safety, nutritional approximations, gas flame safety, and APMC mandi rates.',
+    descEn: 'Read Zaayka culinary disclaimers regarding allergen safety, nutritional approximations, gas flame safety, and baseline grocery cost estimates.',
     titleHi: 'अस्वीकरण एवं पोषण दिशानिर्देश (Disclaimer) — ज़ायका',
     descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
   },
@@ -1253,6 +1437,37 @@ const hubPages = [
   }
 ];
 
+function renderMethodologyBlocksHtml(blocks) {
+  return (blocks || []).map((block) => {
+    if (block.type === 'p') {
+      return `<p>${escapeHtml(block.text)}</p>`;
+    }
+    if (block.type === 'ul') {
+      return `<ul class="list-disc list-inside space-y-1.5">${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+    }
+    if (block.type === 'note') {
+      return `<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs leading-relaxed text-amber-900 dark:text-amber-200">${escapeHtml(block.text)}</div>`;
+    }
+    if (block.type === 'formula') {
+      return `<div class="space-y-2">${block.items.map((item) => `
+        <div class="rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden">
+          <div class="px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 bg-[#FCEEE3] dark:bg-[#241C16]">${escapeHtml(item.label)}</div>
+          <code class="block px-4 py-3 text-xs font-mono text-neutral-800 dark:text-neutral-200 break-words whitespace-pre-wrap">${escapeHtml(item.code)}</code>
+        </div>`).join('')}</div>`;
+    }
+    if (block.type === 'table') {
+      return `<div class="overflow-x-auto rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E]">
+        <table class="w-full text-left text-xs border-collapse min-w-[560px]">
+          <caption class="sr-only">${escapeHtml(block.caption)}</caption>
+          <thead><tr class="bg-[#FCEEE3] dark:bg-[#241C16]">${block.headers.map((header) => `<th scope="col" class="px-4 py-3 font-black text-[10px] uppercase tracking-wider text-[#9A3412] dark:text-orange-300">${escapeHtml(header)}</th>`).join('')}</tr></thead>
+          <tbody>${block.rows.map((row) => `<tr class="border-t border-[#F3E5D8] dark:border-[#2E2E2E]">${row.map((cell, i) => `<td class="px-4 py-3 align-top ${i === 0 ? 'font-semibold text-neutral-900 dark:text-neutral-100' : 'text-neutral-600 dark:text-neutral-400'}">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+    }
+    return '';
+  }).join('');
+}
+
 function buildHubRootHtml(hub, lang = 'en') {
   const isHi = lang === 'hi';
   const title = isHi ? hub.titleHi : hub.titleEn;
@@ -1267,6 +1482,7 @@ function buildHubRootHtml(hub, lang = 'en') {
   const isRecipes = hub.path === 'recipes';
   const isFestivals = hub.path === 'festivals';
   const isCategories = hub.path === 'categories';
+  const isMethodology = hub.path === 'methodology';
 
   let bodyContent = '';
 
@@ -1285,7 +1501,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <li><strong>चरण 1: सांस्कृतिक व मसाला अनुपात निर्धारण:</strong> पारंपरिक खड़े मसालों के सही अनुपात का ग्राम/चम्मच में निर्धारण।</li>
             <li><strong>चरण 2: घरेलू गैस चूल्हा व इंडक्शन अंशांकन:</strong> धीमी, मध्यम और तेज आंच पर बार-बार प्रत्यक्ष परीक्षण।</li>
             <li><strong>चरण 3: संवेदी व सुगंध के ठोस संकेत:</strong> रोगन अलग होने और खुशबूदार भुनाई के स्पष्ट संकेत।</li>
-            <li><strong>चरण 4: IFCT 2017 पोषण एवं मंडी दरें:</strong> आईसीएमआर की भारतीय खाद्य संरचना तालिका से सटीक पोषण मूल्य और स्थानीय किराना दरों से ₹ खर्च।</li>
+            <li><strong>चरण 4: IFCT 2017 पोषण एवं आधारभूत लागत दरें:</strong> आईसीएमआर की भारतीय खाद्य संरचना तालिका से सटीक पोषण मूल्य और ज़ायका की आधारभूत किराना दरों से ₹ खर्च।</li>
           </ul>
         </section>
       </article>
@@ -1295,7 +1511,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
-          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and verified IFCT 2017 nutritional benchmarks.</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates.</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">The Zaayka 4-Stage Kitchen Testing Standard</h2>
@@ -1303,7 +1519,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <li><strong>Stage 1: Heritage Sourcing & Ratio Locking:</strong> Traditional proportions converted into exact grams, milliliters, and domestic spoon metrics.</li>
             <li><strong>Stage 2: Domestic LPG & Induction Calibration:</strong> Multi-round trials across household gas burners (low, medium, high) and induction cooktops.</li>
             <li><strong>Stage 3: Sensory Aroma & Texture Doneness Cues:</strong> Clear milestone markers for spice blooming, bhunai, and fat separation.</li>
-            <li><strong>Stage 4: IFCT 2017 Nutrition & Mandi Cost Modeling:</strong> Nutritional breakdowns derived from the Indian Food Composition Tables (IFCT 2017, ICMR-NIN).</li>
+            <li><strong>Stage 4: IFCT 2017 Nutrition &amp; Baseline Cost Estimation:</strong> Nutritional estimates are calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017, ICMR-NIN).</li>
           </ul>
         </section>
       </article>
@@ -1319,7 +1535,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <ul class="list-disc list-inside space-y-2">
           <li><strong>घरेलू रसोई में परखी प्रामाणिक रेसिपीज़:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
           <li><strong>लाइव इंटरैक्टिव कुकिंग टाइमर:</strong> धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं।</li>
-          <li><strong>अनुमानित किराना लागत कैलकुलेटर (₹):</strong> भारतीय सब्जी मंडियों और ग्रॉसरी स्टोरों के औसत भावों के आधार पर 1 से 20 लोगों के भोजन खर्च का अनुमानित ₹ विवरण मिलता है।</li>
+          <li><strong>अनुमानित किराना लागत कैलकुलेटर (₹):</strong> ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान। <a href="/hi/methodology" class="text-[#C2410C] font-semibold underline">कार्यप्रणाली देखें</a>।</li>
           <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
@@ -1336,7 +1552,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <ul class="list-disc list-inside space-y-2">
           <li><strong>Home-Kitchen Tested Recipes:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
           <li><strong>Built-in Live Cooking Timers:</strong> Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages.</li>
-          <li><strong>Estimated Grocery Cost Calculator (₹):</strong> Dynamic per-serving cost breakdowns calibrated to estimated household grocery costs across Indian markets.</li>
+          <li><strong>Estimated Grocery Cost Calculator (₹):</strong> Per-serving estimates from Zaayka’s baseline grocery basket, scaled to the servings you select. <a href="/methodology" class="text-[#C2410C] font-semibold underline">See the methodology</a>.</li>
           <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
@@ -1462,7 +1678,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <ul class="list-disc list-inside space-y-1.5">
           <li><strong>पोषण संबंधी अनुमान:</strong> पोषण मूल्यों की गणना <em>इंडियन फूड कंपोजिशन टेबल्स (IFCT 2017)</em> के आधार पर सामान्य मार्गदर्शन के लिए की जाती है, जो चिकित्सीय सलाह नहीं है। पाक संपादक <a href="/hi/author/shahroz-khan" class="text-[#C2410C] font-semibold underline">शाहरोज खान</a> द्वारा मार्गदर्शित।</li>
           <li><strong>गंभीर एलर्जी चेतावनी:</strong> मूंगफली, मेवे, दूध, ग्लूटेन या सरसों से एलर्जी होने पर सामग्री के मूल लेबल की जांच अवश्य करें।</li>
-          <li><strong>लागत अनुमान:</strong> सामग्री खर्च मंडी भाव के अनुसार अनुमानित है और शहर व मौसम के अनुसार बदल सकता है।</li>
+          <li><strong>लागत अनुमान:</strong> सामग्री खर्च ज़ायका की आधारभूत किराना दरों के अनुसार अनुमानित है और शहर व मौसम के अनुसार बदल सकता है।</li>
         </ul>
       </section>
     ` : `
@@ -1470,17 +1686,49 @@ function buildHubRootHtml(hub, lang = 'en') {
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Recipe, Health & Nutritional Disclaimer</h2>
         <p>All recipes and culinary guides on Zaayka are intended for informational, educational, and domestic home-cooking purposes.</p>
         <ul class="list-disc list-inside space-y-1.5">
-          <li><strong>Nutritional Estimates:</strong> Nutritional values are estimated using the Indian Food Composition Tables (IFCT 2017) for general informational guidance, not clinical dietary advice. Authored and overseen by culinary editor <a href="/author/shahroz-khan" class="text-[#C2410C] font-semibold underline">Shahroz Khan</a>.</li>
+          <li><strong>Nutritional Estimates:</strong> Nutritional values are estimates calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017) for general informational guidance, not clinical dietary advice. Actual values may vary by brand, portion size, and cooking method. Authored and overseen by culinary editor <a href="/author/shahroz-khan" class="text-[#C2410C] font-semibold underline">Shahroz Khan</a>.</li>
           <li><strong>Critical Allergy Notice:</strong> Cooks with diagnosed allergies (peanuts, tree nuts, dairy, gluten, mustard) must verify original ingredient packaging.</li>
-          <li><strong>Cost Calculator Variation:</strong> Mandi and grocery estimates fluctuate based on regional seasons and retail markups.</li>
+          <li><strong>Cost Calculator Variation:</strong> Estimates use Zaayka’s manually maintained baseline grocery basket, not live market feeds. Actual prices vary by city, season and retail format. <a href="/methodology" class="text-[#C2410C] font-semibold underline">See the methodology</a>.</li>
         </ul>
       </section>
+    `;
+  } else if (isMethodology) {
+    const content = isHi ? COST_METHODOLOGY.hi : COST_METHODOLOGY.en;
+    const lastUpdatedDisplay = isHi
+      ? COST_METHODOLOGY.lastUpdatedDisplay.hi
+      : COST_METHODOLOGY.lastUpdatedDisplay.en;
+    const sectionsHtml = content.sections.map((section) => `
+      <section id="${section.id}" class="scroll-mt-24 bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-2xl p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(section.heading)}</h2>
+        <div class="space-y-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          ${renderMethodologyBlocksHtml(section.blocks)}
+        </div>
+      </section>`).join('');
+
+    bodyContent = `
+      <div class="space-y-5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+            ${escapeHtml(content.lastUpdatedLabel)}: <time datetime="${COST_METHODOLOGY.lastUpdated}">${escapeHtml(lastUpdatedDisplay)}</time>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+            ${isHi ? 'आधार: दिल्ली एनसीआर (भारत-व्यापी आधार)' : 'Anchor: Delhi NCR (India-wide baseline)'}
+          </span>
+        </div>
+        <p class="text-sm sm:text-base">${escapeHtml(content.intro)}</p>
+        ${sectionsHtml}
+        <div class="p-5 rounded-2xl bg-[#FCEEE3] dark:bg-[#241C16] border border-orange-200 dark:border-[#3A2A1E] space-y-2">
+          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">${escapeHtml(content.cta.title)}</h2>
+          <p>${escapeHtml(content.cta.body)}</p>
+          <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-black uppercase tracking-wider">${escapeHtml(content.cta.primaryLabel)}</a>
+        </div>
+      </div>
     `;
   } else if (isRecipes) {
     const catalogCardsHtml = INITIAL_RECIPES.map(r => {
       const rTitle = isHi && r.title_hi ? r.title_hi : r.title;
       const rDesc = isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description;
-      const cookTime = r.cook_time_mins || 30;
+      const totalTime = (r.prep_time_mins || 15) + (r.cook_time_mins || 30);
       const recipeUrl = isHi ? `/hi/recipe/${r.slug}` : `/recipe/${r.slug}`;
       return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between p-4 space-y-3">
@@ -1500,7 +1748,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           </div>
           <div class="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-bold text-[#C2410C]">
             <a href="${recipeUrl}" class="hover:underline">${isHi ? 'विधि देखें →' : 'View Recipe →'}</a>
-            <span class="text-neutral-500 font-normal">⏱️ ${cookTime} ${isHi ? 'मिनट' : 'mins'}</span>
+            <span class="text-neutral-500 font-normal">⏱️ ${totalTime} ${isHi ? 'मिनट' : 'mins'}</span>
           </div>
         </article>
       `;
@@ -1651,7 +1899,7 @@ for (const hub of hubPages) {
         worksFor: { '@type': 'Organization', name: 'Zaayka', url: `${BASE_URL}/` },
         url: `${BASE_URL}/author/shahroz-khan`,
         homeLocation: { '@type': 'Place', name: 'Kakrala, Budaun, Uttar Pradesh, India' },
-        description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017 nutritional modeling.'
+        description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017-based nutrition estimates.'
       }
     };
   } else if (hub.path === 'about' || hub.path === 'about-us') {
@@ -1665,6 +1913,10 @@ for (const hub of hubPages) {
       url: `${BASE_URL}/${canonicalPath}`,
       lang: 'en'
     });
+    if (hub.path === 'methodology') {
+      enSchema.datePublished = COST_METHODOLOGY.lastUpdated;
+      enSchema.dateModified = COST_METHODOLOGY.lastUpdated;
+    }
   }
   const enBreadcrumbs = generateBreadcrumbListJsonLd([
     { name: 'Home', item: '/' },
@@ -1672,9 +1924,9 @@ for (const hub of hubPages) {
   ], 'en');
   let enFaqSchema = null;
   if (hub.path === 'recipes') {
-    enFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.en.faqs);
+    enFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.en.faqs, 'en');
   } else if (hub.path === 'festivals') {
-    enFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.en.faqs);
+    enFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.en.faqs, 'en');
   }
   const enSchemas = [enSchema, enFaqSchema, enBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
 
@@ -1721,6 +1973,10 @@ for (const hub of hubPages) {
       url: `${BASE_URL}/hi/${canonicalPath}`,
       lang: 'hi'
     });
+    if (hub.path === 'methodology') {
+      hiSchema.datePublished = COST_METHODOLOGY.lastUpdated;
+      hiSchema.dateModified = COST_METHODOLOGY.lastUpdated;
+    }
   }
   const hiBreadcrumbs = generateBreadcrumbListJsonLd([
     { name: 'होम', item: '/hi' },
@@ -1728,9 +1984,9 @@ for (const hub of hubPages) {
   ], 'hi');
   let hiFaqSchema = null;
   if (hub.path === 'recipes') {
-    hiFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.hi.faqs);
+    hiFaqSchema = generateFaqPageJsonLd(RECIPES_HUB_SEO.hi.faqs, 'hi');
   } else if (hub.path === 'festivals') {
-    hiFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.hi.faqs);
+    hiFaqSchema = generateFaqPageJsonLd(FESTIVALS_HUB_SEO.hi.faqs, 'hi');
   }
   const hiSchemas = [hiSchema, hiFaqSchema, hiBreadcrumbs, generateOrganizationJsonLd()].filter(Boolean);
 
@@ -1762,7 +2018,7 @@ const hiHomeSchemas = {
       'name': 'Zaayka (ज़ायका)',
       'alternateName': ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका रेसिपीज़'],
       'url': 'https://www.zaayka.in/hi',
-      'description': 'ज़ायका (Zaayka) एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है।',
+      'description': 'लाइव कुकिंग टाइमर, स्मार्ट माप और किराना लागत-संवेदनशील भारतीय रेसिपीज़ — होम कुक्स के लिए।',
       'inLanguage': ['en', 'hi'],
       'publisher': {
         '@id': 'https://www.zaayka.in/#organization'
@@ -1943,7 +2199,7 @@ for (const festival of INDIAN_FESTIVALS) {
   const seoFestEn = FESTIVAL_DETAIL_SEO[slug]?.en;
   const schemaEn = [
     generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: festRecipes, lang: 'en' }),
-    generateFaqPageJsonLd(seoFestEn?.faqs),
+    generateFaqPageJsonLd(seoFestEn?.faqs, 'en'),
     generateBreadcrumbListJsonLd([
       { name: 'Home', item: '/' },
       { name: 'Festivals', item: '/festivals' },
@@ -1977,7 +2233,7 @@ for (const festival of INDIAN_FESTIVALS) {
   const seoFestHi = FESTIVAL_DETAIL_SEO[slug]?.hi;
   const schemaHi = [
     generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: festRecipes, lang: 'hi' }),
-    generateFaqPageJsonLd(seoFestHi?.faqs),
+    generateFaqPageJsonLd(seoFestHi?.faqs, 'hi'),
     generateBreadcrumbListJsonLd([
       { name: 'होम', item: '/hi' },
       { name: 'त्योहार', item: '/hi/festivals' },
@@ -2029,7 +2285,7 @@ function buildPantryRootHtml(lang = 'en') {
     {
       combo: isHi ? 'आलू + मटर + टमाटर' : 'Aloo + Matar + Tomato',
       dishes: [
-        { slug: 'aloo-gobhi-matar', title: isHi ? 'आलू गोभी मटर' : 'Aloo Gobhi Matar', time: '25m' },
+        { slug: 'aloo-gobhi-matar', title: isHi ? 'आलू गोभी मटर' : 'Aloo Gobhi Matar', time: '35m' },
         { slug: 'bhandare-wali-aloo-tamatar-sabzi-cooker', title: isHi ? 'भंडारे वाली आलू टमाटर सब्जी' : 'Bhandare Wali Aloo Tamatar', time: '20m' }
       ]
     },
@@ -2043,28 +2299,28 @@ function buildPantryRootHtml(lang = 'en') {
     {
       combo: isHi ? 'बेसन + दही' : 'Besan + Curd (Dahi)',
       dishes: [
-        { slug: '10-minute-paneer-stuffed-besan-cheela', title: isHi ? 'पनीर स्टफ्ड बेसन चीला' : 'Paneer Stuffed Besan Cheela', time: '15m' },
-        { slug: 'besan-ladoo', title: isHi ? 'दानेदार बेसन लड्डू' : 'Ghee Roasted Besan Ladoo', time: '30m' }
+        { slug: '10-minute-paneer-stuffed-besan-cheela', title: isHi ? 'पनीर स्टफ्ड बेसन चीला' : 'Paneer Stuffed Besan Cheela', time: '10m' },
+        { slug: 'besan-ladoo', title: isHi ? 'दानेदार बेसन लड्डू' : 'Ghee Roasted Besan Ladoo', time: '45m' }
       ]
     },
     {
       combo: isHi ? 'बचे हुए उबले चावल + मिक्स वेज' : 'Leftover Cooked Rice + Mixed Veggies',
       dishes: [
-        { slug: 'mumbai-street-style-tawa-pulao-leftover-rice', title: isHi ? 'मुंबई स्ट्रीट स्टाइल तवा पुलाव' : 'Mumbai Street Tawa Pulao', time: '20m' },
-        { slug: 'veg-pulao', title: isHi ? 'शाही वेज पुलाव' : 'Royal Vegetable Pulao', time: '30m' }
+        { slug: 'mumbai-street-style-tawa-pulao-leftover-rice', title: isHi ? 'मुंबई स्ट्रीट स्टाइल तवा पुलाव' : 'Mumbai Street Tawa Pulao', time: '15m' },
+        { slug: 'veg-pulao', title: isHi ? 'शाही वेज पुलाव' : 'Royal Vegetable Pulao', time: '50m' }
       ]
     },
     {
       combo: isHi ? 'ब्रेड + उबले आलू' : 'Bread + Boiled Potato',
       dishes: [
-        { slug: 'delhi-style-crispy-aloo-tikki-chaat', title: isHi ? 'दिल्ली स्टाइल कुरकुरी आलू टिक्की' : 'Delhi Style Aloo Tikki Chaat', time: '25m' },
-        { slug: 'crispy-samosa', title: isHi ? 'कुरकुरा पंजाबी समोसा' : 'Crispy Punjabi Samosa', time: '35m' }
+        { slug: 'delhi-style-crispy-aloo-tikki-chaat', title: isHi ? 'दिल्ली स्टाइल कुरकुरी आलू टिक्की' : 'Delhi Style Aloo Tikki Chaat', time: '30m' },
+        { slug: 'crispy-samosa', title: isHi ? 'कुरकुरा पंजाबी समोसा' : 'Crispy Punjabi Samosa', time: '60m' }
       ]
     },
     {
       combo: isHi ? 'पालक + पनीर / दाल' : 'Spinach (Palak) + Paneer/Dal',
       dishes: [
-        { slug: 'palak-paneer', title: isHi ? 'लहसुनी पालक पनीर' : 'Restaurant Style Palak Paneer', time: '30m' },
+        { slug: 'palak-paneer', title: isHi ? 'लहसुनी पालक पनीर' : 'Restaurant Style Palak Paneer', time: '35m' },
         { slug: 'dhaba-style-yellow-dal-tadka-15-mins', title: isHi ? 'ढाबा स्टाइल पीली दाल तड़का' : 'Dhaba Style Dal Tadka', time: '15m' }
       ]
     }
@@ -2160,7 +2416,7 @@ const pantryTitleEn = 'Indian Fridge & Pantry Ingredient Matcher – Find Recipe
 const pantryDescEn = 'Match Indian recipes using available fridge vegetables and pantry staples. Find delicious curries, sabzis, and rice dishes with step-by-step cooking timers.';
 const pantrySchemaEn = [
   generateWebApplicationJsonLd('en'),
-  generateFaqPageJsonLd(PANTRY_TOOL_SEO.en.faqs),
+  generateFaqPageJsonLd(PANTRY_TOOL_SEO.en.faqs, 'en'),
   generateBreadcrumbListJsonLd([
     { name: 'Home', item: '/' },
     { name: 'Smart Pantry', item: '/pantry/recipes-by-ingredients' }
@@ -2193,7 +2449,7 @@ const pantryTitleHi = 'फ्रिज में रखी सामग्री
 const pantryDescHi = 'अपने फ्रिज में रखी सब्जियों और मसालों से बनाएं स्वादिष्ट भारतीय रेसिपी। जीरो-वेस्ट कुकिंग, लाइव टाइमर और सटीक सामग्री माप के साथ।';
 const pantrySchemaHi = [
   generateWebApplicationJsonLd('hi'),
-  generateFaqPageJsonLd(PANTRY_TOOL_SEO.hi.faqs),
+  generateFaqPageJsonLd(PANTRY_TOOL_SEO.hi.faqs, 'hi'),
   generateBreadcrumbListJsonLd([
     { name: 'होम', item: '/hi' },
     { name: 'स्मार्ट पैंट्री', item: '/hi/pantry/recipes-by-ingredients' }
@@ -2382,7 +2638,7 @@ for (const cat of categoryList) {
   const canonicalEn = `${BASE_URL}/category/${cat.slug}`;
   const schemaEn = [
     generateCollectionPageJsonLd({ title: metaEn.title, description: metaEn.description, url: canonicalEn, recipes: catRecipes, lang: 'en' }),
-    generateFaqPageJsonLd(catSeoEn?.faqs),
+    generateFaqPageJsonLd(catSeoEn?.faqs, 'en'),
     generateBreadcrumbListJsonLd([
       { name: 'Home', item: '/' },
       { name: 'Recipes', item: '/recipes' },
@@ -2414,7 +2670,7 @@ for (const cat of categoryList) {
   const canonicalHi = `${BASE_URL}/hi/category/${cat.slug}`;
   const schemaHi = [
     generateCollectionPageJsonLd({ title: metaHi.title, description: metaHi.description, url: canonicalHi, recipes: catRecipes, lang: 'hi' }),
-    generateFaqPageJsonLd(catSeoHi?.faqs),
+    generateFaqPageJsonLd(catSeoHi?.faqs, 'hi'),
     generateBreadcrumbListJsonLd([
       { name: 'होम', item: '/hi' },
       { name: 'रेसिपीज़', item: '/hi/recipes' },

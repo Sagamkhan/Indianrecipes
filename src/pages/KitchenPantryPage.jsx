@@ -111,7 +111,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
   const canonicalPath = isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients';
   const seoData = isHi ? PANTRY_TOOL_SEO.hi : PANTRY_TOOL_SEO.en;
   const webAppSchema = useMemo(() => generateWebApplicationJsonLd(isHi ? 'hi' : 'en'), [isHi]);
-  const faqSchema = useMemo(() => generateFaqPageJsonLd(seoData.faqs), [seoData]);
+  const faqSchema = useMemo(() => generateFaqPageJsonLd(seoData.faqs, isHi ? 'hi' : 'en'), [seoData, isHi]);
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
@@ -296,7 +296,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                     <span>₹</span> {isHi ? "सामग्री राशन लागत अनुमान" : "Grocery Cost Estimate"}
                   </span>
                   <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400">
-                    {isHi ? "भारतीय मंडी भाव इंडेक्स" : "Indian Market Index"}
+                    {isHi ? "आधारभूत किराना सूची" : "Baseline Grocery Index"}
                   </span>
                 </div>
 
@@ -307,7 +307,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 </div>
 
                 <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-snug">
-                  {isHi ? "अनुमानित राशन खर्च • वर्तमान भारतीय रिटेल मंडी भाव पर आधारित" : "Estimated grocery cost • Based on current Indian retail market rates"}
+                  {isHi ? "अनुमानित राशन खर्च • ज़ायका की आधारभूत किराना दरों पर आधारित" : "Estimated grocery cost • Based on Zaayka’s baseline Indian grocery rates"}
                 </p>
 
                 {/* Savings Pill */}

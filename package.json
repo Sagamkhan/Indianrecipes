@@ -8,7 +8,8 @@
     "prerender": "node scripts/prerender-seo.mjs",
     "build": "vite build && node scripts/prerender-seo.mjs",
     "preview": "vite preview --host",
-    "generate-sitemap": "node scripts/generate-sitemap.js"
+    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "validate:guides": "node scripts/validate-recipe-guides.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

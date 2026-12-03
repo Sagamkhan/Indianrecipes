@@ -189,6 +189,12 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "zaayka.in" }],
+      "destination": "https://www.zaayka.in/:path*",
+      "permanent": true
+    },
     { "source": "/cookie-policy", "destination": "/privacy-policy", "permanent": true },
     { "source": "/hi/cookie-policy", "destination": "/hi/privacy-policy", "permanent": true },
     { "source": "/fssai-policy", "destination": "/editorial-policy", "permanent": true },

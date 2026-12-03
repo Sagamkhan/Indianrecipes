@@ -1,5 +1,5 @@
 /**
- * Dynamic XML Sitemap Generator for Zaayka (https://zaayka.in)
+ * Dynamic XML Sitemap Generator for Zaayka (https://www.zaayka.in)
  * Run via: node scripts/generate-sitemap.js
  * 
  * Generates:
@@ -46,6 +46,7 @@ export async function generateSitemap() {
     { enPath: '/about', hiPath: '/hi/about', lastmod: '2026-11-24' },
     { enPath: '/contact-us', hiPath: '/hi/contact-us', lastmod: '2026-11-20' },
     { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', lastmod: '2026-11-22' },
+    { enPath: '/methodology', hiPath: '/hi/methodology', lastmod: '2026-12-03' },
     { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', lastmod: '2026-11-15' },
     { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', lastmod: '2026-11-15' },
     { enPath: '/disclaimer', hiPath: '/hi/disclaimer', lastmod: '2026-11-18' },

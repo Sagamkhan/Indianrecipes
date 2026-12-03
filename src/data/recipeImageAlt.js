@@ -1,0 +1,608 @@
+/**
+ * Per-recipe hero image alt text & serving-pairing data.
+ *
+ * Three distinct, descriptive alt options are generated for every recipe in
+ * English and Hindi. The first option is used as the visible hero image alt;
+ * the full set is available for editorial, social and image-search use.
+ *
+ * This file only contains presentation copy. Recipe ingredients, quantities,
+ * steps and timers are never touched here.
+ */
+
+const RECIPE_IMAGE_SPECS = {
+  'hyderabadi-dum-biryani': {
+    en: {
+      dish: 'Hyderabadi chicken dum biryani',
+      vessel: 'a copper handi',
+      garnish: 'fried onions, mint and saffron strands',
+      texture: 'fluffy saffron rice grains and tender chicken',
+      pairing: 'mirchi ka salan and raita'
+    },
+    hi: {
+      dish: 'हैदराबादी चिकन दम बिरयानी',
+      vessel: 'तांबे की हांडी',
+      garnish: 'तली बरिस्ता, पुदीना और केसर',
+      texture: 'खिले केसरिया चावल और मुलायम चिकन',
+      pairing: 'मिर्ची का सालन और रायता'
+    }
+  },
+  'butter-chicken': {
+    en: {
+      dish: 'butter chicken',
+      vessel: 'a black iron karahi',
+      garnish: 'cream, kasuri methi and ginger juliennes',
+      texture: 'silky orange tomato-cashew gravy and charred chicken',
+      pairing: 'butter naan and onion salad'
+    },
+    hi: {
+      dish: 'बटर चिकन',
+      vessel: 'लोहे की कढ़ाई',
+      garnish: 'क्रीम, कसूरी मेथी और अदरक',
+      texture: 'मखमली टमाटर-काजू ग्रेवी और भुना चिकन',
+      pairing: 'बटर नान और प्याज सलाद'
+    }
+  },
+  'paneer-butter-masala': {
+    en: {
+      dish: 'shahi paneer butter masala',
+      vessel: 'a copper serving bowl',
+      garnish: 'cream and coriander',
+      texture: 'soft paneer cubes in a glossy cashew-tomato gravy',
+      pairing: 'tandoori roti and jeera rice'
+    },
+    hi: {
+      dish: 'शाही पनीर बटर मसाला',
+      vessel: 'तांबे के कटोरे',
+      garnish: 'क्रीम और धनिया',
+      texture: 'चमकदार काजू-टमाटर ग्रेवी में मुलायम पनीर',
+      pairing: 'तंदूरी रोटी और जीरा राइस'
+    }
+  },
+  'veg-pulao': {
+    en: {
+      dish: 'royal veg pulao',
+      vessel: 'a brass serving platter',
+      garnish: 'fried cashews, peas and coriander',
+      texture: 'separate basmati grains, carrots, beans and peas',
+      pairing: 'boondi raita and papad'
+    },
+    hi: {
+      dish: 'शाही वेज पुलाव',
+      vessel: 'पीतल की थाली',
+      garnish: 'भुने काजू, मटर और धनिया',
+      texture: 'खिले बासमती चावल, गाजर, बीन्स और मटर',
+      pairing: 'बूंदी रायता और पापड़'
+    }
+  },
+  'crispy-samosa': {
+    en: {
+      dish: 'crispy halwai-style samosas',
+      vessel: 'a woven serving basket',
+      garnish: 'tamarind chutney and sev',
+      texture: 'golden flaky crust and potato-pea filling',
+      pairing: 'imli chutney and hot chai'
+    },
+    hi: {
+      dish: 'कुरकुरे हलवाई स्टाइल समोसे',
+      vessel: 'बुनी हुई टोकरी',
+      garnish: 'इमली की चटनी और सेव',
+      texture: 'सुनहरी परतदार छाल और आलू-मटर भरावन',
+      pairing: 'इमली की चटनी और गरम चाय'
+    }
+  },
+  'kaju-katli': {
+    en: {
+      dish: 'kaju katli diamonds',
+      vessel: 'a silver-lined mithai box',
+      garnish: 'edible silver leaf and slivered pistachios',
+      texture: 'smooth fudge-like cashew texture',
+      pairing: 'a festive Diwali mithai platter'
+    },
+    hi: {
+      dish: 'काजू कतली',
+      vessel: 'चांदी की परत वाले मिठाई डिब्बे',
+      garnish: 'चांदी का वर्क और पिस्ता',
+      texture: 'चिकनी काजू फज की बनावट',
+      pairing: 'दिवाली की मिठाई की थाली'
+    }
+  },
+  'besan-ladoo': {
+    en: {
+      dish: 'danedar besan ladoos',
+      vessel: 'a brass mithai tray',
+      garnish: 'slivered almonds and pistachios',
+      texture: 'craggy, grainy besan texture',
+      pairing: 'Diwali prasad and chai'
+    },
+    hi: {
+      dish: 'दानेदार बेसन लड्डू',
+      vessel: 'पीतल की मिठाई ट्रे',
+      garnish: 'बादाम और पिस्ता',
+      texture: 'दानेदार बेसन की बनावट',
+      pairing: 'दिवाली का प्रसाद और चाय'
+    }
+  },
+  'mawa-gujiya': {
+    en: {
+      dish: 'crispy mawa gujiyas',
+      vessel: 'a ceramic festive platter',
+      garnish: 'powdered sugar and pistachio',
+      texture: 'golden flaky crescent pastry and khoya filling',
+      pairing: 'Holi celebrations and masala chai'
+    },
+    hi: {
+      dish: 'खस्ता मावा गुजिया',
+      vessel: 'सिरेमिक फेस्टिव थाली',
+      garnish: 'पिसी चीनी और पिस्ता',
+      texture: 'सुनहरी परतदार अर्धचंद्राकार पेस्ट्री और खोया भरावन',
+      pairing: 'होली और मसाला चाय'
+    }
+  },
+  'curd-rice': {
+    en: {
+      dish: 'South Indian curd rice',
+      vessel: 'a traditional clay bowl',
+      garnish: 'curry leaves, mustard seeds and pomegranate',
+      texture: 'creamy yogurt-coated rice',
+      pairing: 'pickle and papad'
+    },
+    hi: {
+      dish: 'दक्षिण भारतीय दही चावल',
+      vessel: 'मिट्टी के कटोरे',
+      garnish: 'कढ़ी पत्ता, राई और अनार',
+      texture: 'दही में लिपटे क्रीमी चावल',
+      pairing: 'अचार और पापड़'
+    }
+  },
+  'chole-bhature': {
+    en: {
+      dish: 'Amritsari chole bhature',
+      vessel: 'a steel thali',
+      garnish: 'sliced onions, green chilli and coriander',
+      texture: 'dark thick chickpea gravy and puffed bhature',
+      pairing: 'lassi and onion salad'
+    },
+    hi: {
+      dish: 'अमृतसरी छोले भटूरे',
+      vessel: 'स्टील की थाली',
+      garnish: 'कटा प्याज, हरी मिर्च और धनिया',
+      texture: 'गहरी गाढ़ी छोले की ग्रेवी और फूले भटूरे',
+      pairing: 'लस्सी और प्याज सलाद'
+    }
+  },
+  'aloo-gobhi-matar': {
+    en: {
+      dish: 'dhaba-style aloo gobi matar',
+      vessel: 'a black iron kadhai',
+      garnish: 'coriander and ginger juliennes',
+      texture: 'dry crisp cauliflower, potato wedges and green peas',
+      pairing: 'roti and dal tadka'
+    },
+    hi: {
+      dish: 'ढाबा स्टाइल आलू गोभी मटर',
+      vessel: 'लोहे की कढ़ाई',
+      garnish: 'धनिया और अदरक',
+      texture: 'सूखी खिली गोभी, आलू और हरी मटर',
+      pairing: 'रोटी और दाल तड़का'
+    }
+  },
+  'matar-paneer': {
+    en: {
+      dish: 'shahi matar paneer',
+      vessel: 'a copper bowl',
+      garnish: 'cream and kasuri methi',
+      texture: 'soft paneer cubes and green peas in rich gravy',
+      pairing: 'butter roti and pulao'
+    },
+    hi: {
+      dish: 'शाही मटर पनीर',
+      vessel: 'तांबे के कटोरे',
+      garnish: 'क्रीम और कसूरी मेथी',
+      texture: 'गाढ़ी ग्रेवी में मुलायम पनीर और हरी मटर',
+      pairing: 'बटर रोटी और पुलाव'
+    }
+  },
+  'palak-paneer': {
+    en: {
+      dish: 'lehsuni palak paneer',
+      vessel: 'a cast-iron serving bowl',
+      garnish: 'burnt garlic ghee tadka and cream',
+      texture: 'vibrant green spinach gravy and soft paneer',
+      pairing: 'tandoori roti and jeera rice'
+    },
+    hi: {
+      dish: 'लहसुनी पालक पनीर',
+      vessel: 'कास्ट आयरन कटोरे',
+      garnish: 'जला लहसुन घी तड़का और क्रीम',
+      texture: 'चमकदार हरी पालक ग्रेवी और मुलायम पनीर',
+      pairing: 'तंदूरी रोटी और जीरा राइस'
+    }
+  },
+  'bhindi-do-pyaza': {
+    en: {
+      dish: 'bhindi do pyaza',
+      vessel: 'a black iron kadhai',
+      garnish: 'coriander and amchur',
+      texture: 'crisp non-slimy okra and caramelised onion petals',
+      pairing: 'dal and roti'
+    },
+    hi: {
+      dish: 'भिंडी दो प्याज़ा',
+      vessel: 'लोहे की कढ़ाई',
+      garnish: 'धनिया और अमचूर',
+      texture: 'कुरकुरी बिना चिपचिपी भिंडी और कैरेमलाइज़्ड प्याज',
+      pairing: 'दाल और रोटी'
+    }
+  },
+  'baingan-bharta': {
+    en: {
+      dish: 'dhaba-style baingan bharta',
+      vessel: 'a rustic clay bowl',
+      garnish: 'coriander and a ghee drizzle',
+      texture: 'smoky mashed eggplant with visible char',
+      pairing: 'roti and onion salad'
+    },
+    hi: {
+      dish: 'ढाबा स्टाइल बैंगन का भर्ता',
+      vessel: 'मिट्टी के कटोरे',
+      garnish: 'धनिया और घी',
+      texture: 'धुआंदार मसला बैंगन',
+      pairing: 'रोटी और प्याज सलाद'
+    }
+  },
+  'mix-veg-sabzi': {
+    en: {
+      dish: 'shahi mix veg sabzi',
+      vessel: 'a copper serving dish',
+      garnish: 'cream and coriander',
+      texture: 'colourful vegetables and paneer in makhani gravy',
+      pairing: 'naan and jeera rice'
+    },
+    hi: {
+      dish: 'शाही मिक्स वेज सब्जी',
+      vessel: 'तांबे के कटोरे',
+      garnish: 'क्रीम और धनिया',
+      texture: 'मखनी ग्रेवी में रंगीन सब्जियां और पनीर',
+      pairing: 'नान और जीरा राइस'
+    }
+  },
+  '10-minute-paneer-stuffed-besan-cheela': {
+    en: {
+      dish: 'paneer-stuffed besan cheela',
+      vessel: 'a ceramic breakfast plate',
+      garnish: 'coriander and green chutney',
+      texture: 'crisp golden gram-flour crepe and spiced paneer filling',
+      pairing: 'mint chutney and masala chai'
+    },
+    hi: {
+      dish: 'पनीर स्टफ्ड बेसन चीला',
+      vessel: 'सिरेमिक नाश्ते की प्लेट',
+      garnish: 'धनिया और हरी चटनी',
+      texture: 'कुरकुरा सुनहरा बेसन चीला और मसालेदार पनीर भरावन',
+      pairing: 'पुदीना चटनी और मसाला चाय'
+    }
+  },
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': {
+    en: {
+      dish: 'bhandare wali aloo tamatar sabzi',
+      vessel: 'a steel serving bowl',
+      garnish: 'coriander and hing tadka',
+      texture: 'soft potato pieces in a thin tomato gravy',
+      pairing: 'puri and kheer'
+    },
+    hi: {
+      dish: 'भंडारे वाली आलू टमाटर सब्जी',
+      vessel: 'स्टील के कटोरे',
+      garnish: 'धनिया और हींग तड़का',
+      texture: 'पतली टमाटर ग्रेवी में मुलायम आलू',
+      pairing: 'पूरी और खीर'
+    }
+  },
+  'instant-suji-rava-uttapam-without-curd': {
+    en: {
+      dish: 'instant suji rava uttapam',
+      vessel: 'a cast-iron griddle',
+      garnish: 'onion, tomato, chilli and coriander',
+      texture: 'spongy golden surface with crunchy vegetables',
+      pairing: 'coconut chutney and sambar'
+    },
+    hi: {
+      dish: 'झटपट सूजी रवा उत्तपम',
+      vessel: 'कास्ट आयरन तवे',
+      garnish: 'प्याज, टमाटर, मिर्च और धनिया',
+      texture: 'स्पंजी सुनहरी सतह और कुरकुरी सब्जियां',
+      pairing: 'नारियल चटनी और सांबर'
+    }
+  },
+  'dhaba-style-yellow-dal-tadka-15-mins': {
+    en: {
+      dish: 'dhaba-style yellow dal tadka',
+      vessel: 'a copper bowl',
+      garnish: 'ghee tadka, garlic and red chilli',
+      texture: 'creamy yellow dal with a sizzling tempering',
+      pairing: 'steamed rice and roti'
+    },
+    hi: {
+      dish: 'ढाबा स्टाइल पीली दाल तड़का',
+      vessel: 'तांबे के कटोरे',
+      garnish: 'घी तड़का, लहसुन और लाल मिर्च',
+      texture: 'मलाईदार पीली दाल और चटकता तड़का',
+      pairing: 'स्टीम राइस और रोटी'
+    }
+  },
+  'street-style-masala-maggi-roasted-peanuts': {
+    en: {
+      dish: 'street-style masala Maggi',
+      vessel: 'a steel plate',
+      garnish: 'roasted peanuts, coriander and lemon',
+      texture: 'springy noodles, sautéed vegetables and crunchy peanuts',
+      pairing: 'masala chai'
+    },
+    hi: {
+      dish: 'स्ट्रीट स्टाइल मसाला मैगी',
+      vessel: 'स्टील की प्लेट',
+      garnish: 'भुनी मूंगफली, धनिया और नींबू',
+      texture: 'लचीली नूडल्स, भुनी सब्जियां और कुरकुरी मूंगफली',
+      pairing: 'मसाला चाय'
+    }
+  },
+  'bina-oven-tandoori-paneer-tikka-on-tawa': {
+    en: {
+      dish: 'tandoori paneer tikka',
+      vessel: 'a sizzling iron platter',
+      garnish: 'onion rings, lemon and mint chutney',
+      texture: 'charred paneer cubes and grilled peppers',
+      pairing: 'mint chutney and laccha paratha'
+    },
+    hi: {
+      dish: 'तंदूरी पनीर टिक्का',
+      vessel: 'सिज़लिंग लोहे की प्लेट',
+      garnish: 'प्याज, नींबू और पुदीना चटनी',
+      texture: 'चटके हुए पनीर के टुकड़े और ग्रिल्ड शिमला मिर्च',
+      pairing: 'पुदीना चटनी और लच्छा पराठा'
+    }
+  },
+  'halwai-style-crispy-khasta-moong-dal-kachori': {
+    en: {
+      dish: 'khasta moong dal kachoris',
+      vessel: 'a woven basket',
+      garnish: 'aloo sabzi and imli chutney',
+      texture: 'flaky golden crust and spiced moong dal filling',
+      pairing: 'aloo sabzi and imli chutney'
+    },
+    hi: {
+      dish: 'खस्ता मूंग दाल कचौरी',
+      vessel: 'बुनी हुई टोकरी',
+      garnish: 'आलू सब्जी और इमली चटनी',
+      texture: 'परतदार सुनहरी छाल और मसालेदार मूंग दाल भरावन',
+      pairing: 'आलू सब्जी और इमली चटनी'
+    }
+  },
+  'mumbai-street-style-tawa-pulao-leftover-rice': {
+    en: {
+      dish: 'Mumbai street-style tawa pulao',
+      vessel: 'a black iron tawa',
+      garnish: 'coriander, lemon and sev',
+      texture: 'fluffy rice with crunchy vegetables and pav bhaji masala',
+      pairing: 'raita and papad'
+    },
+    hi: {
+      dish: 'मुंबई स्ट्रीट स्टाइल तवा पुलाव',
+      vessel: 'लोहे के तवे',
+      garnish: 'धनिया, नींबू और सेव',
+      texture: 'कुरकुरी सब्जियों के साथ खिले चावल और पाव भाजी मसाला',
+      pairing: 'रायता और पापड़'
+    }
+  },
+  'delhi-style-crispy-aloo-tikki-chaat': {
+    en: {
+      dish: 'Delhi-style aloo tikki chaat',
+      vessel: 'a steel chaat plate',
+      garnish: 'sweet dahi, imli chutney, green chutney and sev',
+      texture: 'crisp golden potato patties under creamy yogurt',
+      pairing: 'masala chai'
+    },
+    hi: {
+      dish: 'दिल्ली स्टाइल आलू टिक्की चाट',
+      vessel: 'स्टील की चाट प्लेट',
+      garnish: 'मीठा दही, इमली चटनी, हरी चटनी और सेव',
+      texture: 'कुरकुरी सुनहरी आलू टिक्की और मलाईदार दही',
+      pairing: 'मसाला चाय'
+    }
+  },
+  'bina-maida-atta-veg-momos-in-kadhai': {
+    en: {
+      dish: 'whole-wheat atta veg momos',
+      vessel: 'a bamboo steamer',
+      garnish: 'spicy red chutney and sesame seeds',
+      texture: 'soft pleated dumplings with juicy vegetable filling',
+      pairing: 'fiery red chutney and clear soup'
+    },
+    hi: {
+      dish: 'गेहूं के आटे के वेज मोमोज़',
+      vessel: 'बांस के स्टीमर',
+      garnish: 'तीखी लाल चटनी और तिल',
+      texture: 'मुलायम प्लीटेड डंपलिंग और रसीला सब्जी भरावन',
+      pairing: 'तीखी लाल चटनी और सूप'
+    }
+  },
+  'sabudana-khichdi-navratri-vrat': {
+    en: {
+      dish: 'sabudana khichdi',
+      vessel: 'a steel bowl',
+      garnish: 'roasted peanuts, coriander and lemon',
+      texture: 'fluffy translucent tapioca pearls with potatoes',
+      pairing: 'curd and vrat aloo sabzi'
+    },
+    hi: {
+      dish: 'साबूदाना खिचड़ी',
+      vessel: 'स्टील के कटोरे',
+      garnish: 'भुनी मूंगफली, धनिया और नींबू',
+      texture: 'खिले पारदर्शी साबूदाना और आलू',
+      pairing: 'दही और व्रत आलू सब्जी'
+    }
+  },
+  'restaurant-style-dal-makhani-cooker': {
+    en: {
+      dish: 'creamy dal makhani',
+      vessel: 'a copper handi',
+      garnish: 'cream, butter and coriander',
+      texture: 'slow-cooked black lentils with a buttery finish',
+      pairing: 'butter naan and jeera rice'
+    },
+    hi: {
+      dish: 'क्रीमी दाल मखनी',
+      vessel: 'तांबे की हांडी',
+      garnish: 'क्रीम, मक्खन और धनिया',
+      texture: 'धीमी आंच पर पकी काली उड़द दाल और मक्खन',
+      pairing: 'बटर नान और जीरा राइस'
+    }
+  },
+  'dhaba-style-rajma-chawal-cooker': {
+    en: {
+      dish: 'Punjabi rajma chawal',
+      vessel: 'a steel thali',
+      garnish: 'coriander, onion and lemon',
+      texture: 'thick rajma gravy with fluffy basmati rice',
+      pairing: 'onion salad and papad'
+    },
+    hi: {
+      dish: 'पंजाबी राजमा चावल',
+      vessel: 'स्टील की थाली',
+      garnish: 'धनिया, प्याज और नींबू',
+      texture: 'गाढ़ी राजमा ग्रेवी और खिले बासमती चावल',
+      pairing: 'प्याज सलाद और पापड़'
+    }
+  },
+  'restaurant-style-jeera-rice-fluffy': {
+    en: {
+      dish: 'fluffy jeera rice',
+      vessel: 'a brass bowl',
+      garnish: 'ghee-roasted cumin and coriander',
+      texture: 'separate basmati grains with toasted cumin',
+      pairing: 'dal tadka and raita'
+    },
+    hi: {
+      dish: 'खिला-खिला जीरा राइस',
+      vessel: 'पीतल के कटोरे',
+      garnish: 'घी में भुना जीरा और धनिया',
+      texture: 'अलग-अलग बासमती दाने और भुना जीरा',
+      pairing: 'दाल तड़का और रायता'
+    }
+  },
+  'indori-kanda-poha-10-min-breakfast': {
+    en: {
+      dish: 'Indori kanda poha',
+      vessel: 'a steel breakfast plate',
+      garnish: 'sev, peanuts, onion and lemon',
+      texture: 'soft golden poha with crunchy peanuts',
+      pairing: 'masala chai'
+    },
+    hi: {
+      dish: 'इंदौरी कांदा पोहा',
+      vessel: 'स्टील की नाश्ते की प्लेट',
+      garnish: 'सेव, मूंगफली, प्याज और नींबू',
+      texture: 'मुलायम सुनहरा पोहा और कुरकुरी मूंगफली',
+      pairing: 'मसाला चाय'
+    }
+  },
+  'royal-shahi-pulao': {
+    en: {
+      dish: 'royal shahi pulao',
+      vessel: 'a brass handi',
+      garnish: 'saffron, cashews, raisins and birista',
+      texture: 'layered saffron rice with paneer and vegetables',
+      pairing: 'raita and shahi curry'
+    },
+    hi: {
+      dish: 'शाही रॉयल पुलाव',
+      vessel: 'पीतल की हांडी',
+      garnish: 'केसर, काजू, किशमिश और बरिस्ता',
+      texture: 'केसरिया चावल, पनीर और सब्जियों की परत',
+      pairing: 'रायता और शाही करी'
+    }
+  },
+  'tikka-dum-biryani': {
+    en: {
+      dish: 'paneer tikka dum biryani',
+      vessel: 'a sealed clay handi',
+      garnish: 'mint, fried onions and saffron',
+      texture: 'smoky paneer tikka and layered basmati rice',
+      pairing: 'raita and mirchi ka salan'
+    },
+    hi: {
+      dish: 'पनीर टिक्का दम बिरयानी',
+      vessel: 'सीलबंद मिट्टी की हांडी',
+      garnish: 'पुदीना, तली बरिस्ता और केसर',
+      texture: 'स्मोकी पनीर टिक्का और परतदार बासमती चावल',
+      pairing: 'रायता और मिर्ची का सालन'
+    }
+  },
+  'imli-ki-chutney': {
+    en: {
+      dish: 'imli ki chutney',
+      vessel: 'a glass serving jar',
+      garnish: 'roasted cumin and fennel',
+      texture: 'glossy thick sweet-and-tangy tamarind texture',
+      pairing: 'samosa, kachori and chaat'
+    },
+    hi: {
+      dish: 'इमली की चटनी',
+      vessel: 'कांच के जार',
+      garnish: 'भुना जीरा और सौंफ',
+      texture: 'चमकदार गाढ़ी खट्टी-मीठी इमली',
+      pairing: 'समोसा, कचौरी और चाट'
+    }
+  },
+  'malai-kofta-curry': {
+    en: {
+      dish: 'malai kofta curry',
+      vessel: 'a copper serving bowl',
+      garnish: 'cream, coriander and slivered nuts',
+      texture: 'soft paneer koftas in a silky tomato-cream gravy',
+      pairing: 'butter naan and pulao'
+    },
+    hi: {
+      dish: 'मलाई कोफ्ता करी',
+      vessel: 'तांबे के कटोरे',
+      garnish: 'क्रीम, धनिया और कटे मेवे',
+      texture: 'मखमली टमाटर-क्रीम ग्रेवी में मुलायम पनीर कोफ्ते',
+      pairing: 'बटर नान और पुलाव'
+    }
+  }
+};
+
+export function getRecipeImageSpec(recipeOrSlug, lang = 'en') {
+  const slug = typeof recipeOrSlug === 'string'
+    ? recipeOrSlug
+    : (recipeOrSlug?.slug || recipeOrSlug?.id || '');
+  const spec = RECIPE_IMAGE_SPECS[slug];
+  if (!spec) return null;
+  return spec[lang === 'hi' ? 'hi' : 'en'];
+}
+
+export function getRecipeImageAltOptions(recipeOrSlug, lang = 'en') {
+  const spec = getRecipeImageSpec(recipeOrSlug, lang);
+  if (!spec) return [];
+
+  if (lang === 'hi') {
+    return [
+      `${spec.dish} का क्लोज़-अप, ${spec.vessel} में ${spec.garnish} से सजा हुआ, ${spec.texture} के साथ।`,
+      `${spec.pairing} के साथ परोसा गया ${spec.dish}, ऊपर ${spec.garnish}, देसी भारतीय थाली की तस्वीर।`,
+      `${spec.vessel} में भाप उठाता ${spec.dish}, जिसमें ${spec.texture} और ${spec.garnish} साफ दिखाई दे रहे हैं, परोसने के लिए तैयार।`
+    ];
+  }
+
+  return [
+    `Close-up of freshly made ${spec.dish} in ${spec.vessel}, garnished with ${spec.garnish}, showing ${spec.texture}.`,
+    `Freshly made ${spec.dish} served with ${spec.pairing}, topped with ${spec.garnish}, on a rustic Indian dining table.`,
+    `Steaming ${spec.dish} in ${spec.vessel}, with ${spec.texture} and ${spec.garnish} clearly visible, ready to serve.`
+  ];
+}
+
+export function getRecipePairing(recipeOrSlug, lang = 'en') {
+  const spec = getRecipeImageSpec(recipeOrSlug, lang);
+  return spec?.pairing || (lang === 'hi' ? 'गरम रोटी और दाल' : 'warm roti and dal');
+}
+
+export default RECIPE_IMAGE_SPECS;

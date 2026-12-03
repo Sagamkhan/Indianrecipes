@@ -1,7 +1,16 @@
 /**
- * Live Indian Rupee (₹) Ingredient & Recipe Cost Calculator
- * Based on realistic local Indian market retail rates (2025-2026 average grocery index)
+ * Ingredient & Recipe Cost Calculator (₹)
+ *
+ * Static, manually maintained baseline grocery basket — NOT a live price feed.
+ * Reference region: India-wide retail baseline anchored to Delhi NCR (Tier-1 metro).
+ * Full methodology, reference dates and update cycle: /methodology
  */
+
+import { COST_METHODOLOGY_LAST_UPDATED } from '../data/costMethodology.js';
+
+export const COST_DATA_LAST_UPDATED = COST_METHODOLOGY_LAST_UPDATED;
+export const COST_DATA_REFERENCE_REGION = 'India-wide retail baseline (Delhi NCR anchor)';
+export const COST_DATA_UPDATE_FREQUENCY = 'Manual review at least once per quarter';
 
 // Approximate benchmark prices per unit in Indian Rupees (₹)
 const PRICE_MAP = {
@@ -88,9 +97,13 @@ const PRICE_MAP = {
 export function estimateIngredientCost(ingredient, servingsMultiplier = 1) {
   if (!ingredient) return 10;
   
-  const name = (ingredient.name || '').toLowerCase();
+  // `cost_name` holds the canonical English ingredient key when the visible
+  // `name` has been localized. Always price the canonical key so Hindi and
+  // regional pages match the English estimate.
+  const name = (ingredient.cost_name || ingredient.name || '').toLowerCase();
   const qty = (ingredient.quantity || 1) * servingsMultiplier;
-  const unit = (ingredient.unit || '').toLowerCase();
+  // Units can be localized for display; use the canonical unit for pricing.
+  const unit = (ingredient.cost_unit || ingredient.unit || '').toLowerCase();
 
   // Find matching entry from PRICE_MAP
   for (const [key, config] of Object.entries(PRICE_MAP)) {

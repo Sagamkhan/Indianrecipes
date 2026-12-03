@@ -70,20 +70,18 @@ export function LanguageProvider({ children }) {
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
   }, [currentLang, isRtl]);
 
-  // Sync language with browser navigation (back/forward and hash links)
+  // Sync language with browser navigation (back/forward, pushState, and hash links)
   useEffect(() => {
     const handleUrlChange = () => {
       if (typeof window === 'undefined') return;
-      const p = window.location.pathname || '';
       const h = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
-      const isHi = p === '/hi' || p.startsWith('/hi/') || h === '/hi' || h.startsWith('/hi/');
+      const p = window.location.pathname || '/';
+      const activeTarget = h && h !== '/' ? h : p;
+      const isHi = activeTarget === '/hi' || activeTarget.startsWith('/hi/');
       if (isHi && currentLang !== 'hi') {
         setCurrentLang('hi');
-      } else if (!isHi && currentLang === 'hi' && (p !== '/' || h !== '/') && (p || h)) {
-        const detected = getRouteLanguage(h || p);
-        if (detected && detected !== currentLang) {
-          setCurrentLang(detected);
-        }
+      } else if (!isHi && currentLang === 'hi') {
+        setCurrentLang('en');
       }
     };
 
@@ -117,13 +115,14 @@ export function LanguageProvider({ children }) {
       }, 2500);
 
       if (updateUrl && typeof window !== 'undefined') {
-        const activeHash = window.location.hash || '#/';
-        const rawPath = activeHash.replace(/^#/, '') || window.location.pathname || '/';
+        const activeHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+        const rawPath = (activeHash && activeHash !== '/') ? activeHash : (window.location.pathname || '/');
         const newPath = addLangPrefix(rawPath, code);
-        if (window.location.hash) {
-          window.location.hash = newPath;
-        } else if (window.history && window.history.pushState) {
+        if (window.history && window.history.pushState) {
           window.history.pushState({}, '', newPath);
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        } else {
+          window.location.hash = newPath;
         }
       }
     }

@@ -17,7 +17,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   const slug = (typeof recipe === 'string' ? recipe : (recipe?.slug || recipe?.id || '')).toLowerCase();
 
   // 1. Paneer topic cluster
-  if (slug.includes('paneer')) {
+  if (slug.includes('paneer') || slug.includes('kofta')) {
     return {
       slug: 'paneer-recipes',
       name: isHi ? 'पनीर रेसिपीज़' : 'Paneer Recipes',
@@ -45,7 +45,8 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('chaat') ||
     slug.includes('pakora') ||
     slug.includes('kathi-roll') ||
-    slug.includes('poha')
+    slug.includes('poha') ||
+    slug.includes('chutney')
   ) {
     return {
       slug: 'street-food-chaat',
@@ -116,20 +117,23 @@ const SIBLING_CLUSTER_MAP = {
   '10-minute-paneer-stuffed-besan-cheela': ['indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd', 'sabudana-khichdi-navratri-vrat', 'paneer-butter-masala'],
 
   // Paneer cluster
-  'paneer-butter-masala': ['matar-paneer', 'palak-paneer', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'restaurant-style-dal-makhani-cooker'],
-  'matar-paneer': ['paneer-butter-masala', 'palak-paneer', 'aloo-gobhi-matar', 'restaurant-style-jeera-rice-fluffy'],
-  'palak-paneer': ['paneer-butter-masala', 'matar-paneer', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'dhaba-style-yellow-dal-tadka-15-mins'],
-  'bina-oven-tandoori-paneer-tikka-on-tawa': ['paneer-butter-masala', 'crispy-samosa', 'delhi-style-crispy-aloo-tikki-chaat', 'palak-paneer'],
+  'paneer-butter-masala': ['matar-paneer', 'palak-paneer', 'bhindi-do-pyaza', 'aloo-gobhi-matar'],
+  'matar-paneer': ['paneer-butter-masala', 'palak-paneer', 'malai-kofta-curry', 'aloo-gobhi-matar'],
+  'palak-paneer': ['paneer-butter-masala', 'matar-paneer', 'malai-kofta-curry', 'dhaba-style-yellow-dal-tadka-15-mins'],
+  'bina-oven-tandoori-paneer-tikka-on-tawa': ['paneer-butter-masala', 'tikka-dum-biryani', 'delhi-style-crispy-aloo-tikki-chaat', 'palak-paneer'],
+  'malai-kofta-curry': ['paneer-butter-masala', 'palak-paneer', 'matar-paneer', 'restaurant-style-jeera-rice-fluffy'],
 
   // Dals & Curries cluster
   'restaurant-style-dal-makhani-cooker': ['dhaba-style-rajma-chawal-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'restaurant-style-jeera-rice-fluffy', 'paneer-butter-masala'],
   'dhaba-style-rajma-chawal-cooker': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'restaurant-style-jeera-rice-fluffy', 'chole-bhature'],
   'dhaba-style-yellow-dal-tadka-15-mins': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'restaurant-style-jeera-rice-fluffy', 'aloo-gobhi-matar'],
-  'chole-bhature': ['dhaba-style-rajma-chawal-cooker', 'halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa'],
+  'chole-bhature': ['halwai-style-crispy-khasta-moong-dal-kachori', 'crispy-samosa', 'delhi-style-crispy-aloo-tikki-chaat', 'imli-ki-chutney'],
 
   // Rice & Biryani cluster
-  'hyderabadi-dum-biryani': ['veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'butter-chicken', 'mumbai-street-style-tawa-pulao-leftover-rice'],
-  'veg-pulao': ['restaurant-style-jeera-rice-fluffy', 'curd-rice', 'mumbai-street-style-tawa-pulao-leftover-rice', 'hyderabadi-dum-biryani'],
+  'hyderabadi-dum-biryani': ['royal-shahi-pulao', 'tikka-dum-biryani', 'veg-pulao', 'butter-chicken'],
+  'royal-shahi-pulao': ['tikka-dum-biryani', 'hyderabadi-dum-biryani', 'veg-pulao', 'paneer-butter-masala'],
+  'tikka-dum-biryani': ['hyderabadi-dum-biryani', 'royal-shahi-pulao', 'malai-kofta-curry', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
+  'veg-pulao': ['royal-shahi-pulao', 'tikka-dum-biryani', 'curd-rice', 'mumbai-street-style-tawa-pulao-leftover-rice'],
   'restaurant-style-jeera-rice-fluffy': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'veg-pulao'],
   'mumbai-street-style-tawa-pulao-leftover-rice': ['veg-pulao', 'delhi-style-crispy-aloo-tikki-chaat', 'street-style-masala-maggi-roasted-peanuts', 'instant-suji-rava-uttapam-without-curd'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
@@ -138,9 +142,10 @@ const SIBLING_CLUSTER_MAP = {
   'butter-chicken': ['hyderabadi-dum-biryani', 'paneer-butter-masala', 'restaurant-style-dal-makhani-cooker', 'restaurant-style-jeera-rice-fluffy'],
 
   // Street Food & Chaat
-  'crispy-samosa': ['halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'street-style-masala-maggi-roasted-peanuts', 'bina-maida-atta-veg-momos-in-kadhai'],
-  'delhi-style-crispy-aloo-tikki-chaat': ['crispy-samosa', 'halwai-style-crispy-khasta-moong-dal-kachori', 'street-style-masala-maggi-roasted-peanuts', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
-  'halwai-style-crispy-khasta-moong-dal-kachori': ['crispy-samosa', 'bhandare-wali-aloo-tamatar-sabzi-cooker', 'delhi-style-crispy-aloo-tikki-chaat', 'chole-bhature'],
+  'crispy-samosa': ['halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'imli-ki-chutney', 'bina-maida-atta-veg-momos-in-kadhai'],
+  'delhi-style-crispy-aloo-tikki-chaat': ['crispy-samosa', 'halwai-style-crispy-khasta-moong-dal-kachori', 'imli-ki-chutney', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
+  'halwai-style-crispy-khasta-moong-dal-kachori': ['crispy-samosa', 'imli-ki-chutney', 'delhi-style-crispy-aloo-tikki-chaat', 'chole-bhature'],
+  'imli-ki-chutney': ['crispy-samosa', 'halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'chole-bhature'],
   'street-style-masala-maggi-roasted-peanuts': ['bina-maida-atta-veg-momos-in-kadhai', 'mumbai-street-style-tawa-pulao-leftover-rice', 'delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa'],
   'bina-maida-atta-veg-momos-in-kadhai': ['street-style-masala-maggi-roasted-peanuts', 'crispy-samosa', 'delhi-style-crispy-aloo-tikki-chaat', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
 

@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getCategoryMetadata } from '../utils/seoMetadata';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
+import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
 
@@ -62,7 +63,7 @@ export default function CategoryDetailPage({
     const title = (r.title || '').toLowerCase();
 
     if (catSlug === 'paneer' || catSlug === 'paneer-curries' || catSlug === 'paneer-curry') {
-      return slug.includes('paneer') || title.includes('paneer');
+      return slug.includes('paneer') || slug.includes('kofta') || title.includes('paneer') || title.includes('kofta');
     }
     if (catSlug === 'vrat-fasting') {
       return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('curd-rice') || slug.includes('sabudana') || slug.includes('bhandare') || catLabel.includes('vrat') || region.includes('satvik');
@@ -77,10 +78,10 @@ export default function CategoryDetailPage({
       return slug.includes('dal') || slug.includes('rajma') || slug.includes('chole') || slug.includes('mix-veg') || slug.includes('aloo') || slug.includes('bhindi') || slug.includes('baingan') || slug.includes('sabudana');
     }
     if (catSlug === 'street-food-chaat') {
-      return slug.includes('samosa') || slug.includes('maggi') || slug.includes('tikki') || slug.includes('momos') || slug.includes('uttapam') || slug.includes('cheela') || slug.includes('poha') || slug.includes('kachori');
+      return slug.includes('samosa') || slug.includes('maggi') || slug.includes('tikki') || slug.includes('momos') || slug.includes('uttapam') || slug.includes('cheela') || slug.includes('poha') || slug.includes('kachori') || slug.includes('chutney');
     }
     if (catSlug === 'street-food-snacks') {
-      return slug.includes('samosa') || slug.includes('chole') || slug.includes('kachori') || slug.includes('tikki') || slug.includes('momos') || slug.includes('maggi');
+      return slug.includes('samosa') || slug.includes('chole') || slug.includes('kachori') || slug.includes('tikki') || slug.includes('momos') || slug.includes('maggi') || slug.includes('chutney');
     }
     if (catSlug === 'biryani-rice-dishes' || catSlug === 'biryani-rice') {
       return slug.includes('biryani') || slug.includes('pulao') || slug.includes('rice');
@@ -132,7 +133,7 @@ export default function CategoryDetailPage({
     recipes: displayRecipes,
     lang: currentLang
   });
-  const faqSchema = seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs) : null;
+  const faqSchema = seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs, currentLang) : null;
 
   return (
     <div className="space-y-6">
@@ -272,6 +273,9 @@ export default function CategoryDetailPage({
           );
         })}
       </div>
+
+      {/* Trending & Popular Recipes — cross-cluster internal linking */}
+      <TrendingDiscoverySection onNavigate={onNavigate} className="mt-8" />
 
       {/* In-Depth Category Culinary Overview & Visible FAQs (350+ words, <20% overlap) */}
       {seoData && <ListingSeoSection seoData={seoData} isHi={isHi} />}

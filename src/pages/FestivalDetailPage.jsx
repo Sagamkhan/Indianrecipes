@@ -84,7 +84,7 @@ export default function FestivalDetailPage({
           { name: isHi ? 'त्योहार' : 'Festivals', item: isHi ? '/hi/festivals' : '/festivals' },
           { name: cleanFestName, item: canonicalPath }
         ]}
-        schema={seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs) : null}
+        schema={seoData?.faqs ? generateFaqPageJsonLd(seoData.faqs, isHi ? 'hi' : 'en') : null}
       />
 
       {/* Navigation & Breadcrumb Bar */}

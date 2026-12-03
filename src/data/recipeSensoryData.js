@@ -318,6 +318,46 @@ export const RECIPE_SENSORY_GUIDES = {
     visual_hi: 'चमकीला पीला खिला-खिला पोहा, ऊपर बारीक भुजिया सेव, हरा धनिया और नींबू का टुकड़ा',
     doneness: 'Flakes feel steam-soft and warm throughout without clumps or dryness; pressing a flake yields instantly like silk',
     doneness_hi: 'पोहा छूने पर एकदम मुलायम व गर्म लगे और कढ़ाई में नीचे बिल्कुल चिपका न हो'
+  },
+  'royal-shahi-pulao': {
+    aroma: 'Saffron milk, ghee-fried onions, green cardamom & toasted cashew sweetness',
+    aroma_hi: 'केसरिया दूध, घी में तली प्याज, हरी इलायची और भुने काजू की शाही खुशबू',
+    texture: 'Long, separate basmati grains with soft paneer cubes, plump raisins and crisp birista',
+    texture_hi: 'लंबे खिले हुए बासमती दाने, मुलायम पनीर, फूले किशमिश और कुरकुरी बरिस्ता',
+    visual: 'Golden saffron streaks across pearly rice, crowned with dark birista, cashews and green herbs',
+    visual_hi: 'सफेद चावलों पर केसरिया सुनहरी लकीरें, ऊपर भूरी बरिस्ता, काजू और हरी पत्तियां',
+    doneness: 'All water absorbed, grains spring back when pressed, and a gentle rest releases saffron steam',
+    doneness_hi: 'पानी पूरी तरह सूख जाए, दाना दबाने पर लौटे और ढक्कन खोलते ही केसरिया भाप निकले'
+  },
+  'tikka-dum-biryani': {
+    aroma: 'Charred paneer tikka, mustard oil, saffron milk & fresh mint under a sealed dum',
+    aroma_hi: 'तवे पर सेका पनीर टिक्का, सरसों का तेल, केसरिया दूध और पुदीने की दमदार महक',
+    texture: 'Fluffy separate rice over smoky, juicy paneer cubes with soft fried onions',
+    texture_hi: 'खिले-खिले चावलों के नीचे स्मोकी और रसीला पनीर, साथ में मुलायम तली प्याज',
+    visual: 'White and saffron rice layers with dark charred paneer, mint flecks and golden birista',
+    visual_hi: 'सफेद और केसरिया चावल की परतें, काले सेके पनीर, हरी पुदीना और सुनहरी बरिस्ता',
+    doneness: 'Rice is fully cooked but never mushy; paneer stays soft and the base releases ghee at the edges',
+    doneness_hi: 'चावल पूरा पका हो पर चिपचिपा न हो, पनीर नरम रहे और तले की तरफ घी अलग दिखे'
+  },
+  'imli-ki-chutney': {
+    aroma: 'Tangy tamarind, dark jaggery, roasted cumin & fennel with a hint of dry ginger',
+    aroma_hi: 'खट्टी इमली, गहरे गुड़, भुने जीरे-सौंफ और सोंठ की चटपटी सोंधी महक',
+    texture: 'Smooth, glossy syrup thick enough to coat a spoon but still pourable',
+    texture_hi: 'चम्मच पर चढ़ने वाली चिकनी, चमकदार और बहने लायक गाढ़ी चटनी',
+    visual: 'Deep amber-brown glossy chutney with a warm reddish tint',
+    visual_hi: 'गहरे सुनहरे-भूरे रंग की चमकदार चटनी, जिसमें हल्की लालिमा हो',
+    doneness: 'A finger drawn across the spoon leaves a clean line and the chutney drips slowly, not in a stream',
+    doneness_hi: 'चम्मच पर उंगली फेरने से साफ लकीर बने और चटनी बूंद-बूंद गिरे, धार न बने'
+  },
+  'malai-kofta-curry': {
+    aroma: 'Sweet tomato-cream gravy, cardamom, kasuri methi & toasted cashew richness',
+    aroma_hi: 'मीठी टमाटर-मलाई ग्रेवी, इलायची, कसूरी मेथी और भुने काजू की मखमली महक',
+    texture: 'Soft paneer koftas with a juicy cashew-raisin centre in a velvety, silky gravy',
+    texture_hi: 'मुलायम पनीर के कोफ्ते, अंदर काजू-किशमिश और बाहर रेशम जैसी मखनी ग्रेवी',
+    visual: 'Pale orange glossy gravy with round golden koftas, a cream swirl and coriander',
+    visual_hi: 'हल्के नारंगी रंग की चमकदार ग्रेवी में सुनहरे कोफ्ते, ऊपर मलाई और हरा धनिया',
+    doneness: 'Koftas hold their shape when nudged and the gravy coats the spoon without separating',
+    doneness_hi: 'कोफ्ते छूने पर अपनी आकृति बनाए रखें और ग्रेवी चम्मच पर चढ़े, पानी अलग न छोड़े'
   }
 };
 

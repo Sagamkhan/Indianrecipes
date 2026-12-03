@@ -81,7 +81,7 @@ function saveToStorage(key, value) {
  */
 export function getCachedRecipe(slug, targetLang) {
   if (!slug || !targetLang || targetLang === 'en') return null;
-  const cacheKey = `zaayka_recipe_trans_${slug}_${targetLang}`;
+  const cacheKey = `zaayka_recipe_trans_v2_${slug}_${targetLang}`;
   if (memoryCache.has(cacheKey)) {
     return memoryCache.get(cacheKey);
   }
@@ -364,7 +364,7 @@ export async function translateRecipeWithGemini(recipe, targetLang) {
   if (!recipe || !targetLang || targetLang === 'en') return recipe;
 
   const slug = recipe.slug || recipe.id || hashString(recipe.title || '');
-  const cacheKey = `zaayka_recipe_trans_${slug}_${targetLang}`;
+  const cacheKey = `zaayka_recipe_trans_v2_${slug}_${targetLang}`;
 
   // Check caches first (0ms instant return)
   if (memoryCache.has(cacheKey)) {
@@ -457,6 +457,10 @@ export async function translateRecipeWithGemini(recipe, targetLang) {
           const rawUnit = tr?.unit || ing.unit;
           return {
             ...ing,
+            // Keep canonical English name/unit for deterministic cost lookup;
+            // only the displayed name and unit are translated.
+            cost_name: ing.cost_name || ing.name,
+            cost_unit: ing.cost_unit || ing.unit,
             name: tr?.name || ing.name,
             unit: formatUnit(rawUnit, targetLang),
             category: formatCategory(tr?.category || ing.category, targetLang)

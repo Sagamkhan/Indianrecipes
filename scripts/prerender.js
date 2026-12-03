@@ -196,7 +196,7 @@ The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classi
   const testingTeamTitle = isHindi ? 'ज़ायका रसोई टीम द्वारा परीक्षित एवं प्रमाणित' : 'Tested & Written by Zaayka Kitchen Team';
   const testingTeamDesc = isHindi
     ? 'शाहरोज खान (ककराला, बदायूँ) द्वारा प्रकाशित। इस रेसिपी के प्रत्येक चरण को घरेलू गैस चूल्हे और इंडक्शन पर आजमाया और परखा गया है। पोषण तथ्य और अनुमानित ₹ लागत भारतीय बाज़ार के वास्तविक दामों पर आधारित हैं।'
-    : 'Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.';
+    : 'Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts are estimates, and ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates and traditional spice proportions.';
 
   const relatedSectionTitle = isHindi ? 'अन्य स्वादिष्ट भारतीय रेसिपीज़' : 'Related Indian Recipes You\'ll Love';
 
@@ -501,7 +501,7 @@ Celebrate India's rich festive heritage with authentic regional recipes. From au
 </div>
 <div class="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <dt><h3 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white mb-1">Are all Zaayka recipes verified for cost and affordability in India?</h3></dt>
-<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Every recipe on Zaayka features an estimated ingredient cost calculator based on real Indian market prices, helping home cooks plan a budget-friendly homemade meal compared to restaurant takeout.</p></dd>
+<dd><p class="text-xs text-neutral-600 dark:text-neutral-400">Every recipe on Zaayka features an estimated ingredient cost calculator based on Zaayka’s baseline Indian grocery rates, helping home cooks plan a budget-friendly homemade meal compared to restaurant takeout.</p></dd>
 </div>
 </dl>
 </section>
@@ -792,7 +792,7 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Cooking Times, Heat Safety & Equipment Variations</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">Cooking durations and heat levels depend on stove burner BTUs, induction wattage, cookware material (heavy cast iron, clay handi, aluminium, stainless steel), and geographical elevation. Ensure poultry, meat, and dairy reach safe internal cooking temperatures aligned with Food Safety and Standards Authority of India (FSSAI) guidelines.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Ingredient Cost Estimator Clarification</h2>
-<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All rupee (₹) dish cost estimations displayed on recipe pages reflect standard Indian mandi and retail grocery market averages as of 2026. Local grocery costs fluctuate by season, retailer tier, and geographic region across India.</p>`
+<p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">All rupee (₹) dish cost estimations displayed on recipe pages use Zaayka’s manually maintained baseline grocery basket, documented in 2026. Local grocery costs fluctuate by season, retailer tier, and geographic region across India.</p>`
     }
   ];
 
