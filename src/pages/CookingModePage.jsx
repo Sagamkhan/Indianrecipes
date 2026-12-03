@@ -572,7 +572,7 @@ export default function CookingModePage({
       ========================================================================= */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         
-        {/* Ad-free guarantee notification */}
+        {/* Ad-free cooking mode notification */}
         <div className="mb-6 flex items-center justify-between text-[11px] text-neutral-400 font-semibold px-1">
           <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="w-3.5 h-3.5" />

@@ -102,6 +102,13 @@ export default function Footer({ onNavigate }) {
           ))}
         </nav>
 
+        {/* Social links */}
+        <div className="flex items-center justify-center gap-4 text-xs font-semibold">
+          <a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">YouTube</a>
+          <a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Instagram</a>
+          <a href="https://www.pinterest.com/zaaykain/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Pinterest</a>
+        </div>
+
         {/* 5. Language switch */}
         <div className="flex items-center justify-center gap-2 text-xs font-bold">
           <span className="text-neutral-500 dark:text-neutral-400">Language:</span>
@@ -111,7 +118,7 @@ export default function Footer({ onNavigate }) {
               href={resolveFooterPath(langLink.path)}
               onClick={(e) => handleNav(langLink.path, e)}
               className={`min-h-[44px] px-3 py-2 rounded-full border transition-colors inline-flex items-center cursor-pointer ${
-                currentLang === 'hi' && langLink.path === '/hi'
+                (currentLang === 'hi' && langLink.path === '/hi') || (currentLang !== 'hi' && langLink.path === '/')
                   ? 'bg-[#C2410C] text-white border-[#C2410C]'
                   : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-orange-200 dark:border-neutral-700 hover:text-[#C2410C]'
               }`}
@@ -123,9 +130,10 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* 4. Copyright */}
-        <p className="text-center text-xs text-neutral-600 dark:text-[#A1A1AA] font-medium">
-          © 2026 Zaayka. All rights reserved.
-        </p>
+        <div className="text-center space-y-1">
+          <p className="text-xs text-neutral-600 dark:text-[#A1A1AA] font-medium">© 2026 Zaayka. All rights reserved.</p>
+          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Contact: <a href="mailto:hello@zaayka.in" className="hover:text-[#C2410C] underline">hello@zaayka.in</a></p>
+        </div>
       </div>
     </footer>
   );

@@ -124,7 +124,7 @@ export const FESTIVAL_DETAIL_SEO = {
         },
         {
           "q": "How do you achieve crisp, flaky texture when deep-frying festive savory Mathri?",
-          "a": "Rub melted ghee thoroughly into spiced carom seed (ajwain) flour until it resembles breadcrumbs (moyen), knead a firm dough with cold water, prick discs with a fork, and fry on steady low heat until evenly golden. Pricking ensures steam escapes evenly, guaranteeing that each batch remains wonderfully brittle and crisp for several weeks in tins."
+          "a": "Rub melted ghee thoroughly into spiced carom seed (ajwain) flour until it resembles breadcrumbs (moyen), knead a firm dough with cold water, prick discs with a fork, and fry on steady low heat until evenly golden. Pricking helps steam escape evenly, which can help keep mathri crisp when stored properly. Shelf life: [needs real information from the author]."
         },
         {
           "q": "How can I assemble a balanced Diwali festive hamper platter for guests?",
@@ -207,7 +207,7 @@ export const FESTIVAL_DETAIL_SEO = {
   "holi": {
     "en": {
       "heading": "Holi Festive Cooking — Crisp Mawa Gujiyas, Chilled Thandai & Kanji",
-      "overview": "Embrace the exuberant festival of colors with Zaayka’s authentic Holi culinary celebration guide. As spring arrives across India, homes come alive with joyous gatherings, bursts of vibrant gulal, and the intoxicating fragrance of sweets and digestive drinks. The Holi table is legendary for its balance: crisp, handmade crescent pastries stuffed with sweetened milk solids and aromatic nuts, cooling milk emulsions infused with crushed botanical spices to temper early spring warmth, and probiotic savory dumplings steeped in mustard water. At Zaayka, we make elaborate festive preparation stress-free for home cooks. Our kitchen-calibrated recipes provide clear dough-kneading ratios for non-blistering pastry shells, exact boiling times for reducing pure milk mawa fillings, and step-by-step guidance for brewing restorative herbal cooling drinks. Whether hosting an open-house festive brunch or packing sweet hampers for neighbors, Zaayka guarantees unforgettable taste, immaculate crispness, and traditional joyous festive flavors for your entire family. Discover time-honored springtime cooking traditions calibrated for effortless domestic preparation.",
+      "overview": "Embrace the exuberant festival of colors with Zaayka’s authentic Holi culinary celebration guide. As spring arrives across India, homes come alive with joyous gatherings, bursts of vibrant gulal, and the intoxicating fragrance of sweets and digestive drinks. The Holi table is legendary for its balance: crisp, handmade crescent pastries stuffed with sweetened milk solids and aromatic nuts, cooling milk emulsions infused with crushed botanical spices to temper early spring warmth, and probiotic savory dumplings steeped in mustard water. At Zaayka, we make elaborate festive preparation stress-free for home cooks. Our kitchen-calibrated recipes provide clear dough-kneading ratios for non-blistering pastry shells, exact boiling times for reducing pure milk mawa fillings, and step-by-step guidance for brewing restorative herbal cooling drinks. Whether hosting an open-house festive brunch or packing sweet hampers for neighbors, Zaayka provides clear instructions for home cooks; results vary by ingredients and technique. Discover time-honored springtime cooking traditions calibrated for effortless domestic preparation.",
       "faqsHeading": "Frequently Asked Questions About Holi Festive Cooking",
       "faqs": [
         {
@@ -216,7 +216,7 @@ export const FESTIVAL_DETAIL_SEO = {
         },
         {
           "q": "What aromatic spices and botanicals compose authentic Kesari Thandai paste?",
-          "a": "Soak and stone-grind blanched almonds, fennel seeds (saunf), watermelon seeds (magaz), whole black peppercorns, green cardamom, dried fragrant rose petals, and saffron threads into an ultra-fine paste before whisking into chilled whole milk. Straining through a fine mesh sieve guarantees a velvety, luxurious botanical cooler that gently soothes after hours in the afternoon sun."
+          "a": "Soak and stone-grind blanched almonds, fennel seeds (saunf), watermelon seeds (magaz), whole black peppercorns, green cardamom, dried fragrant rose petals, and saffron threads into an ultra-fine paste before whisking into chilled whole milk. Straining through a fine mesh sieve gives a smoother texture."
         },
         {
           "q": "How is traditional digestive Kanji prepared and fermented for Holi?",
@@ -625,7 +625,7 @@ export const CATEGORY_DETAIL_SEO = {
   },
   "street-food-snacks": {
     "en": {
-      "heading": "Iconic Indian Street Food, Crispy Chaats & Savory Teatime Snacks",
+      "heading": "Indian Street Food, Chaats & Savory Teatime Snacks",
       "overview": "Indian street food is a world-renowned celebration of bold, unapologetic flavors—masterfully orchestrating crispy, tangy, sweet, spicy, and savory elements into unforgettable culinary sensations. From the bustling narrow lanes of Old Delhi and the chaat corners of Lucknow to the seaside stalls of Mumbai, street food embodies the joyous spirit of Indian snacking culture. Whether it is the golden, blistered perfection of a potato-stuffed Punjabi Samosa, zesty Chole Bhature, crispy Sev Puri, or melt-in-the-mouth Dahi Bhalla drenched in yogurt and tamarind chutney, each bite delivers pure sensory pleasure. Enjoyed with evening masala chai or shared during family get-togethers, street food snacks turn simple moments into joyful celebrations. Recreate the sensational street foods of Chandni Chowk and Chowpatty beach in your home kitchen with complete hygiene, crisp perfection, and bold spice profiles that delight family members of all ages. At Zaayka, we bring hygienic street food mastery straight to your kitchen. We teach you how to achieve bakery-crisp samosa pastry, the secret spices behind authentic black chole, and how to craft vibrant, shelf-stable green mint and date-tamarind chutneys.",
       "faqs": [
         {
@@ -672,7 +672,7 @@ export const CATEGORY_DETAIL_SEO = {
   "south-indian": {
     "en": {
       "heading": "Traditional South Indian Cuisine, Fermented Tiffins & Coastal Curries",
-      "overview": "South Indian culinary traditions are celebrated globally for their ingenious mastery of natural fermentation, vibrant mustard-and-curry-leaf tempering, and wholesome nutritional balance. Spanning the coastal backwaters of Kerala and the aromatic Chettinad kitchens of Tamil Nadu to the tiffin rooms of Karnataka and Andhra, this cuisine transforms rice, lentils, and fresh coconut into culinary poetry. Iconic classics include crispy fermented Masala Dosas, pillowy steamed Idlis, rich vegetable Sambar, soothing Curd Rice, and aromatic Vegetable Stew simmered in fresh coconut milk. Rooted in ancient wellness and seasonal balance, South Indian cooking nourishes both body and soul through light, easily digestible tiffins. Master the timeless tiffin rituals of South India, from crisp morning dosas to soothing evening curd rice, bringing home the fragrant coastal aromas of curry leaves, mustard seeds, and freshly grated coconut. At Zaayka, we break down the science of natural fermentation without commercial soda, the exact rice-to-urad dal ratios for golden, lacy dosas, and the secret art of extracting fresh coconut milk for delicate coastal stews.",
+      "overview": "South Indian culinary traditions are known for natural fermentation, mustard-and-curry-leaf tempering, and balanced use of rice, lentils, and coconut. Spanning the coastal backwaters of Kerala and the aromatic Chettinad kitchens of Tamil Nadu to the tiffin rooms of Karnataka and Andhra, this cuisine transforms rice, lentils, and fresh coconut into culinary poetry. Iconic classics include crispy fermented Masala Dosas, pillowy steamed Idlis, rich vegetable Sambar, soothing Curd Rice, and aromatic Vegetable Stew simmered in fresh coconut milk. Rooted in ancient wellness and seasonal balance, South Indian cooking nourishes both body and soul through light, easily digestible tiffins. Master the timeless tiffin rituals of South India, from crisp morning dosas to soothing evening curd rice, bringing home the fragrant coastal aromas of curry leaves, mustard seeds, and freshly grated coconut. At Zaayka, we break down the science of natural fermentation without commercial soda, the exact rice-to-urad dal ratios for golden, lacy dosas, and the secret art of extracting fresh coconut milk for delicate coastal stews.",
       "faqs": [
         {
           "q": "What is the secret ratio for crisp Dosa and fluffy Idli batter?",
@@ -718,7 +718,7 @@ export const CATEGORY_DETAIL_SEO = {
   "north-indian": {
     "en": {
       "heading": "Authentic North Indian Culinary Heritage — Robust Dhabas & Hearty Comfort",
-      "overview": "Step into the vibrant, soul-warming world of North Indian culinary heritage on Zaayka, celebrated worldwide for its hearty gravies, aromatic whole spices, and comforting tandoor breads. Rooted across the fertile agricultural plains of Punjab, Haryana, and Uttar Pradesh, North Indian domestic cooking is built upon the foundational art of 'bhunai'—slowly caramelizing finely minced onions, ripe desi tomatoes, and freshly crushed ginger-garlic paste until natural oils separate. At Zaayka, our recipes recreate the robust magic of highway dhabas and ancestral family kitchens with scientific precision. We guide home cooks through pressure-cooking meltingly tender chickpeas (Chole), slow-simmering velvety Rajma with whole black cardamom, hand-patting rustic maize flour Makki Ki Roti, and smoking homestyle lentil gravies using the traditional charcoal dhungar infusion technique. Every preparation includes calibrated simmering times, exact spice ratios, and practical troubleshooting tips that guarantee restaurant-grade richness without requiring synthetic food colors, artificial additives, or excessive commercial butter. Discover the joyful spirit of authentic highway dhaba dining inside your own home kitchen.",
+      "overview": "North Indian cooking is known for hearty gravies, whole spices, and tandoor-style breads. Rooted across the fertile agricultural plains of Punjab, Haryana, and Uttar Pradesh, North Indian domestic cooking is built upon the foundational art of 'bhunai'—slowly caramelizing finely minced onions, ripe desi tomatoes, and freshly crushed ginger-garlic paste until natural oils separate. At Zaayka, our recipes recreate the robust magic of highway dhabas and ancestral family kitchens with scientific precision. We guide home cooks through pressure-cooking meltingly tender chickpeas (Chole), slow-simmering velvety Rajma with whole black cardamom, hand-patting rustic maize flour Makki Ki Roti, and smoking homestyle lentil gravies using the traditional charcoal dhungar infusion technique. Every preparation includes calibrated simmering times, exact spice ratios, and practical troubleshooting tips that guarantee restaurant-grade richness without requiring synthetic food colors, artificial additives, or excessive commercial butter. Discover the joyful spirit of authentic highway dhaba dining inside your own home kitchen.",
       "faqsHeading": "Frequently Asked Questions About North Indian Homestyle Cooking",
       "faqs": [
         {
@@ -771,7 +771,7 @@ export const CATEGORY_DETAIL_SEO = {
       "faqs": [
         {
           "q": "How do you prevent yogurt from splitting in rich Mughlai Shahi Korma gravies?",
-          "a": "Whisk full-fat sour curd until silky smooth at room temperature, take the kadhai off active heat, and gradually stir the yogurt into the cooled base before returning to low flame with continuous stirring until bubbling gently. Tempering the curd this way guarantees that the protein strands do not separate, preserving that glossy, silk-smooth texture iconic to authentic royal banquet preparations."
+          "a": "Whisk full-fat sour curd until silky smooth at room temperature, take the kadhai off active heat, and gradually stir the yogurt into the cooled base before returning to low flame with continuous stirring until bubbling gently. Tempering curd this way helps reduce the chance of splitting and keeps the gravy smoother."
         },
         {
           "q": "What gives royal Awadhi gravies their signature velvety, glossy sheen (tari)?",

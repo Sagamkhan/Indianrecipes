@@ -328,7 +328,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>—a pinch of this, a fistful of that, cook until "the aroma feels right." While second nature to seasoned grandmothers, this intuitive methodology often creates anxiety for beginners, young professionals living away from home, and diaspora cooks yearning for childhood flavors.
                   </p>
                   <p>
-                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our kitchen, we guarantee it will perform beautifully in yours.
+                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our home-kitchen testing process, we aim to make it clear and repeatable in yours. Results can vary by ingredients and equipment. [needs real information from the author]
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">The Four Cornerstones of Zaayka</h3>
@@ -813,7 +813,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Absolute Zero-Data-Selling Guarantee</h3>
                   <p>
-                    Zaayka maintains an absolute zero-data-selling guarantee: we do not sell, rent, monetize, or barter your email addresses, cooking habits, or personal contact records to any third-party marketing brokers, data aggregators, or commercial advertisers.
+                    Zaayka maintains a zero-data-selling commitment: we do not sell, rent, monetize, or barter your email addresses, cooking habits, or personal contact records to third-party marketing brokers, data aggregators, or commercial advertisers.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Protection of Children’s Privacy</h3>

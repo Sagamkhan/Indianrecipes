@@ -12,21 +12,21 @@
 4. [Veg Pulao Recipe (Ghee Basmati, 50 Min)](#recipe-veg-pulao) — North Indian (Comfort & Family Feast)
 5. [Halwai Style Samosa Recipe (Crispy, No Blisters)](#recipe-crispy-samosa) — North Indian (Chai & Festive Favorite)
 6. [Silver Leaf Kaju Katli (Cashew Diamond Fudge)](#recipe-kaju-katli) — North Indian (Diwali Royal Mithai)
-7. [Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)](#recipe-besan-ladoo) — North Indian (Diwali & Puja Special)
+7. [Besan Ladoo Recipe (Danedar, Diwali Special)](#recipe-besan-ladoo) — North Indian (Diwali & Puja Special)
 8. [Royal Crispy Mawa Gujiya (Karanji)](#recipe-mawa-gujiya) — Awadhi & UP Festive Tradition (Holi & Diwali Festive Sweets)
 9. [Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)](#recipe-curd-rice) — South Indian (South Indian Comfort Food)
 10. [Authentic Amritsari Pindi Chole & Bhature](#recipe-chole-bhature) — Punjabi (Punjab Royal Street Feast)
 11. [Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)](#recipe-aloo-gobhi-matar) — Punjabi (Homestyle Veg Classic)
 12. [Shahi Matar Paneer Recipe (Restaurant Style)](#recipe-matar-paneer) — North Indian (Classic Veg Gravy)
 13. [Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)](#recipe-palak-paneer) — Punjabi (Wholesome Greens)
-14. [Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)](#recipe-bhindi-do-pyaza) — North Indian (Homestyle Veg Delicacy)
+14. [Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)](#recipe-bhindi-do-pyaza) — North Indian (Homestyle Veg Delicacy)
 15. [Dhaba Style Baingan Bharta (Smoky Direct Flame)](#recipe-baingan-bharta) — Punjabi (Rustic Punjabi Classic)
 16. [Mix Veg Recipe Restaurant Style (Shahi Makhani)](#recipe-mix-veg-sabzi) — North Indian (Celebration Veg Feast)
 17. [10-Minute Paneer-Stuffed Besan Cheela](#recipe-10-minute-paneer-stuffed-besan-cheela) — North Indian (Quick Breakfast & Tiffin)
 18. [Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker](#recipe-bhandare-wali-aloo-tamatar-sabzi-cooker) — North Indian (Temple & Bhandara Feast)
 19. [Rava Uttapam Recipe Without Curd (5 Min Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
 20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjabi (Highway Dhaba Classics)
-21. [Masala Maggi Recipe Street Style (Under ₹35)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
+21. [Masala Maggi Recipe Street Style (7 Min)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
 22. [Bina Oven Tandoori Paneer Tikka on Tawa](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
 23. [Halwai-Style Crispy Khasta Moong Dal Kachori](#recipe-halwai-style-crispy-khasta-moong-dal-kachori) — Rajasthani (Halwai Street Snacks)
 24. [Mumbai Street-Style Tawa Pulao with Leftover Rice](#recipe-mumbai-street-style-tawa-pulao-leftover-rice) — Mumbai Street Food (Street-Style Rice & Quick Bowls)
@@ -338,7 +338,7 @@ On vegetarian festival days and family birthdays, Shahi Paneer Butter Masala was
 Unlike roadside eateries that rely on synthetic orange colors, excessive sugar, and heavy food-service gravies, our home-kitchen recipe derives its vibrant color and velvet texture purely from simmered Kashmiri red chilies, ripe tomatoes, and stone-ground cashews. Authentic Shahi gravies should caress the palate with a luxurious creaminess that feels light, gentle, and digestible rather than greasy or heavy. In our family kitchen, we simmer the gravy with crushed green cardamom seeds and a sliver of mace, lending an intoxicating royal perfume that distinguishes true home cooking from commercial restaurant fare. By gently soaking fresh paneer cubes in warm, lightly salted water prior to simmering, they remain pillowy soft and absorb the aromatic notes of cardamom and mace right down to their core.
 
 #### 3. Smart Ingredient Selection & Swaps
-The quality of paneer makes or breaks this dish. Look for soft, fresh malai paneer made from full-fat milk, or press your own at home using lemon juice and whole milk. Avoid pre-fried or hard refrigerated rubbery blocks; if your store-bought paneer feels firm, soak the diced cubes in warm water with a pinch of salt for fifteen minutes before adding to the gravy. For the base, select naturally sweet, deep red tomatoes. Whole cashews soaked in warm water grind into a silkier paste than cashew bits. Pure desi ghee and unsalted butter provide the authentic aroma, while Kashmiri chili powder guarantees a gorgeous red glow without overpowering fire.
+The quality of paneer makes or breaks this dish. Look for soft, fresh malai paneer made from full-fat milk, or press your own at home using lemon juice and whole milk. Avoid pre-fried or hard refrigerated rubbery blocks; if your store-bought paneer feels firm, soak the diced cubes in warm water with a pinch of salt for fifteen minutes before adding to the gravy. For the base, select naturally sweet, deep red tomatoes. Whole cashews soaked in warm water grind into a silkier paste than cashew bits. Pure desi ghee and unsalted butter provide the authentic aroma, while Kashmiri chili powder gives a red color without strong heat.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
 The crucial technique lies in the slow bhunai of the strained tomato-cashew puree. After blending and straining, cook the sauce in melted butter on medium-low flame until you notice tiny droplets of butter separating at the surface. That is your visual cue that the raw tomato water has evaporated and the spices have bloomed. Drop the heat to low before swirling in the fresh cream so it emulsifies seamlessly without breaking. Watch out for these three pitfalls: never overcook the paneer—simmering it for more than four minutes turns it tough and chewy; never skip straining the blended tomato gravy; and avoid adding excessive sugar which masks the savory undertones.
@@ -658,7 +658,7 @@ Always choose fresh, whole or split unsalted cashews that are dry and free from 
 The art of Kaju Katli hinges entirely on how you grind the cashews. Pulse your dry cashews in your mixer grinder in short two-second bursts. Running the grinder continuously heats up the nuts, releasing their natural oils and turning your powder into a greasy paste instead of fine flour. Sift the ground powder through a medium mesh to remove coarse bits. For the syrup, cook sugar and water to a single-string consistency (one-tar chasni). Once the cashew powder is stirred in, cook on low flame for only four to six minutes until the mixture leaves the sides of the pan. Overcooking dries out the fudge, making it hard and crumbly instead of smooth and pliable. Knead the warm dough gently for two minutes before rolling between parchment sheets.
 
 #### 5. Best Ways to Serve, Pair & Store
-Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Kaju Katli has an exceptional shelf life because it contains no milk solids or water. Stored in an airtight container at room temperature, it stays fresh and delicious for up to 10 days, or up to three weeks in the refrigerator. Enjoy it at room temperature to appreciate its velvety texture.
+Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Store Kaju Katli in an airtight container. Shelf life and refrigeration guidance: [needs real information from the author]. Serve at room temperature for a softer texture.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Kaju Katli and how do the built-in step timers work?**
@@ -679,7 +679,7 @@ A: Hard katli usually means the sugar syrup crossed one-string consistency or th
 ---
 
 <a id="recipe-besan-ladoo"></a>
-## 7. Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)
+## 7. Besan Ladoo Recipe (Danedar, Diwali Special)
 - **Canonical URL**: https://www.zaayka.in/recipe/besan-ladoo
 - **Hindi Title**: दानेदार बेसन लड्डू
 - **Cuisine Region**: North Indian
@@ -692,7 +692,7 @@ A: Hard katli usually means the sugar syrup crossed one-string consistency or th
 - **Nutrition Facts (Per Serving)**: 210 kcal, 5g Protein, 26g Carbs, 11g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Besan Ladoo Recipe Danedar takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 8 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹82 (~₹10 per person). Core ingredients include Besan (Coarse Gram Flour / Ladoo Besan), Pure Desi Ghee, Tagar / Boora Sugar (Craggy Bura), Green Cardamom Powder.
+Besan Ladoo Recipe takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 8 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹82 (~₹10 per person). Core ingredients include Besan (Coarse Gram Flour / Ladoo Besan), Pure Desi Ghee, Tagar / Boora Sugar (Craggy Bura), Green Cardamom Powder.
 
 ### Overview & Sensory Description
 This is besan ladoo, a gram-flour sweet made by roasting besan in ghee and shaping it into round balls. The key technique is slow roasting the besan until it smells nutty and changes color evenly. It suits festivals, gifting, or make-ahead snacks. When ready, the roasted mixture smells toasted and nutty, looks golden brown, and the ladoos hold their shape while feeling soft when bitten.
@@ -751,25 +751,25 @@ Few culinary memories match the comforting warmth of stepping into a home filled
 The hallmark of an exceptional Besan Ladoo is its 'Danedar' (grainy) texture that melts effortlessly without clumping into a paste against the roof of your mouth. In commercial production, bakers often use ultra-fine besan and hydrogenated vegetable fats (vanaspati), resulting in a greasy, gummy sweet. Our traditional recipe relies exclusively on coarse-ground gram flour (mota besan), pure golden cow ghee, and traditional boora (tagar) sugar, ensuring every bite carries a delightful sandy graininess and wholesome, authentic nutty depth.
 
 #### 3. Smart Ingredient Selection & Swaps
-Seek out coarsely ground gram flour, often labeled as 'Ladoo Besan' or 'Mota Besan' at local Indian grocers. If only fine besan is available, stir in two tablespoons of fine semolina (sooji) to introduce that crucial grainy texture. Always use pure desi ghee; its fragrant aroma is the foundation of the sweet. For the sweetener, traditional 'Boora' or 'Tagar' (crystallized sugar powder) is far superior to standard powdered sugar. Tagar stays granular and doesn't melt into the warm flour, guaranteeing that coveted melt-in-the-mouth crunch. Green cardamom seeds, freshly crushed, provide the signature aroma.
+Seek out coarsely ground gram flour, often labeled as 'Ladoo Besan' or 'Mota Besan' at local Indian grocers. If only fine besan is available, stir in two tablespoons of fine semolina (sooji) to introduce that crucial grainy texture. Always use pure desi ghee; its fragrant aroma is the foundation of the sweet. For the sweetener, traditional 'Boora' or 'Tagar' (crystallized sugar powder) is far superior to standard powdered sugar. Tagar stays granular and doesn't melt into the warm flour, helping create a soft, granular texture. Green cardamom seeds, freshly crushed, provide the signature aroma.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
 Patience is the single most vital ingredient when roasting besan. The flour must be roasted in warm ghee on a gentle, low flame with continuous, rhythmic stirring for twenty-five to thirty minutes. You will know it is ready when the flour transforms from pale yellow to a warm golden-brown hue, becomes light and frothy, and releases an intoxicating nutty fragrance. When fully roasted, sprinkle two teaspoons of water over the hot besan; it will sizzle vigorously, creating millions of tiny granules that define the danedar texture. The most common mistake: adding the sugar while the roasted besan is still hot. If you mix sugar into hot besan, the sugar will melt into syrup, leaving you with runny paste that cannot be shaped into round ladoos. Always let it cool until just lukewarm.
 
 #### 5. Best Ways to Serve, Pair & Store
-Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Besan Ladoo has an extraordinary natural shelf life. Keep them in an airtight container in a cool, dry pantry where they will remain fresh, aromatic, and delicious for up to four weeks without any refrigeration. They make perfect festive gifts and wholesome, energy-boosting snacks to enjoy alongside an afternoon cup of steaming ginger-cardamom masala chai with family and close friends.
+Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Keep Besan Ladoo in an airtight container in a cool, dry place. Shelf life: [needs real information from the author]. They pair well with masala chai as a festive snack or gift.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) and how do the built-in step timers work?**
-A: Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Besan Ladoo Recipe (Danedar, Diwali Special) and how do the built-in step timers work?**
+A: Besan Ladoo Recipe (Danedar, Diwali Special) requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 8 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Besan Ladoo Recipe (Danedar, Diwali Special) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Intense nutty fragrance of slow-roasted gram flour enveloped in pure cow ghee; (2) Visual cue: Warm golden-brown rounded spheres glistening with pure ghee and studded with pistachios; and (3) Doneness test: Water sprinkle sizzles and foams vigorously into millions of tiny crisp granules. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Besan Ladoo Recipe (Danedar, Diwali Special)?**
 A: Core ingredients for 8 servings feature Besan (Coarse Gram Flour / Ladoo Besan), Pure Desi Ghee, Tagar / Boora Sugar (Craggy Bura), Green Cardamom Powder. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use traditional boora or tagar sugar instead of powdered sugar for the quintessential grainy (danedar) texture.
 
-**Q: How do I store leftover Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life) and what is the best reheating method?**
+**Q: How do I store leftover Besan Ladoo Recipe (Danedar, Diwali Special) and what is the best reheating method?**
 A: Stores for up to 4 weeks at room temperature in a clean, airtight container. No refrigeration needed.
 
 **Q: How do I fix Besan Ladoo that won’t bind, and how do I know the besan is roasted?**
@@ -815,7 +815,7 @@ In a wide bowl, rub flour with warm desi ghee for 4 minutes until it resembles c
 
 #### Step 2: Slow Roast Khoya to Golden Brown (8 mins) [Heat: Low-Medium Flame]
 Crumble fresh mawa into a non-stick pan. Roast on low-medium flame with constant stirring for 6 to 8 minutes until it melts, turns light pinkish-brown, and begins to release fragrant milk fat. Turn off heat and transfer to a bowl.
-- **Chef Pro Tip**: Roasting mawa removes excess moisture and extends the shelf life of gujiyas from 3 days to 2 weeks.
+- **Chef Pro Tip**: Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: [needs real information from the author].
 - **Kitchen Caution**: Mawa scorches rapidly; keep flame strictly on low and stir non-stop.
 
 #### Step 3: Toast Coconut & Assemble Stuffing (5 mins) [Heat: Low Flame]
@@ -856,7 +856,7 @@ Authentic Mawa Gujiya (also cherished as Karanji in Maharashtra and Nevri in Goa
 For the crust, use fine unbleached maida kneaded with warm desi ghee to ensure a crisp, flaky bite. For the filling, choose fresh, soft mawa (khoya) from a trusted dairy. It should be slow-roasted in a pan until it turns pale pink and releases a nutty aroma; this deepens flavor and prevents the gujiya from spoiling quickly. Chironji (charoli seeds) are traditional in North Indian gujiyas, offering a subtle almond-like crunch. Add freshly grated desiccated coconut, chopped cashews, green cardamom powder, and golden raisins that swell and add juicy sweetness. Use boora or fine cane sugar to sweeten the cooled filling.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-Two technical details guarantee perfect gujiyas. First, allow your filling to cool completely to room temperature before assembling; warm mawa will release steam and melt the pastry seam during frying. Second, when folding the dough circle over the filling, brush the inner rim with water or milk and press firmly together to create an airtight seal before crimping with a fork or traditional hand-pleating (gothna). If any gujiya has a pinprick leak, the mawa will seep into the hot ghee and burn, turning the frying oil dark. Fry slowly on medium-low flame for fifteen minutes until pale golden-ivory. Frying on high flame results in bubbled, soggy crusts that turn soft within hours.
+Two technical details guarantee perfect gujiyas. First, allow your filling to cool completely to room temperature before assembling; warm mawa will release steam and melt the pastry seam during frying. Second, brush the inner rim with water or milk and press firmly before crimping or hand-pleating (gothna). A good seal helps prevent filling from leaking into hot ghee. Fry slowly on medium-low flame for about fifteen minutes until pale golden. High heat can cause bubbles and uneven texture.
 
 #### 5. Best Ways to Serve, Pair & Store
 Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets into shatteringly crisp layers. Serve them as the centerpiece sweet of your Holi or Diwali spread. If you prefer a richer finish, some gujiyas can be dipped briefly in warm saffron sugar syrup (Chasni Gujiya). Dry mawa gujiyas keep exceptionally well in an airtight tin for up to ten days at room temperature, or up to three weeks in the refrigerator. Enjoy at room temperature for the best contrast between crisp pastry and soft, nutty filling.
@@ -1397,7 +1397,7 @@ A: Blanch washed spinach leaves in boiling salted water for just 2 minutes, then
 ---
 
 <a id="recipe-bhindi-do-pyaza"></a>
-## 14. Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)
+## 14. Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)
 - **Canonical URL**: https://www.zaayka.in/recipe/bhindi-do-pyaza
 - **Hindi Title**: चटपटी भिंडी दो प्याज़ा
 - **Cuisine Region**: North Indian
@@ -1482,16 +1482,16 @@ The golden secret to eliminating all sliminess from okra is complete dryness. Wa
 Garnish with fresh green chili slits and a dusting of garam masala. Serve hot directly from the kadai alongside crisp whole-wheat parathas, soft phulkas, or as a dry sabzi companion to yellow arhar dal and hot steamed rice. Bhindi Do Pyaza is best enjoyed fresh off the stove while the onion petals retain their sweet crunch. Leftovers keep well in an airtight glass container in the refrigerator for two days. Reheat in an open skillet over medium heat rather than a microwave to maintain the crisp, non-slimy texture.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) and how do the built-in step timers work?**
-A: Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min) and how do the built-in step timers work?**
+A: Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Tangy amchur (dry mango powder), blooming ajwain & sweet caramelized onion petals; (2) Visual cue: Bright olive-green okra tossed with translucent pink-brown onion layers and slit chilies; and (3) Doneness test: Okra tips are tender when pressed; no slime or stringiness remains on the spatula. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)?**
 A: Core ingredients for 4 servings feature Fresh Tender Okra (Bhindi - Washed, dried & cut into 1-inch pieces), Onions (Pyaz - 1 finely chopped, 1 cut into large petals), Tomatoes (Tamatar - Finely Chopped), Ginger-Garlic (Adrak-Lahsun - Minced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Always ensure washed bhindi is 100% dry before cutting, and never cover with a lid while frying to avoid sliminess completely.
 
-**Q: How do I store leftover Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving) and what is the best reheating method?**
+**Q: How do I store leftover Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min) and what is the best reheating method?**
 A: Stores in the fridge for up to 2 days. Reheat uncovered in an open pan on medium flame to retain crispness.
 
 **Q: How do you cook Bhindi Do Pyaza Dhaba Style without turning the okra slimy?**
@@ -2129,7 +2129,7 @@ A: A blend of 75% toor (arhar) dal with 25% moong dal gives creamy body without 
 ---
 
 <a id="recipe-street-style-masala-maggi-roasted-peanuts"></a>
-## 21. Masala Maggi Recipe Street Style (Under ₹35)
+## 21. Masala Maggi Recipe Street Style (7 Min)
 - **Canonical URL**: https://www.zaayka.in/recipe/street-style-masala-maggi-roasted-peanuts
 - **Hindi Title**: स्ट्रीट स्टाइल मसाला मैगी भुनी मूंगफली और सब्जियों के साथ
 - **Cuisine Region**: Indian Street Food
@@ -2217,16 +2217,16 @@ The secret to non-mushy, perfectly al dente street Maggi lies in water ratio and
 Slide the glistening noodles into deep bowls, topping with reserved crispy roasted peanuts, a scattering of finely chopped fresh coriander, and an extra knob of cold butter melting slowly in the center. Serve immediately while steaming hot alongside a fizzy fresh lime soda or a glass of piping hot cutting chai. Street-style Maggi is designed to be devoured right off the stove within minutes of cooking. Because instant noodles continue to absorb liquid and turn soft as they sit, storing or reheating is not recommended. If you must reheat leftovers, add three tablespoons of boiling water and microwave uncovered for forty-five seconds to loosen the strands.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Masala Maggi Recipe Street Style (Under ₹35) and how do the built-in step timers work?**
-A: Masala Maggi Recipe Street Style (Under ₹35) requires a total of 7 minutes (2 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as vegetable sautéing, broth simmering, and noodle tenderizing—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Masala Maggi Recipe Street Style (7 Min) and how do the built-in step timers work?**
+A: Masala Maggi Recipe Street Style (7 Min) requires a total of 7 minutes (2 minutes of active prep and 5 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as vegetable sautéing, broth simmering, and noodle tenderizing—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Masala Maggi Recipe Street Style (Under ₹35) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Masala Maggi Recipe Street Style (7 Min) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Toasted spicy tastemaker, crunchy roasted peanuts, blooming cumin & fresh butter; (2) Visual cue: Glossy golden-yellow noodles tossed with green peas, diced carrots, and roasted peanuts; and (3) Doneness test: Noodles are al dente with no watery puddle; sauce clings glossy and thick. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Masala Maggi Recipe Street Style (Under ₹35)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Masala Maggi Recipe Street Style (7 Min)?**
 A: Core ingredients for 2 servings feature Maggi 2-Minute Noodles, Tastemaker Seasoning Packets, Peanuts (Moongphali - Roasted crunchy), Butter or Desi Ghee. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: For an extra protein punch, toss in 50g of pan-seared paneer cubes or half a boiled egg across the top.
 
-**Q: How do I store leftover Masala Maggi Recipe Street Style (Under ₹35) and what is the best reheating method?**
+**Q: How do I store leftover Masala Maggi Recipe Street Style (7 Min) and what is the best reheating method?**
 A: Maggi noodles are best enjoyed steaming hot straight from the pan. Reheating makes instant noodles soggy; if reheating is necessary, add 3 tablespoons of hot water and microwave for 45 seconds.
 
 **Q: How do I make street-style Masala Maggi taste rich without it turning soggy?**
@@ -2426,7 +2426,7 @@ Use sifted all-purpose flour (maida) mixed with a pinch of ajwain and salt. Pure
 The dough for kachoris must be kneaded semi-soft and pliable—far softer than stiff samosa dough—so it can be pleated and flattened around the stuffing without tearing or creating thin leak spots. When flattening, use the heel of your palm to press gently from the center outward, leaving the center slightly thicker to cradle the spiced filling. The ultimate frying secret is temperature: slide kachoris into barely warm oil over the lowest possible flame. They must sit quietly on the bottom of the pan for eight to ten minutes before slowly floating to the surface like golden balls. Avoid these three fatal errors: frying in hot oil which produces unsightly surface blisters and raw interiors, over-grinding the dal into a fine paste, and failing to pinch the top pleats tightly which causes kachoris to burst open in the oil.
 
 #### 5. Best Ways to Serve, Pair & Store
-Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted completely dry, these kachoris have an astonishing shelf life—they remain shatteringly crisp at room temperature for up to seven days in an airtight container! To reheat, warm them in an air fryer or conventional oven at 160°C for five minutes to restore their oven-fresh flakiness; never reheat in a microwave.
+Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. Shelf life: [needs real information from the author]. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Khasta Moong Dal Kachori and how do the built-in step timers work?**
@@ -2737,7 +2737,7 @@ Many attempts at making wheat momos fail because whole wheat wrappers can turn t
 Choose finely ground 100% whole wheat chakki atta rather than coarse bran flour; finer flour yields an elastic dough that rolls thin without cracking. For the crunchy filling, finely mince crisp green cabbage, sweet carrots, red onions, and bell peppers. Plump fresh garlic cloves and pungent ginger minced finely are the aromatic pillars of mountain dumplings. Pure toasted sesame oil lends that unmistakable street-stall aroma, while crushed black peppercorns and a dash of dark soy sauce provide deep savory umami without synthetic flavor enhancers like MSG.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-The master technique for foolproof momos is salting and squeezing the vegetables. Toss the minced cabbage and carrots with half a teaspoon of salt and let them sit for five minutes. Gather handfuls of the vegetables and squeeze forcefully with both fists to expel all watery runoff into a bowl. Skipping this step guarantees soggy, leaking wrappers that tear during pleating. Roll your dough balls into paper-thin three-inch circles, keeping the outer edges thinner than the center so the gathered pleats cook through evenly without remaining doughy. Arrange the pleated momos on a well-greased steel strainer over rapidly boiling water, cover with a tight dome lid, and steam on medium-high heat for ten to twelve minutes until the wrappers turn glossy, shiny, and non-sticky to the touch. Avoid these errors: rolling thick wrappers which turn dense, crowding the strainer which causes momos to stick together, and opening the lid midway which drops the steaming temperature.
+The master technique for foolproof momos is salting and squeezing the vegetables. Toss the minced cabbage and carrots with half a teaspoon of salt and let them sit for five minutes. Gather handfuls of the vegetables and squeeze forcefully with both fists to expel all watery runoff into a bowl. Skipping this step can make wrappers wet and prone to tearing during pleating. Roll your dough balls into paper-thin three-inch circles, keeping the outer edges thinner than the center so the gathered pleats cook through evenly without remaining doughy. Arrange the pleated momos on a well-greased steel strainer over rapidly boiling water, cover with a tight dome lid, and steam on medium-high heat for ten to twelve minutes until the wrappers turn glossy, shiny, and non-sticky to the touch. Avoid these errors: rolling thick wrappers which turn dense, crowding the strainer which causes momos to stick together, and opening the lid midway which drops the steaming temperature.
 
 #### 5. Best Ways to Serve, Pair & Store
 Lift the steaming dumplings carefully with tongs and serve immediately on a warm platter alongside fiery red chili-garlic-tomato momo chutney and a steaming mug of light vegetable clear broth (thukpa). Atta momos are at their most succulent and tender straight out of the kadhai. Leftovers keep well in an airtight container in the refrigerator for twenty-four hours. To reheat, steam over boiling water for three minutes to restore their pillowy softness, or pan-fry in a teaspoon of sesame oil on medium heat to create irresistible crispy-bottomed Kothe momos.
@@ -2946,7 +2946,7 @@ The tragedy of commercial restaurant shortcuts is the overuse of heavy industria
 Source whole black urad dal (sabut urad) that is fresh, plump, and unbroken; old, dusty lentils take twice as long to soften and lack creaminess. Use small dark-red kidney beans (Kashmiri or Jammu rajma) in an exact 4:1 ratio with the urad dal for balanced body. Hybrid or desi Roma tomatoes that are ripe and naturally tangy form the core of the puree. Freshly pounded ginger-garlic paste is non-negotiable—avoid commercial jarred pastes preserved in vinegar. For the signature gloss and richness, use unsalted white butter (makhan) or pure butter alongside a spoonful of desi ghee. Real kasuri methi (sun-dried fenugreek leaves) toasted briefly on a warm tawa lends that unmistakable restaurant aroma, while fresh malai or dairy cream rounds out the finish.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-The master secret to restaurant-quality dal makhani lies in the pre-boil wash. After soaking overnight for eight to ten hours, vigorously rub the black lentils between your palms under running water four or five times. You will see dark, inky water wash away; this eliminates harsh tannins and guarantees a bright, appetizing mahogany color. Pressure cook the lentils with ginger-garlic paste, a knob of butter, and salt for six to seven whistles on medium flame until the urad breaks down effortlessly between your fingertips. Once added to the sautéed tomato-butter masala, turn the flame to low and let it simmer gently for twenty-five to thirty minutes, stirring every few minutes. Mash twenty percent of the lentils against the pot wall with your ladle to release creamy starches naturally. Three critical kitchen mistakes to avoid: boiling the dal furiously over high heat which scorches the bottom and curdles dairy; pouring chilled cream directly into boiling gravy which causes separation—always whisk room-temperature cream and swirl in off the flame; and skimping on the final resting period of ten minutes, which is when the butter fully marries with the spices.
+The master secret to restaurant-quality dal makhani lies in the pre-boil wash. After soaking overnight for eight to ten hours, vigorously rub the black lentils between your palms under running water four or five times. You will see dark, inky water wash away; this helps reduce harsh tannins and supports a brighter mahogany color. Pressure cook the lentils with ginger-garlic paste, a knob of butter, and salt for six to seven whistles on medium flame until the urad breaks down effortlessly between your fingertips. Once added to the sautéed tomato-butter masala, turn the flame to low and let it simmer gently for twenty-five to thirty minutes, stirring every few minutes. Mash twenty percent of the lentils against the pot wall with your ladle to release creamy starches naturally. Three critical kitchen mistakes to avoid: boiling the dal furiously over high heat which scorches the bottom and curdles dairy; pouring chilled cream directly into boiling gravy which causes separation—always whisk room-temperature cream and swirl in off the flame; and skimping on the final resting period of ten minutes, which is when the butter fully marries with the spices.
 
 #### 5. Best Ways to Serve, Pair & Store
 Ladle the rich, dark-crimson dal into a pre-warmed ceramic or copper handi. Crown the center with a melting dollop of homemade white butter, a delicate swirl of fresh cream, and a pinch of toasted crushed kasuri methi. Serve alongside piping hot garlic butter naan, crisp tandoori rotis, or fluffy jeera rice with sliced red onions and crisp green chilies on the side. Dal Makhani has the miraculous quality of tasting even more deeply flavorful the next day, as the earthy lentils and spices continue to harmonize overnight. Store in an airtight glass container in the refrigerator for up to four days. Reheat slowly in a heavy saucepan over medium-low heat with a splash of warm milk or water, stirring gently to restore its velvety, spoon-coating consistency.

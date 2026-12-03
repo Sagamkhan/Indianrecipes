@@ -132,7 +132,7 @@ const RECIPE_SEO_OVERRIDES = {
   'kaju-katli': {
     en: {
       title: "Kaju Katli Recipe (Halwai Style, 30 Min) | Zaayka",
-      description: "Make melt-in-mouth Kaju Katli in 30 minutes with one-string sugar syrup, exact gram measurements and a 10-day shelf life—step timers and ₹ cost included."
+      description: "Make melt-in-mouth Kaju Katli in 30 minutes with one-string sugar syrup, exact gram measurements with step timers and ₹ cost estimate included."
     },
     hi: {
       title: "काजू कतली रेसिपी (हलवाई स्टाइल, 30 मिनट) | Zaayka",
@@ -142,7 +142,7 @@ const RECIPE_SEO_OVERRIDES = {
   'besan-ladoo': {
     en: {
       title: "Besan Ladoo Recipe (Danedar, Diwali, 45m) | Zaayka",
-      description: "Roast coarse besan in pure desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with a 4-week shelf life, exact measurements and a ₹ cost calculator."
+      description: "Roast coarse besan in pure desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life: [needs real information from the author]."
     },
     hi: {
       title: "दानेदार बेसन लड्डू रेसिपी (45 मिनट) | Zaayka",
@@ -212,7 +212,7 @@ const RECIPE_SEO_OVERRIDES = {
   'bhindi-do-pyaza': {
     en: {
       title: "Bhindi Do Pyaza Recipe (Dhaba Style, Non-Slimy) | Zaayka",
-      description: "Cook crisp, non-slimy Bhindi Do Pyaza in 35 minutes with double caramelised onions, amchur and a smart frying method—under ₹20 per serving, with timers."
+      description: "Cook crisp, non-slimy Bhindi Do Pyaza in 35 minutes with double caramelised onions, amchur and a smart frying method—with an estimated ₹ cost per serving (see methodology)."
     },
     hi: {
       title: "ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा रेसिपी | Zaayka",
@@ -242,7 +242,7 @@ const RECIPE_SEO_OVERRIDES = {
   '10-minute-paneer-stuffed-besan-cheela': {
     en: {
       title: '10-Min Paneer Stuffed Besan Cheela Recipe | Zaayka',
-      description: 'High-protein 10-minute Paneer-Stuffed Besan Cheela! Crisp gram flour crepe with spiced paneer filling, gluten-free & timers.'
+      description: '10-minute Paneer-Stuffed Besan Cheela recipe with crisp gram flour crepe, spiced paneer filling, step timers, and estimated ₹ cost.'
     },
     hi: {
       title: '10-मिनट पनीर स्टफ्ड बेसन चीला रेसिपी | Zaayka',
@@ -282,7 +282,7 @@ const RECIPE_SEO_OVERRIDES = {
   'street-style-masala-maggi-roasted-peanuts': {
     en: {
       title: 'Masala Maggi Recipe (Street Style, 7 Min) | Zaayka',
-      description: 'Pahadi Street Style Masala Maggi in 7 mins under ₹35! Butter-sautéed veggies, bold spices, roasted peanuts & step timers.'
+      description: 'Pahadi Street Style Masala Maggi in 7 minutes with butter-sautéed veggies, bold spices, roasted peanuts, and step timers.'
     },
     hi: {
       title: 'स्ट्रीट स्टाइल मसाला मैगी रेसिपी (7 मिनट) | Zaayka',

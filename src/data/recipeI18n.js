@@ -842,7 +842,7 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
       })
     : {
         lead: `The magic of authentic ${title_en} lives in the delicate sequence of aromas that unfold across your kitchen. In traditional Indian home cooking, flavor isn't merely an assembly of spices—it is about honoring the transformative stages: the crackle of whole spices in warm golden ghee, the sweet caramel notes of slow-cooked onions, and the patience of bhunai.`,
-        paragraph2: 'During our kitchen trials across home gas ranges and modern induction cooktops, we fine-tuned this formula to eliminate guesswork. When you slow-roast the aromatics on medium-low flame, tiny droplets of fragrant spiced ghee glisten and separate along the rim of the pot—your guarantee that the gravy has achieved full harmony.'
+        paragraph2: 'During our kitchen trials across home gas ranges and modern induction cooktops, we fine-tuned this formula to eliminate guesswork. When you slow-roast the aromatics on medium-low flame, tiny droplets of fragrant spiced ghee glisten and separate along the rim of the pot—a sign that the gravy has cooked through well.'
       };
 
   // Localized mistakes

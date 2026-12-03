@@ -248,7 +248,7 @@ const FESTIVAL_RECIPES = [
       { name: 'Ghee for frying', quantity: 300, unit: 'ml' }
     ],
     steps: [
-      { step_number: 1, instruction: 'Knead firm maida dough with ghee moyan and rest covered for 20 mins.', timer_seconds: 600, tip: 'Adequate ghee moyan guarantees flakiness.' },
+      { step_number: 1, instruction: 'Knead firm maida dough with ghee moyan and rest covered for 20 mins.', timer_seconds: 600, tip: 'Adequate ghee moyan helps create a flaky crust.' },
       { step_number: 2, instruction: 'Roast mawa until fragrant pink, cool and mix with sugar and chopped dry fruits.', timer_seconds: 400, tip: 'Do not overheat mawa.' },
       { step_number: 3, instruction: 'Roll thin puris, stuff with mawa, crimp edges with fork or mould, and deep fry golden.', timer_seconds: 500, tip: 'Fry on medium-low flame for crispy crust.' }
     ]
@@ -384,7 +384,7 @@ const FESTIVAL_RECIPES = [
     rating: 4.9,
     reviews: 512,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
-    description: 'Melt-in-mouth soft urad dal vadas soaked in sweet whipped yogurt, topped with tangy imli chutney and roasted cumin.',
+    description: 'Soft urad dal vadas soaked in whipped yogurt, topped with tangy imli chutney and roasted cumin.',
     cuisine_region: 'Delhi Street Food',
     dietary_type: 'veg',
     servings: 5,
@@ -642,7 +642,7 @@ const FESTIVAL_RECIPES = [
     rating: 4.9,
     reviews: 730,
     image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
-    description: 'Melt-in-mouth fresh paneer cubes cooked in a fragrant, buttery tomato gravy with warm royal spices.',
+    description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 4,
@@ -740,7 +740,7 @@ const FESTIVAL_RECIPES = [
     ],
     steps: [
       { step_number: 1, instruction: 'Toss sliced onions and potatoes with salt and spices; let sit 5 mins to release moisture.', timer_seconds: 300, tip: 'Vegetable juice creates naturally crisp batter.' },
-      { step_number: 2, instruction: 'Sprinkle besan and rice flour to lightly coat slices without adding extra water.', timer_seconds: 180, tip: 'No extra water guarantees crunchy pakoras.' },
+      { step_number: 2, instruction: 'Sprinkle besan and rice flour to lightly coat slices without adding extra water.', timer_seconds: 180, tip: 'Avoiding extra water helps keep pakoras crisp.' },
       { step_number: 3, instruction: 'Drop loose clusters into hot oil and fry until golden brown and crackling.', timer_seconds: 360, tip: 'Drain on paper towel and dust with chaat masala.' }
     ]
   },
@@ -1136,7 +1136,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '120+ Tested Recipes')}</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '35 Tested Recipes')}</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
@@ -1175,6 +1175,34 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     #{idx + 1} {getCleanRecipeTitle(tRec, currentLang)}
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Category hubs (above fold) */}
+            <div className="pt-2">
+              <p className="text-[11px] sm:text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">
+                {currentLang === 'hi' ? 'श्रेणी अनुसार देखें:' : 'Browse by category:'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { path: '/category/biryani-rice-dishes-recipes', en: 'Biryani & Rice', hi: 'बिरयानी और चावल' },
+                  { path: '/category/paneer-recipes', en: 'Paneer Curries', hi: 'पनीर करी' },
+                  { path: '/category/dal-sabzi-recipes', en: 'Dal & Sabzi', hi: 'दाल और सब्ज़ी' },
+                  { path: '/category/street-food-chaat', en: 'Street Food & Snacks', hi: 'स्ट्रीट फूड और स्नैक्स' },
+                  { path: '/category/mithai-sweets-recipes', en: 'Sweets & Desserts', hi: 'मिठाई और डेज़र्ट' },
+                ].map((item) => {
+                  const target = currentLang === 'hi' ? `/hi${item.path}` : item.path;
+                  return (
+                    <a
+                      key={item.path}
+                      href={target}
+                      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                      className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition"
+                    >
+                      {currentLang === 'hi' ? item.hi : item.en}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
@@ -1260,7 +1288,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       <div className="flex items-center justify-between text-[11px] text-neutral-300 pt-0.5">
                         <span className="flex items-center gap-1 font-medium">
                           <Clock className="w-3 h-3 text-amber-300" />
-                          <span>{formatTimeDisplay(recipe.cook_time_display, currentLang)}</span>
+                          <span>{formatTimeDisplay((recipe.prep_time_mins && recipe.cook_time_mins) ? `${recipe.prep_time_mins + recipe.cook_time_mins} min` : recipe.cook_time_display, currentLang)}</span>
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="font-semibold text-amber-200/90">
@@ -1916,7 +1944,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
-                      <span>{formatTimeDisplay(card.cook_time_display || '30 min', currentLang)}</span>
+                      <span>{formatTimeDisplay((card.prep_time_mins && card.cook_time_mins) ? `${card.prep_time_mins + card.cook_time_mins} min` : (card.cook_time_display || '30 min'), currentLang)}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
                         {formatDifficulty(card.difficulty || 'Easy', currentLang)}
@@ -1976,7 +2004,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               {currentLang === 'hi' ? 'शेफ और गृहणियों द्वारा परखी हुई' : 'Chef & Home-Cook Verified'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {currentLang === 'hi' ? '120+ प्रामाणिक रेसिपीज़ असली भारतीय घरेलू रसोई में परखी गई ताकि हर बार मिले असली स्वाद।' : '120+ authentic recipes tested in real Indian home kitchens for guaranteed taste.'}
+              {currentLang === 'hi' ? '35 प्रामाणिक रेसिपीज़, घरेलू रसोई के लिए चरण-दर-चरण निर्देशों के साथ।' : '35 authentic recipes with step-by-step instructions for home kitchens.'}
             </p>
           </div>
 
@@ -2144,6 +2172,54 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </div>
         </div>
 
+      </section>
+
+      {/* About Zaayka - substantial homepage body copy */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm p-6 sm:p-8 space-y-5">
+          <div className="space-y-2">
+            <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
+              {currentLang === 'hi' ? 'ज़ायका क्या है?' : 'What Zaayka Offers'}
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              {currentLang === 'hi'
+                ? 'ज़ायका (zaayka.in) एक द्विभाषी भारतीय कुकिंग प्लेटफ़ॉर्म है, जहाँ अंग्रेज़ी और हिंदी में घरेलू रसोई के लिए रेसिपीज़ उपलब्ध हैं। हमारा लक्ष्य है कि हर रेसिपी स्पष्ट, उपयोगी और समझने में आसान हो। हर रेसिपी में सामग्री, चरण-दर-चरण विधि, समय, सर्विंग और उपयोगी कुकिंग संकेत दिए जाते हैं ताकि आप रसोई में आत्मविश्वास के साथ खाना बना सकें।'
+                : 'Zaayka (zaayka.in) is a bilingual Indian cooking platform that publishes recipes in English and Hindi for everyday home kitchens. Our goal is to make recipes clear, useful, and easy to follow. Each recipe includes ingredients, step-by-step instructions, timings, servings, and practical cooking cues so home cooks can understand what to do and what to look for while cooking. The site is designed for readers who want reliable guidance without unnecessary hype.'}
+            </p>
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              {currentLang === 'hi'
+                ? 'ज़ायका पर आपको कुकिंग टाइमर, ₹ कॉस्ट अनुमान, फ्रिज-पेंट्री मैचर, और रेसिपी श्रेणियों जैसे उपयोगी टूल मिलते हैं। कॉस्ट अनुमान योजना बनाने में मदद के लिए हैं; अंतिम कीमत शहर, मौसम और दुकान के अनुसार बदल सकती है। पोषण मान अनुमानित हैं और सामग्री/ब्रांड के अनुसार अलग हो सकते हैं।'
+                : 'Alongside recipes, Zaayka offers practical tools such as cooking timers, an estimated ₹ cost calculator, and a fridge-pantry recipe matcher. These tools are meant to help with planning and cooking, not to replace your judgment in the kitchen. Cost estimates are planning guides based on our documented methodology; actual grocery prices vary by city, season, and store. Nutrition values, where shown, are estimates and can vary by ingredient brand, serving size, and cooking method.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-4 rounded-2xl bg-[#FFF8F3] dark:bg-neutral-900/40 border border-[#F3E5D8] dark:border-neutral-800 space-y-2">
+              <h3 className="text-base font-bold text-[#C2410C] dark:text-orange-400">{currentLang === 'hi' ? 'हम रेसिपीज़ कैसे तैयार करते हैं' : 'How Recipes Are Tested'}</h3>
+              <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                {currentLang === 'hi'
+                  ? 'हम रेसिपीज़ को घरेलू रसोई के लिए स्पष्ट माप, समय, आंच संकेत और संवेदी संकेतों (रंग, बनावट, खुशबू) के साथ लिखते हैं। प्रकाशित करने से पहले रेसिपी हमारी संपादकीय समीक्षा प्रक्रिया से गुजरती है। विशिष्ट परीक्षण-रन संख्या, उपकरण मॉडल और प्रति-रेसिपी अंतिम परीक्षण तिथि: [लेखक से पुष्टि आवश्यक]।'
+                  : 'Recipes on Zaayka are written with clear measurements, timings, heat cues, and sensory cues such as color, texture, aroma, or sound. Before publishing, recipes go through our editorial review process for clarity and completeness. We do not claim unverifiable lab tests or guaranteed outcomes. Specific test-run counts, equipment models, and per-recipe last kitchen-test dates: [needs real information from the author].'}
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#FFF8F3] dark:bg-neutral-900/40 border border-[#F3E5D8] dark:border-neutral-800 space-y-2">
+              <h3 className="text-base font-bold text-[#C2410C] dark:text-orange-400">{currentLang === 'hi' ? 'नई रेसिपीज़ कितनी बार जोड़ते हैं' : 'How Often New Recipes Are Added'}</h3>
+              <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                {currentLang === 'hi'
+                  ? 'हम समय-समय पर नई रेसिपीज़ और अपडेट जोड़ते हैं। नई रेसिपी प्रकाशन आवृत्ति और अपडेट शेड्यूल: [लेखक से पुष्टि आवश्यक]। जब भी किसी रेसिपी में महत्वपूर्ण बदलाव होता है, हम तारीख/बदलाव रिकॉर्ड करने की प्रक्रिया का पालन करने का लक्ष्य रखते हैं।'
+                  : 'We add new recipes and update existing ones over time. New recipe publication frequency and update schedule: [needs real information from the author]. When a recipe is meaningfully updated, our goal is to record what changed and why through our editorial process. Readers can report corrections or feedback at hello@zaayka.in.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 border-t border-[#F3E5D8] dark:border-neutral-800 pt-4">
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</strong> 3 December 2026</span>
+            <span className="text-neutral-300 dark:text-neutral-700">•</span>
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '35 प्रकाशित रेसिपीज़ (EN + HI)' : '35 published recipes (EN + HI)'}</span>
+            <span className="text-neutral-300 dark:text-neutral-700">•</span>
+            <a href={currentLang === 'hi' ? '/hi/methodology' : '/methodology'} onClick={(e)=>{e.preventDefault(); onNavigate && onNavigate(currentLang==='hi'?'/hi/methodology':'/methodology');}} className="text-[#C2410C] font-semibold hover:underline">{currentLang === 'hi' ? 'कॉस्ट कार्यप्रणाली देखें' : 'View cost methodology'}</a>
+          </div>
+        </div>
       </section>
 
     </div>

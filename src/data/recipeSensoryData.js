@@ -52,7 +52,7 @@ export const RECIPE_SENSORY_GUIDES = {
   'crispy-samosa': {
     aroma: 'Roasted carom seeds (ajwain), crushed coriander & tangy anardana potatoes',
     aroma_hi: 'अजवाइन की खुशबूदार परत, दरदरा कुटा धनिया और अनारदाने से महकता चटपटा आलू',
-    texture: 'Shatteringly crisp, flaky khasta pastry exterior yielding to hot, chunky spiced potatoes',
+    texture: 'Crisp, flaky khasta pastry exterior with a warm, chunky spiced potato filling',
     texture_hi: 'मुंह में जाते ही टूटने वाली खस्ता कुरकुरी पपड़ी और अंदर गर्म दरदरे मसालेदार आलू',
     visual: 'Uniform pale golden-amber crust completely free of dark oil blisters',
     visual_hi: 'बिना किसी काले फफोले वाली एकसार हल्की बादामी सुनहरी खस्ता परत',
@@ -292,7 +292,7 @@ export const RECIPE_SENSORY_GUIDES = {
   'dhaba-style-rajma-chawal-cooker': {
     aroma: 'Pungent mustard oil bhunai, caramelized grated onions, roasted cumin & robust Punjabi spices',
     aroma_hi: 'सरसों के तेल में भुनते प्याज, भुना जीरा, लहसुन और पंजाबी गरम मसाले की जोरदार खुशबू',
-    texture: 'Melt-in-mouth creamy kidney beans resting in a thick, velvety onion-tomato gravy',
+    texture: 'Soft, creamy kidney beans in a thick onion-tomato gravy',
     texture_hi: 'मुंह में घुल जाने वाले कोमल राजमा और प्याज-टमाटर की गाढ़ी, लिपटी हुई ग्रेवी',
     visual: 'Vibrant rustic rust-red gravy with tender maroon rajma beans garnished with fresh green coriander',
     visual_hi: 'चटख लाल-भूरे रंग की गाढ़ी तरी, सुर्ख राजमा के दाने और ऊपर ताजा हरा धनिया',

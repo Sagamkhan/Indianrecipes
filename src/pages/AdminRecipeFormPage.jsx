@@ -340,7 +340,7 @@ Unlike shortcut restaurant methods that rely on heavy cornflour gravies, this re
 Always choose fresh whole spices rather than stale pre-ground packets. If you are preparing this for a satvik or Jain meal, you can easily omit onion and garlic and elevate the asafoetida (hing) and freshly grated ginger.
 
 ### 4. Secrets to Getting the Taste & Texture Right
-The secret lies in the flame control. Never rush the initial browning phase. Sautéing on medium heat until the aroma fills the room guarantees that the raw edge of spices is completely mellowed out.
+The secret lies in the flame control. Never rush the initial browning phase. Sautéing on medium heat until the aroma fills the room helps mellow the raw edge of spices.
 
 ### 5. Best Ways to Serve, Pair & Store
 Serve hot with crisp cucumber raita, roasted papad, and fresh lemon wedges. Any leftovers can be stored in an airtight glass container in the refrigerator for up to 3 days and taste even richer the next day as the spices mature.`;

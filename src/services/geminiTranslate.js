@@ -12,7 +12,7 @@
  * Architecture:
  * - Native fetch to Gemini 2.5 Flash endpoint (Structured JSON Batch Mode)
  * - Automatic secondary free Google Translate fallback when Gemini key is missing,
- *   rate-limited, or fails, guaranteeing 100% translated recipe steps with zero mixed English
+ *   rate-limited, or fails, aiming for fully translated recipe steps with minimal mixed English
  * - Multi-tier permanent caching (In-Memory Map + Persistent LocalStorage with zaayka_recipe_trans_${slug}_${lang})
  * - 0ms instant reload from cache
  */

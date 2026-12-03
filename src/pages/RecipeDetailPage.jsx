@@ -109,7 +109,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const servingsMultiplier = servings / baseServings;
   const recipeCost = estimateRecipeTotalCost(recipe.ingredients, servings, baseServings);
 
-  // Safe numeric parser to guarantee valid numbers and prevent any "NaN"
+  // Safe numeric parser to ensure valid numbers and prevent any "NaN"
   const parseNum = (val, def) => {
     if (typeof val === 'number' && !isNaN(val)) return val;
     if (val !== undefined && val !== null) {
