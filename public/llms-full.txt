@@ -7,15 +7,15 @@
 
 ## Table of Contents
 1. [Hyderabadi Chicken Dum Biryani](#recipe-hyderabadi-dum-biryani) — Hyderabadi (Eid & Celebration Special)
-2. [Butter Chicken (Murgh Makhani)](#recipe-butter-chicken) — Punjabi (Restaurant Royal Classic)
+2. [Butter Chicken (Murgh Makhani)](#recipe-butter-chicken) — Punjabi (Restaurant Classic)
 3. [Shahi Paneer Butter Masala](#recipe-paneer-butter-masala) — Punjabi (Restaurant Vegetarian Classic)
 4. [Veg Pulao Recipe (Ghee Basmati, 50 Min)](#recipe-veg-pulao) — North Indian (Comfort & Family Feast)
 5. [Halwai Style Samosa Recipe (Crispy, No Blisters)](#recipe-crispy-samosa) — North Indian (Chai & Festive Favorite)
-6. [Silver Leaf Kaju Katli (Cashew Diamond Fudge)](#recipe-kaju-katli) — North Indian (Diwali Royal Mithai)
+6. [Silver Leaf Kaju Katli (Cashew Diamond Fudge)](#recipe-kaju-katli) — North Indian (Diwali Mithai)
 7. [Besan Ladoo Recipe (Danedar, Diwali Special)](#recipe-besan-ladoo) — North Indian (Diwali & Puja Special)
-8. [Royal Crispy Mawa Gujiya (Karanji)](#recipe-mawa-gujiya) — Awadhi & UP Festive Tradition (Holi & Diwali Festive Sweets)
+8. [Crispy Mawa Gujiya (Karanji)](#recipe-mawa-gujiya) — Awadhi & UP Festive Tradition (Holi & Diwali Festive Sweets)
 9. [Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)](#recipe-curd-rice) — South Indian (South Indian Comfort Food)
-10. [Authentic Amritsari Pindi Chole & Bhature](#recipe-chole-bhature) — Punjabi (Punjab Royal Street Feast)
+10. [Authentic Amritsari Pindi Chole & Bhature](#recipe-chole-bhature) — Punjabi (Punjab Street Feast)
 11. [Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)](#recipe-aloo-gobhi-matar) — Punjabi (Homestyle Veg Classic)
 12. [Shahi Matar Paneer Recipe (Restaurant Style)](#recipe-matar-paneer) — North Indian (Classic Veg Gravy)
 13. [Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)](#recipe-palak-paneer) — Punjabi (Wholesome Greens)
@@ -37,7 +37,7 @@
 29. [Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker](#recipe-dhaba-style-rajma-chawal-cooker) — Punjabi (Punjabi Dhaba Special)
 30. [Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)](#recipe-restaurant-style-jeera-rice-fluffy) — North Indian (Rice & Biryani Special)
 31. [Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)](#recipe-indori-kanda-poha-10-min-breakfast) — Indori (Quick Breakfast & Snack)
-32. [Royal Shahi Pulao (Nawabi Saffron Rice)](#recipe-royal-shahi-pulao) — Mughlai (Royal Rice & Pulao)
+32. [Shahi Pulao (Nawabi Saffron Rice)](#recipe-royal-shahi-pulao) — Mughlai (Royal Rice & Pulao)
 33. [Paneer Tikka Dum Biryani (Smoky Layered Rice)](#recipe-tikka-dum-biryani) — Hyderabadi (Dum Biryani & Royal Rice)
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
@@ -107,7 +107,7 @@ Cover the mouth of the handi tightly with heavy aluminum foil, then press the li
 - **Chef Pro Tip**: Placing the handi on a hot flat tawa diffuses heat evenly, eliminating any hot spots or scorching.
 - **Kitchen Caution**: Do not open the lid during the first 20 minutes to prevent valuable aromatic steam from escaping.
 
-#### Step 7: Rest & Royal Presentation (5 mins) [Heat: Flame Off]
+#### Step 7: Rest & Presentational (5 mins) [Heat: Flame Off]
 Turn off the heat and allow the biryani to rest undisturbed for 5 minutes. Unseal the foil carefully to avoid hot steam. Use a flat saucer or wide silicone spatula to scoop gently from the bottom of the handi, bringing out intact layers of aromatic rice and succulent chicken.
 - **Chef Pro Tip**: Never stir biryani with a circular ladle; always cut through gently from the sides.
 - **Kitchen Caution**: Be careful of the initial burst of steam when puncturing the foil seal.
@@ -158,7 +158,7 @@ A: Yes! For Tikka Dum Biryani, sear marinated chicken tikka or paneer tikka on a
 - **Canonical URL**: https://www.zaayka.in/recipe/butter-chicken
 - **Hindi Title**: बटर चिकन (मुर्ग मखनी)
 - **Cuisine Region**: Punjabi
-- **Category**: Restaurant Royal Classic
+- **Category**: Restaurant Classic
 - **Dietary Type**: Non-Vegetarian
 - **Difficulty**: Medium
 - **Prep Time**: 20 minutes | **Cook Time**: 35 minutes | **Total Time**: 55 minutes
@@ -584,7 +584,7 @@ A: To make quick imli ki chutney, soak 50g seedless tamarind in hot water for 15
 - **Canonical URL**: https://www.zaayka.in/recipe/kaju-katli
 - **Hindi Title**: काजू कतली
 - **Cuisine Region**: North Indian
-- **Category**: Diwali Royal Mithai
+- **Category**: Diwali Mithai
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
 - **Prep Time**: 15 minutes | **Cook Time**: 15 minutes | **Total Time**: 30 minutes
@@ -778,7 +778,7 @@ A: If the mixture crumbles, add 2–3 tsp warm ghee, mix well, and press while s
 ---
 
 <a id="recipe-mawa-gujiya"></a>
-## 8. Royal Crispy Mawa Gujiya (Karanji)
+## 8. Crispy Mawa Gujiya (Karanji)
 - **Canonical URL**: https://www.zaayka.in/recipe/mawa-gujiya
 - **Hindi Title**: मावा गुजिया
 - **Cuisine Region**: Awadhi & UP Festive Tradition
@@ -791,7 +791,7 @@ A: If the mixture crumbles, add 2–3 tsp warm ghee, mix well, and press while s
 - **Nutrition Facts (Per Serving)**: 260 kcal, 6g Protein, 32g Carbs, 12g Fat, 1g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Royal Crispy Mawa Gujiya takes approximately 55 minutes to prepare (30 mins prep, 25 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹6194 (~₹1032 per person). Core ingredients include Maida (Flour for Pastry), Pure Desi Ghee (Moyan), Fresh Khoya / Mawa (Crumbled), Desiccated Coconut (Dry Nariyal).
+Crispy Mawa Gujiya takes approximately 55 minutes to prepare (30 mins prep, 25 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹6194 (~₹1032 per person). Core ingredients include Maida (Flour for Pastry), Pure Desi Ghee (Moyan), Fresh Khoya / Mawa (Crumbled), Desiccated Coconut (Dry Nariyal).
 
 ### Overview & Sensory Description
 This is mawa gujiya, a deep-fried pastry filled with khoya, nuts, and coconut. The key technique is sealing the filled pastry well and frying on low heat so the shell cooks through evenly. It suits Holi, Diwali, or festive gatherings where you want a make-ahead sweet. When done, the gujiya looks golden brown, feels crisp on the outside, and the filling smells sweet with cardamom and roasted khoya.
@@ -988,7 +988,7 @@ A: Use fresh, slightly thick curd and add it only after the rice has cooled to l
 - **Canonical URL**: https://www.zaayka.in/recipe/chole-bhature
 - **Hindi Title**: अमृतसरी पिंडी छोले
 - **Cuisine Region**: Punjabi
-- **Category**: Punjab Royal Street Feast
+- **Category**: Punjab Street Feast
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
 - **Prep Time**: 20 minutes | **Cook Time**: 40 minutes | **Total Time**: 60 minutes
@@ -1661,7 +1661,7 @@ Add the parboiled vegetables (gobhi, gajar, beans, peas) along with 1/2 cup of w
 - **Chef Pro Tip**: Keep the gravy semi-dry (lipatwan) so it luxuriously coats every single vegetable piece.
 - **Kitchen Caution**: Do not add excess water; mix veg sabzi should not be watery.
 
-#### Step 6: Fold Paneer, Cream & Royal Spices (3 mins) [Heat: Lowest Flame]
+#### Step 6: Fold Paneer, Cream & Spices (3 mins) [Heat: Lowest Flame]
 Gently fold in the sautéed paneer cubes, crunchy capsicum, and 2 tablespoons of fresh cream. Rub toasted kasuri methi over the dish and sprinkle garam masala. Simmer on low heat for 2 minutes, garnish with fresh coriander, and serve.
 - **Chef Pro Tip**: Adding capsicum and cream in the final step preserves crunch and gives a silky restaurant finish.
 - **Kitchen Caution**: Turn off the flame after 2 minutes so vegetables do not lose their distinct shapes.
@@ -3291,7 +3291,7 @@ A: Use thick poha and rinse it in a colander under running water for just 25–3
 ---
 
 <a id="recipe-royal-shahi-pulao"></a>
-## 32. Royal Shahi Pulao (Nawabi Saffron Rice)
+## 32. Shahi Pulao (Nawabi Saffron Rice)
 - **Canonical URL**: https://www.zaayka.in/recipe/royal-shahi-pulao
 - **Hindi Title**: शाही रॉयल पुलाव (नवाबी केसरिया चावल)
 - **Cuisine Region**: Mughlai
@@ -3304,7 +3304,7 @@ A: Use thick poha and rinse it in a colander under running water for just 25–3
 - **Nutrition Facts (Per Serving)**: 430 kcal, 11g Protein, 61g Carbs, 15g Fat, 6g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Royal Shahi Pulao takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹412 (~₹103 per person). Core ingredients include Aged Basmati Rice, Paneer (1-inch Cubes), Mixed Vegetables (Carrot, Beans, Peas), Onions (Thinly Sliced for Birista).
+Shahi Pulao takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹412 (~₹103 per person). Core ingredients include Aged Basmati Rice, Paneer (1-inch Cubes), Mixed Vegetables (Carrot, Beans, Peas), Onions (Thinly Sliced for Birista).
 
 ### Overview & Sensory Description
 This is shahi pulao, a fragrant rice dish cooked with whole spices, nuts, and aromatic additions. The key technique is layering or gently cooking soaked basmati with spiced ingredients so the grains absorb flavor while staying separate. It suits festive meals, special lunches, or serving with raita and curry. When ready, the rice smells aromatic with whole spices, looks fluffy with visible long grains, and the nuts add a light crunch.

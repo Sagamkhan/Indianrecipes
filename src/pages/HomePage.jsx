@@ -60,7 +60,7 @@ const HERO_SLIDER_RECIPES = [
     reviews: 1840,
     cooked_today: '1,840+ cooked today',
     trendBadge: '👑 National #1 Viral Dish',
-    subtitle: 'Slow Cooked Royal Spices',
+    subtitle: 'Slow Cooked Spices',
     accentBadge: 'Dum Handi Special',
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=750&auto=format&fit=crop&q=72',
     description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and royal whole spices.'
@@ -103,9 +103,9 @@ const HERO_SLIDER_RECIPES = [
     rating: 4.9,
     reviews: 1420,
     cooked_today: '1,420+ cooked today',
-    trendBadge: '✨ Royal Heritage Feast',
+    trendBadge: '✨ Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
-    accentBadge: 'Royal Heritage',
+    accentBadge: 'Heritage',
     image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=70',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.'
   },
@@ -147,7 +147,7 @@ const HERO_SLIDER_RECIPES = [
     rating: 4.9,
     reviews: 950,
     cooked_today: '950+ cooked today',
-    trendBadge: '✨ Royal Festive Sweet',
+    trendBadge: '✨ Festive Sweet',
     subtitle: 'Whole Milk & Roasted Nuts',
     accentBadge: 'Festive Delight',
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=70',
@@ -229,7 +229,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'diwali-3',
     slug: 'mawa-gujiya',
-    title: 'Crispy Royal Mawa Gujiya',
+    title: 'Crispy Mawa Gujiya',
     category: 'diwali',
     categoryLabel: 'Diwali Special',
     prepTime: '30 min',
@@ -606,7 +606,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'onam-1',
     slug: 'butter-chicken',
-    title: 'Royal Butter Chicken Masala',
+    title: 'Butter Chicken Masala',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '15 min',
