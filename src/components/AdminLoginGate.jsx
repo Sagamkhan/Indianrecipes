@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Lock, User, Eye, EyeOff, ShieldAlert, ArrowRight, ArrowLeft, KeyRound, ShieldCheck, Clock } from 'lucide-react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import SEOHead from './SEOHead';
@@ -348,17 +349,20 @@ export default function AdminLoginGate({ onLoginSuccess, onNavigate }) {
                 <span>{isSubmitting ? 'Unlocking...' : 'Unlock VIP Admin Panel 🔓'}</span>
               </button>
 
-              <button
+              <motion.button
                 type="button"
                 onClick={() => {
                   setCurrentStep(1);
                   setSecurityPin('');
                   setErrorMessage('');
                 }}
+                whileHover={{ x: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
                 className="w-full py-2 text-xs font-bold text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 transition text-center cursor-pointer"
               >
                 ← Back to Password Step
-              </button>
+              </motion.button>
             </div>
 
             {/* Security Note */}

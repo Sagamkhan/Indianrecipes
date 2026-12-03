@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -47,7 +48,7 @@ export default function CategoriesPage({ onNavigate }) {
         {CATEGORIES.map((cat, idx) => {
           const targetUrl = isHi ? `/hi/category/${cat.slug}` : `/category/${cat.slug}`;
           return (
-            <a
+            <motion.a
               key={cat.slug}
               href={targetUrl}
               onClick={(e) => {
@@ -56,7 +57,13 @@ export default function CategoriesPage({ onNavigate }) {
                   onNavigate(targetUrl);
                 }
               }}
-              className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-brand-border dark:border-brand-darkBorder hover:border-[#C2410C] shadow-warm cursor-pointer transition text-center space-y-1 block"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.3), ease: 'easeOut' }}
+              whileHover={{ y: -5 }}
+              whileTap={{ scale: 0.97 }}
+              className="p-5 rounded-2xl bg-white/80 dark:bg-brand-darkCard/80 backdrop-blur-sm border border-white/50 dark:border-white/10 hover:border-[#C2410C]/60 shadow-sm hover:shadow-warm cursor-pointer transition text-center space-y-1 block"
             >
               <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
                 {idx + 1}
@@ -67,7 +74,7 @@ export default function CategoriesPage({ onNavigate }) {
               <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
                 {isHi ? 'चुनिंदा व्यंजन देखें' : 'Explore curated dishes'}
               </p>
-            </a>
+            </motion.a>
           );
         })}
       </div>

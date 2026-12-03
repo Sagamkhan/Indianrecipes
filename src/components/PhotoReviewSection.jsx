@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { 
   Camera, Star, Upload, Check, ThumbsUp, X, Sparkles, 
   Heart, Image as ImageIcon, MessageSquare, ChevronRight,
@@ -422,7 +423,7 @@ export default function PhotoReviewSection({
           "COOKED BY OUR COMMUNITY" PHOTO STRIP (Horizontal Scroller)
          ========================================================================= */}
       {reviewsWithPhotos.length > 0 && (
-        <div className="space-y-3">
+        <motion.div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
               <Camera className="w-4 h-4 text-[#F97316]" />
@@ -432,23 +433,26 @@ export default function PhotoReviewSection({
           </div>
 
           <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
-            {reviewsWithPhotos.map((rev) => (
-              <div
+            {reviewsWithPhotos.map((rev, idx) => (
+              <motion.div
                 key={rev.id}
-                onClick={() => setActiveLightboxReview(rev)}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
+                whileHover={{ scale: 1.05 }}
                 className="snap-start shrink-0 relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-neutral-800 shadow-sm cursor-pointer group"
               >
-                <img src={rev.photoUrl} alt={rev.userName} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <img src={rev.photoUrl} alt={rev.userName} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-2 text-white">
                   <span className="text-[10px] font-bold line-clamp-1">{rev.userName}</span>
                   <div className="flex items-center text-amber-400 text-[9px]">
                     {'★'.repeat(rev.rating)}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* =========================================================================
@@ -500,10 +504,11 @@ export default function PhotoReviewSection({
             <p className="text-xs text-neutral-600 dark:text-neutral-300">Be the first to share a photo of your cooked dish!</p>
           </div>
         ) : (
-          filteredReviews.map((rev) => (
+          filteredReviews.map((rev, idx) => (
             <div 
               key={rev.id}
               className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 shadow-xs space-y-3.5 hover:border-[#C2410C]/40 transition"
+              style={{ animationDelay: `${idx * 0.08}s` }}
             >
               {/* Header: Avatar, Name, Made This Badge & Rating */}
               <div className="flex items-start justify-between gap-3">

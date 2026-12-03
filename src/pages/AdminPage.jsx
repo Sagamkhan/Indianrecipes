@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   LayoutDashboard, BookOpen, Plus, Calendar, Camera, Search, DollarSign, 
   Settings, LogOut, Globe, Sliders, CheckCircle2, Trash2, Edit3, Eye, 
@@ -672,7 +673,12 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
 
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === 'dashboard' && (
-            <div className="space-y-6 animate-fade-in">
+            <motion.div
+              className="space-y-6"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+            >
               {/* Header Greeting */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2A2A2A] pb-4">
                 <div>
@@ -694,14 +700,16 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     <span>Backup JSON</span>
                   </button>
 
-                  <button
+                  <motion.button
                     type="button"
                     onClick={handleAddRecipe}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold transition cursor-pointer shadow-warm active:scale-95"
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.1 }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold transition cursor-pointer shadow-warm"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Create Recipe</span>
-                  </button>
+                  </motion.button>
                 </div>
               </div>
 
@@ -817,7 +825,11 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
               {/* Dynamic Real-Time KPI Cards (4-Column) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* KPI 1: Total Recipes */}
-                <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5">
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5"
+                >
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-amber-950/50 text-[#F97316] flex items-center justify-center">
                       <BookOpen className="w-5 h-5" />
@@ -835,11 +847,13 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                       {kpis.published} Published • {kpis.drafts} Drafts
                     </p>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* KPI 2: Newsletter Subscribers */}
-                <div 
+                <motion.div 
                   onClick={() => setActiveTab('subscribers')}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
                   className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5 cursor-pointer hover:border-orange-300 transition-colors"
                 >
                   <div className="flex items-center justify-between">
@@ -860,10 +874,14 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                       <ArrowRight className="w-3 h-3" />
                     </p>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* KPI 3: Total Words Written */}
-                <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5">
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5"
+                >
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center">
                       <Sparkles className="w-5 h-5" />
@@ -881,10 +899,14 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                       ~{Math.round(kpis.totalWords / (kpis.total || 1))} words/recipe average
                     </p>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* KPI 4: Core Web Vitals Speed Score */}
-                <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5">
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2A2A2A] shadow-warm space-y-2.5"
+                >
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/50 text-sky-600 flex items-center justify-center">
                       <Zap className="w-5 h-5" />
@@ -902,7 +924,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                       Page Load: {perfMetrics.pageLoadSpeed} • FCP: {perfMetrics.fcpTime}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
 
               {/* =======================================================================
@@ -1198,7 +1220,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           )}
 
           {/* TAB 2: PRO RECIPE MANAGEMENT TABLE (WordPress-Killer) */}

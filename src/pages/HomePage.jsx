@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { 
   Flame, Search, Star, ChefHat, Users, Clock, Heart, 
   ArrowRight, Sparkles, Check, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Scale, 
@@ -1370,7 +1371,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {/* Header Strip */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-1 shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3]/80 dark:bg-amber-950/40 backdrop-blur-sm text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-1 shadow-sm border border-white/40 dark:border-white/10">
               <Sparkles className="w-3.5 h-3.5 text-[#9A3412]" />
               <span>{t('fridgeBadge', 'Smart Indian Kitchen Pantry')}</span>
             </div>
@@ -1384,7 +1385,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Action Tools & Counter Pill */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-[#2A2A2A] text-[#9A3412] dark:text-orange-300 text-xs font-bold border border-orange-200/60 dark:border-neutral-700 shadow-2xs">
+            <span className="px-3 py-1.5 rounded-full bg-[#FCEEE3]/80 dark:bg-[#2A2A2A]/80 backdrop-blur-sm text-[#9A3412] dark:text-orange-300 text-xs font-bold border border-white/40 dark:border-white/10 shadow-sm">
               {currentLang === 'hi' ? `चुनी गई (${selectedFridgeVegetables.length} सब्जियां)` : `Selected (${selectedFridgeVegetables.length} veggies)`}
             </span>
 
@@ -1519,7 +1520,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       e.preventDefault();
                       onSelectRecipe(r);
                     }}
-                    className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group block cursor-pointer"
+                    className="bg-white/85 dark:bg-[#1E1E1E]/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/50 dark:border-white/10 shadow-sm hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group block cursor-pointer"
                   >
                     <div>
                       {/* Image Thumbnail & Badges */}
@@ -1654,12 +1655,19 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 3: INTERACTIVE "FESTIVAL & SPECIAL DAY MENU" (Direct to Proper Recipe)
       ========================================================================= */}
-      <section id="festival-section" className="space-y-6 animate-fade-up scroll-mt-28 below-fold-section">
+      <motion.section
+        id="festival-section"
+        className="space-y-6 scroll-mt-28 below-fold-section"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+      >
         
         {/* Header Row: Title, Subtitle & Direct Calendar Link */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-2 shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3]/80 dark:bg-amber-950/40 backdrop-blur-sm text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-2 shadow-sm border border-white/40 dark:border-white/10">
               <Calendar className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>{currentLang === 'hi' ? 'पारंपरिक पर्व और उत्सव के व्यंजन' : 'Authentic Festive & Occasion Dishes'}</span>
             </div>
@@ -1695,7 +1703,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   setFestivalDisplayCount(8);
                   window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: cat.id } }));
                 }}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-2xs ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-2xs active:scale-95 ${
                   isActive
                     ? 'bg-[#C2410C] text-white shadow-warm'
                     : 'bg-white dark:bg-[#1E1E1E] text-neutral-700 dark:text-neutral-200 border border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-[#C2410C]'
@@ -1712,7 +1720,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         {(() => {
           const currentCat = FESTIVAL_CATEGORIES.find(c => c.id === activeCategory) || FESTIVAL_CATEGORIES[0];
           return (
-            <div className="flex items-center justify-between bg-white/70 dark:bg-[#1E1E1E]/70 px-4 py-2.5 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] text-xs shadow-2xs">
+            <div className="flex items-center justify-between bg-white/70 dark:bg-[#1E1E1E]/70 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/40 dark:border-white/10 text-xs shadow-sm">
               <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-neutral-200">
                 <span className="text-base">{currentCat.icon}</span>
                 <span>{getLocalizedFestivalLabel(currentCat.id, currentCat.label, currentLang)}</span>
@@ -1727,7 +1735,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     setActiveCategory('all');
                     window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: 'all' } }));
                   }}
-                  className="text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#C2410C] hover:text-[#9A3412] dark:text-orange-400 hover:underline cursor-pointer active:scale-95"
                 >
                   {currentLang === 'hi' ? 'सभी खास व्यंजन देखें ↺' : 'Show All Specials ↺'}
                 </button>
@@ -1750,7 +1758,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   e.preventDefault();
                   handleCookThisRecipe(rec);
                 }}
-                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between block"
+                className="group bg-white/85 dark:bg-[#1E1E1E]/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/50 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between block"
               >
                 {/* Uniform Card Image Container (Aspect 16/10, Never Collapses or Stretches) */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
@@ -1848,7 +1856,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </div>
         )}
 
-      </section>
+      </motion.section>
 
       {/* =========================================================================
           SECTION 4: "FESTIVAL CALENDAR • FAMILY FAVORITES" RECIPE GRID
@@ -1895,7 +1903,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   e.preventDefault();
                   onSelectRecipe(card);
                 }}
-                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                className="group bg-white/85 dark:bg-[#1E1E1E]/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/50 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
