@@ -67,8 +67,12 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
               >
                 <div className="flex items-center gap-3">
                   <img
-                    src={recipe.image_url}
+                    src={recipe.image_url?.includes('images.unsplash.com') ? `${recipe.image_url.split('?')[0]}?w=96&h=96&auto=format&fit=crop&q=70` : recipe.image_url}
                     alt={recipe.title}
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
                     className="w-12 h-12 rounded-xl object-cover"
                   />
                   <div>

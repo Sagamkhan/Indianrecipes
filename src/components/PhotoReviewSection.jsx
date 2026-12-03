@@ -4,7 +4,7 @@ import {
   Heart, Image as ImageIcon, MessageSquare, ChevronRight,
   Filter, CheckCircle2, AlertCircle, Eye
 } from 'lucide-react';
-import { playStepCompleteChime } from '../utils/audioKitchen';
+import { playStepCompleteChime } from '../utils/audioKitchenLazy';
 import { compressImageToWebP } from '../utils/imageCompressor';
 
 // Default initial authentic Indian community reviews with real photos

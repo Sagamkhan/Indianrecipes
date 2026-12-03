@@ -20,6 +20,9 @@ import { getRecipeCategoryInfo, getRelatedRecipes } from '../utils/recipeCategor
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
 import NutritionTable from '../components/NutritionTable';
+import RecipeReviewSection from '../components/RecipeReviewSection';
+import { getApprovedReviews } from '../services/reviewService';
+import RecipeVideoEmbed from '../components/RecipeVideoEmbed';
 import OptimizedImage from '../components/OptimizedImage';
 import RecipeHelpfulGuides from '../components/RecipeHelpfulGuides';
 import { getRecipeHelpfulGuide } from '../data/recipeHelpfulGuides';
@@ -76,6 +79,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const [completedSteps, setCompletedSteps] = useState({});
   const [printModalOpen, setPrintModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [approvedReviews, setApprovedReviews] = useState([]);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [showEmbedModal, setShowEmbedModal] = useState(false);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
@@ -161,15 +165,26 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   }, [recipe, recipeCost, currentLang]);
   const faqs = useTranslatedFaqs(rawFaqs);
 
+  useEffect(() => {
+    let mounted = true;
+    const slug = recipe?.slug || recipe?.id;
+    if (!slug) return;
+    getApprovedReviews(slug, currentLang).then((reviews) => {
+      if (mounted) setApprovedReviews(Array.isArray(reviews) ? reviews : []);
+    }).catch(() => { if (mounted) setApprovedReviews([]); });
+    return () => { mounted = false; };
+  }, [recipe?.slug, recipe?.id, currentLang]);
+
   const recipeSchema = useMemo(() => {
     return generateRecipeJsonLd(recipe, {
       servings,
       servingsMultiplier,
       lang: currentLang,
       // Keep schema `name` byte-for-byte identical to the visible H1.
-      name: seoH1Title
+      name: seoH1Title,
+      approvedReviews
     });
-  }, [recipe, servings, servingsMultiplier, currentLang, seoH1Title]);
+  }, [recipe, servings, servingsMultiplier, currentLang, seoH1Title, approvedReviews]);
 
   const faqPageSchema = useMemo(() => {
     return generateFaqPageJsonLd(faqs, currentLang);
@@ -1553,7 +1568,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             </a>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            {t('authorTrustBio', 'Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been kitchen-tested on home gas stoves and induction cooktops. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates and traditional spice proportions.')}
+            {t('authorTrustBio', 'Written and reviewed by the Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). This recipe is developed for home kitchens and reviewed against our editorial process before publishing. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates. [needs real information from the author]: confirm test-run count and stove/model details for this recipe.')}
+          </p>
+          <p className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम परीक्षण तिथि:' : 'Last tested on:'}</span>{' '}
+            <span>[needs real information from the author]</span>
+            <span className="text-neutral-400 dark:text-neutral-500"> {' • '} </span>
+            <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</span>{' '}
+            <time dateTime={recipe.date_modified || recipe.date_published || '2026-11-20'}>
+              {new Date(recipe.date_modified || recipe.date_published || '2026-11-20').toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+            </time>
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4">
             <a
@@ -1588,7 +1612,35 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       </section>
 
       {/* =========================================================================
-          7. RELATED RECIPES YOU'LL LOVE (Smart Internal Linking for Google SEO)
+          7. AUTHENTIC REVIEWS (Moderated, no fake ratings)
+         ========================================================================= */}
+      <RecipeReviewSection
+        recipeSlug={recipe.slug || recipe.id}
+        locale={currentLang === 'hi' ? 'hi' : 'en'}
+        recipeTitle={seoH1Title}
+        onApprovedReviewsChange={setApprovedReviews}
+      />
+
+      {/* Social / Video (lazy, only real video IDs render; VideoObject schema only for real video URLs) */}
+      <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">
+        <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">
+          {currentLang === 'hi' ? 'ज़ायका को फॉलो करें' : 'Watch & Follow Zaayka'}
+        </h2>
+        {recipe.youtubeVideoId ? <RecipeVideoEmbed youtubeVideoId={recipe.youtubeVideoId} title={seoH1Title} /> : null}
+        <div className="flex flex-wrap gap-2 text-xs">
+          <a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-full border border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C]">YouTube</a>
+          <a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-full border border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C]">Instagram</a>
+          <a href="https://www.pinterest.com/zaaykain/" target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-full border border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C]">Pinterest</a>
+        </div>
+        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+          {currentLang === 'hi'
+            ? 'वीडियो केवल वास्तविक YouTube ID होने पर ही एम्बेड होगा। VideoObject schema केवल वास्तविक वीडियो URL पर जोड़ा जाता है।'
+            : 'Video embeds render only when a real YouTube video ID exists. VideoObject schema is added only for real video URLs.'}
+        </p>
+      </section>
+
+      {/* =========================================================================
+          8. RELATED RECIPES YOU'LL LOVE (Smart Internal Linking for Google SEO)
          ========================================================================= */}
       {relatedRecipes.length > 0 && (
         <section className="space-y-4 pt-2">

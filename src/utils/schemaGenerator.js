@@ -54,7 +54,8 @@ export function generateRecipeJsonLd(recipe, options = {}) {
   return buildRecipeJsonLd(recipe, options.lang || "en", {
     servings: options.servings,
     servingsMultiplier: options.servingsMultiplier,
-    name: options.name
+    name: options.name,
+    approvedReviews: options.approvedReviews
   });
 }
 
@@ -91,7 +92,7 @@ export function generateWebSiteJsonLd(lang = 'en') {
     alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
     url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`,
     description: isHi 
-      ? '100+ प्रामाणिक भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
+      ? '35 प्रामाणिक भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
       : 'Authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.',
     inLanguage: isHi ? 'hi' : 'en',
     potentialAction: {
@@ -194,7 +195,7 @@ export function generateItemListJsonLd(recipes = []) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Trending Indian Recipes Today',
-    description: 'Top trending kitchen-tested Indian recipes on Zaayka.',
+    description: 'Top trending Indian recipes on Zaayka, developed and reviewed for home kitchens.',
     itemListOrder: 'https://schema.org/ItemListOrderDescending',
     numberOfItems: recipes.length,
     itemListElement: recipes.map((recipe, idx) => ({
@@ -295,7 +296,7 @@ export function generateAboutPageJsonLd(lang = 'en') {
     name: isHi ? 'ज़ायका के बारे में — प्रामाणिक भारतीय रसोई परंपरा' : 'About Zaayka — Authentic Indian Home Cooking & Heritage',
     description: isHi 
       ? 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
-      : 'Learn about Zaayka, founded by Shahroz Khan to empower home cooks with authentic, kitchen-tested Indian recipes, smart cooking timers, and zero-waste cooking.',
+      : 'Learn about Zaayka, founded by Shahroz Khan to empower home cooks with authentic Indian recipes for home kitchens, smart cooking timers, and zero-waste cooking guidance.',
     url: isHi ? `${BASE_URL}/hi/about` : `${BASE_URL}/about`,
     inLanguage: isHi ? 'hi' : 'en',
     mainEntity: {

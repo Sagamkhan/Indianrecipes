@@ -13,8 +13,10 @@ export default function OptimizedImage({
   className = '',
   aspectRatio = 'aspect-[16/10]',
   priority = false,
-  fallbackSrc = '/zaayka-logo.png',
+  fallbackSrc = '/zaayka-logo.webp',
   objectFit = 'object-cover',
+  width,
+  height,
   ...rest
 }) {
   const [hasError, setHasError] = useState(false);
@@ -28,13 +30,24 @@ export default function OptimizedImage({
     ? alt
     : `${alt || 'Authentic Indian Dish'} — Authentic Indian Recipe | Zaayka`;
 
-  // Responsive srcSet with 1200w option for Google Discover & High-DPI screens
+  // Responsive srcSet (cropped 16:10 AVIF/WebP via Unsplash CDN)
+  let optimizedSrc = displaySrc;
   let srcSet = undefined;
   let sizes = undefined;
   if (displaySrc && displaySrc.includes('images.unsplash.com')) {
     const cleanUrl = displaySrc.split('?')[0];
-    srcSet = `${cleanUrl}?w=480&auto=format&fit=crop&q=75 480w, ${cleanUrl}?w=640&auto=format&fit=crop&q=75 640w, ${cleanUrl}?w=800&auto=format&fit=crop&q=75 800w, ${cleanUrl}?w=1200&auto=format&fit=crop&q=80 1200w`;
-    sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px";
+    optimizedSrc = priority
+      ? `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75`
+      : `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70`;
+    srcSet = [
+      `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70 400w`,
+      `${cleanUrl}?w=600&h=375&auto=format&fit=crop&q=72 600w`,
+      `${cleanUrl}?w=800&h=500&auto=format&fit=crop&q=75 800w`,
+      `${cleanUrl}?w=1200&h=750&auto=format&fit=crop&q=78 1200w`
+    ].join(', ');
+    sizes = priority
+      ? '(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px'
+      : '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 480px';
   }
 
   return (
@@ -45,10 +58,12 @@ export default function OptimizedImage({
       )}
 
       <img
-        src={displaySrc}
+        src={optimizedSrc}
         srcSet={srcSet}
         sizes={sizes}
         alt={safeAlt}
+        width={width || (priority ? 750 : 480)}
+        height={height || (priority ? 469 : 300)}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         // eslint-disable-next-line react/no-unknown-property
@@ -59,7 +74,7 @@ export default function OptimizedImage({
           setIsLoaded(true);
         }}
         className={`w-full h-full ${objectFit} transition-opacity duration-300 ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
+          isLoaded || priority ? 'opacity-100' : 'opacity-0'
         }`}
         {...rest}
       />

@@ -7,7 +7,7 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVegetables';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import ListingSeoSection from '../components/ListingSeoSection';
@@ -558,7 +558,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <p className="leading-relaxed">
               {isHi
                 ? "स्टेप-बाय-स्टेप निर्देशों, सटीक मसालों के माप और लाइव कुकिंग टाइमर के साथ प्रामाणिक स्वाद बनाएं ताकि कोई भी मसाला जले नहीं।"
-                : "Follow kitchen-tested step instructions with integrated countdown timers and sensory doneness cues so your spices never scorch."}
+                : "Follow step-by-step instructions with integrated countdown timers and sensory doneness cues designed for home kitchens."}
             </p>
           </div>
         </div>

@@ -3,7 +3,7 @@
  * Ensures 100% Android PWA install eligibility, auto-cache busting, offline shell access, and safe routing.
  */
 
-const CACHE_NAME = 'zaayka-pwa-v3';
+const CACHE_NAME = 'zaayka-pwa-v4';
 
 const CORE_SHELL_ASSETS = [
   '/',
@@ -11,9 +11,8 @@ const CORE_SHELL_ASSETS = [
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/zaayka-logo.png',
+  '/zaayka-logo.webp',
   '/favicon.ico',
-  '/favicon.png',
   '/favicon.svg',
   '/icons/icon.svg'
 ];

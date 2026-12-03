@@ -2,7 +2,7 @@
  * 100% Original, Plagiarism-Free, Human-Tone 500+ Word Culinary Articles for Zaayka (zaayka.in)
  * 
  * Written in an authentic, conversational Indian home-cook voice.
- * Zero robotic AI clichés, 100% genuine kitchen-tested insights.
+ * Zero robotic AI clichés; practical home-kitchen insights. Test records: [needs real information from the author].
  * 
  * 5-Part Structured Format:
  * 1. story: From Our Kitchen — Personal Story (~100+ words)

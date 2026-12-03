@@ -2,7 +2,7 @@ import React from 'react';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { RECIPES_HUB_SEO } from '../data/listingSeoContent';
@@ -29,7 +29,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
     : 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka';
   const pageDesc = isHi
     ? 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
-    : 'Browse 31+ kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.';
+    : 'Browse 35 Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with step timers, ₹ cost, and home-kitchen guidance.';
 
   const collectionSchema = generateCollectionPageJsonLd({
     title: pageTitle,
@@ -127,8 +127,12 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
             >
               <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl mb-3 bg-[#FCEEE3] dark:bg-neutral-800">
                 <img 
-                  src={rec.image_url} 
+                  src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
+                  srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
                   alt={`${title} — ${rec.cuisine_region || 'Indian'}`}
+                  width="400"
+                  height="250"
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {

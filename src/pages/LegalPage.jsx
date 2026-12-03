@@ -459,13 +459,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
                   <p>
-                    हम अपनी गलतियों को तुरंत स्वीकार करने में विश्वास रखते हैं। यदि किसी पाठक को किसी रेसिपी के माप या विधि में कोई विसंगति मिलती है, तो हमारी संपादकीय टीम 48 घंटे के भीतर पुनः परीक्षण कर सुधार करती है। आप किसी भी सुधार हेतु <strong>hello@zaayka.in</strong> पर लिख सकते हैं।
+                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे। प्रतिक्रिया जवाब समय: <strong>[लेखक से पुष्टि आवश्यक]</strong>।
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. We operate on a fundamental belief: when a home cook invests their hard-earned money in fresh paneer, saffron, basmati rice, or organic spices, a failed recipe is a betrayal of trust. Our <strong>Editorial & Kitchen Testing Policy</strong> exists to guarantee that every dish you cook from Zaayka turns out fragrant, balanced, and delicious on the very first attempt.
+                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models, or last test dates are not yet documented, we mark them as <strong>[needs real information from the author]</strong>.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">The 4-Stage Kitchen Verification Workflow</h3>
@@ -507,10 +507,37 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Strict Policy Against Fake Studio Food</h3>
-                  <p>
-                    We maintain an uncompromising ethical stance: Zaayka never uses synthetic styling chemicals (such as motor oil on pancakes, glue in dairy, or shoe polish on roasted meats). The food you see photographed on our platform is 100% edible, cooked in real home pans, and consumed by our testing team immediately after photography.
-                  </p>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">How We Test Our Recipes</h3>
+                  <div className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
+                    <p>
+                      We use a documented editorial review process for recipes published on Zaayka. Where specific records are not yet available, we disclose that clearly instead of making unverified claims.
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li><strong>Test runs:</strong> Target process is at least 1 documented home-kitchen test before publish and re-review after meaningful reader feedback. Actual test-run count per recipe: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output, and cookware brands used: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. Any lab/nutrition testing: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Public change-log format/location: <strong>[needs real information from the author]</strong>.</li>
+                    </ul>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Last tested on: <strong>[needs real information from the author]</strong> (until a verified per-recipe test date is added to recipe pages/data).
+                    </p>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Photo & Media Guidelines</h3>
+                  <div className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
+                    <p>
+                      We aim for honest, useful food photography. When real home-kitchen photos are used, they should represent the actual dish as prepared in a domestic kitchen.
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li><strong>Real home-kitchen photos:</strong> Prefer original photos taken during real cooking/prep in a home kitchen. No synthetic styling chemicals or inedible substitutes.</li>
+                      <li><strong>No stock images presented as original Zaayka test photos:</strong> If stock/licensed images are ever used temporarily, they must be clearly labeled and replaced with original photos. Current image source status per recipe: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>File naming:</strong> Use descriptive kebab-case names, e.g. <code>hyderabadi-dum-biryani-final-dish-home-kitchen.jpg</code> (include recipe slug, stage/angle, and source if needed).</li>
+                      <li><strong>Alt text rule:</strong> Write descriptive, factual alt text that names the dish and visible context, e.g. "Hyderabadi chicken dum biryani in a handi with raita on the side." Avoid keyword stuffing.</li>
+                    </ul>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Photography workflow/equipment and image rights confirmation: <strong>[needs real information from the author]</strong>.
+                    </p>
+                  </div>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Nutritional & Cost Estimation Methodology</h3>
                   <p>
@@ -519,7 +546,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
                   <p>
-                    We welcome peer review from our community of passionate home cooks. If a reader notes an ambiguity in spice strength or flame timing, our culinary desk re-tests the recipe within 48 hours and updates the guide with full editorial transparency. Contact our culinary team at <strong>hello@zaayka.in</strong>.
+                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made. Response time target: <strong>[needs real information from the author]</strong>.
                   </p>
                 </>
               )}
@@ -589,8 +616,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <div className="flex items-start gap-2.5">
                       <Clock className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'सहायता समय:' : 'Operating Hours:'}</strong>
-                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST (24 घंटे के भीतर उत्तर की गारंटी)' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST (Response guaranteed within 24 business hours)'}</span>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'सहायता समय / प्रतिक्रिया समय:' : 'Support Hours / Response Time:'}</strong>
+                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से पुष्टि आवश्यक]. प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक].' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST [needs real information from the author]. Response time: [needs real information from the author].'}</span>
                       </div>
                     </div>
                   </div>
@@ -1138,7 +1165,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
                     <li><a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C] block">{isHi ? 'होम पेज (मुख्य व्यंजन)' : 'Home (Featured Dishes)'}</a></li>
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 100+ प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (100+)'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 35 प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (35)'}</a></li>
                     <li><a href={isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'} className="hover:text-[#C2410C] block">{isHi ? 'स्मार्ट फ्रिज (सामग्री फाइंडर)' : 'What’s in My Fridge (Pantry Finder)'}</a></li>
                     <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">{isHi ? 'भारतीय त्योहार कैलेंडर 2026' : 'Indian Festival Calendar 2026'}</a></li>
                     <li><a href={isHi ? '/hi/family-favorites' : '/family-favorites'} className="hover:text-[#C2410C] block">{isHi ? 'पारिवारिक पसंदीदा व्यंजन' : 'Family Favorites & Preferences'}</a></li>

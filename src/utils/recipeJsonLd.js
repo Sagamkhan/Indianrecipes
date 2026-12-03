@@ -40,7 +40,7 @@ export function getZaaykaOrganization() {
       '@type': 'ImageObject',
       url: `${SITE_URL}/zaayka-logo.png`
     },
-    description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+    description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering Indian recipes developed for home kitchens with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
     inLanguage: ['en', 'hi'],
     areaServed: 'India',
     knowsAbout: [
@@ -211,7 +211,7 @@ function buildInstructions(recipe, canonicalUrl, isHi) {
     .filter((step) => step.text);
 }
 
-function buildNutrition(recipe, servings, multiplier) {
+export function buildNutritionInformation(recipe, servings = 1, multiplier = 1) {
   const nested = recipe.nutrition && typeof recipe.nutrition === 'object' ? recipe.nutrition : {};
   const calories = Number(recipe.calories ?? nested.calories);
   const protein = Number(recipe.protein_g ?? nested.protein_g);
@@ -237,16 +237,18 @@ function buildNutrition(recipe, servings, multiplier) {
 
 function buildVideo(recipe, images, title, description) {
   const rawVideo = recipe.video_url || recipe.videoUrl || recipe.video;
-  if (!rawVideo || typeof rawVideo !== 'string' || !/^https?:\/\//i.test(rawVideo)) {
-    return null;
-  }
-
+  if (!rawVideo || typeof rawVideo !== 'string' || !/^https?:\/\//i.test(rawVideo)) return null;
+  // Only emit VideoObject for real, public video URLs (no placeholders).
+  const isReal = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)[a-zA-Z0-9_-]{11}/.test(rawVideo)
+    || /vimeo\.com\/\d+/.test(rawVideo);
+  if (!isReal) return null;
   return {
     '@type': 'VideoObject',
     name: title,
     description: description || `Step-by-step video guide for ${title}`,
     thumbnailUrl: images,
     contentUrl: rawVideo,
+    embedUrl: rawVideo.includes('youtube.com/watch') ? rawVideo.replace('watch?v=', 'embed/') : undefined,
     uploadDate: recipe.date_published || recipe.datePublished || undefined
   };
 }
@@ -295,10 +297,16 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
   const cookTime = Number(recipe.cook_time_mins) || 0;
   const totalTime = prepTime + cookTime;
 
-  const ratingValue = Number(recipe.rating);
-  const reviewCount = Number(recipe.reviews_count ?? recipe.rating_count ?? recipe.reviews);
-  const hasRealRating = Number.isFinite(ratingValue) && ratingValue > 0
-    && Number.isFinite(reviewCount) && reviewCount > 0;
+  // AggregateRating/Review: ONLY when >= 5 real approved reviews are provided.
+  // Never use seeded/static recipe.rating values for schema.
+  const approvedReviews = Array.isArray(opts.approvedReviews)
+    ? opts.approvedReviews.filter((r) => r && r.status === 'approved')
+    : [];
+  const reviewCount = approvedReviews.length;
+  const ratingValue = reviewCount > 0
+    ? approvedReviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviewCount
+    : 0;
+  const hasRealRating = reviewCount >= 5 && ratingValue > 0;
 
   const keywords = Array.from(new Set([
     dataTitle,
@@ -308,7 +316,7 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
   ].map(cleanText).filter(Boolean))).join(', ');
 
   const suitableForDiet = resolveDiet(recipe);
-  const nutrition = buildNutrition(recipe, servings, multiplier);
+  const nutrition = buildNutritionInformation(recipe, servings, multiplier);
   const video = buildVideo(recipe, images, title, description);
 
   return {
@@ -341,11 +349,23 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
     ...(hasRealRating ? {
       aggregateRating: {
         '@type': 'AggregateRating',
-        ratingValue: ratingValue,
+        ratingValue: Number(ratingValue.toFixed(1)),
         reviewCount: reviewCount,
         bestRating: 5,
         worstRating: 1
-      }
+      },
+      review: approvedReviews.slice(0, 10).map((r) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: cleanText(r.name || r.author || 'Home Cook') },
+        datePublished: r.createdAt ? String(r.createdAt).split('T')[0] : undefined,
+        reviewBody: cleanText(r.comment || r.reviewBody || ''),
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: Number(r.rating) || 0,
+          bestRating: 5,
+          worstRating: 1
+        }
+      }))
     } : {}),
     ...(video ? { video } : {}),
     speakable: {

@@ -70,13 +70,17 @@ export default function SEOHead({
   schema = null,
   breadcrumbs = null,
   publishedTime = null,
-  modifiedTime = null
+  modifiedTime = null,
+  preloadImage = null,
+  preloadImageSrcSet = null,
+  preloadImageSizes = null
 }) {
   const { currentLang } = useLanguage() || {};
 
   useEffect(() => {
     try {
       // 1. Dynamic Title (Strictly < 60 characters for zero mobile snippet truncation)
+      document.documentElement.lang = currentLang === 'hi' ? 'hi' : 'en';
       let safeTitle = (title && typeof title === 'string') ? title.trim() : HOMEPAGE_METADATA.en.title;
       if (!safeTitle.includes('Zaayka')) {
         const appended = `${safeTitle} | Zaayka`;
@@ -151,9 +155,29 @@ export default function SEOHead({
             } catch (_) {}
           };
           setHeadLink('link[rel="canonical"]', { rel: 'canonical' }, resolvedCanonical);
-          setHeadLink('link[rel="alternate"][hreflang="en"]', { rel: 'alternate', hreflang: 'en' }, enUrl);
-          setHeadLink('link[rel="alternate"][hreflang="hi"]', { rel: 'alternate', hreflang: 'hi' }, hiUrl);
+          setHeadLink('link[rel="alternate"][hreflang="en-IN"]', { rel: 'alternate', hreflang: 'en-IN' }, enUrl);
+          setHeadLink('link[rel="alternate"][hreflang="hi-IN"]', { rel: 'alternate', hreflang: 'hi-IN' }, hiUrl);
           setHeadLink('link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default' }, xDefaultUrl);
+        }
+
+        // Dynamic Hero LCP Image Preload (skip if SSR preload already matches)
+        const existingPreload = document.querySelector('link[data-zaayka-preload="hero"]');
+        if (preloadImage && !isNoIndex) {
+          const prevHref = existingPreload?.getAttribute('href') || '';
+          if (!existingPreload || prevHref !== preloadImage) {
+            if (existingPreload) existingPreload.remove();
+            const preloadEl = document.createElement('link');
+            preloadEl.setAttribute('rel', 'preload');
+            preloadEl.setAttribute('as', 'image');
+            preloadEl.setAttribute('href', preloadImage);
+            if (preloadImageSrcSet) preloadEl.setAttribute('imagesrcset', preloadImageSrcSet);
+            if (preloadImageSizes) preloadEl.setAttribute('imagesizes', preloadImageSizes);
+            preloadEl.setAttribute('fetchpriority', 'high');
+            preloadEl.setAttribute('data-zaayka-preload', 'hero');
+            document.head.appendChild(preloadEl);
+          }
+        } else if (existingPreload) {
+          existingPreload.remove();
         }
       }
 

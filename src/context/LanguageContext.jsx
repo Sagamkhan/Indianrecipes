@@ -39,7 +39,7 @@ export async function translateRecipe(recipe, targetLang) {
 }
 
 import { getRouteLanguage, addLangPrefix, stripLangPrefix } from '../utils/routes';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 
 export function LanguageProvider({ children }) {
   const [currentLang, setCurrentLang] = useState(() => {

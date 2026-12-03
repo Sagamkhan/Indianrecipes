@@ -3,9 +3,7 @@ import {
   X, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, 
   CheckCircle2, Circle, Flame, Sparkles, Eye, Volume2, VolumeX, Lightbulb, Clock, Bell, BellOff, ArrowLeft
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useLanguage } from '../context/LanguageContext';
-import { recordCookedMeal } from '../lib/supabase';
 import CookingCelebrationModal from './CookingCelebrationModal';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { 
@@ -15,7 +13,10 @@ import {
   stopTimerCompleteAlarm, 
   playStepCompleteChime, 
   playCheckPopSound 
-} from '../utils/audioKitchen';
+} from '../utils/audioKitchenLazy';
+
+const confetti = (opts) => import('canvas-confetti').then((m) => m.default?.(opts)).catch(() => {});
+const recordCookedMeal = (payload) => import('../lib/supabase').then((m) => m.recordCookedMeal?.(payload)).catch(() => {});
 
 export default function CookingModeModal({ recipe, onClose }) {
   const { t } = useLanguage();

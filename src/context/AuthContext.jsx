@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { supabase, isConfigured, sendEmailOtp, verifyEmailOtp } from '../lib/supabase';
+import { isConfigured } from '../lib/supabaseConfig';
 
 const AuthContext = createContext();
 
@@ -106,6 +106,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     if (isConfigured) {
       try {
+        const { supabase } = await import('../lib/supabase');
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         const profile = {
@@ -138,10 +139,12 @@ export function AuthProvider({ children }) {
   };
 
   const sendOtp = async (email) => {
+    const { sendEmailOtp } = await import('../lib/supabase');
     return await sendEmailOtp(email);
   };
 
   const loginWithOtp = async (email, token) => {
+    const { verifyEmailOtp } = await import('../lib/supabase');
     const res = await verifyEmailOtp(email, token);
     if (res.success) {
       const profile = res.user ? {
@@ -168,7 +171,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     if (isConfigured) {
-      supabase.auth.signOut();
+      import('../lib/supabase').then(({ supabase }) => supabase.auth.signOut()).catch(() => {});
     }
     setUser(null);
   };

@@ -174,9 +174,13 @@ export default function PWAInstallPrompt() {
                 <img 
                   src="/icons/icon-192.png" 
                   alt="Zaayka App Icon" 
+                  width="52"
+                  height="52"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   onError={(e) => {
-                    e.currentTarget.src = '/zaayka-logo.png';
+                    e.currentTarget.src = '/zaayka-logo.webp';
                   }}
                 />
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C2410C] rounded-full border-2 border-white dark:border-[#1E1E1E] flex items-center justify-center">

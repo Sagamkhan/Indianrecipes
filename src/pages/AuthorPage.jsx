@@ -133,7 +133,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
               {isHi
                 ? 'शहरोज़ खान भारतीय डिजिटल पाक कला मंच ज़ायका (zaayka.in) के संस्थापक और प्रधान संपादक हैं। ऐतिहासिक शहर ककराला (बदायूं, उत्तर प्रदेश) में जन्मे शहरोज़ ने पारंपरिक उत्तर भारतीय, अवधी, हैदराबादी और दक्षिण भारतीय पारिवारिक व्यंजनों को वैज्ञानिक व घरेलू रसोई मानकों के अनुसार मानकीकृत किया है। इनका मुख्य उद्देश्य भारतीय कुकिंग को हर शुरुआती गृहणी और शौकिया कुक के लिए शत-प्रतिशत आसान, तनावमुक्त और स्वादिष्ट बनाना है।'
-                : 'Shahroz Khan is the founder and culinary editor behind Zaayka (zaayka.in). Raised in the culinary heartland of Kakrala, District Budaun (Uttar Pradesh), Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutrition estimates.'}
+                : 'Shahroz Khan is the founder and culinary editor of Zaayka (zaayka.in), an Indian cooking platform focused on making home recipes clear, practical, and approachable. Based in Kakrala, District Budaun, Uttar Pradesh, India, he leads Zaayka’s editorial direction for recipe presentation, including step-by-step instructions, sensory cooking cues, and ingredient guidance designed for domestic kitchens. His work emphasizes transparent recipe communication: measurements, timing, heat cues, and substitutions are written to help home cooks understand not just what to do, but why it matters. Zaayka also publishes estimated nutrition values and grocery-cost breakdowns as general guidance, with methodology and limitations disclosed on-site. Shahroz oversees recipe updates and reader feedback through Zaayka’s editorial process. Professional culinary training or certifications: [needs real information from the author]. Years of hands-on cooking experience: [needs real information from the author].'}
             </p>
           </div>
         </div>
@@ -141,8 +141,8 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         {/* Quick Highlights Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Tested Recipes</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">26 Core Classics</span>
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Published Recipes</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">35 Recipes</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
             <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Nutrition Source</span>
@@ -300,10 +300,10 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         </h2>
         <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
           {isHi
-            ? 'क्या आप किसी रेसिपी में सामग्री के विकल्प, मसालों के संतुलन या आंच नियंत्रण पर सलाह चाहते हैं? आप संस्थापक शहरोज़ खान को सीधे hello@zaayka.in पर लिख सकते हैं। हमारी पाक डेस्क प्रत्येक ईमेल का व्यक्तिगत रूप से उत्तर देती है।'
-            : 'Have questions about recipe scaling, flame control on your particular stove, or spice substitutions? Write directly to Shahroz Khan at hello@zaayka.in. Every reader query receives personal attention from our culinary testing desk.'}
+            ? 'रेसिपी सुझाव, सुधार, साझेदारी या संपादकीय पूछताछ के लिए hello@zaayka.in पर लिखें। कृपया रेसिपी URL और अपना सवाल स्पष्ट लिखें। प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक]।'
+            : 'For recipe feedback, corrections, partnerships, or editorial inquiries, email hello@zaayka.in. Please include the recipe URL and a clear description of your question. Response time: [needs real information from the author].'}
         </p>
-        <div className="pt-2">
+        <div className="pt-2 flex flex-wrap items-center gap-3">
           <a
             href="mailto:hello@zaayka.in"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold transition shadow-warm cursor-pointer"
@@ -311,6 +311,9 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <Mail className="w-4 h-4" />
             <span>hello@zaayka.in</span>
           </a>
+          <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+            {isHi ? 'प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक]' : 'Response time: [needs real information from the author]'}
+          </span>
         </div>
       </section>
     </div>

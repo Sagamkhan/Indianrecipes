@@ -102,7 +102,7 @@ export default function Header({
               className="notranslate flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0 select-none group hover:scale-105 transition-transform duration-200"
               title="Zaayka — Authentic Indian Recipes"
             >
-              <ZaaykaEmblem className="h-8 w-8 sm:h-10 sm:w-10 object-contain drop-shadow-sm shrink-0" />
+              <ZaaykaEmblem priority={true} className="h-8 w-8 sm:h-10 sm:w-10 object-contain drop-shadow-sm shrink-0" />
               <span className="text-xl sm:text-2xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight font-sans">
                 Zaayka
               </span>

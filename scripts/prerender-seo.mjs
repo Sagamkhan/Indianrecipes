@@ -249,12 +249,12 @@ function applyHtmlMetadata(html, {
   }
 
   if (alternateEnUrl) {
-    res = res.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${alternateEnUrl}" />`);
+    res = res.replace(/<link[^>]*rel="alternate"[^>]*hreflang="en-IN"[^>]*>/i, `<link rel="alternate" hreflang="en-IN" href="${alternateEnUrl}" />`);
     res = res.replace(/<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${alternateEnUrl}" />`);
   }
 
   if (alternateHiUrl) {
-    res = res.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i, `<link rel="alternate" hreflang="hi" href="${alternateHiUrl}" />`);
+    res = res.replace(/<link[^>]*rel="alternate"[^>]*hreflang="hi-IN"[^>]*>/i, `<link rel="alternate" hreflang="hi-IN" href="${alternateHiUrl}" />`);
   }
 
   if (imageUrl) {
@@ -638,12 +638,12 @@ injectedHomepageHtml = injectedHomepageHtml.replace(
   `<link rel="canonical" href="${BASE_URL}/" />`
 );
 injectedHomepageHtml = injectedHomepageHtml.replace(
-  /<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*>/i,
-  `<link rel="alternate" hreflang="en" href="${BASE_URL}/" />`
+  /<link[^>]*rel="alternate"[^>]*hreflang="en-IN"[^>]*>/i,
+  `<link rel="alternate" hreflang="en-IN" href="${BASE_URL}/" />`
 );
 injectedHomepageHtml = injectedHomepageHtml.replace(
-  /<link[^>]*rel="alternate"[^>]*hreflang="hi"[^>]*>/i,
-  `<link rel="alternate" hreflang="hi" href="${BASE_URL}/hi" />`
+  /<link[^>]*rel="alternate"[^>]*hreflang="hi-IN"[^>]*>/i,
+  `<link rel="alternate" hreflang="hi-IN" href="${BASE_URL}/hi" />`
 );
 injectedHomepageHtml = injectedHomepageHtml.replace(
   /<link[^>]*rel="alternate"[^>]*hreflang="x-default"[^>]*>/i,

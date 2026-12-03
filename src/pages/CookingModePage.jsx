@@ -6,11 +6,9 @@ import {
   Play, Pause, RotateCcw, FileText, Check, Sparkles, 
   Share2, ArrowLeft, Flame, X, Bell, BellOff, Camera
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useLanguage, useTranslatedRecipe } from '../context/LanguageContext';
 import { useRecipes } from '../context/RecipeContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
-import { recordCookedMeal } from '../lib/supabase';
 import PrintPreviewModal from '../components/PrintPreviewModal';
 import CookingCelebrationModal from '../components/CookingCelebrationModal';
 import PhotoReviewSection from '../components/PhotoReviewSection';
@@ -23,7 +21,10 @@ import {
   stopTimerCompleteAlarm, 
   playStepCompleteChime, 
   playCheckPopSound 
-} from '../utils/audioKitchen';
+} from '../utils/audioKitchenLazy';
+
+const confetti = (opts) => import('canvas-confetti').then((m) => m.default?.(opts)).catch(() => {});
+const recordCookedMeal = (payload) => import('../lib/supabase').then((m) => m.recordCookedMeal?.(payload)).catch(() => {});
 
 // All 6 Comprehensive Steps for Biryani (Cooking Mode • Biryani)
 const BIRYANI_STEPS = [

@@ -1,0 +1,206 @@
+/**
+ * Lightweight Bilingual Title & Description Dictionary for Zaayka (zaayka.in)
+ * Kept strictly separate from heavy step-by-step articles/FAQs in recipeI18n.js
+ * so Homepage and Category hubs stay tiny and load fast on Slow 4G mobile.
+ */
+
+export function hasDevanagari(str) {
+  return /[\u0900-\u097F]/.test(str || '');
+}
+
+export function hasLatin(str) {
+  return /[a-zA-Z]/.test(str || '');
+}
+
+export const SLUG_TO_EN_TITLE = {
+  'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
+  'butter-chicken': 'Restaurant Style Butter Chicken',
+  'paneer-butter-masala': 'Shahi Paneer Butter Masala',
+  'mutton-dum-biryani': 'Kolkata Shahi Mutton Dum Biryani',
+  'sheer-khurma': 'Shahi Kesari Sheer Khurma',
+  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 50 Min)',
+  'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
+  'kaju-katli': 'Halwai Style Kaju Katli',
+  'besan-ladoo': 'Besan Ladoo Recipe Danedar (Diwali, 4 Week Shelf Life)',
+  'mawa-gujiya': 'Royal Crispy Mawa Gujiya',
+  'kesari-thandai': 'Kesari Badaam Thandai',
+  'dahi-bhalla-chaat': 'Delhi Dahi Bhalla Chaat',
+  'holi-gujiya': 'Holi Khoya & Dry-Fruit Gujiya',
+  'sabudana-khichdi': 'Non-Sticky Sabudana Khichdi',
+  'kuttu-puri-aloo': 'Kuttu Puri & Vrat Wale Aloo',
+  'samak-rice-kheer': 'Samak Rice Kesari Kheer',
+  'mathri-meethi-feni': 'Amritsari Mathri & Meethi Feni',
+  'punjabi-dum-aloo': 'Punjabi Shahi Dum Aloo',
+  'kesari-phirni': 'Varanasi Kesari Phirni',
+  'aloo-pyaaz-pakora': 'Crispy Aloo Pyaaz Pakora',
+  'paneer-kathi-roll': 'Cheesy Paneer Kathi Roll',
+  'mini-veg-uttapam': 'Mini Rainbow Veg Uttapam',
+  'curd-rice': 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
+  'chole-bhature': 'Amritsari Pindi Chole Bhature',
+  'aloo-gobhi-matar': 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)',
+  'matar-paneer': 'Shahi Matar Paneer Recipe (Restaurant Style)',
+  'palak-paneer': 'Lehsuni Palak Paneer',
+  'bhindi-do-pyaza': 'Bhindi Do Pyaza Recipe (Non-Slimy, Under ₹20/Serving)',
+  'baingan-bharta': 'Dhaba Style Baingan Bharta (Smoky Direct Flame)',
+  'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
+  '10-minute-paneer-stuffed-besan-cheela': '10-Minute Paneer-Stuffed Besan Cheela',
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': 'Bhandare Wali Aloo Tamatar Sabzi',
+  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
+  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
+  'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (Under ₹35)',
+  'bina-oven-tandoori-paneer-tikka-on-tawa': 'Bina Oven Tandoori Paneer Tikka on Tawa',
+  'halwai-style-crispy-khasta-moong-dal-kachori': 'Halwai Style Khasta Moong Dal Kachori',
+  'mumbai-street-style-tawa-pulao-leftover-rice': 'Mumbai Street Style Tawa Pulao',
+  'delhi-style-crispy-aloo-tikki-chaat': 'Delhi Street Style Crispy Aloo Tikki Chaat',
+  'bina-maida-atta-veg-momos-in-kadhai': 'Whole Wheat Atta Veg Momos in Kadhai',
+  'sabudana-khichdi-navratri-vrat': 'Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)',
+  'restaurant-style-dal-makhani-cooker': 'Creamy Dal Makhani Recipe in Cooker (Restaurant Style)',
+  'dhaba-style-rajma-chawal-cooker': 'Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker',
+  'restaurant-style-jeera-rice-fluffy': 'Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)',
+  'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)',
+  'royal-shahi-pulao': 'Royal Shahi Pulao Recipe (Nawabi Saffron Rice)',
+  'tikka-dum-biryani': 'Paneer Tikka Dum Biryani Recipe (Smoky & Layered)',
+  'imli-ki-chutney': 'Imli Ki Chutney Recipe (Sweet & Tangy Saunth)',
+  'malai-kofta-curry': 'Malai Kofta Curry Recipe (Restaurant Style)'
+};
+
+export const SLUG_TO_HI_TITLE = {
+  'hyderabadi-dum-biryani': 'शाही हैदराबादी दम बिरयानी',
+  'butter-chicken': 'बटर चिकन मुर्ग मखनी',
+  'paneer-butter-masala': 'शाही पनीर बटर मसाला',
+  'mutton-dum-biryani': 'कोलकाता शाही मटन दम बिरयानी',
+  'sheer-khurma': 'शाही केसरी शीर खुरमा',
+  'veg-pulao': 'वेजीटेबल पुलाव रेसिपी (देसी घी बासमती)',
+  'crispy-samosa': 'हलवाई स्टाइल क्रिस्पी समोसा बनाने की विधि',
+  'kaju-katli': 'हलवाई स्टाइल काजू कतली',
+  'besan-ladoo': 'दानेदार बेसन के लड्डू बनाने की विधि',
+  'mawa-gujiya': 'शाही मावा गुजिया',
+  'kesari-thandai': 'केसरी बादाम ठंडाई',
+  'dahi-bhalla-chaat': 'दिल्ली स्पेशल दही भल्ला चाट',
+  'holi-gujiya': 'होली स्पेशल खोया गुजिया',
+  'sabudana-khichdi': 'खिली-खिली साबूदाना खिचड़ी',
+  'kuttu-puri-aloo': 'कुट्टू की पूरी और व्रत वाले आलू',
+  'samak-rice-kheer': 'समा के चावल की केसरी खीर',
+  'mathri-meethi-feni': 'अमृतसरी मठरी और मीठी फेनी',
+  'punjabi-dum-aloo': 'पंजाबी शाही दम आलू',
+  'kesari-phirni': 'बनारसी केसरी फिरनी',
+  'aloo-pyaaz-pakora': 'कुरकुरे आलू प्याज पकौड़े',
+  'paneer-kathi-roll': 'चीज़ी पनीर काठी रोल',
+  'mini-veg-uttapam': 'मिनी वेज उत्तपम',
+  'curd-rice': 'दही चावल (थायिर सादम) रेसिपी',
+  'chole-bhature': 'अमृतसरी पिंडी छोले भटूरे रेसिपी',
+  'aloo-gobhi-matar': 'ढाबा स्टाइल आलू गोभी मटर की सूखी सब्जी',
+  'matar-paneer': 'शाही मटर पनीर ग्रेवी रेसिपी',
+  'palak-paneer': 'लहसुनी पालक पनीर रेसिपी',
+  'bhindi-do-pyaza': 'ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा',
+  'baingan-bharta': 'ढाबा स्टाइल स्मोकी बैंगन का भर्ता',
+  'mix-veg-sabzi': 'रेस्टोरेंट स्टाइल मिक्स वेज सब्जी रेसिपी',
+  '10-minute-paneer-stuffed-besan-cheela': '10-मिनट पनीर स्टफ्ड बेसन चीला',
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': 'भंडारे वाली आलू टमाटर की सब्जी (कुकर विधि)',
+  'instant-suji-rava-uttapam-without-curd': 'बिना दही झटपट सूजी रवा उत्तपम रेसिपी',
+  'dhaba-style-yellow-dal-tadka-15-mins': '15-मिनट ढाबा स्टाइल पीली दाल तड़का रेसिपी',
+  'street-style-masala-maggi-roasted-peanuts': 'स्ट्रीट स्टाइल मसाला मैगी (मूंगफली और सब्जियाँ)',
+  'bina-oven-tandoori-paneer-tikka-on-tawa': 'तवे पर बिना ओवन तंदूरी पनीर टिक्का',
+  'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि',
+  'mumbai-street-style-tawa-pulao-leftover-rice': 'बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव',
+  'delhi-style-crispy-aloo-tikki-chaat': 'दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट',
+  'bina-maida-atta-veg-momos-in-kadhai': 'कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़',
+  'sabudana-khichdi-navratri-vrat': 'खिली-खिली साबूदाना खिचड़ी (नवरात्रि व्रत स्पेशल)',
+  'restaurant-style-dal-makhani-cooker': 'क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल)',
+  'dhaba-style-rajma-chawal-cooker': 'ढाबा स्टाइल पंजाबी राजमा चावल कुकर में',
+  'restaurant-style-jeera-rice-fluffy': 'रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल)',
+  'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता)',
+  'royal-shahi-pulao': 'शाही रॉयल पुलाव (नवाबी केसरिया चावल)',
+  'tikka-dum-biryani': 'पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)',
+  'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ चटनी)',
+  'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)'
+};
+
+export const RECIPE_HI_DESCRIPTIONS = {
+  'hyderabadi-dum-biryani': 'शाही मुगलाई परंपरा का लाजवाब व्यंजन। लंबे दानेदार बासमती चावल, केसर युक्त गुनगुने दूध, कुरकुरी सुनहरी बरिस्ता प्याज और खास खड़े मसालों के साथ धीमी कोयला आंच पर पकी सुगंधित दम बिरयानी।',
+  'butter-chicken': 'दिल्ली और पंजाब का विश्व प्रसिद्ध व्यंजन। तंदूरी फ्लेवर वाले रसीले चिकन के टुकड़ों को मखमली टमाटर-काजू की ग्रेवी, ताज़ा मक्खन, मलाई और भुनी कसूरी मेथी के साथ धीमी आंच पर पकाया जाता है।',
+  'paneer-butter-masala': 'उत्तर भारतीय शाकाहारी दावतों का सबसे लोकप्रिय व्यंजन। ताज़ा नरम पनीर के टुकड़ों को मक्खन और काजू की मखमली ग्रेवी में हल्की मिठास और सुगंधित कसूरी मेथी के साथ तैयार किया जाता है।',
+  'mutton-dum-biryani': 'धीमी आंच पर पका मखमली मटन, खुशबूदार केसरिया बासमती चावल, सुनहरे भुने आलू और मीठे इत्र की शाही सुगंध से भरपूर कोलकाता बिरयानी।',
+  'sheer-khurma': 'ईद का पारंपरिक शाही मीठा पकवान। गाढ़े मलाईदार दूध में देसी घी में भुनी बारीक सेंवई, भीगे छुआरे और मेवों के साथ धीमी आंच पर पकाया गया।',
+  'veg-pulao': 'शुद्ध देसी घी, खिले-खिले बासमती चावल, साबुत खड़े मसाले और ताज़ी रंग-बिरंगी सब्जियों से 50 मिनट में तैयार सुगंधित वेज पुलाव। रायता और पनीर करी के साथ बेहतरीन जोड़ी।',
+  'crispy-samosa': 'असली हलवाई स्टाइल कुरकुरा समोसा बिना किसी बुलबुले (no blisters) के। शुद्ध घी के मोयन वाली खस्ता पपड़ी में हींग-अदरक, भुने धनिया और चटपटे आलू-मटर की भरवां स्टफिंग।',
+  'kaju-katli': 'शाही भारतीय त्योहारों की सबसे प्रिय मिठाई। उच्च गुणवत्ता वाले काजू के बारीक पाउडर को एक-तार की चाशनी में पकाकर, चांदी के वर्क से सजाकर तैयार की गई मुंह में घुल जाने वाली कतली।',
+  'besan-ladoo': 'देसी घी में धीमी आंच पर सिका दानेदार मोटे बेसन का लड्डू, खुशबूदार इलायची और तगार के कुरकुरेपन के साथ। बिना फ्रिज 4 हफ्ते तक ताज़ा रहने वाली दिवाली स्पेशल मिठाई।',
+  'mawa-gujiya': 'होली और दीवाली का पारंपरिक शाही पकवान। शुद्ध देसी घी के मोयन वाली खस्ता सुनहरी परत में भुने हुए मावे (खोया), सूखे मेवों और नारियल की मीठी स्टफिंग।',
+  'kesari-thandai': 'होली का ताज़गी भरा पारंपरिक पेय। भीगे बादाम, सौंफ, मगज के बीज, काली मिर्च और केसर के साथ ठंडे दूध में घोंटी गई बनारसी ठंडाई।',
+  'dahi-bhalla-chaat': 'मुंह में घुल जाने वाले रुई जैसे उड़द दाल के भल्ले, मीठे फेंटे हुए ठंडे दही, खट्टी-मीठी सोंठ और भुने जीरे के साथ तैयार दिल्ली की प्रसिद्ध चाट।',
+  'holi-gujiya': 'होली की पारंपरिक चंद्रमुखी गुजिया। शुद्ध देसी घी में तली खस्ता परत में भुने हुए मावे और मेवों की खुशबूदार मीठी भरावन।',
+  'sabudana-khichdi': 'व्रत और उपवास के लिए खिली-खिली साबूदाना खिचड़ी। दरदरी भुनी मूंगफली, उबले आलू, हरी मिर्च और सेंधा नमक के हल्के तड़के में तैयार।',
+  'kuttu-puri-aloo': 'व्रत स्पेशल करारी कुट्टू की पूरी और जीरे-टमाटर के रसेदार उबले आलू, सेंधा नमक और हरी धनिया से भरपूर।',
+  'samak-rice-kheer': 'व्रत और पूजा के लिए मलाईदार समा के चावल की खीर। गाढ़े दूध, केसर, इलायची और पिस्ते-बादाम से सजी।',
+  'mathri-meethi-feni': 'करवा चौथ सरगी का पारंपरिक स्वाद। अजवाइन वाली खस्ता नमकीन मठरी और केसरिया गर्म दूध में डूबी मीठी फेनी।',
+  'punjabi-dum-aloo': 'छोटे आलुओं को कांटे से गोदकर देसी मसालों और गाढ़े दही-काजू की ग्रेवी में धीमी दम आंच पर पकाया गया पंजाबी शाही दम आलू।',
+  'kesari-phirni': 'मिट्टी के सकोरों में जमी ठंडी मखमली फिरनी। दरदरे पिसे बासमती चावल, केसर और गुलाब जल की भीनी खुशबू के साथ।',
+  'aloo-pyaaz-pakora': 'बारिश और शाम की चाय के लिए लच्छेदार कुरकुरे आलू-प्याज के पकौड़े। अजवाइन और बेसन के कुरकुरे घोल में तले हुए।',
+  'paneer-kathi-roll': 'गरमा-गरम पराठे में लिपटे चटपटे तवा पनीर के टुकड़े, शिमला मिर्च और पुदीने की तीखी चटनी। बच्चों के टिफिन का पसंदीदा रोल।',
+  'mini-veg-uttapam': 'हल्के, फूले हुए छोटे चावल-दाल के उत्तपम, ऊपर से मीठी मकई, गाजर और पनीर की रंग-बिरंगी टॉपिंग के साथ।',
+  'curd-rice': 'दक्षिण भारत का प्रसिद्ध दही चावल (थायिर सादम)। नरम मैश किए चावल, ताज़ा दही-दूध और देसी घी में राई, उड़द दाल, कढ़ी पत्ते व काजू के तड़के के साथ।',
+  'chole-bhature': 'पंजाब का सबसे पसंदीदा स्ट्रीट फूड। गहरे रंग के चटपटे पिंडी छोले, चाय पत्ती की पोटली, अनारदाना और हींग-अदरक के लच्छों के तड़के के साथ तैयार किए गए।',
+  'aloo-gobhi-matar': 'हाईवे ढाबा स्टाइल सूखी आलू गोभी मटर की सब्जी। सरसों के तेल में भुने सुनहरे गोभी के फूल, कुरकुरे आलू, मीठी हरी मटर और ताज़ा अदरक के लच्छों के साथ 35 मिनट में तैयार।',
+  'matar-paneer': 'रेस्टोरेंट स्टाइल शाही मटर पनीर। प्याज-टमाटर, काजू और भुनी कसूरी मेथी की गाढ़ी मखमली ग्रेवी में मीठी हरी मटर और मुलायम पनीर के टुकड़े।',
+  'palak-paneer': 'पौष्टिकता और स्वाद से भरपूर ढाबा स्पेशल डिश। ताज़ा हरी पालक की मखमली प्यूरी में नरम पनीर के टुकड़े और ऊपर से देसी घी में भुने हुए लहसुन का शानदार तड़का।',
+  'bhindi-do-pyaza': 'बिना किसी चिपचिपापन के ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा। दो बार भुने प्याज, अमचूर की खटास, अजवाइन और नींबू के रस के साथ 35 मिनट में तैयार।',
+  'baingan-bharta': 'सीधी आंच पर भुने बैंगन से बना स्मोकी ढाबा स्टाइल बैंगन का भर्ता। भुने लहसुन, हरी मिर्च, प्याज-टमाटर की धीमी भुनाई और सरसों के तेल की सोंधी महक।',
+  'mix-veg-sabzi': 'शादियों और रेस्टोरेंट जैसा शाही मिक्स वेज। गाजर, बीन्स, गोभी, मटर, शिमला मिर्च और सुनहरे पनीर को मखमली मखनी ग्रेवी में मिलाकर तैयार।',
+  '10-minute-paneer-stuffed-besan-cheela': 'अजवाइन और हींग के स्वाद से भरपूर कुरकुरा बेसन चीला, जिसके अंदर भरा है ताज़ा चटपटा पनीर और हरा धनिया। 10 मिनट में तैयार हाई-प्रोटीन और ग्लूटेन-फ्री नाश्ता।',
+  'bhandare-wali-aloo-tamatar-sabzi-cooker': 'बिना प्याज और बिना लहसुन के मंदिर और भंडारे वाली असली रसेदार आलू टमाटर की सब्जी। हाथ से फोड़े गए आलू, साबुत भुने धनिए, हींग और अमचूर के चटपटे तड़के में तैयार।',
+  'instant-suji-rava-uttapam-without-curd': 'बिना दही और बिना घंटों फर्मेंटेशन के सिर्फ 15 मिनट में झटपट सूजी (रवा) उत्तपम। प्याज, टमाटर, शिमला मिर्च और कढ़ी पत्ते की टॉपिंग के साथ जालीदार सॉफ्ट नाश्ता।',
+  'dhaba-style-yellow-dal-tadka-15-mins': '15 मिनट में कुकर और डबल तड़के वाली ढाबा स्टाइल पीली दाल तड़का (तूर व मूंग दाल)। देसी घी में लहसुन, साबुत लाल मिर्च और कश्मीरी मिर्च का स्मोकी छौंक।',
+  'street-style-masala-maggi-roasted-peanuts': 'पहाड़ों और स्ट्रीट स्टाइल चटपटी मसाला मैगी मात्र ₹35 में। मक्खन में भुनी सब्जियां, पाव भाजी या मैजिक मसाला और ऊपर से कुरकुरी भुनी मूंगफली का अनोखा स्वाद।',
+  'bina-oven-tandoori-paneer-tikka-on-tawa': 'घर के तवे पर बनाएं असली धुआंधार ढाबा स्टाइल तंदूरी पनीर टिक्का। गाढ़े टंगे दही, भुने बेसन, सरसों के तेल और कसूरी मेथी के मसाले में लिपटे रसीले पनीर के टुकड़े और जलते कोयले के असली धुंगार तड़के के साथ।',
+  'halwai-style-crispy-khasta-moong-dal-kachori': 'हलवाईयों का सीक्रेट खस्ता कचौरी फॉर्मूला। शुद्ध देसी घी के मोयन वाली कुरकुरी परत में दरदरी पिसी मूंग दाल, भुनी सौंफ, हींग और खड़े मसालों की चटपटी सूखी भरावन। धीमी आंच पर तली हुई बिना फटने वाली कचौरी।',
+  'mumbai-street-style-tawa-pulao-leftover-rice': 'मुंबई जुहू बीच का मशहूर चटपटा तवा पुलाव। बचे हुए ठंडे बासमती चावल को अमूल बटर, शिमला मिर्च, उबले आलू, हरी मटर और पाव भाजी मसाले के साथ तेज़ आंच पर 15 मिनट में तैयार किया गया स्वादिष्ट भोजन।',
+  'delhi-style-crispy-aloo-tikki-chaat': 'चांदनी चौक जैसी करारी और कुरकुरी आलू टिक्की। ठंडे उबले आलुओं में भीगे पोहे की बाइंडिंग, अंदर भुनी हरी मटर की स्टफिंग, ऊपर से ठंडा मीठा दही, सोंठ और तीखी हरी चटनी का लाजवाब स्वाद।',
+  'bina-maida-atta-veg-momos-in-kadhai': 'बिना स्टीमर और बिना मैदा के घर की कढ़ाई में साधारण छलनी पर भाप में पकाए गए पौष्टिक गेहूं के आटे के वेज मोमोज़। अंदर क्रंची सब्जियों की चटपटी स्टफिंग और तीखी लाल मोमोज़ चटनी के साथ।',
+  'sabudana-khichdi-navratri-vrat': 'नवरात्रि व्रत स्पेशल खिली-खिली साबूदाना खिचड़ी। 1:1 के सही पानी में भीगा साबूदाना, दरदरी भुनी मूंगफली का सुरक्षात्मक लेप, जीरा, कढ़ी पत्ता और देसी घी में सिंकते आलू। बिना चिपके मोतियों जैसी खिली रेसिपी।',
+  'restaurant-style-dal-makhani-cooker': 'ढाबा और रेस्टोरेंट जैसी मखमली दाल मखनी अब प्रेशर कुकर में 55 मिनट में। हथेलियों से रगड़कर धोई गई काली उड़द और राजमा, टमाटर की प्यूरी, ढेर सारा मक्खन, कसूरी मेथी और मलाई का जादुई संगम।',
+  'dhaba-style-rajma-chawal-cooker': 'असली पंजाबी ढाबा स्टाइल रसेदार राजमा चावल कुकर में। कद्दूकस किए प्याज की धीमी भुनाई, साबुत खड़े मसाले और पके राजमा को मैश करके बनाई गई गाढ़ी मखमली तरी बिना किसी कॉर्नफ्लोर के।',
+  'restaurant-style-jeera-rice-fluffy': 'शादियों और रेस्टोरेंट जैसा एक-एक दाना खिला हुआ जीरा राइस। पुराने बासमती चावल, देसी घी में चटकते जीरे व खड़े मसालों की खुशबू, और नींबू की कुछ बूंदों से चमकते हुए लंबे-लंबे मोती जैसे चावल।',
+  'indori-kanda-poha-10-min-breakfast': 'इंदौर और मुंबई की गलियों का मशहूर सॉफ्ट कांदा पोहा। जाड़े पोहे को छलनी में धोकर पहले से सीज़न करने की ट्रिक, तली मूंगफली, मुलायम प्याज, उबले आलू और 2 मिनट की हल्की भाप से बनता है रुई जैसा कोमल नाश्ता।',
+  'royal-shahi-pulao': 'नवाबी दावतों जैसा शाही रॉयल पुलाव। पुराने बासमती चावल की परतों में केसरिया दूध, देसी घी में तली बरिस्ता, कुरकुरे काजू-किशमिश, मुलायम पनीर और रंग-बिरंगी सब्जियों की शाही खुशबू।',
+  'tikka-dum-biryani': 'रेस्टोरेंट स्टाइल पनीर टिक्का दम बिरयानी घर पर। तवे पर सेके स्मोकी मसाला पनीर, 70% उबले केसरिया बासमती चावल, तली प्याज और पुदीने की परतें, फिर धीमी दम आंच पर सीलबंद पकाई गई।',
+  'imli-ki-chutney': 'समोसा, कचौरी, आलू टिक्की और दही भल्ले का स्वाद दोगुना करने वाली चमकदार खट्टी-मीठी इमली की चटनी। इमली, गुड़, भुना जीरा, सौंफ और सोंठ से बनी बाज़ार जैसी सोंठ चटनी।',
+  'malai-kofta-curry': 'शादियों और रेस्टोरेंट जैसी मलाई कोफ्ता करी। काजू-किशमिश भरी मुलायम पनीर-आलू की कोफ्तियां, मखमली टमाटर-काजू की मखनी ग्रेवी, ताज़ी मलाई और कसूरी मेथी की भीनी खुशबू।'
+};
+
+export function getCleanRecipeTitle(recipe, lang = 'en') {
+  if (!recipe) return '';
+  const isHi = lang === 'hi';
+  const slug = recipe.slug || recipe.id || '';
+  if (isHi) {
+    if (SLUG_TO_HI_TITLE[slug]) return SLUG_TO_HI_TITLE[slug];
+    if (recipe.title_hi) return recipe.title_hi;
+    if (hasDevanagari(recipe.title)) return recipe.title;
+    const lower = (recipe.title || '').toLowerCase();
+    for (const [k, v] of Object.entries(SLUG_TO_HI_TITLE)) {
+      if (lower.includes(k.replace(/-/g, ' '))) return v;
+    }
+    return recipe.title_hi || recipe.title || 'स्वादिष्ट भारतीय व्यंजन';
+  } else {
+    if (SLUG_TO_EN_TITLE[slug]) return SLUG_TO_EN_TITLE[slug];
+    if (recipe.title_en) return recipe.title_en;
+    if (!hasDevanagari(recipe.title)) return recipe.title;
+    return recipe.title_en || 'Authentic Indian Recipe';
+  }
+}
+
+export function getCleanRecipeDescription(recipe, lang = 'en') {
+  if (!recipe) return '';
+  const isHi = lang === 'hi';
+  const slug = recipe.slug || recipe.id || '';
+  if (isHi) {
+    if (RECIPE_HI_DESCRIPTIONS[slug]) return RECIPE_HI_DESCRIPTIONS[slug];
+    if (recipe.description_hi) return recipe.description_hi;
+    if (hasDevanagari(recipe.description)) return recipe.description;
+    return '100% असली और प्रामाणिक भारतीय रेसिपी, घर की रसोई में परखी हुई।';
+  } else {
+    if (recipe.description_en) return recipe.description_en;
+    if (!hasDevanagari(recipe.description)) return recipe.description;
+    return recipe.description || '100% authentic Indian recipe tested in real home kitchens.';
+  }
+}

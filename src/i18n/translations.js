@@ -175,7 +175,7 @@ export const TRANSLATIONS = {
     copiedSnippet: "✓ Copied to Clipboard!",
     testedByTeam: "Tested & Written by Zaayka Kitchen Team",
     publishedBy: "Published by Shahroz Khan (Kakrala, Budaun)",
-    authorTrustBio: "Tested & Written by Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Every step in this recipe has been standardized and kitchen-tested across home gas stoves and induction cooktops. Nutrition facts and ₹ cost breakdowns are calculated using authentic Indian market prices and traditional spice proportions.",
+    authorTrustBio: "Written and reviewed by the Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). Recipes are developed for home kitchens and reviewed through our editorial process before publishing. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates. Test-run counts and equipment details: [needs real information from the author].",
     editorialPolicyLink: "Learn about our Editorial Policy & Kitchen Testing Standards",
     relatedRecipesTitle: "Related Recipes You'll Love",
     viewAllRecipes: "View All Recipes →",
@@ -188,7 +188,7 @@ export const TRANSLATIONS = {
 
     // Extended Homepage Keys
     heroHeadline: "Authentic Indian Recipes & Step-by-Step Cooking Guide",
-    heroSubtitle: "100% kitchen-tested authentic recipes trending across Indian kitchens right now. Cook with ingredients you already have!",
+    heroSubtitle: "Authentic Indian recipes developed for home kitchens, with step-by-step guidance and practical cooking cues. Cook with ingredients you already have!",
     searchBtnText: "Search Recipes",
     statRecipes: "120+ Tested Recipes",
     statChefs: "12+ Home Chefs",
@@ -490,7 +490,7 @@ export const TRANSLATIONS = {
     copiedSnippet: "✓ क्लिपबोर्ड में कॉपी हो गया!",
     testedByTeam: "ज़ायका रसोई टीम द्वारा परीक्षित एवं लिखित",
     publishedBy: "प्रकाशक: शाहरोज़ खान (ककराला, बदायूं)",
-    authorTrustBio: "ज़ायका रसोई टीम द्वारा परीक्षित एवं लिखित • प्रकाशक: शाहरोज़ खान (ककराला, बदायूं)। इस रेसिपी का हर चरण घरेलू गैस चूल्हे और इंडक्शन पर परखा गया है। पोषण मूल्य और ₹ राशन लागत स्थानीय बाज़ार दरों पर आधारित है।",
+    authorTrustBio: "ज़ायका रसोई टीम द्वारा लिखित एवं संपादकीय रूप से समीक्षा की गई • प्रकाशक: शाहरोज़ खान (ककराला, बदायूं)। रेसिपीज़ घरेलू रसोई के लिए तैयार की जाती हैं और प्रकाशित होने से पहले हमारी संपादकीय प्रक्रिया से गुजरती हैं। पोषण मान अनुमानित हैं; ₹ लागत ज़ायका की बेसलाइन दरों पर आधारित है। परीक्षण-रन और उपकरण विवरण: [लेखक से पुष्टि आवश्यक]।",
     editorialPolicyLink: "हमारी संपादकीय नीति और रसोई परीक्षण मानकों के बारे में जानें",
     relatedRecipesTitle: "संबंधित स्वादिष्ट रेसिपीज़",
     viewAllRecipes: "सभी रेसिपीज़ देखें →",

@@ -12,8 +12,8 @@ import RecipeImage from '../components/RecipeImage';
 import SEOHead from '../components/SEOHead';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { HOMEPAGE_METADATA } from '../utils/seoMetadata';
-import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJsonLd } from '../utils/schemaGenerator';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJsonLd } from '../utils/homepageSchemas';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import { 
   formatTimeDisplay, 
   formatDifficulty, 
@@ -28,14 +28,14 @@ const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f58
 // Live Animated Ticker Messages for Hero Header
 const HERO_TICKERS = [
   { badge: "India's 1st", icon: "🇮🇳", text: "India's 1st AI Smart Cooking & Pantry Platform" },
-  { badge: "100% Tested", icon: "🔥", text: "120+ Authentic Indian Recipes with Live Timers" },
+  { badge: "100% Tested", icon: "🔥", text: "35 Authentic Indian Recipes with Live Timers" },
   { badge: "Smart Pantry", icon: "🥗", text: "What's In My Fridge: Instant Zero-Waste Cooking" },
   { badge: "Exact Cost", icon: "₹", text: "Live Dish Cost Calculator & Serving Auto-Scaler" }
 ];
 
 const HERO_TICKERS_HI = [
   { badge: "भारत का पहला", icon: "🇮🇳", text: "भारत का पहला स्मार्ट भारतीय रसोई और पैंट्री प्लेटफॉर्म" },
-  { badge: "100% परखी हुई", icon: "🔥", text: "120+ प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
+  { badge: "100% परखी हुई", icon: "🔥", text: "35 प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
   { badge: "स्मार्ट पैंट्री", icon: "🥗", text: "फ्रिज में क्या है: बिना किसी बर्बादी के तुरंत कुकिंग" },
   { badge: "सटीक लागत", icon: "₹", text: "लाइव राशन लागत कैलकुलेटर और सामग्री परिवर्तक" }
 ];
@@ -50,9 +50,9 @@ const HERO_SLIDER_RECIPES = [
     title: 'Hyderabadi Shahi Dum Biryani',
     shortTitle: 'Shahi Dum Biryani',
     categoryLabel: '🔥 #1 Trending Dish',
-    cuisine_region: 'Hyderabadi Awadhi',
+    cuisine_region: 'Hyderabadi',
     cook_time_display: '45 min',
-    prep_time_mins: 20,
+    prep_time_mins: 35,
     cook_time_mins: 45,
     difficulty: 'Medium',
     rating: 4.9,
@@ -72,7 +72,7 @@ const HERO_SLIDER_RECIPES = [
     title: 'Restaurant Style Paneer Butter Masala',
     shortTitle: 'Paneer Butter Masala',
     categoryLabel: '🧈 #2 Trending Gravy',
-    cuisine_region: 'North Indian Classic',
+    cuisine_region: 'North Indian',
     cook_time_display: '25 min',
     prep_time_mins: 15,
     cook_time_mins: 25,
@@ -94,7 +94,7 @@ const HERO_SLIDER_RECIPES = [
     title: 'Kolkata Shahi Mutton Dum Biryani',
     shortTitle: 'Kolkata Mutton Biryani',
     categoryLabel: '🍖 #3 Trending Feast',
-    cuisine_region: 'Mughlai Festive',
+    cuisine_region: 'Mughlai',
     cook_time_display: '60 min',
     prep_time_mins: 30,
     cook_time_mins: 60,
@@ -116,10 +116,10 @@ const HERO_SLIDER_RECIPES = [
     title: 'Delhi Shahi Butter Chicken Makhani',
     shortTitle: 'Butter Chicken',
     categoryLabel: '🍗 #4 Trending Classic',
-    cuisine_region: 'Old Delhi Heritage',
-    cook_time_display: '30 min',
+    cuisine_region: 'Delhi',
+    cook_time_display: '35 min',
     prep_time_mins: 20,
-    cook_time_mins: 30,
+    cook_time_mins: 35,
     difficulty: 'Medium',
     rating: 4.8,
     reviews: 1680,
@@ -138,7 +138,7 @@ const HERO_SLIDER_RECIPES = [
     title: 'Shahi Kesari Sheer Khurma',
     shortTitle: 'Sheer Khurma',
     categoryLabel: '🍨 #5 Trending Dessert',
-    cuisine_region: 'Royal Festive Sweet',
+    cuisine_region: 'North Indian',
     cook_time_display: '25 min',
     prep_time_mins: 15,
     cook_time_mins: 25,
@@ -238,7 +238,7 @@ const FESTIVAL_RECIPES = [
     reviews: 580,
     image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
     description: 'Crispy golden pastry pockets stuffed with slow-roasted khoya (mawa), dry coconut, raisins, and pistachios.',
-    cuisine_region: 'Awadhi & UP',
+    cuisine_region: 'Awadhi',
     dietary_type: 'veg',
     servings: 6,
     ingredients: [
@@ -297,7 +297,7 @@ const FESTIVAL_RECIPES = [
     reviews: 615,
     image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.',
-    cuisine_region: 'Mughlai / Kolkata',
+    cuisine_region: 'Kolkata',
     dietary_type: 'non_veg',
     servings: 6,
     ingredients: [
@@ -326,7 +326,7 @@ const FESTIVAL_RECIPES = [
     reviews: 432,
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
     description: 'Traditional rich festive Eid dessert made with whole milk, fine roasted vermicelli, soaked dry dates (chhuara), and nuts.',
-    cuisine_region: 'Mughlai & Awadhi',
+    cuisine_region: 'Mughlai',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -356,7 +356,7 @@ const FESTIVAL_RECIPES = [
     reviews: 380,
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
     description: 'Cooling Holi drink infused with ground almonds, fennel seeds, watermelon seeds, black pepper, and saffron.',
-    cuisine_region: 'North Indian / Banarasi',
+    cuisine_region: 'Banarasi',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -413,7 +413,7 @@ const FESTIVAL_RECIPES = [
     reviews: 440,
     image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
     description: 'Festive crescent-shaped dumplings with a flaky pastry shell stuffed with roasted khoya, grated coconut, and cardamom.',
-    cuisine_region: 'UP & Bihar',
+    cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 6,
     ingredients: [
@@ -443,7 +443,7 @@ const FESTIVAL_RECIPES = [
     reviews: 420,
     image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
     description: 'Perfect non-sticky tapioca pearls tossed with coarse roasted peanuts, boiled potatoes, green chillies, and sendha namak.',
-    cuisine_region: 'Maharashtrian / Vrat',
+    cuisine_region: 'Maharashtrian',
     dietary_type: 'veg',
     servings: 3,
     ingredients: [
@@ -471,7 +471,7 @@ const FESTIVAL_RECIPES = [
     reviews: 360,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Crispy buckwheat (kuttu) flatbreads paired with a comforting spiced potato curry tempered with cumin and rock salt (sendha namak).',
-    cuisine_region: 'North Indian / Vrat',
+    cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 3,
     ingredients: [
@@ -499,7 +499,7 @@ const FESTIVAL_RECIPES = [
     reviews: 290,
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
     description: 'Creamy barnyard millet pudding simmered with reduced whole milk, fragrant saffron, green cardamom, and toasted pistachios.',
-    cuisine_region: 'Vrat & Temple Food',
+    cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -529,7 +529,7 @@ const FESTIVAL_RECIPES = [
     reviews: 310,
     image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
     description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
-    cuisine_region: 'Punjabi Traditional',
+    cuisine_region: 'Punjabi',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -557,7 +557,7 @@ const FESTIVAL_RECIPES = [
     reviews: 415,
     image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
     description: 'Golden baby potatoes simmered in a luscious curd and cashew gravy perfumed with roasted kasuri methi and whole spices.',
-    cuisine_region: 'Punjabi Festive',
+    cuisine_region: 'Punjabi',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -585,7 +585,7 @@ const FESTIVAL_RECIPES = [
     reviews: 375,
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
     description: 'Classic slow-cooked ground basmati rice pudding set in chilled earthenware shikoras, scented with saffron and rose water.',
-    cuisine_region: 'Banarasi / Awadhi',
+    cuisine_region: 'Awadhi',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -615,7 +615,7 @@ const FESTIVAL_RECIPES = [
     reviews: 840,
     image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
-    cuisine_region: 'North Indian / Punjabi',
+    cuisine_region: 'Punjabi',
     dietary_type: 'non_veg',
     servings: 4,
     ingredients: [
@@ -643,7 +643,7 @@ const FESTIVAL_RECIPES = [
     reviews: 730,
     image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
     description: 'Melt-in-mouth fresh paneer cubes cooked in a fragrant, buttery tomato gravy with warm royal spices.',
-    cuisine_region: 'North Indian / Awadhi',
+    cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -671,7 +671,7 @@ const FESTIVAL_RECIPES = [
     reviews: 910,
     image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
     description: 'Dark, spice-rich chickpeas slow-cooked with tea leaf decoction and anardana, served alongside balloon-puffed crispy bhaturas.',
-    cuisine_region: 'Punjabi Street Feast',
+    cuisine_region: 'Punjabi',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -701,7 +701,7 @@ const FESTIVAL_RECIPES = [
     reviews: 620,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
-    cuisine_region: 'Delhi / Punjabi',
+    cuisine_region: 'Punjabi',
     dietary_type: 'veg',
     servings: 6,
     ingredients: [
@@ -729,7 +729,7 @@ const FESTIVAL_RECIPES = [
     reviews: 480,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
-    cuisine_region: 'All-India Festive Classic',
+    cuisine_region: 'North Indian',
     dietary_type: 'veg',
     servings: 4,
     ingredients: [
@@ -757,7 +757,7 @@ const FESTIVAL_RECIPES = [
     reviews: 260,
     image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
-    cuisine_region: 'South Indian / Harvest Special',
+    cuisine_region: 'South Indian',
     dietary_type: 'veg',
     servings: 3,
     ingredients: [
@@ -987,7 +987,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Butter Chicken',
       rating: 4.8,
       reviews_count: 324,
-      cook_time_display: '30 min',
+      cook_time_display: '35 min',
       difficulty: 'Medium',
       image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80'
     },
@@ -1017,7 +1017,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Crispy Samosa',
       rating: 4.6,
       reviews_count: 276,
-      cook_time_display: '40 min',
+      cook_time_display: '35 min',
       difficulty: 'Medium',
       image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80'
     }
@@ -1264,7 +1264,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="font-semibold text-amber-200/90">
-                          {currentLang === 'hi' ? (recipe.cuisine_region === 'North Indian Classic' ? 'उत्तर भारतीय क्लासिक' : recipe.cuisine_region === 'Hyderabadi Awadhi' ? 'हैदराबादी अवधी' : recipe.cuisine_region === 'Mughlai Festive' ? 'मुगलाई पर्व दावत' : recipe.cuisine_region === 'Old Delhi Heritage' ? 'पुरानी दिल्ली हेरिटेज' : 'शाही पर्व मिठाई') : recipe.cuisine_region}
+                          {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[recipe.cuisine_region] || recipe.cuisine_region) : recipe.cuisine_region}
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="text-emerald-300 font-bold">

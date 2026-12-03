@@ -1,10 +1,29 @@
 import React, { useState } from 'react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 
+const LOCAL_WEBP_SLUGS = new Set([
+  'aloo-gobhi-matar',
+  'baingan-bharta',
+  'besan-ladoo',
+  'bhindi-do-pyaza',
+  'butter-chicken',
+  'chole-bhature',
+  'crispy-samosa',
+  'curd-rice',
+  'hyderabadi-dum-biryani',
+  'kaju-katli',
+  'matar-paneer',
+  'mawa-gujiya',
+  'mix-veg-sabzi',
+  'palak-paneer',
+  'paneer-butter-masala',
+  'veg-pulao'
+]);
+
 /**
  * Reusable RecipeImage Component with Branded Zaayka Fallback
- * Automatically prevents broken images or collapsed layout cards
- * by rendering a warm soft-peach card with the official Zaayka emblem.
+ * Automatically serves responsive AVIF/WebP via Unsplash CDN with cropped aspect ratios,
+ * explicit dimensions (zero CLS), and local WebP/branded fallback.
  */
 export default function RecipeImage({
   src,
@@ -21,7 +40,7 @@ export default function RecipeImage({
 }) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [triedFallback, setTriedFallback] = useState(false);
+  const [useLocalFallback, setUseLocalFallback] = useState(false);
 
   // If no source or error, render branded soft-peach placeholder
   if (!src || hasError) {
@@ -50,7 +69,7 @@ export default function RecipeImage({
     );
   }
 
-  // Ensure modern format delivery (WebP/AVIF) and responsive sizing from Unsplash CDN
+  // Ensure modern format delivery (AVIF/WebP via auto=format) and responsive cropped sizing
   let optimizedSrc = src;
   let srcSet = undefined;
   let sizes = undefined;
@@ -58,27 +77,34 @@ export default function RecipeImage({
   if (src && src.includes('images.unsplash.com')) {
     const cleanUrl = src.split('?')[0];
     if (priority) {
-      // Hero / LCP card: w=750, q=72, eager, sync, high fetchpriority + 1200w for Google Discover
-      optimizedSrc = `${cleanUrl}?w=750&auto=format&fit=crop&q=72`;
-      srcSet = `${cleanUrl}?w=400&auto=format&fit=crop&q=72 400w, ${cleanUrl}?w=600&auto=format&fit=crop&q=72 600w, ${cleanUrl}?w=750&auto=format&fit=crop&q=72 750w, ${cleanUrl}?w=900&auto=format&fit=crop&q=72 900w, ${cleanUrl}?w=1200&auto=format&fit=crop&q=75 1200w`;
-      sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px";
+      // Hero / LCP card: cropped 16:10 AVIF/WebP matching SSR preload & prerendered HTML
+      optimizedSrc = `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75`;
+      srcSet = [
+        `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=72 400w`,
+        `${cleanUrl}?w=600&h=375&auto=format&fit=crop&q=74 600w`,
+        `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75 750w`,
+        `${cleanUrl}?w=900&h=563&auto=format&fit=crop&q=75 900w`,
+        `${cleanUrl}?w=1200&h=750&auto=format&fit=crop&q=78 1200w`
+      ].join(', ');
+      sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px';
     } else {
-      // Secondary grid cards: w=600, q=70, lazy, async
-      optimizedSrc = `${cleanUrl}?w=600&auto=format&fit=crop&q=70`;
-      srcSet = `${cleanUrl}?w=400&auto=format&fit=crop&q=70 400w, ${cleanUrl}?w=600&auto=format&fit=crop&q=70 600w, ${cleanUrl}?w=800&auto=format&fit=crop&q=70 800w`;
-      sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px";
+      // Below-the-fold grid cards: compact mobile-first 400w/600w cropped AVIF/WebP
+      optimizedSrc = `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70`;
+      srcSet = [
+        `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70 400w`,
+        `${cleanUrl}?w=600&h=375&auto=format&fit=crop&q=70 600w`,
+        `${cleanUrl}?w=800&h=500&auto=format&fit=crop&q=72 800w`
+      ].join(', ');
+      sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px';
     }
   }
 
-  // Prefer self-hosted high-resolution WebP asset if slug is provided
-  const selfHostedWebp = slug ? `/images/recipes/${slug}.webp` : null;
-  const isUsingSelfHosted = Boolean(selfHostedWebp && !triedFallback);
-  const currentSrc = isUsingSelfHosted ? selfHostedWebp : optimizedSrc;
+  const hasLocalWebp = Boolean(slug && LOCAL_WEBP_SLUGS.has(slug));
+  const currentSrc = useLocalFallback && hasLocalWebp ? `/images/recipes/${slug}.webp` : optimizedSrc;
 
   const handleImageError = () => {
-    if (isUsingSelfHosted) {
-      // Gracefully fall back to optimized CDN image
-      setTriedFallback(true);
+    if (!useLocalFallback && hasLocalWebp) {
+      setUseLocalFallback(true);
     } else {
       setHasError(true);
     }
@@ -88,18 +114,18 @@ export default function RecipeImage({
     <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
       <img
         src={currentSrc}
-        srcSet={isUsingSelfHosted ? undefined : srcSet}
-        sizes={isUsingSelfHosted ? undefined : sizes}
+        srcSet={useLocalFallback ? undefined : srcSet}
+        sizes={useLocalFallback ? undefined : sizes}
         alt={alt}
-        width={width || (priority ? 750 : 600)}
-        height={height || (priority ? 560 : 400)}
+        width={width || (priority ? 750 : 400)}
+        height={height || (priority ? 469 : 250)}
         loading={priority ? 'eager' : 'lazy'}
-        decoding={priority ? 'sync' : 'async'}
+        decoding="async"
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setIsLoaded(true)}
         onError={handleImageError}
-        className={`${className} transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-80'}`}
+        className={`${className} transition-opacity duration-300 ${isLoaded || priority ? 'opacity-100' : 'opacity-80'}`}
       />
     </div>
   );

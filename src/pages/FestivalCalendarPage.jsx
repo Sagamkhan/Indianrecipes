@@ -8,7 +8,7 @@ import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVALS_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -737,7 +737,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
               {isHi ? 'भारतीय त्योहार एवं उत्सव विशेष रेसिपी संग्रह' : 'Explore Dedicated Festival Special Recipes'}
             </h2>
             <p className="text-xs text-neutral-500 mt-0.5">
-              {isHi ? 'हर त्योहार के लिए प्रामाणिक व परखे गए पारंपरिक पकवान और मिठाइयां' : 'Authentic kitchen-tested recipes, auspicious sweets, and fasting thalis for every celebration'}
+              {isHi ? 'हर त्योहार के लिए प्रामाणिक व परखे गए पारंपरिक पकवान और मिठाइयां' : 'Authentic Indian recipes, auspicious sweets, and fasting thalis for every celebration'}
             </p>
           </div>
         </div>

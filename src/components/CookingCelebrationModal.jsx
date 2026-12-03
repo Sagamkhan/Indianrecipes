@@ -3,9 +3,6 @@ import {
   Sparkles, Camera, CheckCircle2, Trophy, Clock, Users, 
   ArrowRight, X, Heart, ChefHat, History, Share2
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { playStepCompleteChime } from '../utils/audioKitchen';
-
 export default function CookingCelebrationModal({
   isOpen,
   onClose,
@@ -18,35 +15,27 @@ export default function CookingCelebrationModal({
   onGoHome
 }) {
   useEffect(() => {
-    if (isOpen) {
-      // Play celebratory audio chime
-      playStepCompleteChime();
+    if (!isOpen) return;
+    let cancelled = false;
+    import('../utils/audioKitchen')
+      .then((m) => { if (!cancelled) m.playStepCompleteChime?.(); })
+      .catch(() => {});
 
-      // Launch multi-burst celebratory confetti
-      const end = Date.now() + 1500;
-      const colors = ['#F97316', '#EA580C', '#FBBF24', '#10B981', '#EC4899'];
+    import('canvas-confetti')
+      .then(({ default: confetti }) => {
+        if (cancelled) return;
+        const end = Date.now() + 1500;
+        const colors = ['#F97316', '#EA580C', '#FBBF24', '#10B981', '#EC4899'];
+        (function frame() {
+          if (cancelled) return;
+          confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors });
+          confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        }());
+      })
+      .catch(() => {});
 
-      (function frame() {
-        confetti({
-          particleCount: 5,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: colors
-        });
-        confetti({
-          particleCount: 5,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: colors
-        });
-
-        if (Date.now() < end) {
-          requestAnimationFrame(frame);
-        }
-      }());
-    }
+    return () => { cancelled = true; };
   }, [isOpen]);
 
   if (!isOpen) return null;

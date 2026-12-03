@@ -5,7 +5,7 @@ import React, { useState } from 'react';
  * Renders /zaayka-logo.png with an inline crisp SVG fallback
  * matching the orange steaming handi pot emblem and modern Poppins wordmark.
  */
-export function ZaaykaEmblem({ className = "w-10 h-10", size }) {
+export function ZaaykaEmblem({ className = "w-10 h-10", size, priority = false }) {
   const [imgError, setImgError] = useState(false);
 
   if (!imgError) {
@@ -15,6 +15,10 @@ export function ZaaykaEmblem({ className = "w-10 h-10", size }) {
         alt="Zaayka"
         width="40"
         height="40"
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        // eslint-disable-next-line react/no-unknown-property
+        fetchpriority={priority ? 'high' : 'auto'}
         onError={() => setImgError(true)}
         className={`${className} object-contain shrink-0`}
       />

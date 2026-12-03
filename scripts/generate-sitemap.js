@@ -57,8 +57,8 @@ export async function generateSitemap() {
     const enUrl = `${BASE_URL}${p.enPath || '/'}`;
     const hiUrl = `${BASE_URL}${p.hiPath}`;
     const alternates = [
-      { lang: 'en', href: enUrl },
-      { lang: 'hi', href: hiUrl },
+      { lang: 'en-IN', href: enUrl },
+      { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
 
@@ -92,8 +92,8 @@ export async function generateSitemap() {
     const enUrl = `${BASE_URL}/festival/${slug}-special-recipes`;
     const hiUrl = `${BASE_URL}/hi/festival/${slug}-special-recipes`;
     const alternates = [
-      { lang: 'en', href: enUrl },
-      { lang: 'hi', href: hiUrl },
+      { lang: 'en-IN', href: enUrl },
+      { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
     const festivalLastmod = FESTIVAL_LASTMODS[slug] || '2026-11-22';
@@ -144,8 +144,8 @@ export async function generateSitemap() {
     const enUrl = `${BASE_URL}/category/${cat}`;
     const hiUrl = `${BASE_URL}/hi/category/${cat}`;
     const alternates = [
-      { lang: 'en', href: enUrl },
-      { lang: 'hi', href: hiUrl },
+      { lang: 'en-IN', href: enUrl },
+      { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
 
@@ -195,8 +195,8 @@ ${urls.map(u => {
     const enUrl = `${BASE_URL}/recipe/${slug}`;
     const hiUrl = `${BASE_URL}/hi/recipe/${slug}`;
     const alternates = [
-      { lang: 'en', href: enUrl },
-      { lang: 'hi', href: hiUrl },
+      { lang: 'en-IN', href: enUrl },
+      { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
     const recipeLastmod = recipe.date_modified || recipe.date_published || TODAY;

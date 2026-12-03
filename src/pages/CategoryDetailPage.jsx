@@ -2,7 +2,7 @@ import React from 'react';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { getCategoryMetadata } from '../utils/seoMetadata';
-import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
+import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
@@ -251,10 +251,15 @@ export default function CategoryDetailPage({
             >
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
                 <img 
-                  src={rec.image_url} 
+                  src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
+                  srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
                   alt={getCleanRecipeTitle(rec, isHi ? 'hi' : 'en')} 
+                  width="400"
+                  height="250"
                   className="w-full h-full object-cover" 
                   loading="lazy" 
+                  decoding="async"
                 />
               </div>
               <h3 className="font-extrabold text-sm text-[#1F2937] dark:text-white line-clamp-1">

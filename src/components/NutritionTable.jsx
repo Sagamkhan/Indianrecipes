@@ -1,142 +1,77 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
 
 /**
- * NutritionTable — reusable, accessible, mobile-first Nutrition Facts table.
- *
- * Renders ONLY when the recipe has at least one real, positive nutrition value.
- * Missing fields are omitted entirely (never shown as 0 or blank placeholders).
- *
- * Expected `nutrition` shape (all optional, per base serving):
- *   { calories, protein_g, carbs_g, fat_g, fiber_g }
- *
- * `multiplier` lets the recipe page scale values to the user-selected servings.
+ * Reusable Nutrition Table Template (per serving).
+ * Renders only when real nutrition data exists.
+ * Supports both prop signatures:
+ *  - { recipe, currentLang, className }
+ *  - { nutrition, servings, multiplier } (legacy)
  */
-export default function NutritionTable({
-  nutrition = {},
-  servings = 1,
-  multiplier = 1,
-  className = ''
-}) {
-  const { t } = useLanguage();
-
-  const label = (key, fallback) => {
-    const translated = typeof t === 'function' ? t(key, fallback) : fallback;
-    return translated || fallback;
+export default function NutritionTable({ recipe, nutrition, servings, multiplier = 1, currentLang = 'en', className = '' }) {
+  const src = recipe || nutrition || {};
+  const n = (recipe?.nutrition && typeof recipe.nutrition === 'object') ? recipe.nutrition : (src.nutrition && typeof src.nutrition === 'object' ? src.nutrition : {});
+  const get = (...keys) => {
+    for (const k of keys) {
+      const v = Number(src[k] ?? n[k]);
+      if (Number.isFinite(v) && v > 0) return v;
+    }
+    return null;
   };
-
-  const scale = (raw) => {
-    const num = Number(raw);
-    if (!Number.isFinite(num) || num <= 0) return null;
-    return Math.round(num * (Number.isFinite(multiplier) && multiplier > 0 ? multiplier : 1));
-  };
+  const calories = get('calories');
+  const protein = get('protein_g', 'protein');
+  const carbs = get('carbs_g', 'carbohydrates', 'carbs');
+  const fat = get('fat_g', 'fat');
+  const fiber = get('fiber_g', 'fiber');
 
   const rows = [
-    {
-      key: 'calories',
-      label: label('calories', 'Calories'),
-      value: scale(nutrition.calories),
-      unit: label('kcal', 'kcal'),
-      accent: 'text-[#F97316]'
-    },
-    {
-      key: 'protein',
-      label: label('protein', 'Protein'),
-      value: scale(nutrition.protein_g),
-      unit: label('grams', 'g'),
-      accent: 'text-blue-600 dark:text-blue-400'
-    },
-    {
-      key: 'carbs',
-      label: label('carbs', 'Carbohydrates'),
-      value: scale(nutrition.carbs_g),
-      unit: label('grams', 'g'),
-      accent: 'text-amber-600 dark:text-amber-400'
-    },
-    {
-      key: 'fat',
-      label: label('fat', 'Fat'),
-      value: scale(nutrition.fat_g),
-      unit: label('grams', 'g'),
-      accent: 'text-rose-600 dark:text-rose-400'
-    },
-    {
-      key: 'fiber',
-      label: label('fiber', 'Fiber'),
-      value: scale(nutrition.fiber_g),
-      unit: label('grams', 'g'),
-      accent: 'text-emerald-600 dark:text-emerald-400'
-    }
-  ].filter((row) => row.value !== null);
+    { key: 'calories', label: currentLang === 'hi' ? 'कैलोरी' : 'Calories', value: calories != null ? `${Math.round(calories * multiplier)} kcal` : null },
+    { key: 'protein', label: currentLang === 'hi' ? 'प्रोटीन' : 'Protein', value: protein != null ? `${Math.round(protein * multiplier)} g` : null },
+    { key: 'carbs', label: currentLang === 'hi' ? 'कार्ब्स' : 'Carbs', value: carbs != null ? `${Math.round(carbs * multiplier)} g` : null },
+    { key: 'fat', label: currentLang === 'hi' ? 'फैट' : 'Fat', value: fat != null ? `${Math.round(fat * multiplier)} g` : null },
+    { key: 'fiber', label: currentLang === 'hi' ? 'फाइबर' : 'Fiber', value: fiber != null ? `${Math.round(fiber * multiplier)} g` : null },
+  ].filter(r => r.value);
 
-  // Never render an empty table — only real nutrition data is shown.
   if (rows.length === 0) return null;
 
-  const servingCount = Number(servings) > 0 ? Number(servings) : 1;
-  const headingId = 'nutrition-facts-heading';
-  const disclaimerId = 'nutrition-facts-disclaimer';
+  const dataSource = src.nutrition_source || src.nutritionSource || n.source || (currentLang === 'hi'
+    ? 'सामग्री से अनुमानित; USDA या Indian Food Composition Tables (IFCT 2017) के संदर्भ में गणना।'
+    : 'Estimated from ingredients using USDA or Indian Food Composition Tables (IFCT 2017) as reference.');
 
   return (
-    <section
-      aria-labelledby={headingId}
-      aria-describedby={disclaimerId}
-      className={`bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-4 ${className}`}
-    >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#F97316]" aria-hidden="true" />
-          <h2 id={headingId} className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-            {label('nutritionTitle', 'Nutrition Facts')}
-          </h2>
-        </div>
-        <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
-          {label('nutritionPerServing', 'Per serving')} · {servingCount}{' '}
-          {servingCount === 1
-            ? label('person', 'person')
-            : label('people', 'people')}
+    <section className={`bg-white dark:bg-[#1E1E1E] p-5 sm:p-6 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-3 ${className}`} aria-label={currentLang === 'hi' ? 'प्रति सर्विंग पोषण जानकारी' : 'Nutrition per serving'}>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white">
+          {currentLang === 'hi' ? 'पोषण जानकारी (प्रति सर्विंग)' : 'Nutrition per Serving'}
+        </h3>
+        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FCEEE3] text-[#9A3412] uppercase tracking-wider">
+          {currentLang === 'hi' ? 'अनुमान' : 'Estimate'}
         </span>
       </div>
-
-      <table className="w-full border-collapse text-sm">
-        <caption className="sr-only">
-          {label('nutritionTableCaption', 'Per-serving nutrition values for this recipe')}
-        </caption>
-        <thead>
-          <tr className="border-b border-[#F3E5D8] dark:border-[#2E2E2E]">
-            <th scope="col" className="py-2 text-left text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              {label('nutrient', 'Nutrient')}
-            </th>
-            <th scope="col" className="py-2 text-right text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              {label('amountPerServing', 'Amount per serving')}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key} className="border-b border-[#F3E5D8]/70 dark:border-neutral-800 last:border-b-0">
-              <th scope="row" className="py-2.5 text-left font-semibold text-neutral-700 dark:text-neutral-200">
-                {row.label}
-              </th>
-              <td className={`py-2.5 text-right font-black font-mono ${row.accent}`}>
-                {row.value}
-                <span className="ml-1 text-xs font-semibold text-neutral-500 dark:text-neutral-400">{row.unit}</span>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse">
+          <thead>
+            <tr className="text-left border-b border-[#F3E5D8] dark:border-neutral-700">
+              <th className="py-2 pr-3 font-bold text-neutral-700 dark:text-neutral-300">{currentLang === 'hi' ? 'पोषक तत्व' : 'Nutrient'}</th>
+              <th className="py-2 font-bold text-neutral-700 dark:text-neutral-300">{currentLang === 'hi' ? 'मात्रा' : 'Amount'}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <p className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300">
-        <span className="text-[#9A3412] dark:text-orange-300">{label('dataSourceLabel', 'Data Source')}:</span>{' '}
-        {label('nutritionDataSource', 'Indian Food Composition Tables (IFCT 2017)')}
+          </thead>
+          <tbody>
+            {rows.map(r => (
+              <tr key={r.key} className="border-b border-[#F7EFE5] dark:border-neutral-800 last:border-0">
+                <td className="py-2 pr-3 text-neutral-600 dark:text-neutral-400">{r.label}</td>
+                <td className="py-2 font-semibold text-[#1F2937] dark:text-neutral-200">{r.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+        <strong>{currentLang === 'hi' ? 'डेटा स्रोत:' : 'Data source:'}</strong> {dataSource}
       </p>
-
-      <p id={disclaimerId} className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-        {label(
-          'nutritionDisclaimer',
-          'Values are per serving and are estimates calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017). Actual values may vary depending on exact brands, portion sizes, and cooking methods.'
-        )}
+      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+        {currentLang === 'hi'
+          ? 'खाना पकाने का समय हमारी घरेलू रसोई में परखा गया मार्गदर्शन है। पोषण मान अनुमानित हैं। ब्रांड, सर्विंग साइज़ और पकाने की विधि के अनुसार मान बदल सकते हैं।'
+          : 'Cooking times are tested in our home kitchen. Nutrition values are estimates. Values may vary by ingredient brand, serving size, and cooking method.'}
       </p>
     </section>
   );
