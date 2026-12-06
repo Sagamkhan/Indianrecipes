@@ -3883,6 +3883,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Weekend Cooking', 'Family Meal'],
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as veg-dum-biryani-layered-rice-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Layered vegetable dum biryani in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     description: 'This is a home-style vegetable biryani made by layering spiced vegetables with rice and finishing on gentle steam. The key technique is par-cooking aged basmati rice to around 70 percent so the grains stay distinct during dum rather than turning soft. It suits a relaxed weekend meal when you want something warm and filling without extra fuss. When ready, the rice looks fluffy with separate grains, the vegetables feel tender, and the pot carries a clear scent of spices and saffron.',
     description_hi: 'यह घर के अंदाज़ की वेजिटेबल बिरयानी है जिसमें मसालेदार सब्ज़ियों को चावल के साथ परत लगाकर धीमी भाप पर पकाया जाता है। मुख्य तरीका यह है कि उम्रदार बासमती चावल को लगभग 70 प्रतिशत तक उबालकर रखा जाए ताकि दम के दौरान दाने अलग रहें। यह इत्मीनान वाले वीकेंड के खाने के लिए ठीक बैठती है। तैयार होने पर चावल फूले और अलग दिखें, सब्ज़ियाँ नरम लगें, और बर्तन से मसालों व केसर की साफ़ खुशबू आए।',
     substitution_tip: 'Use mixed frozen vegetables if fresh are not handy. If you skip curd, a spoonful of tomato puree with a bit of lemon gives a light tang, though the gravy feels a little thinner.',
@@ -4346,6 +4347,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Ramzan Iftar'],
     image_url: 'https://images.unsplash.com/photo-1593001872095-7d5b3868fb1d?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as chickpea-falafel-balls-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Crisp chickpea falafel balls on a plate in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     description: 'These falafel balls are built from dried chickpeas you soak at home, then grind coarse with herbs and spices. Soaking dry chickpeas (not using canned chickpeas here) keeps the mixture firm and slightly starchy, so the patties hold together and fry up crisp without turning pasty. It suits a weekend prep or a make-ahead snack. When cooked well, the outside shows a deep golden surface, a light crisp gives a gentle crackle when pressed, and the center stays tender with clear herb and spice notes.',
     description_hi: 'यह फलाफेल सूखे चनों से बनते हैं जिन्हें घर पर भिगोकर मोटा पीसा जाता है। यहाँ कैन वाले चने इस्तेमाल नहीं किए जाते, क्योंकि सूखे भीगे चने मिश्रण को कड़ा और थोड़ा स्टार्ची रखते हैं जिससे बॉल्स बनते हैं और तलने पर बाहर कुरकुरा व अंदर नरम रहता है। वीकेंड प्रेप या पहले से तैयारी के लिए ठीक है। अच्छे पकने पर बाहर गहरा सुनहरा रंग दिखे, हल्का कुरकुरा दबाने पर हल्की खनक दे, और अंदर जड़ी-बूटी व मसालों की खुशबू के साथ नरम रहे।',
     substitution_tip: 'If the mixture feels loose, add 1 tablespoon besan (chickpea flour) and chill for 15 minutes. Keep using soaked dried chickpeas only; canned chickpeas are not used in this recipe.',
@@ -4377,7 +4379,7 @@ const RAW_RECIPES = [
         title_hi: 'सूखे चने भिगोएँ (कैन वाले चने न लें)',
         time_display: '8–12 hours soaking (inactive)',
         heat_level: 'No heat',
-        timer_seconds: 0,
+        timer_seconds: 43200,
         instruction_en: 'Rinse 250 g dried chickpeas under running water and pick out any debris. Soak them in plenty of fresh water for 8 to 12 hours at room temperature. Drain well in a colander before grinding. This recipe uses soaked dry chickpeas only; canned chickpeas are not used here because they are already cooked and soft, which tends to make the mixture pasty and weak in structure.',
         instruction_hi: '250 ग्राम सूखे चने धोकर साफ़ कर लें और ज़रूरत से ज्यादा पानी में 8 से 12 घंटे भिगो दें। पीसने से पहले छन्नी में अच्छी तरह छान लें। यह रेसिपी केवल सूखे भीगे चनों के लिए है; यहाँ कैन वाले चने नहीं लिए जाते क्योंकि वे पके और नरम होते हैं जिससे मिश्रण पेस्ट जैसा बनता है और बॉल्स ढीले हो सकते हैं।',
         tip_en: 'Soaking gives the right bite and helps the mixture bind without turning gluey.',
@@ -4547,6 +4549,9 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: [],
     image_url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=85',
+    description: 'This is a quick steamed snack: edamame pods are boiled briefly, then tossed with garlic, chilli, soy and lemon while they are still warm. The key is to stop cooking as soon as the beans turn bright green and still feel firm, then season them right away so the garlic and chilli cling to the pods.',
+    description_hi: 'यह जल्दी बनने वाला स्टीम्ड स्नैक है: एडेमे की फली को थोड़ा उबालकर गरम रहते ही लहसुन, मिर्च, सोया और नींबू में मिलाया जाता है। मुख्य बात है उबालना तुरंत रोकना जैसे ही दाने चमकीले हरे और अभी कड़े लगें, और स्वाद तभी डालना जब तक लहसुन-मिर्च फली पर चिपके।',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as garlic-chili-edamame-steamed-snack-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Steamed edamame pods tossed with garlic and chilli in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'Use frozen edamame in pods; no need to thaw fully before steaming. For gluten-free, use tamari instead of soy sauce.',
     finishing_notes: {
       best_served_with: 'As a warm snack, with rice bowls, or alongside sushi-style meals.',
@@ -4562,6 +4567,8 @@ const RAW_RECIPES = [
       { name_en: 'Soy sauce (or tamari)', name_hi: 'सोया सॉस (या टैमारी)', quantity: 1, unit: 'tsp', cost_name: 'soy sauce', cost_unit: 'tsp', category: 'Sauces' },
       { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 2 servings (prices vary by city and brand): about ₹60–₹100 in many Indian cities as of December 2026. Frozen edamame is the main cost; oil, garlic and seasonings add very little. This is only an estimate, so use the cost calculator on this page with your local rates.',
+    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और ब्रांड पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹100। सबसे बड़ा खर्च जमी हुई एडेमे का है; तेल, लहसुन और मसालों का खर्च बहुत कम है। यह सिर्फ अनुमान है।',
     steps: [
       { step_number: 1, title_en: 'Steam the edamame', title_hi: 'एडेमे स्टीम करें', time_display: '5–6 mins', heat_level: 'Medium flame', timer_seconds: 330, instruction_en: 'Bring 1 cup water to a boil in a pot with a steamer basket. Add frozen edamame pods, cover, and steam for 5–6 minutes until beans are tender when squeezed from the pod. Drain well.', instruction_hi: 'बर्तन में 1 कप पानी उबालें, स्टीमर बास्केट रखें। फ्रोज़न एडेमे डालकर ढकें और 5–6 मिनट स्टीम करें जब तक फलियों से दबाने पर नरम हों। अच्छी तरह छान लें।', tip_en: 'Do not over-steam; pods should stay bright green.', tip_hi: 'ज्यादा न भापें; पॉड हरे रंग के रहने चाहिए।' },
       { step_number: 2, title_en: 'Toss with garlic chili oil', title_hi: 'लहसुन मिर्च तेल के साथ मिलाएं', time_display: '2–3 mins', heat_level: 'Low flame', timer_seconds: 150, instruction_en: 'Heat oil in a pan on low heat. Add chopped garlic and chili flakes; sauté for 30–60 seconds until garlic is fragrant but not browned. Turn off heat, add soy sauce and lemon juice, then toss in steamed edamame. Sprinkle salt if needed and toss to coat.', instruction_hi: 'पैन में तेल धीमी आंच पर गर्म करें। कटा लहसुन और मिर्च फ्लेक्स डालकर 30–60 सेकंड भूनें जब तक खुशबू आए पर भूरे न हों। गैस बंद कर सोया सॉस, नींबू रस मिलाएं, फिर स्टीम्ड एडेमे डालकर मिलाएं। जरूरत हो तो नमक छिड़कें।', tip_en: 'Keep garlic on low heat to avoid bitterness.', tip_hi: 'लहसुन को धीमी आंच पर रखें ताकि कड़वा न हो।' },
@@ -4628,6 +4635,9 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: [],
     image_url: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85',
+    description: 'Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery.',
+    description_hi: 'करेले की कड़वाहट कम होती है जब टुकड़ों पर नमक लगाकर कुछ देर रखा जाए। यह सब्ज़ी करेले पर नमक मलकर पोंछती है, फिर सूखे पैन में भूरा करके प्याज और कुछ सादे मसालों के साथ मिलाती है। यही नमक और सूखा भूनना इसे तीखा या पानी जैसा नहीं होने देता।',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as bharwa-style-karela-sabzi-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Pan-fried bitter gourd slices with onion masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.',
     finishing_notes: {
       best_served_with: 'Roti or phulka and dal; a squeeze of lemon at the table can brighten flavors.',
@@ -4648,6 +4658,8 @@ const RAW_RECIPES = [
       { name_en: 'Jaggery (optional, tiny piece)', name_hi: 'गुड़ (वैकल्पिक, छोटा टुकड़ा)', quantity: 1, unit: 'tsp', cost_name: 'jaggery', cost_unit: 'tsp', category: 'Pantry' },
       { name_en: 'Salt (to taste)', name_hi: 'नमक (स्वादानुसार)', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (prices vary by city and season): about ₹80–₹130 in many Indian cities as of December 2026. Karela and onion are the main costs; the spices add very little. This is only an estimate, so use the cost calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹80–₹130। मुख्य खर्च करेला और प्याज का है; मसालों का बहुत कम। यह सिर्फ अनुमान है।',
     steps: [
       { step_number: 1, title_en: 'Prep and reduce bitterness', title_hi: 'तैयारी और कड़वाहट कम करें', time_display: '20 mins (includes resting)', heat_level: 'No heat', timer_seconds: 1200, instruction_en: 'Wash karela, scrape lightly if desired, and slice into thin rounds (or slit and remove seeds for stuffing style). Rub with 1 tablespoon salt, mix well, and rest for 15–20 minutes. Squeeze out water and rinse once under running water; pat dry. This step reduces bitterness.', instruction_hi: 'करेला धोकर हल्का खुरचें (चाहें), पतले गोल काटें (या चीरा देकर बीज निकालें)। 1 चम्मच नमक लगाकर 15–20 मिनट रखें। पानी निचोड़ें, एक बार धोकर पोंछ लें। इससे कड़वाहट कम होती है।', tip_en: 'Do not skip salting; it helps draw out bitterness.', tip_hi: 'नमक लगाना न छोड़ें; कड़वाहट निकलने में मदद करता है।' },
       { step_number: 2, title_en: 'Pan-fry karela until tender', title_hi: 'करेला नरम होने तक भूनें', time_display: '12–15 mins', heat_level: 'Medium flame', timer_seconds: 810, instruction_en: 'Heat 1 tablespoon oil in a pan. Add karela slices and cook on medium heat, stirring occasionally, for 10–12 minutes until they soften and edges turn lightly browned. Remove and set aside.', instruction_hi: 'पैन में 1 चम्मच तेल गर्म करें। करेले डालकर मध्यम आंच पर 10–12 मिनट चलाते हुए पकाएं जब तक नरम हों और किनारे हल्के भूरे हों। निकाल लें।', tip_en: 'Cooking karela separately helps control browning before adding masala.', tip_hi: 'अलग भूनने से मसाला डालने से पहले रंग नियंत्रित रहता है।' },
@@ -4835,6 +4847,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Quick Snack'],
     image_url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as masala-edamame-spiced-soybeans-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Boiled edamame tossed with Indian spices in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     description: 'This is shelled edamame tossed with Indian spices right after a quick boil. The key technique is salting the boiling water properly and avoiding overcooking so the beans stay firm and vibrant. It works well as a quick snack or a side when you want something warm with a bit of heat. When ready, the beans look bright green, take a gentle bite without turning soft, and carry a balanced aroma of cumin, chilli, and lemon.',
     description_hi: 'यह उबले हुए छिलकेदार एडामे को भारतीय मसालों के साथ मिलाकर बनाया जाता है। मुख्य तरीका यह है कि उबालते पानी में नमक सही मात्रा में डालें और जरूरत से ज्यादा न पकाएँ ताकि दाने कड़े और चमकीले हरे रहें। यह झटपट स्नैक या साइड के लिए ठीक है। तैयार होने पर दाने चमकीले हरे दिखें, हल्का सा काटने पर नर्म-सा बाइट दें पर गीले न लगें, और जीरा, मिर्च व नींबू की खुशबू संतुलित लगे।',
     substitution_tip: 'Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish.',
@@ -4903,6 +4916,10 @@ const RAW_RECIPES = [
         fix_en: 'Add the full teaspoon of salt to the boiling water and finish with lemon juice and chaat masala, adjusting to taste.'
       }
     ],
+    ingredient_substitutions: [
+      { item_en: 'Chaat masala', item_hi: 'चाट मसाला', substitute_en: 'A pinch of amchur with a little black salt', substitute_hi: 'थोड़ा आमचूर और चुटकी काला नमक', taste_impact_en: 'A similar tangy finish without a readymade blend', taste_impact_hi: 'मिलती-जुलती खट्टी समाप्ति, बिना तैयार मसाले' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Keep in an airtight container in the refrigerator for up to 2 days. Serve cold or at room temperature; if you prefer it warm, toss in a hot pan for a minute.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। ठंडा या कमरे के तापमान पर परोसें; गरम चाहें तो गरम पैन में एक मिनट चलाकर लेें।' },
     serving_suggestions_en: 'Serve warm as a snack with chai, or spoon over cooked rice with sliced onions and a wedge of lemon. They also sit well next to a simple dal and roti meal.',
     serving_suggestions_hi: 'चाय के साथ गरम स्नैक के रूप में परोसें, या पके चावल पर कटी प्याज और नींबू के साथ रखें। दाल-रोटी के साथ भी चल जाता है।',
     faqs_en: [
@@ -4951,6 +4968,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Monsoon Snack', 'Evening Chai'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as mumbai-vada-pav-batata-vada-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Batata vada served with pav and chutney in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     description: 'This vada pav comes from a simple home setup: a potato filling that is mashed lightly so small bits remain, then tucked into a smooth besan batter and fried until the crust sets evenly. The key technique is keeping the potato mixture seasoned and textured, not a paste, and mixing a light, lump-free batter that coats without dripping heavily. It suits an evening snack or a weekend cook. When done well, the outside turns an even golden crust with a crisp coating, the vada feels warm in the center, and the spiced potato filling carries a clear aroma of mustard, curry leaves, and green chilli.',
     description_hi: 'यह वडा पाव घर में आसानी से बनने वाला स्नैक है: आलू का भरावन हल्का मैश किया जाता है ताकि छोटे टुकड़े रहें, फिर स्मूद बेसन के बैटर में लपेटकर समान रंग का क्रस्ट आने तक तला जाता है। मुख्य तरीका यह है कि आलू का मिश्रण मसालेदार पर पेस्ट जैसा न बने, और बैटर हल्का व गुठली-रहित हो ताकि ठीक से कोट करे। शाम के नाश्ते या वीकेंड कुकिंग के लिए ठीक है। सही होने पर बाहर समान सुनहरा और कुरकुरा क्रस्ट दिखे, बीच में गर्म भरावन हो, और राई, करी पत्ता व हरी मिर्च की खुशबू साफ आए।',
     substitution_tip: 'Use pav buns or soft dinner rolls if pav is not available. For a vegan version, toast buns with oil instead of ghee and confirm the buns have no dairy. If green chutney is not ready, a simple coriander-mint chutney from the fridge can stand in for serving.',
@@ -5662,6 +5680,9 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Sunday Feast'],
     image_url: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=1200&q=85',
+    description: 'This mutton curry is made in stages. Onions and spices are browned well first, the meat is seared in that base, and then everything is left to simmer until the bone-in pieces are tender. A low flame through the long cook keeps the meat soft and lets the gravy thicken without catching on the bottom of the pot.',
+    description_hi: 'यह मटन करी चरणों में बनती है। पहले प्याज और मसाले अच्छी तरह भूरा जाता है, फिर मांस को उसी बेस में सियर किया जाता है और आख़िर में हड्डी वाले टुकड़े नरम होने तक धीमी आंच पर पकाया जाता है। लंबे पकाने में कम आंच मांस को नरम रखती है और ग्रेवी को बर्तन के तले से चिपकाए बिना गाढ़ी करती है।',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as homestyle-mutton-curry-slow-simmered-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Bone-in mutton curry in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'Use goat meat (mutton) on the bone for best flavor. If using pressure cooker, reduce simmer time after pressure cooking to adjust gravy consistency.',
     finishing_notes: {
       best_served_with: 'Steamed rice, jeera rice, roti, or paratha. Onion rings and lemon on the side are common.',
@@ -5685,6 +5706,8 @@ const RAW_RECIPES = [
       { name_en: 'Water', name_hi: 'पानी', quantity: 2.5, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
       { name_en: 'Coriander leaves (chopped)', name_hi: 'हरा धनिया (कटा)', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (rates vary by city, cut and season): about ₹650–₹900 in many Indian cities as of December 2026. Bone-in mutton is the largest cost; onion, tomato, ghee and spices make up the rest. This is only an estimate, so use the cost calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर, कट और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹650–₹900। सबसे बड़ा खर्च हड्डी वाला मटन है; बाकी प्याज, टमाटर, घी और मसालों का है। यह सिर्फ अनुमान है।',
     steps: [
       { step_number: 1, title_en: 'Marinate mutton', title_hi: 'मटन मैरिनेट करें', time_display: '20–30 mins (or longer if time)', heat_level: 'No heat', timer_seconds: 1200, instruction_en: 'Clean mutton and pat dry. Mix with 2 tbsp yogurt, 1 tbsp ginger-garlic paste, 0.5 tsp turmeric, 0.5 tsp salt, and 0.5 tsp chili powder. Rest for at least 20 minutes (up to 2 hours refrigerated) for better flavor.', instruction_hi: 'मटन साफ कर सुखाएं। 2 चम्मच दही, 1 चम्मच अदरक-लहसुन पेस्ट, 0.5 चम्मच हल्दी, 0.5 चम्मच नमक, 0.5 चम्मच मिर्च मिलाएं। कम से कम 20 मिनट रखें (2 घंटे तक फ्रिज में रख सकते हैं)।', tip_en: 'Longer marination helps tenderize and flavor the meat.', tip_hi: 'लंबा मैरिनेट मीट को नरम और स्वादिष्ट बनाता है।' },
       { step_number: 2, title_en: 'Brown onions and bloom spices', title_hi: 'प्याज भूनें और मसाले चलाएं', time_display: '10–12 mins', heat_level: 'Medium flame', timer_seconds: 660, instruction_en: 'Heat oil or ghee in a heavy-bottom pot. Add bay leaf and whole spices; sauté 30 seconds. Add onions and cook until deep golden brown, stirring often. Add remaining ginger-garlic paste and cook 1 minute.', instruction_hi: 'गहरे बर्तन में तेल/घी गर्म करें। तेज पत्ता और खड़े मसाले 30 सेकंड भूनें। प्याज डालकर गहरा सुनहरा होने तक भूनें। बचा अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएं।', tip_en: 'Good browning builds flavor; avoid burning by stirring and adjusting heat.', tip_hi: 'अच्छी भूनाई स्वाद बढ़ाती है; जलने से बचने के लिए चलाते रहें।' },
@@ -5756,6 +5779,9 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Quick Dinner'],
     image_url: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=85',
+    description: 'The gravy is cooked first and the fish goes in only at the end. That is the simplest way to keep pieces whole in an onion-tomato curry: the base gets enough time on the stove, while the fish just sits in the sauce until it turns opaque and flakes with a fork.',
+    description_hi: 'ग्रेवी पहले पकाई जाती है और मछली आख़िर में डाली जाती है। प्याज-टमाटर वाली करी में टुकड़े साबुत रखने का यही सीधा तरीका है: बेस को चूल्हे पर पर्याप्त समय मिलता है, और मछली सिर्फ उबली हुई ग्रेवी में तब तक रहती है जब तक सफ़ेद होकर काँटे से टुकड़ों में न हो जाए।',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as homestyle-fish-curry-onion-tomato-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Fish pieces in onion tomato gravy in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'Use firm white fish (rohu, katla, or tilapia). Marinate briefly with turmeric and salt to reduce fishy smell. Avoid over-stirring after adding fish to prevent breaking.',
     finishing_notes: {
       best_served_with: 'Steamed rice is traditional. A squeeze of lemon and sliced onion can be served on the side.',
@@ -5777,6 +5803,8 @@ const RAW_RECIPES = [
       { name_en: 'Water', name_hi: 'पानी', quantity: 1.5, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
       { name_en: 'Coriander leaves (chopped)', name_hi: 'हरा धनिया (कटा)', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (fish rates change with species and season): about ₹250–₹400 in many Indian cities as of December 2026. Fish is the main cost; onion, tomato, oil and spices add the rest. This is only an estimate, so use the cost calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (मछली के दाम जाति और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹250–₹400। मुख्य खर्च मछली का है; बाकी प्याज, टमाटर, तेल और मसालों का। यह सिर्फ अनुमान है।',
     steps: [
       { step_number: 1, title_en: 'Marinate fish', title_hi: 'फिश मैरिनेट करें', time_display: '10 mins', heat_level: 'No heat', timer_seconds: 600, instruction_en: 'Pat fish pieces dry. Rub with 0.5 tsp turmeric and 0.5 tsp salt. Rest for 10 minutes while you prepare masala.', instruction_hi: 'फिश के टुकड़े पोंछें। 0.5 चम्मच हल्दी और 0.5 चम्मच नमक लगाएं। मसाला बनाते समय 10 मिनट रखें।', tip_en: 'Light marination helps reduce strong odor and seasons the fish.', tip_hi: 'हल्का मैरिनेट महक कम करता है और स्वाद देता है।' },
       { step_number: 2, title_en: 'Prepare onion-tomato masala', title_hi: 'प्याज-टमाटर मसाला बनाएं', time_display: '8–10 mins', heat_level: 'Medium flame', timer_seconds: 540, instruction_en: 'Heat oil in a wide pan. Add cumin seeds; when they crackle add onions and sauté until golden. Add ginger-garlic paste and cook 1 minute. Add tomatoes, turmeric, red chili powder, coriander powder, and salt; cook until tomatoes soften and oil separates, about 6–8 minutes.', instruction_hi: 'चौड़े पैन में तेल गर्म करें। जीरा डालें, चटकने पर प्याज सुनहरा भूनें। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएं। टमाटर, हल्दी, मिर्च, धनिया पाउडर, नमक डालकर तेल अलग होने तक 6–8 मिनट पकाएं।', tip_en: 'A wide pan helps later when placing fish pieces without crowding.', tip_hi: 'चौड़ा पैन बाद में फिश रखने में मदद करता है।' },
