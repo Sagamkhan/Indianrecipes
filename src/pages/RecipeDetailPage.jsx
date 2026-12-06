@@ -268,6 +268,26 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
   const progressPercent = totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0;
 
+  // Hero image preload (LCP) for recipe pages
+  let preloadImageUrl = null;
+  let preloadImageSrcSet = null;
+  let preloadImageSizes = null;
+  const heroSrc = recipe?.image_url || '';
+  if (heroSrc && heroSrc.includes('images.unsplash.com')) {
+    const cleanUrl = heroSrc.split('?')[0];
+    preloadImageUrl = `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75`;
+    preloadImageSrcSet = [
+      `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=72 400w`,
+      `${cleanUrl}?w=600&h=375&auto=format&fit=crop&q=74 600w`,
+      `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75 750w`,
+      `${cleanUrl}?w=900&h=563&auto=format&fit=crop&q=75 900w`,
+      `${cleanUrl}?w=1200&h=750&auto=format&fit=crop&q=78 1200w`
+    ].join(', ');
+    preloadImageSizes = '(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px';
+  } else if (heroSrc && typeof heroSrc === 'string' && heroSrc.trim()) {
+    preloadImageUrl = heroSrc.startsWith('http') ? heroSrc : (heroSrc.startsWith('/') ? heroSrc : `/${heroSrc}`);
+  }
+
   return (
     <article 
       dir={currentLang === 'ur' ? 'rtl' : 'ltr'}
@@ -284,6 +304,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         ogType="article"
         publishedTime={recipe.date_published || recipe.datePublished || null}
         modifiedTime={recipe.date_modified || recipe.date_published || recipe.datePublished || null}
+        preloadImage={preloadImageUrl}
+        preloadImageSrcSet={preloadImageSrcSet}
+        preloadImageSizes={preloadImageSizes}
         breadcrumbs={[
           { name: currentLang === 'hi' ? 'होम' : 'Home', item: currentLang === 'hi' ? '/hi' : '/' },
           { name: currentLang === 'hi' ? 'रेसिपीज़' : 'Recipes', item: currentLang === 'hi' ? '/hi/recipes' : '/recipes' },

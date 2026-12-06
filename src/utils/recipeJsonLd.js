@@ -38,7 +38,7 @@ export function getZaaykaOrganization() {
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}/zaayka-logo.png`
+      url: `${SITE_URL}/zaayka-logo.webp`
     },
     description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering Indian recipes developed for home kitchens with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
     inLanguage: ['en', 'hi'],

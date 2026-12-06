@@ -100,7 +100,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
 }
 
 /**
- * Curated high-relevance topic cluster mappings for all 31 recipes
+ * Curated high-relevance topic cluster mappings for all recipes
  */
 const SIBLING_CLUSTER_MAP = {
   // Sabzi cluster

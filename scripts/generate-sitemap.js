@@ -41,8 +41,10 @@ export async function generateSitemap() {
   const corePages = [
     { enPath: '', hiPath: '/hi', lastmod: '2026-11-27' },
     { enPath: '/recipes', hiPath: '/hi/recipes', lastmod: '2026-11-27' },
+    { enPath: '/categories', hiPath: '/hi/categories', lastmod: '2026-12-06' },
     { enPath: '/festivals', hiPath: '/hi/festivals', lastmod: '2026-11-25' },
     { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', lastmod: '2026-11-25' },
+    { enPath: '/glossary', hiPath: '/hi/glossary', lastmod: '2026-12-06' },
     { enPath: '/about', hiPath: '/hi/about', lastmod: '2026-11-24' },
     { enPath: '/contact-us', hiPath: '/hi/contact-us', lastmod: '2026-11-20' },
     { enPath: '/editorial-policy', hiPath: '/hi/editorial-policy', lastmod: '2026-11-22' },

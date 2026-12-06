@@ -1417,9 +1417,16 @@ const hubPages = [
   {
     path: 'recipes',
     titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
-    descEn: 'Browse 31+ kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
+    descEn: 'Browse 40+ kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
     titleHi: 'सभी भारतीय रेसिपीज़ — बिरयानी, पनीर व दाल | Zaayka',
     descHi: 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
+  },
+  {
+    path: 'glossary',
+    titleEn: 'Kitchen Glossary & Indian Cooking Guides | Zaayka',
+    descEn: 'Understand Indian cooking terms and staples—garam masala, tadka, tamarind (imli), paneer—and how to use them in everyday home recipes.',
+    titleHi: 'रसोई शब्दावली और भारतीय कुकिंग गाइड | Zaayka',
+    descHi: 'भारतीय रसोई के शब्द और सामग्री समझें—गरम मसाला, तड़का, इमली, पनीर—और रोज़मर्रा की रेसिपी में सही उपयोग जानें।'
   },
   {
     path: 'festivals',
@@ -1483,6 +1490,7 @@ function buildHubRootHtml(hub, lang = 'en') {
   const isFestivals = hub.path === 'festivals';
   const isCategories = hub.path === 'categories';
   const isMethodology = hub.path === 'methodology';
+  const isGlossary = hub.path === 'glossary';
 
   let bodyContent = '';
 
@@ -1723,6 +1731,30 @@ function buildHubRootHtml(hub, lang = 'en') {
           <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="inline-block px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-black uppercase tracking-wider">${escapeHtml(content.cta.primaryLabel)}</a>
         </div>
       </div>
+    `;
+  } else if (isGlossary) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <p class="text-sm sm:text-base">भारतीय रसोई के सामान्य शब्द और सामग्री—सरल व्याख्या और उपयोग। यह पृष्ठ शुरुआती गाइड के रूप में है; विस्तृत इंटरैक्टिव संस्करण ऐप में उपलब्ध है।</p>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>गरम मसाला:</strong> अंत में डाला जाने वाला गर्म तासीर मसाला मिश्रण; खुशबू और गहराई देता है।</li>
+          <li><strong>तड़का (छौंक):</strong> गर्म तेल/घी में मसाले भूनकर डिश पर डालना, जिससे सुगंध निकलती है।</li>
+          <li><strong>इमली (तेंदु):</strong> चटनी, सांभर आदि में खट्टापन के लिए; भिगोकर गूदा छानें या पेस्ट सीमित मात्रा में लें।</li>
+          <li><strong>पनीर:</strong> ताजा चीज़; ग्रेवी में डालने से पहले गुनगुने पानी में भिगोकर नरम करें, तेज उबाल न दें।</li>
+        </ul>
+        <p><a href="/hi/recipes" class="text-[#C2410C] font-bold underline">रेसिपीज़ देखें →</a></p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <p class="text-sm sm:text-base">Plain-language notes on common Indian kitchen terms and staples. This is a starter guide; the full interactive view is available in the app.</p>
+        <ul class="list-disc list-inside space-y-2">
+          <li><strong>Garam masala:</strong> A warming spice blend added near the end of cooking for aroma and depth.</li>
+          <li><strong>Tadka (tempering):</strong> Blooming whole spices in hot oil or ghee and pouring over a dish to release fragrance.</li>
+          <li><strong>Tamarind (imli):</strong> Tangy pulp for chutneys and curries; soak and strain, or use paste sparingly.</li>
+          <li><strong>Paneer:</strong> Fresh non-melting cheese; soak briefly in warm water before gravies and avoid hard boiling after adding.</li>
+        </ul>
+        <p><a href="/recipes" class="text-[#C2410C] font-bold underline">Browse recipes →</a></p>
+      </section>
     `;
   } else if (isRecipes) {
     const catalogCardsHtml = INITIAL_RECIPES.map(r => {

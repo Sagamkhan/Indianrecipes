@@ -36,6 +36,7 @@ const CookingModeModal = lazyWithRetry(() => import('./components/CookingModeMod
 const AdminLoginGate = lazyWithRetry(() => import('./components/AdminLoginGate'));
 const LegalPage = lazyWithRetry(() => import('./pages/LegalPage'));
 const MethodologyPage = lazyWithRetry(() => import('./pages/MethodologyPage'));
+const GlossaryPage = lazyWithRetry(() => import('./pages/GlossaryPage'));
 const CookingModePage = lazyWithRetry(() => import('./pages/CookingModePage'));
 const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'));
 const AdminRecipeFormPage = lazyWithRetry(() => import('./pages/AdminRecipeFormPage'));
@@ -413,6 +414,9 @@ function AppContent() {
 
     if (coreRoute === '/methodology') {
       return <MethodologyPage onNavigate={navigate} />;
+    }
+    if (coreRoute === '/glossary' || coreRoute === '/guides' || coreRoute.startsWith('/glossary/')) {
+      return <GlossaryPage onNavigate={navigate} />;
     }
 
     if (legalRoutes.includes(coreRoute)) {

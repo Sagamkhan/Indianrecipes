@@ -41,6 +41,18 @@
 33. [Paneer Tikka Dum Biryani (Smoky Layered Rice)](#recipe-tikka-dum-biryani) — Hyderabadi (Dum Biryani & Royal Rice)
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
+36. [Simple Vegetable Dum Biryani](#recipe-veg-dum-biryani) — Hyderabadi (Eid & Celebration Special)
+37. [Mumbai Vada Pav with Dry Garlic Chutney](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
+38. [Mumbai Street-Style Pav Bhaji](#recipe-pav-bhaji) — Mumbai Street Food (Street Food Classics)
+39. [Indo-Chinese Veg Fried Rice](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
+40. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
+41. [Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
+42. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
+43. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
+44. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
+45. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
+46. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
+47. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 
 ---
 
@@ -856,7 +868,7 @@ Authentic Mawa Gujiya (also cherished as Karanji in Maharashtra and Nevri in Goa
 For the crust, use fine unbleached maida kneaded with warm desi ghee to ensure a crisp, flaky bite. For the filling, choose fresh, soft mawa (khoya) from a trusted dairy. It should be slow-roasted in a pan until it turns pale pink and releases a nutty aroma; this deepens flavor and prevents the gujiya from spoiling quickly. Chironji (charoli seeds) are traditional in North Indian gujiyas, offering a subtle almond-like crunch. Add freshly grated desiccated coconut, chopped cashews, green cardamom powder, and golden raisins that swell and add juicy sweetness. Use boora or fine cane sugar to sweeten the cooled filling.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-Two technical details guarantee perfect gujiyas. First, allow your filling to cool completely to room temperature before assembling; warm mawa will release steam and melt the pastry seam during frying. Second, brush the inner rim with water or milk and press firmly before crimping or hand-pleating (gothna). A good seal helps prevent filling from leaking into hot ghee. Fry slowly on medium-low flame for about fifteen minutes until pale golden. High heat can cause bubbles and uneven texture.
+Two technical details ensure perfect gujiyas. First, allow your filling to cool completely to room temperature before assembling; warm mawa will release steam and melt the pastry seam during frying. Second, brush the inner rim with water or milk and press firmly before crimping or hand-pleating (gothna). A good seal helps prevent filling from leaking into hot ghee. Fry slowly on medium-low flame for about fifteen minutes until pale golden. High heat can cause bubbles and uneven texture.
 
 #### 5. Best Ways to Serve, Pair & Store
 Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets into shatteringly crisp layers. Serve them as the centerpiece sweet of your Holi or Diwali spread. If you prefer a richer finish, some gujiyas can be dipped briefly in warm saffron sugar syrup (Chasni Gujiya). Dry mawa gujiyas keep exceptionally well in an airtight tin for up to ten days at room temperature, or up to three weeks in the refrigerator. Enjoy at room temperature for the best contrast between crisp pastry and soft, nutty filling.
@@ -3226,7 +3238,7 @@ Place thick (jada) poha in a colander or mesh strainer. Rinse under cold tap wat
 
 #### Step 2: Pre-Season the Moist Flakes (1 min) [Heat: No Heat (Season)]
 While still in the colander, sprinkle 1 tsp salt, 1 tsp sugar, and 1/4 tsp turmeric powder directly over the moist poha. Gently toss with your fingertips to distribute color and seasoning evenly.
-- **Chef Pro Tip**: Pre-seasoning guarantees uniform bright yellow color without harsh pan-stirring.
+- **Chef Pro Tip**: Pre-seasoning ensures uniform bright yellow color without harsh pan-stirring.
 - **Kitchen Caution**: Toss lightly so delicate hydrated flakes do not get crushed.
 
 #### Step 3: Crisp Peanuts in Hot Oil (2 mins) [Heat: Medium Flame]
@@ -3706,5 +3718,862 @@ A: Store gravy and koftas separately in the fridge for up to 2 days. Warm the gr
 
 **Q: Why do malai koftas break while frying or in the gravy, and how do I prevent it?**
 A: Koftas break when the paneer-potato mix is too wet, over-kneaded, or fried in very hot oil. Squeeze grated paneer lightly, add cornflour to bind, shape gently, and fry on medium heat. Always add fried koftas to warm gravy just before serving instead of boiling them.
+
+---
+
+<a id="recipe-veg-dum-biryani"></a>
+## 36. Simple Vegetable Dum Biryani
+- **Canonical URL**: https://www.zaayka.in/recipe/veg-dum-biryani
+- **Hindi Title**: सिंपल वेजिटेबल दम बिरयानी
+- **Cuisine Region**: Hyderabadi
+- **Category**: Eid & Celebration Special
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 30 minutes | **Cook Time**: 45 minutes | **Total Time**: 75 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹216 for 4 servings (~₹54 / serving)
+- **Nutrition Facts (Per Serving)**: 420 kcal, 10g Protein, 68g Carbs, 12g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Simple Vegetable Dum Biryani takes approximately 75 minutes to prepare (30 mins prep, 45 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹216 (~₹54 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 2 cups undefined [Grains]
+- 1 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 0.5 cup undefined [Dairy]
+- 2 large undefined [Vegetables]
+- 1 piece undefined [Vegetables]
+- 1.5 tbsp undefined [Spices]
+- 2 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 tbsp undefined [Spices]
+- 0.25 cup undefined [Herbs]
+- 0.25 cup undefined [Herbs]
+- 2 tbsp undefined [Dairy]
+- 3 tbsp undefined [Fats]
+- 1 tbsp undefined [Fats]
+- 1.5 tsp undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (20 mins) [Heat: High flame then simmer]
+
+
+#### Step 2: undefined (15 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (5 mins) [Heat: No heat]
+
+
+#### Step 4: undefined (20 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use mixed frozen vegetables if fresh are unavailable. For a richer aroma, add a few drops of kewra water with saffron milk.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Cooled raita, sliced onions with lemon, and a simple salad.
+- **Storage & Reheating**: Refrigerator: 2 days in airtight container. Reheat: covered pan on low heat with a splash of water for 5–7 minutes, or microwave covered in short bursts.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Simple Vegetable Dum Biryani and how do the built-in step timers work?**
+A: Simple Vegetable Dum Biryani requires a total of 75 minutes (30 minutes of active prep and 45 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming, simmering, and fragrant dum layering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Simple Vegetable Dum Biryani is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Simple Vegetable Dum Biryani?**
+A: Core ingredients for 4 servings feature Basmati Rice, Carrot (diced), Beans (chopped), Potato (diced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use mixed frozen vegetables if fresh are unavailable. For a richer aroma, add a few drops of kewra water with saffron milk.
+
+**Q: How do I store leftover Simple Vegetable Dum Biryani and what is the best reheating method?**
+A: Refrigerator: 2 days in airtight container. Reheat: covered pan on low heat with a splash of water for 5–7 minutes, or microwave covered in short bursts.
+
+---
+
+<a id="recipe-mumbai-vada-pav"></a>
+## 37. Mumbai Vada Pav with Dry Garlic Chutney
+- **Canonical URL**: https://www.zaayka.in/recipe/mumbai-vada-pav
+- **Hindi Title**: मुंबई वडा पाव ड्राई लहसुन चटनी के साथ
+- **Cuisine Region**: Mumbai Street Food
+- **Category**: Snack & Street Food
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 20 minutes | **Cook Time**: 25 minutes | **Total Time**: 45 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹237 for 4 servings (~₹59 / serving)
+- **Nutrition Facts (Per Serving)**: 310 kcal, 6g Protein, 42g Carbs, 13g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Mumbai Vada Pav with Dry Garlic Chutney takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹237 (~₹59 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 4 piece undefined [Grains]
+- 3 piece undefined [Vegetables]
+- 2 piece undefined [Spices]
+- 1 tbsp undefined [Spices]
+- 8 cloves undefined [Spices]
+- 1 tsp undefined [Spices]
+- 8 piece undefined [Herbs]
+- 0.5 tsp undefined [Spices]
+- 0.25 tsp undefined [Spices]
+- 1 tbsp undefined [Vegetables]
+- 2 tbsp undefined [Herbs]
+- 1 cup undefined [Grains]
+- 2 tbsp undefined [Grains]
+- 0.5 tsp undefined [Spices]
+- 0.25 tsp undefined [Spices]
+- 1.25 tsp undefined [Spices]
+- 1.5 cups undefined [Fats]
+- 0.25 cup undefined [Pantry]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10 mins) [Heat: Medium flame]
+
+
+#### Step 2: undefined (8 mins) [Heat: Low flame]
+
+
+#### Step 3: undefined (15 mins) [Heat: Medium-high flame]
+
+
+#### Step 4: undefined (2 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use pav buns or soft dinner rolls if pav is unavailable. For vegan, use oil instead of ghee for toasting and check bun ingredients.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Green chutney, fried green chilies, and hot chai.
+- **Storage & Reheating**: Batata vada filling: refrigerate up to 1 day. Assemble just before serving. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes to restore crispness.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Mumbai Vada Pav with Dry Garlic Chutney and how do the built-in step timers work?**
+A: Mumbai Vada Pav with Dry Garlic Chutney requires a total of 45 minutes (20 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Mumbai Vada Pav with Dry Garlic Chutney is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Vada Pav with Dry Garlic Chutney?**
+A: Core ingredients for 4 servings feature Pav buns, Potatoes (boiled, mashed), Green chilies (chopped), Ginger (grated). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use pav buns or soft dinner rolls if pav is unavailable. For vegan, use oil instead of ghee for toasting and check bun ingredients.
+
+**Q: How do I store leftover Mumbai Vada Pav with Dry Garlic Chutney and what is the best reheating method?**
+A: Batata vada filling: refrigerate up to 1 day. Assemble just before serving. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes to restore crispness.
+
+---
+
+<a id="recipe-pav-bhaji"></a>
+## 38. Mumbai Street-Style Pav Bhaji
+- **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
+- **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी
+- **Cuisine Region**: Mumbai Street Food
+- **Category**: Street Food Classics
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 20 minutes | **Cook Time**: 30 minutes | **Total Time**: 50 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹248 for 4 servings (~₹62 / serving)
+- **Nutrition Facts (Per Serving)**: 380 kcal, 9g Protein, 52g Carbs, 15g Fat, 7g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Mumbai Street-Style Pav Bhaji takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹248 (~₹62 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 2 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 1.5 cup undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 2 tbsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 4 tbsp undefined [Fats]
+- 1 tbsp undefined [Fats]
+- 1 tbsp undefined [Vegetables]
+- 2 tbsp undefined [Herbs]
+- 1.25 tsp undefined [Spices]
+- 8 piece undefined [Grains]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (15 mins) [Heat: High flame then simmer]
+
+
+#### Step 2: undefined (15 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (12 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (3 mins) [Heat: Low-medium flame]
+
+
+### Smart Ingredient Substitutions
+Use butter substitute for a lighter version, but traditional taste comes from butter. Add finely chopped capsicum for extra street-style flavor.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Buttered toasted pav, chopped onions, lemon wedges, and a dollop of butter on bhaji.
+- **Storage & Reheating**: Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on tawa with a splash of water and butter, mashing again until smooth.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Mumbai Street-Style Pav Bhaji and how do the built-in step timers work?**
+A: Mumbai Street-Style Pav Bhaji requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Mumbai Street-Style Pav Bhaji is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Street-Style Pav Bhaji?**
+A: Core ingredients for 4 servings feature Potatoes (boiled, mashed), Cauliflower (boiled, mashed), Green peas (boiled), Capsicum (finely chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use butter substitute for a lighter version, but traditional taste comes from butter. Add finely chopped capsicum for extra street-style flavor.
+
+**Q: How do I store leftover Mumbai Street-Style Pav Bhaji and what is the best reheating method?**
+A: Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on tawa with a splash of water and butter, mashing again until smooth.
+
+---
+
+<a id="recipe-veg-fried-rice"></a>
+## 39. Indo-Chinese Veg Fried Rice
+- **Canonical URL**: https://www.zaayka.in/recipe/veg-fried-rice
+- **Hindi Title**: इंडो-चाइनीज़ वेज फ्राइड राइस
+- **Cuisine Region**: Indo-Chinese
+- **Category**: Indo-Chinese Favourites
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 15 minutes | **Cook Time**: 15 minutes | **Total Time**: 30 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹117 for 4 servings (~₹29 / serving)
+- **Nutrition Facts (Per Serving)**: 290 kcal, 7g Protein, 48g Carbs, 8g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Indo-Chinese Veg Fried Rice takes approximately 30 minutes to prepare (15 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹117 (~₹29 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 3 cup undefined [Grains]
+- 0.5 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 0.5 cup undefined [Vegetables]
+- 0.25 cup undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1.5 tbsp undefined [Sauces]
+- 1 tsp undefined [Sauces]
+- 0.5 tsp undefined [Spices]
+- 2 tbsp undefined [Fats]
+- 0.75 tsp undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (5 mins) [Heat: No heat]
+
+
+#### Step 2: undefined (6 mins) [Heat: High flame]
+
+
+#### Step 3: undefined (4 mins) [Heat: High flame]
+
+
+#### Step 4: undefined (1 min) [Heat: High flame]
+
+
+### Smart Ingredient Substitutions
+Use day-old cooked rice for best results. For vegan, ensure soy sauce has no added animal products.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Gobi manchurian, chilli paneer, or a light soup.
+- **Storage & Reheating**: Refrigerator: 2 days in airtight container. Reheat in a hot wok or pan on high heat with a splash of water or oil, stirring quickly to avoid sogginess.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Indo-Chinese Veg Fried Rice and how do the built-in step timers work?**
+A: Indo-Chinese Veg Fried Rice requires a total of 30 minutes (15 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Indo-Chinese Veg Fried Rice is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Indo-Chinese Veg Fried Rice?**
+A: Core ingredients for 4 servings feature Cooked rice (day-old, cooled), Carrot (finely chopped), Beans (finely chopped), Capsicum (finely chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use day-old cooked rice for best results. For vegan, ensure soy sauce has no added animal products.
+
+**Q: How do I store leftover Indo-Chinese Veg Fried Rice and what is the best reheating method?**
+A: Refrigerator: 2 days in airtight container. Reheat in a hot wok or pan on high heat with a splash of water or oil, stirring quickly to avoid sogginess.
+
+---
+
+<a id="recipe-gulab-jamun"></a>
+## 40. Khoya Gulab Jamun with Sugar Syrup
+- **Canonical URL**: https://www.zaayka.in/recipe/gulab-jamun
+- **Hindi Title**: खोया गुलाब जामुन शुगर सिरप के साथ
+- **Cuisine Region**: Indian Sweets
+- **Category**: Festive Sweets
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 25 minutes | **Cook Time**: 35 minutes | **Total Time**: 60 minutes
+- **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹180 for 6 servings (~₹30 / serving)
+- **Nutrition Facts (Per Serving)**: 180 kcal, 4g Protein, 30g Carbs, 6g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Khoya Gulab Jamun with Sugar Syrup takes approximately 60 minutes to prepare (25 mins prep, 35 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹180 (~₹30 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 6 Servings)
+- 1.5 cup undefined [Dairy]
+- 3 tbsp undefined [Grains]
+- 0.25 tsp undefined [Spices]
+- 2 tbsp undefined [Dairy]
+- 2 cups undefined [Fats]
+- 2 cup undefined [Pantry]
+- 2 cup undefined [Pantry]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Pantry]
+- 5 piece undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (12 mins) [Heat: Medium flame]
+
+
+#### Step 2: undefined (8 mins) [Heat: No heat]
+
+
+#### Step 3: undefined (15 mins) [Heat: Low flame]
+
+
+#### Step 4: undefined (20 mins (soaking)) [Heat: No heat (soaking)]
+
+
+### Smart Ingredient Substitutions
+If khoya is unavailable, use milk powder dough (milk powder, maida, ghee, milk) as an alternative, but texture will differ slightly.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Warm or at room temperature, garnished with chopped pistachios or almonds.
+- **Storage & Reheating**: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently heating in syrup on low heat for a few minutes, or bring to room temperature.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Khoya Gulab Jamun with Sugar Syrup and how do the built-in step timers work?**
+A: Khoya Gulab Jamun with Sugar Syrup requires a total of 60 minutes (25 minutes of active prep and 35 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Khoya Gulab Jamun with Sugar Syrup is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Khoya Gulab Jamun with Sugar Syrup?**
+A: Core ingredients for 6 servings feature Khoya (mawa), crumbled, Maida (all-purpose flour), Baking soda, Milk (as needed for dough). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If khoya is unavailable, use milk powder dough (milk powder, maida, ghee, milk) as an alternative, but texture will differ slightly.
+
+**Q: How do I store leftover Khoya Gulab Jamun with Sugar Syrup and what is the best reheating method?**
+A: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently heating in syrup on low heat for a few minutes, or bring to room temperature.
+
+---
+
+<a id="recipe-chickpea-falafel-balls"></a>
+## 41. Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)
+- **Canonical URL**: https://www.zaayka.in/recipe/chickpea-falafel-balls
+- **Hindi Title**: क्रिस्पी चना फलाफेल बॉल्स (एयर फ्रायर, ओवन या पैन)
+- **Cuisine Region**: Middle Eastern
+- **Category**: Snack & Street Food
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 30 minutes | **Cook Time**: 20 minutes | **Total Time**: 50 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹114 for 4 servings (~₹29 / serving)
+- **Nutrition Facts (Per Serving)**: 190 kcal, 9g Protein, 24g Carbs, 7g Fat, 6g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Crispy Chickpea Falafel Balls takes approximately 50 minutes to prepare (30 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹114 (~₹29 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 1.5 cup undefined [Legumes]
+- 1 piece undefined [Vegetables]
+- 4 piece undefined [Spices]
+- 0.5 cup undefined [Herbs]
+- 0.25 cup undefined [Herbs]
+- 1 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 tbsp undefined [Vegetables]
+- 2 tbsp undefined [Grains]
+- 3 tbsp undefined [Fats]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (Overnight (8–12 hrs, inactive)) [Heat: No heat]
+
+
+#### Step 2: undefined (10 mins) [Heat: No heat]
+
+
+#### Step 3: undefined (15 mins) [Heat: No heat]
+
+
+#### Step 4: undefined (8–10 mins) [Heat: Medium flame]
+
+
+#### Step 5: undefined (12–15 mins) [Heat: Air fryer 190°C]
+
+
+#### Step 6: undefined (20–25 mins) [Heat: Oven 200°C]
+
+
+### Smart Ingredient Substitutions
+If mixture feels too wet, add 1 tbsp besan and chill for 15 minutes. Do not use canned chickpeas; dried soaked chickpeas are needed for texture.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Tahini sauce, hummus, sliced cucumbers, tomatoes, and warm pita or roti.
+- **Storage & Reheating**: Refrigerator: 3 days in airtight container. Freezer: up to 2 months (freeze uncooked shaped balls on tray then bag). Reheat air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) and how do the built-in step timers work?**
+A: Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) requires a total of 50 minutes (30 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)?**
+A: Core ingredients for 4 servings feature Dried kabuli chana (chickpeas), soaked overnight, Onion (roughly chopped), Garlic cloves, Fresh coriander leaves. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If mixture feels too wet, add 1 tbsp besan and chill for 15 minutes. Do not use canned chickpeas; dried soaked chickpeas are needed for texture.
+
+**Q: How do I store leftover Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) and what is the best reheating method?**
+A: Refrigerator: 3 days in airtight container. Freezer: up to 2 months (freeze uncooked shaped balls on tray then bag). Reheat air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes.
+
+---
+
+<a id="recipe-edamame"></a>
+## 42. Garlic Chili Edamame (Steamed Snack)
+- **Canonical URL**: https://www.zaayka.in/recipe/edamame
+- **Hindi Title**: लहसुन मिर्च एडेमे (स्टीम्ड स्नैक)
+- **Cuisine Region**: East Asian Inspired
+- **Category**: Healthy Snacks
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 5 minutes | **Cook Time**: 10 minutes | **Total Time**: 15 minutes
+- **Servings**: 2 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹3542 for 2 servings (~₹1771 / serving)
+- **Nutrition Facts (Per Serving)**: 140 kcal, 12g Protein, 10g Carbs, 6g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Garlic Chili Edamame takes approximately 15 minutes to prepare (5 mins prep, 10 mins cooking) and serves 2 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹3542 (~₹1771 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 2 Servings)
+- 250 g undefined [Frozen]
+- 1 cup undefined [Pantry]
+- 0.5 tsp undefined [Spices]
+- 1 tbsp undefined [Fats]
+- 2 cloves undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Sauces]
+- 1 tsp undefined [Vegetables]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (5–6 mins) [Heat: Medium flame]
+
+
+#### Step 2: undefined (2–3 mins) [Heat: Low flame]
+
+
+#### Step 3: undefined (1 min) [Heat: No heat]
+
+
+### Smart Ingredient Substitutions
+Use frozen edamame in pods; no need to thaw fully before steaming. For gluten-free, use tamari instead of soy sauce.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: As a warm snack, with rice bowls, or alongside sushi-style meals.
+- **Storage & Reheating**: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minutes or microwaving with a splash of water, covered.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Garlic Chili Edamame (Steamed Snack) and how do the built-in step timers work?**
+A: Garlic Chili Edamame (Steamed Snack) requires a total of 15 minutes (5 minutes of active prep and 10 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Garlic Chili Edamame (Steamed Snack) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Garlic Chili Edamame (Steamed Snack)?**
+A: Core ingredients for 2 servings feature Edamame in pods (frozen), Water (for steaming), Salt, Oil (sesame or neutral). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use frozen edamame in pods; no need to thaw fully before steaming. For gluten-free, use tamari instead of soy sauce.
+
+**Q: How do I store leftover Garlic Chili Edamame (Steamed Snack) and what is the best reheating method?**
+A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minutes or microwaving with a splash of water, covered.
+
+---
+
+<a id="recipe-karela-sabzi"></a>
+## 43. Bharwa-Style Karela Sabzi (Less Bitter)
+- **Canonical URL**: https://www.zaayka.in/recipe/karela-sabzi
+- **Hindi Title**: भरवां स्टाइल करेले की सब्जी (कम कड़वी)
+- **Cuisine Region**: North Indian
+- **Category**: Sabzi & Curries
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 20 minutes | **Cook Time**: 25 minutes | **Total Time**: 45 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹83 for 4 servings (~₹21 / serving)
+- **Nutrition Facts (Per Serving)**: 120 kcal, 3g Protein, 14g Carbs, 6g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Bharwa-Style Karela Sabzi takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹83 (~₹21 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 4 piece undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 1 cup undefined [Vegetables]
+- 1 piece undefined [Vegetables]
+- 2 tbsp undefined [Fats]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.25 tsp undefined [Spices]
+- 1 tsp undefined [Pantry]
+- 0.5 tsp undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (20 mins (includes resting)) [Heat: No heat]
+
+
+#### Step 2: undefined (12–15 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (8–10 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (2 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Roti or phulka and dal; a squeeze of lemon at the table can brighten flavors.
+- **Storage & Reheating**: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Bharwa-Style Karela Sabzi (Less Bitter) and how do the built-in step timers work?**
+A: Bharwa-Style Karela Sabzi (Less Bitter) requires a total of 45 minutes (20 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Bharwa-Style Karela Sabzi (Less Bitter) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Bharwa-Style Karela Sabzi (Less Bitter)?**
+A: Core ingredients for 4 servings feature Karela (bitter gourd), medium, Salt (for rubbing/debittering), Onion (finely chopped), Tomato (finely chopped, optional). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.
+
+**Q: How do I store leftover Bharwa-Style Karela Sabzi (Less Bitter) and what is the best reheating method?**
+A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.
+
+---
+
+<a id="recipe-homestyle-chicken-curry"></a>
+## 44. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
+- **Canonical URL**: https://www.zaayka.in/recipe/homestyle-chicken-curry
+- **Hindi Title**: घर जैसा चिकन करी (रोज़मर्रा की प्याज-टमाटर ग्रेवी)
+- **Cuisine Region**: North Indian
+- **Category**: Chicken Curry
+- **Dietary Type**: Non-Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 15 minutes | **Cook Time**: 35 minutes | **Total Time**: 50 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹359 for 4 servings (~₹90 / serving)
+- **Nutrition Facts (Per Serving)**: 320 kcal, 28g Protein, 12g Carbs, 18g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Homestyle Chicken Curry takes approximately 50 minutes to prepare (15 mins prep, 35 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹359 (~₹90 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 750 g undefined [Meat & Poultry]
+- 2 cup undefined [Vegetables]
+- 1.5 cup undefined [Vegetables]
+- 1.5 tbsp undefined [Spices]
+- 2 piece undefined [Spices]
+- 3 tbsp undefined [Dairy]
+- 3 tbsp undefined [Fats]
+- 1 piece undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1.25 tsp undefined [Spices]
+- 1.5 cup undefined [Pantry]
+- 2 tbsp undefined [Herbs]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10 mins) [Heat: No heat]
+
+
+#### Step 2: undefined (8–10 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (6–8 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (18–22 mins) [Heat: Medium-low flame]
+
+
+#### Step 5: undefined (2 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use bone-in chicken for deeper flavor; if using boneless, reduce simmer time by 5–8 minutes to avoid drying.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice, jeera rice, or roti. A side of sliced onion and lemon complements the gravy.
+- **Storage & Reheating**: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a splash of water, stirring occasionally.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) and how do the built-in step timers work?**
+A: Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) requires a total of 50 minutes (15 minutes of active prep and 35 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)?**
+A: Core ingredients for 4 servings feature Chicken (curry cut, bone-in), Onion (finely chopped), Tomato (finely chopped), Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use bone-in chicken for deeper flavor; if using boneless, reduce simmer time by 5–8 minutes to avoid drying.
+
+**Q: How do I store leftover Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) and what is the best reheating method?**
+A: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a splash of water, stirring occasionally.
+
+---
+
+<a id="recipe-egg-curry"></a>
+## 45. Anda Curry (Homestyle Egg Curry)
+- **Canonical URL**: https://www.zaayka.in/recipe/egg-curry
+- **Hindi Title**: अंडा करी (घर जैसा)
+- **Cuisine Region**: North Indian
+- **Category**: Egg Curry
+- **Dietary Type**: Non-Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 10 minutes | **Cook Time**: 25 minutes | **Total Time**: 35 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹137 for 4 servings (~₹34 / serving)
+- **Nutrition Facts (Per Serving)**: 240 kcal, 14g Protein, 10g Carbs, 16g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Anda Curry takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹137 (~₹34 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 6 piece undefined [Meat & Poultry]
+- 1.5 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 2 tbsp undefined [Fats]
+- 0.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.75 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 cup undefined [Pantry]
+- 2 tbsp undefined [Herbs]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10–12 mins (boiling, can be done ahead)) [Heat: High flame then simmer]
+
+
+#### Step 2: undefined (10 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (6–8 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (4–5 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Boil eggs ahead and refrigerate for up to 2 days. For a richer gravy, add 1 tablespoon cream at the end (off heat).
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice, jeera rice, roti, or paratha. Sliced onions and lemon work well on the side.
+- **Storage & Reheating**: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid boiling hard after eggs are added to prevent rubbery texture.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Anda Curry (Homestyle Egg Curry) and how do the built-in step timers work?**
+A: Anda Curry (Homestyle Egg Curry) requires a total of 35 minutes (10 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Anda Curry (Homestyle Egg Curry) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Anda Curry (Homestyle Egg Curry)?**
+A: Core ingredients for 4 servings feature Eggs (boiled, peeled), Onion (finely chopped), Tomato (finely chopped or puree), Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Boil eggs ahead and refrigerate for up to 2 days. For a richer gravy, add 1 tablespoon cream at the end (off heat).
+
+**Q: How do I store leftover Anda Curry (Homestyle Egg Curry) and what is the best reheating method?**
+A: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid boiling hard after eggs are added to prevent rubbery texture.
+
+---
+
+<a id="recipe-mutton-curry"></a>
+## 46. Homestyle Mutton Curry (Slow-Simmered)
+- **Canonical URL**: https://www.zaayka.in/recipe/mutton-curry
+- **Hindi Title**: घर जैसा मटन करी (धीमी आंच पर पकी)
+- **Cuisine Region**: North Indian
+- **Category**: Mutton Curry
+- **Dietary Type**: Non-Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 20 minutes | **Cook Time**: 60 minutes | **Total Time**: 80 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹747 for 4 servings (~₹187 / serving)
+- **Nutrition Facts (Per Serving)**: 420 kcal, 34g Protein, 10g Carbs, 26g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Homestyle Mutton Curry takes approximately 80 minutes to prepare (20 mins prep, 60 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹747 (~₹187 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 750 g undefined [Meat & Poultry]
+- 2 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 2 tbsp undefined [Spices]
+- 4 tbsp undefined [Dairy]
+- 3 tbsp undefined [Fats]
+- 1 piece undefined [Spices]
+- 1 tbsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1.5 tsp undefined [Spices]
+- 2 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 0.75 tsp undefined [Spices]
+- 1.5 tsp undefined [Spices]
+- 2.5 cup undefined [Pantry]
+- 2 tbsp undefined [Herbs]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (20–30 mins (or longer if time)) [Heat: No heat]
+
+
+#### Step 2: undefined (10–12 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (8–10 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (8–10 mins) [Heat: Medium-high flame]
+
+
+#### Step 5: undefined (45–55 mins) [Heat: Low flame]
+
+
+#### Step 6: undefined (2 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use goat meat (mutton) on the bone for best flavor. If using pressure cooker, reduce simmer time after pressure cooking to adjust gravy consistency.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice, jeera rice, roti, or paratha. Onion rings and lemon on the side are common.
+- **Storage & Reheating**: Refrigerator: 3 days. Flavor often improves next day. Reheat on low flame with a splash of water; avoid boiling hard.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Homestyle Mutton Curry (Slow-Simmered) and how do the built-in step timers work?**
+A: Homestyle Mutton Curry (Slow-Simmered) requires a total of 80 minutes (20 minutes of active prep and 60 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Homestyle Mutton Curry (Slow-Simmered) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Homestyle Mutton Curry (Slow-Simmered)?**
+A: Core ingredients for 4 servings feature Mutton (goat meat, curry cut, bone-in), Onion (finely chopped), Tomato (finely chopped), Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use goat meat (mutton) on the bone for best flavor. If using pressure cooker, reduce simmer time after pressure cooking to adjust gravy consistency.
+
+**Q: How do I store leftover Homestyle Mutton Curry (Slow-Simmered) and what is the best reheating method?**
+A: Refrigerator: 3 days. Flavor often improves next day. Reheat on low flame with a splash of water; avoid boiling hard.
+
+---
+
+<a id="recipe-fish-curry"></a>
+## 47. Homestyle Fish Curry (Onion-Tomato Gravy)
+- **Canonical URL**: https://www.zaayka.in/recipe/fish-curry
+- **Hindi Title**: घर जैसा फिश करी (प्याज-टमाटर ग्रेवी)
+- **Cuisine Region**: North Indian
+- **Category**: Fish Curry
+- **Dietary Type**: Non-Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 15 minutes | **Cook Time**: 20 minutes | **Total Time**: 35 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹177 for 4 servings (~₹44 / serving)
+- **Nutrition Facts (Per Serving)**: 260 kcal, 24g Protein, 8g Carbs, 14g Fat, 1g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Homestyle Fish Curry takes approximately 35 minutes to prepare (15 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹177 (~₹44 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+
+
+### Ingredients List (for 4 Servings)
+- 500 g undefined [Seafood]
+- 0.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1.5 cup undefined [Vegetables]
+- 1 cup undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 3 tbsp undefined [Fats]
+- 0.5 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1.5 cup undefined [Pantry]
+- 2 tbsp undefined [Herbs]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10 mins) [Heat: No heat]
+
+
+#### Step 2: undefined (8–10 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (4–5 mins) [Heat: Medium flame]
+
+
+#### Step 4: undefined (6–8 mins) [Heat: Low-medium flame]
+
+
+#### Step 5: undefined (1–2 mins) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use firm white fish (rohu, katla, or tilapia). Marinate briefly with turmeric and salt to reduce fishy smell. Avoid over-stirring after adding fish to prevent breaking.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice is traditional. A squeeze of lemon and sliced onion can be served on the side.
+- **Storage & Reheating**: Refrigerator: 1–2 days. Reheat gently on low heat; fish can break if stirred hard. Freezing is not recommended for best texture.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Homestyle Fish Curry (Onion-Tomato Gravy) and how do the built-in step timers work?**
+A: Homestyle Fish Curry (Onion-Tomato Gravy) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Homestyle Fish Curry (Onion-Tomato Gravy) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Homestyle Fish Curry (Onion-Tomato Gravy)?**
+A: Core ingredients for 4 servings feature Fish pieces (firm, cleaned), Turmeric powder (for marinade), Salt (for marinade), Onion (finely chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use firm white fish (rohu, katla, or tilapia). Marinate briefly with turmeric and salt to reduce fishy smell. Avoid over-stirring after adding fish to prevent breaking.
+
+**Q: How do I store leftover Homestyle Fish Curry (Onion-Tomato Gravy) and what is the best reheating method?**
+A: Refrigerator: 1–2 days. Reheat gently on low heat; fish can break if stirred hard. Freezing is not recommended for best texture.
 
 ---

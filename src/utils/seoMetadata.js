@@ -77,7 +77,7 @@ export const KNOWN_RECIPE_NAMES = {
   'indori-kanda-poha-10-min-breakfast': 'Indori Kanda Poha (15-Min Breakfast)'
 };
 
-// High-CTR, strict-length SEO overrides for all 35 recipes (<=59 title, 150–160 desc)
+// High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
   'hyderabadi-dum-biryani': {
     en: {
