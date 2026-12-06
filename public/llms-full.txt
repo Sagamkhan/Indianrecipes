@@ -43,7 +43,7 @@
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
 36. [Vegetable Biryani (Dum Style, Home Kitchen)](#recipe-veg-dum-biryani) — Home Kitchen (One-Pot Meals)
 37. [Veg Fried Rice (Indo-Chinese Style, Non-Sticky)](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
-38. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
+38. [Soft Gulab Jamun from Milk Powder (Home Method)](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
 39. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
 40. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
 41. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
@@ -3874,68 +3874,70 @@ A: Refrigerate rice for up to 2 days in an airtight container. Reheat in a hot w
 ---
 
 <a id="recipe-gulab-jamun"></a>
-## 38. Khoya Gulab Jamun with Sugar Syrup
+## 38. Soft Gulab Jamun from Milk Powder (Home Method)
 - **Canonical URL**: https://www.zaayka.in/recipe/gulab-jamun
-- **Hindi Title**: खोया गुलाब जामुन शुगर सिरप के साथ
+- **Hindi Title**: मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका)
 - **Cuisine Region**: Indian Sweets
 - **Category**: Festive Sweets
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
-- **Prep Time**: 25 minutes | **Cook Time**: 35 minutes | **Total Time**: 60 minutes
-- **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹180 for 6 servings (~₹30 / serving)
-- **Nutrition Facts (Per Serving)**: 180 kcal, 4g Protein, 30g Carbs, 6g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Prep Time**: 15 minutes | **Cook Time**: 20 minutes | **Total Time**: 35 minutes
+- **Servings**: 12 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹984 for 12 servings (~₹82 / serving)
+- **Nutrition Facts (Per Serving)**: 150 kcal, 5g Protein, 20g Carbs, 8g Fat, 1g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Khoya Gulab Jamun with Sugar Syrup takes approximately 60 minutes to prepare (25 mins prep, 35 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹180 (~₹30 per person). Core ingredients include , , , .
+Soft Gulab Jamun from Milk Powder takes approximately 35 minutes to prepare (15 mins prep, 20 mins cooking) and serves 12 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹984 (~₹82 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
+These gulab jamuns are made from milk powder instead of khoya, using a small amount of flour and ghee to hold the dough together. The key technique is mixing the dough gently so it stays soft, then frying on low heat so the centres cook before the outside browns. The syrup is warm when the fried balls go in, and the balls soak for enough time to turn plump. When done well, the jamuns have an even deep golden-brown colour, a soft cooked centre, and a plump syrup-soaked texture.
 
-
-### Ingredients List (for 6 Servings)
-- 1.5 cup undefined [Dairy]
-- 3 tbsp undefined [Grains]
-- 0.25 tsp undefined [Spices]
+### Ingredients List (for 12 Servings)
+- 60 g undefined [Dairy]
+- 2 tbsp undefined [Grains]
+- 1 tbsp undefined [Fats]
 - 2 tbsp undefined [Dairy]
-- 2 cups undefined [Fats]
-- 2 cup undefined [Pantry]
-- 2 cup undefined [Pantry]
-- 0.5 tsp undefined [Spices]
-- 1 tsp undefined [Pantry]
-- 5 piece undefined [Spices]
+- 200 g undefined [Pantry]
+- 150 ml undefined [Pantry]
+- 0.25 tsp undefined [Spices]
+- 0.5 tsp undefined [Pantry]
+- 0.25 tsp undefined [Spices]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (12 mins) [Heat: Medium flame]
+#### Step 1: undefined (15 mins) [Heat: Medium flame]
 
 
-#### Step 2: undefined (8 mins) [Heat: No heat]
+#### Step 2: undefined (5 mins) [Heat: No heat]
 
 
-#### Step 3: undefined (15 mins) [Heat: Low flame]
+#### Step 3: undefined (3 mins) [Heat: No heat]
 
 
-#### Step 4: undefined (20 mins (soaking)) [Heat: No heat (soaking)]
+#### Step 4: undefined (9 mins) [Heat: Low flame]
+
+
+#### Step 5: undefined (20 mins) [Heat: No heat]
 
 
 ### Smart Ingredient Substitutions
-If khoya is unavailable, use milk powder dough (milk powder, maida, ghee, milk) as an alternative, but texture will differ slightly.
+If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
 
 ### Serving Suggestions & Leftover Storage
 - **Best Served With**: Warm or at room temperature, garnished with chopped pistachios or almonds.
-- **Storage & Reheating**: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently heating in syrup on low heat for a few minutes, or bring to room temperature.
+- **Storage & Reheating**: Refrigerate jamuns in syrup for up to 5 days. To serve warm, heat gently in syrup on low heat for a few minutes, or bring to room temperature and warm slightly.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Khoya Gulab Jamun with Sugar Syrup and how do the built-in step timers work?**
-A: Khoya Gulab Jamun with Sugar Syrup requires a total of 60 minutes (25 minutes of active prep and 35 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Soft Gulab Jamun from Milk Powder (Home Method) and how do the built-in step timers work?**
+A: Soft Gulab Jamun from Milk Powder (Home Method) requires a total of 35 minutes (15 minutes of active prep and 20 minutes of gentle cooking) for 12 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Khoya Gulab Jamun with Sugar Syrup is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Soft Gulab Jamun from Milk Powder (Home Method) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Khoya Gulab Jamun with Sugar Syrup?**
-A: Core ingredients for 6 servings feature Khoya (mawa), crumbled, Maida (all-purpose flour), Baking soda, Milk (as needed for dough). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If khoya is unavailable, use milk powder dough (milk powder, maida, ghee, milk) as an alternative, but texture will differ slightly.
+**Q: What are the key ingredient measurements and recommended substitutions for Soft Gulab Jamun from Milk Powder (Home Method)?**
+A: Core ingredients for 12 servings feature Milk powder, full-fat, Maida (all-purpose flour), Ghee (for dough and frying), Milk (as needed for dough). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
 
-**Q: How do I store leftover Khoya Gulab Jamun with Sugar Syrup and what is the best reheating method?**
-A: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently heating in syrup on low heat for a few minutes, or bring to room temperature.
+**Q: How do I store leftover Soft Gulab Jamun from Milk Powder (Home Method) and what is the best reheating method?**
+A: Refrigerate jamuns in syrup for up to 5 days. To serve warm, heat gently in syrup on low heat for a few minutes, or bring to room temperature and warm slightly.
 
 ---
 
