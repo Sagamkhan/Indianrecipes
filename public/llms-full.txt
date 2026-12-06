@@ -57,6 +57,7 @@
 49. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 50. [Mysore Pak (Soft Ghee Sweet, Home Method)](#recipe-mysore-pak) — South Indian (Festive Sweets)
 51. [Homemade Garam Masala (Whole Spice Blend)](#recipe-homemade-garam-masala) — Indian (Spices & Masalas)
+52. [Veg Manchurian (Dry and Gravy Versions)](#recipe-veg-manchurian) — Indo-Chinese (Indo-Chinese Favourites)
 
 ---
 
@@ -4865,5 +4866,75 @@ A: Core ingredients for 1 servings feature Coriander seeds, Cumin seeds, Black p
 
 **Q: How do I store leftover Homemade Garam Masala (Whole Spice Blend) and what is the best reheating method?**
 A: Store in an airtight glass jar in a cool dry place; the blend stays good for about 2 months. No reheating needed as it is a dry blend.
+
+---
+
+<a id="recipe-veg-manchurian"></a>
+## 52. Veg Manchurian (Dry and Gravy Versions)
+- **Canonical URL**: https://www.zaayka.in/recipe/veg-manchurian
+- **Hindi Title**: वेज मंचूरियन (सूखा और ग्रेवी दोनों विधाएँ)
+- **Cuisine Region**: Indo-Chinese
+- **Category**: Indo-Chinese Favourites
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 20 minutes | **Cook Time**: 15 minutes | **Total Time**: 35 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹429 for 4 servings (~₹107 / serving)
+- **Nutrition Facts (Per Serving)**: 170 kcal, 5g Protein, 20g Carbs, 8g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Veg Manchurian takes approximately 35 minutes to prepare (20 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹429 (~₹107 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+This vegetable manchurian comes in two versions from one batch of fried vegetable balls. The key technique is using just enough binder in the finely chopped vegetables and frying the balls twice, so the crisp shell holds up once it meets the sauce. The dry version is tossed with soy sauce and oil; the gravy version is coated with a thick, glossy sauce. When done well, the balls have a crisp outer shell, a tender cooked centre, and the sauce is glossy and balanced.
+
+### Ingredients List (for 4 Servings)
+- 150 g undefined [Vegetables]
+- 50 g undefined [Vegetables]
+- 30 g undefined [Grains]
+- 10 g undefined [Spices]
+- 10 g undefined [Spices]
+- 1 tbsp undefined [Sauces]
+- 2 tbsp undefined [Sauces]
+- 1 tbsp undefined [Grains]
+- 60 ml undefined [Pantry]
+- 1 tbsp undefined [Fats]
+- 0.5 tsp undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10 mins) [Heat: No heat]
+
+
+#### Step 2: undefined (6 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (3 mins) [Heat: Medium-high flame]
+
+
+#### Step 4: undefined (1 min) [Heat: Medium flame]
+
+
+#### Step 5: undefined (3 mins) [Heat: Medium flame]
+
+
+### Smart Ingredient Substitutions
+If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice or noodles with the gravy version; fried rice with the dry version.
+- **Storage & Reheating**: Store dry version in an airtight container for up to 2 days; reheat briefly in a hot pan. Gravy version refrigerates for up to 2 days and reheats on low heat with a splash of water.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Veg Manchurian (Dry and Gravy Versions) and how do the built-in step timers work?**
+A: Veg Manchurian (Dry and Gravy Versions) requires a total of 35 minutes (20 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Veg Manchurian (Dry and Gravy Versions) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Veg Manchurian (Dry and Gravy Versions)?**
+A: Core ingredients for 4 servings feature Cabbage, finely chopped, Carrot, finely chopped, Besan (gram flour), Ginger, chopped. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
+
+**Q: How do I store leftover Veg Manchurian (Dry and Gravy Versions) and what is the best reheating method?**
+A: Store dry version in an airtight container for up to 2 days; reheat briefly in a hot pan. Gravy version refrigerates for up to 2 days and reheats on low heat with a splash of water.
 
 ---

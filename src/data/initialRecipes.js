@@ -5958,6 +5958,146 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति बैच अनुमान: 25 kcal, 2 ग्राम प्रोटीन, 4 ग्राम कार्बोहाइड्रेट, 1 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+  {
+    id: 'rec-veg-manchurian',
+    slug: 'veg-manchurian',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Veg Manchurian (Dry and Gravy Versions)',
+    title_hi: 'वेज मंचूरियन (सूखा और ग्रेवी दोनों विधाएँ)',
+    cuisine_region: 'Indo-Chinese',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan Option'],
+    category_label: 'Indo-Chinese Favourites',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 15,
+    cook_time_display: '15 min',
+    total_time_mins: 35,
+    servings: 4,
+    calories: 170,
+    protein_g: 5,
+    carbs_g: 20,
+    fat_g: 8,
+    fiber_g: 2,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Weeknight Dinner'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as veg-manchurian-dry-gravy-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Vegetable manchurian dry version in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This vegetable manchurian comes in two versions from one batch of fried vegetable balls. The key technique is using just enough binder in the finely chopped vegetables and frying the balls twice, so the crisp shell holds up once it meets the sauce. The dry version is tossed with soy sauce and oil; the gravy version is coated with a thick, glossy sauce. When done well, the balls have a crisp outer shell, a tender cooked centre, and the sauce is glossy and balanced.',
+    description_hi: 'यह वेज मंचूरियन दो विधाओं में बनता है — एक बैच के तले हुए सब्जी के बॉल्स से। मुख्य तकनीक है बारीक कटी सब्जियों में बस-सा मिश्रण डालकर दो बार तलना, ताकि कुरकुरी परत सॉस के साथ टिके। सूखी विधा में सोया सॉस और तेल से मिलाएँ; ग्रेवी विधा में गाढ़ा सॉस लगाएँ। जब अच्छी तरह बनी, बॉल्स में कुरकुरी परत, नरम केंद्र और गाढ़ा सॉस हो।',
+    substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
+    finishing_notes: {
+      best_served_with: 'Steamed rice or noodles with the gravy version; fried rice with the dry version.',
+      storage_and_reheating: 'Store dry version in an airtight container for up to 2 days; reheat briefly in a hot pan. Gravy version refrigerates for up to 2 days and reheats on low heat with a splash of water.'
+    },
+    ingredients: [
+      { name_en: 'Cabbage, finely chopped', name_hi: 'पत्ता गोभी, बारीक कटी', quantity: 150, unit: 'g', cost_name: 'cabbage', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Carrot, finely chopped', name_hi: 'गाजर, बारीक कटी', quantity: 50, unit: 'g', cost_name: 'carrot', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Ginger, chopped', name_hi: 'अदरक, कटा हुआ', quantity: 10, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Garlic, chopped', name_hi: 'लहसुन, कटा हुआ', quantity: 10, unit: 'g', cost_name: 'garlic', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Soy sauce', name_hi: 'सोया सॉस', quantity: 1, unit: 'tbsp', cost_name: 'soy sauce', cost_unit: 'tbsp', category: 'Sauces' },
+      { name_en: 'Tomato ketchup', name_hi: 'टमाटर केचअप', quantity: 2, unit: 'tbsp', cost_name: 'ketchup', cost_unit: 'tbsp', category: 'Sauces' },
+      { name_en: 'Cornflour', name_hi: 'मका का आटा', quantity: 1, unit: 'tbsp', cost_name: 'cornflour', cost_unit: 'tbsp', category: 'Grains' },
+      { name_en: 'Water (for gravy)', name_hi: 'पानी (ग्रेवी के लिए)', quantity: 60, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and season): about ₹120–₹180 in many Indian cities as of December 2026. This is an estimate only; vegetables, besan, sauces and oil prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹120–₹180। यह सिर्फ अनुमान है; सब्जियाँ, बेसन, सॉस और तेल के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Prep and bind the vegetables',
+        title_hi: 'सब्जियाँ तैयार और मिलाएं',
+        time_display: '10 mins',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Finely chop the cabbage and carrot, then mix with the besan, ginger, garlic, soy sauce and salt. The binder should just coat the vegetables so the balls hold without being heavy.',
+        instruction_hi: 'पत्ता गोभी और गाजर को बारीक काटें, फिर उनमें बेसन, अदरक, लहसुन, सोया सॉस और नमक मिलाएं। मिश्रण बॉल्स बनाए, भारी न हो, अच्छी तरह बँटे।',
+        tip_en: 'Keep the binder light; too much makes the balls heavy.',
+        tip_hi: 'मिश्रण हल्का रखें; ज्यादा बने तो बॉल्स भारी होंगे।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Shape and first fry',
+        title_hi: 'आकार देकर पहली तलाई',
+        time_display: '6 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 360,
+        instruction_en: 'Shape the vegetable mixture into small balls. Heat oil in a pan and fry the balls on medium heat until they float and the shell sets, about 4 to 5 minutes.',
+        instruction_hi: 'मिश्रण से छोटे-छोटे बॉल बनाएं। तेल गरम करें और मध्यम आंच पर बॉल तलें जब तक वे सखल जाएँ और बाहर कड़के न लगें, लगभग 4–5 मिनट।',
+        tip_en: 'Do not crowd the pan; fry in batches.',
+        tip_hi: 'पैन भीड़ न करें; बैच में तलें।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Second fry for crispness',
+        title_hi: 'कुरकुरा बनाने के लिए दूसरी तलाई',
+        time_display: '3 mins',
+        heat_level: 'Medium-high flame',
+        timer_seconds: 180,
+        instruction_en: 'Fry the balls again on medium-high heat until deep golden and crisp all over, about 2 to 3 minutes. This second fry is what makes the balls crisp enough to hold up in the sauce.',
+        instruction_hi: 'मध्यम-तेज़ आंच पर बॉल फिर तलें जब तक पूरी तरह गहरे भूरे और कुरकुरे न हो जाए, लगभग 2–3 मिनट। इस दूसरी तलाई से ही बॉल सॉस के साथ टिकेंगे।',
+        tip_en: 'The second fry is important; a single fry makes them too soft for the sauce.',
+        tip_hi: 'दूसरी तलाई जरूरी है; एक तलाई पर बॉल सॉस के लिए कम सखत होंगे।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Dry version: toss with sauce',
+        title_hi: 'सूखी विधा: तले हुए बॉल को तिलें',
+        time_display: '1 min',
+        heat_level: 'Medium flame',
+        timer_seconds: 60,
+        instruction_en: 'For the dry version, toss the fried balls with 1 tablespoon soy sauce and 1 tablespoon oil for about a minute. The coating should be even and light.',
+        instruction_hi: 'सूखी विधा के लिए तले हुए बॉल में 1 बड़ा चम्मच सोया सॉस और 1 बड़ा चम्मच तेल मिलाएं, लगभग एक मिनट तिलें।',
+        tip_en: 'Dry version is quick; keep the heat medium.',
+        tip_hi: 'सूखी विधा जल्दी है; मध्यम आंच रखें।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Gravy version: coat and simmer',
+        title_hi: 'ग्रेवी विधा: लपेटकर पकाएं',
+        time_display: '3 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 180,
+        instruction_en: 'For the gravy version, mix 2 tablespoons ketchup, 1 tablespoon soy sauce, 1 tablespoon cornflour and 60 ml water into a slurry, add to the pan with the fried balls, and toss on medium heat for about 2 to 3 minutes until the sauce turns glossy and coats the balls.',
+        instruction_hi: 'ग्रेवी विधा के लिए, 2 बड़े चम्मच केचअप, 1 बड़ा चम्मच सोया सॉस, 1 बड़ा चम्मच मका और 60 मिलीलीटर पानी मिलाकर ग्रेवी तैयार करें, उसमें तले हुए बॉल डालें और मध्यम आंच पर 2–3 मिनट तिलें जब तक सॉस गाढ़ा और चिपचिपा न हो जाए।',
+        tip_en: 'Add slurry off the heat a little at a time to avoid lumps.',
+        tip_hi: 'ग्रेवी में मिश्रण थोड़ी-थोड़ी डालकर तिलें ताकि गाढ़ा हो।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast', '🍚 Indo-Chinese'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    troubleshooting: [
+      { problem_en: 'Balls turn soggy', cause_en: 'Fried only once or sauce added too early', fix_en: 'Fry twice for crispness, and add sauce only after the second fry.' },
+      { problem_en: 'Sauce is overly salty', cause_en: 'Soy sauce and ketchup used heavily', fix_en: 'Use measured soy sauce and ketchup, and balance with the cornflour slurry and water.' },
+      { problem_en: 'Balls are not crisp', cause_en: 'Binder was heavy or single fry used', fix_en: 'Use just enough besan binder and fry twice for a crisp shell.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Besan', item_hi: 'बेसन', substitute_en: 'Cornflour (use less)', substitute_hi: 'मका का आटा (कम मात्रा में)', taste_impact_en: 'Different binding texture', taste_impact_hi: 'अलग बँटने का तंत्र' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Refrigerate dry version or gravy in airtight containers for up to 2 days. Reheat dry version briefly in a hot pan; reheat gravy on low heat with a splash of water and stir gently.', reheating_instructions_hi: 'सूखी विधा या ग्रेवी को एयरटाइट डिब्बे में 2 दिन तक रखें। सूखी विधा हॉट पैन में थोड़ी देर गर्म करें; ग्रेवी धीमी आंच पर पानी डालकर गर्म करें।' },
+    serving_suggestions_en: 'Serve dry version with steamed rice; serve gravy version with noodles or rice.',
+    serving_suggestions_hi: 'सूखी विधा के साथ उबले चावल परोसें; ग्रेवी विधा के साथ नूडल्स या चावल परोसें।',
+    faqs_en: [
+      'How do I make the balls crisp? Fry once to seal, then fry again until deep golden; do not crowd the pan.',
+      'Can I make only the dry version? Yes, skip the gravy slurry and toss with soy sauce and oil.',
+      'Can I make only the gravy version? Yes, skip the second fry; just coat with the slurry and simmer gently.'
+    ],
+    faqs_hi: [
+      'बॉल कुरकुरे कैसे बनाएं? पहले सेकें ताकि बाहर बने, फिर गहरा भूरा तलें; भीड़ न करें।',
+      'केवल सूखी विधा बना सकती है? हां, ग्रेवी सॉस छोड़ दें और सोया सॉस-तेल से मिलाएं।',
+      'केवल ग्रेवी विधा बना सकती है? हां, दूसरी तलाई छोड़ दें, सिरप लगाएं और धीमी आंच पर पकाएं।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 170 kcal, 5 g protein, 20 g carbohydrates, 8 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 170 kcal, 5 ग्राम प्रोटीन, 20 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
