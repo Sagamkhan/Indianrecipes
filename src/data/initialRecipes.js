@@ -6342,6 +6342,170 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 280 kcal, 5 ग्राम प्रोटीन, 40 ग्राम कार्बोहाइड्रेट, 9 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+
+  {
+    id: 'rec-kashmiri-mutton-rogan-josh',
+    slug: 'kashmiri-mutton-rogan-josh',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Kashmiri Mutton Rogan Josh (Home Method)',
+    title_hi: 'काश्मीरी मटन रोगन जोश (घर की विधि)',
+    cuisine_region: 'Kashmiri',
+    dietary_type: 'non_veg',
+    dietary_tags: ['Non-Veg', 'High Protein', 'Gluten-Free Option'],
+    category_label: 'Mutton Curry',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 80,
+    cook_time_display: '80 min',
+    total_time_mins: 100,
+    servings: 4,
+    calories: 440,
+    protein_g: 35,
+    carbs_g: 9,
+    fat_g: 28,
+    fiber_g: 2,
+    rating: 4.7,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Sunday Feast', 'Winter Cooking'],
+    image_url: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as kashmiri-mutton-rogan-josh-home-method-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Bone-in mutton in a red-orange rogan josh gravy in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'Rogan josh is built on slow cooking rather than strong stirring. Bone-in mutton is browned first, then cooked with ground spices, whisked yogurt and added liquid over steady low heat until the meat gives way from the bone. Keeping the heat gentle matters at every stage: it browns the meat without scorching the spices, lets the yogurt blend in smoothly, and reduces the gravy to a thick sauce with a red-orange sheen on top.',
+    description_hi: 'रोगन जोश का आधार धीमा पकाना है, तेज़ चम्मच चलाना नहीं। हड्डी वाले मटन को पहले भूरा जाता है, फिर पिसे मसालों, फेंटे दही और थोड़े पानी के साथ धीमी आंच पर तब तक पकाया जाता है जब तक मांस हड्डी से आसानी से अलग न हो। हर चरण में आंच नियंत्रित रखना ज़रूरी है: मांस सिकुड़ता नहीं, भूरा जाता है, मसाले नहीं जलते, दही आसानी से मिल जाती है और ग्रेवी गाढ़ी होकर ऊपर लाल-नारंगी चमक लेती है।',
+    substitution_tip: 'Bone-in goat meat gives the best texture and gravy. Boneless pieces work if you shorten the simmer and expect a lighter gravy. For a faster cook, pressure cook the browned meat with the spiced yogurt for 12 to 15 minutes, then simmer uncovered to thicken.',
+    finishing_notes: {
+      best_served_with: 'Steamed basmati rice, jeera rice, roti or naan. A simple onion and cucumber salad works well on the side.',
+      storage_and_reheating: 'Refrigerate in an airtight container for up to 3 days; the flavour is often better the next day. Reheat on low heat with a splash of water and stir gently so the gravy stays smooth.'
+    },
+    ingredients: [
+      { name_en: 'Mutton (goat meat, bone-in curry pieces)', name_hi: 'मटन (बकरी का मांस, हड्डी वाले करी टुकड़े)', quantity: 750, unit: 'g', cost_name: 'mutton', cost_unit: 'g', category: 'Meat & Poultry' },
+      { name_en: 'Yogurt (curd), whisked smooth', name_hi: 'दही, अच्छी तरह फेंटा हुआ', quantity: 150, unit: 'g', cost_name: 'curd', cost_unit: 'g', category: 'Dairy' },
+      { name_en: 'Onion, finely chopped', name_hi: 'प्याज, बारीक कटा', quantity: 180, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped', name_hi: 'टमाटर, कटा हुआ', quantity: 120, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 20, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Ghee', name_hi: 'घी', quantity: 25, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Kashmiri red chilli powder', name_hi: 'काश्मीरी लाल मिर्च पाउडर', quantity: 2, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 2, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Cumin powder', name_hi: 'जीरा पाउडर', quantity: 1, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Fennel powder (saunf)', name_hi: 'सौंफ पाउडर', quantity: 1, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Garam masala', name_hi: 'गरम मसाला', quantity: 1, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Whole spices (cardamom, clove, cinnamon)', name_hi: 'खड़े मसाले (इलायची, लौंग, दालचीनी)', quantity: 1, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Water (for gravy)', name_hi: 'पानी (ग्रेवी के लिए)', quantity: 250, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Coriander leaves, chopped', name_hi: 'हरा धनिया, कटा', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (rates vary by city, cut and season): about ₹650–₹900 in many Indian cities as of December 2026. Bone-in mutton is by far the largest cost; ghee, curd and spices make up the rest. This is only an estimate, so use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर, कट और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹650–₹900। सबसे बड़ा खर्च हड्डी वाला मटन है; बाकी घी, दही और मसालों का है। यह सिर्फ अनुमान है; अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Prep the meat and whisk the yogurt',
+        title_hi: 'मांस तैयार करें और दही फेंटें',
+        time_display: '5 mins',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Pat the mutton pieces dry and keep them at room temperature while you measure the spices. Whisk the yogurt in a bowl until smooth with a pinch of salt, so it blends into the gravy without lumps.',
+        instruction_hi: 'मटन के टुकड़ों को पोंछकर सूखा करें और मसाले मापते समय कमरे के तापमान पर रखें। दही को एक कटोरे में चुटकी नमक के साथ तब तक फेंटें जब तक वह चिकनी न हो, ताकि ग्रेवी में बिना दाने मिल जाए।',
+        tip_en: 'Dry meat browns instead of steaming, and smooth yogurt is less likely to split.',
+        tip_hi: 'सूखा मांस भूरा होता है, भाप से नहीं पकता; चिकनी दही में दाने नहीं पड़ते।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Brown the mutton',
+        title_hi: 'मटन भूरा करें',
+        time_display: '12 mins',
+        heat_level: 'Medium-high flame',
+        timer_seconds: 720,
+        instruction_en: 'Heat the ghee and oil in a heavy pot. Add the mutton in batches and brown on all sides until the edges turn deep brown, about 10 to 12 minutes in total. Lift the pieces out and set them aside on a plate.',
+        instruction_hi: 'भारी बर्तन में घी और तेल गरम करें। मटन को बैच में डालकर चारों ओर से भूरा करें, किनारे गहरे भूरे होने तक कुल 10–12 मिनट। टुकड़े निकालकर प्लेट पर रख दें।',
+        tip_en: 'Do not crowd the pot; pieces that touch will steam and stay pale.',
+        tip_hi: 'बर्तन भरा न करें; चिपके टुकड़े भाप से पककर पीले रह जाते हैं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Cook the onion, tomato and spices',
+        title_hi: 'प्याज, टमाटर और मसाले पकाएँ',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'In the same pot, add the onion and cook until soft and golden at the edges. Add ginger-garlic paste and cook for 1 minute. Add tomato, Kashmiri chilli, coriander, cumin, fennel, turmeric, whole spices and salt. Cook until the tomato softens and a little oil shows at the sides.',
+        instruction_hi: 'उसी बर्तन में प्याज डालकर नरम और किनारों से सुनहरा होने तक पकाएँ। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएँ। टमाटर, काश्मीरी मिर्च, धनिया, जीरा, सौंफ, हल्दी, खड़े मसाले और नमक डालें; टमाटर नरम होकर किनारों पर तेल दिखने तक पकाएँ।',
+        tip_en: 'Cooking the spices in the fat removes their raw taste before the yogurt goes in.',
+        tip_hi: 'मसालों को तेल में पकाने से उनका कच्चापन चला जाता है, इससे पहले दही डाली जाती है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Add the whisked yogurt safely',
+        title_hi: 'फेंटी हुई दही सुरक्षित रूप से डालें',
+        time_display: '4 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 240,
+        instruction_en: 'Turn the heat down low. Pour the yogurt in a little at a time, stirring constantly, until the gravy looks smooth. If it starts to stick, add a spoonful of water and keep stirring for 2 to 3 minutes.',
+        instruction_hi: 'आंच धीमी करें। दही थोड़ी-थोड़ी करके डालें और लगातार चम्मच चलाएँ, जब तक ग्रेवी चिकनी न लगे। चिपकने लगे तो एक चम्मच पानी डालकर 2–3 मिनट और चलाएँ।',
+        tip_en: 'Low heat and steady stirring are what stop the yogurt from curdling.',
+        tip_hi: 'धीमी आंच और लगातार चलाना ही दही को फटने से बचाता है।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Return the meat and cook slowly',
+        title_hi: 'मांस वापस डालकर धीरे पकाएँ',
+        time_display: '60 mins',
+        heat_level: 'Low flame, covered',
+        timer_seconds: 3600,
+        instruction_en: 'Put the browned mutton back into the gravy and add the water. Bring to a gentle simmer, cover, and cook on low heat for about 60 minutes, checking once or twice that there is enough liquid. The meat should pull away from the bone easily when tested with a fork.',
+        instruction_hi: 'भूरा मटन ग्रेवी में वापस डालें और पानी डालें। हल्का उबाल लाएँ, ढककर धीमी आंच पर लगभग 60 मिनट पकाएँ, बीच में एक-दो बार पानी देख लें। काँटे से चेक करने पर मांस हड्डी से आसानी से अलग होना चाहिए।',
+        tip_en: 'Small bubbles, not a rolling boil, keep the meat tender and the gravy smooth.',
+        tip_hi: 'छोटे बुलबुले, तेज़ उबाल नहीं, मांस को नरम और ग्रेवी को चिकनी रखते हैं।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Reduce, finish and rest',
+        title_hi: 'गाढ़ा करें, पूरा करें और रखें',
+        time_display: '8 mins',
+        heat_level: 'Low flame, then off',
+        timer_seconds: 480,
+        instruction_en: 'Uncover and simmer for 4 to 5 minutes until the gravy is thick enough to coat a spoon. Add garam masala and chopped coriander, adjust salt, then switch off the heat and rest for 3 minutes. A red-orange sheen of oil on top is the final sign it is ready.',
+        instruction_hi: 'ढक्कन हटाकर 4–5 मिनट पकाएँ जब तक ग्रेवी चम्मच पर परत न बने। गरम मसाला और कटा धनिया डालें, नमक देखें, गैस बंद कर 3 मिनट रखें। ऊपर लाल-नारंगी तेल की चमक तैयारी का अंतिम संकेत है।',
+        tip_en: 'Resting lets the oil rise and the flavours settle before serving.',
+        tip_hi: 'विश्राम से तेल ऊपर आता है और स्वाद स्थिर हो जाता है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🍖 High Protein', '⏱️ Weekend Cook'],
+    outcome_tags: ['✅ Turned Out Perfect', '🍖 High Protein'],
+    troubleshooting: [
+      { problem_en: 'Meat is tough and chewy', cause_en: 'Simmered too fast or not long enough for bone-in pieces', fix_en: 'Keep only small bubbles in the pot, add hot water if the level drops, and give it another 15 to 20 minutes. Bone-in mutton usually needs 60 to 75 minutes of gentle cooking.' },
+      { problem_en: 'Yogurt has curdled in the gravy', cause_en: 'Added over high heat, added too fast, or not whisked smooth first', fix_en: 'Take the pan off the heat, whisk the yogurt with a little of the warm gravy in a bowl, then return it and stir in slowly over low heat. A spoonful of water helps smooth the sauce.' },
+      { problem_en: 'Gravy is thin and pale', cause_en: 'Not reduced enough, or old chilli powder that has lost its colour', fix_en: 'Simmer uncovered for a few more minutes to thicken, and use fresh Kashmiri chilli powder next time for the red-orange colour without extra heat.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Bone-in mutton', item_hi: 'हड्डी वाला मटन', substitute_en: 'Boneless mutton chunks', substitute_hi: 'बिना हड्डी के मटन के टुकड़े', taste_impact_en: 'Cooks faster but gives a lighter gravy', taste_impact_hi: 'जल्दी पकता है पर ग्रेवी हल्की होती है' },
+      { item_en: 'Yogurt', item_hi: 'दही', substitute_en: 'Coconut yogurt, unsweetened', substitute_hi: 'बिना मीठा नारियल दही', taste_impact_en: 'Milder tang and a slightly different richness', taste_impact_hi: 'कम खट्टापन और थोड़ा अलग मिठास' }
+    ],
+    storage_reheating: { fridge_days: 3, freezer_months: 1, reheating_instructions_en: 'Refrigerate in an airtight container for up to 3 days or freeze for 1 month. Reheat slowly on low heat with a splash of water, stirring gently so the gravy stays smooth.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 3 दिन तक फ्रिज या 1 महीने तक फ्रीज़ करें। थोड़ा पानी डालकर धीमी आंच पर हल्का चम्मच चलाते हुए गर्म करें ताकि ग्रेवी चिकनी रहे।' },
+    serving_suggestions_en: 'Serve with steamed basmati rice, jeera rice, roti or naan. A simple onion and cucumber salad works well on the side.',
+    serving_suggestions_hi: 'उबले बासमती चावल, जीरा चावल, रोटी या नान के साथ परोसें। साथ में सादा प्याज और खीरे का सलाद अच्छा लगता है।',
+    faqs_en: [
+      'How do I know the mutton is done? A fork should pull the meat cleanly from the bone with little resistance, and the pieces should not feel chewy.',
+      'What should the gravy look like at the end? It should be thick enough to coat a spoon, with a red-orange sheen of oil on top and a warm spice smell, not a raw one.',
+      'How do I stop the yogurt from splitting? Whisk it smooth, lower the heat, add it a little at a time and keep stirring until the gravy is even.',
+      'Can I use a pressure cooker? Yes. Cook the browned meat with the spiced yogurt for 12 to 15 minutes after pressure builds, then simmer uncovered to thicken the gravy.',
+      'Is this curry very hot? Kashmiri chilli gives colour with mild heat, so the dish is warm rather than fiery. Add extra green chilli only if you want more heat.'
+    ],
+    faqs_hi: [
+      'मटन पका कैसे पहचानें? काँटा डालने पर मांस हड्डी से आसानी से अलग हो और चबाने में सख़्त न लगे।',
+      'ग्रेवी अंत में कैसी दिखे? चम्मच पर परत बनाए, ऊपर लाल-नारंगी तेल की चमक हो और खुशबू पकी मसालों की आए, कच्ची नहीं।',
+      'दही फटने से कैसे बचाएँ? दही चिकनी फेंटें, आंच धीमी करें, थोड़ी-थोड़ी डालें और तब तक चलाएँ जब तक ग्रेवी समान न हो।',
+      'प्रेशर कुकर इस्तेमाल कर सकते हैं? हां। भूरा मटन मसाला-दही के साथ प्रेशर आने के बाद 12–15 मिनट पकाएँ, फिर ढक्कन हटाकर ग्रेवी गाढ़ी करें।',
+      'क्या यह बहुत तीखा है? काश्मीरी मिर्च रंग देती है, तीखापन कम होता है। ज़्यादा तीखा चाहें तो हरी मिर्च डालें।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 440 kcal, 35 g protein, 9 g carbohydrates, 28 g fat, and 2 g fiber. These are approximate figures from common food tables and shift with the cut of meat, visible fat trimmed and amount of gravy served. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 440 kcal, 35 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 28 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मांस के कट, दिखाई देने वाली चर्बी तथा ग्रेवी की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
