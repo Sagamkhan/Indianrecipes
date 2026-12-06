@@ -6098,6 +6098,144 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 170 kcal, 5 ग्राम प्रोटीन, 20 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    },
+  {
+    id: 'rec-eggless-ice-cream-cake',
+    slug: 'eggless-ice-cream-cake',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Eggless Ice Cream Cake (No Oven Needed, Home Version)',
+    title_hi: 'एगलेस आइसक्रीम केक (ओवन नहीं, घर का तरीका)',
+    cuisine_region: 'Desserts',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan Option', 'No Oven'],
+    category_label: 'Desserts',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 10,
+    cook_time_display: '10 min',
+    total_time_mins: 30,
+    servings: 4,
+    calories: 280,
+    protein_g: 5,
+    carbs_g: 40,
+    fat_g: 9,
+    fiber_g: 2,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weekend Cook'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as eggless-ice-cream-cake-home-version-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Eggless ice cream cake with layers in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This eggless ice cream cake is a no-oven dessert made by setting a soft eggless sponge layer and then assembling it with softened ice cream. The key technique is mixing the batter smoothly and cooling the sponge completely before assembling with softened ice cream, so the layers set without the ice cream melting unevenly.',
+    description_hi: 'यह एगलेस आइसक्रीम केक कोई ओवन नहीं चाहिए और घर के तरीके से बनता है, जिसमें एक नरम एगलेस स्पंग लेयर बनती है और फिर उसे नरम किया हुआ आइसक्रीम लगाया जाता है। मुख्य तकनीक है बैटर को चिकना मिलाना और स्पंग को पूरी तरह ठंडा करना, फिर नरम किया हुआ आइसक्रीम लगाना, ताकि परतें अनियमित रूप से पिघलें नहीं।',
+    substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
+    finishing_notes: {
+      best_served_with: 'Fresh fruit, chocolate sauce, or crushed nuts.',
+      storage_and_reheating: 'Keep the assembled cake in an airtight container in the freezer for up to 1 day; let it sit at room temperature for a few minutes before slicing.'
+    },
+    ingredients: [
+      { name_en: 'Maida (all-purpose flour)', name_hi: 'मैदा (ऑल-पर्पजेंस फ्लेवर)', quantity: 100, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Sugar', name_hi: 'चीनी', quantity: 60, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Milk', name_hi: 'दूध', quantity: 60, unit: 'ml', cost_name: 'milk', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Baking soda', name_hi: 'बेकिंग सोडा', quantity: 2, unit: 'g', cost_name: 'baking soda', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Vanilla essence', name_hi: 'व्हैनिला एसेंस', quantity: 5, unit: 'ml', cost_name: 'vanilla', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Butter (for pan)', name_hi: 'घी/मक्खन (पैन के लिए)', quantity: 10, unit: 'g', cost_name: 'butter', cost_unit: 'g', category: 'Fats' },
+      { name_en: 'Ice cream (vanilla or flavoured)', name_hi: 'आइसक्रीम (व्हैनिला या स्वाद)', quantity: 200, unit: 'ml', cost_name: 'ice cream', cost_unit: 'ml', category: 'Desserts' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and season): about ₹250–₹350 in many Indian cities as of December 2026. This is an estimate only; flour, milk, sugar, oil and ice cream prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹250–₹350। यह सिर्फ अनुमान है; मैदा, दूध, चीनी, तेल और आइसक्रीम के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Mix the eggless batter smoothly',
+        title_hi: 'एगलेस बैटर चिकना मिलाएं',
+        time_display: '3 mins',
+        heat_level: 'No heat',
+        timer_seconds: 180,
+        instruction_en: 'Mix the maida, besan, sugar, oil, milk, baking soda and vanilla into one smooth batter. Mix well for about 2 to 3 minutes until there are no lumps and the batter is smooth.',
+        instruction_hi: 'मैदा, बेसन, चीनी, तेल, दूध, बेकिंग सोडा और व्हैनिला एसेंस मिलाकर एक चिकना बैटर बनाएं। लगभग 2–3 मिनट तक अच्छे से मिलाकर लप्स छोड़ें।',
+        tip_en: 'A smooth batter gives a soft sponge.',
+        tip_hi: 'चिकना बैटर नरम स्पंग देता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook the cake layer on stovetop',
+        title_hi: 'स्टवे पर कैक बनाएं',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Grease a small pan or tray with butter, pour the batter in, and cook on a low to medium flame until a skewer or knife comes out clean, about 8 to 10 minutes. This replaces the oven for the no-oven version.',
+        instruction_hi: 'घी लगाए हुए पैन या ट्रे में बैटर डालें और धीमी-मध्यम आंच पर तब तक पकाएं जब तक कुचला या चम्मच साफ न निकले, लगभग 8–10 मिनट। यह ओवन की जगह इस्तेमाल करता है।',
+        tip_en: 'Cook on low-medium heat so the cake sets without browning too fast.',
+        tip_hi: 'घी मध्यम-धीमी आंच पर पकाएं ताकि बाहर जल्दी भूर न जाए।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Cool the cake completely',
+        title_hi: 'कैक पूरी तरह ठंडा करें',
+        time_display: '6 mins',
+        heat_level: 'No heat',
+        timer_seconds: 360,
+        instruction_en: 'Cool the cooked cake layer completely on a rack or plate before assembling with the softened ice cream. Hot cake layers melt the ice cream unevenly.',
+        instruction_hi: 'आइसक्रीम लगाने से पहले पकी हुई कैक को पूरी तरह ठंडा करें। गरम कैक आइसक्रीम को अनियमित रूप से पिघला देगा।',
+        tip_en: 'Do not assemble on a warm cake.',
+        tip_hi: 'गरम कैक पर एसेम्बल न करें।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Soften and assemble',
+        title_hi: 'नरम करें और एकमेल करें',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Soften the ice cream to a spreadable texture, then layer it over the cooled cake in a container or on a plate. Add the second layer and smooth the top, then freeze.',
+        instruction_hi: 'आइसक्रीम नरम करें, फिर ठंडे कैक के ऊपर लगाएं, बीच में लेयर करें, ऊपर से समान करें, और फ्रीज करें।',
+        tip_en: 'Soften ice cream slightly before spreading.',
+        tip_hi: 'फैलाने से पहले आइसक्रीम हल्का नरम करें।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Freeze and slice',
+        title_hi: 'फ्रीज और टुकड़ा करें',
+        time_display: '60 mins',
+        heat_level: 'No heat',
+        timer_seconds: 3600,
+        instruction_en: 'Freeze the assembled cake for at least 60 minutes so it sets firmly, then slice and serve.',
+        instruction_hi: 'एसेम्बल्ड कैक को कम से कम 60 मिनट फ्रीज करें, फिर टुकड़े करके परोसें।',
+        tip_en: 'Slice with a warm knife for clean cuts.',
+        tip_hi: 'साफ टुकड़े करने के लिए गरम चाक से काटें।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '🎉 Celebration', '🍨 Dessert'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '🎉 Celebration'],
+    troubleshooting: [
+      { problem_en: 'Cake layer is sunken', cause_en: 'Batter was too thin or overcooked', fix_en: 'Mix the batter thickly and check for clean doneness at the stovetop cooking stage.' },
+      { problem_en: 'Texture is icy', cause_en: 'Ice cream melted into the cake or froze too slowly', fix_en: 'Soften ice cream properly and freeze the assembled cake for a full setting time.' },
+      { problem_en: 'Ice cream melts unevenly while assembling', cause_en: 'Cake layer was warm when ice cream was added', fix_en: 'Cool the cake completely before adding softened ice cream.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Ice cream', item_hi: 'आइसक्रीम', substitute_en: 'Frozen yogurt or coconut whipped cream', substitute_hi: 'फ्रीज योग्य दही या कोको शवाउ', taste_impact_en: 'Different flavour', taste_impact_hi: 'अलग स्वाद' }
+    ],
+    storage_reheating: { fridge_days: 1, freezer_months: 0, reheating_instructions_en: 'Keep assembled cake in an airtight container in the freezer for up to 1 day; let it sit at room temperature for a few minutes before slicing.', reheating_instructions_hi: 'एसेम्बल्ड कैक को एयरटाइट डिब्बे में फ्रीज करें, 1 दिन तक; टुकड़ा करने से पहले कुछ मिनट कमरे के तापमान पर आने दें।' },
+    serving_suggestions_en: 'Serve with warm chocolate sauce, fresh fruit, or crushed nuts.',
+    serving_suggestions_hi: 'गरम चॉकलेट सॉस, ताजा फल या कुचले हुए मेवे के साथ परोसें।',
+    faqs_en: [
+      'How do I know the cake layer is done? Insert a skewer or knife into the cake layer; it should come out clean.',
+      'How do I get clean slices after freezing? Let the cake soften slightly and use a warm knife for clean cuts.',
+      'Can I use homemade ice cream? Yes, use a good vanilla or fruit flavoured homemade ice cream.'
+    ],
+    faqs_hi: [
+      'कैक लेयर तय करने के लिए कैसे पता करें? कुचला या चम्मच डालें, साफ निकलना चाहिए।',
+      'फ्रीज करने के बाद टुकड़े करने के लिए कैसे करें? आइसक्रीम हल्का नरम करें और गरम चाक से काटें।',
+      'क्या घर का आइसक्रीम उपयोग कर सकते हैं? हां, अच्छा व्हैनिला या फलों वाला घर का आइसक्रीम उपयोग करें।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 280 kcal, 5 g protein, 40 g carbohydrates, 9 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 280 kcal, 5 ग्राम प्रोटीन, 40 ग्राम कार्बोहाइड्रेट, 9 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
