@@ -4636,6 +4636,126 @@ const RAW_RECIPES = [
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
   {
+    id: 'rec-karela-fry',
+    slug: 'karela-fry',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)',
+    title_hi: 'करेला फ्राई (कम कड़वाहट वाला स्टिर-फ्राई)',
+    cuisine_region: 'North Indian',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan', 'Gluten-Free', 'Diabetic-Friendly Option'],
+    category_label: 'Sabzi & Curries',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 12,
+    cook_time_display: '12 min',
+    total_time_mins: 22,
+    servings: 4,
+    calories: 150,
+    protein_g: 3,
+    carbs_g: 8,
+    fat_g: 10,
+    fiber_g: 2,
+    rating: 4.7,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Weeknight Dinner'],
+    image_url: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as karela-fry-final-dish-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Bitter gourd fry with spices in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This karela fry is a quick pan dish for people who find bitter gourd too strong. The key technique is salting the sliced bitter gourd and letting it rest so the bitter compounds come out, then squeezing it gently before cooking. The salting takes the sharpness down without washing out all the flavour, and the gentle squeeze keeps the pieces tender rather than crumbling. It works well for a weeknight dinner or for a fast meal when a head of karela is waiting in the fridge. When done well, the karela has crisp edges, a mellowed bitterness, and a rich browned colour from the spices.',
+    description_hi: 'यह करेला फ्राई एक जल्दी की पैन डिश है, जो उन लोगों के लिए बनी है जो करेले को बहुत कड़वा पसंद नहीं करते। मुख्य तकनीक है करेले की कटी हुई परत को नमक डालकर रगड़ना और फिर हल्के हाथ से निचोड़ना। नमक से कड़वाहट निकलती है और निचोड़ने से परत नरम रहती है। यह सप्ताहांतर का खाना या फ्रिज में करेला आने पर बनी तेज़ रसोई है। जब अच्छी तरह बनी, करेले में कुरकुरे किनारे, कम कड़वाहट और मसालों से भरा गहरा भूरा रंग होता है।',
+    substitution_tip: 'If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.',
+    finishing_notes: {
+      best_served_with: 'Dal-chawal, roti or phulka, or a simple dal-rice plate.',
+      storage_and_reheating: 'Refrigerate for up to 2 days in an airtight container. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.'
+    },
+    ingredients: [
+      { name_en: 'Karela (bitter gourd), medium', name_hi: 'करेला (मध्यम आकार)', quantity: 150, unit: 'g', cost_name: 'karela', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Salt (for rubbing/debittering)', name_hi: 'नमक (रगड़ने/कड़वाहट कम करने के लिए)', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 1, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Garam masala', name_hi: 'गरम मसाला', quantity: 0.25, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Jaggery (optional, tiny piece)', name_hi: 'गुड़ (वैकल्पिक, छोटा टुकड़ा)', quantity: 0.25, unit: 'tsp', cost_name: 'jaggery', cost_unit: 'tsp', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and season): about ₹60–₹90 in many Indian cities as of December 2026. This is an estimate only; bitter gourd, oil and spice prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹90। यह सिर्फ अनुमान है; करेला, तेल और मसाले के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Salt and rest the bitter gourd',
+        title_hi: 'करेला नमक डालकर रखें',
+        time_display: '15 mins',
+        heat_level: 'No heat',
+        timer_seconds: 900,
+        instruction_en: 'Slice the karela into thin rounds. Rub all the pieces with 1 teaspoon salt and rest for 15 minutes. The salt draws out moisture and bitterness from the slices.',
+        instruction_hi: 'करेले की परतें पतली काटें। 1 चम्मच नमक लगाकर 15 मिनट तक रखें। नमक से पानी और कड़वाहट निकलती है।',
+        tip_en: 'Do not skip salting; it is what takes the sharpness off the karela.',
+        tip_hi: 'नमक लगाना न छोड़ें; यही करेले से कड़वाहट दूर करती है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Squeeze and prep for frying',
+        title_hi: 'निचोड़कर तैयार करें',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'After resting, squeeze the karela gently to release the bitter liquid. If you prefer a cleaner fry, rinse quickly under cold water and squeeze again, then pat dry before frying.',
+        instruction_hi: 'रगड़ने के बाद करेले को हल्के हाथ से निचोड़ें। ज़रूरत हो तो ठंडे पानी से तेज़ी से धोकर फिर निचोड़ें, फिर तलने से पहले सूखा करें।',
+        tip_en: 'Squeeze firmly but gently; a slow squeeze releases more bitterness without breaking the pieces.',
+        tip_hi: 'हल्के-हल्के दबाएँ; अच्छे से दबने से कड़वाहट निकलती है, पर टुकड़े न टूटें।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Stir-fry with spices',
+        title_hi: 'मसाले के साथ तलें',
+        time_display: '6 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 360,
+        instruction_en: 'Heat oil in a wide pan on medium heat. Add cumin seeds, then the karela, turmeric, coriander powder, red chili, garam masala and optional jaggery. Stir-fry for 4 to 5 minutes until the karela is crisp at the edges and browned without burning. Add a splash of water only if it sticks, and cook uncovered.',
+        instruction_hi: 'तेल मध्यम आंच पर गरम करें, जीरा डालें, फिर करेला, हल्दी, धनिया, लाल मिर्च, गरम मसाला और वैकल्पिक गुड़ डालें। 4–5 मिनट मध्यम आंच पर तलें जब तक किनारे कुरकुरे और भीरे हों, जले नहीं। अगर चिपके तो थोड़ा पानी डालें और ढके बिना पकाएं।',
+        tip_en: 'Cook on medium heat so the outside browns and the inside softens without the pieces turning mushy.',
+        tip_hi: 'मध्यम आंच पर पकाएं ताकि बाहर भूरा हो और अंदर नरम, पर मुसीबत न हो।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast', '🥦 Bitter Gourd Favorite'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    troubleshooting: [
+      { problem_en: 'Bitter taste remains', cause_en: 'Salting time was short or the squeeze was skipped', fix_en: 'Salt for a full 15 minutes, squeeze well, and cook; add a little jaggery or amchur to balance.' },
+      { problem_en: 'Karela turns mushy', cause_en: 'Cooked on high heat or stirred too much', fix_en: 'Cook on medium heat and stir only when needed; fry in a single layer without crowding.' },
+      { problem_en: 'Dish tastes bland', cause_en: 'Not enough spices', fix_en: 'Add extra turmeric, coriander, chili and garam masala; finish with a squeeze of lemon.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Oil', item_hi: 'तेल', substitute_en: 'Ghee', substitute_hi: 'घी', taste_impact_en: 'Richer flavour', taste_impact_hi: 'गाढ़ा स्वाद' },
+      { item_en: 'Karela', item_hi: 'करेला', substitute_en: 'Tinda (ivy gourd)', substitute_hi: 'तिंडा (भुने हुए सीधे)', taste_impact_en: 'Milder bitterness', taste_impact_hi: 'कम कड़वाहट' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate for up to 2 days in an airtight container. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.',
+      reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। बहुत सारे तेल के साथ हॉट पैन में धीमी आंच पर गर्म करें ताकि बनावट बरकरार रहे; माइक्रोवेव से गर्म कर सकते हैं, पर नरम हो सकते हैं।'
+    },
+    serving_suggestions_en: 'Serve hot with dal-chawal, roti or phulka, or with plain steamed rice.',
+    serving_suggestions_hi: 'दाल-चावल, रोटी या फुल्के के साथ गरमागरम परोसें।',
+    faqs_en: [
+      'How do I make karela less bitter? Salt the sliced karela, rest it for 15 to 20 minutes, then squeeze out the bitter water before cooking.',
+      'Can I skip the salting step? You can, but the fry will taste sharper and will need more spices to balance.',
+      'How do I keep the karela from breaking? Slice it thin, squeeze it well, and cook on medium heat without over-stirring.'
+    ],
+    faqs_hi: [
+      'करेला कम कड़वा कैसे करें? करेला काटकर 15 से 20 मिनट नमक रगड़ें, फिर निचोड़कर पकाएं।',
+      'नमक लगाना छोड़ सकते हैं? हां, पर फ्राई अधिक तीखी बनेगी और स्वाद संतुलित करने के लिए अधिक मसाला चाहिए।',
+      'करेला टूटे नहीं तोड़कर बनाया जा सकता है? पतला काटें, अच्छे से निचोड़ें, और मध्यम आंच पर धीमी तेजी से पकाएं।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 150 kcal, 3 g protein, 8 g carbohydrates, 10 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 150 kcal, 3 ग्राम प्रोटीन, 8 ग्राम कार्बोहाइड्रेट, 10 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+  {
     id: 'rec-masala-edamame',
     slug: 'masala-edamame',
     date_published: '2026-12-06',
