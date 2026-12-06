@@ -182,8 +182,10 @@ export function getRelatedRecipes(currentRecipe, allRecipes = [], limit = 4) {
   // 2. Pick from same topic cluster category
   if (result.length < limit) {
     for (const r of allRecipes) {
+      if (!r || typeof r !== 'object') continue;
       if (result.length >= limit) break;
       const rKey = r.slug || r.id;
+      if (!rKey) continue;
       if (!addedSlugs.has(rKey) && getRecipeCategoryInfo(r).slug === currentCategory) {
         result.push(r);
         addedSlugs.add(rKey);
@@ -194,8 +196,10 @@ export function getRelatedRecipes(currentRecipe, allRecipes = [], limit = 4) {
   // 3. Pick from same cuisine region or category label
   if (result.length < limit) {
     for (const r of allRecipes) {
+      if (!r || typeof r !== 'object') continue;
       if (result.length >= limit) break;
       const rKey = r.slug || r.id;
+      if (!rKey) continue;
       if (!addedSlugs.has(rKey) && (r.category_label === currentRecipe.category_label || r.cuisine_region === currentRecipe.cuisine_region)) {
         result.push(r);
         addedSlugs.add(rKey);

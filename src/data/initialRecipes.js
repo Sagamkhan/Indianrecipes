@@ -3855,283 +3855,190 @@ const RAW_RECIPES = [
         caution: 'Never stir vigorously after adding koftas; spoon the gravy around them.'
       }
     ]
-  }
-,
+  },
   {
     id: 'rec-veg-dum-biryani',
     slug: 'veg-dum-biryani',
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
-    title: 'Simple Vegetable Dum Biryani',
-    title_hi: 'सिंपल वेजिटेबल दम बिरयानी',
-    cuisine_region: 'Hyderabadi',
+    title: 'Vegetable Biryani (Dum Style, Home Kitchen)',
+    title_hi: 'वेजिटेबल बिरयानी (दम स्टाइल, होम किचन)',
+    cuisine_region: 'Home Kitchen',
     dietary_type: 'veg',
-    dietary_tags: ['Vegetarian', 'Nut-Free Option'],
-    category_label: 'Eid & Celebration Special',
+    dietary_tags: ['Vegetarian', 'Nut-Free Option', 'Family Meal'],
+    category_label: 'One-Pot Meals',
     difficulty: 'Medium',
-    prep_time_mins: 30,
-    cook_time_mins: 45,
-    cook_time_display: '45 min',
-    total_time_mins: 75,
+    prep_time_mins: 35,
+    cook_time_mins: 50,
+    cook_time_display: '50 min',
+    total_time_mins: 85,
     servings: 4,
-    calories: 420,
-    protein_g: 10,
-    carbs_g: 68,
+    calories: 430,
+    protein_g: 11,
+    carbs_g: 70,
     fat_g: 12,
-    fiber_g: 8,
+    fiber_g: 7,
     rating: 4.6,
     reviews_count: 0,
     featured_today: false,
-    festival_tags: ['Sunday Feast', 'Celebration'],
+    festival_tags: ['Weekend Cooking', 'Family Meal'],
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
-    substitution_tip: 'Use mixed frozen vegetables if fresh are unavailable. For a richer aroma, add a few drops of kewra water with saffron milk.',
+    description: 'This is a home-style vegetable biryani made by layering spiced vegetables with rice and finishing on gentle steam. The key technique is par-cooking aged basmati rice to around 70 percent so the grains stay distinct during dum rather than turning soft. It suits a relaxed weekend meal when you want something warm and filling without extra fuss. When ready, the rice looks fluffy with separate grains, the vegetables feel tender, and the pot carries a clear scent of spices and saffron.',
+    description_hi: 'यह घर के अंदाज़ की वेजिटेबल बिरयानी है जिसमें मसालेदार सब्ज़ियों को चावल के साथ परत लगाकर धीमी भाप पर पकाया जाता है। मुख्य तरीका यह है कि उम्रदार बासमती चावल को लगभग 70 प्रतिशत तक उबालकर रखा जाए ताकि दम के दौरान दाने अलग रहें। यह इत्मीनान वाले वीकेंड के खाने के लिए ठीक बैठती है। तैयार होने पर चावल फूले और अलग दिखें, सब्ज़ियाँ नरम लगें, और बर्तन से मसालों व केसर की साफ़ खुशबू आए।',
+    substitution_tip: 'Use mixed frozen vegetables if fresh are not handy. If you skip curd, a spoonful of tomato puree with a bit of lemon gives a light tang, though the gravy feels a little thinner.',
     finishing_notes: {
-      best_served_with: 'Cooled raita, sliced onions with lemon, and a simple salad.',
-      storage_and_reheating: 'Refrigerator: 2 days in airtight container. Reheat: covered pan on low heat with a splash of water for 5–7 minutes, or microwave covered in short bursts.'
+      best_served_with: 'Plain cucumber raita, sliced onion with lemon, and papad on the side.',
+      storage_and_reheating: 'Refrigerator: up to 2 days in a sealed container. Reheat: covered pan on low heat with 1–2 tablespoons water for 5–7 minutes, stirring once gently. Microwave: covered bowl with a splash of water in short bursts, stirring between rounds.'
     },
     ingredients: [
-      { name_en: 'Basmati Rice', name_hi: 'बासमती चावल', quantity: 2, unit: 'cups', cost_name: 'basmati rice', cost_unit: 'cup', category: 'Grains' },
-      { name_en: 'Carrot (diced)', name_hi: 'गाजर (कटे हुए)', quantity: 1, unit: 'cup', cost_name: 'carrot', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Beans (chopped)', name_hi: 'बीन्स (कटी हुई)', quantity: 0.5, unit: 'cup', cost_name: 'beans', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Potato (diced)', name_hi: 'आलू (कटे हुए)', quantity: 1, unit: 'cup', cost_name: 'potato', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Cauliflower florets', name_hi: 'फूलगोभी के फूल', quantity: 1, unit: 'cup', cost_name: 'cauliflower', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Green Peas', name_hi: 'मटर', quantity: 0.5, unit: 'cup', cost_name: 'peas', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Curd (dahi)', name_hi: 'दही', quantity: 0.5, unit: 'cup', cost_name: 'curd', cost_unit: 'cup', category: 'Dairy' },
-      { name_en: 'Onion (sliced)', name_hi: 'प्याज (कटा)', quantity: 2, unit: 'large', cost_name: 'onion', cost_unit: 'piece', category: 'Vegetables' },
-      { name_en: 'Tomato (chopped)', name_hi: 'टमाटर (कटा)', quantity: 1, unit: 'piece', cost_name: 'tomato', cost_unit: 'piece', category: 'Vegetables' },
+      { name_en: 'Aged basmati rice', name_hi: 'उम्रदार बासमती चावल', quantity: 2, unit: 'cups', cost_name: 'basmati rice', cost_unit: 'cup', category: 'Grains' },
+      { name_en: 'Water for soaking and boiling rice', name_hi: 'चावल भिगोने और उबालने का पानी', quantity: 8, unit: 'cups', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
+      { name_en: 'Carrot, diced (about 120 g)', name_hi: 'गाजर, कटी हुई (लगभग 120 ग्राम)', quantity: 1, unit: 'cup', cost_name: 'carrot', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'French beans, chopped (about 80 g)', name_hi: 'फ्रेंच बीन्स, कटी हुई (लगभग 80 ग्राम)', quantity: 0.5, unit: 'cup', cost_name: 'beans', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Potato, diced (about 150 g)', name_hi: 'आलू, कटे हुए (लगभग 150 ग्राम)', quantity: 1, unit: 'cup', cost_name: 'potato', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Cauliflower florets (about 120 g)', name_hi: 'फूलगोभी के फूल (लगभग 120 ग्राम)', quantity: 1, unit: 'cup', cost_name: 'cauliflower', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Green peas (about 70 g)', name_hi: 'हरी मटर (लगभग 70 ग्राम)', quantity: 0.5, unit: 'cup', cost_name: 'peas', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Curd (dahi), whisked', name_hi: 'दही, फेंटा हुआ', quantity: 120, unit: 'ml', cost_name: 'curd', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Onion, thinly sliced', name_hi: 'प्याज, पतले कटे', quantity: 2, unit: 'large', cost_name: 'onion', cost_unit: 'piece', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped', name_hi: 'टमाटर, कटा हुआ', quantity: 1, unit: 'piece', cost_name: 'tomato', cost_unit: 'piece', category: 'Vegetables' },
       { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 1.5, unit: 'tbsp', cost_name: 'ginger garlic paste', cost_unit: 'tbsp', category: 'Spices' },
       { name_en: 'Biryani masala', name_hi: 'बिरयानी मसाला', quantity: 2, unit: 'tsp', cost_name: 'biryani masala', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 1, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Whole spices (bay leaf, cardamom, cloves, cinnamon)', name_hi: 'खड़े मसाले', quantity: 1, unit: 'tbsp', cost_name: 'garam masala', cost_unit: 'tbsp', category: 'Spices' },
-      { name_en: 'Mint leaves', name_hi: 'पुदीना', quantity: 0.25, unit: 'cup', cost_name: 'mint', cost_unit: 'cup', category: 'Herbs' },
-      { name_en: 'Coriander leaves', name_hi: 'धनिया', quantity: 0.25, unit: 'cup', cost_name: 'coriander', cost_unit: 'cup', category: 'Herbs' },
-      { name_en: 'Saffron milk (saffron soaked in warm milk)', name_hi: 'केसर दूध', quantity: 2, unit: 'tbsp', cost_name: 'milk', cost_unit: 'tbsp', category: 'Dairy' },
-      { name_en: 'Oil', name_hi: 'तेल', quantity: 3, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
-      { name_en: 'Ghee', name_hi: 'घी', quantity: 1, unit: 'tbsp', cost_name: 'ghee', cost_unit: 'tbsp', category: 'Fats' },
-      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
+      { name_en: 'Ground turmeric', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 1, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Whole spices (bay leaf, green cardamom, cloves, cinnamon stick)', name_hi: 'खड़े मसाले (तेजपत्ता, इलायची, लौंग, दालचीनी)', quantity: 1, unit: 'tbsp', cost_name: 'garam masala', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Fresh mint leaves, roughly torn', name_hi: 'ताज़ा पुदीना, हाथ से तोड़ा हुआ', quantity: 0.25, unit: 'cup', cost_name: 'mint', cost_unit: 'cup', category: 'Herbs' },
+      { name_en: 'Fresh coriander leaves, chopped', name_hi: 'ताज़ा धनिया, कटा हुआ', quantity: 0.25, unit: 'cup', cost_name: 'coriander', cost_unit: 'cup', category: 'Herbs' },
+      { name_en: 'Warm milk with saffron strands', name_hi: 'गर्म दूध में केसर के धागे', quantity: 2, unit: 'tbsp', cost_name: 'milk', cost_unit: 'tbsp', category: 'Dairy' },
+      { name_en: 'Neutral cooking oil', name_hi: 'सामान्य पकाने का तेल', quantity: 45, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Ghee', name_hi: 'घी', quantity: 15, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Water for cooking vegetables (as needed)', name_hi: 'सब्ज़ियाँ पकाने के लिए पानी (ज़रूरत अनुसार)', quantity: 2, unit: 'tbsp', cost_name: 'water', cost_unit: 'tbsp', category: 'Pantry' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home purchase prices, varies by city and season): about ₹220–₹320 in many Indian cities as of December 2026. This is an estimate only, based on typical market rates in a mid-sized city; actual cost depends on where you shop, brands, and current prices. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (घर पर खरीदी गई सामग्री, शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹220–₹320। यह सिर्फ अनुमान है, मध्यम शहर के सामान्य बाज़ार भाव पर आधारित; असली खर्च दुकान, ब्रांड और ताज़ा दामों पर बदलेगा। अपनी स्थानीय दरों के लिए पेज पर दिए गए कॉस्ट कैलकुलेटर का उपयोग करें।',
     steps: [
-      { step_number: 1, title_en: 'Soak and parboil rice', title_hi: 'चावल भिगोएं और उबालें', time_display: '20 mins', heat_level: 'High flame then simmer', timer_seconds: 1200, instruction_en: 'Rinse 2 cups basmati rice until water runs clear and soak for 20 minutes. Boil plenty of water with whole spices and 1 tsp salt. Add rice and cook until 70% done; grains should bend when pressed but still have a firm center. Drain immediately.', instruction_hi: '2 कप बासमती चावल को साफ पानी में धोकर 20 मिनट भिगोएं। पर्याप्त पानी में खड़े मसाले और 1 चम्मच नमक डालकर उबालें। चावल डालें और 70% पकने तक पकाएं; दाने दबाने पर मुड़ें पर बीच में थोड़ा कड़ा रहें। तुरंत छान लें।', tip_en: 'Undercook rice slightly; it finishes during dum.', tip_hi: 'चावल थोड़ा कम पकाएं; दम में पक जाएगा।' },
-      { step_number: 2, title_en: 'Cook vegetable masala', title_hi: 'सब्जी मसाला बनाएं', time_display: '15 mins', heat_level: 'Medium flame', timer_seconds: 900, instruction_en: 'Heat oil and ghee in a heavy pan. Fry sliced onions until golden brown; remove half for layering. Add ginger-garlic paste and cook for 1 minute. Add tomatoes, turmeric, red chili powder, biryani masala, and salt. Cook until tomatoes soften. Add carrots, beans, potatoes, cauliflower, and peas with 2 tbsp water. Cover and cook on low heat for 8–10 minutes until vegetables are just tender.', instruction_hi: 'कढ़ाई में तेल और घी गर्म करें। कटी प्याज सुनहरी होने तक भूनें; आधी परत के लिए निकाल लें। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएं। टमाटर, हल्दी, लाल मिर्च, बिरयानी मसाला और नमक डालें। टमाटर नरम होने तक पकाएं। गाजर, बीन्स, आलू, फूलगोभी और मटर डालकर 2 चम्मच पानी मिलाएं। ढककर धीमी आंच पर 8–10 मिनट पकाएं जब तक सब्जियां हल्की नरम हों।', tip_en: 'Vegetables should remain slightly firm before layering.', tip_hi: 'परत लगाने से पहले सब्जियां थोड़ी कड़ी रखें।' },
-      { step_number: 3, title_en: 'Layer rice and vegetables', title_hi: 'चावल और सब्जी की परत लगाएं', time_display: '5 mins', heat_level: 'No heat', timer_seconds: 300, instruction_en: 'In a heavy-bottom pot, spread half the vegetable masala. Add a layer of half the parboiled rice. Sprinkle fried onions, mint, and coriander. Add remaining masala and top with remaining rice. Drizzle saffron milk and a few drops of ghee on top.', instruction_hi: 'गहरे बर्तन में आधा सब्जी मसाला फैलाएं। आधा उबला चावल डालें। भुनी प्याज, पुदीना और धनिया छिड़कें। बाकी मसाला और फिर बाकी चावल डालें। ऊपर से केसर दूध और थोड़ी घी डालें।', tip_en: 'Spread layers gently to keep rice grains separate.', tip_hi: 'परतें हल्के हाथ से लगाएं ताकि चावल के दाने अलग रहें।' },
-      { step_number: 4, title_en: 'Dum cook on low heat', title_hi: 'धीमी आंच पर दम लगाएं', time_display: '20 mins', heat_level: 'Low flame', timer_seconds: 1200, instruction_en: 'Seal the pot with a tight lid (use dough or foil if needed). Cook on very low heat for 20 minutes. For even heat, place a tawa under the pot. Turn off heat and rest for 10 minutes before opening. When ready, rice should be fluffy and separate, and vegetables tender with a blended aroma.', instruction_hi: 'बर्तन को ढक्कन से कसकर बंद करें (जरूरत हो तो आटा या फॉयल लगाएं)। बहुत धीमी आंच पर 20 मिनट पकाएं। समान आंच के लिए बर्तन के नीचे तवा रखें। गैस बंद कर 10 मिनट रहने दें। तैयार होने पर चावल फूले हुए और अलग हों, सब्जियां नरम हों और खुशबू अच्छी आए।', tip_en: 'Aroma of whole spices and saffron should be noticeable when opened.', tip_hi: 'खोलते समय खड़े मसालों और केसर की खुशबू आनी चाहिए।' }
+      {
+        step_number: 1,
+        title_en: 'Soak the rice and set up the pot',
+        title_hi: 'चावल भिगोएँ और बर्तन तैयार करें',
+        time_display: '20 mins soak',
+        heat_level: 'No heat',
+        timer_seconds: 1200,
+        instruction_en: 'Rinse 2 cups (about 400 g) aged basmati rice under cool water until the water runs mostly clear, then soak in enough water to cover by a finger for 20 minutes. While it soaks, measure spices, chop vegetables, and keep a heavy-bottom pot, a lid, and a flat tawa ready for later dum. This pause gives the grains time to absorb water evenly before boiling.',
+        instruction_hi: '2 कप (लगभग 400 ग्राम) उम्रदार बासमती चावल को ठंडे पानी में तब तक धोएँ जब तक पानी लगभग साफ़ न आए, फिर उँगली भर पानी में 20 मिनट भिगो दें। इस समय मसाले नाप लें, सब्ज़ियाँ काट लें और बाद के दम के लिए भारी तले का बर्तन, ढक्कन और तवा तैयार रखें। इससे उबालने से पहले दाने पानी समान रूप से सोख लेते हैं।',
+        tip_en: 'Soaking helps the rice cook more evenly in the boiling step.',
+        tip_hi: 'भिगोने से उबालते समय चावल ज़्यादा समान पकता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Boil rice to about 70 percent doneness',
+        title_hi: 'चावल को लगभग 70 प्रतिशत तक उबालें',
+        time_display: '8–10 mins boiling',
+        heat_level: 'High flame, then gentle simmer',
+        timer_seconds: 600,
+        instruction_en: 'Bring 8 cups (about 1.9 L) water to a rolling boil in a large pot with 1 tablespoon whole spices and 1 teaspoon salt. Drain the soaked rice and add it carefully. Boil on high heat, stirring once or twice so grains do not stick, for about 8 to 10 minutes. Start checking at 8 minutes: press a grain between your fingers; it should bend with some resistance and still show a pale firm center. Drain in a colander right away so cooking slows down. Par-cooking to around 70 percent means the rice finishes in the sealed dum rather than turning soft.',
+        instruction_hi: 'एक बड़े बर्तन में 8 कप (लगभग 1.9 लीटर) पानी, 1 बड़ा चम्मच खड़े मसाले और 1 चम्मच नमक डालकर तेज़ उबालें। भीगे चावल छानकर धीरे से डालें। तेज़ आंच पर 1–2 बार चलाते हुए लगभग 8 से 10 मिनट उबालें। 8 मिनट पर जाँचें: दाने को उँगलियों से दबाएँ; वह थोड़ा मुड़े पर बीच में हल्का सफ़ेद और कड़ा हिस्सा रहे। तुरंत छान लें ताकि पकना रुक जाए। लगभग 70 प्रतिशत तक उबालने से दम में चावल अलग रहते हैं।',
+        tip_en: 'If a few grains feel fully soft, you went a bit past 70 percent; drain immediately and handle gently when layering.',
+        tip_hi: 'अगर कुछ दाने पूरी तरह नरम लगें तो थोड़ा ज़्यादा उबल गए; तुरंत छानकर परत लगाते समय हल्के हाथ रखें।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Cook the vegetable masala',
+        title_hi: 'सब्ज़ी मसाला पकाएँ',
+        time_display: '15 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Set a heavy pan on medium heat. Add 45 ml neutral cooking oil and 15 ml ghee. Add thinly sliced onions (from 2 large onions) and cook, stirring now and then, until they turn golden at the edges; scoop out half and keep aside for layering. To the pan add 1.5 tablespoons ginger-garlic paste and cook for about 1 minute, until the raw smell fades. Add chopped tomato, 0.5 teaspoon ground turmeric, 1 teaspoon red chilli powder, 2 teaspoons biryani masala, and the remaining salt (about 0.5 teaspoon if you used 1 teaspoon in rice water, adjust to taste). Cook until the tomato softens and the oil starts to look separated in spots, roughly 2 to 3 minutes. Add diced carrot, chopped beans, diced potato, cauliflower florets, and green peas with 2 tablespoons water. Stir, cover, and cook on low to medium heat for 8 to 10 minutes, stirring once, until the vegetables are just tender but not falling apart.',
+        instruction_hi: 'मध्यम आंच पर भारी पैन रखें। 45 मिली तेल और 15 मिली घी डालें। 2 बड़े प्याज के पतले कटे टुकड़े डालकर बीच-बीच में चलाते हुए किनारों पर सुनहरा होने तक भूनें; आधे निकालकर परत के लिए रख लें। अब 1.5 बड़े चम्मच अदरक-लहसुन पेस्ट डालकर लगभग 1 मिनट पकाएँ। कटा टमाटर, 0.5 चम्मच हल्दी, 1 चम्मच लाल मिर्च, 2 चम्मच बिरयानी मसाला और बचा नमक डालें (अगर चावल के पानी में 1 चम्मच डाला था तो लगभग 0.5 चम्मच, स्वाद अनुसार)। टमाटर नरम होकर तेल की परत दिखने लगे, लगभग 2–3 मिनट तक पकाएँ। कटी गाजर, बीन्स, आलू, फूलगोभी और मटर के साथ 2 बड़े चम्मच पानी डालकर चलाएँ। ढककर धीमी–मध्यम आंच पर 8–10 मिनट पकाएँ, बीच में एक बार चलाएँ, जब तक सब्ज़ियाँ हल्की नरम हों।',
+        tip_en: 'Vegetables should hold their shape before layering; they finish gently during dum.',
+        tip_hi: 'परत लगाने से पहले सब्ज़ियाँ अपनी शक्ल रखें; दम में धीरे पकेंगी।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Layer the biryani',
+        title_hi: 'बिरयानी की परत लगाएँ',
+        time_display: '5 mins',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Take a heavy-bottom pot with a tight-fitting lid. Spread half of the vegetable masala in an even layer. Add half of the drained par-boiled rice, spreading gently with a light hand. Scatter half of the reserved fried onions, half of the torn mint, and half of the chopped coriander. Add the remaining vegetable masala, then the rest of the rice. Scatter the remaining fried onions, mint, and coriander on top. Drizzle 2 tablespoons warm milk with saffron strands over the surface and add a few small drops of ghee if you like.',
+        instruction_hi: 'कसकर बंद होने वाले ढक्कन वाला भारी तले का बर्तन लें। आधा सब्ज़ी मसाला समान फैला दें। आधा छाना हुआ 70% उबला चावल हल्के हाथ से फैलाएँ। आधी रखी भुनी प्याज, आधा पुदीना और आधा धनिया छिड़कें। बचा मसाला डालें, फिर बचा चावल। ऊपर बची प्याज, पुदीना और धनिया डालें। ऊपर 2 बड़े चम्मच केसर वाला गर्म दूध छिड़कें और चाहें तो थोड़ा घी की बूँदें डालें।',
+        tip_en: 'Pressing down hard can crush grains; keep layers loose.',
+        tip_hi: 'ज़ोर से दबाने से दाने टूट सकते हैं; परतें ढीली रखें।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Seal and cook on dum',
+        title_hi: 'सील करके दम पर पकाएँ',
+        time_display: '20 mins dum + 10 mins rest',
+        heat_level: 'Very low flame',
+        timer_seconds: 1800,
+        instruction_en: 'Seal the pot to hold steam. If you have dough, press a thin rope of wheat dough along the rim before putting the lid on; otherwise use a sheet of foil under the lid, crimped at the edges. Place a flat tawa on the stove, set the sealed pot on the tawa, and cook on very low heat for 20 minutes. This gentle heat helps the rice finish cooking and lets the flavours blend. After 20 minutes, turn off the heat and let the pot rest, still sealed, for 10 minutes. Do not open early; the trapped steam does its work during this rest.',
+        instruction_hi: 'भाप रोकने के लिए बर्तन सील करें। अगर आटा हो तो ढक्कन रखने से पहले किनारे पर पतली लेई लगाएँ; नहीं तो ढक्कन के नीचे फॉयल रखकर किनारों पर दबा दें। स्टोव पर तवा रखें, सील किया बर्तन उस पर रखें और बहुत धीमी आंच पर 20 मिनट पकाएँ। इससे चावल पूरा पकता है और स्वाद मिलते हैं। 20 मिनट बाद गैस बंद करें और बर्तन को सील ही रखकर 10 मिनट आराम दें। जल्दी न खोलें; इस समय फँसी भाप काम करती है।',
+        tip_en: 'A tawa under the pot spreads heat more evenly and reduces the chance of scorching the bottom layer.',
+        tip_hi: 'बर्तन के नीचे तवा रखने से आंच समान फैलती है और नीचे का हिस्सा जलने का खतरा कम होता है।'
+      }
     ],
-    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weekend Cook', '🥗 Family Meal'],
-    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weekend Cook'],
+    helpful_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '⏱️ Weekend Cook', '🥗 Family Meal'],
+    outcome_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '⏱️ Weekend Cook'],
     troubleshooting: [
-      { problem_en: 'Rice turns mushy', cause_en: 'Rice was overcooked before layering or too much water used', fix_en: 'Parboil rice only to 70% doneness and drain well; use measured water for vegetables.' },
-      { problem_en: 'Biryani tastes bland', cause_en: 'Insufficient salt or spices in layers', fix_en: 'Salt both rice water and vegetable masala; sprinkle biryani masala between layers.' },
-      { problem_en: 'Vegetables are hard', cause_en: 'Undercooked vegetables before dum', fix_en: 'Cook vegetables until just tender in step 2 before layering.' },
-      { problem_en: 'Bottom layer burns', cause_en: 'Heat too high during dum', fix_en: 'Use very low heat and place a tawa under the pot for even heat distribution.' }
+      {
+        problem_en: 'Rice turns soft or clumps together',
+        cause_en: 'Rice was boiled past about 70 percent before layering, or too much liquid sat in the vegetable masala.',
+        fix_en: 'Next time check rice at 8 minutes and drain right away. Cook vegetables until just tender with only the small amount of water listed, then layer gently.'
+      },
+      {
+        problem_en: 'Flavour feels flat',
+        cause_en: 'Salt was light in the boiling water or in the masala, or spices were not given a short cook in oil.',
+        fix_en: 'Taste the masala before layering and adjust salt. Bloom whole spices and powdered spices briefly in oil or ghee so their aroma comes through.'
+      },
+      {
+        problem_en: 'Bottom layer catches or smells burnt',
+        cause_en: 'Heat was too high during dum, or the pot sat directly on strong flame without a buffer.',
+        fix_en: 'Use very low heat and place a tawa under the pot. If your stove runs hot, shorten dum to 18 minutes and rely on the 10 minute rest.'
+      }
     ],
     ingredient_substitutions: [
-      { item_en: 'Basmati rice', item_hi: 'बासमती चावल', substitute_en: 'Sona masoori rice', substitute_hi: 'सोना मसूरी चावल', taste_impact_en: 'Slightly less fragrant and softer texture', taste_impact_hi: 'थोड़ी कम खुशबू और नरम बनावट' },
-      { item_en: 'Curd', item_hi: 'दही', substitute_en: 'Coconut yogurt (vegan)', substitute_hi: 'नारियल दही (वीगन)', taste_impact_en: 'Mild coconut note', taste_impact_hi: 'हल्की नारियल की खुशबू' }
+      {
+        item_en: 'Aged basmati rice',
+        item_hi: 'उम्रदार बासमती चावल',
+        substitute_en: 'Sona masuri rice',
+        substitute_hi: 'सोना मसूरी चावल',
+        taste_impact_en: 'Grains may be a bit shorter and less fragrant; texture can turn slightly softer.',
+        taste_impact_hi: 'दाने थोड़े छोटे और कम खुशबूदार हो सकते हैं; बनावट थोड़ी नरम लग सकती है।'
+      },
+      {
+        item_en: 'Curd (dahi)',
+        item_hi: 'दही',
+        substitute_en: 'Plant-based unsweetened yogurt',
+        substitute_hi: 'मीठा न किया हुआ प्लांट योगर्ट',
+        taste_impact_en: 'A mild different tang depending on the base; choose an unsweetened kind.',
+        taste_impact_hi: 'आधार के अनुसार हल्का अलग खट्टापन; बिना चीनी वाला चुनें।'
+      }
     ],
-    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Reheat in a covered pan on low heat with 1–2 tbsp water for 5–7 minutes, stirring gently once. Microwave in covered bowl with a splash of water in 60-second bursts.', reheating_instructions_hi: 'ढके पैन में धीमी आंच पर 1–2 चम्मच पानी डालकर 5–7 मिनट धीरे हिलाते हुए गर्म करें। ढके कटोरे में थोड़ा पानी डालकर माइक्रोवेव में 60 सेकंड के अंतराल में गर्म करें।' },
-    serving_suggestions_en: 'Serve hot with cucumber raita, onion-lime salad, and papad.',
-    serving_suggestions_hi: 'खीरे का रायता, प्याज-नींबू सलाद और पापड़ के साथ गर्म परोसें।',
-    faqs_en: [
-      'Can I make veg dum biryani without curd? Yes. Use 2 tablespoons of tomato puree and a splash of lemon juice for slight tang, though curd adds body to the masala.',
-      'How do I know the rice is parboiled correctly? Grains should bend easily when pressed between fingers but still show a firm white core; they finish cooking in the dum step.',
-      'Can I use a pressure cooker for dum? Avoid pressure cooking for dum biryani; use a heavy pot with a tight lid on low heat or a tawa underneath for gentle, even heat.',
-      'Which vegetables work best? Carrots, beans, potatoes, cauliflower, and peas hold shape well. Avoid watery vegetables like zucchini that can make the layers soggy.',
-      'Can I prepare this ahead? You can prepare the masala a day ahead and refrigerate. Parboil rice and layer just before dum cooking for best texture.'
-    ],
-    faqs_hi: [
-      'क्या बिना दही के वेज दम बिरयानी बन सकती है? हां। 2 चम्मच टमाटर प्यूरी और थोड़ा नींबू का रस मिला सकते हैं, हालांकि दही मसाले को गाढ़ा करता है।',
-      'कैसे पहचानें कि चावल सही उबले हैं? उंगलियों से दबाने पर दाने मुड़ जाएं पर बीच में हल्का सफेद कड़ा हिस्सा दिखे; दम में पूरी तरह पकेंगे।',
-      'क्या प्रेशर कुकर में दम लगा सकते हैं? प्रेशर कुकर से बचें; भारी बर्तन में कसकर ढक्कन लगाकर धीमी आंच पर या नीचे तवा रखकर दम लगाएं।',
-      'कौन सी सब्जियां बेहतर हैं? गाजर, बीन्स, आलू, फूलगोभी और मटर अच्छी रहती हैं। ज़ूकीनी जैसी पानी वाली सब्जियां परतों को गीला कर सकती हैं।',
-      'क्या पहले से तैयार कर सकते हैं? मसाला एक दिन पहले बनाकर रख सकते हैं। चावल उबालकर परतें दम से ठीक पहले लगाएं ताकि टेक्सचर अच्छा रहे।'
-    ],
-    nutrition_note_en: 'Per-serving estimates: 420 kcal, 10 g protein, 68 g carbohydrates, 12 g fat, 8 g fiber. Values are approximate estimates from standard food composition tables and may vary by ingredients and cooking method. Not verified lab-tested outcomes.',
-    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 420 kcal, 10 g प्रोटीन, 68 g कार्बोहाइड्रेट, 12 g वसा, 8 g फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  }
-
-,
-  {
-    id: 'rec-mumbai-vada-pav',
-    slug: 'mumbai-vada-pav',
-    date_published: '2026-12-06',
-    date_modified: '2026-12-06',
-    title: 'Mumbai Vada Pav with Dry Garlic Chutney',
-    title_hi: 'मुंबई वडा पाव ड्राई लहसुन चटनी के साथ',
-    cuisine_region: 'Mumbai Street Food',
-    dietary_type: 'veg',
-    dietary_tags: ['Vegetarian', 'Vegan Option', 'Nut-Free Option'],
-    category_label: 'Snack & Street Food',
-    difficulty: 'Easy',
-    prep_time_mins: 20,
-    cook_time_mins: 25,
-    cook_time_display: '25 min',
-    total_time_mins: 45,
-    servings: 4,
-    calories: 310,
-    protein_g: 6,
-    carbs_g: 42,
-    fat_g: 13,
-    fiber_g: 3,
-    rating: 4.7,
-    reviews_count: 0,
-    featured_today: false,
-    festival_tags: ['Monsoon Cravings'],
-    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
-    substitution_tip: 'Use pav buns or soft dinner rolls if pav is unavailable. For vegan, use oil instead of ghee for toasting and check bun ingredients.',
-    finishing_notes: {
-      best_served_with: 'Green chutney, fried green chilies, and hot chai.',
-      storage_and_reheating: 'Batata vada filling: refrigerate up to 1 day. Assemble just before serving. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes to restore crispness.'
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'For fridge storage, cool to room temperature, cover, and refrigerate up to 2 days. Reheat in a covered pan on low heat with 1–2 tablespoons water for 5–7 minutes, stirring once gently. In a microwave, use a covered bowl with a splash of water in 60-second bursts, stirring between bursts.',
+      reheating_instructions_hi: 'फ्रिज के लिए ठंडा होने पर ढककर 2 दिन तक रखें। ढके पैन में धीमी आंच पर 1–2 बड़े चम्मच पानी डालकर 5–7 मिनट धीरे चलाते हुए गर्म करें। माइक्रोवेव में ढके बर्तन में थोड़ा पानी डालकर 60 सेकंड के अंतराल में चलाते हुए गर्म करें।'
     },
-    ingredients: [
-      { name_en: 'Pav buns', name_hi: 'पाव बन्स', quantity: 4, unit: 'piece', cost_name: 'pav', cost_unit: 'piece', category: 'Grains' },
-      { name_en: 'Potatoes (boiled, mashed)', name_hi: 'आलू (उबले, मसले)', quantity: 3, unit: 'piece', cost_name: 'potato', cost_unit: 'piece', category: 'Vegetables' },
-      { name_en: 'Green chilies (chopped)', name_hi: 'हरी मिर्च (कटी)', quantity: 2, unit: 'piece', cost_name: 'green chili', cost_unit: 'piece', category: 'Spices' },
-      { name_en: 'Ginger (grated)', name_hi: 'अदरक (कसा)', quantity: 1, unit: 'tbsp', cost_name: 'ginger', cost_unit: 'tbsp', category: 'Spices' },
-      { name_en: 'Garlic (for chutney and filling)', name_hi: 'लहसुन', quantity: 8, unit: 'cloves', cost_name: 'garlic', cost_unit: 'clove', category: 'Spices' },
-      { name_en: 'Mustard seeds', name_hi: 'राई', quantity: 1, unit: 'tsp', cost_name: 'mustard seeds', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Curry leaves', name_hi: 'कढ़ी पत्ता', quantity: 8, unit: 'piece', cost_name: 'curry leaves', cost_unit: 'piece', category: 'Herbs' },
-      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Asafoetida (hing)', name_hi: 'हींग', quantity: 0.25, unit: 'tsp', cost_name: 'hing', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Lemon juice', name_hi: 'नींबू रस', quantity: 1, unit: 'tbsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' },
-      { name_en: 'Coriander leaves (chopped)', name_hi: 'धनिया (कटा)', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' },
-      { name_en: 'Besan (gram flour)', name_hi: 'बेसन', quantity: 1, unit: 'cup', cost_name: 'besan', cost_unit: 'cup', category: 'Grains' },
-      { name_en: 'Rice flour (optional, for crisp coating)', name_hi: 'चावल का आटा (वैकल्पिक)', quantity: 2, unit: 'tbsp', cost_name: 'rice flour', cost_unit: 'tbsp', category: 'Grains' },
-      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Baking soda', name_hi: 'बेकिंग सोडा', quantity: 0.25, unit: 'tsp', cost_name: 'baking soda', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.25, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Oil (for frying and chutney)', name_hi: 'तेल', quantity: 1.5, unit: 'cups', cost_name: 'oil', cost_unit: 'cup', category: 'Fats' },
-      { name_en: 'Dry coconut (grated, for chutney)', name_hi: 'सूखा नारियल (कसा)', quantity: 0.25, unit: 'cup', cost_name: 'coconut', cost_unit: 'cup', category: 'Pantry' }
-    ],
-    steps: [
-      { step_number: 1, title_en: 'Prepare potato filling (batata vada mix)', title_hi: 'आलू भरावन तैयार करें', time_display: '10 mins', heat_level: 'Medium flame', timer_seconds: 600, instruction_en: 'Heat 1 tbsp oil in a pan. Add mustard seeds; when they crackle, add hing, curry leaves, chopped green chilies, and grated ginger. Sauté for 30 seconds. Add turmeric and mashed potatoes with salt. Mix well and cook for 2 minutes. Turn off heat, add lemon juice and coriander leaves. Cool slightly and shape into 4 round balls.', instruction_hi: 'पैन में 1 चम्मच तेल गर्म करें। राई डालें, चटकने पर हींग, कढ़ी पत्ता, कटी हरी मिर्च और कसा अदरक डालें। 30 सेकंड भूनें। हल्दी और मसले आलू में नमक डालकर मिलाएं। 2 मिनट पकाएं। गैस बंद कर नींबू रस और धनिया डालें। थोड़ा ठंडा कर 4 गोल गेंदें बनाएं।', tip_en: 'Filling should be dry and firm so it holds shape in batter.', tip_hi: 'भरावन सूखा और कड़ा होना चाहिए ताकि बैटर में आकार बने रहे।' },
-      { step_number: 2, title_en: 'Make dry garlic chutney', title_hi: 'सूखी लहसुन चटनी बनाएं', time_display: '8 mins', heat_level: 'Low flame', timer_seconds: 480, instruction_en: 'Dry roast grated dry coconut on low heat until light golden, about 3 minutes. Set aside. In the same pan, add a few drops of oil and roast garlic cloves until lightly browned. Cool both. Grind roasted garlic, dry coconut, red chili powder, and salt to a coarse powder. Drizzle 1 tsp oil and pulse once to bind slightly.', instruction_hi: 'कढ़ाई में कसा सूखा नारियल धीमी आंच पर हल्का सुनहरा होने तक 3 मिनट भूनें। निकाल लें। उसी पैन में थोड़ा तेल डालकर लहसुन के कलियों को हल्का भूरा भूनें। दोनों ठंडे करें। भुने लहसुन, नारियल, लाल मिर्च पाउडर और नमक को मोटा पाउडर बनाएं। 1 चम्मच तेल डालकर हल्का सा चलाएं।', tip_en: 'Chutney should be coarse and dry, not a paste.', tip_hi: 'चटनी मोटी और सूखी होनी चाहिए, पेस्ट नहीं।' },
-      { step_number: 3, title_en: 'Make besan batter and fry vadas', title_hi: 'बेसन का बैटर बनाएं और वडा तलें', time_display: '15 mins', heat_level: 'Medium-high flame', timer_seconds: 900, instruction_en: 'In a bowl, mix besan, rice flour (if using), red chili powder, baking soda, and salt. Add water gradually to make a thick coating batter; it should coat the back of a spoon. Heat oil in a deep pan to medium-high (around 170–180°C). Dip each potato ball in batter and slide into oil. Fry in batches for 4–5 minutes, turning, until deep golden and crisp. Drain on paper towels.', instruction_hi: 'कटोरे में बेसन, चावल का आटा (यदि उपयोग करें), लाल मिर्च, बेकिंग सोडा और नमक मिलाएं। धीरे-धीरे पानी डालकर गाढ़ा बैटर बनाएं जो चमचे पर चिपके। कढ़ाई में तेल मध्यम-तेज़ गर्म करें (लगभग 170–180°C)। हर आलू गेंद को बैटर में डुबोकर तेल में डालें। बैच में 4–5 मिनट सुनहरा और कुरकुरा होने तक तलें। पेपर टॉवल पर निकालें।', tip_en: 'Oil should sizzle steadily; if it browns too fast, reduce heat.', tip_hi: 'तेल में लगातार आवाज आए; बहुत जल्दी भूरे हों तो आंच कम करें।' },
-      { step_number: 4, title_en: 'Assemble vada pav', title_hi: 'वडा पाव असेंबल करें', time_display: '2 mins', heat_level: 'Low flame', timer_seconds: 120, instruction_en: 'Slice pav buns horizontally, keeping one edge attached. Lightly toast on a tawa with a few drops of oil or ghee if desired. Spread dry garlic chutney (and green chutney if using) inside. Place a hot vada in the bun, press gently, and serve immediately with fried green chilies.', instruction_hi: 'पाव को बीच से काटें, एक किनारा जुड़ा रखें। चाहें तो तवे पर थोड़ा तेल या घी लगाकर हल्का सेकें। अंदर सूखी लहसुन चटनी (और हरी चटनी) लगाएं। गरम वडा रखें, हल्का दबाएं और तुरंत तली हरी मिर्च के साथ परोसें।', tip_en: 'Assemble just before eating to keep pav soft and vada crisp.', tip_hi: 'खाने से ठीक पहले असेंबल करें ताकि पाव नरम और वडा कुरकुरा रहे।' }
-    ],
-    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Snack', '🧳 Travel Favorite'],
-    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Snack'],
-    troubleshooting: [
-      { problem_en: 'Vadas absorb too much oil', cause_en: 'Oil not hot enough or batter too thin', fix_en: 'Heat oil to 170–180°C and use a thick batter that coats well.' },
-      { problem_en: 'Vadas break in oil', cause_en: 'Filling too soft or coating too thin', fix_en: 'Cool filling completely and make batter thick enough to coat.' },
-      { problem_en: 'Pav becomes soggy', cause_en: 'Assembled too early', fix_en: 'Assemble vada pav just before serving.' },
-      { problem_en: 'Chutney tastes bitter', cause_en: 'Garlic or coconut over-roasted', fix_en: 'Roast on low heat and stop when lightly golden; cool before grinding.' }
-    ],
-    ingredient_substitutions: [
-      { item_en: 'Pav buns', item_hi: 'पाव बन्स', substitute_en: 'Soft dinner rolls', substitute_hi: 'सॉफ्ट डिनर रोल्स', taste_impact_en: 'Slightly different texture, still acceptable', taste_impact_hi: 'थोड़ी अलग बनावट, फिर भी ठीक' },
-      { item_en: 'Dry coconut', item_hi: 'सूखा नारियल', substitute_en: 'Roasted peanuts (coarse)', substitute_hi: 'भुने मूंगफली (दरदरे)', taste_impact_en: 'Nutty flavor, different from traditional chutney', taste_impact_hi: 'नट जैसा स्वाद, पारंपरिक चटनी से अलग' }
-    ],
-    storage_reheating: { fridge_days: 1, freezer_months: 0, reheating_instructions_en: 'Store vadas and filling separately in fridge up to 1 day. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes. Toast pav fresh and assemble.', reheating_instructions_hi: 'वडा और भरावन अलग-अलग फ्रिज में 1 दिन रख सकते हैं। वडा एयर फ्रायर में 180°C पर 4–5 मिनट या ओवन में 180°C पर 6–8 मिनट गर्म करें। पाव ताजा सेकें और असेंबल करें।' },
-    serving_suggestions_en: 'Serve with fried green chilies, green chutney, and a cup of hot tea.',
-    serving_suggestions_hi: 'तली हरी मिर्च, हरी चटनी और गर्म चाय के साथ परोसें।',
+    serving_suggestions_en: 'Serve hot with cucumber raita, onion slices squeezed with lemon, and papad. A simple kachumber salad also fits well.',
+    serving_suggestions_hi: 'ठंडे ककड़ी के रायते, नींबू दबाई प्याज और पापड़ के साथ गर्म परोसें। साधारण कचूमर सलाद भी अच्छा लगता है।',
     faqs_en: [
-      'Can I bake the vadas instead of frying? You can air fry at 190°C for 12–15 minutes, turning halfway, but the texture is less crisp than deep-fried.',
-      'How spicy is Mumbai vada pav? Heat comes mainly from green chilies in filling and chutney; adjust chilies to taste.',
-      'Can I make the dry garlic chutney ahead? Yes, store in an airtight jar at room temperature for up to 1 week.',
-      'Why is my batter not sticking? Batter may be too thin; add a little more besan. Also ensure potato balls are not wet.',
-      'Is vada pav vegan? It can be vegan if you use oil (not ghee) for toasting and confirm pav buns have no dairy.'
+      'How do I know the rice reached about 70 percent doneness? Press a grain between your fingers. It should bend and feel partly cooked, with a small firm white core still inside. That core finishes during dum.',
+      'Can I make this without curd? You can use 2 tablespoons tomato puree with a small squeeze of lemon in the masala for light tang. The texture of the gravy layer will be a bit thinner, so add water sparingly.',
+      'Is a pressure cooker okay for dum? It is better to avoid pressure cooking for this layered method. A heavy pot with a tight lid on very low heat, or with a tawa underneath, gives steadier steam.',
+      'Which vegetables hold up best? Carrot, beans, potato, cauliflower, and peas keep shape well. Watery vegetables can release moisture and make layers soft, so add them carefully if you use them.',
+      'Can I prepare parts ahead of time? You can cook the vegetable masala a day ahead and refrigerate it. Par-boil and layer the rice close to dum time for the best grain texture.'
     ],
     faqs_hi: [
-      'क्या वडा बेक कर सकते हैं? एयर फ्रायर में 190°C पर 12–15 मिनट पलटते हुए बना सकते हैं, लेकिन तलने जितना कुरकुरा नहीं होगा।',
-      'वडा पाव कितना तीखा होता है? तीखापन भरावन और चटनी की हरी/लाल मिर्च से आता है; स्वाद अनुसार कम-ज्यादा करें।',
-      'क्या सूखी लहसुन चटनी पहले से बना सकते हैं? हां, एयरटाइट डिब्बे में कमरे के तापमान पर 1 सप्ताह तक रख सकते हैं।',
-      'बैटर क्यों नहीं चिपक रहा? बैटर पतला हो सकता है; थोड़ा और बेसन मिलाएं। आलू की गेंदें गीली न हों।',
-      'क्या वडा पाव वेगन है? अगर टोस्ट करने में तेल (घी नहीं) और पाव में डेयरी न हो तो वेगन बन सकता है।'
+      'कैसे समझें कि चावल लगभग 70 प्रतिशत पक गए? एक दाना उँगलियों से दबाएँ। वह मुड़े और आंशिक पका लगे, अंदर थोड़ा कड़ा सफ़ेद हिस्सा रहे। वही हिस्सा दम में पकता है।',
+      'क्या दही के बिना बना सकते हैं? मसाले में 2 बड़े चम्मच टमाटर प्यूरी और थोड़ा नींबू मिला सकते हैं। परत का मसाला थोड़ा पतला लगेगा, इसलिए पानी कम डालें।',
+      'क्या प्रेशर कुकर में दम लगा सकते हैं? इस लेयर वाली विधि में प्रेशर कुकर ठीक नहीं रहता। भारी बर्तन में कसकर ढक्कन और बहुत धीमी आंच, या नीचे तवा, बेहतर रहता है।',
+      'कौन सी सब्ज़ियाँ अच्छी रहती हैं? गाजर, बीन्स, आलू, फूलगोभी और मटर आकार बनाए रखते हैं। ज़्यादा पानी वाली सब्ज़ियाँ नमी छोड़ सकती हैं, इसलिए सावधानी रखें।',
+      'क्या पहले से तैयारी कर सकते हैं? सब्ज़ी मसाला एक दिन पहले बनाकर रख सकते हैं। चावल उबालकर परतें दम से ठीक पहले लगाना बेहतर रहता है।'
     ],
-    nutrition_note_en: 'Per-serving estimates: 310 kcal, 6 g protein, 42 g carbohydrates, 13 g fat, 3 g fiber. Values are approximate estimates from standard food composition tables and may vary by ingredients and cooking method. Not verified lab-tested outcomes.',
-    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 310 kcal, 6 g प्रोटीन, 42 g कार्बोहाइड्रेट, 13 g वसा, 3 g फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  },
-  {
-    id: 'rec-mumbai-pav-bhaji',
-    slug: 'pav-bhaji',
-    date_published: '2026-12-06',
-    date_modified: '2026-12-06',
-    title: 'Mumbai Street-Style Pav Bhaji',
-    title_hi: 'मुंबई स्ट्रीट स्टाइल पाव भाजी',
-    cuisine_region: 'Mumbai Street Food',
-    dietary_type: 'veg',
-    dietary_tags: ['Vegetarian'],
-    category_label: 'Street Food Classics',
-    difficulty: 'Easy',
-    prep_time_mins: 20,
-    cook_time_mins: 30,
-    cook_time_display: '30 min',
-    total_time_mins: 50,
-    servings: 4,
-    calories: 380,
-    protein_g: 9,
-    carbs_g: 52,
-    fat_g: 15,
-    fiber_g: 7,
-    rating: 4.8,
-    reviews_count: 0,
-    featured_today: false,
-    festival_tags: ['Monsoon Cravings', 'Evening Snack'],
-    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
-    substitution_tip: 'Use butter substitute for a lighter version, but traditional taste comes from butter. Add finely chopped capsicum for extra street-style flavor.',
-    finishing_notes: {
-      best_served_with: 'Buttered toasted pav, chopped onions, lemon wedges, and a dollop of butter on bhaji.',
-      storage_and_reheating: 'Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on tawa with a splash of water and butter, mashing again until smooth.'
-    },
-    ingredients: [
-      { name_en: 'Potatoes (boiled, mashed)', name_hi: 'आलू (उबले, मसले)', quantity: 2, unit: 'cup', cost_name: 'potato', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Cauliflower (boiled, mashed)', name_hi: 'फूलगोभी (उबली, मसी)', quantity: 1, unit: 'cup', cost_name: 'cauliflower', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Green peas (boiled)', name_hi: 'मटर (उबली)', quantity: 0.5, unit: 'cup', cost_name: 'peas', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Capsicum (finely chopped)', name_hi: 'शिमला मिर्च (बारीक कटी)', quantity: 0.5, unit: 'cup', cost_name: 'capsicum', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Onion (finely chopped)', name_hi: 'प्याज (बारीक कटा)', quantity: 1, unit: 'cup', cost_name: 'onion', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Tomatoes (finely chopped)', name_hi: 'टमाटर (बारीक कटे)', quantity: 1.5, unit: 'cup', cost_name: 'tomato', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 1, unit: 'tbsp', cost_name: 'ginger garlic paste', cost_unit: 'tbsp', category: 'Spices' },
-      { name_en: 'Pav bhaji masala', name_hi: 'पाव भाजी मसाला', quantity: 2, unit: 'tbsp', cost_name: 'pav bhaji masala', cost_unit: 'tbsp', category: 'Spices' },
-      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 1, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Butter', name_hi: 'मक्खन', quantity: 4, unit: 'tbsp', cost_name: 'butter', cost_unit: 'tbsp', category: 'Fats' },
-      { name_en: 'Oil', name_hi: 'तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
-      { name_en: 'Lemon juice', name_hi: 'नींबू रस', quantity: 1, unit: 'tbsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' },
-      { name_en: 'Coriander leaves (chopped)', name_hi: 'धनिया (कटा)', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' },
-      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.25, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Pav buns', name_hi: 'पाव बन्स', quantity: 8, unit: 'piece', cost_name: 'pav', cost_unit: 'piece', category: 'Grains' }
-    ],
-    steps: [
-      { step_number: 1, title_en: 'Boil and mash vegetables', title_hi: 'सब्जियां उबालें और मैश करें', time_display: '15 mins', heat_level: 'High flame then simmer', timer_seconds: 900, instruction_en: 'Boil potatoes, cauliflower, and green peas in salted water until soft (about 12–15 minutes). Drain and mash together with a potato masher until mostly smooth with some small bits for texture. Set aside.', instruction_hi: 'आलू, फूलगोभी और मटर को नमक वाले पानी में नरम होने तक उबालें (लगभग 12–15 मिनट)। छानकर मैशर से मैश करें; थोड़े छोटे टुकड़े टेक्सचर के लिए रखें। अलग रखें।', tip_en: 'Do not add too much water while boiling; drain well before mashing.', tip_hi: 'उबालते समय ज्यादा पानी न डालें; मैश से पहले अच्छी तरह छान लें।' },
-      { step_number: 2, title_en: 'Prepare bhaji base on tawa', title_hi: 'तवे पर भाजी का बेस बनाएं', time_display: '15 mins', heat_level: 'Medium flame', timer_seconds: 900, instruction_en: 'Heat oil and 2 tbsp butter on a large tawa or pan. Add chopped onions and cook until soft and lightly golden. Add ginger-garlic paste and cook for 1 minute. Add capsicum and cook for 2 minutes. Add tomatoes, turmeric, red chili powder, pav bhaji masala, and salt. Cook until tomatoes turn soft and oil begins to separate, about 6–8 minutes.', instruction_hi: 'बड़े तवे या पैन में तेल और 2 चम्मच मक्खन गर्म करें। कटी प्याज डालकर नरम और हल्की सुनहरी होने तक पकाएं। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएं। शिमला मिर्च डालकर 2 मिनट पकाएं। टमाटर, हल्दी, लाल मिर्च, पाव भाजी मसाला और नमक डालें। टमाटर नरम होकर तेल छोड़ने तक 6–8 मिनट पकाएं।', tip_en: 'Mash the tomato-onion mixture lightly on tawa for a smoother base.', tip_hi: 'चिकने बेस के लिए तवे पर टमाटर-प्याज के मिश्रण को हल्का मैश करें।' },
-      { step_number: 3, title_en: 'Mash and cook bhaji', title_hi: 'भाजी मैश करें और पकाएं', time_display: '12 mins', heat_level: 'Medium flame', timer_seconds: 720, instruction_en: 'Add the mashed vegetables to the tawa. Pour about 1/2 cup water and mix well. Using a flat spatula, mash and mix continuously on medium heat for 8–10 minutes, adding water a little at a time to reach a thick, scoopable consistency. Add remaining butter and lemon juice. Cook for 2 more minutes. Bhaji should be glossy and fragrant with pav bhaji masala.', instruction_hi: 'तवे पर मैश की हुई सब्जियां डालें। लगभग 1/2 कप पानी डालकर मिलाएं। चपटे स्पैटुला से मध्यम आंच पर लगातार मैश और मिलाते हुए 8–10 मिनट पकाएं, जरूरत अनुसार थोड़ा पानी डालें। बाकी मक्खन और नींबू रस डालें। 2 मिनट और पकाएं। भाजी चमकदार हो और पाव भाजी मसाले की खुशबू आए।', tip_en: 'Consistent mashing on tawa gives the street-style texture.', tip_hi: 'तवे पर लगातार मैश करने से स्ट्रीट स्टाइल टेक्सचर मिलता है।' },
-      { step_number: 4, title_en: 'Toast pav and serve', title_hi: 'पाव सेकें और परोसें', time_display: '3 mins', heat_level: 'Low-medium flame', timer_seconds: 180, instruction_en: 'Slit pav buns horizontally. On the same tawa, spread a little butter and toast pav until lightly crisp on the cut sides. Serve hot bhaji topped with a small piece of butter, chopped onions, coriander, and lemon wedges alongside toasted pav.', instruction_hi: 'पाव को बीच से काटें। उसी तवे पर थोड़ा मक्खन लगाकर कटी सतह हल्की कुरकुरी होने तक सेकें। गरम भाजी पर मक्खन का टुकड़ा, कटा प्याज, धनिया और नींबू के साथ पाव परोसें।', tip_en: 'Toast pav just before serving so they stay soft inside.', tip_hi: 'पाव खाने से ठीक पहले सेकें ताकि अंदर से नरम रहें।' }
-    ],
-    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Meal', '👨‍👩‍👧‍👦 Family Favorite'],
-    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Meal'],
-    troubleshooting: [
-      { problem_en: 'Bhaji is too watery', cause_en: 'Too much water added or vegetables not drained well', fix_en: 'Cook on medium heat while mashing to evaporate excess moisture.' },
-      { problem_en: 'Bhaji tastes flat', cause_en: 'Not enough pav bhaji masala or butter', fix_en: 'Add an extra teaspoon of pav bhaji masala and a knob of butter, then simmer for 2 minutes.' },
-      { problem_en: 'Bhaji is lumpy', cause_en: 'Vegetables not mashed enough', fix_en: 'Mash thoroughly on tawa with the spatula, pressing down as you stir.' },
-      { problem_en: 'Pav gets too hard', cause_en: 'Over-toasted on high heat', fix_en: 'Toast on low-medium heat with butter for a short time until just crisp on edges.' }
-    ],
-    ingredient_substitutions: [
-      { item_en: 'Pav bhaji masala', item_hi: 'पाव भाजी मसाला', substitute_en: 'Garam masala + amchur (1 tbsp + 1 tsp)', substitute_hi: 'गरम मसाला + अमचूर (1 चम्मच + 1 चम्मच)', taste_impact_en: 'Less complex street-style flavor', taste_impact_hi: 'कम जटिल स्ट्रीट स्टाइल स्वाद' },
-      { item_en: 'Butter', item_hi: 'मक्खन', substitute_en: 'Neutral oil + pinch of salt', substitute_hi: 'न्यूट्रल तेल + चुटकी नमक', taste_impact_en: 'Missing rich buttery finish', taste_impact_hi: 'मक्खन जैसी समृद्ध फिनिश नहीं मिलेगी' }
-    ],
-    storage_reheating: { fridge_days: 2, freezer_months: 1, reheating_instructions_en: 'Reheat bhaji in a pan or tawa on medium heat with 2–3 tbsp water and a small knob of butter, mashing until smooth and hot. Toast pav fresh before serving.', reheating_instructions_hi: 'भाजी को पैन या तवे पर मध्यम आंच पर 2–3 चम्मच पानी और थोड़ा मक्खन डालकर मैश करते हुए गर्म करें। परोसने से पहले पाव ताजा सेकें।' },
-    serving_suggestions_en: 'Top with extra butter, finely chopped onions, coriander, and lemon wedges. Serve with toasted pav.',
-    serving_suggestions_hi: 'ऊपर से मक्खन, बारीक कटा प्याज, धनिया और नींबू के साथ तवे पर सेके पाव परोसें।',
-    faqs_en: [
-      'Can I make pav bhaji without a tawa? Yes, use a large non-stick pan or kadai; mash and cook the same way.',
-      'How do I get the red color like street vendors? Use Kashmiri red chili powder and a good pav bhaji masala; avoid excessive food coloring.',
-      'Can I add other vegetables? Beetroot adds color, and finely chopped carrots can be added, but traditional uses potato, cauliflower, peas, capsicum.',
-      'Why is my bhaji not smooth? Mash longer on the tawa and add small amounts of water while mixing to reach the right consistency.',
-      'Can I freeze pav bhaji? Yes, freeze the bhaji (without pav) in portions for up to 1 month. Thaw and reheat with butter.'
-    ],
-    faqs_hi: [
-      'क्या तवे के बिना पाव भाजी बना सकते हैं? हां, बड़े नॉन-स्टिक पैन या कड़ाही में उसी तरह मैश करके पका सकते हैं।',
-      'स्ट्रीट जैसा लाल रंग कैसे आए? कश्मीरी लाल मिर्च पाउडर और अच्छा पाव भाजी मसाला उपयोग करें; ज्यादा कलरिंग से बचें।',
-      'क्या अन्य सब्जियां डाल सकते हैं? चुकंदर रंग देता है और बारीक कटी गाजर डाल सकते हैं, लेकिन पारंपरिक में आलू, फूलगोभी, मटर, शिमला मिर्च होती है।',
-      'भाजी स्मूद क्यों नहीं हो रही? तवे पर और मैश करें और मिलाते समय थोड़ा-थोड़ा पानी डालें।',
-      'क्या पाव भाजी फ्रीज कर सकते हैं? हां, भाजी (बिना पाव) को 1 महीने तक फ्रीज करें। पिघलाकर मक्खन के साथ गर्म करें।'
-    ],
-    nutrition_note_en: 'Per-serving estimates: 380 kcal, 9 g protein, 52 g carbohydrates, 15 g fat, 7 g fiber. Values are approximate estimates from standard food composition tables and may vary by ingredients and cooking method. Not verified lab-tested outcomes.',
-    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 380 kcal, 9 g प्रोटीन, 52 g कार्बोहाइड्रेट, 15 g वसा, 7 g फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
+    nutrition_note_en: 'Per-serving estimates (about 1/4 of the recipe): roughly 430 kcal, 11 g protein, 70 g carbohydrates, 12 g fat, and 7 g fibre. These numbers are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान (रेसिपी का लगभग 1/4 भाग): लगभग 430 kcal, 11 ग्राम प्रोटीन, 70 ग्राम कार्बोहाइड्रेट, 12 ग्राम वसा और 7 ग्राम फाइबर। ये सामान्य खाद्य तालिकाओं पर आधारित अनुमान हैं, ब्रांड, वास्तविक वजन और पकाने के तरीके से बदल सकते हैं। प्रयोगशाला परीक्षण नहीं हैं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
@@ -4313,21 +4220,21 @@ const RAW_RECIPES = [
     slug: 'chickpea-falafel-balls',
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
-    title: 'Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)',
-    title_hi: 'क्रिस्पी चना फलाफेल बॉल्स (एयर फ्रायर, ओवन या पैन)',
+    title: 'Crispy Chickpea Falafel Balls',
+    title_hi: 'क्रिस्पी चना फलाफेल बॉल्स',
     cuisine_region: 'Middle Eastern',
     dietary_type: 'veg',
-    dietary_tags: ['Vegetarian', 'Vegan', 'Dairy-Free', 'Nut-Free Option'],
+    dietary_tags: ['Vegetarian', 'Vegan', 'Dairy-Free'],
     category_label: 'Snack & Street Food',
     difficulty: 'Medium',
-    prep_time_mins: 30,
-    cook_time_mins: 20,
-    cook_time_display: '20 min',
+    prep_time_mins: 25,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
     total_time_mins: 50,
     servings: 4,
-    calories: 190,
+    calories: 195,
     protein_g: 9,
-    carbs_g: 24,
+    carbs_g: 25,
     fat_g: 7,
     fiber_g: 6,
     rating: 4.6,
@@ -4335,65 +4242,177 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Ramzan Iftar'],
     image_url: 'https://images.unsplash.com/photo-1593001872095-7d5b3868fb1d?auto=format&fit=crop&w=1200&q=85',
-    substitution_tip: 'If mixture feels too wet, add 1 tbsp besan and chill for 15 minutes. Do not use canned chickpeas; dried soaked chickpeas are needed for texture.',
+    description: 'These falafel balls are built from dried chickpeas you soak at home, then grind coarse with herbs and spices. Soaking dry chickpeas (not using canned chickpeas here) keeps the mixture firm and slightly starchy, so the patties hold together and fry up crisp without turning pasty. It suits a weekend prep or a make-ahead snack. When cooked well, the outside shows a deep golden surface, a light crisp gives a gentle crackle when pressed, and the center stays tender with clear herb and spice notes.',
+    description_hi: 'यह फलाफेल सूखे चनों से बनते हैं जिन्हें घर पर भिगोकर मोटा पीसा जाता है। यहाँ कैन वाले चने इस्तेमाल नहीं किए जाते, क्योंकि सूखे भीगे चने मिश्रण को कड़ा और थोड़ा स्टार्ची रखते हैं जिससे बॉल्स बनते हैं और तलने पर बाहर कुरकुरा व अंदर नरम रहता है। वीकेंड प्रेप या पहले से तैयारी के लिए ठीक है। अच्छे पकने पर बाहर गहरा सुनहरा रंग दिखे, हल्का कुरकुरा दबाने पर हल्की खनक दे, और अंदर जड़ी-बूटी व मसालों की खुशबू के साथ नरम रहे।',
+    substitution_tip: 'If the mixture feels loose, add 1 tablespoon besan (chickpea flour) and chill for 15 minutes. Keep using soaked dried chickpeas only; canned chickpeas are not used in this recipe.',
     finishing_notes: {
-      best_served_with: 'Tahini sauce, hummus, sliced cucumbers, tomatoes, and warm pita or roti.',
-      storage_and_reheating: 'Refrigerator: 3 days in airtight container. Freezer: up to 2 months (freeze uncooked shaped balls on tray then bag). Reheat air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes.'
+      best_served_with: 'Tahini sauce, sliced cucumber and tomato, pickled onions, and warm pita or roti.',
+      storage_and_reheating: 'Refrigerator: up to 3 days in an airtight container. Uncooked shaped balls can be frozen on a tray, then bagged for up to 2 months; cook from frozen with a few extra minutes. Reheat in an air fryer at 180°C for 5–6 minutes or in an oven at 190°C for 8–10 minutes for better crispness than microwaving.'
     },
     ingredients: [
-      { name_en: 'Dried kabuli chana (chickpeas), soaked overnight', name_hi: 'सूखे काबुली चने (रात भर भीगे)', quantity: 1.5, unit: 'cup', cost_name: 'chana', cost_unit: 'cup', category: 'Legumes' },
-      { name_en: 'Onion (roughly chopped)', name_hi: 'प्याज (बड़े टुकड़ों में)', quantity: 1, unit: 'piece', cost_name: 'onion', cost_unit: 'piece', category: 'Vegetables' },
-      { name_en: 'Garlic cloves', name_hi: 'लहसुन की कलियां', quantity: 4, unit: 'piece', cost_name: 'garlic', cost_unit: 'clove', category: 'Spices' },
-      { name_en: 'Fresh coriander leaves', name_hi: 'ताजा हरा धनिया', quantity: 0.5, unit: 'cup', cost_name: 'coriander', cost_unit: 'cup', category: 'Herbs' },
-      { name_en: 'Fresh parsley (optional)', name_hi: 'ताजा अजमोद (वैकल्पिक)', quantity: 0.25, unit: 'cup', cost_name: 'coriander', cost_unit: 'cup', category: 'Herbs' },
+      { name_en: 'Dried chickpeas (kabuli chana), soaked in water', name_hi: 'सूखे चने (काबुली चना), पानी में भिगोए हुए', quantity: 250, unit: 'g', cost_name: 'chana', cost_unit: 'g', category: 'Legumes' },
+      { name_en: 'Onion, roughly chopped', name_hi: 'प्याज, मोटे टुकड़ों में', quantity: 120, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Garlic cloves', name_hi: 'लहसुन की कलियां', quantity: 4, unit: 'piece', cost_name: 'garlic', cost_unit: 'piece', category: 'Spices' },
+      { name_en: 'Fresh coriander leaves', name_hi: 'ताज़ा हरा धनिया', quantity: 30, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Fresh parsley (optional)', name_hi: 'ताज़ा अजमोद (वैकल्पिक)', quantity: 15, unit: 'g', cost_name: 'parsley', cost_unit: 'g', category: 'Herbs' },
       { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 1, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Baking soda', name_hi: 'बेकिंग सोडा', quantity: 0.5, unit: 'tsp', cost_name: 'baking soda', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Salt', name_hi: 'नमक', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tbsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' },
-      { name_en: 'Besan (gram flour), as needed', name_hi: 'बेसन (आवश्यकतानुसार)', quantity: 2, unit: 'tbsp', cost_name: 'besan', cost_unit: 'tbsp', category: 'Grains' },
-      { name_en: 'Oil (for brushing/frying)', name_hi: 'तेल (ब्रश/तलने के लिए)', quantity: 3, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' }
+      { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 15, unit: 'ml', cost_name: 'lemon', cost_unit: 'ml', category: 'Vegetables' },
+      { name_en: 'Besan (gram flour), as needed', name_hi: 'बेसन, ज़रूरत अनुसार', quantity: 2, unit: 'tbsp', cost_name: 'besan', cost_unit: 'tbsp', category: 'Grains' },
+      { name_en: 'Neutral oil for cooking (shallow fry / brushing)', name_hi: 'पकाने के लिए तेल (तलने/ब्रश)', quantity: 3, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and season): about ₹90–₹150 in many Indian cities as of December 2026. This is an estimate only; dried chickpeas, herbs, and oil prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹90–₹150। यह सिर्फ अनुमान है; सूखे चने, हरी पत्ती और तेल के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
     steps: [
-      { step_number: 1, title_en: 'Soak chickpeas (inactive prep noted)', title_hi: 'चने भिगोएं (निष्क्रिय समय नोट करें)', time_display: 'Overnight (8–12 hrs, inactive)', heat_level: 'No heat', timer_seconds: 0, instruction_en: 'Rinse 1.5 cups dried kabuli chana and soak in plenty of water for 8–12 hours. Drain well before grinding; do not use boiled or canned chickpeas for this method.', instruction_hi: '1.5 कप सूखे काबुली चने धोकर 8–12 घंटे खूब पानी में भिगोएं। पीसने से पहले अच्छी तरह छान लें; उबले या कैन वाले चने इस विधि के लिए न लें।', tip_en: 'Drain thoroughly; excess water makes mixture loose.', tip_hi: 'अच्छी तरह छानें; ज्यादा पानी से मिश्रण ढीला हो जाता है।' },
-      { step_number: 2, title_en: 'Grind to coarse mixture', title_hi: 'दरदरा मिश्रण पीसें', time_display: '10 mins', heat_level: 'No heat', timer_seconds: 600, instruction_en: 'In a food processor, pulse soaked drained chickpeas with onion, garlic, herbs, cumin seeds, coriander powder, chili powder, salt, and lemon juice. Grind to a coarse, crumbly mixture (not a smooth paste). Add besan 1 tablespoon at a time only if needed to help binding; avoid adding water.', instruction_hi: 'फूड प्रोसेसर में भीगे छने चने, प्याज, लहसुन, हरी पत्ती, जीरा, धनिया पाउडर, मिर्च, नमक और नींबू मिलाकर दरदरा (पेस्ट नहीं) पीसें। जरूरत हो तो 1 चम्मच बेसन डालें; पानी न डालें।', tip_en: 'Scrape sides and pulse; over-grinding turns it pasty.', tip_hi: 'किनारे खुरचें और पल्स करें; ज्यादा पीसने से पेस्ट बन जाएगा।' },
-      { step_number: 3, title_en: 'Rest and shape', title_hi: 'आराम दें और आकार दें', time_display: '15 mins', heat_level: 'No heat', timer_seconds: 900, instruction_en: 'Transfer mixture to a bowl, cover, and rest 15 minutes. Mix in baking soda just before shaping. Form small balls or patties (about 20–24 pieces). If crumbling, chill 10 minutes or add a little more besan.', instruction_hi: 'मिश्रण कटोरे में ढककर 15 मिनट रखें। आकार देने से पहले बेकिंग सोडा मिलाएं। छोटे बॉल या पैटी बनाएं (लगभग 20–24)। टूटें तो 10 मिनट ठंडा करें या थोड़ा बेसन मिलाएं।', tip_en: 'Wet hands lightly to prevent sticking while shaping.', tip_hi: 'आकार देते समय हाथ हल्के गीले करें ताकि चिपके नहीं।' },
-      { step_number: 4, title_en: 'Cook: pan fry (shallow)', title_hi: 'पकाएं: पैन में शैलो फ्राई', time_display: '8–10 mins', heat_level: 'Medium flame', timer_seconds: 540, instruction_en: 'Heat 2–3 tablespoons oil in a pan on medium heat. Fry falafel in batches for 3–4 minutes per side until deep golden and crisp outside, cooked through inside. Drain on paper towels.', instruction_hi: 'पैन में 2–3 चम्मच तेल मध्यम आंच पर गर्म करें। बैच में 3–4 मिनट प्रति साइड सुनहरा और कुरकुरा होने तक तलें। पेपर टॉवल पर निकालें।', tip_en: 'Do not overcrowd; maintain medium heat for even cooking.', tip_hi: 'भीड़ न लगाएं; समान पकने के लिए मध्यम आंच रखें।' },
-      { step_number: 5, title_en: 'Cook: air fryer', title_hi: 'पकाएं: एयर फ्रायर', time_display: '12–15 mins', heat_level: 'Air fryer 190°C', timer_seconds: 810, instruction_en: 'Preheat air fryer to 190°C. Brush or spray shaped falafel lightly with oil. Air fry for 12–15 minutes, turning halfway, until golden and crisp. Cook in a single layer in batches if needed.', instruction_hi: 'एयर फ्रायर 190°C पर प्रीहीट करें। फालाफेल पर हल्का तेल ब्रश/स्प्रे करें। 12–15 मिनट तक पलटते हुए सुनहरा और कुरकुरा करें। जरूरत हो तो बैच में सिंगल लेयर में पकाएं।', tip_en: 'Check early; sizes vary. A light oil coat improves browning.', tip_hi: 'जल्दी जांचें; आकार अलग हो सकता है। हल्का तेल रंग बेहतर करता है।' },
-      { step_number: 6, title_en: 'Cook: oven bake', title_hi: 'पकाएं: ओवन बेक', time_display: '20–25 mins', heat_level: 'Oven 200°C', timer_seconds: 1350, instruction_en: 'Preheat oven to 200°C. Place falafel on a lined tray, brush lightly with oil. Bake 20–25 minutes, turning once, until golden and firm outside. For crisper results, place on a rack if available.', instruction_hi: 'ओवन 200°C पर प्रीहीट करें। ट्रे पर रखें, हल्का तेल लगाएं। 20–25 मिनट एक बार पलटकर सुनहरा और बाहर से कड़ा होने तक बेक करें।', tip_en: 'Oven times vary; look for deep golden color and crisp edges.', tip_hi: 'ओवन समय अलग हो सकता है; गहरा सुनहरा रंग और कुरकुरे किनारे देखें।' }
+      {
+        step_number: 1,
+        title_en: 'Soak dry chickpeas (do not use canned chickpeas)',
+        title_hi: 'सूखे चने भिगोएँ (कैन वाले चने न लें)',
+        time_display: '8–12 hours soaking (inactive)',
+        heat_level: 'No heat',
+        timer_seconds: 0,
+        instruction_en: 'Rinse 250 g dried chickpeas under running water and pick out any debris. Soak them in plenty of fresh water for 8 to 12 hours at room temperature. Drain well in a colander before grinding. This recipe uses soaked dry chickpeas only; canned chickpeas are not used here because they are already cooked and soft, which tends to make the mixture pasty and weak in structure.',
+        instruction_hi: '250 ग्राम सूखे चने धोकर साफ़ कर लें और ज़रूरत से ज्यादा पानी में 8 से 12 घंटे भिगो दें। पीसने से पहले छन्नी में अच्छी तरह छान लें। यह रेसिपी केवल सूखे भीगे चनों के लिए है; यहाँ कैन वाले चने नहीं लिए जाते क्योंकि वे पके और नरम होते हैं जिससे मिश्रण पेस्ट जैसा बनता है और बॉल्स ढीले हो सकते हैं।',
+        tip_en: 'Soaking gives the right bite and helps the mixture bind without turning gluey.',
+        tip_hi: 'भीगने से दाने सही रहते हैं और मिश्रण बिना चिपचिपा हुए बँधता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Grind to a coarse mixture',
+        title_hi: 'मिश्रण को दरदरा पीसें',
+        time_display: 'About 5 minutes grinding',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Add the drained soaked chickpeas to a food processor along with roughly chopped onion (120 g), 4 garlic cloves, 30 g fresh coriander, 15 g parsley if using, 1 teaspoon cumin seeds, 1 teaspoon coriander powder, 0.5 teaspoon red chilli powder, and 1 teaspoon salt. Pulse in short bursts, scraping the sides as needed, until you get a coarse, crumbly texture. It should look like fine gravel, not a smooth paste. If it seems dry and will not come together, add 15 ml lemon juice; if it feels overly wet, add besan 1 tablespoon at a time, but avoid adding water.',
+        instruction_hi: 'छने हुए भीगे चने, 120 ग्राम कटा प्याज, 4 लहसुन की कलियाँ, 30 ग्राम हरा धनिया, अगर चाहें तो 15 ग्राम अजमोद, 1 चम्मच जीरा, 1 चम्मच धनिया पाउडर, 0.5 चम्मच लाल मिर्च और 1 चम्मच नमक फूड प्रोसेसर में डालें। छोटे-छोटे पल्स से दरदरा पिसाई करें, बीच में किनारे खुरचें। बनावट कंकड़ जैसी मोटी हो, पेस्ट न बने। सूखा लगे तो 15 मिली नींबू का रस डालें; ज्यादा गीला लगे तो 1 बड़ा चम्मच बेसन डालें, पानी न डालें।',
+        tip_en: 'Stop often and check texture; over-grinding makes binding and frying harder.',
+        tip_hi: 'बार-बार रुककर देखें; ज़्यादा पीसने से बंधना और तलना मुश्किल होता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Rest the mixture',
+        title_hi: 'मिश्रण को आराम दें',
+        time_display: '15 minutes resting',
+        heat_level: 'No heat',
+        timer_seconds: 900,
+        instruction_en: 'Scrape the mixture into a bowl, cover, and let it rest at room temperature for 15 minutes. This short rest helps the herbs release moisture and lets the flour, if you added any, settle so shaping feels easier. Do not add baking soda yet; it goes in just before forming the balls.',
+        instruction_hi: 'मिश्रण कटोरे में निकालकर ढक दें और 15 मिनट कमरे के तापमान पर रखें। इससे जड़ी-बूटियों से नमी निकलती है और अगर बेसन डाला हो तो वह जमता है। बेकिंग सोडा अभी न डालें; वह बॉल्स बनाने से ठीक पहले डालें।',
+        tip_en: 'If your kitchen is warm and the mix softens, a brief chill in the fridge can help.',
+        tip_hi: 'अगर गर्मी में मिश्रण नरम लगे तो थोड़ी देर फ्रिज में रख सकते हैं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Shape the falafel',
+        title_hi: 'फलाफेल का आकार दें',
+        time_display: '10 minutes shaping',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Just before shaping, mix in 0.5 teaspoon baking soda evenly. With lightly damp hands, form small balls or slightly flattened patties, about 3 to 4 cm across, aiming for roughly 20 pieces. Press gently so they hold but stay a bit loose in texture. If the mixture crumbles, chill it for 10 minutes or add a little more besan, one teaspoon at a time, and mix briefly.',
+        instruction_hi: 'आकार देने से ठीक पहले 0.5 चम्मच बेकिंग सोडा मिलाएँ। हल्के गीले हाथों से लगभग 3–4 सेंटीमीटर के छोटे बॉल या हल्की चपटी पैटी बनाएँ, लगभग 20 टुकड़े। हल्का दबाएँ ताकि बंधें पर बनावट थोड़ी खुली रहे। मिश्रण टूटे तो 10 मिनट ठंडा करें या थोड़ा-थोड़ा बेसन मिलाएँ।',
+        tip_en: 'Keeping sizes even helps every piece cook through at the same pace.',
+        tip_hi: 'समान आकार रखने से सभी टुकड़े एक साथ पकते हैं।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Cook by shallow frying (pan)',
+        title_hi: 'शैलो फ्राई (पैन) से पकाएँ',
+        time_display: '8–10 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 540,
+        instruction_en: 'Heat 2 to 3 tablespoons neutral oil in a wide pan over medium flame. When the oil shimmers, add falafel in a single layer without crowding. Fry for 3 to 4 minutes on the first side, then turn and fry another 3 to 4 minutes. Adjust heat so the outside browns steadily. Remove when the surface is deep golden, the edges feel crisp, and a piece broken open shows a hot, tender interior with herb flecks. Drain on paper towels.',
+        instruction_hi: 'कड़ाही या पैन में 2–3 बड़े चम्मच तेल मध्यम आंच पर गर्म करें। तेल चमकने पर फालाफेल को एक परत में भीड़ लगाए बिना डालें। पहले साइड 3–4 मिनट, फिर पलटकर 3–4 मिनट तलें। आंच ऐसी रखें कि बाहर धीरे-धीरे रंग गहरे हों। जब सतह गहरा सुनहरा हो, किनारे कुरकुरे लगें और तोड़ने पर अंदर गरम व नरम हो तो निकालें और पेपर टॉवल पर रखें।',
+        tip_en: 'If browning too fast, lower the flame; the inside needs time to heat through.',
+        tip_hi: 'बहुत जल्दी भूरे हों तो आंच कम करें; अंदर पकने को समय चाहिए।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Cook in an air fryer',
+        title_hi: 'एयर फ्रायर में पकाएँ',
+        time_display: '12–15 minutes at 190°C',
+        heat_level: 'Air fryer 190°C',
+        timer_seconds: 900,
+        instruction_en: 'Preheat the air fryer to 190°C. Lightly brush or spray the shaped falafel with oil. Arrange in a single layer with space between pieces; cook in batches if needed. Air fry for 12 to 15 minutes, turning halfway through. They are done when the surface turns deep golden, the outside feels crisp to the touch, and breaking one open shows a tender, hot center without a raw taste. Times can vary by basket size and model, so check a minute or two early.',
+        instruction_hi: 'एयर फ्रायर को 190°C पर प्रीहीट करें। आकार दिए फालाफेल पर हल्का तेल ब्रश या स्प्रे करें। एक परत में जगह छोड़कर रखें, जरूरत हो तो बैच में करें। 12 से 15 मिनट तक चलाएँ, बीच में पलटें। सतह गहरा सुनहरा हो, बाहर कुरकुरा लगे और तोड़ने पर अंदर गरम-नरम हो तो तैयार। समय मॉडल पर बदल सकता है, इसलिए थोड़ा पहले जाँच लें।',
+        tip_en: 'A thin oil coat helps color and crispness without deep frying.',
+        tip_hi: 'पतला तेल लगाने से रंग और कुरकुरापन बेहतर मिलता है।'
+      },
+      {
+        step_number: 7,
+        title_en: 'Cook in an oven (bake)',
+        title_hi: 'ओवन में बेक करें',
+        time_display: '20–25 minutes at 200°C',
+        heat_level: 'Oven 200°C',
+        timer_seconds: 1500,
+        instruction_en: 'Preheat the oven to 200°C. Line a baking tray with parchment paper and place the falafel in a single layer, leaving small gaps. Lightly brush them with oil. Bake for 20 to 25 minutes, turning once about halfway through. For a crisper base you can place them on an oven rack over a tray if you have one. They are ready when deep golden all over, firm and crisp at the edges, and the inside is tender with herb and spice flavor. Oven performance varies, so rely on color and the break test rather than time alone.',
+        instruction_hi: 'ओवन को 200°C पर प्रीहीट करें। ट्रे पर पेपर बिछाकर फालाफेल एक परत में रखें। हल्का तेल लगाएँ। 20–25 मिनट बेक करें, बीच में एक बार पलटें। ज्यादा कुरकुरा बेस चाहिए तो रैक पर रखें (अगर हो)। जब चारों तरफ गहरा सुनहरा रंग हो, किनारे कड़े-कुरकुरे हों और अंदर नरम व मसालेदार लगे तो तैयार। ओवन अलग होते हैं, इसलिए रंग और तोड़कर जाँच पर ध्यान दें।',
+        tip_en: 'Turning once helps even browning; do not skip if the tops color faster.',
+        tip_hi: 'एक बार पलटने से रंग समान होता है; ऊपर जल्दी भूरे हों तो न छोड़ें।'
+      }
     ],
-    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegan', '⏱️ Make Ahead', '🥙 Wrap Friendly'],
-    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegan', '⏱️ Make Ahead'],
+    helpful_tags: ['✅ Turned Out Well at Home', '🌱 Vegan', '⏱️ Make Ahead', '🥙 Wrap Friendly'],
+    outcome_tags: ['✅ Turned Out Well at Home', '🌱 Vegan', '⏱️ Make Ahead'],
     troubleshooting: [
-      { problem_en: 'Falafel falls apart in oil', cause_en: 'Mixture too wet, not rested, or used canned/boiled chickpeas', fix_en: 'Use soaked dried chickpeas only, drain well, add a little besan, rest 15 minutes, and chill before frying.' },
-      { problem_en: 'Falafel is dry inside', cause_en: 'Overcooked or mixture too dry from excess flour', fix_en: 'Reduce cook time slightly and add herbs/moisture via onion; use besan sparingly.' },
-      { problem_en: 'Raw taste inside', cause_en: 'Pieces too large or heat too high outside', fix_en: 'Make smaller pieces and cook on medium heat so center cooks through.' },
-      { problem_en: 'Not crispy', cause_en: 'Not enough oil/heat or overcrowded pan', fix_en: 'Use medium heat, give space, and for baking/air frying apply a light oil coat.' }
+      {
+        problem_en: 'Falafel falls apart during cooking',
+        cause_en: 'Mixture was too wet, was ground too smooth, or was made with canned or boiled chickpeas instead of soaked dried chickpeas.',
+        fix_en: 'Use only soaked dried chickpeas, drain them well, keep the grind coarse, rest the mix, add a little besan if needed, and chill briefly before shaping.'
+      },
+      {
+        problem_en: 'Dry or crumbly inside',
+        cause_en: 'Cooked too long or too much flour was added, making the mixture stiff.',
+        fix_en: 'Shorten cooking slightly for your batch size, use besan sparingly, and keep onion and herbs in balance so the center stays tender.'
+      },
+      {
+        problem_en: 'Raw or doughy center with dark outside',
+        cause_en: 'Pieces were too large or heat was too high, so the crust browned before the middle heated through.',
+        fix_en: 'Make smaller, even pieces and cook on medium heat (or lower air fryer/oven time checks) so the interior cooks through while the surface turns deep golden.'
+      }
     ],
     ingredient_substitutions: [
-      { item_en: 'Fresh parsley', item_hi: 'ताजा अजमोद', substitute_en: 'Extra coriander leaves', substitute_hi: 'अतिरिक्त हरा धनिया', taste_impact_en: 'Slightly more coriander-forward flavor', taste_impact_hi: 'धनिये का स्वाद थोड़ा अधिक' },
-      { item_en: 'Besan', item_hi: 'बेसन', substitute_en: 'Chickpea flour alternative not usual; use fine breadcrumbs in small amount', substitute_hi: 'थोड़े बारीक ब्रेडक्रंब (वैकल्पिक)', taste_impact_en: 'Slightly different binding, may brown faster', taste_impact_hi: 'बाइंडिंग अलग, जल्दी भूरे हो सकते हैं' }
+      {
+        item_en: 'Fresh parsley',
+        item_hi: 'ताज़ा अजमोद',
+        substitute_en: 'Extra fresh coriander leaves',
+        substitute_hi: 'अतिरिक्त ताज़ा हरा धनिया',
+        taste_impact_en: 'Flavor leans more toward coriander; still works in the same mix.',
+        taste_impact_hi: 'स्वाद में धनिया ज्यादा आएगा; फिर भी चल जाता है।'
+      },
+      {
+        item_en: 'Besan (gram flour)',
+        item_hi: 'बेसन',
+        substitute_en: 'A small amount of fine breadcrumbs if needed',
+        substitute_hi: 'ज़रूरत पड़े तो थोड़ा बारीक ब्रेडक्रंब',
+        taste_impact_en: 'Binding can feel slightly different and browning may happen faster.',
+        taste_impact_hi: 'बंधन थोड़ा अलग लगेगा और जल्दी रंग आ सकता है।'
+      }
     ],
-    storage_reheating: { fridge_days: 3, freezer_months: 2, reheating_instructions_en: 'Reheat in air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes until hot and crisp. Avoid microwaving if you want crisp texture.', reheating_instructions_hi: 'एयर फ्रायर 180°C पर 5–6 मिनट या ओवन 190°C पर 8–10 मिनट तक कुरकुरा होने तक गर्म करें। कुरकुरापन चाहिए तो माइक्रोवेव से बचें।' },
-    serving_suggestions_en: 'Serve in pita with salad and tahini, or as a snack with green chutney and yogurt dip.',
-    serving_suggestions_hi: 'पिटा में सलाद और ताहिनी के साथ, या चटनी-दही डिप के साथ स्नैक के रूप में परोसें।',
+    storage_reheating: {
+      fridge_days: 3,
+      freezer_months: 2,
+      reheating_instructions_en: 'Store cooked falafel in an airtight container in the fridge for up to 3 days. Reheat in an air fryer at 180°C for 5–6 minutes or in an oven at 190°C for 8–10 minutes to bring back some crispness. Microwaving warms them but softens the crust. For freezing, shape uncooked balls, freeze on a tray, then transfer to a bag for up to 2 months and cook from frozen, adding a few extra minutes.',
+      reheating_instructions_hi: 'पके फलाफेल को एयरटाइट डिब्बे में 3 दिन तक फ्रिज में रखें। कुरकुरापन लौटाने के लिए एयर फ्रायर 180°C पर 5–6 मिनट या ओवन 190°C पर 8–10 मिनट गर्म करें। माइक्रोवेव से नरम हो जाते हैं। फ्रिज़ के लिए बिना पके बॉल्स ट्रे पर जमा कर बैग में 2 महीने रखें और फ्रोजन से पकाएँ, कुछ मिनट ज़्यादा लग सकते हैं।'
+    },
+    serving_suggestions_en: 'Serve in pita or wraps with tahini sauce, chopped salad, and pickles, or plate them with hummus as a snack.',
+    serving_suggestions_hi: 'पिटा/रैप में ताहिनी सॉस और सलाद के साथ या हम्मस के साथ स्नैक की तरह परोसें।',
     faqs_en: [
-      'Why must I use dried soaked chickpeas and not canned? Canned chickpeas are cooked and soft; they make the mixture pasty and falafel often falls apart when fried.',
-      'Can I make the mixture ahead? Yes, refrigerate shaped or unshaped mixture up to 24 hours; add baking soda just before cooking for best lift.',
-      'Which cooking method is healthiest? Air frying or baking uses less oil than shallow frying while still giving a crisp exterior when done properly.',
-      'How do I know falafel is cooked inside? Exterior should be deep golden and crisp; break one open—inside should be hot and tender, not raw or doughy.',
-      'Can I freeze falafel? Freeze uncooked shaped balls on a tray, then transfer to a bag for up to 2 months; cook from frozen, adding a few extra minutes.'
+      'Why must I use soaked dried chickpeas and not canned chickpeas? Canned chickpeas are cooked and soft, so they turn the mix pasty and falafel often breaks apart during cooking. Soaked dried chickpeas hold structure and give a better texture.',
+      'Can I prepare the mixture ahead of time? You can grind and chill the mixture for up to 24 hours. Add baking soda only just before shaping and cooking for the best lift.',
+      'Which cooking method uses the least oil? Air frying or oven baking uses less oil than shallow frying. A light brush of oil still helps browning and crisp edges.',
+      'How do I know falafel is cooked inside? The outside should be deep golden and feel crisp. Break one open: the inside should be hot and tender with herb and spice flavor, not raw or doughy.',
+      'Can I freeze falafel? Freeze uncooked shaped balls on a tray until firm, then bag them for up to 2 months. Cook from frozen, adding a few extra minutes and checking the center.'
     ],
     faqs_hi: [
-      'सूखे भिगोए चने ही क्यों, कैन वाले क्यों नहीं? कैन वाले चने पके होते हैं और नरम; मिश्रण पेस्ट बनता है और तलने पर टूट सकता है।',
-      'मिश्रण पहले से बना सकते हैं? हां, 24 घंटे तक फ्रिज में रखें; बेकिंग सोडा पकाने से ठीक पहले मिलाएं।',
-      'कौन सा तरीका स्वास्थ्यवर्धक है? एयर फ्रायर या ओवन में कम तेल लगता है और सही करने पर बाहर कुरकुरा बनता है।',
-      'अंदर से पका कैसे जानें? बाहर गहरा सुनहरा और कुरकुरा हो; एक तोड़कर देखें अंदर गरम और नरम हो, कच्चा न हो।',
-      'फ्रीज कर सकते हैं? आकार देकर ट्रे पर फ्रीज करें, फिर बैग में 2 महीने तक रखें; फ्रोजन से पकाएं, कुछ मिनट और लग सकते हैं।'
+      'सूखे भीगे चने ही क्यों, कैन वाले क्यों नहीं? कैन वाले चने पके और नरम होते हैं, जिससे मिश्रण पेस्ट बनता है और फलाफेल टूट सकते हैं। भीगे सूखे चने बनावट बेहतर रखते हैं।',
+      'मिश्रण पहले से बना सकते हैं? हाँ, 24 घंटे तक फ्रिज में रख सकते हैं। बेकिंग सोडा आकार देने से ठीक पहले मिलाएँ।',
+      'कम तेल में कौन सा तरीका? एयर फ्रायर या ओवन में शैलो फ्राई से कम तेल लगता है। हल्का तेल लगाने से रंग बेहतर आता है।',
+      'अंदर से पका कैसे पहचानें? बाहर गहरा सुनहरा और कुरकुरा हो। तोड़कर देखें अंदर गरम-नरम हो, कच्चा या आटे जैसा न लगे।',
+      'फ्रीज कर सकते हैं? बिना पके बने बॉल्स ट्रे पर जमाकर बैग में 2 महीने रखें। फ्रोजन से पकाएँ और बीच में जाँच करें।'
     ],
-    nutrition_note_en: 'Per-serving estimates: 190 kcal, 9 g protein, 24 g carbohydrates, 7 g fat, 6 g fiber. Values are approximate from standard food tables and vary by oil amount and method. Not verified lab-tested outcomes.',
-    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 190 kcal, 9 g प्रोटीन, 24 g कार्बोहाइड्रेट, 7 g वसा, 6 g फाइबर। ये मानक तालिकाओं के अनुमान हैं, तेल और विधि के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
+    nutrition_note_en: 'Per-serving estimates (about 1/4 of the recipe): roughly 195 kcal, 9 g protein, 25 g carbohydrates, 7 g fat, and 6 g fibre. These are approximate values based on common food references and vary with oil use and exact weights. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान (रेसिपी का लगभग 1/4): लगभग 195 kcal, 9 ग्राम प्रोटीन, 25 ग्राम कार्बोहाइड्रेट, 7 ग्राम वसा, 6 ग्राम फाइबर। तेल और वजन के अनुसार बदल सकते हैं, प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
@@ -4564,9 +4583,546 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 120 kcal, 3 g प्रोटीन, 14 g कार्बोहाइड्रेट, 6 g वसा, 4 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  }
+  },
+  {
+    id: 'rec-masala-edamame',
+    slug: 'masala-edamame',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Masala Edamame (Spiced Soybeans, Indian Style)',
+    title_hi: 'मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन)',
+    cuisine_region: 'Indo-Fusion',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan', 'Gluten-Free Option', 'High Protein'],
+    category_label: 'Healthy Snacks',
+    difficulty: 'Easy',
+    prep_time_mins: 5,
+    cook_time_mins: 10,
+    cook_time_display: '10 min',
+    total_time_mins: 15,
+    servings: 2,
+    calories: 150,
+    protein_g: 13,
+    carbs_g: 11,
+    fat_g: 6,
+    fiber_g: 4,
+    rating: 4.4,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Quick Snack'],
+    image_url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=85',
+    description: 'This is shelled edamame tossed with Indian spices right after a quick boil. The key technique is salting the boiling water properly and avoiding overcooking so the beans stay firm and vibrant. It works well as a quick snack or a side when you want something warm with a bit of heat. When ready, the beans look bright green, take a gentle bite without turning soft, and carry a balanced aroma of cumin, chilli, and lemon.',
+    description_hi: 'यह उबले हुए छिलकेदार एडामे को भारतीय मसालों के साथ मिलाकर बनाया जाता है। मुख्य तरीका यह है कि उबालते पानी में नमक सही मात्रा में डालें और जरूरत से ज्यादा न पकाएँ ताकि दाने कड़े और चमकीले हरे रहें। यह झटपट स्नैक या साइड के लिए ठीक है। तैयार होने पर दाने चमकीले हरे दिखें, हल्का सा काटने पर नर्म-सा बाइट दें पर गीले न लगें, और जीरा, मिर्च व नींबू की खुशबू संतुलित लगे।',
+    substitution_tip: 'Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish.',
+    finishing_notes: {
+      best_served_with: 'As a warm snack, alongside chai, or next to rice bowls and grilled vegetables.',
+      storage_and_reheating: 'Refrigerator: up to 2 days in a sealed container. Reheat by steaming 1–2 minutes or microwaving covered with a teaspoon of water; stir once so spices stay evenly coated.'
+    },
+    ingredients: [
+      { name_en: 'Frozen shelled edamame', name_hi: 'फ्रोज़न छिलकेदार एडामे', quantity: 250, unit: 'g', cost_name: 'edamame', cost_unit: 'g', category: 'Frozen' },
+      { name_en: 'Water for boiling', name_hi: 'उबालने के लिए पानी', quantity: 1, unit: 'litre', cost_name: 'water', cost_unit: 'litre', category: 'Pantry' },
+      { name_en: 'Salt (for boiling water)', name_hi: 'नमक (उबालने के पानी के लिए)', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Neutral oil or mustard oil', name_hi: 'सामान्य तेल या सरसों का तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 0.5, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Garlic, finely chopped', name_hi: 'लहसुन, बारीक कटा', quantity: 2, unit: 'clove', cost_name: 'garlic', cost_unit: 'clove', category: 'Spices' },
+      { name_en: 'Green chilli, finely chopped (optional)', name_hi: 'हरी मिर्च, बारीक कटी (वैकल्पिक)', quantity: 1, unit: 'piece', cost_name: 'green chilli', cost_unit: 'piece', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.25, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.125, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Chaat masala', name_hi: 'चाट मसाला', quantity: 0.5, unit: 'tsp', cost_name: 'chaat masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tsp', cost_name: 'lemon', cost_unit: 'tsp', category: 'Vegetables' },
+      { name_en: 'Salt, to taste (for tossing)', name_hi: 'नमक, स्वाद अनुसार (मिलाने के लिए)', quantity: 0.25, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 2 servings (home prices vary by city and store): about ₹60–₹120 in many Indian cities as of December 2026. This is an estimate only; frozen edamame brands and spice costs differ. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (शहर और दुकान के अनुसार): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹120। यह सिर्फ अनुमान है; फ्रोज़न एडामे के ब्रांड और मसालों के दाम अलग होते हैं। सटीक के लिए पेज पर कॉस्ट कैलकुलेटर इस्तेमाल करें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Salt the water and boil the edamame',
+        title_hi: 'पानी में नमक डालें और एडामे उबालें',
+        time_display: '3–4 minutes boiling',
+        heat_level: 'High flame, then check',
+        timer_seconds: 240,
+        instruction_en: 'Pour 1 litre water into a saucepan and bring it to a boil over high flame. Add 1 teaspoon salt to the boiling water. Add 250 g frozen shelled edamame and stir once. Boil for 3 to 4 minutes only. Start checking at 3 minutes: a bean should feel tender when bitten but still have a slight bite, not soft all the way through. Drain in a colander right away. Salting the water helps season the beans from the start; leaving them in boiling water longer turns them dull and soft.',
+        instruction_hi: 'एक पैन में 1 लीटर पानी डालकर तेज आंच पर उबालें। उबलते पानी में 1 चम्मच नमक डालें। 250 ग्राम फ्रोज़न छिलकेदार एडामे डालकर एक बार चलाएँ। सिर्फ 3 से 4 मिनट उबालें। 3 मिनट पर जाँचें: दाना काटने पर नरम लगे पर हल्का सा कड़क भी रहे, पूरी तरह मुलायम न हो। तुरंत छन्नी में छान लें। पानी में नमक डालने से दाने अंदर तक हल्का नमकीन होते हैं; ज्यादा देर उबालने से रंग फीका और बनावट मुलायम हो जाती है।',
+        tip_en: 'Set a timer for 3 minutes so you do not forget them on the stove.',
+        tip_hi: '3 मिनट का टाइमर लगाएँ ताकि भूलें नहीं।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Toss with Indian spices',
+        title_hi: 'भारतीय मसालों के साथ मिलाएँ',
+        time_display: '2–3 minutes',
+        heat_level: 'Low flame',
+        timer_seconds: 180,
+        instruction_en: 'Place a small pan on low flame and add 1 tablespoon neutral oil or mustard oil. When warm, add 0.5 teaspoon cumin seeds and let them sizzle for a few seconds. Add 2 finely chopped garlic cloves (and 1 finely chopped green chilli if using) and stir for about 30 seconds until the raw smell fades but the garlic does not brown. Turn off the flame. Add 0.25 teaspoon red chilli powder and 0.125 teaspoon turmeric, stir quickly, then add the drained hot edamame. Sprinkle 0.5 teaspoon chaat masala and 0.25 teaspoon salt (to taste), then toss well. Finish with 1 teaspoon lemon juice and toss again.',
+        instruction_hi: 'छोटे पैन में धीमी आंच पर 1 बड़ा चम्मच तेल डालें। गर्म होने पर 0.5 चम्मच जीरा डालकर कुछ सेकंड तड़के। 2 कटी लहसुन की कलियाँ (और चाहें तो 1 कटी हरी मिर्च) डालकर लगभग 30 सेकंड चलाएँ जब तक कच्ची गंध जाए पर लहसुन भूरे न हों। गैस बंद करें। 0.25 चम्मच लाल मिर्च और 0.125 चम्मच हल्दी डालकर जल्दी चलाएँ, फिर छने हुए गरम एडामे डालें। 0.5 चम्मच चाट मसाला और स्वाद अनुसार 0.25 चम्मच नमक छिड़ककर अच्छी तरह मिलाएँ। अंत में 1 चम्मच नींबू रस डालकर फिर मिलाएँ।',
+        tip_en: 'Add powdered spices after turning the flame off to avoid burning them.',
+        tip_hi: 'पाउडर मसाले गैस बंद करके डालें ताकि जलें नहीं।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Well at Home', '🌱 Vegan', '⏱️ Quick Snack', '💪 High Protein'],
+    outcome_tags: ['✅ Turned Out Well at Home', '🌱 Vegan', '⏱️ Quick Snack'],
+    troubleshooting: [
+      {
+        problem_en: 'Beans look dull or feel mushy',
+        cause_en: 'They were boiled too long or left sitting in hot water after draining.',
+        fix_en: 'Boil for only 3–4 minutes and drain at once. If they soften, next time check at 3 minutes and pull them off the heat sooner.'
+      },
+      {
+        problem_en: 'Spices taste harsh or smell raw',
+        cause_en: 'Powdered spices were cooked on high heat or garlic browned too much.',
+        fix_en: 'Keep the pan on low flame, turn heat off before adding chilli and turmeric, and stop stirring garlic as soon as it smells fragrant.'
+      },
+      {
+        problem_en: 'Flavour feels flat',
+        cause_en: 'Not enough salt in the boiling water or missing acid at the end.',
+        fix_en: 'Add the full teaspoon of salt to the boiling water and finish with lemon juice and chaat masala, adjusting to taste.'
+      }
+    ],
+    serving_suggestions_en: 'Serve warm as a snack with chai, or spoon over cooked rice with sliced onions and a wedge of lemon. They also sit well next to a simple dal and roti meal.',
+    serving_suggestions_hi: 'चाय के साथ गरम स्नैक के रूप में परोसें, या पके चावल पर कटी प्याज और नींबू के साथ रखें। दाल-रोटी के साथ भी चल जाता है।',
+    faqs_en: [
+      'Can I use edamame in pods instead of shelled? Yes, boil the pods in salted water for 4–5 minutes until tender, then shell and toss with the same spices. The timing in Step 1 is for shelled beans.',
+      'How do I know they are done boiling? A bean should be tender enough to bite through easily but still hold its shape with a gentle bite. If it squashes with no resistance, it went too far.',
+      'Can I skip garlic or green chilli? Yes. The dish still works with cumin, turmeric, chilli powder, chaat masala, and lemon; the aroma will be milder.',
+      'Is this recipe gluten-free? It can be if you use gluten-free chaat masala or skip it and rely on lemon and salt. Always check packaged spice labels if you need strict gluten-free.',
+      'Can I make it ahead? You can boil and drain the beans ahead, chill them, then reheat and toss with spices just before serving for the best texture.'
+    ],
+    faqs_hi: [
+      'क्या पॉड वाले एडामे ले सकते हैं? हाँ, नमकीन पानी में 4–5 मिनट उबालकर छील लें और वही मसाले मिलाएँ। स्टेप 1 का समय छिलकेदार बीन्स के लिए है।',
+      'पकने की पहचान कैसे करें? दाना आसानी से कट जाए पर हल्का सा कड़कपन रहे। पूरी तरह पिचक जाए तो ज्यादा पक गया।',
+      'लहसुन या हरी मिर्च छोड़ सकते हैं? हाँ, जीरा, हल्दी, लाल मिर्च, चाट मसाला और नींबू से भी स्वाद बनता है, खुशबू हल्की होगी।',
+      'क्या यह ग्लूटेन-फ्री है? चाट मसाला ग्लूटेन-फ्री लें या छोड़ दें और नींबू-नमक पर निर्भर रहें। पैकेज लेबल ज़रूर देखें।',
+      'पहले से बना सकते हैं? बीन्स उबालकर ठंडा रख सकते हैं, परोसने से पहले गर्म करके मसाले मिलाएँ तो टेक्सचर बेहतर रहेगा।'
+    ],
+    nutrition_note_en: 'Per-serving estimates (about half the recipe): roughly 150 kcal, 13 g protein, 11 g carbohydrates, 6 g fat, and 4 g fibre. These are approximate values based on common food references and vary by brand and oil choice. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग आधी रेसिपी): लगभग 150 kcal, 13 ग्राम प्रोटीन, 11 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा, 4 ग्राम फाइबर। ब्रांड और तेल के अनुसार बदल सकते हैं, प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },,
+  {
+    id: 'rec-mumbai-vada-pav',
+    slug: 'mumbai-vada-pav',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Mumbai Vada Pav (Batata Vada Recipe)',
+    title_hi: 'मुंबई वडा पाव (बटाटा वडा रेसिपी)',
+    cuisine_region: 'Mumbai Street Food',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan Option'],
+    category_label: 'Snack & Street Food',
+    difficulty: 'Easy',
+    prep_time_mins: 30,
+    cook_time_mins: 30,
+    cook_time_display: '30 min',
+    total_time_mins: 60,
+    servings: 4,
+    calories: 300,
+    protein_g: 7,
+    carbs_g: 40,
+    fat_g: 12,
+    fiber_g: 3,
+    rating: 4.7,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Monsoon Snack', 'Evening Chai'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    description: 'This vada pav comes from a simple home setup: a potato filling that is mashed lightly so small bits remain, then tucked into a smooth besan batter and fried until the crust sets evenly. The key technique is keeping the potato mixture seasoned and textured, not a paste, and mixing a light, lump-free batter that coats without dripping heavily. It suits an evening snack or a weekend cook. When done well, the outside turns an even golden crust with a crisp coating, the vada feels warm in the center, and the spiced potato filling carries a clear aroma of mustard, curry leaves, and green chilli.',
+    description_hi: 'यह वडा पाव घर में आसानी से बनने वाला स्नैक है: आलू का भरावन हल्का मैश किया जाता है ताकि छोटे टुकड़े रहें, फिर स्मूद बेसन के बैटर में लपेटकर समान रंग का क्रस्ट आने तक तला जाता है। मुख्य तरीका यह है कि आलू का मिश्रण मसालेदार पर पेस्ट जैसा न बने, और बैटर हल्का व गुठली-रहित हो ताकि ठीक से कोट करे। शाम के नाश्ते या वीकेंड कुकिंग के लिए ठीक है। सही होने पर बाहर समान सुनहरा और कुरकुरा क्रस्ट दिखे, बीच में गर्म भरावन हो, और राई, करी पत्ता व हरी मिर्च की खुशबू साफ आए।',
+    substitution_tip: 'Use pav buns or soft dinner rolls if pav is not available. For a vegan version, toast buns with oil instead of ghee and confirm the buns have no dairy. If green chutney is not ready, a simple coriander-mint chutney from the fridge can stand in for serving.',
+    finishing_notes: {
+      best_served_with: 'Dry garlic chutney, green chutney, fried green chillies, and hot tea or chai.',
+      storage_and_reheating: 'Batata vada filling can be refrigerated for up to 1 day in a sealed container. Shape and fry close to serving for best texture. Reheat fried vadas in an air fryer at 180°C for 4–5 minutes or in an oven at 180°C for 6–8 minutes; assemble pav just before eating.'
+    },
+    ingredients: [
+      { name_en: 'Potatoes, boiled and peeled', name_hi: 'आलू, उबले और छीले हुए', quantity: 500, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Oil (for tempering and frying)', name_hi: 'तेल (तड़के और तलने के लिए)', quantity: 3, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Mustard seeds', name_hi: 'राई', quantity: 1, unit: 'tsp', cost_name: 'mustard seeds', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Asafoetida (hing)', name_hi: 'हींग', quantity: 0.125, unit: 'tsp', cost_name: 'hing', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Curry leaves', name_hi: 'करी पत्ता', quantity: 8, unit: 'piece', cost_name: 'curry leaves', cost_unit: 'piece', category: 'Herbs' },
+      { name_en: 'Green chillies, finely chopped', name_hi: 'हरी मिर्च, बारीक कटी', quantity: 2, unit: 'piece', cost_name: 'green chilli', cost_unit: 'piece', category: 'Spices' },
+      { name_en: 'Ginger, grated', name_hi: 'अदरक, कसा हुआ', quantity: 1, unit: 'tbsp', cost_name: 'ginger', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt (for filling)', name_hi: 'नमक (भरावन के लिए)', quantity: 0.75, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tbsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' },
+      { name_en: 'Fresh coriander leaves, chopped', name_hi: 'ताज़ा धनिया, कटा हुआ', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन', quantity: 1, unit: 'cup', cost_name: 'besan', cost_unit: 'cup', category: 'Grains' },
+      { name_en: 'Rice flour (optional, for crispness)', name_hi: 'चावल का आटा (वैकल्पिक, कुरकुरे के लिए)', quantity: 1, unit: 'tbsp', cost_name: 'rice flour', cost_unit: 'tbsp', category: 'Grains' },
+      { name_en: 'Red chilli powder (for batter)', name_hi: 'लाल मिर्च पाउडर (बैटर के लिए)', quantity: 0.25, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder (for batter)', name_hi: 'हल्दी पाउडर (बैटर के लिए)', quantity: 0.125, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt (for batter)', name_hi: 'नमक (बैटर के लिए)', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Water (for batter)', name_hi: 'पानी (बैटर के लिए)', quantity: 0.75, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
+      { name_en: 'Baking soda (pinch, optional)', name_hi: 'बेकिंग सोडा (चुटकी, वैकल्पिक)', quantity: 0.125, unit: 'tsp', cost_name: 'baking soda', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Dry garlic chutney (for serving)', name_hi: 'सूखी लहसुन चटनी (परोसने के लिए)', quantity: 4, unit: 'tbsp', cost_name: 'dry chutney', cost_unit: 'tbsp', category: 'Pantry' },
+      { name_en: 'Green chutney (for serving)', name_hi: 'हरी चटनी (परोसने के लिए)', quantity: 4, unit: 'tbsp', cost_name: 'green chutney', cost_unit: 'tbsp', category: 'Pantry' },
+      { name_en: 'Pav buns', name_hi: 'पाव बन्स', quantity: 4, unit: 'piece', cost_name: 'pav', cost_unit: 'piece', category: 'Grains' },
+      { name_en: 'Oil for shallow toasting pav (optional)', name_hi: 'पाव सेकने के लिए तेल (वैकल्पिक)', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and store): about ₹120–₹220 in many Indian cities as of December 2026. This is an estimate only; potato, pav, oil, and chutney ingredients change by brand and location. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और दुकान पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹120–₹220। यह सिर्फ अनुमान है; आलू, पाव, तेल और चटनी की सामग्री के दाम जगह और ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Boil and lightly mash the potatoes',
+        title_hi: 'आलू उबालें और हल्का मैश करें',
+        time_display: '15 minutes boiling + 5 minutes mashing',
+        heat_level: 'High flame then cool',
+        timer_seconds: 1200,
+        instruction_en: 'Boil 500 g potatoes in salted water until a knife goes through easily, about 15 minutes depending on size. Drain and let them cool slightly. Peel and mash by hand or with a masher, leaving some small chunks. Avoid turning the potatoes into a smooth paste; those small bits help the filling hold shape and feel better inside the vada.',
+        instruction_hi: '500 ग्राम आलू को नमक वाले पानी में तब तक उबालें जब तक चाकू आसानी से अंदर जाए, आकार के अनुसार लगभग 15 मिनट। छानकर थोड़ा ठंडा करें। छीलकर हाथ या मैशर से हल्का मैश करें, कुछ छोटे टुकड़े रहने दें। पेस्ट जैसा बिल्कुल न बनाएँ; छोटे टुकड़े भरावन को आकार देते हैं और स्वाद में अच्छे लगते हैं।',
+        tip_en: 'Warm potatoes mash more easily, but let steam escape so the mix does not turn wet.',
+        tip_hi: 'गर्म आलू जल्दी मैश होते हैं, पर भाप निकलने दें ताकि मिश्रण गीला न हो।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Temper spices and make the filling',
+        title_hi: 'तड़का लगाएँ और भरावन तैयार करें',
+        time_display: '8 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 480,
+        instruction_en: 'Heat 1 tablespoon oil in a pan on medium flame. Add 1 teaspoon mustard seeds and wait until they pop. Add a pinch of hing (about 0.125 teaspoon), 8 curry leaves, 2 finely chopped green chillies, and 1 tablespoon grated ginger. Stir for about 30 seconds. Add 0.5 teaspoon turmeric powder, mix, then add the mashed potatoes and 0.75 teaspoon salt. Stir well on low heat for 2 to 3 minutes so the spices coat the potatoes. Turn off the flame, add 1 tablespoon lemon juice and 2 tablespoons chopped coriander, and mix. Let the filling cool, then shape into 4 to 6 even balls or patties, depending on bun size.',
+        instruction_hi: 'मध्यम आंच पर पैन में 1 बड़ा चम्मच तेल गर्म करें। 1 चम्मच राई डालें और चटकने दें। चुटकी भर हींग (लगभग 0.125 चम्मच), 8 करी पत्ता, 2 कटी हरी मिर्च और 1 बड़ा चम्मच कसा अदरक डालें। लगभग 30 सेकंड चलाएँ। 0.5 चम्मच हल्दी डालकर मिलाएँ, फिर मैश किए आलू और 0.75 चम्मच नमक डालें। धीमी आंच पर 2–3 मिनट चलाएँ। गैस बंद करें, 1 बड़ा चम्मच नींबू रस और 2 बड़े चम्मच कटा धनिया मिलाएँ। ठंडा होने दें, फिर पाव के आकार के अनुसार 4–6 बराबर बॉल या पैटी बनाएँ।',
+        tip_en: 'If the filling feels sticky, cool it longer before shaping; a firm mix is easier to coat.',
+        tip_hi: 'भरावन चिपचिपा लगे तो ठंडा होने दें; सख्त मिश्रण बैटर में बेहतर चढ़ता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Make dry garlic chutney (quick home version)',
+        title_hi: 'सूखी लहसुन चटनी बनाएँ (सरल घर संस्करण)',
+        time_display: '5 minutes',
+        heat_level: 'Low flame',
+        timer_seconds: 300,
+        instruction_en: 'For a quick dry garlic chutney, dry roast 8 to 10 peeled garlic cloves and 2 tablespoons grated dry coconut on low flame for 2 to 3 minutes until lightly golden, stirring often. Cool completely, then grind with 0.5 teaspoon red chilli powder and a pinch of salt to a coarse powder. If you already have dry garlic chutney at home, you can use that instead. This step is optional to cook from scratch but helps the vada pav taste familiar.',
+        instruction_hi: 'सरल सूखी लहसुन चटनी के लिए 8–10 छिले लहसुन और 2 बड़े चम्मच कसा सूखा नारियल धीमी आंच पर 2–3 मिनट हल्का सुनहरा होने तक भूनें। पूरी तरह ठंडा करके 0.5 चम्मच लाल मिर्च और चुटकी नमक के साथ दरदरा पीसें। घर में पहले से चटनी हो तो वही ले सकते हैं। यह कदम वैकल्पिक है पर स्वाद के लिए मददगार है।',
+        tip_en: 'Keep the grind coarse; a paste is too wet for sprinkling inside the pav.',
+        tip_hi: 'दरदरा पीसें; पेस्ट पाव में गीला कर देगा।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Make green chutney (quick home version)',
+        title_hi: 'हरी चटनी बनाएँ (सरल घर संस्करण)',
+        time_display: '5 minutes',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Blend 1 cup fresh coriander leaves, 0.25 cup mint leaves, 1 green chilli, 1 tablespoon lemon juice, salt to taste, and 2 to 3 tablespoons water into a thick chutney. Adjust water so it spreads but is not runny. You can use store-bought green chutney if preferred. Keep it ready before frying so assembly stays quick.',
+        instruction_hi: '1 कप हरा धनिया, 0.25 कप पुदीना, 1 हरी मिर्च, 1 बड़ा चम्मच नींबू रस, नमक और 2–3 बड़े चम्मच पानी से गाढ़ी चटनी बनाएँ। पानी इतना रखें कि फैल सके पर पतली न हो। बाजार की चटनी भी ले सकते हैं। तलने से पहले तैयार रखें ताकि असेंबली जल्दी हो।',
+        tip_en: 'A thicker chutney stays in place inside the pav better than a thin one.',
+        tip_hi: 'गाढ़ी चटनी पाव के अंदर बेहतर टिकती है।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Make the besan batter and rest briefly',
+        title_hi: 'बेसन का बैटर बनाएँ और थोड़ा आराम दें',
+        time_display: '10 minutes mixing + 10 minutes resting',
+        heat_level: 'No heat',
+        timer_seconds: 1200,
+        instruction_en: 'In a bowl, mix 1 cup besan, 1 tablespoon rice flour (optional), 0.25 teaspoon red chilli powder, 0.125 teaspoon turmeric powder, and 0.5 teaspoon salt. Add water gradually, about 0.75 cup total, whisking to a smooth, thick coating batter. It should fall in ribbons and coat the back of a spoon without being runny. Stir in a pinch of baking soda (0.125 teaspoon) if using, just before frying. Let the batter rest for 10 minutes so it settles; give it a gentle stir before use.',
+        instruction_hi: 'कटोरे में 1 कप बेसन, 1 बड़ा चम्मच चावल का आटा (वैकल्पिक), 0.25 चम्मच लाल मिर्च, 0.125 चम्मच हल्दी और 0.5 चम्मच नमक मिलाएँ। धीरे-धीरे लगभग 0.75 कप पानी डालकर गुठली-रहित गाढ़ा बैटर बनाएँ जो चमचे पर चढ़े पर पतला न बहें। चाहें तो तलने से ठीक पहले चुटकी बेकिंग सोडा मिलाएँ। 10 मिनट आराम दें, फिर हल्का चलाकर इस्तेमाल करें।',
+        tip_en: 'If the batter thickens on standing, add a spoonful of water and stir lightly.',
+        tip_hi: 'बैटर गाढ़ा हो जाए तो थोड़ा पानी मिलाकर हल्का चलाएँ।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Fry the batata vadas',
+        title_hi: 'बटाटा वडे तलें',
+        time_display: '12–15 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 810,
+        instruction_en: 'Heat oil in a deep pan or kadhai on medium flame. Test with a drop of batter; it should rise steadily. Dip each potato ball in the batter, coat evenly, and slide into the oil carefully. Fry in batches without crowding for about 3 to 4 minutes, turning as needed, until the crust is an even golden colour and feels crisp. Remove with a slotted spoon and drain on paper towels. Keep the flame at medium so the outside colours evenly while the filling stays warm inside.',
+        instruction_hi: 'कड़ाही में मध्यम आंच पर तेल गर्म करें। बैटर की बूँद डालकर देखें, धीरे से ऊपर आए। हर आलू बॉल को बैटर में डुबोकर तेल में सावधानी से डालें। भीड़ लगाए बिना बैच में लगभग 3–4 मिनट, पलटते हुए, तब तक तलें जब तक क्रस्ट समान सुनहरा और कुरकुरा हो जाए। निकालकर पेपर टॉवल पर रखें। मध्यम आंच रखें ताकि बाहर समान रंग आए और अंदर भरावन गरम रहे।',
+        tip_en: 'If the oil is too hot, the crust darkens fast while the inside cools unevenly; adjust heat down slightly.',
+        tip_hi: 'तेल बहुत गरम हो तो बाहर जल्दी भूरे हो जाते हैं; आंच थोड़ा कम करें।'
+      },
+      {
+        step_number: 7,
+        title_en: 'Toast pav and assemble',
+        title_hi: 'पाव सेकें और तैयार करें',
+        time_display: '3 minutes',
+        heat_level: 'Low to medium flame',
+        timer_seconds: 180,
+        instruction_en: 'Slice pav buns horizontally, leaving one edge attached if you prefer. Lightly toast on a tawa with a few drops of oil or dry, as you like. Spread dry garlic chutney and green chutney inside. Place a hot vada in the bun, press gently, and serve right away with fried green chillies if available.',
+        instruction_hi: 'पाव को बीच से काटें, चाहें तो एक किनारा जुड़ा रखें। तवे पर थोड़ा तेल लगाकर या सूखा हल्का सेकें। अंदर सूखी लहसुन चटनी और हरी चटनी लगाएँ। गरम वडा रखें, हल्का दबाएँ और तुरंत तली हरी मिर्च के साथ परोसें।',
+        tip_en: 'Assemble just before eating so the pav stays soft and the coating stays crisp.',
+        tip_hi: 'खाने से ठीक पहले असेंबल करें ताकि पाव नरम रहे और क्रस्ट कुरकुरा।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '⏱️ Evening Snack', '🧳 Street Food Favorite'],
+    outcome_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '⏱️ Evening Snack'],
+    troubleshooting: [
+      {
+        problem_en: 'Vadas absorb too much oil',
+        cause_en: 'Oil was not hot enough, batter was too thin, or the pan was overcrowded.',
+        fix_en: 'Heat oil to a steady medium so a batter drop rises gradually. Use a thicker coating batter and fry in small batches with space between vadas.'
+      },
+      {
+        problem_en: 'Coating falls off or vadas break',
+        cause_en: 'Potato filling was too wet or too smooth, or the batter was too thin to cling.',
+        fix_en: 'Mash potatoes lightly and let the filling cool so it firms up. Adjust batter to a ribbon-thick consistency and coat evenly before frying.'
+      },
+      {
+        problem_en: 'Inside tastes bland or outside burns quickly',
+        cause_en: 'Filling was under-seasoned or the oil was too hot for the batter.',
+        fix_en: 'Taste the filling after tempering and adjust salt and lemon before shaping. Fry on medium flame and turn often for an even golden crust.'
+      }
+    ],
+    ingredient_substitutions: [
+      {
+        item_en: 'Pav buns',
+        item_hi: 'पाव बन्स',
+        substitute_en: 'Soft dinner rolls or slider buns',
+        substitute_hi: 'सॉफ्ट डिनर रोल या स्लाइडर बन',
+        taste_impact_en: 'Texture and sweetness can differ slightly, but the sandwich still works.',
+        taste_impact_hi: 'बनावट और मिठास थोड़ी अलग हो सकती है, फिर भी ठीक लगता है।'
+      },
+      {
+        item_en: 'Rice flour (in batter)',
+        item_hi: 'बैटर में चावल का आटा',
+        substitute_en: 'A little extra besan',
+        substitute_hi: 'थोड़ा अतिरिक्त बेसन',
+        taste_impact_en: 'Coating may be a bit less crisp but will still hold well if batter thickness is right.',
+        taste_impact_hi: 'कोटिंग थोड़ी कम कुरकुरी हो सकती है पर बैटर सही गाढ़ा हो तो ठीक रहेगा।'
+      }
+    ],
+    storage_reheating: {
+      fridge_days: 1,
+      freezer_months: 0,
+      reheating_instructions_en: 'Store filling separately in the fridge for up to 1 day. Fried vadas are best fresh, but you can refrigerate them briefly and reheat in an air fryer at 180°C for 4–5 minutes or in an oven at 180°C for 6–8 minutes. Toast pav and add chutneys just before serving.',
+      reheating_instructions_hi: 'भरावन अलग रखकर 1 दिन तक फ्रिज में रख सकते हैं। तले वडे ताजा बेहतर हैं, थोड़ा समय रखें तो एयर फ्रायर 180°C पर 4–5 मिनट या ओवन 180°C पर 6–8 मिनट गर्म करें। पाव सेकें और चटनी खाने से ठीक पहले लगाएँ।'
+    },
+    serving_suggestions_en: 'Serve hot with dry garlic chutney, green chutney, and fried green chillies. A cup of strong tea is a common pairing.',
+    serving_suggestions_hi: 'गरमागरम सूखी लहसुन चटनी, हरी चटनी और तली हरी मिर्च के साथ परोसें। मजबूत चाय साथ अच्छी लगती है।',
+    faqs_en: [
+      'Can I make the filling ahead of time? Yes, prepare the potato filling a day ahead and refrigerate it in a sealed container. Shape and fry the vadas closer to serving for better texture.',
+      'Why should the potatoes not be mashed into a paste? A paste can make the filling dense and sometimes watery after tempering. Leaving small bits gives a better bite and helps the vadas hold together.',
+      'How do I know the batter is the right thickness? It should coat the back of a spoon and fall in slow ribbons. If it drips off quickly, it is too thin; add a little besan and mix.',
+      'Can I bake or air fry the vadas? You can air fry at 190°C for about 12–15 minutes, turning halfway, brushing lightly with oil, but the texture is usually less crisp than shallow or deep frying.',
+      'Is vada pav vegan? It can be if you use oil for toasting the pav and check that the buns contain no dairy or eggs.'
+    ],
+    faqs_hi: [
+      'भरावन पहले से बना सकते हैं? हाँ, एक दिन पहले बना कर फ्रिज में रखें। वडे तलना परोसने के करीब रखें तो बेहतर रहता है।',
+      'आलू पेस्ट जैसे क्यों नहीं होने चाहिए? पेस्ट भरावन को भारी बना सकता है। छोटे टुकड़े रहने से टेक्सचर अच्छा रहता है और वडे टूटते कम हैं।',
+      'बैटर की सही गाढ़ापन कैसे पहचानें? चमचे पर चढ़े और धीरे धार में गिरे। जल्दी बह जाए तो पतला है, थोड़ा बेसन मिलाएँ।',
+      'क्या बेक या एयर फ्राई कर सकते हैं? 190°C पर लगभग 12–15 मिनट पलटकर बना सकते हैं, थोड़ा तेल लगाएँ, पर तलने जितना कुरकुरा कम मिलता है।',
+      'क्या वडा पाव वेगन है? पाव टोस्ट में तेल इस्तेमाल करें और पाव में डेयरी/अंडा न हो तो वेगन बन सकता है।'
+    ],
+    nutrition_note_en: 'Per-serving estimates (about 1 vada pav, values vary by bun size and oil absorption): roughly 300 kcal, 7 g protein, 40 g carbohydrates, 12 g fat, and 3 g fibre. These are approximate values based on common food references. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग 1 वडा पाव, पाव आकार और तेल के अनुसार बदलता है): लगभग 300 kcal, 7 ग्राम प्रोटीन, 40 ग्राम कार्बोहाइड्रेट, 12 ग्राम वसा, 3 ग्राम फाइबर। सामान्य संदर्भों पर आधारित अनुमान हैं, प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },,
+  {
+    id: 'rec-pav-bhaji',
+    slug: 'pav-bhaji',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Mumbai Pav Bhaji (Restaurant Style at Home)',
+    title_hi: 'मुंबई पाव भाजी (घर पर रेस्टोरेंट जैसा स्वाद)',
+    cuisine_region: 'Mumbai Street Food',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian'],
+    category_label: 'Snack & Street Food',
+    difficulty: 'Medium',
+    prep_time_mins: 25,
+    cook_time_mins: 40,
+    cook_time_display: '40 min',
+    total_time_mins: 65,
+    servings: 4,
+    calories: 420,
+    protein_g: 10,
+    carbs_g: 55,
+    fat_g: 18,
+    fiber_g: 8,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Evening Snack', 'Weekend Cook'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as pav-bhaji-final-dish-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Mumbai pav bhaji with toasted pav and fried onions in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This pav bhaji follows a straightforward home method: cook the vegetables until soft, mash them thoroughly, then simmer with a tomato-onion masala base and butter so the bhaji thickens into a cohesive blend. The main technique is proper mashing and patient simmering; the mixture should look even, hold together on a spoon, and pick up a rich roasted masala aroma. It works well for an evening meal or a weekend cook. When done, the surface looks glossy with a light butter sheen, the colour is deep and even, and the smell is warm from roasted spices and butter rather than raw onion or tomato.',
+    description_hi: 'यह पाव भाजी घर के सरल तरीके से बनती है: सब्ज़ियाँ नरम होने तक उबालें, अच्छी तरह मैश करें, फिर टमाटर-प्याज़ के मसाले और मक्खन के साथ धीमी आंच पर पकाएँ ताकि भाजी गाढ़ी और एक जैसी हो जाए। मुख्य बात है अच्छे से मैश करना और धैर्य से भूनना/पकाना; मिश्रण चम्मच पर जमा रहे और मसालों की खुशबू साफ आए। शाम के खाने या वीकेंड कुकिंग के लिए ठीक है। सही होने पर ऊपर हल्की चमक और मक्खन की झलक दिखे, रंग गहरा और समान हो, और कच्ची प्याज़-टमाटर की गंध न आए, बल्कि भुने मसालों और मक्खन की महक हो।',
+    substitution_tip: 'Use mixed frozen vegetables if fresh peas, carrots, or beans are not handy; thaw and drain well before boiling. If pav buns are unavailable, soft dinner rolls work, toasted with butter. For a lighter version, reduce butter and add a spoonful of oil, though the flavour will be less rich.',
+    finishing_notes: {
+      best_served_with: 'Toasted pav, chopped onions, lemon wedges, and a small spoon of butter on top. Coriander leaves add freshness if you have them.',
+      storage_and_reheating: 'Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat with a splash of water, stirring often, and add a little butter if desired. Toast pav fresh before serving.'
+    },
+    ingredients: [
+      { name_en: 'Potatoes, peeled and chopped', name_hi: 'आलू, छिले और कटे', quantity: 250, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Cauliflower florets', name_hi: 'फूलगोभी के टुकड़े', quantity: 150, unit: 'g', cost_name: 'cauliflower', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green peas', name_hi: 'हरी मटर', quantity: 100, unit: 'g', cost_name: 'peas', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Carrot, chopped', name_hi: 'गाजर, कटी', quantity: 100, unit: 'g', cost_name: 'carrot', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green capsicum, chopped', name_hi: 'हरी शिमला मिर्च, कटी', quantity: 100, unit: 'g', cost_name: 'capsicum', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Water (for boiling vegetables)', name_hi: 'पानी (सब्ज़ियाँ उबालने के लिए)', quantity: 3, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
+      { name_en: 'Salt (for boiling vegetables)', name_hi: 'नमक (उबालने के लिए)', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Butter', name_hi: 'मक्खन', quantity: 3, unit: 'tbsp', cost_name: 'butter', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Onion, finely chopped', name_hi: 'प्याज़, बारीक कटा', quantity: 1, unit: 'cup', cost_name: 'onion', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 1, unit: 'tbsp', cost_name: 'ginger garlic paste', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Green chilli, chopped (optional)', name_hi: 'हरी मिर्च, कटी (वैकल्पिक)', quantity: 1, unit: 'piece', cost_name: 'green chilli', cost_unit: 'piece', category: 'Spices' },
+      { name_en: 'Tomatoes, finely chopped', name_hi: 'टमाटर, बारीक कटे', quantity: 2, unit: 'cup', cost_name: 'tomato', cost_unit: 'cup', category: 'Vegetables' },
+      { name_en: 'Pav bhaji masala', name_hi: 'पाव भाजी मसाला', quantity: 2, unit: 'tbsp', cost_name: 'pav bhaji masala', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Red chilli powder (optional)', name_hi: 'लाल मिर्च पाउडर (वैकल्पिक)', quantity: 0.5, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.25, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt (for bhaji)', name_hi: 'नमक (भाजी के लिए)', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tbsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' },
+      { name_en: 'Fresh coriander leaves, chopped', name_hi: 'ताज़ा धनिया, कटा हुआ', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' },
+      { name_en: 'Butter (for finishing and toasting pav)', name_hi: 'मक्खन (फिनिश और पाव सेकने के लिए)', quantity: 2, unit: 'tbsp', cost_name: 'butter', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Pav buns', name_hi: 'पाव बन्स', quantity: 8, unit: 'piece', cost_name: 'pav', cost_unit: 'piece', category: 'Grains' },
+      { name_en: 'Onion, finely chopped (for serving)', name_hi: 'प्याज़, बारीक कटा (परोसने के लिए)', quantity: 0.5, unit: 'cup', cost_name: 'onion', cost_unit: 'cup', category: 'Vegetables' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and store): about ₹180–₹320 in many Indian cities as of December 2026. This is an estimate only; butter, pav, vegetables, and pav bhaji masala prices change by brand and location. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और दुकान पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹180–₹320। यह सिर्फ अनुमान है; मक्खन, पाव, सब्ज़ियाँ और पाव भाजी मसाले के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Boil and mash the vegetables',
+        title_hi: 'सब्ज़ियाँ उबालें और मैश करें',
+        time_display: '15–18 minutes boiling + 5 minutes mashing',
+        heat_level: 'High flame then simmer',
+        timer_seconds: 1080,
+        instruction_en: 'Place 250 g peeled chopped potatoes, 150 g cauliflower florets, 100 g green peas, and 100 g chopped carrot in a pot with 3 cups water and 0.5 teaspoon salt. Bring to a boil on high flame, then simmer until all vegetables are soft enough to mash easily, about 15 to 18 minutes. Drain excess water but keep a few tablespoons of the cooking liquid aside. Mash the vegetables thoroughly with a potato masher or the back of a spoon; aim for a mostly smooth mixture with only small bits remaining. If it feels too thick later, you can add a little of the reserved cooking water.',
+        instruction_hi: 'एक बर्तन में 250 ग्राम छिले कटे आलू, 150 ग्राम फूलगोभी, 100 ग्राम हरी मटर और 100 ग्राम कटी गाजर रखें, 3 कप पानी और 0.5 चम्मच नमक डालें। तेज़ आंच पर उबालें, फिर नरम होने तक पकाएँ, लगभग 15–18 मिनट। ज़रूरत से ज़्यादा पानी छान लें पर 2–3 बड़े चम्मच उबालने का पानी बचाकर रखें। सब्ज़ियों को मैशर या चम्मच से अच्छी तरह मैश करें; ज़्यादातर स्मूद रखें और बस छोटे-छोटे टुकड़े रह सकते हैं। बाद में गाढ़ा लगे तो बचा हुआ पानी थोड़ा मिला सकते हैं।',
+        tip_en: 'Thorough mashing now makes the final bhaji texture even and helps it blend with the masala base.',
+        tip_hi: 'अच्छी तरह मैश करने से भाजी का टेक्सचर समान आता है और मसाले के साथ अच्छी तरह मिलती है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook the onion-tomato masala base',
+        title_hi: 'प्याज़-टमाटर मसाला बेस पकाएँ',
+        time_display: '10–12 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 660,
+        instruction_en: 'Heat 3 tablespoons butter and 1 tablespoon oil in a wide pan or tawa on medium flame. Add 1 cup finely chopped onion and cook, stirring often, until the onion turns soft and light golden, about 5 to 6 minutes. Add 1 tablespoon ginger-garlic paste and 1 chopped green chilli (if using) and cook for about 1 minute until the raw smell fades. Add 2 cups finely chopped tomatoes and 1 teaspoon salt. Cook, stirring now and then, until the tomatoes break down and the oil or butter begins to separate at the edges, about 4 to 5 minutes.',
+        instruction_hi: 'एक चौड़ी कड़ाही या तवे पर मध्यम आंच पर 3 बड़े चम्मच मक्खन और 1 बड़ा चम्मच तेल गर्म करें। 1 कप बारीक कटा प्याज़ डालें और नरम व हल्का सुनहरा होने तक चलाते हुए भूनें, लगभग 5–6 मिनट। 1 बड़ा चम्मच अदरक-लहसुन पेस्ट और 1 कटी हरी मिर्च (चाहें तो) डालकर लगभग 1 मिनट पकाएँ जब तक कच्ची गंध चली जाए। 2 कप बारीक कटे टमाटर और 1 चम्मच नमक डालें। बीच-बीच में चलाते हुए तब तक पकाएँ जब तक टमाटर टूट जाएँ और किनारों पर तेल/मक्खन अलग दिखने लगे, लगभग 4–5 मिनट।',
+        tip_en: 'Cooking the tomato base until it softens fully helps the bhaji taste rounded rather than sharp.',
+        tip_hi: 'टमाटर बेस को अच्छी तरह पकाने से भाजी का स्वाद तेज़ नहीं, संतुलित लगता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Add spices and chopped capsicum',
+        title_hi: 'मसाले और कटी शिमला मिर्च डालें',
+        time_display: '3–4 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 210,
+        instruction_en: 'Lower the heat slightly. Add 2 tablespoons pav bhaji masala, 0.25 teaspoon turmeric powder, and 0.5 teaspoon red chilli powder if you want extra heat. Stir for about 30 seconds so the spices cook in the fat. Add 100 g chopped green capsicum and cook for 2 to 3 minutes, stirring, until the capsicum softens a little but still has some body.',
+        instruction_hi: 'आंच थोड़ा कम करें। 2 बड़े चम्मच पाव भाजी मसाला, 0.25 चम्मच हल्दी और चाहें तो 0.5 चम्मच लाल मिर्च पाउडर डालें। लगभग 30 सेकंड चलाएँ ताकि मसाले तेल/मक्खन में पकें। 100 ग्राम कटी हरी शिमला मिर्च डालकर 2–3 मिनट चलाते हुए पकाएँ जब तक थोड़ी नरम हो जाए पर कुछ गाठ बनी रहे।',
+        tip_en: 'Stirring the dry spices briefly in fat helps release aroma without burning them.',
+        tip_hi: 'सूखे मसालों को चर्बी में थोड़ी देर भूनने से खुशबू अच्छी निकलती है, जलते नहीं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Simmer the bhaji until thick and cohesive',
+        title_hi: 'भाजी को गाढ़ा और एक जैसी होने तक पकाएँ',
+        time_display: '12–15 minutes',
+        heat_level: 'Medium to low flame',
+        timer_seconds: 810,
+        instruction_en: 'Add the mashed vegetables to the pan along with a splash of the reserved cooking water if the mixture looks very thick. Mix well and use the back of the masher or a flat spatula to press and mash any larger pieces while cooking. Simmer on medium to low flame for 12 to 15 minutes, stirring often and scraping the bottom so it does not stick. Add small amounts of reserved water only if needed to reach a thick, spoonable consistency. The bhaji is ready when it looks glossy, holds together in a loose mound, and gives off a rich roasted masala aroma with a subtle butter sheen on the surface.',
+        instruction_hi: 'मैश की हुई सब्ज़ियाँ कड़ाही में डालें; अगर बहुत गाढ़ी लगें तो थोड़ा बचा हुआ उबालने का पानी मिलाएँ। अच्छी तरह मिलाएँ और चम्मच/मैशर के पीछे से बड़े टुकड़े दबाकर मैश करते रहें। मध्यम-धीमी आंच पर 12–15 मिनट पकाएँ, अक्सर चलाते रहें और तली न चिपके इसका ध्यान रखें। ज़रूरत पड़े तो थोड़ा-थोड़ा पानी मिलाएँ ताकि गाढ़ी पर चम्मच से परोसी जा सके। भाजी तब तैयार है जब ऊपर हल्की चमक और मक्खन की झलक दिखे, मिश्रण ढेर की तरह एक साथ रहे, और भुने मसालों की खुशबू साफ आए।',
+        tip_en: 'Stirring and mashing during simmering helps create the cohesive texture people expect from this dish.',
+        tip_hi: 'पकते समय चलाते और हल्का दबाकर मैश करने से भाजी एक जैसी बनती है।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Finish with butter, lemon, and coriander',
+        title_hi: 'अंत में मक्खन, नींबू और धनिया डालें',
+        time_display: '2 minutes',
+        heat_level: 'Low flame',
+        timer_seconds: 120,
+        instruction_en: 'Turn the heat to low. Stir in 2 tablespoons butter, 1 tablespoon lemon juice, and 2 tablespoons chopped coriander leaves. Mix well for about 1 to 2 minutes until the butter melts into the bhaji. Taste and adjust salt if needed. Keep the bhaji warm on very low heat, stirring occasionally, while you toast the pav.',
+        instruction_hi: 'आंच धीमी करें। 2 बड़े चम्मच मक्खन, 1 बड़ा चम्मच नींबू रस और 2 बड़े चम्मच कटा धनिया मिलाएँ। लगभग 1–2 मिनट चलाकर मक्खन भाजी में मिला लें। नमक चखकर ज़रूरत हो तो मिलाएँ। पाव सेकते समय भाजी को बहुत धीमी आंच पर बीच-बीच में चलाते हुए गर्म रखें।',
+        tip_en: 'Adding lemon at the end keeps the brightness fresh rather than cooking it away.',
+        tip_hi: 'नींबू अंत में डालने से ताजगी बनी रहती है।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Toast the pav',
+        title_hi: 'पाव सेकें',
+        time_display: '3–4 minutes',
+        heat_level: 'Medium flame',
+        timer_seconds: 210,
+        instruction_en: 'Slice 8 pav buns horizontally, keeping one edge joined if you prefer. Heat a flat tawa on medium flame and spread a little butter on it. Place the pav cut side down and toast for about 30 to 60 seconds until lightly golden and warm. Flip and toast the other side briefly if you like, adding a bit more butter as needed. Remove and keep ready. For a crisp edge, press gently with a spatula while toasting, but avoid pressing so hard that the pav becomes flat and dry.',
+        instruction_hi: '8 पाव को बीच से काटें, चाहें तो एक किनारा जुड़ा रखें। मध्यम आंच पर तवा गर्म करें और थोड़ा मक्खन लगाएँ। पाव को कटे हिस्से नीचे रखकर लगभग 30–60 सेकंड सेकें जब तक हल्का सुनहरा और गरम हो जाए। चाहें तो दूसरी तरफ़ भी थोड़ा सेकें, ज़रूरत हो तो और मक्खन लगाएँ। निकालकर रखें। किनारे थोड़े कुरकुरे चाहिए तो हल्का दबाएँ, पर इतना ज़ोर न दें कि पाव चपटा और सूखा हो जाए।',
+        tip_en: 'Toast pav just before serving so it stays soft inside with a lightly crisp surface.',
+        tip_hi: 'परोसने से ठीक पहले पाव सेकें ताकि अंदर नरम और बाहर हल्का कुरकुरा रहे।'
+      },
+      {
+        step_number: 7,
+        title_en: 'Serve',
+        title_hi: 'परोसें',
+        time_display: '1 minute',
+        heat_level: 'No heat',
+        timer_seconds: 60,
+        instruction_en: 'Spoon the hot bhaji onto plates. Add a small dollop of butter on top if you like. Serve with toasted pav, finely chopped onions, lemon wedges, and extra coriander. Encourage squeezing lemon over the bhaji just before eating.',
+        instruction_hi: 'गरम भाजी प्लेट में रखें। ऊपर चाहें तो थोड़ा मक्खन डालें। टोस्ट किए पाव, बारीक कटा प्याज़, नींबू के टुकड़े और अतिरिक्त धनिया के साथ परोसें। खाने से ठीक पहले नींबू निचोड़ने को कहें।',
+        tip_en: 'A final squeeze of lemon and a bit of raw onion on the side add contrast to the rich bhaji.',
+        tip_hi: 'अंत में नींबू और साथ में कच्चा प्याज़ भाजी के गाढ़े स्वाद के साथ अच्छा लगता है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '🧳 Street Food Favorite', '🍽️ Weekend Cook'],
+    outcome_tags: ['✅ Turned Out Well at Home', '🌱 Vegetarian', '🧳 Street Food Favorite'],
+    troubleshooting: [
+      {
+        problem_en: 'Bhaji tastes raw or sharp from tomato and onion',
+        cause_en: 'The masala base was not cooked long enough before adding vegetables.',
+        fix_en: 'Cook the onion until lightly golden and cook tomatoes until they soften and the fat separates at the edges before mixing in the mashed vegetables. Then simmer to blend flavours.'
+      },
+      {
+        problem_en: 'Bhaji is watery or too thin',
+        cause_en: 'Too much cooking water was added, or it was not simmered long enough.',
+        fix_en: 'Simmer uncovered on medium to low flame, stirring often, until it thickens. Mash and press the mixture while cooking to help it come together. Add water only in small splashes if it sticks.'
+      },
+      {
+        problem_en: 'Bhaji tastes flat or too heavy',
+        cause_en: 'Spices were underused, salt was low, or lemon was skipped.',
+        fix_en: 'Check seasoning at the end: add a pinch of salt if needed, finish with lemon juice, and add a little more pav bhaji masala only if the base was cooked well (stir and heat briefly to avoid raw spice taste).'
+      }
+    ],
+    ingredient_substitutions: [
+      {
+        item_en: 'Pav buns',
+        item_hi: 'पाव बन्स',
+        substitute_en: 'Soft dinner rolls',
+        substitute_hi: 'सॉफ्ट डिनर रोल',
+        taste_impact_en: 'Slightly different sweetness or texture, but they toast well with butter.',
+        taste_impact_hi: 'मिठास या बनावट थोड़ी अलग हो सकती है, पर मक्खन के साथ अच्छे सेक जाते हैं।'
+      },
+      {
+        item_en: 'Fresh mixed vegetables',
+        item_hi: 'ताज़ी मिक्स सब्ज़ियाँ',
+        substitute_en: 'Frozen mixed vegetables (thawed and drained)',
+        substitute_hi: 'फ्रोजन मिक्स सब्ज़ियाँ (पिघली और छानी हुई)',
+        taste_impact_en: 'Flavour can be a bit milder; simmer a little longer and adjust salt and masala at the end.',
+        taste_impact_hi: 'स्वाद थोड़ा हल्का हो सकता है; थोड़ा देर पकाएँ और अंत में नमक-मसाला समायोजित करें।'
+      }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 1,
+      reheating_instructions_en: 'Store bhaji in an airtight container in the fridge for up to 2 days or freeze for up to 1 month. Reheat on the stove over low heat with a splash of water, stirring often. Add a little butter before serving. Toast pav fresh each time.',
+      reheating_instructions_hi: 'भाजी को एयरटाइट डिब्बे में फ्रिज में 2 दिन या फ्रीज़र में 1 महीने तक रख सकते हैं। धीमी आंच पर थोड़ा पानी मिलाकर चलाते हुए गर्म करें। परोसने से पहले थोड़ा मक्खन डालें। पाव हर बार ताज़ा सेकें।'
+    },
+    serving_suggestions_en: 'Serve hot with toasted pav, chopped onions, lemon wedges, and a small pat of butter. A side of chopped coriander is optional.',
+    serving_suggestions_hi: 'गरम भाजी टोस्ट किए पाव, कटा प्याज़, नींबू और थोड़ा मक्खन के साथ परोसें। कटा धनिया वैकल्पिक है।',
+    faqs_en: [
+      'Can I make pav bhaji without a potato masher? Yes. Use the back of a heavy spoon or a flat ladle to press and mash the vegetables while they cook in the pan.',
+      'How do I know the bhaji is thick enough? It should look glossy, hold together loosely on a spoon, and not spread out as a thin layer when you drag a spatula across the pan.',
+      'Can I reduce the butter? You can use less butter and add a little oil, but the flavour and sheen will be lighter. Add a small amount of butter at the end if you want some richness.',
+      'Is this recipe very spicy? The heat comes mainly from pav bhaji masala and optional red chilli powder and green chilli. Adjust those to your taste.',
+      'Can I prepare the boiled vegetables ahead of time? Yes. Boil and mash them, then refrigerate for up to a day. Reheat with the masala base and simmer as directed.'
+    ],
+    faqs_hi: [
+      'क्या मैशर के बिना पाव भाजी बना सकते हैं? हाँ, चम्मच या कलछी के पिछले हिस्से से सब्ज़ियाँ दबाकर मैश कर सकते हैं।',
+      'भाजी कितनी गाढ़ी होनी चाहिए? ऊपर हल्की चमक हो, चम्मच पर ढेर की तरह रहे, और पैन में चलाने पर पतली परत न फैले।',
+      'क्या मक्खन कम कर सकते हैं? कम मक्खन और थोड़ा तेल इस्तेमाल कर सकते हैं, पर स्वाद और चमक कम होगी। चाहें तो अंत में थोड़ा मक्खन डालें।',
+      'क्या यह बहुत तीखा होता है? तीखापन पाव भाजी मसाला, वैकल्पिक लाल मिर्च और हरी मिर्च पर निर्भर करता है। अपनी पसंद के अनुसार रखें।',
+      'क्या उबली सब्ज़ियाँ पहले से बना सकते हैं? हाँ, उबालकर मैश करें और 1 दिन तक फ्रिज में रखें। फिर मसाला बेस के साथ गर्म कर के पकाएँ।'
+    ],
+    nutrition_note_en: 'Per-serving estimates (about 1/4 of the bhaji with 2 pav, values vary by pav size and butter use): roughly 420 kcal, 10 g protein, 55 g carbohydrates, 18 g fat, and 8 g fibre. These are approximate values based on common food references. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग 1/4 भाजी + 2 पाव, पाव और मक्खन के अनुसार बदलता है): लगभग 420 kcal, 10 ग्राम प्रोटीन, 55 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, 8 ग्राम फाइबर। सामान्य संदर्भों पर आधारित अनुमान हैं, प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
 
-,
+
   {
     id: 'rec-homestyle-chicken-curry',
     slug: 'homestyle-chicken-curry',

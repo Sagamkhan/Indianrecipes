@@ -41,18 +41,17 @@
 33. [Paneer Tikka Dum Biryani (Smoky Layered Rice)](#recipe-tikka-dum-biryani) — Hyderabadi (Dum Biryani & Royal Rice)
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
-36. [Simple Vegetable Dum Biryani](#recipe-veg-dum-biryani) — Hyderabadi (Eid & Celebration Special)
-37. [Mumbai Vada Pav with Dry Garlic Chutney](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
-38. [Mumbai Street-Style Pav Bhaji](#recipe-pav-bhaji) — Mumbai Street Food (Street Food Classics)
-39. [Indo-Chinese Veg Fried Rice](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
-40. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
-41. [Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
-42. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
-43. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
-44. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
-45. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
-46. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
-47. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
+36. [Vegetable Biryani (Dum Style, Home Kitchen)](#recipe-veg-dum-biryani) — Home Kitchen (One-Pot Meals)
+37. [Mumbai Street-Style Pav Bhaji](#recipe-pav-bhaji) — Mumbai Street Food (Street Food Classics)
+38. [Indo-Chinese Veg Fried Rice](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
+39. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
+40. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
+41. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
+42. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
+43. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
+44. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
+45. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
+46. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 
 ---
 
@@ -3722,32 +3721,33 @@ A: Koftas break when the paneer-potato mix is too wet, over-kneaded, or fried in
 ---
 
 <a id="recipe-veg-dum-biryani"></a>
-## 36. Simple Vegetable Dum Biryani
+## 36. Vegetable Biryani (Dum Style, Home Kitchen)
 - **Canonical URL**: https://www.zaayka.in/recipe/veg-dum-biryani
-- **Hindi Title**: सिंपल वेजिटेबल दम बिरयानी
-- **Cuisine Region**: Hyderabadi
-- **Category**: Eid & Celebration Special
+- **Hindi Title**: वेजिटेबल बिरयानी (दम स्टाइल, होम किचन)
+- **Cuisine Region**: Home Kitchen
+- **Category**: One-Pot Meals
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
-- **Prep Time**: 30 minutes | **Cook Time**: 45 minutes | **Total Time**: 75 minutes
+- **Prep Time**: 35 minutes | **Cook Time**: 50 minutes | **Total Time**: 85 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹216 for 4 servings (~₹54 / serving)
-- **Nutrition Facts (Per Serving)**: 420 kcal, 10g Protein, 68g Carbs, 12g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Estimated Grocery Cost (India)**: ₹2424 for 4 servings (~₹606 / serving)
+- **Nutrition Facts (Per Serving)**: 430 kcal, 11g Protein, 70g Carbs, 12g Fat, 7g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Simple Vegetable Dum Biryani takes approximately 75 minutes to prepare (30 mins prep, 45 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹216 (~₹54 per person). Core ingredients include , , , .
+Vegetable Biryani takes approximately 85 minutes to prepare (35 mins prep, 50 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹2424 (~₹606 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-
+This is a home-style vegetable biryani made by layering spiced vegetables with rice and finishing on gentle steam. The key technique is par-cooking aged basmati rice to around 70 percent so the grains stay distinct during dum rather than turning soft. It suits a relaxed weekend meal when you want something warm and filling without extra fuss. When ready, the rice looks fluffy with separate grains, the vegetables feel tender, and the pot carries a clear scent of spices and saffron.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups undefined [Grains]
+- 8 cups undefined [Pantry]
 - 1 cup undefined [Vegetables]
 - 0.5 cup undefined [Vegetables]
 - 1 cup undefined [Vegetables]
 - 1 cup undefined [Vegetables]
 - 0.5 cup undefined [Vegetables]
-- 0.5 cup undefined [Dairy]
+- 120 ml undefined [Dairy]
 - 2 large undefined [Vegetables]
 - 1 piece undefined [Vegetables]
 - 1.5 tbsp undefined [Spices]
@@ -3758,121 +3758,51 @@ Simple Vegetable Dum Biryani takes approximately 75 minutes to prepare (30 mins 
 - 0.25 cup undefined [Herbs]
 - 0.25 cup undefined [Herbs]
 - 2 tbsp undefined [Dairy]
-- 3 tbsp undefined [Fats]
-- 1 tbsp undefined [Fats]
+- 45 ml undefined [Fats]
+- 15 ml undefined [Fats]
 - 1.5 tsp undefined [Spices]
+- 2 tbsp undefined [Pantry]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (20 mins) [Heat: High flame then simmer]
+#### Step 1: undefined (20 mins soak) [Heat: No heat]
 
 
-#### Step 2: undefined (15 mins) [Heat: Medium flame]
+#### Step 2: undefined (8–10 mins boiling) [Heat: High flame, then gentle simmer]
 
 
-#### Step 3: undefined (5 mins) [Heat: No heat]
+#### Step 3: undefined (15 mins) [Heat: Medium flame]
 
 
-#### Step 4: undefined (20 mins) [Heat: Low flame]
+#### Step 4: undefined (5 mins) [Heat: No heat]
+
+
+#### Step 5: undefined (20 mins dum + 10 mins rest) [Heat: Very low flame]
 
 
 ### Smart Ingredient Substitutions
-Use mixed frozen vegetables if fresh are unavailable. For a richer aroma, add a few drops of kewra water with saffron milk.
+Use mixed frozen vegetables if fresh are not handy. If you skip curd, a spoonful of tomato puree with a bit of lemon gives a light tang, though the gravy feels a little thinner.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Cooled raita, sliced onions with lemon, and a simple salad.
-- **Storage & Reheating**: Refrigerator: 2 days in airtight container. Reheat: covered pan on low heat with a splash of water for 5–7 minutes, or microwave covered in short bursts.
+- **Best Served With**: Plain cucumber raita, sliced onion with lemon, and papad on the side.
+- **Storage & Reheating**: Refrigerator: up to 2 days in a sealed container. Reheat: covered pan on low heat with 1–2 tablespoons water for 5–7 minutes, stirring once gently. Microwave: covered bowl with a splash of water in short bursts, stirring between rounds.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Simple Vegetable Dum Biryani and how do the built-in step timers work?**
-A: Simple Vegetable Dum Biryani requires a total of 75 minutes (30 minutes of active prep and 45 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming, simmering, and fragrant dum layering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Vegetable Biryani (Dum Style, Home Kitchen) and how do the built-in step timers work?**
+A: Vegetable Biryani (Dum Style, Home Kitchen) requires a total of 85 minutes (35 minutes of active prep and 50 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming, simmering, and fragrant dum layering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Simple Vegetable Dum Biryani is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Vegetable Biryani (Dum Style, Home Kitchen) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Simple Vegetable Dum Biryani?**
-A: Core ingredients for 4 servings feature Basmati Rice, Carrot (diced), Beans (chopped), Potato (diced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use mixed frozen vegetables if fresh are unavailable. For a richer aroma, add a few drops of kewra water with saffron milk.
+**Q: What are the key ingredient measurements and recommended substitutions for Vegetable Biryani (Dum Style, Home Kitchen)?**
+A: Core ingredients for 4 servings feature Aged basmati rice, Water for soaking and boiling rice, Carrot, diced (about 120 g), French beans, chopped (about 80 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use mixed frozen vegetables if fresh are not handy. If you skip curd, a spoonful of tomato puree with a bit of lemon gives a light tang, though the gravy feels a little thinner.
 
-**Q: How do I store leftover Simple Vegetable Dum Biryani and what is the best reheating method?**
-A: Refrigerator: 2 days in airtight container. Reheat: covered pan on low heat with a splash of water for 5–7 minutes, or microwave covered in short bursts.
-
----
-
-<a id="recipe-mumbai-vada-pav"></a>
-## 37. Mumbai Vada Pav with Dry Garlic Chutney
-- **Canonical URL**: https://www.zaayka.in/recipe/mumbai-vada-pav
-- **Hindi Title**: मुंबई वडा पाव ड्राई लहसुन चटनी के साथ
-- **Cuisine Region**: Mumbai Street Food
-- **Category**: Snack & Street Food
-- **Dietary Type**: Vegetarian
-- **Difficulty**: Easy
-- **Prep Time**: 20 minutes | **Cook Time**: 25 minutes | **Total Time**: 45 minutes
-- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹237 for 4 servings (~₹59 / serving)
-- **Nutrition Facts (Per Serving)**: 310 kcal, 6g Protein, 42g Carbs, 13g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
-
-### Quick Factual Summary
-Mumbai Vada Pav with Dry Garlic Chutney takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹237 (~₹59 per person). Core ingredients include , , , .
-
-### Overview & Sensory Description
-
-
-### Ingredients List (for 4 Servings)
-- 4 piece undefined [Grains]
-- 3 piece undefined [Vegetables]
-- 2 piece undefined [Spices]
-- 1 tbsp undefined [Spices]
-- 8 cloves undefined [Spices]
-- 1 tsp undefined [Spices]
-- 8 piece undefined [Herbs]
-- 0.5 tsp undefined [Spices]
-- 0.25 tsp undefined [Spices]
-- 1 tbsp undefined [Vegetables]
-- 2 tbsp undefined [Herbs]
-- 1 cup undefined [Grains]
-- 2 tbsp undefined [Grains]
-- 0.5 tsp undefined [Spices]
-- 0.25 tsp undefined [Spices]
-- 1.25 tsp undefined [Spices]
-- 1.5 cups undefined [Fats]
-- 0.25 cup undefined [Pantry]
-
-### Step-by-Step Cooking Instructions
-#### Step 1: undefined (10 mins) [Heat: Medium flame]
-
-
-#### Step 2: undefined (8 mins) [Heat: Low flame]
-
-
-#### Step 3: undefined (15 mins) [Heat: Medium-high flame]
-
-
-#### Step 4: undefined (2 mins) [Heat: Low flame]
-
-
-### Smart Ingredient Substitutions
-Use pav buns or soft dinner rolls if pav is unavailable. For vegan, use oil instead of ghee for toasting and check bun ingredients.
-
-### Serving Suggestions & Leftover Storage
-- **Best Served With**: Green chutney, fried green chilies, and hot chai.
-- **Storage & Reheating**: Batata vada filling: refrigerate up to 1 day. Assemble just before serving. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes to restore crispness.
-
-### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Mumbai Vada Pav with Dry Garlic Chutney and how do the built-in step timers work?**
-A: Mumbai Vada Pav with Dry Garlic Chutney requires a total of 45 minutes (20 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
-
-**Q: What are the key sensory cues and visual signs to know when Mumbai Vada Pav with Dry Garlic Chutney is perfectly cooked?**
-A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
-
-**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Vada Pav with Dry Garlic Chutney?**
-A: Core ingredients for 4 servings feature Pav buns, Potatoes (boiled, mashed), Green chilies (chopped), Ginger (grated). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use pav buns or soft dinner rolls if pav is unavailable. For vegan, use oil instead of ghee for toasting and check bun ingredients.
-
-**Q: How do I store leftover Mumbai Vada Pav with Dry Garlic Chutney and what is the best reheating method?**
-A: Batata vada filling: refrigerate up to 1 day. Assemble just before serving. Reheat vadas in air fryer at 180°C for 4–5 minutes or oven at 180°C for 6–8 minutes to restore crispness.
+**Q: How do I store leftover Vegetable Biryani (Dum Style, Home Kitchen) and what is the best reheating method?**
+A: Refrigerator: up to 2 days in a sealed container. Reheat: covered pan on low heat with 1–2 tablespoons water for 5–7 minutes, stirring once gently. Microwave: covered bowl with a splash of water in short bursts, stirring between rounds.
 
 ---
 
 <a id="recipe-pav-bhaji"></a>
-## 38. Mumbai Street-Style Pav Bhaji
+## 37. Mumbai Street-Style Pav Bhaji
 - **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
 - **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी
 - **Cuisine Region**: Mumbai Street Food
@@ -3944,7 +3874,7 @@ A: Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on taw
 ---
 
 <a id="recipe-veg-fried-rice"></a>
-## 39. Indo-Chinese Veg Fried Rice
+## 38. Indo-Chinese Veg Fried Rice
 - **Canonical URL**: https://www.zaayka.in/recipe/veg-fried-rice
 - **Hindi Title**: इंडो-चाइनीज़ वेज फ्राइड राइस
 - **Cuisine Region**: Indo-Chinese
@@ -4013,7 +3943,7 @@ A: Refrigerator: 2 days in airtight container. Reheat in a hot wok or pan on hig
 ---
 
 <a id="recipe-gulab-jamun"></a>
-## 40. Khoya Gulab Jamun with Sugar Syrup
+## 39. Khoya Gulab Jamun with Sugar Syrup
 - **Canonical URL**: https://www.zaayka.in/recipe/gulab-jamun
 - **Hindi Title**: खोया गुलाब जामुन शुगर सिरप के साथ
 - **Cuisine Region**: Indian Sweets
@@ -4079,82 +4009,85 @@ A: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently hea
 ---
 
 <a id="recipe-chickpea-falafel-balls"></a>
-## 41. Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)
+## 40. Crispy Chickpea Falafel Balls
 - **Canonical URL**: https://www.zaayka.in/recipe/chickpea-falafel-balls
-- **Hindi Title**: क्रिस्पी चना फलाफेल बॉल्स (एयर फ्रायर, ओवन या पैन)
+- **Hindi Title**: क्रिस्पी चना फलाफेल बॉल्स
 - **Cuisine Region**: Middle Eastern
 - **Category**: Snack & Street Food
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
-- **Prep Time**: 30 minutes | **Cook Time**: 20 minutes | **Total Time**: 50 minutes
+- **Prep Time**: 25 minutes | **Cook Time**: 25 minutes | **Total Time**: 50 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹114 for 4 servings (~₹29 / serving)
-- **Nutrition Facts (Per Serving)**: 190 kcal, 9g Protein, 24g Carbs, 7g Fat, 6g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Estimated Grocery Cost (India)**: ₹217 for 4 servings (~₹54 / serving)
+- **Nutrition Facts (Per Serving)**: 195 kcal, 9g Protein, 25g Carbs, 7g Fat, 6g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Crispy Chickpea Falafel Balls takes approximately 50 minutes to prepare (30 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹114 (~₹29 per person). Core ingredients include , , , .
+Crispy Chickpea Falafel Balls takes approximately 50 minutes to prepare (25 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹217 (~₹54 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-
+These falafel balls are built from dried chickpeas you soak at home, then grind coarse with herbs and spices. Soaking dry chickpeas (not using canned chickpeas here) keeps the mixture firm and slightly starchy, so the patties hold together and fry up crisp without turning pasty. It suits a weekend prep or a make-ahead snack. When cooked well, the outside shows a deep golden surface, a light crisp gives a gentle crackle when pressed, and the center stays tender with clear herb and spice notes.
 
 ### Ingredients List (for 4 Servings)
-- 1.5 cup undefined [Legumes]
-- 1 piece undefined [Vegetables]
+- 250 g undefined [Legumes]
+- 120 g undefined [Vegetables]
 - 4 piece undefined [Spices]
-- 0.5 cup undefined [Herbs]
-- 0.25 cup undefined [Herbs]
+- 30 g undefined [Herbs]
+- 15 g undefined [Herbs]
 - 1 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
 - 0.5 tsp undefined [Spices]
 - 0.5 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
-- 1 tbsp undefined [Vegetables]
+- 15 ml undefined [Vegetables]
 - 2 tbsp undefined [Grains]
 - 3 tbsp undefined [Fats]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (Overnight (8–12 hrs, inactive)) [Heat: No heat]
+#### Step 1: undefined (8–12 hours soaking (inactive)) [Heat: No heat]
 
 
-#### Step 2: undefined (10 mins) [Heat: No heat]
+#### Step 2: undefined (About 5 minutes grinding) [Heat: No heat]
 
 
-#### Step 3: undefined (15 mins) [Heat: No heat]
+#### Step 3: undefined (15 minutes resting) [Heat: No heat]
 
 
-#### Step 4: undefined (8–10 mins) [Heat: Medium flame]
+#### Step 4: undefined (10 minutes shaping) [Heat: No heat]
 
 
-#### Step 5: undefined (12–15 mins) [Heat: Air fryer 190°C]
+#### Step 5: undefined (8–10 minutes) [Heat: Medium flame]
 
 
-#### Step 6: undefined (20–25 mins) [Heat: Oven 200°C]
+#### Step 6: undefined (12–15 minutes at 190°C) [Heat: Air fryer 190°C]
+
+
+#### Step 7: undefined (20–25 minutes at 200°C) [Heat: Oven 200°C]
 
 
 ### Smart Ingredient Substitutions
-If mixture feels too wet, add 1 tbsp besan and chill for 15 minutes. Do not use canned chickpeas; dried soaked chickpeas are needed for texture.
+If the mixture feels loose, add 1 tablespoon besan (chickpea flour) and chill for 15 minutes. Keep using soaked dried chickpeas only; canned chickpeas are not used in this recipe.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Tahini sauce, hummus, sliced cucumbers, tomatoes, and warm pita or roti.
-- **Storage & Reheating**: Refrigerator: 3 days in airtight container. Freezer: up to 2 months (freeze uncooked shaped balls on tray then bag). Reheat air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes.
+- **Best Served With**: Tahini sauce, sliced cucumber and tomato, pickled onions, and warm pita or roti.
+- **Storage & Reheating**: Refrigerator: up to 3 days in an airtight container. Uncooked shaped balls can be frozen on a tray, then bagged for up to 2 months; cook from frozen with a few extra minutes. Reheat in an air fryer at 180°C for 5–6 minutes or in an oven at 190°C for 8–10 minutes for better crispness than microwaving.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) and how do the built-in step timers work?**
-A: Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) requires a total of 50 minutes (30 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Crispy Chickpea Falafel Balls and how do the built-in step timers work?**
+A: Crispy Chickpea Falafel Balls requires a total of 50 minutes (25 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Crispy Chickpea Falafel Balls is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan)?**
-A: Core ingredients for 4 servings feature Dried kabuli chana (chickpeas), soaked overnight, Onion (roughly chopped), Garlic cloves, Fresh coriander leaves. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If mixture feels too wet, add 1 tbsp besan and chill for 15 minutes. Do not use canned chickpeas; dried soaked chickpeas are needed for texture.
+**Q: What are the key ingredient measurements and recommended substitutions for Crispy Chickpea Falafel Balls?**
+A: Core ingredients for 4 servings feature Dried chickpeas (kabuli chana), soaked in water, Onion, roughly chopped, Garlic cloves, Fresh coriander leaves. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If the mixture feels loose, add 1 tablespoon besan (chickpea flour) and chill for 15 minutes. Keep using soaked dried chickpeas only; canned chickpeas are not used in this recipe.
 
-**Q: How do I store leftover Crispy Chickpea Falafel Balls (Air Fryer, Oven, or Pan) and what is the best reheating method?**
-A: Refrigerator: 3 days in airtight container. Freezer: up to 2 months (freeze uncooked shaped balls on tray then bag). Reheat air fryer at 180°C for 5–6 minutes or oven at 190°C for 8–10 minutes.
+**Q: How do I store leftover Crispy Chickpea Falafel Balls and what is the best reheating method?**
+A: Refrigerator: up to 3 days in an airtight container. Uncooked shaped balls can be frozen on a tray, then bagged for up to 2 months; cook from frozen with a few extra minutes. Reheat in an air fryer at 180°C for 5–6 minutes or in an oven at 190°C for 8–10 minutes for better crispness than microwaving.
 
 ---
 
 <a id="recipe-edamame"></a>
-## 42. Garlic Chili Edamame (Steamed Snack)
+## 41. Garlic Chili Edamame (Steamed Snack)
 - **Canonical URL**: https://www.zaayka.in/recipe/edamame
 - **Hindi Title**: लहसुन मिर्च एडेमे (स्टीम्ड स्नैक)
 - **Cuisine Region**: East Asian Inspired
@@ -4215,7 +4148,7 @@ A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minu
 ---
 
 <a id="recipe-karela-sabzi"></a>
-## 43. Bharwa-Style Karela Sabzi (Less Bitter)
+## 42. Bharwa-Style Karela Sabzi (Less Bitter)
 - **Canonical URL**: https://www.zaayka.in/recipe/karela-sabzi
 - **Hindi Title**: भरवां स्टाइल करेले की सब्जी (कम कड़वी)
 - **Cuisine Region**: North Indian
@@ -4284,7 +4217,7 @@ A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to 
 ---
 
 <a id="recipe-homestyle-chicken-curry"></a>
-## 44. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
+## 43. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
 - **Canonical URL**: https://www.zaayka.in/recipe/homestyle-chicken-curry
 - **Hindi Title**: घर जैसा चिकन करी (रोज़मर्रा की प्याज-टमाटर ग्रेवी)
 - **Cuisine Region**: North Indian
@@ -4359,7 +4292,7 @@ A: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a
 ---
 
 <a id="recipe-egg-curry"></a>
-## 45. Anda Curry (Homestyle Egg Curry)
+## 44. Anda Curry (Homestyle Egg Curry)
 - **Canonical URL**: https://www.zaayka.in/recipe/egg-curry
 - **Hindi Title**: अंडा करी (घर जैसा)
 - **Cuisine Region**: North Indian
@@ -4428,7 +4361,7 @@ A: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid
 ---
 
 <a id="recipe-mutton-curry"></a>
-## 46. Homestyle Mutton Curry (Slow-Simmered)
+## 45. Homestyle Mutton Curry (Slow-Simmered)
 - **Canonical URL**: https://www.zaayka.in/recipe/mutton-curry
 - **Hindi Title**: घर जैसा मटन करी (धीमी आंच पर पकी)
 - **Cuisine Region**: North Indian
@@ -4506,7 +4439,7 @@ A: Refrigerator: 3 days. Flavor often improves next day. Reheat on low flame wit
 ---
 
 <a id="recipe-fish-curry"></a>
-## 47. Homestyle Fish Curry (Onion-Tomato Gravy)
+## 46. Homestyle Fish Curry (Onion-Tomato Gravy)
 - **Canonical URL**: https://www.zaayka.in/recipe/fish-curry
 - **Hindi Title**: घर जैसा फिश करी (प्याज-टमाटर ग्रेवी)
 - **Cuisine Region**: North Indian

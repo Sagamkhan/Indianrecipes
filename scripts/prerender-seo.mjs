@@ -1237,6 +1237,7 @@ let countEn = 0;
 let countHi = 0;
 
 for (const rawRecipe of INITIAL_RECIPES) {
+  if (!rawRecipe || typeof rawRecipe !== 'object') continue;
   const slug = rawRecipe.slug || rawRecipe.id;
 
   // --- 1. ENGLISH RECIPE PAGE ---

@@ -506,34 +506,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/veg-dum-biryani"/>
   </url>
   <url>
-    <loc>https://www.zaayka.in/recipe/mumbai-vada-pav</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/mumbai-vada-pav"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/hi/recipe/mumbai-vada-pav</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/mumbai-vada-pav"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/recipe/pav-bhaji</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/pav-bhaji"/>
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/pav-bhaji"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/pav-bhaji"/>
-  </url>
-  <url>
-    <loc>https://www.zaayka.in/hi/recipe/pav-bhaji</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/pav-bhaji"/>
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/pav-bhaji"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/pav-bhaji"/>
-  </url>
-  <url>
     <loc>https://www.zaayka.in/recipe/veg-fried-rice</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/veg-fried-rice"/>
@@ -602,6 +574,48 @@
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/karela-sabzi"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/karela-sabzi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/karela-sabzi"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/masala-edamame</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/masala-edamame"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/masala-edamame"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/masala-edamame"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/masala-edamame</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/masala-edamame"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/masala-edamame"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/masala-edamame"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/mumbai-vada-pav</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/mumbai-vada-pav"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/mumbai-vada-pav</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/mumbai-vada-pav"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/mumbai-vada-pav"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/pav-bhaji</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/pav-bhaji"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/pav-bhaji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/pav-bhaji"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/pav-bhaji</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/pav-bhaji"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/pav-bhaji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/pav-bhaji"/>
   </url>
   <url>
     <loc>https://www.zaayka.in/recipe/homestyle-chicken-curry</loc>
