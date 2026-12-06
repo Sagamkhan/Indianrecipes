@@ -56,6 +56,7 @@
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
 49. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 50. [Mysore Pak (Soft Ghee Sweet, Home Method)](#recipe-mysore-pak) — South Indian (Festive Sweets)
+51. [Homemade Garam Masala (Whole Spice Blend)](#recipe-homemade-garam-masala) — Indian (Spices & Masalas)
 
 ---
 
@@ -4804,5 +4805,65 @@ A: Core ingredients for 12 servings feature Besan (gram flour), Sugar, Water (fo
 
 **Q: How do I store leftover Mysore Pak (Soft Ghee Sweet, Home Method) and what is the best reheating method?**
 A: Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.
+
+---
+
+<a id="recipe-homemade-garam-masala"></a>
+## 51. Homemade Garam Masala (Whole Spice Blend)
+- **Canonical URL**: https://www.zaayka.in/recipe/homemade-garam-masala
+- **Hindi Title**: घर का गरम मसाला (साबुत मसाला मिश्रण)
+- **Cuisine Region**: Indian
+- **Category**: Spices & Masalas
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 5 minutes | **Cook Time**: 8 minutes | **Total Time**: 13 minutes
+- **Servings**: 1 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹35 for 1 servings (~₹35 / serving)
+- **Nutrition Facts (Per Serving)**: 25 kcal, 2g Protein, 4g Carbs, 1g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Homemade Garam Masala takes approximately 13 minutes to prepare (5 mins prep, 8 mins cooking) and serves 1 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹35 (~₹35 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+This homemade garam masala is a whole spice blend ground fresh in small batches. The key technique is dry roasting the whole spices over gentle heat so the essential oils come out without burning or turning bitter. The blend is simple, warm and practical, made for curries, dal and rice dishes at home.
+
+### Ingredients List (for 1 Servings)
+- 12 g undefined [Spices]
+- 9 g undefined [Spices]
+- 6 g undefined [Spices]
+- 5 g undefined [Spices]
+- 2 g undefined [Spices]
+- 3 g undefined [Spices]
+- 5 g undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (6 mins) [Heat: Medium heat (dry pan)]
+
+
+#### Step 2: undefined (3 mins) [Heat: No heat]
+
+
+#### Step 3: undefined (1 min) [Heat: No heat]
+
+
+### Smart Ingredient Substitutions
+If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Curries, dal, rice dishes and kebabs.
+- **Storage & Reheating**: Store in an airtight glass jar in a cool dry place; the blend stays good for about 2 months. No reheating needed as it is a dry blend.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Homemade Garam Masala (Whole Spice Blend) and how do the built-in step timers work?**
+A: Homemade Garam Masala (Whole Spice Blend) requires a total of 13 minutes (5 minutes of active prep and 8 minutes of gentle cooking) for 1 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Homemade Garam Masala (Whole Spice Blend) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Homemade Garam Masala (Whole Spice Blend)?**
+A: Core ingredients for 1 servings feature Coriander seeds, Cumin seeds, Black peppercorns, Fennel seeds. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.
+
+**Q: How do I store leftover Homemade Garam Masala (Whole Spice Blend) and what is the best reheating method?**
+A: Store in an airtight glass jar in a cool dry place; the blend stays good for about 2 months. No reheating needed as it is a dry blend.
 
 ---

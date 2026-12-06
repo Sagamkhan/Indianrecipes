@@ -5847,6 +5847,118 @@ const RAW_RECIPES = [
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
+  {
+    id: 'rec-homemade-garam-masala',
+    slug: 'homemade-garam-masala',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Homemade Garam Masala (Whole Spice Blend)',
+    title_hi: 'घर का गरम मसाला (साबुत मसाला मिश्रण)',
+    cuisine_region: 'Indian',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan', 'Gluten-Free', 'Diabetic-Friendly Option'],
+    category_label: 'Spices & Masalas',
+    difficulty: 'Easy',
+    prep_time_mins: 5,
+    cook_time_mins: 8,
+    cook_time_display: '8 min',
+    total_time_mins: 13,
+    servings: 1,
+    calories: 25,
+    protein_g: 2,
+    carbs_g: 4,
+    fat_g: 1,
+    fiber_g: 2,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Diwali', 'Eid Special', 'Celebration'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as homemade-garam-masala-whole-spice-blend-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Whole spices being roasted for homemade garam masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This homemade garam masala is a whole spice blend ground fresh in small batches. The key technique is dry roasting the whole spices over gentle heat so the essential oils come out without burning or turning bitter. The blend is simple, warm and practical, made for curries, dal and rice dishes at home.',
+    description_hi: 'यह घर का गरम मसाला साबुत मसालों से बनी हल्की-फुल्की मिश्रण है, जिसे छोटे-छोटे बैच में ताजा पीसा जाता है। मुख्य तकनीक है साबुत मसालों को धीमी आंच पर सूखा भूनना ताकि ज़रूरी तेल निकले, जले नहीं और न कड़वा न हो।',
+    substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
+    finishing_notes: {
+      best_served_with: 'Curries, dal, rice dishes and kebabs.',
+      storage_and_reheating: 'Store in an airtight glass jar in a cool dry place; the blend stays good for about 2 months. No reheating needed as it is a dry blend.'
+    },
+    ingredients: [
+      { name_en: 'Coriander seeds', name_hi: 'धनिया', quantity: 12, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 9, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Black peppercorns', name_hi: 'काली मिर्च', quantity: 6, unit: 'g', cost_name: 'black pepper', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Fennel seeds', name_hi: 'सौंफ', quantity: 5, unit: 'g', cost_name: 'fennel', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cloves', name_hi: 'लौंग', quantity: 2, unit: 'g', cost_name: 'cloves', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cinnamon', name_hi: 'दालचीन', quantity: 3, unit: 'g', cost_name: 'cinnamon', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cardamom pods', name_hi: 'इलायची', quantity: 5, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for one batch (about 3 tablespoons, roughly 12 grams of blend): about ₹80–₹120 in many Indian cities as of December 2026. This is an estimate only; spice prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: 'एक बैच (लगभग 3 बड़े चम्मच, लगभग 12 ग्राम मिश्रण) के लिए मोटा घरेलू अनुमान: दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹80–₹120। यह सिर्फ अनुमान है; मसाले के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Dry roast the whole spices',
+        title_hi: 'साबुत मसाले सूखा भूनें',
+        time_display: '6 mins',
+        heat_level: 'Medium heat (dry pan)',
+        timer_seconds: 360,
+        instruction_en: 'Put all the whole spices in a dry heavy pan and heat gently over medium heat. Stir constantly so they roast evenly without burning. They should turn fragrant and take on a slightly deeper colour, but must not smoke or turn bitter.',
+        instruction_hi: 'सभी साबुत मसाले एक सख्त सूखे पैन में डालें और मध्यम आंच पर धीमी आंच में भूनें। लगातार चलाते रहें ताकि वे समान रूप से भूर जाएँ, जले नहीं। वे सुगंध आए और थोड़ा गहरा रंग लें, पर धुक होना नहीं चाहिए।',
+        tip_en: 'Roast low and slow; the difference between fragrant and bitter is a few seconds.',
+        tip_hi: 'धीमी आंच पर धीमी तरह भूनें; सुगंध और कड़वाहट के बीच कुछ ही सेकंड का फरक होता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cool completely before grinding',
+        title_hi: 'पीसने से पहले पूरी तरह ठंडा करें',
+        time_display: '3 mins',
+        heat_level: 'No heat',
+        timer_seconds: 180,
+        instruction_en: 'Transfer the roasted spices to a wide plate or bowl and let them cool completely before grinding. Grinding warm spices can make the blend taste hot or lose aroma.',
+        instruction_hi: 'भुने मसालों को एक चौड़े थाली या कटोरे में निकालकर पूरी तरह ठंडा होने दें, फिर पीसें। गर्म मसालों को पीसने से पहले पूरी तरह ठंडा होना जरूरी है।',
+        tip_en: 'Cool completely; grinding warm loses the aroma.',
+        tip_hi: 'पूरी तरह ठंडा होने पर ही पीसें; गर्म मसाला खुशबू खो देता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Pulse and grind in short bursts',
+        title_hi: 'मिनटबाजी से पीसें',
+        time_display: '1 min',
+        heat_level: 'No heat',
+        timer_seconds: 60,
+        instruction_en: 'Grind the cooled spices in short pulses in a dry grinder or mortar. Stop when the blend looks fine and powdery but still textured; do not run it continuously for too long.',
+        instruction_hi: 'ठंडे मसालों को सूखी पिसने की मशीन या मोटे भूनते हुए में मिनटबाजी से पीसें। मिश्रण बारीक और धुलिया होने तक पीसें, बारीक नीचे तक पीसें नहीं।',
+        tip_en: 'Short pulses keep the blend aromatic.',
+        tip_hi: 'मिनटबाजी से पीसने से खुशबू बनी रहती है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Prep', '🍚 Spice Shelf'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Prep'],
+    troubleshooting: [
+      { problem_en: 'Blend tastes bitter', cause_en: 'Spices were roasted too long or at too high heat', fix_en: 'Roast on gentler heat and take the pan off as soon as the spices smell fragrant.' },
+      { problem_en: 'Blend clumps', cause_en: 'Spices were damp or ground without cooling', fix_en: 'Cool spices fully before grinding and store in an airtight jar.' },
+      { problem_en: 'Blend is weak or not fragrant', cause_en: 'Roasting time or heat was too short', fix_en: 'Roast until the spices release aroma and take on a light deeper colour; do not rush.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Coriander seeds', item_hi: 'धनिया', substitute_en: 'Coriander powder (use less)', substitute_hi: 'धनिया पाउडर (कम मात्रा में)', taste_impact_en: 'Different texture and intensity', taste_impact_hi: 'अलग बनावट और तीव्रता' }
+    ],
+    storage_reheating: { fridge_days: 0, freezer_months: 0, reheating_instructions_en: 'Store in an airtight glass or steel jar in a cool dry place. The blend stays good for about 2 months; use clean dry spoon each time.', reheating_instructions_hi: 'एयरटाइट जेयर में एक साथ कूड़ेदान/स्टील जार में ठंडी सूखी जगह पर रखें। मिश्रण लगभग 2 महीनों तक अच्छा रहता है; हमेशा साफ सूखी चम्मच से निकालें।' },
+    serving_suggestions_en: 'Use for curries, dal, rice dishes and kebabs as needed.',
+    serving_suggestions_hi: 'ज़रूरत पर कई बार, दाल, चावल और कबाब के लिए उपयोग करें।',
+    faqs_en: [
+      'How do I know the spices are roasted right? They should smell warm and fragrant and take on a slight darker colour without smoking.',
+      'How much garam masala does this batch make? About 3 tablespoons, roughly 12 grams, enough for several curries and rice dishes.',
+      'How long does homemade garam masala keep? About 2 months in an airtight jar stored in a cool dry place.'
+    ],
+    faqs_hi: [
+      'साबुत मसाले कैसे तैयार करें? वे गर्म और सुगंधित होने चाहिए और धुक नहीं होना चाहिए।',
+      'इस बैच से कितना गरम मसाला बनता है? लगभग 3 बड़े चम्मच, लगभग 12 ग्राम, कई करियर-राइस और चावल डिश के लिए पर्याप्त।',
+      'घर का गरम मसाला कब तक सही रहता है? एयरटाइट जार में ठंडी सूखी जगह पर लगभग 2 महीनों तक अच्छा रहता है।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 25 kcal, 2 g protein, 4 g carbohydrates, 1 g fat, and 2 g fiber per batch serving. These are approximate estimates based on common food composition references and can change with ingredient brands. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति बैच अनुमान: 25 kcal, 2 ग्राम प्रोटीन, 4 ग्राम कार्बोहाइड्रेट, 1 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  }
 
 ];
 
