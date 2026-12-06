@@ -51,7 +51,7 @@
 43. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
 44. [Mumbai Vada Pav (Batata Vada Recipe)](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
 45. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Mumbai Street Food (Snack & Street Food)
-46. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
+46. [Home-Style Chicken Curry (Onion Tomato Base)](#recipe-home-style-chicken-curry) — North Indian (Chicken Curry)
 47. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
 49. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
@@ -4451,78 +4451,70 @@ A: Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat 
 
 ---
 
-<a id="recipe-homestyle-chicken-curry"></a>
-## 46. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
-- **Canonical URL**: https://www.zaayka.in/recipe/homestyle-chicken-curry
-- **Hindi Title**: घर जैसा चिकन करी (रोज़मर्रा की प्याज-टमाटर ग्रेवी)
+<a id="recipe-home-style-chicken-curry"></a>
+## 46. Home-Style Chicken Curry (Onion Tomato Base)
+- **Canonical URL**: https://www.zaayka.in/recipe/home-style-chicken-curry
+- **Hindi Title**: घर जैसा चिकन करी (प्याज-टमाटर बेस)
 - **Cuisine Region**: North Indian
 - **Category**: Chicken Curry
 - **Dietary Type**: Non-Vegetarian
-- **Difficulty**: Easy
-- **Prep Time**: 15 minutes | **Cook Time**: 35 minutes | **Total Time**: 50 minutes
+- **Difficulty**: Medium
+- **Prep Time**: 15 minutes | **Cook Time**: 30 minutes | **Total Time**: 45 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹359 for 4 servings (~₹90 / serving)
+- **Estimated Grocery Cost (India)**: ₹1233 for 4 servings (~₹308 / serving)
 - **Nutrition Facts (Per Serving)**: 320 kcal, 28g Protein, 12g Carbs, 18g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Homestyle Chicken Curry takes approximately 50 minutes to prepare (15 mins prep, 35 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹359 (~₹90 per person). Core ingredients include , , , .
+Home-Style Chicken Curry takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1233 (~₹308 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-
+This home-style chicken curry uses an onion-tomato masala base that is cooked slowly until the oil separates cleanly before the chicken is added and simmered. The key technique is browning the onions and cooking the tomatoes and spices thoroughly before adding the chicken, so the gravy is deep and well blended rather than raw tasting.
 
 ### Ingredients List (for 4 Servings)
-- 750 g undefined [Meat & Poultry]
-- 2 cup undefined [Vegetables]
-- 1.5 cup undefined [Vegetables]
-- 1.5 tbsp undefined [Spices]
-- 2 piece undefined [Spices]
-- 3 tbsp undefined [Dairy]
-- 3 tbsp undefined [Fats]
-- 1 piece undefined [Spices]
+- 700 g undefined [Meat & Poultry]
+- 150 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 20 g undefined [Spices]
+- 30 ml undefined [Fats]
+- 1 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
 - 0.5 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
-- 1.5 tsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 1.25 tsp undefined [Spices]
-- 1.5 cup undefined [Pantry]
-- 2 tbsp undefined [Herbs]
+- 1 tsp undefined [Spices]
+- 150 ml undefined [Pantry]
 
 ### Step-by-Step Cooking Instructions
 #### Step 1: undefined (10 mins) [Heat: No heat]
 
 
-#### Step 2: undefined (8–10 mins) [Heat: Medium flame]
+#### Step 2: undefined (12 mins) [Heat: Medium flame]
 
 
-#### Step 3: undefined (6–8 mins) [Heat: Medium flame]
+#### Step 3: undefined (15 mins) [Heat: Medium-low flame]
 
 
-#### Step 4: undefined (18–22 mins) [Heat: Medium-low flame]
-
-
-#### Step 5: undefined (2 mins) [Heat: Low flame]
+#### Step 4: undefined (3 mins) [Heat: No heat]
 
 
 ### Smart Ingredient Substitutions
-Use bone-in chicken for deeper flavor; if using boneless, reduce simmer time by 5–8 minutes to avoid drying.
+If chicken is unavailable, substitute 400 g paneer cubes or soya chaap for a vegetarian version; add an extra half teaspoon of garam masala since paneer carries less meaty depth than chicken.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Steamed rice, jeera rice, or roti. A side of sliced onion and lemon complements the gravy.
-- **Storage & Reheating**: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a splash of water, stirring occasionally.
+- **Best Served With**: Steamed rice or jeera rice, with a side of onion salad.
+- **Storage & Reheating**: Refrigerate the curry for up to 3 days in an airtight container. Reheat on low heat with a splash of water and simmer gently before serving.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) and how do the built-in step timers work?**
-A: Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) requires a total of 50 minutes (15 minutes of active prep and 35 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Home-Style Chicken Curry (Onion Tomato Base) and how do the built-in step timers work?**
+A: Home-Style Chicken Curry (Onion Tomato Base) requires a total of 45 minutes (15 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Home-Style Chicken Curry (Onion Tomato Base) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)?**
-A: Core ingredients for 4 servings feature Chicken (curry cut, bone-in), Onion (finely chopped), Tomato (finely chopped), Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use bone-in chicken for deeper flavor; if using boneless, reduce simmer time by 5–8 minutes to avoid drying.
+**Q: What are the key ingredient measurements and recommended substitutions for Home-Style Chicken Curry (Onion Tomato Base)?**
+A: Core ingredients for 4 servings feature Chicken, bone-in pieces, Onion, finely chopped, Tomato, chopped, Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If chicken is unavailable, substitute 400 g paneer cubes or soya chaap for a vegetarian version; add an extra half teaspoon of garam masala since paneer carries less meaty depth than chicken.
 
-**Q: How do I store leftover Homestyle Chicken Curry (Everyday Onion-Tomato Gravy) and what is the best reheating method?**
-A: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a splash of water, stirring occasionally.
+**Q: How do I store leftover Home-Style Chicken Curry (Onion Tomato Base) and what is the best reheating method?**
+A: Refrigerate the curry for up to 3 days in an airtight container. Reheat on low heat with a splash of water and simmer gently before serving.
 
 ---
 
