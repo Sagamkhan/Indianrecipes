@@ -785,4 +785,18 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/lucknowi-chicken-biryani"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/lucknowi-chicken-biryani"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/punjabi-kadhi-pakora</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/punjabi-kadhi-pakora"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/punjabi-kadhi-pakora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/punjabi-kadhi-pakora"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/punjabi-kadhi-pakora</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/punjabi-kadhi-pakora"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/punjabi-kadhi-pakora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/punjabi-kadhi-pakora"/>
+  </url>
 </urlset>

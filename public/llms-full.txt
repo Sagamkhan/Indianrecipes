@@ -62,6 +62,7 @@
 54. [Kashmiri Mutton Rogan Josh (Home Method)](#recipe-kashmiri-mutton-rogan-josh) — Kashmiri (Mutton Curry)
 55. [Easy Fish Curry (Coconut or Tomato Base, Home Style)](#recipe-easy-fish-curry) — Coastal Indian (Fish Curry)
 56. [Chicken Biryani (Lucknowi Style, Dum Cooked)](#recipe-lucknowi-chicken-biryani) — Awadhi (Biryani)
+57. [Punjabi Kadhi Pakora (Besan Curry with Fritters)](#recipe-punjabi-kadhi-pakora) — Punjabi (Kadhi)
 
 ---
 
@@ -5240,5 +5241,80 @@ A: Core ingredients for 4 servings feature Basmati rice, Chicken, bone-in pieces
 
 **Q: How do I store leftover Chicken Biryani (Lucknowi Style, Dum Cooked) and what is the best reheating method?**
 A: Refrigerate in an airtight container for up to 2 days. Reheat covered on low heat with a sprinkle of water, or in the microwave with a bowl of water alongside to keep the rice from drying.
+
+---
+
+<a id="recipe-punjabi-kadhi-pakora"></a>
+## 57. Punjabi Kadhi Pakora (Besan Curry with Fritters)
+- **Canonical URL**: https://www.zaayka.in/recipe/punjabi-kadhi-pakora
+- **Hindi Title**: पंजाबी कढ़ी पकौड़े (बेसन करी और पकौड़े)
+- **Cuisine Region**: Punjabi
+- **Category**: Kadhi
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 20 minutes | **Cook Time**: 40 minutes | **Total Time**: 60 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹3616 for 4 servings (~₹904 / serving)
+- **Nutrition Facts (Per Serving)**: 320 kcal, 9g Protein, 28g Carbs, 18g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Punjabi Kadhi Pakora takes approximately 60 minutes to prepare (20 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹3616 (~₹904 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+Kadhi stays smooth when the besan is mixed with curd and water before it ever sees heat. Whisk it until there are no dry pockets, then pour it into simmering water slowly and keep stirring on a low flame. The pakoras are fried separately and added near the end, so they take in some gravy without turning soft and falling apart.
+
+### Ingredients List (for 4 Servings)
+- 2 katori undefined [Dairy]
+- 60 g undefined [Grains]
+- 120 g undefined [Grains]
+- 100 g undefined [Vegetables]
+- 500 ml undefined [Pantry]
+- 150 ml undefined [Fats]
+- 2 tbsp undefined [Fats]
+- 1 tsp undefined [Spices]
+- 1 pinch undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 tbsp undefined [Spices]
+- 1.5 tsp undefined [Spices]
+- 2 tbsp undefined [Herbs]
+- 8 piece undefined [Herbs]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (8 mins) [Heat: No heat]
+
+
+#### Step 2: undefined (15 mins) [Heat: Medium flame]
+
+
+#### Step 3: undefined (15 mins) [Heat: Low flame]
+
+
+#### Step 4: undefined (6 mins) [Heat: Low flame, then medium for tadka]
+
+
+#### Step 5: undefined (4 mins) [Heat: No heat]
+
+
+### Smart Ingredient Substitutions
+If the curd is very sour, mix in a spoon of fresh cream or use less curd and more water. Katori measures here are the small steel bowls used at home; a regular cup holds about twice as much, so adjust if you are using a cup.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Steamed rice or jeera rice. Roti works too, though rice is the usual pairing.
+- **Storage & Reheating**: Refrigerate in an airtight container for up to 2 days. Reheat on low heat with a splash of water; pakoras soften in the fridge, which is normal for kadhi.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Punjabi Kadhi Pakora (Besan Curry with Fritters) and how do the built-in step timers work?**
+A: Punjabi Kadhi Pakora (Besan Curry with Fritters) requires a total of 60 minutes (20 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Punjabi Kadhi Pakora (Besan Curry with Fritters) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Punjabi Kadhi Pakora (Besan Curry with Fritters)?**
+A: Core ingredients for 4 servings feature Curd (dahi), whisked, Besan (gram flour) for kadhi, Besan (gram flour) for pakoras, Onion, thinly sliced. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If the curd is very sour, mix in a spoon of fresh cream or use less curd and more water. Katori measures here are the small steel bowls used at home; a regular cup holds about twice as much, so adjust if you are using a cup.
+
+**Q: How do I store leftover Punjabi Kadhi Pakora (Besan Curry with Fritters) and what is the best reheating method?**
+A: Refrigerate in an airtight container for up to 2 days. Reheat on low heat with a splash of water; pakoras soften in the fridge, which is normal for kadhi.
 
 ---

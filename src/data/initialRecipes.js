@@ -6831,6 +6831,157 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 520 kcal, 32 ग्राम प्रोटीन, 55 ग्राम कार्बोहाइड्रेट, 20 ग्राम वसा, और 3 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और चिकन के कट, चावल की मात्रा तथा घी से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+
+  {
+    id: 'rec-punjabi-kadhi-pakora',
+    slug: 'punjabi-kadhi-pakora',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Punjabi Kadhi Pakora (Besan Curry with Fritters)',
+    title_hi: 'पंजाबी कढ़ी पकौड़े (बेसन करी और पकौड़े)',
+    cuisine_region: 'Punjabi',
+    dietary_type: 'vegetarian',
+    dietary_tags: ['Vegetarian', 'Gluten-Free Option', 'Comfort Food'],
+    category_label: 'Kadhi',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 40,
+    cook_time_display: '40 min',
+    total_time_mins: 60,
+    servings: 4,
+    calories: 320,
+    protein_g: 9,
+    carbs_g: 28,
+    fat_g: 18,
+    fiber_g: 4,
+    rating: 4.6,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Comfort Food', 'Lunch'],
+    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as punjabi-kadhi-pakora-besan-curry-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Kadhi with besan pakoras in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'Kadhi stays smooth when the besan is mixed with curd and water before it ever sees heat. Whisk it until there are no dry pockets, then pour it into simmering water slowly and keep stirring on a low flame. The pakoras are fried separately and added near the end, so they take in some gravy without turning soft and falling apart.',
+    description_hi: 'कढ़ी तब चिकनी रहती है जब बेसन को गरम करने से पहले दही और पानी में अच्छी तरह फेंट लिया जाए। जब तक कोई सूखा गुठली न बचे, तब तक चलाएँ, फिर धीरे-धीरे उबलते पानी में डालकर कम आंच पर लगातार चम्मच चलाते रहें। पकौड़े अलग तलकर आख़िर में डाले जाते हैं, ताकि थोड़ी ग्रेवी पी जाएँ पर नरम होकर टूटें नहीं।',
+    substitution_tip: 'If the curd is very sour, mix in a spoon of fresh cream or use less curd and more water. Katori measures here are the small steel bowls used at home; a regular cup holds about twice as much, so adjust if you are using a cup.',
+    finishing_notes: {
+      best_served_with: 'Steamed rice or jeera rice. Roti works too, though rice is the usual pairing.',
+      storage_and_reheating: 'Refrigerate in an airtight container for up to 2 days. Reheat on low heat with a splash of water; pakoras soften in the fridge, which is normal for kadhi.'
+    },
+    ingredients: [
+      { name_en: 'Curd (dahi), whisked', name_hi: 'दही, फेंटा हुआ', quantity: 2, unit: 'katori', cost_name: 'curd', cost_unit: 'cup', category: 'Dairy' },
+      { name_en: 'Besan (gram flour) for kadhi', name_hi: 'बेसन (कढ़ी के लिए)', quantity: 60, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Besan (gram flour) for pakoras', name_hi: 'बेसन (पकौड़ों के लिए)', quantity: 120, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Onion, thinly sliced', name_hi: 'प्याज, पतला कटा', quantity: 100, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Water (for kadhi)', name_hi: 'पानी (कढ़ी के लिए)', quantity: 500, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Oil (for frying pakoras)', name_hi: 'तेल (पकौड़े तलने के लिए)', quantity: 150, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Oil (for tadka)', name_hi: 'तेल (तड़के के लिए)', quantity: 2, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 1, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Asafoetida (hing)', name_hi: 'हींग', quantity: 1, unit: 'pinch', cost_name: 'masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 1, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 1, unit: 'tbsp', cost_name: 'ginger garlic paste', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 1.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander leaves, chopped', name_hi: 'हरा धनिया, कटा', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' },
+      { name_en: 'Curry leaves', name_hi: 'करी पत्ते', quantity: 8, unit: 'piece', cost_name: 'coriander', cost_unit: 'piece', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (prices vary by city and brand): about ₹120–₹200 in many Indian cities as of December 2026. Curd, besan and frying oil are the main costs; the spices add very little. This is only an estimate, so use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और ब्रांड पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹120–₹200। मुख्य खर्च दही, बेसन और तलने वाला तेल है; मसालों का खर्च बहुत कम है। यह सिर्फ अनुमान है।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Whisk the kadhi batter',
+        title_hi: 'कढ़ी का घोल फेंटें',
+        time_display: '8 mins',
+        heat_level: 'No heat',
+        timer_seconds: 480,
+        instruction_en: 'In a deep bowl, whisk the curd, 60 g besan, turmeric, half the salt and about half the water. Keep whisking until the mixture is smooth and no dry besan sticks to the side. Strain it if you still see small lumps.',
+        instruction_hi: 'एक गहरे कटोरे में दही, 60 ग्राम बेसन, हल्दी, आधा नमक और लगभग आधा पानी फेंटें। तब तक चलाएँ जब तक घोल चिकना हो और किनारे पर सूखा बेसन न चिपके। छोटे दाने दिखें तो छान लें।',
+        tip_en: 'Adding water a little at a time makes a smoother batter than adding it all at once.',
+        tip_hi: 'पानी थोड़ा-थोड़ा डालने से एक बार में डालने से ज़्यादा चिकना घोल बनता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Fry the pakoras',
+        title_hi: 'पकौड़े तलें',
+        time_display: '15 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Mix the 120 g besan with sliced onion, ginger-garlic paste, chilli powder and a pinch of salt. Add just enough water to make a thick batter. Drop small spoonfuls into medium-hot oil and fry for 4 to 5 minutes until deep golden, then drain on a plate.',
+        instruction_hi: '120 ग्राम बेसन में कटा प्याज, अदरक-लहसुन पेस्ट, मिर्च और चुटकी नमक मिलाएँ। इतना पानी डालें कि गाढ़ा घोल बने। मध्यम गरम तेल में छोटे-छोटे चम्मच डालकर 4–5 मिनट गहरा सुनहरा तलें और प्लेट पर निकालें।',
+        tip_en: 'Medium heat cooks the onion inside the fritter; very hot oil browns the outside too fast.',
+        tip_hi: 'मध्यम आंच से पकौड़े के भीतर का प्याज पकता है; बहुत गरम तेल बाहर जल्दी भूरा करता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Simmer the kadhi gently',
+        title_hi: 'कढ़ी धीरे पकाएँ',
+        time_display: '15 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 900,
+        instruction_en: 'Bring the remaining water to a gentle boil in a heavy pan. Lower the heat and pour the batter in slowly, stirring all the time. Add coriander powder and the rest of the salt. Simmer on low for 10 to 12 minutes, stirring every couple of minutes, until the kadhi thickens smoothly.',
+        instruction_hi: 'बचा पानी भारी बर्तन में हल्का उबालें। आंच धीमी करें और घोल धीरे-धीरे डालें, लगातार चम्मच चलाते रहें। धनिया पाउडर और बचा नमक डालें। धीमी आंच पर 10–12 मिनट पकाएँ, बीच-बीच में चलाते रहें, जब तक कढ़ी चिकनी होकर गाढ़ी न हो।',
+        tip_en: 'A slow simmer and steady stirring keep the curd from splitting.',
+        tip_hi: 'धीमा उबाल और लगातार चलाना दही को फटने से बचाता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Add pakoras and tadka',
+        title_hi: 'पकौड़े और तड़का डालें',
+        time_display: '6 mins',
+        heat_level: 'Low flame, then medium for tadka',
+        timer_seconds: 360,
+        instruction_en: 'Slide the fried pakoras into the kadhi and simmer on low for 3 minutes. In a small pan, heat the tadka oil, add cumin, hing and curry leaves, and pour it over the kadhi. Stir once and switch off the heat.',
+        instruction_hi: 'तले पकौड़े कढ़ी में डालकर धीमी आंच पर 3 मिनट पकाएँ। छोटे पैन में तड़का तेल गरम करें, जीरा, हींग और करी पत्ते डालें और कढ़ी पर डालें। एक बार चम्मच चलाकर गैस बंद करें।',
+        tip_en: 'Adding pakoras late lets them take in gravy without dissolving.',
+        tip_hi: 'पकौड़े आख़िर में डालने से ग्रेवी पीते हैं पर घुलते नहीं।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Rest and serve',
+        title_hi: 'रखकर परोसें',
+        time_display: '4 mins',
+        heat_level: 'No heat',
+        timer_seconds: 240,
+        instruction_en: 'Let the kadhi sit for 3 to 4 minutes so the tadka settles into the surface. Garnish with chopped coriander and serve with rice.',
+        instruction_hi: 'कढ़ी को 3–4 मिनट रखें ताकि तड़का ऊपर बैठ जाए। कटा धनिया डालकर चावल के साथ परोसें।',
+        tip_en: 'The kadhi should coat a spoon, and the pakoras should still hold their shape.',
+        tip_hi: 'कढ़ी चम्मच पर परत बनाए और पकौड़े अपना आकार बनाए रखें।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🥣 Comfort Food', '🌱 Vegetarian'],
+    outcome_tags: ['✅ Turned Out Perfect', '🥣 Comfort Food'],
+    troubleshooting: [
+      { problem_en: 'Kadhi has lumps', cause_en: 'Besan went into hot water as a dry sprinkle or the batter was not whisked smooth', fix_en: 'Whisk besan with curd and cool water first, strain the batter, and pour it slowly into water that is simmering rather than boiling hard.' },
+      { problem_en: 'Kadhi has curdled or split', cause_en: 'Heat was too high, stirring stopped, or the curd was very old and sour', fix_en: 'Keep the flame low and stir often. Whisk a spoon of besan with a little water and stir it in to bring the texture back; use fresh curd next time.' },
+      { problem_en: 'Pakoras are soggy and falling apart', cause_en: 'Added too early, batter too thin, or fried in oil that was too cool', fix_en: 'Make a thick batter, fry in medium-hot oil until deep golden, drain well, and add them only in the last 3 minutes of simmering.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Curd', item_hi: 'दही', substitute_en: 'Sour curd mixed with a spoon of fresh cream', substitute_hi: 'खट्टी दही में थोड़ी ताज़ा क्रीम', taste_impact_en: 'Milder sourness and a softer finish', taste_impact_hi: 'कम खट्टापन और हल्का स्वाद' },
+      { item_en: 'Onion in pakoras', item_hi: 'पकौड़ों में प्याज', substitute_en: 'Grated bottle gourd or spinach', substitute_hi: 'कद्दूकस किया लौकी या पालक', taste_impact_en: 'Softer fritters with a different flavour', taste_impact_hi: 'नरम पकौड़े और अलग स्वाद' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Refrigerate in an airtight container for up to 2 days. Reheat on low heat with a splash of water and stir gently; pakoras will be softer after storage.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। थोड़ा पानी डालकर धीमी आंच पर हल्के हाथ से गर्म करें; रखने पर पकौड़े नरम हो जाएँगे।' },
+    serving_suggestions_en: 'Serve with steamed rice or jeera rice. Roti is also fine.',
+    serving_suggestions_hi: 'उबले चावल या जीरा चावल के साथ परोसें। रोटी भी चल सकती है।',
+    faqs_en: [
+      'What is a katori here? The small steel bowl used at home, roughly half a cup. If you use a standard cup, take half a cup of curd for each katori.',
+      'How do I know the kadhi is done? It should be smooth, thick enough to coat a spoon, and smell of cooked besan and cumin rather than raw flour.',
+      'Why did my kadhi split? The heat was likely too high or the curd was old. Keep it on a low flame and stir often.',
+      'Can I make the pakoras ahead? Yes, fry them an hour or two earlier and add them to the kadhi just before serving so they keep some bite.',
+      'Should the pakoras be crisp or soft? They should be crisp-tender: softened by the gravy but still holding their shape.'
+    ],
+    faqs_hi: [
+      'यहाँ कटोरी क्या है? घर की छोटी स्टील कटोरी, लगभग आधा कप। सामान्य कप इस्तेमाल करें तो हर कटोरी के लिए आधा कप दही लें।',
+      'कढ़ी पकी कैसे पहचानें? चिकनी हो, चम्मच पर परत बने और खुशबू पके बेसन-जीरे की आए, कच्चे आटे की नहीं।',
+      'कढ़ी क्यों फट गई? आंच ज़्यादा तेज़ या दही पुरानी होगी। धीमी आंच रखें और बार-बार चलाएँ।',
+      'पकौड़े पहले से बना सकते हैं? हां, एक-दो घंटे पहले तल लें और परोसने से ठीक पहले कढ़ी में डालें।',
+      'पकौड़े कैसे होने चाहिए? कुरकुरे-नरम: ग्रेवी से थोड़े नरम पर अपना आकार बनाए रखें।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 320 kcal, 9 g protein, 28 g carbohydrates, 18 g fat, and 4 g fiber. These are approximate figures from common food tables and change with the curd fat, oil absorbed by the pakoras and serving size. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 320 kcal, 9 ग्राम प्रोटीन, 28 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 4 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और दही की चर्बी, पकौड़ों में सोखा तेल तथा सर्विंग आकार से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
