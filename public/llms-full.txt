@@ -52,7 +52,7 @@
 44. [Mumbai Vada Pav (Batata Vada Recipe)](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
 45. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Mumbai Street Food (Snack & Street Food)
 46. [Home-Style Chicken Curry (Onion Tomato Base)](#recipe-home-style-chicken-curry) — North Indian (Chicken Curry)
-47. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
+47. [Anda Curry (Indian Egg Curry, Home Style)](#recipe-anda-curry) — North Indian (Egg Curry)
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
 49. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 50. [Mysore Pak (Soft Ghee Sweet, Home Method)](#recipe-mysore-pak) — South Indian (Festive Sweets)
@@ -4518,72 +4518,78 @@ A: Refrigerate the curry for up to 3 days in an airtight container. Reheat on lo
 
 ---
 
-<a id="recipe-egg-curry"></a>
-## 47. Anda Curry (Homestyle Egg Curry)
-- **Canonical URL**: https://www.zaayka.in/recipe/egg-curry
-- **Hindi Title**: अंडा करी (घर जैसा)
+<a id="recipe-anda-curry"></a>
+## 47. Anda Curry (Indian Egg Curry, Home Style)
+- **Canonical URL**: https://www.zaayka.in/recipe/anda-curry
+- **Hindi Title**: अंडा करी (भारतीय घर जैसी अंडा करी)
 - **Cuisine Region**: North Indian
 - **Category**: Egg Curry
 - **Dietary Type**: Non-Vegetarian
 - **Difficulty**: Easy
 - **Prep Time**: 10 minutes | **Cook Time**: 25 minutes | **Total Time**: 35 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹137 for 4 servings (~₹34 / serving)
+- **Estimated Grocery Cost (India)**: ₹1108 for 4 servings (~₹277 / serving)
 - **Nutrition Facts (Per Serving)**: 240 kcal, 14g Protein, 10g Carbs, 16g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Anda Curry takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹137 (~₹34 per person). Core ingredients include , , , .
+Anda Curry takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1108 (~₹277 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-
+The trick with anda curry is treating the eggs gently at both ends: boil them just until the yolk is set, cool and peel them carefully, then make a few shallow cuts so the gravy can season the inside. The gravy simmered first on its own, and the eggs go in near the end on a low flame. That keeps the eggs whole and the whites soft instead of rubbery, while the masala has time to cook properly.
 
 ### Ingredients List (for 4 Servings)
 - 6 piece undefined [Meat & Poultry]
-- 1.5 cup undefined [Vegetables]
-- 1 cup undefined [Vegetables]
-- 1 tbsp undefined [Spices]
-- 2 tbsp undefined [Fats]
+- 150 g undefined [Vegetables]
+- 150 g undefined [Vegetables]
+- 15 g undefined [Spices]
+- 30 ml undefined [Fats]
 - 0.5 tsp undefined [Spices]
 - 0.5 tsp undefined [Spices]
 - 0.75 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
 - 0.5 tsp undefined [Spices]
 - 1 tsp undefined [Spices]
-- 1 cup undefined [Pantry]
+- 150 ml undefined [Pantry]
 - 2 tbsp undefined [Herbs]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (10–12 mins (boiling, can be done ahead)) [Heat: High flame then simmer]
+#### Step 1: undefined (10 mins) [Heat: High flame, then low]
 
 
-#### Step 2: undefined (10 mins) [Heat: Medium flame]
+#### Step 2: undefined (2 mins) [Heat: No heat]
 
 
-#### Step 3: undefined (6–8 mins) [Heat: Medium flame]
+#### Step 3: undefined (10 mins) [Heat: Medium flame]
 
 
-#### Step 4: undefined (4–5 mins) [Heat: Low flame]
+#### Step 4: undefined (6 mins) [Heat: Medium-low flame]
+
+
+#### Step 5: undefined (5 mins) [Heat: Low flame]
+
+
+#### Step 6: undefined (2 mins) [Heat: No heat]
 
 
 ### Smart Ingredient Substitutions
-Boil eggs ahead and refrigerate for up to 2 days. For a richer gravy, add 1 tablespoon cream at the end (off heat).
+If you prefer a smoother gravy, blend the cooked onion and tomato before adding water. A little cashew paste can stand in for cream, but it is not needed for an everyday home version.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Steamed rice, jeera rice, roti, or paratha. Sliced onions and lemon work well on the side.
-- **Storage & Reheating**: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid boiling hard after eggs are added to prevent rubbery texture.
+- **Best Served With**: Steamed rice, jeera rice, roti or paratha. Sliced onion and a squeeze of lemon work well on the side.
+- **Storage & Reheating**: Keep in an airtight container in the refrigerator for up to 2 days. Reheat on low heat with a splash of water and avoid a hard boil so the eggs stay tender.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Anda Curry (Homestyle Egg Curry) and how do the built-in step timers work?**
-A: Anda Curry (Homestyle Egg Curry) requires a total of 35 minutes (10 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Anda Curry (Indian Egg Curry, Home Style) and how do the built-in step timers work?**
+A: Anda Curry (Indian Egg Curry, Home Style) requires a total of 35 minutes (10 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Anda Curry (Homestyle Egg Curry) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Anda Curry (Indian Egg Curry, Home Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Anda Curry (Homestyle Egg Curry)?**
-A: Core ingredients for 4 servings feature Eggs (boiled, peeled), Onion (finely chopped), Tomato (finely chopped or puree), Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Boil eggs ahead and refrigerate for up to 2 days. For a richer gravy, add 1 tablespoon cream at the end (off heat).
+**Q: What are the key ingredient measurements and recommended substitutions for Anda Curry (Indian Egg Curry, Home Style)?**
+A: Core ingredients for 4 servings feature Eggs, Onion, finely chopped, Tomato, finely chopped, Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If you prefer a smoother gravy, blend the cooked onion and tomato before adding water. A little cashew paste can stand in for cream, but it is not needed for an everyday home version.
 
-**Q: How do I store leftover Anda Curry (Homestyle Egg Curry) and what is the best reheating method?**
-A: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid boiling hard after eggs are added to prevent rubbery texture.
+**Q: How do I store leftover Anda Curry (Indian Egg Curry, Home Style) and what is the best reheating method?**
+A: Keep in an airtight container in the refrigerator for up to 2 days. Reheat on low heat with a splash of water and avoid a hard boil so the eggs stay tender.
 
 ---
 

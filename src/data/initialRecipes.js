@@ -5477,11 +5477,11 @@ const RAW_RECIPES = [
   },
   {
     id: 'rec-egg-curry',
-    slug: 'egg-curry',
+    slug: 'anda-curry',
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
-    title: 'Anda Curry (Homestyle Egg Curry)',
-    title_hi: 'अंडा करी (घर जैसा)',
+    title: 'Anda Curry (Indian Egg Curry, Home Style)',
+    title_hi: 'अंडा करी (भारतीय घर जैसी अंडा करी)',
     cuisine_region: 'North Indian',
     dietary_type: 'non_veg',
     dietary_tags: ['Non-Veg', 'High Protein', 'Gluten-Free Option'],
@@ -5500,70 +5500,141 @@ const RAW_RECIPES = [
     rating: 4.4,
     reviews_count: 0,
     featured_today: false,
-    festival_tags: ['Quick Dinner'],
+    festival_tags: ['Quick Dinner', 'Budget Friendly'],
     image_url: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=1200&q=85',
-    substitution_tip: 'Boil eggs ahead and refrigerate for up to 2 days. For a richer gravy, add 1 tablespoon cream at the end (off heat).',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as anda-curry-home-style-egg-gravy-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Halved boiled eggs in onion tomato gravy in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'The trick with anda curry is treating the eggs gently at both ends: boil them just until the yolk is set, cool and peel them carefully, then make a few shallow cuts so the gravy can season the inside. The gravy simmered first on its own, and the eggs go in near the end on a low flame. That keeps the eggs whole and the whites soft instead of rubbery, while the masala has time to cook properly.',
+    description_hi: 'अंडा करी की मुख्य बात है अंडों को दोनों ओर नरमी से संभालना: उबालें केवल इतना कि जर्दी जम जाए, ठंडा कर छीलें, और ग्रेवी को अंदर तक पहुँचाने के लिए हल्के कट लगाएँ। ग्रेवी पहले अकेली पकाई जाती है और अंडे आख़िर में धीमी आंच पर डाले जाते हैं। इससे अंडे साबुत रहते हैं, सफ़ेदी रबड़ी नहीं होती, और मसाला अच्छी तरह पकता है।',
+    substitution_tip: 'If you prefer a smoother gravy, blend the cooked onion and tomato before adding water. A little cashew paste can stand in for cream, but it is not needed for an everyday home version.',
     finishing_notes: {
-      best_served_with: 'Steamed rice, jeera rice, roti, or paratha. Sliced onions and lemon work well on the side.',
-      storage_and_reheating: 'Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid boiling hard after eggs are added to prevent rubbery texture.'
+      best_served_with: 'Steamed rice, jeera rice, roti or paratha. Sliced onion and a squeeze of lemon work well on the side.',
+      storage_and_reheating: 'Keep in an airtight container in the refrigerator for up to 2 days. Reheat on low heat with a splash of water and avoid a hard boil so the eggs stay tender.'
     },
     ingredients: [
-      { name_en: 'Eggs (boiled, peeled)', name_hi: 'अंडे (उबले, छीले)', quantity: 6, unit: 'piece', cost_name: 'egg', cost_unit: 'piece', category: 'Meat & Poultry' },
-      { name_en: 'Onion (finely chopped)', name_hi: 'प्याज (बारीक कटा)', quantity: 1.5, unit: 'cup', cost_name: 'onion', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Tomato (finely chopped or puree)', name_hi: 'टमाटर (बारीक कटा या प्यूरी)', quantity: 1, unit: 'cup', cost_name: 'tomato', cost_unit: 'cup', category: 'Vegetables' },
-      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 1, unit: 'tbsp', cost_name: 'ginger garlic paste', cost_unit: 'tbsp', category: 'Spices' },
-      { name_en: 'Oil', name_hi: 'तेल', quantity: 2, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Eggs', name_hi: 'अंडे', quantity: 6, unit: 'piece', cost_name: 'egg', cost_unit: 'piece', category: 'Meat & Poultry' },
+      { name_en: 'Onion, finely chopped', name_hi: 'प्याज, बारीक कटा', quantity: 150, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, finely chopped', name_hi: 'टमाटर, बारीक कटा', quantity: 150, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 15, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 30, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
       { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 0.5, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Red chili powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.75, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.75, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Garam masala', name_hi: 'गरम मसाला', quantity: 0.5, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Salt', name_hi: 'नमक', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
-      { name_en: 'Water', name_hi: 'पानी', quantity: 1, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
-      { name_en: 'Coriander leaves (chopped)', name_hi: 'हरा धनिया (कटा)', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
+      { name_en: 'Water (for gravy)', name_hi: 'पानी (ग्रेवी के लिए)', quantity: 150, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Coriander leaves, chopped', name_hi: 'हरा धनिया, कटा', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
     ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (prices differ by city and season): about ₹120–₹180 in many Indian cities as of December 2026. Eggs are the biggest cost; onion, tomato, oil and spices add the rest. This is an estimate only, so use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹120–₹180। सबसे बड़ा खर्च अंडों का है, बाकी प्याज, टमाटर, तेल और मसालों का। यह सिर्फ अनुमान है; अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
     steps: [
-      { step_number: 1, title_en: 'Boil and prepare eggs', title_hi: 'अंडे उबालें और तैयार करें', time_display: '10–12 mins (boiling, can be done ahead)', heat_level: 'High flame then simmer', timer_seconds: 660, instruction_en: 'Boil eggs for 10–12 minutes until hard-boiled. Cool in cold water, peel, and make 2–3 shallow slits on each egg to help gravy absorb. Lightly sprinkle with a pinch of salt and turmeric if desired.', instruction_hi: 'अंडे 10–12 मिनट उबालें। ठंडे पानी में रखें, छीलें और हर अंडे पर 2–3 हल्के कट लगाएं ताकि ग्रेवी अंदर जाए। चाहें तो थोड़ा नमक-हल्दी लगाएं।', tip_en: 'Pricking eggs prevents bursting when simmered in gravy.', tip_hi: 'कट लगाने से ग्रेवी में उबालते समय फटने से बचते हैं।' },
-      { step_number: 2, title_en: 'Cook onion-tomato masala', title_hi: 'प्याज-टमाटर मसाला बनाएं', time_display: '10 mins', heat_level: 'Medium flame', timer_seconds: 600, instruction_en: 'Heat oil in a pan. Add cumin seeds; when they crackle add onions and sauté until golden. Add ginger-garlic paste and cook 1 minute. Add tomatoes, turmeric, chili powder, coriander powder, and salt; cook until tomatoes soften and oil separates, about 6–8 minutes.', instruction_hi: 'पैन में तेल गर्म करें। जीरा डालें, चटकने पर प्याज भूनें सुनहरा होने तक। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएं। टमाटर, हल्दी, मिर्च, धनिया पाउडर, नमक डालें; टमाटर नरम और तेल अलग होने तक 6–8 मिनट पकाएं।', tip_en: 'Good bhunao of masala gives a richer egg curry.', tip_hi: 'मसाले का अच्छा भूनना अंडा करी को स्वादिष्ट बनाता है।' },
-      { step_number: 3, title_en: 'Add water and simmer gravy', title_hi: 'पानी डालें और ग्रेवी पकाएं', time_display: '6–8 mins', heat_level: 'Medium flame', timer_seconds: 420, instruction_en: 'Add 1 cup water and bring to a gentle boil. Simmer for 5–6 minutes to blend flavors. Adjust salt and consistency (add a little more water if too thick).', instruction_hi: '1 कप पानी डालकर उबालें। 5–6 मिनट धीमी आंच पर पकाएं। नमक और गाढ़ापन देखें (जरूरत हो तो थोड़ा पानी मिलाएं)।', tip_en: 'Simmer uncovered to reach your preferred thickness.', tip_hi: 'अपनी पसंद की गाढ़ापन के लिए ढक्कन हटाकर पकाएं।' },
-      { step_number: 4, title_en: 'Add eggs and finish', title_hi: 'अंडे डालें और तैयार करें', time_display: '4–5 mins', heat_level: 'Low flame', timer_seconds: 270, instruction_en: 'Gently place boiled eggs into the gravy. Spoon gravy over eggs and simmer on low heat for 3–4 minutes. Sprinkle garam masala and coriander leaves. Turn off heat.', instruction_hi: 'उबले अंडे ग्रेवी में धीरे रखें। ऊपर से ग्रेवी डालें और धीमी आंच पर 3–4 मिनट पकाएं। गरम मसाला और हरा धनिया डालें। गैस बंद करें।', tip_en: 'Avoid vigorous stirring to keep eggs whole.', tip_hi: 'अंडे साबुत रखने के लिए तेज न हिलाएं।' }
+      {
+        step_number: 1,
+        title_en: 'Boil the eggs',
+        title_hi: 'अंडे उबालें',
+        time_display: '10 mins',
+        heat_level: 'High flame, then low',
+        timer_seconds: 600,
+        instruction_en: 'Put the eggs in a pan, cover with water and bring to a boil. Lower the heat and simmer for 9 to 10 minutes. Move them straight into cold water, leave for 2 minutes, then peel under running water.',
+        instruction_hi: 'अंडों को बर्तन में रखें, पानी डालकर उबालें। आंच धीमी कर 9–10 मिनट पकाएँ। फिर तुरंत ठंडे पानी में डालें, 2 मिनट रखें और बहते पानी के नीचे छीलें।',
+        tip_en: 'A cold-water bath stops the cooking and keeps a grey ring from forming around the yolk.',
+        tip_hi: 'ठंडे पानी से पकना रुकता है और जर्दी के आसपास भूरी परत नहीं बनती।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Peel and score the eggs',
+        title_hi: 'अंडे छीलें और कट लगाएँ',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Pat the peeled eggs dry. Make 2 or 3 shallow cuts along each egg with a knife, or halve them lengthwise if you prefer. Sprinkle a pinch of salt and turmeric over the cuts and keep them ready.',
+        instruction_hi: 'छीले अंडों को थोड़ा पोंछें। चाकू से हर अंडे पर 2–3 हल्के कट लगाएँ, या चाहें तो लंबाई में आधे करें। कटों पर थोड़ा नमक-हल्दी छिड़ककर रख दें।',
+        tip_en: 'Shallow cuts let the gravy reach the egg without making it fragile.',
+        tip_hi: 'हल्के कटों से ग्रेवी अंदर जाती है और अंडा टूटता नहीं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Build the gravy base',
+        title_hi: 'ग्रेवी का बेस बनाएँ',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Heat the oil in a wide pan. Add cumin seeds and let them crackle, then add the onion and cook until soft and golden at the edges. Add ginger-garlic paste and cook for 1 minute. Add tomato, turmeric, chilli powder, coriander powder and salt, and cook until the tomato breaks down and a little oil shows at the sides.',
+        instruction_hi: 'चौड़े पैन में तेल गरम करें। जीरा चटकाएँ, फिर प्याज डालकर नरम और किनारों से सुनहरा होने तक पकाएँ। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएँ। टमाटर, हल्दी, मिर्च, धनिया पाउडर और नमक डालें; टमाटर गलकर किनारों पर तेल दिखने तक पकाएँ।',
+        tip_en: 'Cooking the base until the oil shows removes the raw taste of onion and spices.',
+        tip_hi: 'तेल दिखने तक बेस पकाने से प्याज और मसालों का कच्चापन चला जाता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Simmer the gravy',
+        title_hi: 'ग्रेवी धीमी आंच पर पकाएँ',
+        time_display: '6 mins',
+        heat_level: 'Medium-low flame',
+        timer_seconds: 360,
+        instruction_en: 'Pour in the water and stir once. Let it simmer uncovered for about 5 minutes, until the gravy is thick enough to coat the back of a spoon. Add a splash more water only if it looks too thick.',
+        instruction_hi: 'पानी डालकर एक बार चम्मच चलाएँ। ढक्कन हटाकर लगभग 5 मिनट उबालें, जब तक ग्रेवी चम्मच के पीछे परत बनाए। बहुत गाढ़ी लगे तो थोड़ा और पानी डालें।',
+        tip_en: 'The gravy should coat a spoon but still flow when you tilt it.',
+        tip_hi: 'ग्रेवी चम्मच पर परत बनाए, पर झुकाने पर बहे भी।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Add the eggs and finish',
+        title_hi: 'अंडे डालकर तैयार करें',
+        time_display: '5 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 300,
+        instruction_en: 'Slide the eggs into the gravy one by one. Spoon gravy over them and simmer on low heat for 3 to 4 minutes without stirring hard. Add garam masala and chopped coriander, then switch off the heat.',
+        instruction_hi: 'अंडे एक-एक करके ग्रेवी में रखें। ऊपर से ग्रेवी डालें और धीमी आंच पर 3–4 मिनट पकाएँ, तेज़ हिलाना नहीं। गरम मसाला और कटा धनिया डालकर गैस बंद करें।',
+        tip_en: 'Low heat and gentle spooning keep the eggs whole; the yolk is already set from boiling.',
+        tip_hi: 'धीमी आंच और हल्का चम्मच चलाने से अंडे साबुत रहते हैं; जर्दी उबालने से ही जम चुकी होती है।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Rest and serve',
+        title_hi: 'थोड़ा रखकर परोसें',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Let the curry sit for 2 minutes off the heat so the spice aroma settles, then serve warm with rice or roti.',
+        instruction_hi: 'गैस बंद कर 2 मिनट रखें ताकि मसालों की खुशबू स्थिर हो, फिर चावल या रोटी के साथ गरम परोसें।',
+        tip_en: 'A short rest lets the gravy even out and the eggs take up more flavour.',
+        tip_hi: 'थोड़े विश्राम से ग्रेवी समान होती है और अंडों में स्वाद बैठता है।'
+      }
     ],
     helpful_tags: ['✅ Turned Out Perfect', '🥚 Egg', '⏱️ Quick Dinner', '🍛 Budget Friendly'],
     outcome_tags: ['✅ Turned Out Perfect', '🥚 Egg', '⏱️ Quick Dinner'],
     troubleshooting: [
-      { problem_en: 'Gravy is too thin', cause_en: 'Added too much water or not simmered enough', fix_en: 'Simmer uncovered for a few minutes to reduce, or mash a bit of cooked onion into the gravy.' },
-      { problem_en: 'Eggs taste bland', cause_en: 'No slits or under-seasoned gravy', fix_en: 'Make shallow slits in eggs and ensure gravy is well salted before adding eggs.' },
-      { problem_en: 'Masala tastes raw', cause_en: 'Tomatoes/onions not cooked fully', fix_en: 'Cook until oil separates from the masala before adding water.' },
-      { problem_en: 'Eggs rubbery', cause_en: 'Boiled too long initially or reheated aggressively', fix_en: 'Boil eggs just until set (10–12 min) and reheat gently.' }
+      { problem_en: 'Egg whites are rubbery', cause_en: 'Eggs boiled too long or left on high heat after going into the gravy', fix_en: 'Simmer eggs for 9 to 10 minutes only, cool them in cold water at once, and add them to the gravy at the end on a low flame.' },
+      { problem_en: 'Gravy is thin and watery', cause_en: 'Too much water added or the pan simmered with a lid on', fix_en: 'Simmer uncovered for 3 to 4 minutes to reduce, or mash a spoonful of the cooked onion into the gravy. Add water later only if it gets too thick.' },
+      { problem_en: 'Halved eggs break apart in the pan', cause_en: 'Stirring too hard or lifting eggs with a spatula', fix_en: 'Slide eggs in flat, spoon gravy over them instead of stirring, and shake the pan gently by the handle. Use shallow cuts on whole eggs if they are fragile.' }
     ],
     ingredient_substitutions: [
-      { item_en: 'Fresh tomato', name_hi: 'ताजा टमाटर', substitute_en: 'Tomato puree (3/4 cup)', substitute_hi: 'टमाटर प्यूरी (3/4 कप)', taste_impact_en: 'Smoother gravy, slightly less fresh tang', taste_impact_hi: 'चिकनी ग्रेवी, थोड़ा कम ताजा खट्टापन' },
-      { item_en: 'Garam masala', name_hi: 'गरम मसाला', substitute_en: 'Skip and add extra coriander powder', substitute_hi: 'छोड़ें और थोड़ा और धनिया पाउडर', taste_impact_en: 'Less warm spice aroma', taste_impact_hi: 'कम गर्म मसाले की खुशबू' }
+      { item_en: 'Fresh tomato', item_hi: 'ताज़ा टमाटर', substitute_en: 'Tomato puree (about 100 g)', substitute_hi: 'टमाटर प्यूरी (लगभग 100 ग्राम)', taste_impact_en: 'Smoother gravy with less fresh tang', taste_impact_hi: 'चिकनी ग्रेवी, थोड़ा कम ताज़ा खट्टापन' },
+      { item_en: 'Coriander powder', item_hi: 'धनिया पाउडर', substitute_en: 'Extra cumin powder', substitute_hi: 'थोड़ा और जीरा पाउडर', taste_impact_en: 'A more earthy, less citrusy flavour', taste_impact_hi: 'अधिक मिट्टी जैसा, कम खट्टा स्वाद' }
     ],
-    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Reheat on low flame with a splash of water. Avoid boiling hard. Microwave in short intervals covered.', reheating_instructions_hi: 'धीमी आंच पर थोड़ा पानी डालकर गर्म करें, तेज उबाल न दें। ढककर माइक्रोवेव में गर्म करें।' },
-    serving_suggestions_en: 'Serve with rice or roti. Garnish with extra coriander and a squeeze of lemon if desired.',
-    serving_suggestions_hi: 'चावल या रोटी के साथ परोसें। ऊपर से धनिया और नींबू डाल सकते हैं।',
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Refrigerate in an airtight container for up to 2 days. Reheat on low heat with a splash of water; do not boil hard, as that makes the eggs rubbery.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। थोड़ा पानी डालकर धीमी आंच पर गर्म करें; तेज़ उबाल अंडों को रबड़ी बनाता है।' },
+    serving_suggestions_en: 'Serve with steamed rice, jeera rice, roti or paratha. A little lemon juice and sliced onion on the side are optional.',
+    serving_suggestions_hi: 'उबले चावल, जीरा चावल, रोटी या पराठे के साथ परोसें। साथ में थोड़ा नींबू और कटा प्याज चाहें तो रखें।',
     faqs_en: [
-      'How long to boil eggs for this curry? Boil for 10–12 minutes for hard-boiled eggs, then cool and peel before adding to gravy.',
-      'Can I fry the eggs before adding? Yes, lightly shallow-fry peeled boiled eggs until golden for a different texture and appearance.',
-      'Why add slits to eggs? Slits let the gravy enter slightly and help eggs absorb flavor without breaking apart easily.',
-      'Can I make it spicier? Add more red chili powder or an extra green chili while cooking the masala.',
-      'Can I freeze egg curry? Freezing can change egg texture; refrigeration for up to 2 days is recommended.'
+      'How do I know the eggs are cooked right? The yolk should be set all the way through with no grey ring and no chalky centre. Overboiling is what makes the white rubbery.',
+      'How thick should the gravy be? It should coat the back of a spoon and still flow when you tilt it. Thin gravy needs a few minutes uncovered; thick gravy needs a splash of water.',
+      'Can I halve the eggs instead of scoring them? Yes. Halve them lengthwise after peeling and slide them in carefully, spooning gravy over them instead of stirring.',
+      'What tells me the masala is ready? The onion is golden at the edges, the tomato has broken down, and a little oil shows at the sides of the pan with a warm spice smell.',
+      'Can I boil the eggs ahead? Yes. Boil, cool and peel them up to a day in advance and keep them covered in the refrigerator before adding to the gravy.'
     ],
     faqs_hi: [
-      'अंडे कितनी देर उबालें? हार्ड-बॉइल के लिए 10–12 मिनट उबालें, ठंडा कर छीलें।',
-      'क्या अंडे तलकर डाल सकते हैं? हां, उबले अंडे हल्का तलकर डालने से बनावट अलग होती है।',
-      'अंडों पर कट क्यों लगाते हैं? कट से ग्रेवी अंदर जाती है और स्वाद बढ़ता है।',
-      'तीखा कैसे बढ़ाएं? मसाला पकाते समय और लाल मिर्च या हरी मिर्च डालें।',
-      'क्या फ्रीज कर सकते हैं? अंडों की बनावट बदल सकती है; 2 दिन फ्रिज में रखना बेहतर है।'
+      'अंडे सही पके कैसे पहचानें? जर्दी पूरी जमी हो, उसके आसपास भूरी परत न हो और बीच में चाक जैसा न लगे। ज़्यादा उबालने से सफ़ेदी रबड़ी होती है।',
+      'ग्रेवी कितनी गाढ़ी हो? चम्मच के पीछे परत बने और झुकाने पर बहे। पतली ग्रेवी को ढक्कन हटाकर पकाएँ; गाढ़ी में थोड़ा पानी डालें।',
+      'कट लगाने के बजाय अंडे आधे कर सकते हैं? हां। छीलने के बाद लंबाई में आधे करें और धीरे रखें, चम्मच चलाने के बजाय ऊपर से ग्रेवी डालें।',
+      'मसाला तैयार कैसे पता चले? प्याज किनारों से सुनहरा, टमाटर गल जाए और पैन के किनारों पर तेल दिखे और गर्म मसालों की खुशबू आए।',
+      'अंडे पहले से उबाल सकते हैं? हां। एक दिन पहले उबालकर ठंडा कर छीलें और ढककर फ्रिज में रखें, फिर ग्रेवी में डालें।'
     ],
-    nutrition_note_en: 'Per-serving estimates: 240 kcal, 14 g protein, 10 g carbohydrates, 16 g fat, 2 g fiber. Values are approximate from standard food tables. Not verified lab-tested outcomes.',
-    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 240 kcal, 14 g प्रोटीन, 10 g कार्बोहाइड्रेट, 16 g वसा, 2 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
+    nutrition_note_en: 'Per-serving estimates: 240 kcal, 14 g protein, 10 g carbohydrates, 16 g fat, and 2 g fiber. These are approximate values from common food tables and change with egg size, oil used and how much gravy you take. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 240 kcal, 14 ग्राम प्रोटीन, 10 ग्राम कार्बोहाइड्रेट, 16 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और अंडे के आकार, तेल और ग्रेवी की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  }
+  },
 
-,
   {
     id: 'rec-mutton-curry',
     slug: 'mutton-curry',
