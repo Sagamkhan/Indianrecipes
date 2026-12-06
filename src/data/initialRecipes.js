@@ -6655,6 +6655,182 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 290 kcal, 24 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मछली की जाति, कट तथा नारियल या तेल की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+
+  {
+    id: 'rec-lucknowi-chicken-biryani',
+    slug: 'lucknowi-chicken-biryani',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Chicken Biryani (Lucknowi Style, Dum Cooked)',
+    title_hi: 'चिकन बिरयानी (लखनऊई शैली, दम से पकी)',
+    cuisine_region: 'Awadhi',
+    dietary_type: 'non_veg',
+    dietary_tags: ['Non-Veg', 'High Protein', 'Gluten-Free Option'],
+    category_label: 'Biryani',
+    difficulty: 'Medium',
+    prep_time_mins: 30,
+    cook_time_mins: 50,
+    cook_time_display: '50 min',
+    total_time_mins: 80,
+    servings: 4,
+    calories: 520,
+    protein_g: 32,
+    carbs_g: 55,
+    fat_g: 20,
+    fiber_g: 3,
+    rating: 4.7,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Weekend Cook', 'Family Meal'],
+    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as lucknowi-chicken-biryani-dum-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Layered chicken biryani with saffron rice in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'Lucknowi biryani is put together in layers rather than stirred. The chicken is marinated and partly cooked first, the rice is boiled only until it is still a little firm, and the two are stacked with fried onion, saffron milk and whole spices. The pot is then sealed and left on a very low dum so the steam and aroma move through the layers gently. Opening it after a rest gives you long separate grains and chicken that is cooked all the way through.',
+    description_hi: 'लखनऊई बिरयानी को चम्मच चलाकर नहीं, परतों में जोड़कर बनाया जाता है। चिकन को मैरीनेट करके आधा पकाया जाता है, चावल इतना उबाला जाता है कि थोड़ा कड़ा रहे, फिर दोनों को तला प्याज, केसर वाला दूध और खड़े मसालों के साथ परतों में रखा जाता है। बर्तन बंद करके बहुत धीमी दम पर रखा जाता है ताकि भाप और खुशबू धीरे-धीरे हर परत तक पहुँचे। आराम के बाद ढक्कन खोलने पर लंबे अलग दाने और अच्छी तरह पका चिकन मिलता है।',
+    substitution_tip: 'If saffron is not available, skip it; the biryani will still taste good, just less fragrant and pale in colour. Kewra water is optional too. Boneless chicken can be used, but reduce the dum time slightly and expect a milder gravy.',
+    finishing_notes: {
+      best_served_with: 'Serve with raita, sliced onion and a simple dal or curry. A spoon of ghee on top is optional.',
+      storage_and_reheating: 'Refrigerate in an airtight container for up to 2 days. Reheat covered on low heat with a sprinkle of water, or in the microwave with a bowl of water alongside to keep the rice from drying.'
+    },
+    ingredients: [
+      { name_en: 'Basmati rice', name_hi: 'बासमती चावल', quantity: 400, unit: 'g', cost_name: 'basmati rice', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Chicken, bone-in pieces', name_hi: 'चिकन, हड्डी वाले टुकड़े', quantity: 700, unit: 'g', cost_name: 'chicken', cost_unit: 'g', category: 'Meat & Poultry' },
+      { name_en: 'Yogurt (curd), whisked', name_hi: 'दही, फेंटा हुआ', quantity: 150, unit: 'g', cost_name: 'curd', cost_unit: 'g', category: 'Dairy' },
+      { name_en: 'Onion, thinly sliced', name_hi: 'प्याज, पतला कटा', quantity: 200, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ghee', name_hi: 'घी', quantity: 30, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 20, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 20, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Saffron strands', name_hi: 'केसर के धागे', quantity: 1, unit: 'pinch', cost_name: 'saffron', cost_unit: 'pinch', category: 'Spices' },
+      { name_en: 'Warm milk (for saffron)', name_hi: 'गरम दूध (केसर के लिए)', quantity: 2, unit: 'tbsp', cost_name: 'milk', cost_unit: 'tbsp', category: 'Dairy' },
+      { name_en: 'Whole spices (cardamom, clove, cinnamon, bay leaf)', name_hi: 'खड़े मसाले (इलायची, लौंग, दालचीनी, तेज पत्ता)', quantity: 1, unit: 'tbsp', cost_name: 'garam masala', cost_unit: 'tbsp', category: 'Spices' },
+      { name_en: 'Garam masala', name_hi: 'गरम मसाला', quantity: 1, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.75, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 2, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Water (for par-boiling rice)', name_hi: 'पानी (चावल आधा उबालने के लिए)', quantity: 1200, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Mint and coriander leaves, chopped', name_hi: 'पुदीना और धनिया, कटा', quantity: 3, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (rates vary by city and brand): about ₹500–₹750 in many Indian cities as of December 2026. Chicken and basmati rice are the biggest costs, with ghee, curd, onion and saffron making up the rest. Saffron is optional and can be left out to lower the cost. This is only an estimate, so use the cost calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और ब्रांड पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹500–₹750। सबसे बड़ा खर्च चिकन और बासमती चावल का है, बाकी घी, दही, प्याज और केसर का। केसर वैकल्पिक है, छोड़ने पर खर्च घटता है। यह सिर्फ अनुमान है।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Marinate the chicken',
+        title_hi: 'चिकन मैरीनेट करें',
+        time_display: '20 mins',
+        heat_level: 'No heat',
+        timer_seconds: 1200,
+        instruction_en: 'Mix the yogurt, ginger-garlic paste, coriander powder, chilli powder, turmeric, garam masala and half the salt in a bowl. Add the chicken pieces and coat them well. Leave for 20 minutes while you get the rest ready.',
+        instruction_hi: 'कटोरे में दही, अदरक-लहसुन पेस्ट, धनिया, मिर्च, हल्दी, गरम मसाला और आधा नमक मिलाएँ। चिकन डालकर अच्छी तरह लपेटें और 20 मिनट रख दें, इसी बीच बाकी सामान तैयार करें।',
+        tip_en: 'Twenty minutes is enough for the yogurt to coat the meat without making it sour.',
+        tip_hi: '20 मिनट में दही मांस पर चिपक जाती है और खट्टी नहीं होती।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Fry the onion and soak the saffron',
+        title_hi: 'प्याज तलें और केसर भिगोएँ',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Heat the oil and ghee in a heavy pot. Fry the sliced onion until it turns a deep golden brown, then lift it out and spread it on a plate. Crush the saffron between your fingers into the warm milk and set it aside.',
+        instruction_hi: 'भारी बर्तन में तेल और घी गरम करें। कटा प्याज गहरा सुनहरा होने तक तलें, फिर निकालकर प्लेट पर फैलाएँ। केसर को उंगलियों से चूरकर गरम दूध में डालकर रख दें।',
+        tip_en: 'Fry the onion slowly; dark brown is fine, black is not.',
+        tip_hi: 'प्याज धीरे तलें; गहरा भूरा ठीक है, काला नहीं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Part-cook the chicken',
+        title_hi: 'चिकन आधा पकाएँ',
+        time_display: '15 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'In the same pot, add the whole spices and let them warm for a few seconds. Add the marinated chicken and cook on medium heat for 12 to 15 minutes, until the gravy has thickened and the pieces are partly cooked. Do not cook them all the way; they finish on dum.',
+        instruction_hi: 'उसी बर्तन में खड़े मसाले डालकर कुछ सेकंद गरम करें। मैरीनेटेड चिकन डालकर मध्यम आंच पर 12–15 मिनट पकाएँ, जब तक ग्रेवी गाढ़ी हो और टुकड़े आधे पकें। पूरी तरह न पकाएँ; बाकी दम पर पकेंगे।',
+        tip_en: 'Part-cooking keeps the chicken juicy during the long steam in the layered pot.',
+        tip_hi: 'आधा पकाने से लंबी भाप में चिकन रसदार रहता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Par-boil the rice',
+        title_hi: 'चावल आधा उबालें',
+        time_display: '7 mins',
+        heat_level: 'High flame',
+        timer_seconds: 420,
+        instruction_en: 'Bring the water to a boil with a little salt. Add the rinsed rice and boil for 6 to 7 minutes, until a grain breaks with a small firm core still inside. Drain at once and spread the rice on a plate so it stops cooking.',
+        instruction_hi: 'पानी को थोड़े नमक के साथ उबालें। धोया चावल डालकर 6–7 मिनट उबालें, जब एक दाना टूटे और उसके भीतर थोड़ा कड़ा हिस्सा रहे। तुरंत छानकर चावल प्लेट पर फैलाएँ ताकि पकना रुके।',
+        tip_en: 'Rice must stay a little firm; it finishes cooking in the dum and should not turn soft first.',
+        tip_hi: 'चावल थोड़ा कड़ा रहना चाहिए; बाकी पकाई दम में होगी, पहले नरम नहीं होना चाहिए।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Layer and seal the pot',
+        title_hi: 'परतें लगाएँ और बर्तन बंद करें',
+        time_display: '5 mins',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Spread half the rice over the chicken in the pot. Add half the fried onion, the saffron milk, the chopped herbs and the remaining rice. Top with the rest of the onion and a little ghee. Cover with a tight lid, or seal the gap with a strip of dough if your lid is loose.',
+        instruction_hi: 'बर्तन में चिकन के ऊपर आधा चावल फैलाएँ। आधा तला प्याज, केसर वाला दूध, कटी जड़ी-बूटियाँ और बाकी चावल डालें। ऊपर बचा प्याज और थोड़ा घी डालें। ढक्कन कसकर बंद करें; ढीला हो तो आटे की पट्टी से सील करें।',
+        tip_en: 'A tight seal keeps the steam inside, which is what cooks the top layer of rice.',
+        tip_hi: 'कसा बंद रखने से भाप अंदर रहती है और ऊपर वाला चावल पकता है।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Dum cook on low heat',
+        title_hi: 'धीमी दम पर पकाएँ',
+        time_display: '25 mins',
+        heat_level: 'Very low flame',
+        timer_seconds: 1500,
+        instruction_en: 'Put the pot on a tawa or thick pan and cook on the lowest flame for 25 minutes. If you smell spice rather than smoke, the heat is right. Do not lift the lid during this time.',
+        instruction_hi: 'बर्तन को तवे या भारी पैन पर रखकर सबसे धीमी आंच पर 25 मिनट पकाएँ। धुएँ के बजाय मसालों की खुशबू आए तो आंच सही है। इस दौरान ढक्कन न उठाएँ।',
+        tip_en: 'Low, steady heat is what blends the layers without drying the rice.',
+        tip_hi: 'धीमी, स्थिर आंच से परतें मिलती हैं और चावल सूखता नहीं।'
+      },
+      {
+        step_number: 7,
+        title_en: 'Rest, open and fluff',
+        title_hi: 'आराम दें, खोलें और ढीला करें',
+        time_display: '10 mins',
+        heat_level: 'Off heat',
+        timer_seconds: 600,
+        instruction_en: 'Switch off the heat and leave the pot closed for 10 minutes. Open it, then lift the rice with a fork from the sides so the grains stay separate. Check that a chicken piece is tender at the bone before serving.',
+        instruction_hi: 'गैस बंद करें और बर्तन 10 मिनट बंद रखें। ढक्कन खोलें और किनारों से काँटा डालकर चावल ढीला करें ताकि दाने अलग रहें। परोसने से पहले चिकन की हड्डी के पास नरमी देख लें।',
+        tip_en: 'Long separate grains, a good spice smell and tender chicken are the signs it is ready.',
+        tip_hi: 'लंबे अलग दाने, अच्छी मसाले की खुशबू और नरम चिकन तैयारी के संकेत हैं।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🍗 High Protein', '⏱️ Weekend Cook'],
+    outcome_tags: ['✅ Turned Out Perfect', '🍗 High Protein'],
+    troubleshooting: [
+      { problem_en: 'Biryani turns out dry', cause_en: 'Rice boiled too long, pot not sealed well, or dum heat too high', fix_en: 'Boil rice only to 70 percent, seal the lid tightly, and keep the flame very low. Sprinkle a little warm water over the layers before closing if your rice is already dry.' },
+      { problem_en: 'Chicken is undercooked', cause_en: 'Pieces were large or went into the pot raw, and the dum was too short', fix_en: 'Cut bone-in pieces to serving size and cook them until nearly tender before layering. If the dum has finished and the meat is still firm, cover and cook 10 minutes more on low heat.' },
+      { problem_en: 'Rice grains clump or turn mushy', cause_en: 'Rice was overcooked in the open pot or spread while still wet', fix_en: 'Drain the rice well and spread it on a plate for a couple of minutes before layering. Stop boiling when the grain still has a small firm core.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Saffron', item_hi: 'केसर', substitute_en: 'A few drops of warm milk coloured with turmeric', substitute_hi: 'हल्दी से रंगा थोड़ा गरम दूध', taste_impact_en: 'Less fragrance, similar pale yellow colour', taste_impact_hi: 'कम खुशबू, हल्का पीला रंग' },
+      { item_en: 'Bone-in chicken', item_hi: 'हड्डी वाला चिकन', substitute_en: 'Boneless chicken thighs', substitute_hi: 'बिना हड्डी की चिकन जाँघ', taste_impact_en: 'Cooks faster and gives a lighter gravy', taste_impact_hi: 'जल्दी पकता है और ग्रेवी हल्की होती है' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 1, reheating_instructions_en: 'Refrigerate in an airtight container for up to 2 days or freeze for 1 month. Reheat covered on low heat with a sprinkle of water so the rice stays moist.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन या फ्रीज़र में 1 महीने तक रखें। थोड़ा पानी छिड़ककर ढककर धीमी आंच पर गर्म करें ताकि चावल नम बना रहे।' },
+    serving_suggestions_en: 'Serve with raita, sliced onion and a simple dal or curry.',
+    serving_suggestions_hi: 'रायता, कटा प्याज और सादी दाल या करी के साथ परोसें।',
+    faqs_en: [
+      'How do I know the rice is par-boiled enough? A grain should break with a small firm core still in the middle. It finishes cooking during the dum.',
+      'Can I cook this without saffron? Yes. Leave it out or use a little turmeric-coloured milk. The biryani still tastes good, only milder in aroma.',
+      'How do I know the chicken is done? A piece should feel tender near the bone and the meat should not look pink. Check one piece after the rest.',
+      'Why are my grains sticking together? The rice was likely too wet or boiled too long. Drain it well and spread it on a plate before layering.',
+      'Can I use a pressure cooker? Not for dum. A heavy pot with a tight lid on the lowest flame gives the gentle steam this method needs.'
+    ],
+    faqs_hi: [
+      'चावल कितना उबालें? दाना तोड़ने पर बीच में थोड़ा कड़ा हिस्सा रहे; बाकी पकाई दम में होगी।',
+      'केसर के बिना बना सकते हैं? हां। छोड़ दें या हल्दी से रंगा दूध डालें। स्वाद अच्छा रहेगा, खुशबू कम होगी।',
+      'चिकन पका कैसे पहचानें? हड्डी के पास मांस नरम हो और गुलाबी न दिखे। दम के बाद एक टुकड़ा देख लें।',
+      'दाने क्यों चिपक जाते हैं? चावल ज़्यादा गीला या ज़्यादा उबला होगा। छानकर प्लेट पर फैलाएँ, फिर परतें लगाएँ।',
+      'प्रेशर कुकर चल सकता है? दम के लिए नहीं। भारी बर्तन और कसा ढक्कन, सबसे धीमी आंच इस विधि के लिए सही है।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 520 kcal, 32 g protein, 55 g carbohydrates, 20 g fat, and 3 g fiber. These are approximate figures from common food tables and change with the cut of chicken, rice portion and ghee used. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 520 kcal, 32 ग्राम प्रोटीन, 55 ग्राम कार्बोहाइड्रेट, 20 ग्राम वसा, और 3 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और चिकन के कट, चावल की मात्रा तथा घी से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
