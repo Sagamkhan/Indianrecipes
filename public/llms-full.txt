@@ -42,16 +42,18 @@
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
 36. [Vegetable Biryani (Dum Style, Home Kitchen)](#recipe-veg-dum-biryani) — Home Kitchen (One-Pot Meals)
-37. [Mumbai Street-Style Pav Bhaji](#recipe-pav-bhaji) — Mumbai Street Food (Street Food Classics)
-38. [Indo-Chinese Veg Fried Rice](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
-39. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
-40. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
-41. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
-42. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
-43. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
-44. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
-45. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
-46. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
+37. [Indo-Chinese Veg Fried Rice](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
+38. [Khoya Gulab Jamun with Sugar Syrup](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
+39. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
+40. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
+41. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
+42. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
+43. [Mumbai Vada Pav (Batata Vada Recipe)](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
+44. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Mumbai Street Food (Snack & Street Food)
+45. [Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)](#recipe-homestyle-chicken-curry) — North Indian (Chicken Curry)
+46. [Anda Curry (Homestyle Egg Curry)](#recipe-egg-curry) — North Indian (Egg Curry)
+47. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
+48. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 
 ---
 
@@ -3801,80 +3803,8 @@ A: Refrigerator: up to 2 days in a sealed container. Reheat: covered pan on low 
 
 ---
 
-<a id="recipe-pav-bhaji"></a>
-## 37. Mumbai Street-Style Pav Bhaji
-- **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
-- **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी
-- **Cuisine Region**: Mumbai Street Food
-- **Category**: Street Food Classics
-- **Dietary Type**: Vegetarian
-- **Difficulty**: Easy
-- **Prep Time**: 20 minutes | **Cook Time**: 30 minutes | **Total Time**: 50 minutes
-- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹248 for 4 servings (~₹62 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 9g Protein, 52g Carbs, 15g Fat, 7g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
-
-### Quick Factual Summary
-Mumbai Street-Style Pav Bhaji takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹248 (~₹62 per person). Core ingredients include , , , .
-
-### Overview & Sensory Description
-
-
-### Ingredients List (for 4 Servings)
-- 2 cup undefined [Vegetables]
-- 1 cup undefined [Vegetables]
-- 0.5 cup undefined [Vegetables]
-- 0.5 cup undefined [Vegetables]
-- 1 cup undefined [Vegetables]
-- 1.5 cup undefined [Vegetables]
-- 1 tbsp undefined [Spices]
-- 2 tbsp undefined [Spices]
-- 1 tsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 4 tbsp undefined [Fats]
-- 1 tbsp undefined [Fats]
-- 1 tbsp undefined [Vegetables]
-- 2 tbsp undefined [Herbs]
-- 1.25 tsp undefined [Spices]
-- 8 piece undefined [Grains]
-
-### Step-by-Step Cooking Instructions
-#### Step 1: undefined (15 mins) [Heat: High flame then simmer]
-
-
-#### Step 2: undefined (15 mins) [Heat: Medium flame]
-
-
-#### Step 3: undefined (12 mins) [Heat: Medium flame]
-
-
-#### Step 4: undefined (3 mins) [Heat: Low-medium flame]
-
-
-### Smart Ingredient Substitutions
-Use butter substitute for a lighter version, but traditional taste comes from butter. Add finely chopped capsicum for extra street-style flavor.
-
-### Serving Suggestions & Leftover Storage
-- **Best Served With**: Buttered toasted pav, chopped onions, lemon wedges, and a dollop of butter on bhaji.
-- **Storage & Reheating**: Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on tawa with a splash of water and butter, mashing again until smooth.
-
-### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Mumbai Street-Style Pav Bhaji and how do the built-in step timers work?**
-A: Mumbai Street-Style Pav Bhaji requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
-
-**Q: What are the key sensory cues and visual signs to know when Mumbai Street-Style Pav Bhaji is perfectly cooked?**
-A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
-
-**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Street-Style Pav Bhaji?**
-A: Core ingredients for 4 servings feature Potatoes (boiled, mashed), Cauliflower (boiled, mashed), Green peas (boiled), Capsicum (finely chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use butter substitute for a lighter version, but traditional taste comes from butter. Add finely chopped capsicum for extra street-style flavor.
-
-**Q: How do I store leftover Mumbai Street-Style Pav Bhaji and what is the best reheating method?**
-A: Refrigerator: 2 days. Freeze bhaji (without pav) up to 1 month. Reheat on tawa with a splash of water and butter, mashing again until smooth.
-
----
-
 <a id="recipe-veg-fried-rice"></a>
-## 38. Indo-Chinese Veg Fried Rice
+## 37. Indo-Chinese Veg Fried Rice
 - **Canonical URL**: https://www.zaayka.in/recipe/veg-fried-rice
 - **Hindi Title**: इंडो-चाइनीज़ वेज फ्राइड राइस
 - **Cuisine Region**: Indo-Chinese
@@ -3943,7 +3873,7 @@ A: Refrigerator: 2 days in airtight container. Reheat in a hot wok or pan on hig
 ---
 
 <a id="recipe-gulab-jamun"></a>
-## 39. Khoya Gulab Jamun with Sugar Syrup
+## 38. Khoya Gulab Jamun with Sugar Syrup
 - **Canonical URL**: https://www.zaayka.in/recipe/gulab-jamun
 - **Hindi Title**: खोया गुलाब जामुन शुगर सिरप के साथ
 - **Cuisine Region**: Indian Sweets
@@ -4009,7 +3939,7 @@ A: Refrigerator: 5 days in syrup in airtight container. Serve warm by gently hea
 ---
 
 <a id="recipe-chickpea-falafel-balls"></a>
-## 40. Crispy Chickpea Falafel Balls
+## 39. Crispy Chickpea Falafel Balls
 - **Canonical URL**: https://www.zaayka.in/recipe/chickpea-falafel-balls
 - **Hindi Title**: क्रिस्पी चना फलाफेल बॉल्स
 - **Cuisine Region**: Middle Eastern
@@ -4087,7 +4017,7 @@ A: Refrigerator: up to 3 days in an airtight container. Uncooked shaped balls ca
 ---
 
 <a id="recipe-edamame"></a>
-## 41. Garlic Chili Edamame (Steamed Snack)
+## 40. Garlic Chili Edamame (Steamed Snack)
 - **Canonical URL**: https://www.zaayka.in/recipe/edamame
 - **Hindi Title**: लहसुन मिर्च एडेमे (स्टीम्ड स्नैक)
 - **Cuisine Region**: East Asian Inspired
@@ -4148,7 +4078,7 @@ A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minu
 ---
 
 <a id="recipe-karela-sabzi"></a>
-## 42. Bharwa-Style Karela Sabzi (Less Bitter)
+## 41. Bharwa-Style Karela Sabzi (Less Bitter)
 - **Canonical URL**: https://www.zaayka.in/recipe/karela-sabzi
 - **Hindi Title**: भरवां स्टाइल करेले की सब्जी (कम कड़वी)
 - **Cuisine Region**: North Indian
@@ -4216,8 +4146,244 @@ A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to 
 
 ---
 
+<a id="recipe-masala-edamame"></a>
+## 42. Masala Edamame (Spiced Soybeans, Indian Style)
+- **Canonical URL**: https://www.zaayka.in/recipe/masala-edamame
+- **Hindi Title**: मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन)
+- **Cuisine Region**: Indo-Fusion
+- **Category**: Healthy Snacks
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 5 minutes | **Cook Time**: 10 minutes | **Total Time**: 15 minutes
+- **Servings**: 2 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹75 for 2 servings (~₹38 / serving)
+- **Nutrition Facts (Per Serving)**: 150 kcal, 13g Protein, 11g Carbs, 6g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Masala Edamame takes approximately 15 minutes to prepare (5 mins prep, 10 mins cooking) and serves 2 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹75 (~₹38 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+This is shelled edamame tossed with Indian spices right after a quick boil. The key technique is salting the boiling water properly and avoiding overcooking so the beans stay firm and vibrant. It works well as a quick snack or a side when you want something warm with a bit of heat. When ready, the beans look bright green, take a gentle bite without turning soft, and carry a balanced aroma of cumin, chilli, and lemon.
+
+### Ingredients List (for 2 Servings)
+- 250 g undefined [Frozen]
+- 1 litre undefined [Pantry]
+- 1 tsp undefined [Spices]
+- 1 tbsp undefined [Fats]
+- 0.5 tsp undefined [Spices]
+- 2 clove undefined [Spices]
+- 1 piece undefined [Spices]
+- 0.25 tsp undefined [Spices]
+- 0.125 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 1 tsp undefined [Vegetables]
+- 0.25 tsp undefined [Spices]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (3–4 minutes boiling) [Heat: High flame, then check]
+
+
+#### Step 2: undefined (2–3 minutes) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: As a warm snack, alongside chai, or next to rice bowls and grilled vegetables.
+- **Storage & Reheating**: Refrigerator: up to 2 days in a sealed container. Reheat by steaming 1–2 minutes or microwaving covered with a teaspoon of water; stir once so spices stay evenly coated.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Masala Edamame (Spiced Soybeans, Indian Style) and how do the built-in step timers work?**
+A: Masala Edamame (Spiced Soybeans, Indian Style) requires a total of 15 minutes (5 minutes of active prep and 10 minutes of gentle cooking) for 2 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Masala Edamame (Spiced Soybeans, Indian Style) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Masala Edamame (Spiced Soybeans, Indian Style)?**
+A: Core ingredients for 2 servings feature Frozen shelled edamame, Water for boiling, Salt (for boiling water), Neutral oil or mustard oil. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish.
+
+**Q: How do I store leftover Masala Edamame (Spiced Soybeans, Indian Style) and what is the best reheating method?**
+A: Refrigerator: up to 2 days in a sealed container. Reheat by steaming 1–2 minutes or microwaving covered with a teaspoon of water; stir once so spices stay evenly coated.
+
+---
+
+<a id="recipe-mumbai-vada-pav"></a>
+## 43. Mumbai Vada Pav (Batata Vada Recipe)
+- **Canonical URL**: https://www.zaayka.in/recipe/mumbai-vada-pav
+- **Hindi Title**: मुंबई वडा पाव (बटाटा वडा रेसिपी)
+- **Cuisine Region**: Mumbai Street Food
+- **Category**: Snack & Street Food
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Easy
+- **Prep Time**: 30 minutes | **Cook Time**: 30 minutes | **Total Time**: 60 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹285 for 4 servings (~₹71 / serving)
+- **Nutrition Facts (Per Serving)**: 300 kcal, 7g Protein, 40g Carbs, 12g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Mumbai Vada Pav takes approximately 60 minutes to prepare (30 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹285 (~₹71 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+This vada pav comes from a simple home setup: a potato filling that is mashed lightly so small bits remain, then tucked into a smooth besan batter and fried until the crust sets evenly. The key technique is keeping the potato mixture seasoned and textured, not a paste, and mixing a light, lump-free batter that coats without dripping heavily. It suits an evening snack or a weekend cook. When done well, the outside turns an even golden crust with a crisp coating, the vada feels warm in the center, and the spiced potato filling carries a clear aroma of mustard, curry leaves, and green chilli.
+
+### Ingredients List (for 4 Servings)
+- 500 g undefined [Vegetables]
+- 3 tbsp undefined [Fats]
+- 1 tsp undefined [Spices]
+- 0.125 tsp undefined [Spices]
+- 8 piece undefined [Herbs]
+- 2 piece undefined [Spices]
+- 1 tbsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.75 tsp undefined [Spices]
+- 1 tbsp undefined [Vegetables]
+- 2 tbsp undefined [Herbs]
+- 1 cup undefined [Grains]
+- 1 tbsp undefined [Grains]
+- 0.25 tsp undefined [Spices]
+- 0.125 tsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.75 cup undefined [Pantry]
+- 0.125 tsp undefined [Spices]
+- 4 tbsp undefined [Pantry]
+- 4 tbsp undefined [Pantry]
+- 4 piece undefined [Grains]
+- 1 tbsp undefined [Fats]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (15 minutes boiling + 5 minutes mashing) [Heat: High flame then cool]
+
+
+#### Step 2: undefined (8 minutes) [Heat: Medium flame]
+
+
+#### Step 3: undefined (5 minutes) [Heat: Low flame]
+
+
+#### Step 4: undefined (5 minutes) [Heat: No heat]
+
+
+#### Step 5: undefined (10 minutes mixing + 10 minutes resting) [Heat: No heat]
+
+
+#### Step 6: undefined (12–15 minutes) [Heat: Medium flame]
+
+
+#### Step 7: undefined (3 minutes) [Heat: Low to medium flame]
+
+
+### Smart Ingredient Substitutions
+Use pav buns or soft dinner rolls if pav is not available. For a vegan version, toast buns with oil instead of ghee and confirm the buns have no dairy. If green chutney is not ready, a simple coriander-mint chutney from the fridge can stand in for serving.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Dry garlic chutney, green chutney, fried green chillies, and hot tea or chai.
+- **Storage & Reheating**: Batata vada filling can be refrigerated for up to 1 day in a sealed container. Shape and fry close to serving for best texture. Reheat fried vadas in an air fryer at 180°C for 4–5 minutes or in an oven at 180°C for 6–8 minutes; assemble pav just before eating.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Mumbai Vada Pav (Batata Vada Recipe) and how do the built-in step timers work?**
+A: Mumbai Vada Pav (Batata Vada Recipe) requires a total of 60 minutes (30 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Mumbai Vada Pav (Batata Vada Recipe) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Vada Pav (Batata Vada Recipe)?**
+A: Core ingredients for 4 servings feature Potatoes, boiled and peeled, Oil (for tempering and frying), Mustard seeds, Asafoetida (hing). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use pav buns or soft dinner rolls if pav is not available. For a vegan version, toast buns with oil instead of ghee and confirm the buns have no dairy. If green chutney is not ready, a simple coriander-mint chutney from the fridge can stand in for serving.
+
+**Q: How do I store leftover Mumbai Vada Pav (Batata Vada Recipe) and what is the best reheating method?**
+A: Batata vada filling can be refrigerated for up to 1 day in a sealed container. Shape and fry close to serving for best texture. Reheat fried vadas in an air fryer at 180°C for 4–5 minutes or in an oven at 180°C for 6–8 minutes; assemble pav just before eating.
+
+---
+
+<a id="recipe-pav-bhaji"></a>
+## 44. Mumbai Pav Bhaji (Restaurant Style at Home)
+- **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
+- **Hindi Title**: मुंबई पाव भाजी (घर पर रेस्टोरेंट जैसा स्वाद)
+- **Cuisine Region**: Mumbai Street Food
+- **Category**: Snack & Street Food
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 25 minutes | **Cook Time**: 40 minutes | **Total Time**: 65 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹358 for 4 servings (~₹90 / serving)
+- **Nutrition Facts (Per Serving)**: 420 kcal, 10g Protein, 55g Carbs, 18g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Mumbai Pav Bhaji takes approximately 65 minutes to prepare (25 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹358 (~₹90 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+This pav bhaji follows a straightforward home method: cook the vegetables until soft, mash them thoroughly, then simmer with a tomato-onion masala base and butter so the bhaji thickens into a cohesive blend. The main technique is proper mashing and patient simmering; the mixture should look even, hold together on a spoon, and pick up a rich roasted masala aroma. It works well for an evening meal or a weekend cook. When done, the surface looks glossy with a light butter sheen, the colour is deep and even, and the smell is warm from roasted spices and butter rather than raw onion or tomato.
+
+### Ingredients List (for 4 Servings)
+- 250 g undefined [Vegetables]
+- 150 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 3 cup undefined [Pantry]
+- 0.5 tsp undefined [Spices]
+- 3 tbsp undefined [Fats]
+- 1 tbsp undefined [Fats]
+- 1 cup undefined [Vegetables]
+- 1 tbsp undefined [Spices]
+- 1 piece undefined [Spices]
+- 2 cup undefined [Vegetables]
+- 2 tbsp undefined [Spices]
+- 0.5 tsp undefined [Spices]
+- 0.25 tsp undefined [Spices]
+- 1 tsp undefined [Spices]
+- 1 tbsp undefined [Vegetables]
+- 2 tbsp undefined [Herbs]
+- 2 tbsp undefined [Fats]
+- 8 piece undefined [Grains]
+- 0.5 cup undefined [Vegetables]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (15–18 minutes boiling + 5 minutes mashing) [Heat: High flame then simmer]
+
+
+#### Step 2: undefined (10–12 minutes) [Heat: Medium flame]
+
+
+#### Step 3: undefined (3–4 minutes) [Heat: Medium flame]
+
+
+#### Step 4: undefined (12–15 minutes) [Heat: Medium to low flame]
+
+
+#### Step 5: undefined (2 minutes) [Heat: Low flame]
+
+
+#### Step 6: undefined (3–4 minutes) [Heat: Medium flame]
+
+
+#### Step 7: undefined (1 minute) [Heat: No heat]
+
+
+### Smart Ingredient Substitutions
+Use mixed frozen vegetables if fresh peas, carrots, or beans are not handy; thaw and drain well before boiling. If pav buns are unavailable, soft dinner rolls work, toasted with butter. For a lighter version, reduce butter and add a spoonful of oil, though the flavour will be less rich.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Toasted pav, chopped onions, lemon wedges, and a small spoon of butter on top. Coriander leaves add freshness if you have them.
+- **Storage & Reheating**: Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat with a splash of water, stirring often, and add a little butter if desired. Toast pav fresh before serving.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Mumbai Pav Bhaji (Restaurant Style at Home) and how do the built-in step timers work?**
+A: Mumbai Pav Bhaji (Restaurant Style at Home) requires a total of 65 minutes (25 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Mumbai Pav Bhaji (Restaurant Style at Home) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Pav Bhaji (Restaurant Style at Home)?**
+A: Core ingredients for 4 servings feature Potatoes, peeled and chopped, Cauliflower florets, Green peas, Carrot, chopped. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use mixed frozen vegetables if fresh peas, carrots, or beans are not handy; thaw and drain well before boiling. If pav buns are unavailable, soft dinner rolls work, toasted with butter. For a lighter version, reduce butter and add a spoonful of oil, though the flavour will be less rich.
+
+**Q: How do I store leftover Mumbai Pav Bhaji (Restaurant Style at Home) and what is the best reheating method?**
+A: Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat with a splash of water, stirring often, and add a little butter if desired. Toast pav fresh before serving.
+
+---
+
 <a id="recipe-homestyle-chicken-curry"></a>
-## 43. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
+## 45. Homestyle Chicken Curry (Everyday Onion-Tomato Gravy)
 - **Canonical URL**: https://www.zaayka.in/recipe/homestyle-chicken-curry
 - **Hindi Title**: घर जैसा चिकन करी (रोज़मर्रा की प्याज-टमाटर ग्रेवी)
 - **Cuisine Region**: North Indian
@@ -4292,7 +4458,7 @@ A: Refrigerator: 3 days in airtight container. Reheat gently on low flame with a
 ---
 
 <a id="recipe-egg-curry"></a>
-## 44. Anda Curry (Homestyle Egg Curry)
+## 46. Anda Curry (Homestyle Egg Curry)
 - **Canonical URL**: https://www.zaayka.in/recipe/egg-curry
 - **Hindi Title**: अंडा करी (घर जैसा)
 - **Cuisine Region**: North Indian
@@ -4361,7 +4527,7 @@ A: Refrigerator: 2 days. Reheat gently on low heat with a splash of water; avoid
 ---
 
 <a id="recipe-mutton-curry"></a>
-## 45. Homestyle Mutton Curry (Slow-Simmered)
+## 47. Homestyle Mutton Curry (Slow-Simmered)
 - **Canonical URL**: https://www.zaayka.in/recipe/mutton-curry
 - **Hindi Title**: घर जैसा मटन करी (धीमी आंच पर पकी)
 - **Cuisine Region**: North Indian
@@ -4439,7 +4605,7 @@ A: Refrigerator: 3 days. Flavor often improves next day. Reheat on low flame wit
 ---
 
 <a id="recipe-fish-curry"></a>
-## 46. Homestyle Fish Curry (Onion-Tomato Gravy)
+## 48. Homestyle Fish Curry (Onion-Tomato Gravy)
 - **Canonical URL**: https://www.zaayka.in/recipe/fish-curry
 - **Hindi Title**: घर जैसा फिश करी (प्याज-टमाटर ग्रेवी)
 - **Cuisine Region**: North Indian

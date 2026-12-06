@@ -4699,7 +4699,7 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग आधी रेसिपी): लगभग 150 kcal, 13 ग्राम प्रोटीन, 11 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा, 4 ग्राम फाइबर। ब्रांड और तेल के अनुसार बदल सकते हैं, प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  },,
+  },
   {
     id: 'rec-mumbai-vada-pav',
     slug: 'mumbai-vada-pav',
@@ -4909,7 +4909,7 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग 1 वडा पाव, पाव आकार और तेल के अनुसार बदलता है): लगभग 300 kcal, 7 ग्राम प्रोटीन, 40 ग्राम कार्बोहाइड्रेट, 12 ग्राम वसा, 3 ग्राम फाइबर। सामान्य संदर्भों पर आधारित अनुमान हैं, प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  },,
+  },
   {
     id: 'rec-pav-bhaji',
     slug: 'pav-bhaji',
