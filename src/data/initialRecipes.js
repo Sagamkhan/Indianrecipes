@@ -5711,7 +5711,142 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 260 kcal, 24 g प्रोटीन, 8 g कार्बोहाइड्रेट, 14 g वसा, 1 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  }
+  },
+  {
+    id: 'rec-mysore-pak',
+    slug: 'mysore-pak',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Mysore Pak (Soft Ghee Sweet, Home Method)',
+    title_hi: 'मेसुरे पाख (नरम घी मीठा, घर का तरीका)',
+    cuisine_region: 'South Indian',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Medium',
+    prep_time_mins: 15,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 40,
+    servings: 12,
+    calories: 180,
+    protein_g: 4,
+    carbs_g: 25,
+    fat_g: 8,
+    fiber_g: 1,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Diwali', 'Eid Special', 'Celebration'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as mysore-pak-soft-ghee-sweet-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Mysore pak pieces stacked in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'This Mysore pak is a soft sweet made from besan and sugar, cooked into a frothy mixture and finished with ghee. The key technique is cooking the besan and syrup to the right consistency, then adding ghee in stages while stirring, so the pak turns soft and porous instead of dense or greasy.',
+    description_hi: 'यह मेसुरे पाख बेसन और चीनी से बनी नरम मीठी है, जिसे घी के साथ फ्राइ करके बनाया जाता है। मुख्य तकनीक है बेसन और सिरप का सही अंतिम मिश्रण तय करना, और फिर हल्के हाथ से घी छिटकर मिलाना, ताकि पाख नरम और खुशबूदार बने, गाढ़ा या तेल वाला नहीं।',
+    substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
+    finishing_notes: {
+      best_served_with: 'Warm or at room temperature, garnished with chopped pistachios or almonds.',
+      storage_and_reheating: 'Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.'
+    },
+    ingredients: [
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 200, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Sugar', name_hi: 'चीनी', quantity: 150, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Water (for syrup)', name_hi: 'पानी (सिरप के लिए)', quantity: 150, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Ghee', name_hi: 'घी', quantity: 2, unit: 'tbsp', cost_name: 'ghee', cost_unit: 'tbsp', category: 'Fats' },
+      { name_en: 'Cardamom powder', name_hi: 'इलायची पाउडर', quantity: 0.25, unit: 'tsp', cost_name: 'cardamom', cost_unit: 'tsp', category: 'Spices' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 12 pieces (home prices vary by city and season): about ₹150–₹220 in many Indian cities as of December 2026. This is an estimate only; besan, ghee, sugar and cardamom prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '12 टुकड़ों का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹150–₹220। यह सिर्फ अनुमान है; बेसन, घी, चीनी और इलायची के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Prepare the pan and syrup',
+        title_hi: 'पैन और सिरप तैयार करें',
+        time_display: '5 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'Grease a wide shallow pan or tray with a little ghee. In a heavy pan, combine 150 g sugar and 150 ml water and bring to a boil, stirring, then simmer until slightly thick. Keep the syrup ready.',
+        instruction_hi: 'चौड़े घी लगाए हुए पैन या ट्रे को ग्रीस करें। भारी पैन में 150 ग्राम चीनी और 150 मिलीलीटर पानी मिलाएं और उबालें, फिर थोड़ी गाढ़ी होने तक पकाएं। सिरप तैयार रखें।',
+        tip_en: 'Prepare the pan before the syrup so nothing is wasted.',
+        tip_hi: 'सिरप से पहले पैन तैयार करें ताकि समय बर्बाद न हो।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook besan and sugar syrup',
+        title_hi: 'बेसन और सिरप पकाएं',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Add 200 g besan to the syrup and stir continuously over medium heat for about 8 to 10 minutes. The mixture goes from grainy to smooth and turns frothy, and it should pull away from the sides of the pan cleanly.',
+        instruction_hi: '200 ग्राम बेसन को सिरप में डालकर मध्यम आंच पर लगभग 8–10 मिनट तक लगातार चलाते रहें। मिश्रण बारीक से चिकना होकर फ्राइ करने लगे और सिरप से अलग होकर तोड़ने लगे।',
+        tip_en: 'Keep stirring so the besan cooks evenly.',
+        tip_hi: 'बेसन समान रूप से पकाने के लिए लगातार चलाएं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Add ghee in stages',
+        title_hi: 'घी छिटकर डालें',
+        time_display: '3 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 180,
+        instruction_en: 'Add the ghee in two or three stages, stirring well after each addition and letting the ghee melt in while the mixture aerates. Keep the heat medium and do not rush this stage.',
+        instruction_hi: 'घी दो या तीन भागों में छिटकर डालें, हर बार अच्छे से मिलाएं और घी गलने दें। मध्यम आंच पर रखें, इस مرحلة में जल्दबाजी न करें।',
+        tip_en: 'Stirring after each ghee addition keeps the texture even.',
+        tip_hi: 'हर घी डालने के बाद अच्छे से मिलाने से बनावट समान रहती है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Pour into tray and set',
+        title_hi: 'ट्रे में डालकर सैट करें',
+        time_display: '1 min',
+        heat_level: 'No heat',
+        timer_seconds: 60,
+        instruction_en: 'Spread the cooked mixture into the greased pan or tray evenly and set it aside to cool slightly before cutting.',
+        instruction_hi: 'पकी हुई मिश्रण को घी लगाए हुए पैन या ट्रे में समान रूप से फैलाएं और काटने से पहले थोड़ा ठंडा होने दें।',
+        tip_en: 'Even spreading helps the pak set evenly.',
+        tip_hi: 'समान फैलाने से पाख समान रूप से सैट होता है।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Cool and cut',
+        title_hi: 'ठंडा करके काटें',
+        time_display: '6 mins',
+        heat_level: 'No heat',
+        timer_seconds: 360,
+        instruction_en: 'Cool the set pak completely, then cut into pieces. The texture should be soft and porous, not dense or oily.',
+        instruction_hi: 'पका हुआ पाख पूरी तरह ठंडा होने दें, फिर टुकड़े करें। बनावट नरम और खुशबूदार होनी चाहिए, गाढ़ी या तेल वाली नहीं।',
+        tip_en: 'Cool before cutting so the pieces hold their shape.',
+        tip_hi: 'टुकड़ों को काटने से पहले पूरी तरह ठंडा होने दें ताकि आकार बरकरार रहे।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '🎉 Festival Sweet', '🍬 Make Ahead'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '🎉 Festival Sweet'],
+    troubleshooting: [
+      { problem_en: 'Pak is too hard or dense', cause_en: 'Syrup was too thick or the besan was overcooked', fix_en: 'Cook the besan and syrup to the right consistency and remove from heat once frothy; do not cook further.' },
+      { problem_en: 'Pak is too oily', cause_en: 'Too much ghee added or besan not cooked properly', fix_en: 'Use measured ghee and cook the besan until frothy before adding ghee in stages.' },
+      { problem_en: 'Pak does not set properly', cause_en: 'Syrup was too thin', fix_en: 'Boil the syrup thicker before adding besan, or cook the besan mixture longer to reach the setting consistency.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Butter', substitute_hi: 'मक्खन', taste_impact_en: 'Milder flavour', taste_impact_hi: 'कम स्वादिष्ट' },
+      { item_en: 'Besan', item_hi: 'बेसन', substitute_en: 'Corn flour (slightly less)', substitute_hi: 'मका का आटा (थोड़ा कम)', taste_impact_en: 'Different texture', taste_impact_hi: 'अलग बनावट' }
+    ],
+    storage_reheating: { fridge_days: 5, freezer_months: 0, reheating_instructions_en: 'Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.', reheating_instructions_hi: 'पाख टुकड़ों को एयरटाइट डिब्बे में 5 दिन तक रखें। परोसने से पहले कमरे के तापमान पर लाएं; ठंडी मीठी होने के कारण पुनः गर्म करने की जरूरत नहीं है।' },
+    serving_suggestions_en: 'Serve warm or at room temperature, garnished with chopped pistachios or almonds.',
+    serving_suggestions_hi: 'गरम या कमरे के तापमान पर कटे पिस्ता, बादाम या चांदी के वर्क के साथ परोसें।',
+    faqs_en: [
+      'How do I know the besan and syrup are at the right consistency? The mixture should turn frothy and pull away from the pan sides cleanly.',
+      'How do I keep the pak soft? Cook the besan and syrup properly and add ghee in stages instead of pouring it all at once.',
+      'Can I use butter instead of ghee? Yes, but ghee gives the traditional richness and softness.'
+    ],
+    faqs_hi: [
+      'बेसन और सिरप का मिश्रण सही नहीं बना तो कैसे पता करें? मिश्रण फ्राइ करने लगे और सिरप से अलग होकर तोड़ने लगे।',
+      'पाख नरम रखने के लिए कैसे करें? सही अंतिम मिश्रण तय करें और घी स्टेज में डालें।',
+      'क्या घी के बजाय मक्खन डाल सकते हैं? हां, पर घी पारंपरिक समृद्धि और नरमपन देता है।'
+    ],
+    nutrition_note_en: 'Per-piece estimates: 180 kcal, 4 g protein, 25 g carbohydrates, 8 g fat, and 1 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति टुकड़े अनुमान: 180 kcal, 4 ग्राम प्रोटीन, 25 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा, और 1 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
 
 ];
 
