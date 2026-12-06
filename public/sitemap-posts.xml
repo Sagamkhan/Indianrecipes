@@ -757,4 +757,18 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/kashmiri-mutton-rogan-josh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/kashmiri-mutton-rogan-josh"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/easy-fish-curry</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/easy-fish-curry"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/easy-fish-curry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/easy-fish-curry"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/easy-fish-curry</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/easy-fish-curry"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/easy-fish-curry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/easy-fish-curry"/>
+  </url>
 </urlset>

@@ -6506,6 +6506,155 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 440 kcal, 35 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 28 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मांस के कट, दिखाई देने वाली चर्बी तथा ग्रेवी की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
+
+  {
+    id: 'rec-easy-fish-curry',
+    slug: 'easy-fish-curry',
+    date_published: '2026-12-06',
+    date_modified: '2026-12-06',
+    title: 'Easy Fish Curry (Coconut or Tomato Base, Home Style)',
+    title_hi: 'आसान मछली करी (नारियल या टमाटर बेस, घर जैसी)',
+    cuisine_region: 'Coastal Indian',
+    dietary_type: 'non_veg',
+    dietary_tags: ['Non-Veg', 'High Protein', 'Gluten-Free Option'],
+    category_label: 'Fish Curry',
+    difficulty: 'Easy',
+    prep_time_mins: 15,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 40,
+    servings: 4,
+    calories: 290,
+    protein_g: 24,
+    carbs_g: 9,
+    fat_g: 18,
+    fiber_g: 2,
+    rating: 4.5,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Quick Dinner', 'Weeknight Meal'],
+    image_url: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as easy-fish-curry-coconut-tomato-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Fish curry in a coconut gravy in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
+    description: 'The trick with a soft fish curry is to finish the base before the fish goes near it. You can make this with a coconut base or a tomato base; both are cooked and seasoned first. The fish is then slid in as whole pieces and left to poach gently in the gravy, not stirred. That is what keeps fish steaks intact and gives the sauce a clean spiced colour instead of a broken, fishy mess.',
+    description_hi: 'नरम मछली करी का तरीका है ग्रेवी पहले तैयार करना और मछली बाद में डालना। इसे नारियल बेस या टमाटर बेस से बनाया जा सकता है; दोनों को पहले अच्छी तरह पकाकर दाला जाता है। मछली के टुकड़े साबुत रखकर ग्रेवी में धीरे पकाए जाते हैं, चम्मच नहीं चलाया जाता। इससे मछली टूटती नहीं और ग्रेवी का रंग साफ़ और मसालेदार रहता है।',
+    substitution_tip: 'Choose one base before you start: coconut milk gives a mild, creamy gravy; tomato gives a lighter, tangy one. Any firm white fish works, but thin fillets need only 3 to 4 minutes in the gravy, while thicker steaks need 6 to 7.',
+    finishing_notes: {
+      best_served_with: 'Steamed rice or jeera rice. Roti also works with the tomato version.',
+      storage_and_reheating: 'Refrigerate in an airtight container for up to 2 days. Reheat gently on low heat without stirring hard, as fish breaks up easily the second time around.'
+    },
+    ingredients: [
+      { name_en: 'Firm white fish steaks or fillets, cleaned', name_hi: 'कड़ी सफ़ेद मछली के स्टेक या फिलेट, साफ़ किए', quantity: 500, unit: 'g', cost_name: 'fish', cost_unit: 'g', category: 'Seafood' },
+      { name_en: 'Onion, finely chopped', name_hi: 'प्याज, बारीक कटा', quantity: 100, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, finely chopped (for tomato base)', name_hi: 'टमाटर, बारीक कटा (टमाटर बेस के लिए)', quantity: 150, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Thick coconut milk (for coconut base)', name_hi: 'गाढ़ा नारियल दूध (नारियल बेस के लिए)', quantity: 150, unit: 'g', cost_name: 'coconut', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Ginger-garlic paste', name_hi: 'अदरक-लहसुन पेस्ट', quantity: 15, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil', name_hi: 'तेल', quantity: 30, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Cumin seeds', name_hi: 'जीरा', quantity: 1, unit: 'tsp', cost_name: 'cumin', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Turmeric powder', name_hi: 'हल्दी पाउडर', quantity: 0.5, unit: 'tsp', cost_name: 'turmeric', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Coriander powder', name_hi: 'धनिया पाउडर', quantity: 1, unit: 'tsp', cost_name: 'coriander powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Red chilli powder', name_hi: 'लाल मिर्च पाउडर', quantity: 0.75, unit: 'tsp', cost_name: 'red chilli powder', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Garam masala', name_hi: 'गरम मसाला', quantity: 0.5, unit: 'tsp', cost_name: 'garam masala', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Salt', name_hi: 'नमक', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
+      { name_en: 'Water (for gravy)', name_hi: 'पानी (ग्रेवी के लिए)', quantity: 100, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Coriander leaves, chopped', name_hi: 'हरा धनिया, कटा', quantity: 2, unit: 'tbsp', cost_name: 'coriander', cost_unit: 'tbsp', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (fish rates change a lot by species, port and season): about ₹250–₹400 in many Indian cities as of December 2026. Fish is the main cost; the coconut or tomato, oil and spices add the rest. This is only an estimate, so use the cost calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (मछली के दाम जाति, बंदरगाह और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹250–₹400। सबसे बड़ा खर्च मछली का है; नारियल या टमाटर, तेल और मसाले बाकी का। यह सिर्फ अनुमान है; अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Wipe and cut the fish',
+        title_hi: 'मछली पोंछें और काटें',
+        time_display: '5 mins',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Wipe the fish pieces dry and cut into serving steaks. Rub a pinch of salt and turmeric over them and set aside while you prepare the base. Do not leave them sitting in salt for long.',
+        instruction_hi: 'मछली के टुकड़े पोंछकर सूखें और परोसने योग्य स्टेक में काटें। चुटकी नमक और हल्दी लगाकर रख दें जब तक बेस तैयार हो। ज़्यादा देर नमक में न रखें।',
+        tip_en: 'Dry pieces go into the gravy without splashing and hold their shape better.',
+        tip_hi: 'सूखे टुकड़े ग्रेवी में छींटे बिना डाले जाते हैं और आकार भी बेहतर रखते हैं।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Choose your base and cook the aromatics',
+        title_hi: 'बेस चुनें और मसाले पकाएँ',
+        time_display: '6 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 360,
+        instruction_en: 'Heat the oil in a wide pan. Add cumin seeds and let them crackle, then add the onion and cook until soft and light golden. Add ginger-garlic paste and cook for 1 minute. For a tomato base, add the tomato now with turmeric, coriander and chilli powder and cook until it breaks down. For a coconut base, skip the tomato and cook the same spices for 30 seconds with a splash of water so they do not burn.',
+        instruction_hi: 'चौड़े पैन में तेल गरम करें। जीरा चटकाएँ, फिर प्याज नरम और हल्का सुनहरा होने तक पकाएँ। अदरक-लहसुन पेस्ट डालकर 1 मिनट पकाएँ। टमाटर बेस के लिए अभी टमाटर, हल्दी, धनिया और मिर्च डालकर गलने तक पकाएँ। नारियल बेस के लिए टमाटर छोड़ें और उही मसाले थोड़े पानी के साथ 30 सेकंड चलाएँ ताकि जलें नहीं।',
+        tip_en: 'Decide coconut or tomato before this step; the two bases are not cooked the same way.',
+        tip_hi: 'इस चरण से पहले नारियल या टमाटर तय कर लें; दोनों बेस एक जैसे नहीं पकते।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Simmer the chosen base',
+        title_hi: 'चुना हुआ बेस पकाएँ',
+        time_display: '6 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 360,
+        instruction_en: 'For the tomato base, add the water and simmer for 5 minutes until the gravy is smooth and a little oil shows at the edges. For the coconut base, pour in the thick coconut milk and simmer on low for 3 to 4 minutes; do not let it boil hard.',
+        instruction_hi: 'टमाटर बेस में पानी डालकर 5 मिनट पकाएँ जब तक ग्रेवी चिकनी हो और किनारों पर तेल दिखे। नारियल बेस में गाढ़ा नारियल दूध डालकर धीमी आंच पर 3–4 मिनट पकाएँ; तेज़ उबाल न दें।',
+        tip_en: 'A fully cooked base gives the gravy its clean colour and keeps raw spice taste away.',
+        tip_hi: 'अच्छी तरह पका बेस ग्रेवी को साफ़ रंग देता है और कच्चे मसालों का स्वाद नहीं रहता।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Slide in the fish and poach gently',
+        title_hi: 'मछली डालकर धीरे पकाएँ',
+        time_display: '8 mins',
+        heat_level: 'Low flame, covered',
+        timer_seconds: 480,
+        instruction_en: 'Lower the fish pieces into the gravy one at a time in a single layer. Spoon gravy over them, cover, and simmer on low for 5 to 7 minutes, turning the pieces once with a spatula. Do not stir the pan.',
+        instruction_hi: 'मछली के टुकड़े एक-एक करके ग्रेवी में एक परत में रखें। ऊपर से ग्रेवी डालें, ढककर धीमी आंच पर 5–7 मिनट पकाएँ और एक बार स्पैटुला से पलटें। पैन में चम्मच न चलाएँ।',
+        tip_en: 'The flesh is ready when it looks opaque all the way through and flakes easily with a fork.',
+        tip_hi: 'मांस तब पका है जब हर हिस्सा सफ़ेद-अपारदर्शी दिखे और काँटे से आसानी से टुकड़े हो जाए।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Finish and rest',
+        title_hi: 'पूरा करें और रखें',
+        time_display: '3 mins',
+        heat_level: 'Off heat',
+        timer_seconds: 180,
+        instruction_en: 'Add garam masala and chopped coriander, and adjust salt. If the gravy looks thin, simmer uncovered for 2 minutes before switching off. Let the curry rest for 3 minutes off the heat before serving.',
+        instruction_hi: 'गरम मसाला और कटा धनिया डालें, नमक देख लें। ग्रेवी पतली लगे तो ढक्कन हटाकर 2 मिनट पकाएँ, फिर गैस बंद करें। परोसने से पहले 3 मिनट रख दें।',
+        tip_en: 'The gravy should coat a spoon and keep a clean spiced colour with no pale streaks.',
+        tip_hi: 'ग्रेवी चम्मच पर परत बनाए और उसका रंग साफ़ मसालेदार रहे, उसमें पीली धारियाँ न दिखें।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🐟 Fish', '⏱️ Quick Dinner', '🍛 Budget Friendly'],
+    outcome_tags: ['✅ Turned Out Perfect', '🐟 Fish', '⏱️ Quick Dinner'],
+    troubleshooting: [
+      { problem_en: 'Fish pieces break into flakes', cause_en: 'The pan was stirred, the heat was too high, or the fish simmered too long', fix_en: 'Slide pieces in without stirring, spoon gravy over them, keep the heat low and cook only 5 to 7 minutes. Turn once with a spatula instead of stirring.' },
+      { problem_en: 'Fishy smell lingers in the curry', cause_en: 'Fish was not wiped clean, oil was reused, or aromatics and acid were too little', fix_en: 'Wipe fish dry and trim any dark bloodline, use fresh oil, and add enough ginger-garlic paste. A small squeeze of lemon at the end helps; avoid overcooking the fish.' },
+      { problem_en: 'Gravy is thin and watery', cause_en: 'Too much water added, or the coconut milk was thin', fix_en: 'Simmer uncovered for 2 to 3 minutes to reduce. Use thick coconut milk for the coconut base; for the tomato base, mash a little of the cooked tomato into the gravy.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Thick coconut milk', item_hi: 'गाढ़ा नारियल दूध', substitute_en: 'Tomato base from the same recipe', substitute_hi: 'इसी रेसिपी का टमाटर बेस', taste_impact_en: 'Lighter and tangier instead of creamy', taste_impact_hi: 'क्रीमी के बजाय हल्का और खट्टा' },
+      { item_en: 'Firm white fish', item_hi: 'कड़ी सफ़ेद मछली', substitute_en: 'Prawns, peeled and deveined', substitute_hi: 'साफ़ किए झींगे', taste_impact_en: 'Firmer bite and a sweeter flavour', taste_impact_hi: 'कड़ा चबाव और थोड़ा मीठा स्वाद' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Refrigerate in an airtight container for up to 2 days. Reheat on low heat and avoid stirring hard so the fish stays in pieces.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। धीमी आंच पर गर्म करें और तेज़ चम्मच न चलाएँ ताकि मछली टुकड़ों में बनी रहे।' },
+    serving_suggestions_en: 'Serve with steamed rice or jeera rice. Roti works well with the tomato version.',
+    serving_suggestions_hi: 'उबले चावल या जीरा चावल के साथ परोसें। टमाटर वाली विधि के साथ रोटी भी अच्छी लगती है।',
+    faqs_en: [
+      'Which base should I use? Coconut gives a mild creamy gravy; tomato gives a lighter, tangy one. Both use the same fish and spices.',
+      'How do I know the fish is cooked? The flesh should be opaque all the way through and flake easily with a fork, with no translucent centre.',
+      'Why should I not stir the gravy? Fish is delicate. Spooning gravy over the pieces and turning once keeps them whole.',
+      'Can I use frozen fish? Yes, thaw it fully and wipe it dry first. Frozen fillets are thinner, so reduce the poaching time.',
+      'What should the finished gravy look like? It should coat a spoon, have a clean spiced colour and smell of cooked aromatics rather than raw fish.'
+    ],
+    faqs_hi: [
+      'कौन-सा बेस चुनूँ? नारियल हल्की क्रीमी ग्रेवी देता है, टमाटर हल्की खट्टी। दोनों में मछली और मसाले वही हैं।',
+      'मछली पकी कैसे पहचानें? मांस हर जगह सफ़ेद हो और काँटे से आसानी से टुकड़े हो; बीच में कच्चा पारदर्शी हिस्सा न रहे।',
+      'ग्रेवी क्यों नहीं चलानी? मछली नाज़ुक होती है। ऊपर से ग्रेवי डालकर एक बार पलटने से टुकड़े साबुत रहते हैं।',
+      'जमी हुई मछली चल सकती है? हां, पूरी तरह पिघलाकर पोंछ लें। फ्रोज़न फिलेट पतले होते हैं, इसलिए पकाने का समय घटाएँ।',
+      'तैयार ग्रेवी कैसी हो? चम्मच पर परत बने, रंग साफ़ मसालेदार हो और खुशबू कच्ची मछली की नहीं, पके मसालों की आए।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: 290 kcal, 24 g protein, 9 g carbohydrates, 18 g fat, and 2 g fiber. These are approximate figures from common food tables and change with the fish species, cut and how much coconut or oil you use. Not laboratory-tested results.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: 290 kcal, 24 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मछली की जाति, कट तथा नारियल या तेल की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   }
 
 ];
