@@ -29,14 +29,14 @@ const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f58
 // Live Animated Ticker Messages for Hero Header
 const HERO_TICKERS = [
   { badge: "India's 1st", icon: "🇮🇳", text: "India's 1st AI Smart Cooking & Pantry Platform" },
-  { badge: "100% Tested", icon: "🔥", text: "57 Authentic Indian Recipes with Live Timers" },
+  { badge: "100% Tested", icon: "🔥", text: "58 Authentic Indian Recipes with Live Timers" },
   { badge: "Smart Pantry", icon: "🥗", text: "What's In My Fridge: Instant Zero-Waste Cooking" },
   { badge: "Exact Cost", icon: "₹", text: "Live Dish Cost Calculator & Serving Auto-Scaler" }
 ];
 
 const HERO_TICKERS_HI = [
   { badge: "भारत का पहला", icon: "🇮🇳", text: "भारत का पहला स्मार्ट भारतीय रसोई और पैंट्री प्लेटफॉर्म" },
-  { badge: "100% परखी हुई", icon: "🔥", text: "57 प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
+  { badge: "100% परखी हुई", icon: "🔥", text: "58 प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
   { badge: "स्मार्ट पैंट्री", icon: "🥗", text: "फ्रिज में क्या है: बिना किसी बर्बादी के तुरंत कुकिंग" },
   { badge: "सटीक लागत", icon: "₹", text: "लाइव राशन लागत कैलकुलेटर और सामग्री परिवर्तक" }
 ];

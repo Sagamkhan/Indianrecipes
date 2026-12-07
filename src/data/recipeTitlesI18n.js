@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'crispy-masala-dosa': 'Crispy Masala Dosa with Spiced Potato Masala',
   'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
   'butter-chicken': 'Restaurant Style Butter Chicken',
   'paneer-butter-masala': 'Shahi Paneer Butter Masala',
@@ -65,6 +66,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'crispy-masala-dosa': 'कुरकुरा मसाला दोसा (आलू भरावन के साथ)',
   'hyderabadi-dum-biryani': 'शाही हैदराबादी दम बिरयानी',
   'butter-chicken': 'बटर चिकन मुर्ग मखनी',
   'paneer-butter-masala': 'शाही पनीर बटर मसाला',
@@ -117,6 +119,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'crispy-masala-dosa': 'घर की तवा पर बनने वाला कुरकुरा मसाला दोसा, जिसमें चावल-उड़द का खमीर वाला बैटर पतला फैलाकर सुनहरा किनारा बनाया जाता है। सरसों, करी पत्ते और हल्के मसालों वाला आलू भरावन नरम रहता है।',
   'hyderabadi-dum-biryani': 'शाही मुगलाई परंपरा का लाजवाब व्यंजन। लंबे दानेदार बासमती चावल, केसर युक्त गुनगुने दूध, कुरकुरी सुनहरी बरिस्ता प्याज और खास खड़े मसालों के साथ धीमी कोयला आंच पर पकी सुगंधित दम बिरयानी।',
   'butter-chicken': 'दिल्ली और पंजाब का विश्व प्रसिद्ध व्यंजन। तंदूरी फ्लेवर वाले रसीले चिकन के टुकड़ों को मखमली टमाटर-काजू की ग्रेवी, ताज़ा मक्खन, मलाई और भुनी कसूरी मेथी के साथ धीमी आंच पर पकाया जाता है।',
   'paneer-butter-masala': 'उत्तर भारतीय शाकाहारी दावतों का सबसे लोकप्रिय व्यंजन। ताज़ा नरम पनीर के टुकड़ों को मक्खन और काजू की मखमली ग्रेवी में हल्की मिठास और सुगंधित कसूरी मेथी के साथ तैयार किया जाता है।',

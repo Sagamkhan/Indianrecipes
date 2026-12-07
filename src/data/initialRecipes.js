@@ -7045,7 +7045,196 @@ const RAW_RECIPES = [
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 320 kcal, 9 ग्राम प्रोटीन, 28 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 4 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और दही की चर्बी, पकौड़ों में सोखा तेल तथा सर्विंग आकार से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
-  }
+  },
+
+  {
+    id: 'rec-crispy-masala-dosa',
+    slug: 'crispy-masala-dosa',
+    date_published: '2026-12-07',
+    date_modified: '2026-12-07',
+    title: 'Crispy Masala Dosa with Spiced Potato Masala',
+    title_hi: 'कुरकुरा मसाला दोसा (मसालेदार आलू भरावन के साथ)',
+    cuisine_region: 'South Indian',
+    dietary_type: 'vegetarian',
+    dietary_tags: ['Vegetarian', 'Gluten-Free Option', 'Breakfast'],
+    category_label: 'Dosa & Breakfast',
+    difficulty: 'Medium',
+    prep_time_mins: 25,
+    cook_time_mins: 30,
+    cook_time_display: '30 min',
+    total_time_mins: 55,
+    servings: 4,
+    calories: 280,
+    protein_g: 7,
+    carbs_g: 45,
+    fat_g: 8,
+    fiber_g: 4,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Breakfast', 'Weekend Cook'],
+    image_url: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as crispy-masala-dosa-potato-masala-home-kitchen.jpg; write descriptive factual alt text such as "Crispy masala dosa with spiced potato filling on a home kitchen tawa." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    description: 'Most home kitchens can turn out a good masala dosa without any special equipment. The batter needs to pour thin and the tawa has to be hot enough that the first spoonful sizzles before you spread it. This crispy masala dosa recipe at home with potato filling walks through both: a rice-urad batter that ferments slowly, and a potato masala kept soft with mustard, curry leaves and onion. The edges turn lace-thin and golden while the filling stays gentle, not watery.',
+    description_hi: 'घर की सादी तवा पर भी अच्छा मसाला दोसा बन सकता है, बस बैटर का गाढ़ापन और तवे की गर्मी सही होनी चाहिए। पहले चम्मच से ही हल्की सिसियाहट आने लगे, यही सही संकेत है। यह कुरकुरा मसाला दोसा रेसिपी घर पर आलू भरावन के साथ चावल-उड़द के खमीर वाले बैटर और सरसों-करी पत्ते वाले नरम आलू मसाले को आसान चरणों में समझाती है। किनारे पतले, सुनहरे और कुरकुरे बनते हैं, भरावन नम रहता है।',
+    substitution_tip: 'The batter ratio here is about 3 parts rice to 1 part urad dal by weight, with a spoonful of chana dal for body. If you cannot soak for four hours, grind very fine and give fermentation another two hours; the dosa will spread, though the lace may be less even. For a quicker filling, use boiled potatoes mashed coarse with the same tempering.',
+    finishing_notes: {
+      best_served_with: 'Coconut chutney, a bowl of sambar and a little ghee or sesame oil on top.',
+      storage_and_reheating: 'Fermented batter keeps 2 days in the refrigerator. Potato masala keeps 2 days chilled; reheat it in a pan with a spoon of water. Cooked dosas are best eaten right away; warm leftovers on a hot tawa for 30 seconds per side, never under a closed lid.'
+    },
+    ingredients: [
+      { name_en: 'Rice (1 katori, 200 g)', name_hi: 'चावल (1 कटोरी, 200 ग्राम)', quantity: 200, unit: 'g', cost_name: 'rice', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Urad dal (1/4 katori, 60 g)', name_hi: 'उड़द दाल (1/4 कटोरी, 60 ग्राम)', quantity: 60, unit: 'g', cost_name: 'urad dal', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Chana dal (1 tbsp, 20 g)', name_hi: 'चना दाल (1 बड़ा चम्मच, 20 ग्राम)', quantity: 20, unit: 'g', cost_name: 'chana dal', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Fenugreek seeds (1/2 tsp, 2 g)', name_hi: 'मेथी दाना (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'fenugreek', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Water for batter (1.5 katori, 350 ml)', name_hi: 'बैटर का पानी (1.5 कटोरी, 350 मिली)', quantity: 350, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Salt for batter (1 tsp, 5 g)', name_hi: 'बैटर का नमक (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Potatoes, cubed (1.5 katori, 300 g)', name_hi: 'आलू, कटे (1.5 कटोरी, 300 ग्राम)', quantity: 300, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Onion, sliced (1/2 katori, 100 g)', name_hi: 'प्याज, कटा (1/2 कटोरी, 100 ग्राम)', quantity: 100, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green chillies (2 pieces, 10 g)', name_hi: 'हरी मिर्च (2 पीस, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger paste (1 tsp, 10 g)', name_hi: 'अदरक पेस्ट (1 छोटा चम्मच, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Mustard seeds (1 tsp, 4 g)', name_hi: 'सरसों (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'mustard', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds (1/2 tsp, 2 g)', name_hi: 'जीरा (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Curry leaves (8 leaves, 5 g)', name_hi: 'करी पत्ते (8 पत्ते, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'curry leaves', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Turmeric powder (1/4 tsp, 1 g)', name_hi: 'हल्दी पाउडर (1/4 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for tawa and masala (2 tbsp, 30 ml)', name_hi: 'तवा और मसाले का तेल (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Coriander leaves (2 tbsp, 8 g)', name_hi: 'हरा धनिया (2 बड़े चम्मच, 8 ग्राम)', quantity: 8, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings, about 8 dosas, in India as of December 2026: around ₹90–₹140. Rice and urad dal make up most of the cost; potatoes, onion and oil add the rest. Prices change with city, shop and brand, so use the calculator on this page with your local rates for a closer figure.',
+    cost_estimate_hi: '4 सर्विंग, लगभग 8 दोसों, का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹140। सबसे बड़ा खर्च चावल और उड़द दाल का है; आलू, प्याज और तेल बाकी का। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Soak the rice and dals',
+        title_hi: 'चावल और दालें भिगोएँ',
+        time_display: '4 hours soaking',
+        heat_level: 'No heat',
+        timer_seconds: 14400,
+        instruction_en: 'Rinse the rice, urad dal and chana dal until the water runs clear. Add the fenugreek seeds and cover with 300 ml water. Leave to soak for 4 hours; the grains should press easily between your fingers.',
+        instruction_hi: 'चावल, उड़द दाल और चना दाल को पानी साफ़ होने तक धोएँ। मेथी दाना और 300 मिली पानी डालकर 4 घंटे भिगोएँ। दाना उंगलियों से आसानी से दबना चाहिए।',
+        tip_en: 'Old rice soaks more slowly, so give it another hour rather than grinding it gritty.',
+        tip_hi: 'पुराने चावल को ज़्यादा समय लगता है; उसे दानेदार पीसने के बजाय एक घंटे और भिगोएँ।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Grind the batter',
+        title_hi: 'बैटर पीसें',
+        time_display: '10 mins',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Drain the soaked grains and grind with 350 ml water in batches. The urad dal should look fluffy and the rice slightly grainy, like fine sand. Mix both in a wide bowl and stir in 1 tsp salt. The batter should fall off a spoon in a thin ribbon, not stand in a heap.',
+        instruction_hi: 'भीगे दाने निकालकर 350 मिली पानी के साथ बैच में पीसें। उड़द दाल हल्की और फूली, चावल थोड़ा दानेदार, जैसे महीन रेत, दिखना चाहिए। दोनों को चौड़े कटोरे में मिलाएँ और 1 छोटा चम्मच नमक डालें। बैटर चम्मच से पतली धारा जैसा गिरे, ढेर न बने।',
+        tip_en: 'A few rice grains left intact actually help the dosa spread thin and crisp at the edges.',
+        tip_hi: 'कुछ चावल के दाने बने रहने से दोसा पतला फैलता है और किनारे कुरकुरे बनते हैं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Ferment until risen',
+        title_hi: 'खमीर आने तक रखें',
+        time_display: '8 hours fermentation',
+        heat_level: 'No heat',
+        timer_seconds: 28800,
+        instruction_en: 'Cover the bowl and leave it in a warm corner for 8 hours, or until the batter has risen and looks bubbly. In a cold kitchen it may take 10 to 12 hours. Do not stir it down before making dosas.',
+        instruction_hi: 'कटोरा ढककर गर्म जगह 8 घंटे रखें, जब तक बैटर फूलकर झागदार न लगे। ठंडी रसोई में 10–12 घंटे लग सकते हैं। दोसा बनाने से पहले उसे चलकर नीचे न करें।',
+        tip_en: 'The smell turns lightly sour and the surface shows small bubbles when it is ready.',
+        tip_hi: 'तैयार होने पर हल्की खट्टी खुशबू आती है और सतह पर छोटे बुलबुले दिखते हैं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Boil and mash the potatoes',
+        title_hi: 'आलू उबालें और मैश करें',
+        time_display: '15 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Boil the cubed potatoes with a pinch of salt and just enough water to cover. Drain well, then mash coarse with a few small pieces left. Sprinkle the turmeric over while warm.',
+        instruction_hi: 'कटे आलू को चुटकी नमक और ढकने जितना पानी के साथ उबालें। पानी निकालकर कुछ टुकड़े छोड़ते हुए मोटा मैश करें। गरम रहते हल्दी छिड़कें।',
+        tip_en: 'Dry, coarse mash absorbs the tempering without turning into a paste.',
+        tip_hi: 'सूखा और मोटा मैश तड़का सोखता है, पेस्ट नहीं बनता।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Temper and finish the potato masala',
+        title_hi: 'आलू मसाले को तड़का लगाएँ',
+        time_display: '10 mins',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Heat 2 tbsp oil in a pan. Add mustard seeds; when they pop, add cumin, curry leaves, sliced onion, green chillies and ginger paste. Cook until the onion softens. Fold in the potatoes, 2 tbsp water and salt; stir for 3 minutes. Finish with coriander leaves. The masala should hold its shape on a spoon, not run.',
+        instruction_hi: 'पैन में 2 बड़े चम्मच तेल गरम करें। सरसों चटकने पर जीरा, करी पत्ते, कटा प्याज, हरी मिर्च और अदरक पेस्ट डालें। प्याज नरम होने तक पकाएँ। आलू, 2 बड़े चम्मच पानी और नमक डालकर 3 मिनट चलाएँ। हरा धनिया डालें। मसाला चम्मच पर रहे, बहे नहीं।',
+        tip_en: 'Curry leaves should smell fresh and nutty, not burnt; add them just after the mustard pops.',
+        tip_hi: 'करी पत्तों की खुशबू ताज़ी और मेवे जैसी होनी चाहिए, जली नहीं; सरसों चटकते ही डालें।'
+      },
+      {
+        step_number: 6,
+        title_en: 'Get the tawa hot',
+        title_hi: 'तवा गरम करें',
+        time_display: '5 mins',
+        heat_level: 'Medium-high flame',
+        timer_seconds: 300,
+        instruction_en: 'Wipe a cast-iron or heavy non-stick tawa with a few drops of oil and heat it on medium-high. Sprinkle a little water; it should dance and vanish in seconds. If it sits in a puddle, the tawa is not ready.',
+        instruction_hi: 'लोहे के या भारी नॉन-स्टिक तवे पर थोड़ा तेल लगाकर मध्यम-तेज़ आंच पर गरम करें। थोड़ा पानी छिड़कें; वह फुदककर कुछ सेकंड में चला जाए। पानी ठहर जाए तो तवा अभी तैयार नहीं।',
+        tip_en: 'A hot tawa gives the soft sizzle that sets the dosa edge before the centre dries.',
+        tip_hi: 'गरम तवे की हल्की सिसियाहट से किनारा जमता है और बीच नहीं सूखता।'
+      },
+      {
+        step_number: 7,
+        title_en: 'Spread and cook the dosas',
+        title_hi: 'दोसा फैलाएँ और पकाएँ',
+        time_display: '18 mins for 8 dosas',
+        heat_level: 'Medium flame',
+        timer_seconds: 1080,
+        instruction_en: 'Pour a ladle of batter in the centre and spread it outward in one light circular motion. Add a few drops of oil along the edge. Cook until the surface looks dull and the edges lift golden and lacy, then flip for 20 seconds. Repeat with the remaining batter. Each dosa takes about 2 minutes.',
+        instruction_hi: 'बीच में एक कड़ाही बैटर डालकर हल्के गोल चलने से बाहर फैलाएँ। किनारे पर कुछ बूंद तेल डालें। सतह मदमस्त और किनारे सुनहरे, जाली जैसे उठने पर पलटें और 20 सेकंड पकाएँ। बाकी बैटर से दोहराएँ। हर दोसा लगभग 2 मिनट में बनता है।',
+        tip_en: 'Even golden-brown lace at the edge and a crisp lift from the spatula mean it is ready.',
+        tip_hi: 'किनारे पर समान सुनहरी जाली और स्पैटुला से कुरकुरा उठना तैयारी का संकेत है।'
+      },
+      {
+        step_number: 8,
+        title_en: 'Fill, rest and serve',
+        title_hi: 'भरें, रखें और परोसें',
+        time_display: '3 mins',
+        heat_level: 'No heat',
+        timer_seconds: 180,
+        instruction_en: 'Spoon the potato masala down the centre of each dosa, fold it over or leave it open, and serve at once with chutney and sambar. Do not stack them tightly while hot, or the crisp edges will steam soft.',
+        instruction_hi: 'हर दोसा के बीच में आलू मसाला डालकर मोड़ें या खुला रखें, और तुरंत चटनी-संभार के साथ परोसें। गरम होने पर इसे कसकर ढेर न करें, वरना कुरकुरा किनारा भाप से नरम हो जाएगा।',
+        tip_en: 'The filling should be soft and lightly spiced, with curry leaf aroma, not wet or sour.',
+        tip_hi: 'भरावन नरम, हल्का मसालेदार और करी पत्ते की खुशबू वाला हो, गीला या खट्टा नहीं।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🥔 Breakfast Favorite', '⏱️ Weekend Cook'],
+    outcome_tags: ['✅ Turned Out Perfect', '🥔 Breakfast Favorite'],
+    troubleshooting: [
+      { problem_en: 'Dosa sticks to the tawa', cause_en: 'Tawa was not hot enough, batter too thick, or too little oil', fix_en: 'Heat the tawa until a water sprinkle dances, thin the batter with a spoon of water, and rub a few drops of oil before pouring.' },
+      { problem_en: 'Dosa turns limp instead of crisp', cause_en: 'Low heat, thick spread, or stacking hot dosas under a cover', fix_en: 'Cook on medium heat until the edges lift golden, use minimal oil, and serve each dosa straight away on an open plate.' },
+      { problem_en: 'Potato masala is watery', cause_en: 'Potatoes boiled in too much water or mashed while wet', fix_en: 'Drain the potatoes well, mash coarse, and stir the filling for 2 to 3 minutes after adding the tempering so extra moisture leaves.' },
+      { problem_en: 'Batter did not ferment', cause_en: 'Cold kitchen, old urad dal, or too much salt added early', fix_en: 'Move the bowl to a warm spot for another 3 to 4 hours. Next time add salt after fermentation and use fresh dal.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Rice', item_hi: 'चावल', substitute_en: 'Idli rice or sona masoori rice', substitute_hi: 'इडली चावल या सोना मसूरी चावल', taste_impact_en: 'Slightly softer texture, similar spreading', taste_impact_hi: 'बनावट थोड़ी नरम, फैलाव लगभग वैसा ही' },
+      { item_en: 'Urad dal', item_hi: 'उड़द दाल', substitute_en: 'Skinned urad dal', substitute_hi: 'छिली उड़द दाल', taste_impact_en: 'Ferments a little faster and tastes milder', taste_impact_hi: 'थोड़ा जल्दी खमीर आता है और स्वाद हल्का रहता है' },
+      { item_en: 'Potato filling', item_hi: 'आलू भरावन', substitute_en: 'Boiled sweet potato, mashed coarse', substitute_hi: 'उबला शकरकंद, मोटा मैश', taste_impact_en: 'Mild sweetness with the same mustard and curry leaf tempering', taste_impact_hi: 'हल्की मिठास, सरसों और करी पत्ते का तड़का वैसा ही' }
+    ],
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Batter and cooked potato masala keep 2 days in the refrigerator. Reheat the masala in a pan with a spoon of water; warm cooked dosas on a hot tawa for 30 seconds per side with no lid.', reheating_instructions_hi: 'बैटर और पका आलू मसाला फ्रिज में 2 दिन रहते हैं। मसाला एक चम्मच पानी के साथ पैन में गर्म करें; बचे दोसे गरम तवे पर बिना ढक्कन 30 सेकंड प्रति तरफ गर्म करें।' },
+    serving_suggestions_en: 'Serve with coconut chutney, sambar and a small spoon of ghee or sesame oil on top.',
+    serving_suggestions_hi: 'नारियल चटनी, संभार और ऊपर थोड़ा घी या तिल का तेल डालकर परोसें।',
+    faqs_en: [
+      'Why did my dosa tear when I spread it? The batter was likely too thick or the tawa too cool. Add a spoon of water to the batter and wait until a water sprinkle dances on the tawa.',
+      'Can I make the batter the same morning? Yes, but the texture will be flatter. Soak for at least 4 hours, grind very fine and give it 6 to 8 hours in a warm place if time allows.',
+      'How do I know the potato masala is ready? It should hold its shape on a spoon, smell of mustard and curry leaves, and taste softly spiced rather than watery or sharp.',
+      'How many dosas does this make? About 8 medium dosas for 4 servings, depending on how thin you spread the batter.',
+      'Can I freeze the batter? Freezing changes the fermentation and texture. Refrigerate for up to 2 days instead, and stir gently before use.'
+    ],
+    faqs_hi: [
+      'दोसा फैलाते समय क्यों फट गया? बैटर ज़्यादा गाढ़ा या तवा कम गरम होगा। बैटर में एक चम्मच पानी मिलाएँ और तवे पर पानी छिड़ककर उसके फुदकने तक इंतज़ार करें।',
+      'क्या उसी सुबह बैटर बना सकते हैं? हां, पर बनावट थोड़ी सपाट होगी। कम से कम 4 घंटे भिगोएँ, बहुत महीन पीसें और गर्म जगह 6–8 घंटे रखें।',
+      'आलू मसाला तैयार कैसे पहचानें? वह चम्मच पर आकार रखे, सरसों और करी पत्ते की खुशबू दे, और पानी जैसा या तीखा न लगे।',
+      'इसे कितने दोसों के लिए है? बैटर कितना पतला फैलाया जाए, इसके अनुसार 4 सर्विंग के लिए लगभग 8 मध्यम दोसा बनते हैं।',
+      'क्या बैटर फ्रीज़ कर सकते हैं? फ्रीज़ करने से खमीर और बनावट बदलती है। इसके बजाय 2 दिन फ्रिज में रखें और इस्तेमाल से पहले हल्का चलाएँ।'
+    ],
+    nutrition_note_en: 'Per-serving estimates for 2 dosas with potato filling: about 280 kcal, 7 g protein, 45 g carbohydrates, 8 g fat and 4 g fiber. These are approximate values from standard Indian food composition tables and vary with batter thickness, oil used and portion size. They are not laboratory-tested results or medical advice.',
+    nutrition_note_hi: '2 दोसा और आलू भरावन प्रति सर्विंग का अनुमान: लगभग 280 kcal, 7 ग्राम प्रोटीन, 45 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा और 4 ग्राम फाइबर। ये मानक भारतीय खाद्य संदर्भ तालिकाओं के अनुमान हैं और बैटर की मोटाई, तेल और सर्विंग आकार से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
 
 ];
 

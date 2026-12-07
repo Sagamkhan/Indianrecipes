@@ -30,13 +30,13 @@ export function clampText(text, maxChars) {
 export const HOMEPAGE_METADATA = {
   en: {
     title: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
-    description: 'Explore 57 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
+    description: 'Explore 58 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
     ogTitle: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
     ogDescription: 'Cook authentic Indian food recipes with live step timers, ₹ grocery cost calculator & smart fridge ingredient finder.',
   },
   hi: {
     title: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
-    description: 'ज़ायका पर 57 घरेलू भारतीय रेसिपीज़ देखें—पनीर रेसिपी, दम बिरयानी, कुकर दाल और चाट—लाइव स्टेप टाइमर और ₹ लागत गाइड के साथ। आज ही खाना बनाना शुरू करें।',
+    description: 'ज़ायका पर 58 घरेलू भारतीय रेसिपीज़ देखें—पनीर रेसिपी, दम बिरयानी, कुकर दाल और चाट—लाइव स्टेप टाइमर और ₹ लागत गाइड के साथ। आज ही खाना बनाना शुरू करें।',
     ogTitle: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
     ogDescription: 'ज़ायका पर पारंपरिक भारतीय व्यंजन बनाएं लाइव कुकिंग टाइमर, ₹ बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।',
   }
@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'crispy-masala-dosa': {
+    en: {
+      title: 'Crispy Masala Dosa with Potato Masala | Zaayka',
+      description: 'Make crispy masala dosa at home with soft spiced potato. This crispy masala dosa recipe at home with potato filling uses a hot tawa—start cooking today.'
+    },
+    hi: {
+      title: 'कुरकुरा मसाला दोसा रेसिपी | Zaayka',
+      description: 'घर पर कुरकुरा मसाला दोसा बनाएं नरम मसालेदार आलू भरावन के साथ। चावल-उड़द बैटर, गरम तवा और सरसों-करी पत्ते का तड़का—आज ही बनाएँ।'
+    }
+  },
   'hyderabadi-dum-biryani': {
     en: {
       title: "Hyderabadi Chicken Dum Biryani Recipe (80m) | Zaayka",

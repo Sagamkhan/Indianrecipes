@@ -136,6 +136,7 @@ const SIBLING_CLUSTER_MAP = {
   'veg-pulao': ['royal-shahi-pulao', 'tikka-dum-biryani', 'curd-rice', 'mumbai-street-style-tawa-pulao-leftover-rice'],
   'restaurant-style-jeera-rice-fluffy': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'veg-pulao'],
   'mumbai-street-style-tawa-pulao-leftover-rice': ['veg-pulao', 'delhi-style-crispy-aloo-tikki-chaat', 'street-style-masala-maggi-roasted-peanuts', 'instant-suji-rava-uttapam-without-curd'],
+  'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 
   // Royal Mughlai
