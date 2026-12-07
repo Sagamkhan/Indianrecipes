@@ -1,7 +1,7 @@
 /**
  * Zaayka Hidden Admin Portal — 6-Layer Fortress Security & Authentication
  * 
- * Layer 1: Environment-Based SHA-256 Hashed Credentials (Zero plaintext in code)
+ * Layer 1: Server-side SHA-256 credential verification (no hashes in the browser bundle)
  * Layer 2: 2-Step Verification (Username & Password + 6-Digit Secret Security PIN)
  * Layer 3: Brute-Force Lockout Protection (3 attempts = 15-minute lockout)
  * Layer 4: Auto-Logout Inactivity Timer (15 Minutes of idle time)
@@ -16,10 +16,7 @@ const STORAGE_KEYS = {
   LOCKOUT: 'zaayka_admin_lockout_v1'
 };
 
-// SHA-256 Fallbacks (matches default Noorafza@786 / Aslam@786 / 786420)
-const DEFAULT_USER_HASH = '42d5ed5606f530f8dc58e5967afc783b43fbf68b0f555c8a1463c3b6c68c8d3c';
-const DEFAULT_PASS_HASH = '532dd8b007a25834c8792ab9128b823ad07d7021e308cc1e390e4352f5619a84';
-const DEFAULT_PIN_HASH  = '5ae79ff8b46895ad7f2bc759032a7239a77d8d985a9b3be65a84d8e032606bb0';
+const ADMIN_VERIFY_URL = '/api/admin-verify';
 
 /**
  * Native Web Crypto SHA-256 hashing
@@ -36,22 +33,36 @@ export async function sha256(str) {
  * Layer 1: Verify Step 1 (Username & Password) against SHA-256 hashes
  */
 export async function verifyStep1Credentials(username, password) {
-  const targetUserHash = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADMIN_USER_HASH) || DEFAULT_USER_HASH;
-  const targetPassHash = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADMIN_PASS_HASH) || DEFAULT_PASS_HASH;
-
-  const userHash = await sha256(username.trim());
-  const passHash = await sha256(password.trim());
-
-  return userHash === targetUserHash && passHash === targetPassHash;
+  try {
+    const res = await fetch(ADMIN_VERIFY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ step: 1, username, password })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return data?.valid === true;
+  } catch (_) {
+    return false;
+  }
 }
 
 /**
  * Layer 2: Verify Step 2 (6-Digit Secret Security PIN) against SHA-256 hash
  */
 export async function verifyStep2Pin(pin) {
-  const targetPinHash = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADMIN_PIN_HASH) || DEFAULT_PIN_HASH;
-  const pinHash = await sha256(pin.trim());
-  return pinHash === targetPinHash;
+  try {
+    const res = await fetch(ADMIN_VERIFY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ step: 2, pin })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return data?.valid === true;
+  } catch (_) {
+    return false;
+  }
 }
 
 /**
@@ -116,7 +127,7 @@ export function createAdminSession(username) {
   try {
     const session = {
       token: `zk_sec_${Math.random().toString(36).substring(2)}_${Date.now()}`,
-      username: username || 'Noorafza@786',
+      username: username || 'admin',
       createdAt: Date.now(),
       expiresAt: Date.now() + 2 * 60 * 60 * 1000 // 2 Hours max lifespan
     };

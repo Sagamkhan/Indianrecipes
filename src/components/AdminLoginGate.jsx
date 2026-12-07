@@ -335,7 +335,7 @@ export default function AdminLoginGate({ onLoginSuccess, onNavigate }) {
                 </button>
               </div>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 text-center">
-                Enter your secret security PIN configured in .env (default: 786420)
+                Enter your secret security PIN (verified server-side)
               </p>
             </div>
 
