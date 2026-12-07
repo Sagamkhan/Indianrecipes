@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'karela-fry': 'Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)',
   'veg-fried-rice': 'Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)',
   'pav-bhaji': 'Mumbai Street Style Pav Bhaji with Butter-Toasted Pav',
   'mumbai-vada-pav': 'Mumbai Vada Pav with Dry Garlic Chutney',
@@ -70,6 +71,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'karela-fry': 'करेला फ्राई (कम कड़वाहट, घर की विधि)',
   'veg-fried-rice': 'इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)',
   'pav-bhaji': 'मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव)',
   'mumbai-vada-pav': 'मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ)',
@@ -127,6 +129,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'karela-fry': 'पतली कटी करेला को नमक लगाकर रखने, निचोड़ने और तेज़ भूनने से कड़वाहट कम होती है। किनारे हल्के कुरकुरे और मसालों की खुशबू—रोटी-दाल के साथ परोसें।',
   'veg-fried-rice': 'ठंडे और अलग किए चावल व तेज़ आंच से बनी इंडो-चाइनीज़ वेज फ्राइड राइस। सब्ज़ियाँ कुरकुरी रहती हैं, दाने चिपकते नहीं और सोया-लहसुन की खुशबू आती है।',
   'pav-bhaji': 'नरम पकाई और अच्छी तरह मैश सब्ज़ियाँ, धीमी आंच पर पके मसाले और ऊपर मक्खन की हल्की चमक—यही घर की पाव भाजी है। मक्खन से सेंके पाव, प्याज और नींबू के साथ परोसें।',
   'mumbai-vada-pav': 'मुंबई का लोकप्रिय शाम का नाश्ता—मसालेदार आलू का मोटा भरावन, हल्का बेसन खोल और सूखी लहसुन चटनी के साथ पाव। सरसों और करी पत्तों की खुशबू इसे घर पर भी वैसा ही बनाती है।',

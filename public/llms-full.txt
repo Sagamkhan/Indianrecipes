@@ -47,7 +47,7 @@
 39. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
 40. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
 41. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
-42. [Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
+42. [Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
 43. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
 44. [Mumbai Vada Pav with Dry Garlic Chutney](#recipe-mumbai-vada-pav) — Mumbai Street Food (Street Food & Chaat)
 45. [Mumbai Street Style Pav Bhaji with Butter-Toasted Pav](#recipe-pav-bhaji) — Mumbai Street Food (Street Food & Chaat)
@@ -4146,64 +4146,68 @@ A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to 
 ---
 
 <a id="recipe-karela-fry"></a>
-## 42. Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)
+## 42. Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)
 - **Canonical URL**: https://www.zaayka.in/recipe/karela-fry
-- **Hindi Title**: करेला फ्राई (कम कड़वाहट वाला स्टिर-फ्राई)
+- **Hindi Title**: करेला फ्राई (कम कड़वाहट, घर की विधि)
 - **Cuisine Region**: North Indian
 - **Category**: Sabzi & Curries
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
-- **Prep Time**: 10 minutes | **Cook Time**: 12 minutes | **Total Time**: 22 minutes
+- **Prep Time**: 30 minutes | **Cook Time**: 10 minutes | **Total Time**: 40 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹44 for 4 servings (~₹11 / serving)
+- **Estimated Grocery Cost (India)**: ₹166 for 4 servings (~₹42 / serving)
 - **Nutrition Facts (Per Serving)**: 150 kcal, 3g Protein, 8g Carbs, 10g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Karela Fry takes approximately 22 minutes to prepare (10 mins prep, 12 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹44 (~₹11 per person). Core ingredients include , , , .
+Karela Fry takes approximately 40 minutes to prepare (30 mins prep, 10 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹166 (~₹42 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This karela fry is a quick pan dish for people who find bitter gourd too strong. The key technique is salting the sliced bitter gourd and letting it rest so the bitter compounds come out, then squeezing it gently before cooking. There is no onion-tomato gravy here; that is the separate karela sabzi recipe. The salting takes the sharpness down without washing out all the flavour, and the gentle squeeze keeps the pieces tender rather than crumbling. It works well for a weeknight dinner or for a fast meal when a head of karela is waiting in the fridge. When done well, the karela has crisp edges, a mellowed bitterness, and a rich browned colour from the spices.
+Karela can taste harsh if you treat it like any other vegetable. Thin slices draw out more moisture, and a short rest with salt pulls some of that bitterness away before the pan comes out. In this karela fry, you salt the rounds, let them sit, then press out the liquid and fry on a steady heat so the edges brown without turning soft. This is a stir-fry, not the stuffed or gravy-style karela sabzi, so the focus stays on sliced pieces and simple spices. Follow this approach for how to make less bitter karela fry at home while keeping karela’s own flavour on the plate.
 
 ### Ingredients List (for 4 Servings)
-- 150 g undefined [Vegetables]
-- 1 tsp undefined [Spices]
-- 1 tbsp undefined [Fats]
-- 1 tsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 1 tsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 0.25 tsp undefined [Spices]
-- 0.25 tsp undefined [Pantry]
+- 300 g undefined [Vegetables]
+- 7 g undefined [Spices]
+- 30 ml undefined [Fats]
+- 4 g undefined [Spices]
+- 1 g undefined [Spices]
+- 2 g undefined [Spices]
+- 1 g undefined [Spices]
+- 1 g undefined [Pantry]
+- 0.5 g undefined [Spices]
+- 1 g undefined [Spices]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (15 mins) [Heat: No heat]
+#### Step 1: undefined (5 mins prep) [Heat: No heat]
 
 
-#### Step 2: undefined (2 mins) [Heat: No heat]
+#### Step 2: undefined (20 mins resting) [Heat: No heat]
 
 
-#### Step 3: undefined (6 mins) [Heat: Medium flame]
+#### Step 3: undefined (5 mins prep) [Heat: No heat]
+
+
+#### Step 4: undefined (10 mins cooking) [Heat: Medium flame]
 
 
 ### Smart Ingredient Substitutions
-If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.
+If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly before squeezing. A tiny pinch of jaggery can soften the edge, but do not make it sweet. Lemon juice added at the end gives brightness without extra water if you skip amchur.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Dal-chawal, roti or phulka, or a simple dal-rice plate.
-- **Storage & Reheating**: Refrigerate for up to 2 days in an airtight container. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.
+- **Best Served With**: Hot roti or phulka with dal-chawal works well, or serve alongside plain rice and a simple dal.
+- **Storage & Reheating**: Refrigerate in a sealed box for up to 2 days. Reheat in a pan on low heat with a few drops of oil; microwaving softens the edges.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Karela Fry (Bitter Gourd Stir-Fry, Less Bitter) and how do the built-in step timers work?**
-A: Karela Fry (Bitter Gourd Stir-Fry, Less Bitter) requires a total of 22 minutes (10 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) and how do the built-in step timers work?**
+A: Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) requires a total of 40 minutes (30 minutes of active prep and 10 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Karela Fry (Bitter Gourd Stir-Fry, Less Bitter) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)?**
-A: Core ingredients for 4 servings feature Karela (bitter gourd), medium, Salt (for rubbing/debittering), Oil, Cumin seeds. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.
+**Q: What are the key ingredient measurements and recommended substitutions for Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)?**
+A: Core ingredients for 4 servings feature Karela (bitter gourd), medium (2 katori, 300 g), Salt for salting karela (1.5 tsp, 7 g), Oil (2 tbsp, 30 ml), Cumin seeds (1 tsp, 4 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly before squeezing. A tiny pinch of jaggery can soften the edge, but do not make it sweet. Lemon juice added at the end gives brightness without extra water if you skip amchur.
 
-**Q: How do I store leftover Karela Fry (Bitter Gourd Stir-Fry, Less Bitter) and what is the best reheating method?**
-A: Refrigerate for up to 2 days in an airtight container. Reheat in a pan on low heat with a few drops of oil to restore texture; microwave works but may soften more.
+**Q: How do I store leftover Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) and what is the best reheating method?**
+A: Refrigerate in a sealed box for up to 2 days. Reheat in a pan on low heat with a few drops of oil; microwaving softens the edges.
 
 ---
 

@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'karela-fry': {
+    en: {
+      title: 'Karela Fry: Less Bitter Home Style | Zaayka',
+      description: 'Make karela fry less bitter at home. This guide shows how to make less bitter karela fry at home with salting, resting, and a quick pan-fry—start now.'
+    },
+    hi: {
+      title: 'करेला फ्राई रेसिपी (कम कड़वाहट) | Zaayka',
+      description: 'घर पर कम कड़वाहट वाला करेला फ्राई बनाएं। नमक लगाकर रखना, निचोड़ना और तेज़ भून से गोलियाँ कुरकुरी बनें—आज ही बनाएं।'
+    }
+  },
   'veg-fried-rice': {
     en: {
       title: 'Veg Fried Rice (Non-Sticky) Recipe | Zaayka',
