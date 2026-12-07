@@ -30,7 +30,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
     : 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka';
   const pageDesc = isHi
     ? 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
-    : 'Browse 35 Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with step timers, ₹ cost, and home-kitchen guidance.';
+    : 'Browse 57 Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with step timers, ₹ cost, and home-kitchen guidance.';
 
   const collectionSchema = generateCollectionPageJsonLd({
     title: pageTitle,

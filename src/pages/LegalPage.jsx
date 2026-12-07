@@ -1183,7 +1183,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
                     <li><a href={isHi ? '/hi' : '/'} className="hover:text-[#C2410C] block">{isHi ? 'होम पेज (मुख्य व्यंजन)' : 'Home (Featured Dishes)'}</a></li>
-                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 35 प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (35)'}</a></li>
+                    <li><a href={isHi ? '/hi/recipes' : '/recipes'} className="hover:text-[#C2410C] block">{isHi ? 'सभी 57 प्रामाणिक रेसिपीज़' : 'All Recipes Catalog (57)'}</a></li>
                     <li><a href={isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'} className="hover:text-[#C2410C] block">{isHi ? 'स्मार्ट फ्रिज (सामग्री फाइंडर)' : 'What’s in My Fridge (Pantry Finder)'}</a></li>
                     <li><a href={isHi ? '/hi/festivals' : '/festivals'} className="hover:text-[#C2410C] block">{isHi ? 'भारतीय त्योहार कैलेंडर 2026' : 'Indian Festival Calendar 2026'}</a></li>
                     <li><a href={isHi ? '/hi/family-favorites' : '/family-favorites'} className="hover:text-[#C2410C] block">{isHi ? 'पारिवारिक पसंदीदा व्यंजन' : 'Family Favorites & Preferences'}</a></li>

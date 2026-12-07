@@ -142,7 +142,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
             <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Published Recipes</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">35 Recipes</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">57 Recipes</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
             <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Nutrition Source</span>

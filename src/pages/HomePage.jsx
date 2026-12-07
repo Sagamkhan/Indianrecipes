@@ -36,7 +36,7 @@ const HERO_TICKERS = [
 
 const HERO_TICKERS_HI = [
   { badge: "भारत का पहला", icon: "🇮🇳", text: "भारत का पहला स्मार्ट भारतीय रसोई और पैंट्री प्लेटफॉर्म" },
-  { badge: "100% परखी हुई", icon: "🔥", text: "35 प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
+  { badge: "100% परखी हुई", icon: "🔥", text: "57 प्रामाणिक भारतीय रेसिपीज़ और लाइव टाइमर" },
   { badge: "स्मार्ट पैंट्री", icon: "🥗", text: "फ्रिज में क्या है: बिना किसी बर्बादी के तुरंत कुकिंग" },
   { badge: "सटीक लागत", icon: "₹", text: "लाइव राशन लागत कैलकुलेटर और सामग्री परिवर्तक" }
 ];
@@ -1137,7 +1137,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '35 Tested Recipes')}</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '57 Tested Recipes')}</span>
               </div>
 
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
