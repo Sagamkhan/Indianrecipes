@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'gujarati-khaman-dhokla': 'Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)',
   'gulab-jamun': 'Soft Gulab Jamun from Milk Powder (Home Method)',
   'karela-fry': 'Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)',
   'veg-fried-rice': 'Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)',
@@ -72,6 +73,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'gujarati-khaman-dhokla': 'नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक)',
   'gulab-jamun': 'मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका)',
   'karela-fry': 'करेला फ्राई (कम कड़वाहट, घर की विधि)',
   'veg-fried-rice': 'इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)',
@@ -131,6 +133,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'gujarati-khaman-dhokla': 'छना बेसन, धीरे मिला पानी, समय पर फ्रूट साल्ट और स्टीम से बना स्पंजी खमन ढोकला। गर्म सरसों-करी पत्ते के तड़के से नम और स्वादिष्ट—नाश्ते या चाय के साथ।',
   'gulab-jamun': 'मिल्क पाउडर, मैदा और घी से बना नरम आटा, धीमी आंच पर तली गोलियाँ और गर्म इलायची सिरप में भीगना—यही घर की गुलाब जामुन है।',
   'karela-fry': 'पतली कटी करेला को नमक लगाकर रखने, निचोड़ने और तेज़ भूनने से कड़वाहट कम होती है। किनारे हल्के कुरकुरे और मसालों की खुशबू—रोटी-दाल के साथ परोसें।',
   'veg-fried-rice': 'ठंडे और अलग किए चावल व तेज़ आंच से बनी इंडो-चाइनीज़ वेज फ्राइड राइस। सब्ज़ियाँ कुरकुरी रहती हैं, दाने चिपकते नहीं और सोया-लहसुन की खुशबू आती है।',

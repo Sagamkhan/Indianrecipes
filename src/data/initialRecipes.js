@@ -7226,6 +7226,161 @@ const RAW_RECIPES = [
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
+  {
+    id: 'rec-gujarati-khaman-dhokla',
+    slug: 'gujarati-khaman-dhokla',
+    date_published: '2026-12-07',
+    date_modified: '2026-12-07',
+    title: 'Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)',
+    title_hi: 'नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक)',
+    cuisine_region: 'Gujarati',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan Option', 'Gluten-Free', 'Steamed'],
+    category_label: 'Gujarati Snacks & Breakfast',
+    difficulty: 'Easy',
+    prep_time_mins: 15,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 35,
+    servings: 4,
+    calories: 170,
+    protein_g: 6,
+    carbs_g: 22,
+    fat_g: 6,
+    fiber_g: 2,
+    rating: 4.8,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Breakfast', 'Snack'],
+    image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as gujarati-khaman-dhokla-steamed-besan-snack-home-kitchen.jpg; write descriptive factual alt text such as "Steamed Gujarati khaman dhokla squares with mustard seed tempering in a home kitchen." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    description: 'A good khaman dhokla starts with a smooth batter, not a rushed one. Sift the besan, whisk out lumps and add water slowly until the mix pours like thick cream. Acid and a pinch of sugar balance the taste, but the real lift comes from adding fruit salt at the last moment and steaming right away. In this soft spongy besan khaman dhokla recipe at home, the steamer stays hot, the batter goes in without delay, and the warm tempering soaks in so the crumb stays moist. Cut only after a short rest so the squares hold their shape.',
+    description_hi: 'अच्छा खमन ढोकला गुठली-मुक्त, आसानी से बहने वाले बैटर से शुरू होता है। बेसन छानकर धीरे-धीरे पानी मिलाएँ ताकि गाढ़ी क्रीम जैसा घोल बने। खटास और थोड़ा चीनी स्वाद संतुलित करते हैं, पर असली फुलाव आख़िरी वक्त में डाला फ्रूट साल्ट और तुरंत स्टीमिंग से आता है। इस घर की विधि में स्टीमर गरम रहता है, बैटर देर किए बिना डाला जाता है और गर्म तड़के वाला पानी अंदर तक जाता है ताकि ढोकला सूखा न लगे। काटने से पहले थोड़ा आराम दें ताकि टुकड़े बनें।',
+    substitution_tip: 'If you do not have fruit salt (eno), use 1/2 tsp baking soda mixed with 1 tsp lemon juice added at the end, but steam immediately. For a no-onion tempering this recipe already fits; grated coconut on top is optional. Citric acid can replace lemon juice in small amounts dissolved in water.',
+    finishing_notes: {
+      best_served_with: 'Green chutney and a cup of chai. Some like it with sev sprinkled on top.',
+      storage_and_reheating: 'Refrigerate in a sealed box for up to 2 days. Reheat by steaming for 3 to 4 minutes or microwaving with a damp paper towel cover so it does not dry out.'
+    },
+    ingredients: [
+      { name_en: 'Besan, gram flour, sifted (1.5 katori, 180 g)', name_hi: 'बेसन, छना (1.5 कटोरी, 180 ग्राम)', quantity: 180, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Water for batter (1.25 katori, 300 ml), plus more if needed', name_hi: 'बैटर के लिए पानी (1.25 कटोरी, 300 मिली), जरूरत हो तो थोड़ा और', quantity: 300, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Lemon juice (2 tbsp, 30 ml)', name_hi: 'नींबू का रस (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'lemon', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Sugar (1 tbsp, 12 g)', name_hi: 'चीनी (1 बड़ा चम्मच, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Salt (1 tsp, 5 g)', name_hi: 'नमक (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Turmeric powder (1/4 tsp, 0.5 g)', name_hi: 'हल्दी पाउडर (1/4 छोटा चम्मच, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for batter (1 tbsp, 15 ml)', name_hi: 'बैटर के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Fruit salt, eno (1.5 tsp, 6 g)', name_hi: 'फ्रूट साल्ट, ईनो (1.5 छोटा चम्मच, 6 ग्राम)', quantity: 6, unit: 'g', cost_name: 'eno', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Oil for tempering (2 tbsp, 30 ml)', name_hi: 'तड़के के लिए तेल (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Mustard seeds (1 tsp, 4 g)', name_hi: 'सरसों (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'mustard', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Curry leaves (10 leaves, 5 g)', name_hi: 'करी पत्ते (10 पत्ते, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'curry leaves', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Green chillies, slit (2 pieces, 10 g)', name_hi: 'हरी मिर्च, कटी (2 पीस, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Water for tempering (3/4 katori, 180 ml)', name_hi: 'तड़के का पानी (3/4 कटोरी, 180 मिली)', quantity: 180, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Sugar for tempering (1 tbsp, 12 g)', name_hi: 'तड़के की चीनी (1 बड़ा चम्मच, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Fresh coriander, chopped (2 tbsp, 8 g)', name_hi: 'हरा धनिया, कटा (2 बड़े चम्मच, 8 ग्राम)', quantity: 8, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Grated coconut, optional (2 tbsp, 12 g)', name_hi: 'कसा नारियल, वैकल्पिक (2 बड़े चम्मच, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'coconut', cost_unit: 'g', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹60–₹100. Besan and basic spices are the main items; fruit salt and tempering ingredients add a little. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹100। मुख्य खर्च बेसन और बुनियादी मसालों का है; फ्रूट साल्ट और तड़के की सामग्री थोड़ा और जोड़ती है। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Whisk the batter',
+        title_hi: 'बैटर फेंटें',
+        time_display: '10 mins mixing',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Sift 180 g besan into a bowl. Add 300 ml water in parts, whisking to remove lumps. Mix in lemon juice, 12 g sugar, salt, turmeric and 15 ml oil. The batter should be smooth and pourable, like thick cream. Rest it for 5 minutes so the flour hydrates.',
+        instruction_hi: '180 ग्राम बेसन छानकर बाउल में डालें। 300 मिली पानी थोड़ा-थोड़ा मिलाते हुए गुठलियाँ निकालें। नींबू का रस, 12 ग्राम चीनी, नमक, हल्दी और 15 मिली तेल मिलाएँ। बैटर चिकना और बहने लायक गाढ़ी क्रीम जैसा होना चाहिए। 5 मिनट रखें ताकि बेसन फूल जाए।',
+        tip_en: 'Sifting and slow whisking matter more than vigorous beating; lumps stay if you rush the water.',
+        tip_hi: 'तेज़ फेंटने से ज्यादा छानना और धीरे पानी मिलाना ज़रूरी है; जल्दी करने पर गुठलियाँ रह जाती हैं।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Heat the steamer and grease the tray',
+        title_hi: 'स्टीमर गरम करें और ट्रे तेल लगाएँ',
+        time_display: '5 mins prep',
+        heat_level: 'High flame',
+        timer_seconds: 300,
+        instruction_en: 'Put water in a steamer or large pot and bring it to a steady boil. Grease a shallow thali or tray with oil. Having the steamer ready means the batter goes in right after you add the leavening.',
+        instruction_hi: 'स्टीमर या बड़े बर्तन में पानी डालकर तेज़ उबाल लाएँ। एक थाली या ट्रे पर तेल लगाएँ। स्टीमर तैयार रखने से लेवनिंग डालने के तुरंत बाद बैटर डाल सकते हैं।',
+        tip_en: 'If the steamer is not hot, the dhokla can turn dense instead of rising evenly.',
+        tip_hi: 'स्टीमर गरम न हो तो ढोकला फूलेगा नहीं, सख्त रह सकता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Add fruit salt and steam',
+        title_hi: 'फ्रूट साल्ट मिलाएँ और स्टीम करें',
+        time_display: '15 mins steaming',
+        heat_level: 'Medium to high flame',
+        timer_seconds: 900,
+        instruction_en: 'Just before steaming, add 1.5 tsp fruit salt to the batter and sprinkle a teaspoon of water over it. Gently fold until it foams and looks lighter; do not overmix. Pour into the greased tray, place in the steamer, cover and steam on medium-high heat for 12 to 15 minutes. A toothpick inserted in the centre should come out clean and the surface should spring back lightly when touched.',
+        instruction_hi: 'स्टीम करने से ठीक पहले बैटर में 1.5 छोटा चम्मच फ्रूट साल्ट डालें और ऊपर से एक चम्मच पानी छिड़कें। हल्के से मिलाएँ जब तक झाग आए और बैटर हल्का लगे; ज़्यादा न मिलाएँ। तेल लगी ट्रे में डालें, स्टीमर में रखकर ढक दें और मध्यम-तेज़ आंच पर 12–15 मिनट स्टीम करें। बीच में टूथपिक साफ़ निकले और हल्का दबाने पर सतह वापस आए।',
+        tip_en: 'Mix the fruit salt in quickly and steam at once; waiting makes the rise weaker.',
+        tip_hi: 'फ्रूट साल्ट जल्दी मिलाकर तुरंत स्टीम करें; देर करने पर फुलाव कम होता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Cool briefly and cut',
+        title_hi: 'थोड़ा ठंडा करें और काटें',
+        time_display: '5 mins cooling',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Remove the tray and let it rest for 5 minutes. Run a knife around the edges and cut into squares. Letting it sit briefly helps the pieces hold together instead of crumbling.',
+        instruction_hi: 'ट्रे निकालकर 5 मिनट रखें। किनारों पर चाकू फेरकर चौकोर टुकड़े करें। थोड़ा ठंडा होने से टुकड़े बिखरते नहीं।',
+        tip_en: 'Cutting while very hot can tear the soft crumb; a short rest makes cleaner cuts.',
+        tip_hi: 'बहुत गरम काटने पर ढोकला फट सकता है; थोड़ा ठंडा होने पर साफ कटते हैं।'
+      },
+      {
+        step_number: 5,
+        title_en: 'Prepare tempering and pour over',
+        title_hi: 'तड़का बनाकर डालें',
+        time_display: '5 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'Heat 30 ml oil in a small pan. Add mustard seeds and let them crackle. Add curry leaves and slit green chillies; stir for 20 seconds. Pour in 180 ml water and 12 g sugar, bring to a quick boil, then turn off heat. Pour this hot tempering evenly over the cut dhokla so it seeps in. Garnish with coriander and grated coconut if using. Let it sit for 2 minutes before serving so the moisture spreads.',
+        instruction_hi: 'छोटे पैन में 30 मिली तेल गरम करें। सरसों डालकर चटकाएँ। करी पत्ते और कटी हरी मिर्च डालकर 20 सेकंड चलाएँ। 180 मिली पानी और 12 ग्राम चीनी डालकर एक बार उबालें, फिर गैस बंद करें। यह गरम तड़का कटे ढोकले पर समान फैलाएँ ताकि अंदर जाए। ऊपर धनिया और चाहें तो कसा नारियल डालें। परोसने से 2 मिनट रखें ताकि नमी फैल जाए।',
+        tip_en: 'Pouring enough warm tempered water keeps the dhokla soft; skimping on it gives a dry bite.',
+        tip_hi: 'पर्याप्त गर्म तड़का पानी डालने से ढोकला नरम रहता है; कम डालने पर सूखा लगेगा।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Quick Snack'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Dhokla is dense or did not rise', cause_en: 'Fruit salt added too early or mixed too long, steamer not hot, or batter too thick', fix_en: 'Add fruit salt at the last moment, fold gently and steam immediately in boiling water. Loosen batter with a spoon of water if it feels stiff.' },
+      { problem_en: 'Red or brown spots on the surface', cause_en: 'Turmeric reacted with alkaline leavening when mixed too early or in excess', fix_en: 'Use only a pinch of turmeric, mix leavening in quickly at the end, and avoid letting the batter sit long after adding it.' },
+      { problem_en: 'Dry or choking texture', cause_en: 'Not enough tempering water poured over, or dhokla over-steamed', fix_en: 'Pour the full tempered water mixture evenly over cut pieces and let it absorb for a couple of minutes. Steam only until a toothpick comes out clean.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Fruit salt (eno)', item_hi: 'फ्रूट साल्ट (ईनो)', substitute_en: '1/2 tsp baking soda plus 1 tsp lemon juice added at the end', substitute_hi: '1/2 छोटा चम्मच बेकिंग सोडा और अंत में 1 छोटा चम्मच नींबू रस', taste_impact_en: 'Rise can be slightly less even; steam right away', taste_impact_hi: 'फुलाव थोड़ा कम समान हो सकता है; तुरंत स्टीम करें' },
+      { item_en: 'Lemon juice', item_hi: 'नींबू का रस', substitute_en: 'Citric acid dissolved in water', substitute_hi: 'पानी में घुला सिट्रिक एसिड', taste_impact_en: 'Sharper tang if overused; measure carefully', taste_impact_hi: 'ज्यादा हो तो खटास तेज़; सही मात्रा रखें' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Store in a sealed container in the refrigerator for up to 2 days. Reheat by steaming for 3 to 4 minutes or microwave covered with a damp paper towel to keep it moist.',
+      reheating_instructions_hi: 'बंद डिब्बे में फ्रिज में 2 दिन तक रखें। 3–4 मिनट स्टीम करें या नम पेपर टॉवल से ढककर माइक्रोवेव करें ताकि सूखा न हो।'
+    },
+    serving_suggestions_en: 'Serve with green chutney and chai; sprinkle sev on top if you like crunch.',
+    serving_suggestions_hi: 'हरी चटनी और चाय के साथ परोसें; ऊपर से सेव चाहें तो डालें।',
+    faqs_en: [
+      'Why did my dhokla not rise? Fruit salt was added too early, mixed too much, or the steamer was not hot. Add it at the last moment and steam immediately.',
+      'How do I avoid red spots on top? Use only a small amount of turmeric and add leavening quickly at the end without long resting after that.',
+      'Can I make it without eno? You can use baking soda with lemon juice added at the end, but steam right away for best rise.',
+      'How do I know it is done? A toothpick from the centre comes out clean and the surface springs back lightly when pressed.',
+      'Is this the same as rava dhokla? No. This is made with besan (gram flour); rava dhokla uses semolina and has a different texture.'
+    ],
+    faqs_hi: [
+      'ढोकला नहीं फूला तो क्यों? फ्रूट साल्ट जल्दी डाल दिया, ज्यादा मिला दिया या स्टीमर गरम नहीं था। अंत में डालें और तुरंत स्टीम करें।',
+      'ऊपर लाल धब्बे कैसे न आएँ? हल्दी बहुत कम रखें और लेवनिंग अंत में जल्दी मिलाकर तुरंत स्टीम करें।',
+      'क्या ईनो के बिना बना सकते हैं? बेकिंग सोडा और अंत में नींबू रस डाल सकते हैं, पर तुरंत स्टीम करें।',
+      'पक गया कैसे पता चले? बीच में टूथपिक साफ निकले और दबाने पर सतह वापस आए।',
+      'क्या यह रवा ढोकला जैसा है? नहीं। यह बेसन से बनता है; रवा ढोकला सूजी से बनता है और बनावट अलग होती है।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: about 170 kcal, 6 g protein, 22 g carbohydrates, 6 g fat and 2 g fibre. These are approximate figures from standard food composition tables and vary with besan brand, oil used and tempering amount soaked in. They are not laboratory-tested results or medical advice.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: लगभग 170 kcal, 6 ग्राम प्रोटीन, 22 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा और 2 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और बेसन ब्रांड, तेल व तड़के की मात्रा से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
+    last_tested: '[needs real information from the author]',
+    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+  },
 
 ];
 
@@ -7256,5 +7411,6 @@ export const PANTRY_INGREDIENTS = [
   { name: 'Basmati Rice', category: 'Grains' },
   { name: 'Chicken', category: 'Meat & Poultry' },
   { name: 'Garam Masala', category: 'Spices' },
-  { name: 'Kasuri Methi', category: 'Spices' }
+  { name: 'Kasuri Methi', category: 'Spices' },
+
 ];

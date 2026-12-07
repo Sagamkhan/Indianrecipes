@@ -813,4 +813,18 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/crispy-masala-dosa"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/crispy-masala-dosa"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/gujarati-khaman-dhokla</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/gujarati-khaman-dhokla"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/gujarati-khaman-dhokla"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/gujarati-khaman-dhokla"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/gujarati-khaman-dhokla</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/gujarati-khaman-dhokla"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/gujarati-khaman-dhokla"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/gujarati-khaman-dhokla"/>
+  </url>
 </urlset>

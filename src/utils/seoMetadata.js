@@ -30,7 +30,7 @@ export function clampText(text, maxChars) {
 export const HOMEPAGE_METADATA = {
   en: {
     title: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
-    description: 'Explore 58 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
+    description: 'Explore 59 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
     ogTitle: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
     ogDescription: 'Cook authentic Indian food recipes with live step timers, ₹ grocery cost calculator & smart fridge ingredient finder.',
   },
@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'gujarati-khaman-dhokla': {
+    en: {
+      title: 'Khaman Dhokla Recipe (Soft, Spongy) | Zaayka',
+      description: 'Make khaman dhokla at home. This soft spongy besan khaman dhokla recipe at home uses smooth batter and steady steam for a light, airy snack—start now.'
+    },
+    hi: {
+      title: 'खमन ढोकला रेसिपी (स्पंजी) | Zaayka',
+      description: 'घर पर नरम और स्पंजी खमन ढोकला बनाएं। चिकना बेसन बैटर, समय पर फ्रूट साल्ट और स्टीम से हल्का नाश्ता तैयार करें—आज ही बनाएं।'
+    }
+  },
   'gulab-jamun': {
     en: {
       title: 'Soft Gulab Jamun from Milk Powder | Zaayka',
