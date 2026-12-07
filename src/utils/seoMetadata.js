@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'veg-dum-biryani': {
+    en: {
+      title: 'Simple Veg Biryani Recipe | Zaayka',
+      description: 'Try veg biryani the home way. This simple vegetable dum biryani recipe at home uses par-boiled rice, everyday vegetables and low dum—start cooking today.'
+    },
+    hi: {
+      title: 'सरल वेज बिरयानी रेसिपी | Zaayka',
+      description: 'घर पर सरल वेज बिरयानी बनाएँ 70 प्रतिशत उबले बासमती और रोज़मर्रा की सब्ज़ियों से। हल्के मसाले, धीमी दम और अलग दाने—आज ही पकाएँ।'
+    }
+  },
   'crispy-masala-dosa': {
     en: {
       title: 'Crispy Masala Dosa with Potato Masala | Zaayka',
