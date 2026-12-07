@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'veg-fried-rice': {
+    en: {
+      title: 'Veg Fried Rice (Non-Sticky) Recipe | Zaayka',
+      description: 'Try veg fried rice tonight with this non sticky indo chinese veg fried rice recipe at home. Cold rice, hot wok keep grains separate and veg crisp—cook now.'
+    },
+    hi: {
+      title: 'वेज फ्राइड राइस रेसिपी (नॉन-स्टिकी) | Zaayka',
+      description: 'घर पर नॉन-स्टिकी वेज फ्राइड राइस बनाएं ठंडे चावल और तेज़ आंच से। दाने अलग, सब्ज़ियाँ कुरकुरी और सोया-लहसुन की खुशबू—आज ही बनाएं।'
+    }
+  },
   'pav-bhaji': {
     en: {
       title: 'Mumbai Pav Bhaji with Butter Pav | Zaayka',

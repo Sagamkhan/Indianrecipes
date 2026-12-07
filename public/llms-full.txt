@@ -42,7 +42,7 @@
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
 36. [Simple Vegetable Dum Biryani at Home](#recipe-veg-dum-biryani) — Home Kitchen (One-Pot Meals)
-37. [Veg Fried Rice (Indo-Chinese Style, Non-Sticky)](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
+37. [Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)](#recipe-veg-fried-rice) — Indo-Chinese (Indo-Chinese Favourites)
 38. [Soft Gulab Jamun from Milk Powder (Home Method)](#recipe-gulab-jamun) — Indian Sweets (Festive Sweets)
 39. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
 40. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
@@ -3800,23 +3800,23 @@ A: Cool to room temperature, cover and refrigerate for up to 2 days. Reheat in a
 ---
 
 <a id="recipe-veg-fried-rice"></a>
-## 37. Veg Fried Rice (Indo-Chinese Style, Non-Sticky)
+## 37. Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)
 - **Canonical URL**: https://www.zaayka.in/recipe/veg-fried-rice
-- **Hindi Title**: इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी)
+- **Hindi Title**: इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)
 - **Cuisine Region**: Indo-Chinese
 - **Category**: Indo-Chinese Favourites
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
-- **Prep Time**: 15 minutes | **Cook Time**: 12 minutes | **Total Time**: 27 minutes
+- **Prep Time**: 25 minutes | **Cook Time**: 7 minutes | **Total Time**: 32 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹127 for 4 servings (~₹32 / serving)
+- **Estimated Grocery Cost (India)**: ₹320 for 4 servings (~₹80 / serving)
 - **Nutrition Facts (Per Serving)**: 290 kcal, 7g Protein, 48g Carbs, 8g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Veg Fried Rice takes approximately 27 minutes to prepare (15 mins prep, 12 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹127 (~₹32 per person). Core ingredients include , , , .
+Indo-Chinese Veg Fried Rice takes approximately 32 minutes to prepare (25 mins prep, 7 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹320 (~₹80 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This Indo-Chinese style veg fried rice is a quick pan dish for nights when you want a full vegetable stir-fry. The key technique is using cold, separated cooked rice and cooking on a high flame with chopped vegetables, so the rice fries in its own steam and the vegetables stay crisp instead of going soft. Cold rice plus brisk heat is what keeps the finished rice from turning sticky, and fast tossing keeps the vegetables from overcooking. It works well for a weeknight dinner or for a meal made from leftover rice. When done, the grains look separate and lightly toasted, the vegetables stay crisp-tender, and the pan smells savoury from the soy sauce and black pepper.
+Good veg fried rice comes down to two things you can control at home: rice that is cold and separated, and a pan hot enough to move quickly. Use chilled, day-old rice or cool freshly cooked rice on a tray so grains do not steam into clumps. In this non sticky indo chinese veg fried rice recipe at home, chopped vegetables go in small batches over brisk heat so they stay crisp while the rice takes on light colour. Keep tossing so nothing sits and turns soggy. The result is separate grains with a savoury soy-and-garlic smell and vegetables that still snap.
 
 ### Ingredients List (for 4 Servings)
 - 400 g undefined [Grains]
@@ -3824,47 +3824,48 @@ This Indo-Chinese style veg fried rice is a quick pan dish for nights when you w
 - 60 g undefined [Vegetables]
 - 60 g undefined [Vegetables]
 - 60 g undefined [Vegetables]
+- 20 g undefined [Vegetables]
 - 10 g undefined [Vegetables]
 - 10 g undefined [Spices]
 - 10 g undefined [Spices]
-- 1 tbsp undefined [Sauces]
-- 0.5 tbsp undefined [Sauces]
-- 0.5 tsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 1.5 tbsp undefined [Fats]
+- 15 ml undefined [Sauces]
+- 7 ml undefined [Sauces]
+- 1 g undefined [Spices]
+- 2 g undefined [Spices]
+- 22 ml undefined [Fats]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (15 mins) [Heat: No heat]
+#### Step 1: undefined (15 mins cooling/prep) [Heat: No heat]
 
 
-#### Step 2: undefined (10 mins) [Heat: No heat]
+#### Step 2: undefined (10 mins prep) [Heat: No heat]
 
 
-#### Step 3: undefined (6 mins) [Heat: High flame]
+#### Step 3: undefined (6 mins active) [Heat: High flame]
 
 
-#### Step 4: undefined (1 min) [Heat: High flame]
+#### Step 4: undefined (1 min active) [Heat: High flame]
 
 
 ### Smart Ingredient Substitutions
-If you do not have day-old rice, cook fresh rice, spread it on a tray and chill in the fridge for 15 minutes before frying. If soy sauce is unavailable, season with salt and a little extra black pepper. For a vegan version, use a vegan soy sauce.
+If you do not have day-old rice, cook fresh rice, spread it on a tray and chill for 15 minutes before frying. Low-sodium soy sauce works if you add salt slowly. Skip vinegar for a milder pan taste, or use rice vinegar if that is what you have.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Chilli gobi, vegetable manchurian, or tomato ketchup for dunking.
-- **Storage & Reheating**: Refrigerate rice for up to 2 days in an airtight container. Reheat in a hot wok or pan on high heat with a splash of water or a little oil, tossing quickly for 2 to 3 minutes. Avoid the microwave if you can, since it makes rice soggy.
+- **Best Served With**: Chilli gobi, vegetable manchurian, or a simple cucumber salad on the side.
+- **Storage & Reheating**: Refrigerate for up to 2 days in a sealed box. Reheat in a hot wok or pan with a splash of water or a little oil, tossing for 2 to 3 minutes. The microwave softens the rice, so use it only when necessary.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Veg Fried Rice (Indo-Chinese Style, Non-Sticky) and how do the built-in step timers work?**
-A: Veg Fried Rice (Indo-Chinese Style, Non-Sticky) requires a total of 27 minutes (15 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style) and how do the built-in step timers work?**
+A: Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style) requires a total of 32 minutes (25 minutes of active prep and 7 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Veg Fried Rice (Indo-Chinese Style, Non-Sticky) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Veg Fried Rice (Indo-Chinese Style, Non-Sticky)?**
-A: Core ingredients for 4 servings feature Cooked rice (day-old, cold, separated), Carrot, finely chopped, Green beans, finely chopped, Green capsicum, finely chopped. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If you do not have day-old rice, cook fresh rice, spread it on a tray and chill in the fridge for 15 minutes before frying. If soy sauce is unavailable, season with salt and a little extra black pepper. For a vegan version, use a vegan soy sauce.
+**Q: What are the key ingredient measurements and recommended substitutions for Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)?**
+A: Core ingredients for 4 servings feature Cooked basmati or long-grain rice, cooled and separated (2 katori, 400 g), Carrot, finely chopped (1/2 katori, 60 g), Green beans, finely chopped (1/2 katori, 60 g), Green capsicum, finely chopped (1/2 katori, 60 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If you do not have day-old rice, cook fresh rice, spread it on a tray and chill for 15 minutes before frying. Low-sodium soy sauce works if you add salt slowly. Skip vinegar for a milder pan taste, or use rice vinegar if that is what you have.
 
-**Q: How do I store leftover Veg Fried Rice (Indo-Chinese Style, Non-Sticky) and what is the best reheating method?**
-A: Refrigerate rice for up to 2 days in an airtight container. Reheat in a hot wok or pan on high heat with a splash of water or a little oil, tossing quickly for 2 to 3 minutes. Avoid the microwave if you can, since it makes rice soggy.
+**Q: How do I store leftover Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style) and what is the best reheating method?**
+A: Refrigerate for up to 2 days in a sealed box. Reheat in a hot wok or pan with a splash of water or a little oil, tossing for 2 to 3 minutes. The microwave softens the rice, so use it only when necessary.
 
 ---
 
