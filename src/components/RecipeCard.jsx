@@ -125,7 +125,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
             transition={{ duration: 0.1 }}
             className="py-2 px-3 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-orange-300 dark:hover:border-orange-500/50 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-all duration-200 text-center cursor-pointer"
           >
-            {t('viewRecipe', 'View Details')}
+            {t('viewStepByStep', 'View Step-by-Step Recipe →')}
           </motion.button>
           <motion.button
             onClick={() => openCookingMode(recipe)}

@@ -612,6 +612,16 @@ const CATEGORY_SEO_META = {
       description: 'अमृतसरी छोले भटूरे, बटर चिकन, शाही पनीर, दाल मखनी व आलू गोभी मटर बनाएं असली ढाबा स्टाइल विधि से।'
     }
   },
+  'non-veg-curries': {
+    en: {
+      title: 'Non-Veg Curries & Kebabs Recipes | Zaayka',
+      description: 'Home-style chicken curry, anda curry, mutton curry, rogan josh and fish curry with step timers and ₹ cost estimates.'
+    },
+    hi: {
+      title: 'नॉन-वेज करी एवं कबाब रेसिपी | Zaayka',
+      description: 'घर जैसी चिकन करी, अंडा करी, मटन करी, रोगन जोश और फिश करी लाइव टाइमर और ₹ लागत के साथ।'
+    }
+  },
   'mughlai': {
     en: {
       title: 'Hyderabadi Dum Biryani & Mughlai Recipes | Zaayka',

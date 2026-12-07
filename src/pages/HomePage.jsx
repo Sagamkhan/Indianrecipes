@@ -29,7 +29,7 @@ const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f58
 // Live Animated Ticker Messages for Hero Header
 const HERO_TICKERS = [
   { badge: "India's 1st", icon: "🇮🇳", text: "India's 1st AI Smart Cooking & Pantry Platform" },
-  { badge: "100% Tested", icon: "🔥", text: "35 Authentic Indian Recipes with Live Timers" },
+  { badge: "100% Tested", icon: "🔥", text: "57 Authentic Indian Recipes with Live Timers" },
   { badge: "Smart Pantry", icon: "🥗", text: "What's In My Fridge: Instant Zero-Waste Cooking" },
   { badge: "Exact Cost", icon: "₹", text: "Live Dish Cost Calculator & Serving Auto-Scaler" }
 ];
@@ -2012,7 +2012,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               {currentLang === 'hi' ? 'शेफ और गृहणियों द्वारा परखी हुई' : 'Chef & Home-Cook Verified'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {currentLang === 'hi' ? '35 प्रामाणिक रेसिपीज़, घरेलू रसोई के लिए चरण-दर-चरण निर्देशों के साथ।' : '35 authentic recipes with step-by-step instructions for home kitchens.'}
+              {currentLang === 'hi' ? '57 प्रामाणिक रेसिपीज़, घरेलू रसोई के लिए चरण-दर-चरण निर्देशों के साथ।' : '57 authentic recipes with step-by-step instructions for home kitchens.'}
             </p>
           </div>
 

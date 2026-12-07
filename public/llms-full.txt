@@ -4105,7 +4105,7 @@ A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minu
 Bharwa-Style Karela Sabzi takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹83 (~₹21 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery.
+Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery. This is a masala sabzi with onion; it is not the separate dry karela fry, which is cooked without a gravy.
 
 ### Ingredients List (for 4 Servings)
 - 4 piece undefined [Vegetables]
@@ -4174,7 +4174,7 @@ A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to 
 Karela Fry takes approximately 22 minutes to prepare (10 mins prep, 12 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹44 (~₹11 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This karela fry is a quick pan dish for people who find bitter gourd too strong. The key technique is salting the sliced bitter gourd and letting it rest so the bitter compounds come out, then squeezing it gently before cooking. The salting takes the sharpness down without washing out all the flavour, and the gentle squeeze keeps the pieces tender rather than crumbling. It works well for a weeknight dinner or for a fast meal when a head of karela is waiting in the fridge. When done well, the karela has crisp edges, a mellowed bitterness, and a rich browned colour from the spices.
+This karela fry is a quick pan dish for people who find bitter gourd too strong. The key technique is salting the sliced bitter gourd and letting it rest so the bitter compounds come out, then squeezing it gently before cooking. There is no onion-tomato gravy here; that is the separate karela sabzi recipe. The salting takes the sharpness down without washing out all the flavour, and the gentle squeeze keeps the pieces tender rather than crumbling. It works well for a weeknight dinner or for a fast meal when a head of karela is waiting in the fridge. When done well, the karela has crisp edges, a mellowed bitterness, and a rich browned colour from the spices.
 
 ### Ingredients List (for 4 Servings)
 - 150 g undefined [Vegetables]
@@ -4692,7 +4692,7 @@ A: Refrigerator: 3 days. Flavor often improves next day. Reheat on low flame wit
 Homestyle Fish Curry takes approximately 35 minutes to prepare (15 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹177 (~₹44 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-The gravy is cooked first and the fish goes in only at the end. That is the simplest way to keep pieces whole in an onion-tomato curry: the base gets enough time on the stove, while the fish just sits in the sauce until it turns opaque and flakes with a fork.
+The gravy is cooked first and the fish goes in only at the end. That is the simplest way to keep pieces whole in an onion-tomato curry: the base gets enough time on the stove, while the fish just sits in the sauce until it turns opaque and flakes with a fork. This is the everyday onion-tomato version; it does not use coconut milk.
 
 ### Ingredients List (for 4 Servings)
 - 500 g undefined [Seafood]

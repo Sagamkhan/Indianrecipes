@@ -449,4 +449,18 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/category/street-food-chaat"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/street-food-chaat"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/category/non-veg-curries-recipes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/category/non-veg-curries-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/category/non-veg-curries-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/non-veg-curries-recipes"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/category/non-veg-curries-recipes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/category/non-veg-curries-recipes"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/category/non-veg-curries-recipes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/category/non-veg-curries-recipes"/>
+  </url>
 </urlset>

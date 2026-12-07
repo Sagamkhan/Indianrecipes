@@ -149,7 +149,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
               </div>
               <div className="flex items-center justify-between pt-3 mt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-400">
                 <span>⏱️ {totalTime} {isHi ? 'मिनट' : 'mins'}</span>
-                <span className="font-bold text-[#C2410C] dark:text-orange-400">{isHi ? 'विधि देखें →' : 'View Recipe →'}</span>
+                <span className="font-bold text-[#C2410C] dark:text-orange-400">View Step-by-Step Recipe →</span>
               </div>
             </a>
           );

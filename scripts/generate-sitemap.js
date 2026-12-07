@@ -159,7 +159,8 @@ export async function generateSitemap() {
     'paneer-recipes',
     'vrat-fasting-recipes',
     'dal-lentil-recipes',
-    'street-food-chaat'
+    'street-food-chaat',
+    'non-veg-curries-recipes'
   ];
 
   const CATEGORY_LASTMODS = {
@@ -174,7 +175,8 @@ export async function generateSitemap() {
     'paneer-recipes': '2026-11-24',
     'vrat-fasting-recipes': '2026-11-26',
     'dal-lentil-recipes': '2026-11-26',
-    'street-food-chaat': '2026-11-22'
+    'street-food-chaat': '2026-11-22',
+    'non-veg-curries-recipes': '2026-12-07'
   };
 
   validCategories.forEach(cat => {
