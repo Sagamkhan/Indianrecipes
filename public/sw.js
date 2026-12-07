@@ -1,6 +1,6 @@
 /**
  * Zaayka Authentic Indian Recipes — Ultra-Reliable PWA Service Worker (v3)
- * Ensures 100% Android PWA install eligibility, auto-cache busting, offline shell access, and safe routing.
+ * Supports PWA install, cache busting, offline access to previously visited pages, and safe routing.
  */
 
 const CACHE_NAME = 'zaayka-pwa-v4';

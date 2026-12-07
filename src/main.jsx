@@ -4,7 +4,7 @@ import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import './index.css';
 
-// Register PWA Service Worker for 100% Android Install eligibility & auto-update
+// Register PWA service worker for install support, cached pages and auto-update
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker

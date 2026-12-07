@@ -68,6 +68,15 @@ const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js
 const { getRecipeHelpfulGuide } = await import('../src/data/recipeHelpfulGuides.js');
 const { getRelatedRecipes } = await import('../src/utils/recipeCategoryMap.js');
 const { getRegionBadge } = await import('../src/utils/recipeLabels.js');
+
+function getPassiveStepMins(recipe) {
+  const steps = Array.isArray(recipe?.steps) ? recipe.steps : [];
+  const mins = steps
+    .filter(step => /soak|marinat|rest|dum|chill|refrigerat|rise|ferment/i.test(`${step.title_en || ''} ${step.title_hi || ''} ${step.title || ''}`))
+    .reduce((sum, step) => sum + (Number(step.timer_seconds) || 0) / 60, 0);
+  return Math.round(mins);
+}
+
 const {
   generateRecipeJsonLd,
   generateFaqPageJsonLd,
@@ -85,6 +94,8 @@ const {
 const { getRecipeCategoryInfo } = await import('../src/utils/recipeCategoryMap.js');
 
 const BASE_URL = 'https://www.zaayka.in';
+const EN = 'Zaayka (zaayka.in) — Independent Indian Home-Cooking Recipes, Step Timers &amp; Ingredient Cost Guides by Shahroz Khan. An independent publication, unaffiliated with zaykakatadka.com or other similarly named food websites or channels.';
+const HI = 'ज़ायका (zaayka.in) — शाहरोज़ खान द्वारा स्वतंत्र भारतीय घर-खाना रेसिपी, स्टेप टाइमर और सामग्री लागत गाइड। यह एक स्वतंत्र प्रकाशन है और zaykakatadka.com या अन्य समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।';
 
 // Helper to escape HTML special characters
 function escapeHtml(str) {
@@ -192,6 +203,7 @@ function buildFooterHtml(isHi) {
   <h2 class="sr-only">${isHi ? 'ज़ायका फुटर नेविगेशन एवं संपादकीय लिंक' : 'Zaayka Footer Navigation &amp; Editorial Links'}</h2>
   <div class="max-w-3xl mx-auto space-y-3 text-center">
     <p class="font-black text-[#C2410C] text-sm sm:text-base">${tagline}</p>
+    <p class="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">${isHi ? 'ज़ायका (zaayka.in) — शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन। zaykakatadka.com या अन्य समान नाम वाली साइटों/चैनलों से कोई संबंध नहीं।' : 'Zaayka (zaayka.in) — independent Indian home-cooking recipes, step timers and cost guides by Shahroz Khan. Not affiliated with zaykakatadka.com or similarly named sites.'}</p>
     <nav class="flex flex-wrap justify-center gap-4" aria-label="Footer navigation">
       <a href="${homePath}" class="hover:underline">Home</a>
       <a href="${allRecipesPath}" class="hover:underline">All Recipes</a>
@@ -442,6 +454,9 @@ function buildHomepageRootHtml(lang = 'en') {
         : 'Tested in real kitchens, timed to the minute, and scaled to your family.'
       }
     </p>
+    <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+      ${isHi ? HI : EN}
+    </p>
     <div class="flex flex-wrap justify-center gap-3 pt-2">
       <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white font-bold text-xs hover:bg-[#9A3412] transition shadow-sm">
         ${isHi ? `सभी रेसिपीज़ देखें (${INITIAL_RECIPES.length})` : `Explore All Recipes (${INITIAL_RECIPES.length})`}
@@ -453,6 +468,18 @@ function buildHomepageRootHtml(lang = 'en') {
         ${isHi ? 'त्योहार कैलेंडर' : 'Festival Calendar'}
       </a>
     </div>
+  </section>
+
+  <!-- RECENT RECIPE UPDATES: transparent timing revisions -->
+  <section class="rounded-2xl border border-[#F3E5D8] bg-white/70 dark:bg-[#1E1E1E]/70 p-5 sm:p-6">
+    <h2 class="text-lg sm:text-xl font-bold text-[#1F2937] dark:text-white mb-2">
+      ${isHi ? 'हाल के रेसिपी अपडेट' : 'Recent Recipe Updates'}
+    </h2>
+    <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+      ${isHi
+        ? 'कुछ रेसिपीज़ के कुल समय में बदलाव किया गया है ताकि वे विस्तृत चरण टाइमर और भिगोने/आराम/दम जैसे पैसिव चरणों से मेल खाएँ। उदाहरण: जीरा चावल 12 मिनट से 45 मिनट और हैदराबादी बिरयानी 45 मिनट से 80 मिनट। सामग्री मात्रा और चरणों के क्रम में परिवर्तन नहीं किया गया। सटीक पुनः-परीक्षण तिथियाँ और परिवर्तन रिकॉर्ड: [लेखक से वास्तविक जानकारी आवश्यक]।'
+        : 'A few recipe totals were revised so they match the detailed step timers and passive stages such as soaking, resting and dum. Examples: Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and the order of steps were not changed. Exact re-test dates and change log: [needs real information from the author].'}
+    </p>
   </section>
 
   <!-- Interactive Features Highlight -->
@@ -541,12 +568,12 @@ function buildHomepageRootHtml(lang = 'en') {
       </div>
       <div>
         <h3 class="font-bold text-base text-neutral-900 dark:text-neutral-100 mb-1">
-          ${isHi ? 'क्या बिना इंटरनेट के भी ज़ायका का उपयोग कर सकते हैं?' : 'Can I use Zaayka offline without an internet connection?'}
+          ${isHi ? 'ज़ायका ऑफलाइन कैसे काम करता है?' : 'How does offline access work on Zaayka?'}
         </h3>
         <p class="leading-relaxed">
           ${isHi
-            ? 'हाँ! ज़ायका एक प्रोग्रेसिव वेब ऐप (PWA) है। एक बार लोड होने पर रेसिपी और टाइमर ऑफलाइन भी सुचारू रूप से चलते हैं।'
-            : 'Yes! Zaayka is a Progressive Web App (PWA). Once opened in Chrome, Safari, or Edge, recipes, timers, and calculators remain accessible offline on both Android and iOS devices.'
+            ? 'ज़ायका एक PWA है। होमपेज, /recipes और आपके द्वारा पहले खोले गए /recipe/... पेज ब्राउज़र में cached होते हैं, इसलिए वे बिना इंटरनेट के भी खुल सकते हैं। टाइमर और कॉस्ट कैलकुलेटर उसी पेज पर काम करते रहते हैं। लॉगिन, अनुवाद और विज्ञापन जैसी लाइव सुविधाओं के लिए इंटरनेट ज़रूरी है।'
+            : 'Zaayka is a Progressive Web App. The homepage, /recipes and any /recipe/... page you have already opened are cached by the browser, so they can be reopened offline; their timers and cost calculator keep working on the loaded page. Sign-in, translation and ads need an internet connection.'
           }
         </p>
       </div>
@@ -556,7 +583,7 @@ function buildHomepageRootHtml(lang = 'en') {
   <!-- E-E-A-T Publisher & Editorial Notice -->
   <section class="text-xs text-neutral-600 dark:text-neutral-300 border-t border-[#F3E5D8] pt-6 leading-relaxed">
     <p>
-      <strong>${isHi ? 'ज़ायका (zaayka.in) के बारे में:' : 'About Zaayka (zaayka.in):'}</strong> ${isHi
+      <strong>${isHi ? 'ज़ायका (zaayka.in) के बारे में:' : 'About Zaayka (zaayka.in):'}</strong> ${isHi ? 'यह शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। ' : 'This is an independent Indian home-cooking publication by Shahroz Khan, unaffiliated with zaykakatadka.com or similarly named food websites and channels. '}${isHi
         ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हमारी घरेलू रसोई में परखा गया है। पोषण मान अनुमान हैं।'
         : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are tested in our home kitchen. Nutrition values are estimates.'
       }
@@ -599,11 +626,12 @@ const enHomeSchemas = {
     {
       '@type': 'Organization',
       '@id': 'https://www.zaayka.in/#organization',
-      'name': 'Zaayka',
-      'alternateName': ['ज़ायका', 'Zaayka Recipes'],
+      'name': 'Zaayka (zaayka.in)',
+      'alternateName': ['Zaayka', 'ज़ायका', 'Zaayka Recipes'],
       'url': 'https://www.zaayka.in/',
       'logo': 'https://www.zaayka.in/zaayka-logo.webp',
-      'description': 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+      'description': 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.',
+      'disambiguatingDescription': 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.',
       'inLanguage': ['en', 'hi'],
       'areaServed': 'India',
       'knowsAbout': [
@@ -924,6 +952,16 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <span>${isHi ? 'प्रकाशित:' : 'Published:'} <time datetime="${recipe.date_published || '2026-11-20'}">${recipe.date_published || '2026-11-20'}</time></span>
         <span>•</span>
         <span>${isHi ? 'अंतिम अपडेट:' : 'Last Updated:'} <time datetime="${recipe.date_modified || '2026-11-20'}">${recipe.date_modified || '2026-11-20'}</time></span>
+        <span>•</span>
+        <span>${isHi ? 'अंतिम परीक्षण:' : 'Last tested on:'} [needs real information from the author]</span>
+      </div>
+      <div class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        <strong>${isHi ? 'समय विवरण:' : 'Time breakdown:'}</strong>
+        ${isHi ? 'हाथ से तैयारी' : 'Hands-on prep'} ${recipe.prep_time_mins || 15} ${isHi ? 'मिनट' : 'min'} •
+        ${isHi ? 'सक्रिय पकाना' : 'Active cooking'} ${recipe.cook_time_mins || 30} ${isHi ? 'मिनट' : 'min'} •
+        ${isHi ? 'भिगोना/आराम/दम' : 'Soak / rest / dum'} ${getPassiveStepMins(recipe)} ${isHi ? 'मिनट' : 'min'} •
+        ${isHi ? 'प्रकाशित कुल' : 'Published total'} ${(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 30)} ${isHi ? 'मिनट' : 'min'}.
+        ${isHi ? 'पैसिव टाइमर अपने चरणों में दिए गए हैं और सक्रिय पकाने से ओवरलैप हो सकते हैं।' : 'Passive timers sit inside their own steps and may overlap with active cooking.'}
       </div>
       <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
         ${escapeHtml(recipe.description)}
@@ -1344,23 +1382,23 @@ const hubPages = [
   {
     path: 'author/shahroz-khan',
     titleEn: 'Shahroz Khan — Founder & Culinary Editor | Zaayka',
-    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017-based nutritional estimates, and stove heat calibration.',
+    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka (zaayka.in) — an independent Indian home-cooking publication with step timers and cost guides, unaffiliated with zaykakatadka.com.',
     titleHi: 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka',
-    descHi: 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 पोषण गणना और घरेलू गैस-इंडक्शन तापमान मानक।'
+    descHi: 'ज़ायका (zaayka.in) के संस्थापक शाहरोज़ खान का परिचय — एक स्वतंत्र भारतीय घर-खाना प्रकाशन, जो zaykakatadka.com या समान नाम वाली साइटों से संबंधित नहीं है।'
   },
   {
     path: 'about-us',
     titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
-    descEn: 'Learn about Zaayka, founded by Shahroz Khan in Kakrala, Budaun, UP to empower home cooks with authentic Indian recipes, live timers & zero-waste cooking.',
+    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan in Kakrala, Budaun, UP, with step timers and cost guides. Unaffiliated with zaykakatadka.com.',
     titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
-    descHi: 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
+    descHi: 'ज़ायका (zaayka.in), संस्थापक शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है। zaykakatadka.com या समान नाम वाली साइटों से इसका संबंध नहीं है।'
   },
   {
     path: 'about',
     titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
-    descEn: 'Learn about Zaayka, founded by Shahroz Khan in Kakrala, Budaun, UP to empower home cooks with authentic Indian recipes, live timers & zero-waste cooking.',
+    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan in Kakrala, Budaun, UP, with step timers and cost guides. Unaffiliated with zaykakatadka.com.',
     titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
-    descHi: 'ज़ायका, संस्थापक शाहरोज खान और घर की रसोइयों के लिए सटीक व प्रामाणिक भारतीय व्यंजनों के हमारे मिशन के बारे में जानें।'
+    descHi: 'ज़ायका (zaayka.in), संस्थापक शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है। zaykakatadka.com या समान नाम वाली साइटों से इसका संबंध नहीं है।'
   },
   {
     path: 'editorial-policy',
@@ -1505,7 +1543,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h1>
           <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
-          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है।</p>
+          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। आधिकारिक सोशल प्रोफ़ाइल हैण्डल: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी 4-स्तरीय पाक परीक्षण विधि</h2>
@@ -1523,7 +1561,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
-          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates.</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author].</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">The Zaayka 4-Stage Kitchen Testing Standard</h2>
@@ -1540,7 +1578,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू</h2>
-        <p><strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है।</p>
+        <p><strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है। यह एक स्वतंत्र प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         <h3 class="text-base font-bold text-[#C2410C]">भारतीय कुकिंग में "अंदाज़" का वैज्ञानिक समाधान</h3>
         <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।</p>
         <h3 class="text-base font-bold text-[#C2410C]">ज़ायका के चार मुख्य स्तंभ</h3>
@@ -2068,11 +2106,12 @@ const hiHomeSchemas = {
     {
       '@type': 'Organization',
       '@id': 'https://www.zaayka.in/#organization',
-      'name': 'Zaayka',
-      'alternateName': ['ज़ायका', 'Zaayka Recipes'],
+      'name': 'Zaayka (zaayka.in)',
+      'alternateName': ['Zaayka', 'ज़ायका', 'Zaayka Recipes'],
       'url': 'https://www.zaayka.in/',
       'logo': 'https://www.zaayka.in/zaayka-logo.webp',
-      'description': 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering kitchen-tested Indian recipes with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+      'description': 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.',
+      'disambiguatingDescription': 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.',
       'inLanguage': ['en', 'hi'],
       'areaServed': 'India',
       'knowsAbout': [

@@ -92,7 +92,7 @@ export function generateWebSiteJsonLd(lang = 'en') {
     alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
     url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`,
     description: isHi 
-      ? '35 प्रामाणिक भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
+      ? '57 भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
       : 'Authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.',
     inLanguage: isHi ? 'hi' : 'en',
     potentialAction: {

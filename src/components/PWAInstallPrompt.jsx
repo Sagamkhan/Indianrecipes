@@ -199,7 +199,7 @@ export default function PWAInstallPrompt() {
                   </span>
                 </div>
                 <p className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug font-medium">
-                  1-Tap mein install karein! Fast offline Indian recipes &amp; kitchen tools.
+                  1-Tap mein install karein! Jo page aap khol chuke hain wo offline bhi dikhega; live tools ke liye internet chahiye.
                 </p>
               </div>
             </div>

@@ -123,6 +123,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const prepTimeMins = parseNum(recipe.prep_time_mins, 15);
   const cookTimeMins = parseNum(recipe.cook_time_mins, 30);
   const totalTimeMins = prepTimeMins + cookTimeMins;
+  const passiveStepMins = Math.round((recipe.steps || [])
+    .filter(step => /soak|marinat|rest|dum|chill|refrigerat|rise|ferment/i.test(`${step.title_en || ''} ${step.title_hi || ''} ${step.title || ''}`))
+    .reduce((sum, step) => sum + (parseNum(step.timer_seconds, 0) / 60), 0));
 
   const keyIngredientsList = useMemo(() => {
     return (recipe.ingredients || [])
@@ -682,6 +685,24 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           </span>
         </div>
 
+      </div>
+
+      {/* Time breakdown: active work separated from passive soak/rest/dum timers */}
+      <div className="mx-3 sm:mx-0 mt-3 rounded-2xl bg-[#FFF8F3] dark:bg-neutral-900/50 border border-[#F3E5D8] dark:border-neutral-800 p-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
+        <p className="font-black text-[#C2410C] dark:text-orange-400 text-sm">
+          {currentLang === 'hi' ? 'समय का स्पष्ट विवरण' : 'Time breakdown'}
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-1">
+          <span><strong>{currentLang === 'hi' ? 'हाथ से तैयारी:' : 'Hands-on prep:'}</strong> {prepTimeMins} {t('mins', 'min')}</span>
+          <span><strong>{currentLang === 'hi' ? 'सक्रिय पकाना:' : 'Active cooking:'}</strong> {cookTimeMins} {t('mins', 'min')}</span>
+          <span><strong>{currentLang === 'hi' ? 'भिगोना/आराम/दम:' : 'Soak / rest / dum:'}</strong> {passiveStepMins} {t('mins', 'min')}</span>
+          <span><strong>{currentLang === 'hi' ? 'प्रकाशित कुल समय:' : 'Published total:'}</strong> {totalTimeMins} {t('mins', 'min')}</span>
+        </div>
+        <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+          {currentLang === 'hi'
+            ? 'भिगोना, मैरीनेट, आराम और दम के टाइमर अलग चरणों में दिए गए हैं और वे सक्रिय पकाने के समय के साथ चल सकते हैं। प्रकाशित कुल समय तैयारी और मुख्य पकाने के चरणों पर आधारित है।'
+            : 'Soaking, marinating, resting and dum timers are listed inside their own steps and can overlap with active cooking. The published total is based on the prep and main cooking stages.'}
+        </p>
       </div>
 
       {/* =========================================================================

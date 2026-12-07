@@ -15,6 +15,7 @@
 import { formatDualMeasurement } from '../data/recipeSensoryData.js';
 
 export const SITE_URL = 'https://www.zaayka.in';
+const EN_SCHEMA = 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.';
 export const DEFAULT_RECIPE_IMAGE = `${SITE_URL}/zaayka-logo.webp`;
 export const RECIPE_AUTHOR = {
   '@type': 'Person',
@@ -33,14 +34,15 @@ export function getZaaykaOrganization() {
   return {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: 'Zaayka',
-    alternateName: ['ज़ायका', 'Zaayka Recipes'],
+    name: 'Zaayka (zaayka.in)',
+    alternateName: ['Zaayka', 'ज़ायका', 'Zaayka Recipes'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/zaayka-logo.webp`
     },
-    description: 'Zaayka is a bilingual (English and Hindi) Indian home-cooking platform offering Indian recipes developed for home kitchens with built-in cooking timers, sensory cues, a Fridge & Pantry Ingredient Matcher, and an Indian grocery cost calculator in INR.',
+    description: EN_SCHEMA,
+    disambiguatingDescription: EN_SCHEMA,
     inLanguage: ['en', 'hi'],
     areaServed: 'India',
     knowsAbout: [

@@ -86,6 +86,11 @@ export default function Footer({ onNavigate }) {
           <p className="text-xs sm:text-sm font-bold text-[#9A3412] dark:text-orange-300 text-center">
             {currentLang === 'hi' ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.'}
           </p>
+          <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400 text-center max-w-2xl">
+            {currentLang === 'hi'
+              ? 'ज़ायका (zaayka.in) — शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन। zaykakatadka.com या अन्य समान नाम वाली साइटों/चैनलों से कोई संबंध नहीं।'
+              : 'Zaayka (zaayka.in) — independent Indian home-cooking recipes, step timers and cost guides by Shahroz Khan. Not affiliated with zaykakatadka.com or similarly named sites.'}
+          </p>
         </div>
 
         {/* 3. Navigation links (essential only) */}

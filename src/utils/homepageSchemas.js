@@ -60,7 +60,7 @@ export function generateWebSiteJsonLd(lang = 'en') {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: isHi ? 'ज़ायका' : 'Zaayka',
-    alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
+    alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका', 'zaayka.in'],
     url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`,
     description: isHi
       ? 'प्रामाणिक भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'

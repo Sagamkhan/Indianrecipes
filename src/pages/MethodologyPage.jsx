@@ -235,6 +235,25 @@ export default function MethodologyPage({ onNavigate }) {
         })}
 
         {/* CTA */}
+        <section className="rounded-2xl border border-[#F3E5D8] dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-5 sm:p-7 space-y-3">
+          <h2 className="text-lg font-black text-[#1F2937] dark:text-white">
+            {isHi ? 'हाल के रेसिपी अपडेट और समय' : 'Recent Recipe Updates &amp; Timing'}
+          </h2>
+          <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {isHi
+              ? 'कुछ रेसिपीज़ के कुल समय को विस्तृत चरण टाइमर और भिगोने, मैरीनेट, आराम व दम के पैसिव चरणों से मेल खाने के लिए बढ़ाया गया है, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। हर रेसिपी पृष्ठ पर हाथ से तैयारी, सक्रिय पकाना और पैसिव चरण अलग दिखाए जाते हैं। सामग्री मात्रा और चरण क्रम नहीं बदले। सटीक पुनः-परीक्षण तिथियाँ और परिवर्तन रिकॉर्ड: [लेखक से वास्तविक जानकारी आवश्यक]।'
+              : 'Some recipe totals were increased to match detailed step timers and passive soaking, marinating, resting and dum stages, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Each recipe page now shows hands-on prep, active cooking and passive stages separately. Ingredient quantities and step order were not changed. Exact re-test dates and change log: [needs real information from the author].'}
+          </p>
+          <h2 className="text-lg font-black text-[#1F2937] dark:text-white pt-2">
+            {isHi ? 'ऑफलाइन एक्सेस कैसे काम करता है' : 'How Offline Access Works'}
+          </h2>
+          <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {isHi
+              ? 'ज़ायका एक PWA है। होमपेज, /recipes और आपके द्वारा पहले खोले गए रेसिपी पृष्ठ ब्राउज़र cached करता है, इसलिए वे बिना इंटरनेट के खुल सकते हैं। लोड हो चुके पेज पर टाइमर और ₹ कैलकुलेटर काम करते रहते हैं। लॉगिन, अनुवाद, विज्ञापन और नए अपडेट के लिए इंटरनेट ज़रूरी है। हर रेसिपी को पहले बार ऑनलाइन खोलना आवश्यक है।'
+              : 'Zaayka is a PWA. The homepage, /recipes and recipe pages you have already opened are cached by the browser and can be reopened without a connection. Timers and the ₹ calculator continue to work on a loaded page. Sign-in, translation, ads and fresh updates need the internet; open each recipe once online before relying on it offline.'}
+          </p>
+        </section>
+
         <section className="rounded-2xl border border-orange-200 dark:border-[#3A2A1E] bg-[#FCEEE3]/60 dark:bg-[#241C16] p-5 sm:p-7 space-y-3">
           <h2 className="text-lg font-black text-[#1F2937] dark:text-white">{content.cta.title}</h2>
           <p className="text-sm text-neutral-700 dark:text-neutral-300">{content.cta.body}</p>

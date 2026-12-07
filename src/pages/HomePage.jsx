@@ -2196,6 +2196,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </p>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
               {currentLang === 'hi'
+                ? 'ज़ायका (zaayka.in) — शाहरोज़ खान द्वारा स्वतंत्र भारतीय घर-खाना रेसिपी, स्टेप टाइमर और सामग्री लागत गाइड। यह zaykakatadka.com या अन्य समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।'
+                : 'Zaayka (zaayka.in) — Independent Indian Home-Cooking Recipes, Step Timers & Ingredient Cost Guides by Shahroz Khan. It is unaffiliated with zaykakatadka.com or other similarly named food websites and channels.'}
+            </p>
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              {currentLang === 'hi'
                 ? 'ज़ायका पर आपको कुकिंग टाइमर, ₹ कॉस्ट अनुमान, फ्रिज-पेंट्री मैचर, और रेसिपी श्रेणियों जैसे उपयोगी टूल मिलते हैं। कॉस्ट अनुमान योजना बनाने में मदद के लिए हैं; अंतिम कीमत शहर, मौसम और दुकान के अनुसार बदल सकती है। पोषण मान अनुमानित हैं और सामग्री/ब्रांड के अनुसार अलग हो सकते हैं।'
                 : 'Alongside recipes, Zaayka offers practical tools such as cooking timers, an estimated ₹ cost calculator, and a fridge-pantry recipe matcher. These tools are meant to help with planning and cooking, not to replace your judgment in the kitchen. Cost estimates are planning guides based on our documented methodology; actual grocery prices vary by city, season, and store. Nutrition values, where shown, are estimates and can vary by ingredient brand, serving size, and cooking method.'}
             </p>
@@ -2220,10 +2225,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </div>
           </div>
 
+          <div className="rounded-2xl border border-[#F3E5D8] dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
+            <h3 className="font-black text-[#C2410C] dark:text-orange-400 text-sm">
+              {currentLang === 'hi' ? 'हाल के रेसिपी अपडेट' : 'Recent Recipe Updates'}
+            </h3>
+            <p className="leading-relaxed">
+              {currentLang === 'hi'
+                ? 'कुछ कुल समय विस्तृत चरण टाइमर और भिगोने/आराम/दम के पैसिव चरणों के अनुसार संशोधित किए गए हैं, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। सामग्री मात्रा और चरण क्रम नहीं बदले। सटीक पुनः-परीक्षण तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।'
+                : 'Some totals were revised to match detailed step timers and passive stages such as soaking, resting and dum, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and step order did not change. Exact re-test dates: [needs real information from the author].'}
+            </p>
+          </div>
+
           <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 border-t border-[#F3E5D8] dark:border-neutral-800 pt-4">
-            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</strong> 3 December 2026</span>
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</strong> 7 December 2026</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
-            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '35 प्रकाशित रेसिपीज़ (EN + HI)' : '35 published recipes (EN + HI)'}</span>
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '57 प्रकाशित रेसिपीज़ (EN + HI)' : '57 published recipes (EN + HI)'}</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
             <a href={currentLang === 'hi' ? '/hi/methodology' : '/methodology'} onClick={(e)=>{e.preventDefault(); onNavigate && onNavigate(currentLang==='hi'?'/hi/methodology':'/methodology');}} className="text-[#C2410C] font-semibold hover:underline">{currentLang === 'hi' ? 'कॉस्ट कार्यप्रणाली देखें' : 'View cost methodology'}</a>
           </div>
