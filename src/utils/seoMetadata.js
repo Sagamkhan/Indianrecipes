@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'pav-bhaji': {
+    en: {
+      title: 'Mumbai Pav Bhaji with Butter Pav | Zaayka',
+      description: 'Try pav bhaji the Mumbai way. This mumbai street style pav bhaji recipe at home with butter gives a thick, glossy bhaji and golden pav—start cooking now.'
+    },
+    hi: {
+      title: 'मुंबई पाव भाजी रेसिपी | Zaayka',
+      description: 'घर पर मुंबई स्ट्रीट स्टाइल पाव भाजी बनाएँ मक्खन वाले सेंके पाव के साथ। मैश सब्ज़ियाँ, गरम मसाला और चमकीली भाजी—आज ही पकाएँ।'
+    }
+  },
   'mumbai-vada-pav': {
     en: {
       title: 'Mumbai Vada Pav with Garlic Chutney | Zaayka',

@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'pav-bhaji': 'Mumbai Street Style Pav Bhaji with Butter-Toasted Pav',
   'mumbai-vada-pav': 'Mumbai Vada Pav with Dry Garlic Chutney',
   'veg-dum-biryani': 'Simple Vegetable Dum Biryani at Home',
   'crispy-masala-dosa': 'Crispy Masala Dosa with Spiced Potato Masala',
@@ -68,6 +69,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'pav-bhaji': 'मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव)',
   'mumbai-vada-pav': 'मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ)',
   'veg-dum-biryani': 'सरल वेजिटेबल दम बिरयानी (घर की विधि)',
   'crispy-masala-dosa': 'कुरकुरा मसाला दोसा (आलू भरावन के साथ)',
@@ -123,6 +125,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'pav-bhaji': 'नरम पकाई और अच्छी तरह मैश सब्ज़ियाँ, धीमी आंच पर पके मसाले और ऊपर मक्खन की हल्की चमक—यही घर की पाव भाजी है। मक्खन से सेंके पाव, प्याज और नींबू के साथ परोसें।',
   'mumbai-vada-pav': 'मुंबई का लोकप्रिय शाम का नाश्ता—मसालेदार आलू का मोटा भरावन, हल्का बेसन खोल और सूखी लहसुन चटनी के साथ पाव। सरसों और करी पत्तों की खुशबू इसे घर पर भी वैसा ही बनाती है।',
   'veg-dum-biryani': 'रोज़ की सब्ज़ियों और 70 प्रतिशत उबले बासमती चावल से बनी सरल दम बिरयानी। खड़े मसालों की हल्की खुशबू, अलग दाने और धीमी भाप इसे रोज़ के खाने के लिए उपयोगी बनाती है।',
   'crispy-masala-dosa': 'घर की तवा पर बनने वाला कुरकुरा मसाला दोसा, जिसमें चावल-उड़द का खमीर वाला बैटर पतला फैलाकर सुनहरा किनारा बनाया जाता है। सरसों, करी पत्ते और हल्के मसालों वाला आलू भरावन नरम रहता है।',

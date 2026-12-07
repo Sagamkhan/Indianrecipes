@@ -50,7 +50,7 @@
 42. [Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
 43. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
 44. [Mumbai Vada Pav with Dry Garlic Chutney](#recipe-mumbai-vada-pav) — Mumbai Street Food (Street Food & Chaat)
-45. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Street Food (Snack & Street Food)
+45. [Mumbai Street Style Pav Bhaji with Butter-Toasted Pav](#recipe-pav-bhaji) — Mumbai Street Food (Street Food & Chaat)
 46. [Home-Style Chicken Curry (Onion Tomato Base)](#recipe-home-style-chicken-curry) — North Indian (Chicken Curry)
 47. [Anda Curry (Indian Egg Curry, Home Style)](#recipe-anda-curry) — North Indian (Egg Curry)
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
@@ -4361,89 +4361,92 @@ A: Boiled potato filling and both chutneys keep 2 days in the refrigerator. Batt
 ---
 
 <a id="recipe-pav-bhaji"></a>
-## 45. Mumbai Pav Bhaji (Restaurant Style at Home)
+## 45. Mumbai Street Style Pav Bhaji with Butter-Toasted Pav
 - **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
-- **Hindi Title**: मुंबई पाव भाजी (घर पर रेस्टोरेंट जैसा स्वाद)
-- **Cuisine Region**: Street Food
-- **Category**: Snack & Street Food
+- **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव के साथ)
+- **Cuisine Region**: Mumbai Street Food
+- **Category**: Street Food & Chaat
 - **Dietary Type**: Vegetarian
-- **Difficulty**: Medium
+- **Difficulty**: Easy
 - **Prep Time**: 25 minutes | **Cook Time**: 40 minutes | **Total Time**: 65 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
-- **Estimated Grocery Cost (India)**: ₹358 for 4 servings (~₹90 / serving)
-- **Nutrition Facts (Per Serving)**: 420 kcal, 10g Protein, 55g Carbs, 18g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Estimated Grocery Cost (India)**: ₹9496 for 4 servings (~₹2374 / serving)
+- **Nutrition Facts (Per Serving)**: 410 kcal, 9g Protein, 55g Carbs, 17g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Mumbai Pav Bhaji takes approximately 65 minutes to prepare (25 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹358 (~₹90 per person). Core ingredients include , , , .
+Mumbai Street Style Pav Bhaji with Butter-Toasted Pav takes approximately 65 minutes to prepare (25 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹9496 (~₹2374 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This pav bhaji follows a straightforward home method: cook the vegetables until soft, mash them thoroughly, then simmer with a tomato-onion masala base and butter so the bhaji thickens into a cohesive blend. The main technique is proper mashing and patient simmering; the mixture should look even, hold together on a spoon, and pick up a rich roasted masala aroma. It works well for an evening meal or a weekend cook. When done, the surface looks glossy with a light butter sheen, the colour is deep and even, and the smell is warm from roasted spices and butter rather than raw onion or tomato.
+Pav bhaji works because the vegetables are cooked soft and then mashed until they almost disappear into the masala. That mash is what makes the bhaji thick instead of watery. In this mumbai street style pav bhaji recipe at home with butter, the onion and tomato are cooked down first, the spices bloom in oil, and a final spoon of butter gives the surface a soft sheen. Soft pav, crisp at the edges from the tawa, chopped onion and lemon finish the plate.
 
 ### Ingredients List (for 4 Servings)
-- 250 g undefined [Vegetables]
+- 400 g undefined [Vegetables]
+- 200 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 100 g undefined [Vegetables]
+- 1500 ml undefined [Pantry]
 - 150 g undefined [Vegetables]
-- 100 g undefined [Vegetables]
-- 100 g undefined [Vegetables]
-- 100 g undefined [Vegetables]
-- 3 cup undefined [Pantry]
-- 0.5 tsp undefined [Spices]
-- 3 tbsp undefined [Fats]
-- 1 tbsp undefined [Fats]
-- 1 cup undefined [Vegetables]
-- 1 tbsp undefined [Spices]
-- 1 piece undefined [Spices]
-- 2 cup undefined [Vegetables]
-- 2 tbsp undefined [Spices]
-- 0.5 tsp undefined [Spices]
-- 0.25 tsp undefined [Spices]
-- 1 tsp undefined [Spices]
-- 1 tbsp undefined [Vegetables]
-- 2 tbsp undefined [Herbs]
-- 2 tbsp undefined [Fats]
+- 250 g undefined [Vegetables]
+- 15 g undefined [Spices]
+- 10 g undefined [Vegetables]
+- 5 g undefined [Spices]
+- 2 g undefined [Spices]
+- 1 g undefined [Spices]
+- 7 g undefined [Spices]
+- 30 ml undefined [Fats]
+- 45 g undefined [Dairy]
+- 15 ml undefined [Pantry]
+- 8 g undefined [Herbs]
 - 8 piece undefined [Grains]
-- 0.5 cup undefined [Vegetables]
+- 30 g undefined [Dairy]
+- 100 g undefined [Vegetables]
+- 80 g undefined [Pantry]
 
 ### Step-by-Step Cooking Instructions
-#### Step 1: undefined (15–18 minutes boiling + 5 minutes mashing) [Heat: High flame then simmer]
+#### Step 1: undefined (20 mins boiling) [Heat: Medium flame]
 
 
-#### Step 2: undefined (10–12 minutes) [Heat: Medium flame]
+#### Step 2: undefined (5 mins) [Heat: No heat]
 
 
-#### Step 3: undefined (3–4 minutes) [Heat: Medium flame]
+#### Step 3: undefined (12 mins) [Heat: Medium flame]
 
 
-#### Step 4: undefined (12–15 minutes) [Heat: Medium to low flame]
+#### Step 4: undefined (5 mins) [Heat: Medium flame]
 
 
-#### Step 5: undefined (2 minutes) [Heat: Low flame]
+#### Step 5: undefined (12 mins simmering) [Heat: Low flame]
 
 
-#### Step 6: undefined (3–4 minutes) [Heat: Medium flame]
+#### Step 6: undefined (3 mins) [Heat: Off heat]
 
 
-#### Step 7: undefined (1 minute) [Heat: No heat]
+#### Step 7: undefined (5 mins) [Heat: Medium flame]
+
+
+#### Step 8: undefined (2 mins) [Heat: No heat]
 
 
 ### Smart Ingredient Substitutions
-Use mixed frozen vegetables if fresh peas, carrots, or beans are not handy; thaw and drain well before boiling. If pav buns are unavailable, soft dinner rolls work, toasted with butter. For a lighter version, reduce butter and add a spoonful of oil, though the flavour will be less rich.
+This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Use whatever vegetables you have: potato and cauliflower are the base, while carrots, peas and capsicum can change freely. If pav bhaji masala is not at hand, mix 1 tsp coriander powder, 1/2 tsp cumin powder, a pinch of amchur and a little extra chilli. Skip butter for a lighter version, though the finish will be less glossy.
 
 ### Serving Suggestions & Leftover Storage
-- **Best Served With**: Toasted pav, chopped onions, lemon wedges, and a small spoon of butter on top. Coriander leaves add freshness if you have them.
-- **Storage & Reheating**: Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat with a splash of water, stirring often, and add a little butter if desired. Toast pav fresh before serving.
+- **Best Served With**: Chopped onion, lemon wedges, extra coriander and a spoon of butter on top. A cool glass of nimbu pani fits well.
+- **Storage & Reheating**: Bhaji keeps 2 days in the refrigerator in a sealed container. Reheat in a pan with a spoon of water, mashing lightly as it warms. Toast pav fresh each time; microwaved pav loses its crisp edge.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Mumbai Pav Bhaji (Restaurant Style at Home) and how do the built-in step timers work?**
-A: Mumbai Pav Bhaji (Restaurant Style at Home) requires a total of 65 minutes (25 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Mumbai Street Style Pav Bhaji with Butter-Toasted Pav and how do the built-in step timers work?**
+A: Mumbai Street Style Pav Bhaji with Butter-Toasted Pav requires a total of 65 minutes (25 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Mumbai Pav Bhaji (Restaurant Style at Home) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Mumbai Street Style Pav Bhaji with Butter-Toasted Pav is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Pav Bhaji (Restaurant Style at Home)?**
-A: Core ingredients for 4 servings feature Potatoes, peeled and chopped, Cauliflower florets, Green peas, Carrot, chopped. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Use mixed frozen vegetables if fresh peas, carrots, or beans are not handy; thaw and drain well before boiling. If pav buns are unavailable, soft dinner rolls work, toasted with butter. For a lighter version, reduce butter and add a spoonful of oil, though the flavour will be less rich.
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Street Style Pav Bhaji with Butter-Toasted Pav?**
+A: Core ingredients for 4 servings feature Potatoes, cubed (2 katori, 400 g), Cauliflower florets (1 katori, 200 g), Green peas (1/2 katori, 100 g), Carrot, chopped (1/2 katori, 100 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Use whatever vegetables you have: potato and cauliflower are the base, while carrots, peas and capsicum can change freely. If pav bhaji masala is not at hand, mix 1 tsp coriander powder, 1/2 tsp cumin powder, a pinch of amchur and a little extra chilli. Skip butter for a lighter version, though the finish will be less glossy.
 
-**Q: How do I store leftover Mumbai Pav Bhaji (Restaurant Style at Home) and what is the best reheating method?**
-A: Refrigerate bhaji in a sealed container for up to 2 days. Reheat on low heat with a splash of water, stirring often, and add a little butter if desired. Toast pav fresh before serving.
+**Q: How do I store leftover Mumbai Street Style Pav Bhaji with Butter-Toasted Pav and what is the best reheating method?**
+A: Bhaji keeps 2 days in the refrigerator in a sealed container. Reheat in a pan with a spoon of water, mashing lightly as it warms. Toast pav fresh each time; microwaved pav loses its crisp edge.
 
 ---
 
