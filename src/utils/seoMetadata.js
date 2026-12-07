@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'mumbai-vada-pav': {
+    en: {
+      title: 'Mumbai Vada Pav with Garlic Chutney | Zaayka',
+      description: 'Try vada pav the Mumbai way. Our authentic mumbai vada pav recipe at home with dry garlic chutney uses soft spiced potato and crisp besan crust—start now.'
+    },
+    hi: {
+      title: 'मुंबई वड़ा पाव रेसिपी | Zaayka',
+      description: 'घर पर मुंबई वड़ा पाव बनाएँ नरम मसालेदार आलू और सूखी लहसुन चटनी के साथ। हल्का बेसन खोल, सरसों-करी पत्ते का तड़का—आज ही ट्राय करें।'
+    }
+  },
   'veg-dum-biryani': {
     en: {
       title: 'Simple Veg Biryani Recipe | Zaayka',
