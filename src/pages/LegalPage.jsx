@@ -35,6 +35,22 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
     return pageType;
   })();
 
+  // Aliases resolve to the canonical, 200-status policy URL so canonicals and
+  // internal navigation never point at a 301/404 path.
+  const LEGAL_CANONICAL = {
+    'about-us': 'about',
+    'contact': 'contact-us',
+    'editorial': 'editorial-policy',
+    'privacy': 'privacy-policy',
+    'terms': 'terms-and-conditions',
+    'cookie-policy': 'privacy-policy',
+    'fssai-policy': 'editorial-policy',
+    'return-refund-policy': 'terms-and-conditions',
+    'dmca': 'terms-and-conditions',
+    'copyright': 'terms-and-conditions',
+    'ad-disclosure': 'editorial-policy'
+  };
+
   const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
@@ -86,7 +102,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
   const getCanonicalPath = (type) => {
     const langPrefix = isHi ? '/hi' : '';
-    return `${langPrefix}/${type}`;
+    const canonicalType = LEGAL_CANONICAL[type] || type;
+    return `${langPrefix}/${canonicalType}`;
   };
 
   const getSchema = (type) => {
@@ -105,9 +122,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
   const navItem = (id, labelEn, labelHi, icon) => {
     const Icon = icon;
-    const isActive = normalizedPageType === id;
+    const canonicalId = LEGAL_CANONICAL[id] || id;
+    const isActive = (LEGAL_CANONICAL[normalizedPageType] || normalizedPageType) === canonicalId;
     const label = isHi ? labelHi : labelEn;
-    const targetUrl = isHi ? `/hi/${id}` : `/${id}`;
+    const targetUrl = isHi ? `/hi/${canonicalId}` : `/${canonicalId}`;
 
     return (
       <a
@@ -218,7 +236,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             {navItem('return-refund-policy', 'Return & Refund Policy', 'वापसी एवं रिफंड नीति', RotateCcw)}
             {navItem('cookie-policy', 'Cookie Policy', 'कुकी नीति', Cookie)}
             {navItem('dmca', 'DMCA & Copyright Policy', 'कॉपीराइट एवं डीएमसीए नीति', Copyright)}
-            {navItem('sitemap', 'HTML Sitemap', 'साइटमैप', MapPin)}
+            <a href="/sitemap.xml" className="text-[#C2410C] font-semibold hover:underline block px-2 py-1.5 text-xs">{isHi ? 'XML साइटमैप' : 'XML Sitemap'}</a>
           </div>
 
           {/* Official Registered Ownership Card */}

@@ -401,7 +401,7 @@ function AppContent() {
       '/privacy', '/privacy-policy', 
       '/terms', '/terms-and-conditions', 
       '/disclaimer', '/return-refund-policy', '/fssai-policy', 
-      '/cookie-policy', '/dmca', '/sitemap'
+      '/cookie-policy', '/dmca'
     ];
     if (coreRoute === '/author/shahroz-khan' || coreRoute.startsWith('/author/')) {
       return (

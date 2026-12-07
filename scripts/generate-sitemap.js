@@ -25,6 +25,42 @@ const distDir = path.resolve(rootDir, 'dist');
 const BASE_URL = 'https://www.zaayka.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
+// Guard: never emit a URL unless its prerendered 200 HTML page exists in dist/,
+// and never emit a known 301/alias path. This keeps Search Console free of
+// "Page with redirect" and "Not found (404)" entries from the sitemap itself.
+const REDIRECT_ONLY_PATHS = new Set([
+  '/categories', '/hi/categories', '/sitemap', '/hi/sitemap', '/hi/hi',
+  '/family-favorites', '/hi/family-favorites', '/fridge', '/hi/fridge',
+  '/pantry', '/hi/pantry', '/about-us', '/hi/about-us', '/contact', '/hi/contact',
+  '/terms', '/hi/terms', '/privacy', '/hi/privacy', '/cookie-policy',
+  '/hi/cookie-policy', '/fssai-policy', '/hi/fssai-policy', '/dmca', '/hi/dmca',
+  '/copyright', '/hi/copyright', '/ad-disclosure', '/hi/ad-disclosure',
+  '/return-refund-policy', '/hi/return-refund-policy'
+]);
+
+function isLivePrerenderedUrl(url) {
+  try {
+    const pathname = new URL(url).pathname;
+    if (REDIRECT_ONLY_PATHS.has(pathname)) return false;
+    const relative = pathname === '/' ? 'index.html' : `${pathname.replace(/^\//, '')}/index.html`;
+    return fs.existsSync(path.resolve(distDir, relative));
+  } catch (_) {
+    return false;
+  }
+}
+
+function onlyLiveUrls(urls) {
+  const seen = new Set();
+  return urls.filter(u => {
+    if (!u || !u.loc || !u.loc.startsWith(`${BASE_URL}/`)) return false;
+    if (u.loc.includes('?') || u.loc.includes('#') || u.loc.includes('//recipe/')) return false;
+    if (seen.has(u.loc)) return false;
+    if (!isLivePrerenderedUrl(u.loc)) return false;
+    seen.add(u.loc);
+    return true;
+  });
+}
+
 export async function generateSitemap() {
   console.log(`Generating dynamic XML sitemaps for Zaayka (Canonical: ${BASE_URL})...`);
 
@@ -41,7 +77,6 @@ export async function generateSitemap() {
   const corePages = [
     { enPath: '', hiPath: '/hi', lastmod: '2026-11-27' },
     { enPath: '/recipes', hiPath: '/hi/recipes', lastmod: '2026-11-27' },
-    { enPath: '/categories', hiPath: '/hi/categories', lastmod: '2026-12-06' },
     { enPath: '/festivals', hiPath: '/hi/festivals', lastmod: '2026-11-25' },
     { enPath: '/pantry/recipes-by-ingredients', hiPath: '/hi/pantry/recipes-by-ingredients', lastmod: '2026-11-25' },
     { enPath: '/glossary', hiPath: '/hi/glossary', lastmod: '2026-12-06' },
@@ -182,10 +217,11 @@ ${urls.map(u => {
 </urlset>`;
   }
 
-  const pagesXml = renderUrlset(pageUrls);
+  const livePageUrls = onlyLiveUrls(pageUrls);
+  const pagesXml = renderUrlset(livePageUrls);
   const pagesXmlPath = path.resolve(publicDir, 'sitemap-pages.xml');
   fs.writeFileSync(pagesXmlPath, pagesXml, 'utf8');
-  console.log(`✓ sitemap-pages.xml generated (${pageUrls.length} URLs): ${pagesXmlPath}`);
+  console.log(`✓ sitemap-pages.xml generated (${livePageUrls.length} URLs; ${pageUrls.length - livePageUrls.length} excluded): ${pagesXmlPath}`);
 
   // -------------------------------------------------------------------------
   // 2. GENERATE sitemap-posts.xml (Recipe Posts)
@@ -218,10 +254,11 @@ ${urls.map(u => {
     });
   });
 
-  const postsXml = renderUrlset(postUrls);
+  const livePostUrls = onlyLiveUrls(postUrls);
+  const postsXml = renderUrlset(livePostUrls);
   const postsXmlPath = path.resolve(publicDir, 'sitemap-posts.xml');
   fs.writeFileSync(postsXmlPath, postsXml, 'utf8');
-  console.log(`✓ sitemap-posts.xml generated (${postUrls.length} URLs): ${postsXmlPath}`);
+  console.log(`✓ sitemap-posts.xml generated (${livePostUrls.length} URLs; ${postUrls.length - livePostUrls.length} excluded): ${postsXmlPath}`);
 
   // -------------------------------------------------------------------------
   // 3. GENERATE sitemap.xml (Sitemap Index)

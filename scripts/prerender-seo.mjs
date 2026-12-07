@@ -2803,4 +2803,75 @@ try {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// Final head-tag normalization: every prerendered page gets one self-referencing
+// canonical + complete bidirectional hreflang (only when both language pages
+// exist with HTTP 200). Removes stale generic en/hi tags inherited from the
+// static shell and points og:url at the exact canonical URL.
+// ---------------------------------------------------------------------------
+function normalizePrerenderedHeadTags() {
+  const toHtmlFiles = (dir) => {
+    const out = [];
+    let entries = [];
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (_) { return out; }
+    for (const entry of entries) {
+      const full = path.resolve(dir, entry.name);
+      if (entry.isDirectory()) out.push(...toHtmlFiles(full));
+      else if (entry.name.endsWith('.html')) out.push(full);
+    }
+    return out;
+  };
+
+  const htmlToFile = (routePath) => {
+    if (routePath === '/') return path.resolve(distDir, 'index.html');
+    return path.resolve(distDir, routePath.replace(/^\//, ''), 'index.html');
+  };
+
+  let normalized = 0;
+  for (const file of toHtmlFiles(distDir)) {
+    let html = fs.readFileSync(file, 'utf8');
+    // Skip redirect-only stubs and noindex utility pages.
+    if (/http-equiv="refresh"|noindex/i.test(html)) continue;
+
+    const rel = path.relative(distDir, file).split(path.sep).join('/');
+    let routePath;
+    if (rel === 'index.html') routePath = '/';
+    else if (rel === 'hi/index.html') routePath = '/hi';
+    else if (rel.endsWith('/index.html')) routePath = '/' + rel.slice(0, -'/index.html'.length);
+    else continue;
+
+    const isHi = routePath === '/hi' || routePath.startsWith('/hi/');
+    const enPath = isHi ? (routePath === '/hi' ? '/' : routePath.slice(3)) : routePath;
+    const hiPath = isHi ? routePath : (enPath === '/' ? '/hi' : '/hi' + enPath);
+    const selfUrl = `${BASE_URL}${routePath === '/' ? '/' : routePath}`;
+    const enUrl = `${BASE_URL}${enPath === '/' ? '/' : enPath}`;
+    const hiUrl = `${BASE_URL}${hiPath}`;
+    const enExists = fs.existsSync(htmlToFile(enPath));
+    const hiExists = fs.existsSync(htmlToFile(hiPath));
+
+    let next = html
+      .replace(/<html lang="[^"]*"/i, `<html lang="${isHi ? 'hi' : 'en'}"`)
+      .replace(/<link[^>]*rel="canonical"[^>]*>/i, `<link rel="canonical" href="${selfUrl}" />`)
+      .replace(/<meta[^>]*property="og:url"[^>]*>/i, `<meta property="og:url" content="${selfUrl}" />`)
+      .replace(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]*"[^>]*>\s*/gi, '');
+
+    const alternates = [];
+    if (enExists && hiExists) {
+      alternates.push(`<link rel="alternate" hreflang="en-IN" href="${enUrl}" />`);
+      alternates.push(`<link rel="alternate" hreflang="hi-IN" href="${hiUrl}" />`);
+    }
+    alternates.push(`<link rel="alternate" hreflang="x-default" href="${selfUrl}" />`);
+    next = next.replace(/<\/head>/i, `  ${alternates.join('\n  ')}\n  </head>`);
+
+    if (next !== html) {
+      fs.writeFileSync(file, next, 'utf8');
+      normalized++;
+    }
+  }
+  console.log(`✓ Normalized canonical + hreflang head tags on ${normalized} prerendered pages`);
+}
+
+normalizePrerenderedHeadTags();
+
 console.log('--- Zaayka Post-Build Pre-rendering Finished Successfully ---');

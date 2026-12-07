@@ -89,7 +89,7 @@ const HERO_SLIDER_RECIPES = [
   },
   {
     id: 'trending-3',
-    slug: 'mutton-dum-biryani',
+    slug: 'mutton-curry',
     rank: '#3 Trending in India',
     rankNumber: '03',
     title: 'Kolkata Shahi Mutton Dum Biryani',
@@ -133,7 +133,7 @@ const HERO_SLIDER_RECIPES = [
   },
   {
     id: 'trending-5',
-    slug: 'sheer-khurma',
+    slug: 'gulab-jamun',
     rank: '#5 Trending in India',
     rankNumber: '05',
     title: 'Shahi Kesari Sheer Khurma',
@@ -287,7 +287,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'eid-2',
-    slug: 'mutton-dum-biryani',
+    slug: 'mutton-curry',
     title: 'Kolkata Shahi Mutton Dum Biryani',
     category: 'eid',
     categoryLabel: 'Eid Special',
@@ -316,7 +316,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'eid-3',
-    slug: 'sheer-khurma',
+    slug: 'gulab-jamun',
     title: 'Shahi Sheer Khurma',
     category: 'eid',
     categoryLabel: 'Eid Special',
@@ -346,7 +346,7 @@ const FESTIVAL_RECIPES = [
   // Holi
   {
     id: 'holi-1',
-    slug: 'kesari-thandai',
+    slug: 'gulab-jamun',
     title: 'Kesari Badaam Thandai',
     category: 'holi',
     categoryLabel: 'Holi Special',
@@ -375,7 +375,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'holi-2',
-    slug: 'dahi-bhalla-chaat',
+    slug: 'delhi-style-crispy-aloo-tikki-chaat',
     title: 'Delhi Dahi Bhalla Chaat',
     category: 'holi',
     categoryLabel: 'Holi Special',
@@ -403,7 +403,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'holi-3',
-    slug: 'holi-gujiya',
+    slug: 'mawa-gujiya',
     title: 'Holi Khoya & Dry-Fruit Gujiya',
     category: 'holi',
     categoryLabel: 'Holi Special',
@@ -433,7 +433,7 @@ const FESTIVAL_RECIPES = [
   // Navratri / Vrat
   {
     id: 'navratri-1',
-    slug: 'sabudana-khichdi',
+    slug: 'sabudana-khichdi-navratri-vrat',
     title: 'Non-Sticky Sabudana Khichdi',
     category: 'navratri',
     categoryLabel: 'Navratri / Vrat',
@@ -461,7 +461,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'navratri-2',
-    slug: 'kuttu-puri-aloo',
+    slug: 'sabudana-khichdi-navratri-vrat',
     title: 'Kuttu Puri & Vrat Wale Aloo',
     category: 'navratri',
     categoryLabel: 'Navratri / Vrat',
@@ -489,7 +489,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'navratri-3',
-    slug: 'samak-rice-kheer',
+    slug: 'gulab-jamun',
     title: 'Samak Rice Kesari Kheer',
     category: 'navratri',
     categoryLabel: 'Navratri / Vrat',
@@ -519,7 +519,7 @@ const FESTIVAL_RECIPES = [
   // Ganesh Chaturthi
   {
     id: 'ganesh-1',
-    slug: 'mathri-meethi-feni',
+    slug: 'halwai-style-crispy-khasta-moong-dal-kachori',
     title: 'Amritsari Mathri & Meethi Feni',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
@@ -547,7 +547,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'ganesh-2',
-    slug: 'punjabi-dum-aloo',
+    slug: 'aloo-gobhi-matar',
     title: 'Punjabi Shahi Dum Aloo',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
@@ -575,7 +575,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'ganesh-3',
-    slug: 'kesari-phirni',
+    slug: 'mysore-pak',
     title: 'Varanasi Kesari Phirni',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
@@ -719,7 +719,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'pongal-2',
-    slug: 'aloo-pyaaz-pakora',
+    slug: 'punjabi-kadhi-pakora',
     title: 'Crispy Aloo Pyaaz Pakora',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
@@ -747,7 +747,7 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'pongal-3',
-    slug: 'mini-veg-uttapam',
+    slug: 'instant-suji-rava-uttapam-without-curd',
     title: 'Mini Rainbow Veg Uttapam',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',

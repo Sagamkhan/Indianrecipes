@@ -34,6 +34,14 @@ Disallow: /zaayka-control-786
 # Default rules for all other crawlers
 User-agent: *
 Allow: /
+Allow: /recipe/
+Allow: /hi/
+Allow: /category/
+Allow: /festival/
+Allow: /recipes
+Allow: /pantry/
+Allow: /assets/
+Allow: /images/
 Allow: /*.js$
 Allow: /*.css$
 Disallow: /zaayka-control-786
