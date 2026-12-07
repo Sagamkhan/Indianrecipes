@@ -367,7 +367,7 @@ export function initGoogleServices(settings = null) {
     const config = settings || getSiteSettings();
 
     // 1. Google Analytics 4 (GA4) Injection
-    if (config.ga4Id && config.ga4Id.startsWith('G-')) {
+    if (typeof config.ga4Id === 'string' && /^G-[A-Z0-9]+$/.test(config.ga4Id)) {
       const scriptId = 'google-analytics-gtag';
       if (!document.getElementById(scriptId)) {
         const script = document.createElement('script');
@@ -378,7 +378,7 @@ export function initGoogleServices(settings = null) {
 
         const inlineScript = document.createElement('script');
         inlineScript.id = 'google-analytics-init';
-        inlineScript.innerHTML = `
+        inlineScript.textContent = `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());

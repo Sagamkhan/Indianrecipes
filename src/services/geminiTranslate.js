@@ -19,11 +19,6 @@
 
 import { formatFlame, formatUnit, formatCategory, formatTimeDisplay } from '../utils/localizationFormatters.js';
 
-const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-
-// API Key safely read from Vite or Node environment
-const API_KEY = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GEMINI_API_KEY) || (typeof process !== 'undefined' && process.env && process.env.VITE_GEMINI_API_KEY) || '';
-
 // Target language descriptors for optimal, context-aware culinary translations
 export const LANGUAGE_DESCRIPTORS = {
   en: 'English',
@@ -225,14 +220,6 @@ export async function translateBatchWithGemini(textsObj, targetLang) {
     return saved;
   }
 
-  // If Gemini API Key is missing, smoothly route to the Secondary Free Fallback
-  if (!API_KEY) {
-    const fallbackRes = await translateBatchWithFreeFallback(textsObj, targetLang);
-    memoryCache.set(cacheKey, fallbackRes);
-    saveToStorage(cacheKey, fallbackRes);
-    return fallbackRes;
-  }
-
   const langDesc = LANGUAGE_DESCRIPTORS[targetLang] || targetLang;
 
   const prompt = `You are a professional Indian culinary and master recipe translator for the Zaayka authentic cooking platform (zaayka.in).
@@ -253,22 +240,10 @@ ${serialized}`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000); // 12-second safety timeout
 
-    const response = await fetch(`${GEMINI_ENDPOINT}?key=${API_KEY}`, {
+    const response = await fetch('/api/gemini', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: prompt }]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.2
-        }
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, responseMimeType: 'application/json', temperature: 0.2 }),
       signal: controller.signal
     });
 
@@ -283,7 +258,7 @@ ${serialized}`;
     }
 
     const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const rawText = data?.text || '';
 
     if (!rawText) {
       const fallbackRes = await translateBatchWithFreeFallback(textsObj, targetLang);

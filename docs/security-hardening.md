@@ -13,6 +13,9 @@ Last reviewed: 7 December 2026
    `ADMIN_PIN_HASH` from **Vercel server environment variables** (no `VITE_`
    prefix), uses constant-time comparison, and has a basic in-memory throttle.
 3. The admin UI hint "default PIN 786420" was removed.
+4. The Gemini API key is no longer read from `VITE_GEMINI_API_KEY` in browser code.
+   All translation/article generation goes through `/api/gemini`, which reads
+   `GEMINI_API_KEY` from Vercel server environment variables.
 4. The local git remote had a GitHub personal access token embedded in its URL.
    Restore a token-free remote and authenticate with a properly scoped token:
 
@@ -61,8 +64,13 @@ login locally, or point `ADMIN_VERIFY_URL` at a deployed endpoint.
   Auth** and enforce admin rights with database RLS or server middleware.
 - Any `VITE_*` variable is public in the browser bundle. Keep Gemini, database
   service-role keys, and admin secrets out of `VITE_*`.
-- The Google Gemini key is used for translation features. If it was ever committed
-  or included in a public bundle, rotate it in Google AI Studio.
+- The Google Gemini key is used by `/api/gemini` only. Set `GEMINI_API_KEY` in
+  Vercel (no `VITE_` prefix). If a Gemini key was ever placed in `VITE_*` or
+  committed, rotate it in Google AI Studio.
+- Supabase RLS hardening SQL lives in `supabase/rls-hardening.sql` and storage
+  rules in `supabase/storage.rules`; apply them in the Supabase dashboard.
+- Analytics/GA4 id injection is validated against `^G-[A-Z0-9]+$` and written with
+  `textContent`, not `innerHTML`.
 - Supabase anon keys are designed to be public, but tables must have RLS enabled;
   never expose a `service_role` key in client code.
 - Keep `dist/`, `.env` and credential files gitignored (already configured).

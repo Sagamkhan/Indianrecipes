@@ -23,3 +23,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and service accounts (never commit)
+*.pem
+*.key
+*.p12
+*service-account*.json
+*-credentials*.json

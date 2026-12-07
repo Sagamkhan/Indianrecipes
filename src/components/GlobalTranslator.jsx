@@ -3,11 +3,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { translateSingleFree } from '../services/geminiTranslate';
 
-const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-
-// API Key strictly read from Vite environment
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
-
 // Target language descriptors for optimal, context-aware culinary translations
 const LANGUAGE_DESCRIPTORS = {
   en: 'English',
@@ -322,8 +317,7 @@ export default function GlobalTranslator() {
 
       let translatedBatch = null;
 
-      if (API_KEY) {
-        try {
+      try {
           const langName = LANGUAGE_DESCRIPTORS[currentLang] || currentLang;
           const prompt = `You are a professional Indian culinary and website UI translator for Zaayka (zaayka.in).
 Translate every value in the following JSON object from English into ${langName} naturally for an Indian home-cooking recipe application.
@@ -342,16 +336,10 @@ ${JSON.stringify(batchObj)}`;
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-          const response = await fetch(`${GEMINI_ENDPOINT}?key=${API_KEY}`, {
+          const response = await fetch('/api/gemini', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: {
-                responseMimeType: 'application/json',
-                temperature: 0.1
-              }
-            }),
+            body: JSON.stringify({ prompt, responseMimeType: 'application/json', temperature: 0.1 }),
             signal: controller.signal
           });
 
@@ -359,7 +347,7 @@ ${JSON.stringify(batchObj)}`;
 
           if (response.ok) {
             const data = await response.json();
-            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            const rawText = data?.text || '';
             if (rawText) {
               const cleanJson = rawText
                 .trim()
@@ -369,8 +357,7 @@ ${JSON.stringify(batchObj)}`;
               translatedBatch = JSON.parse(cleanJson);
             }
           }
-        } catch (_) {}
-      }
+      } catch (_) {}
 
       // If Gemini wasn't available or failed, use Secondary Free Fallback
       const additions = {};

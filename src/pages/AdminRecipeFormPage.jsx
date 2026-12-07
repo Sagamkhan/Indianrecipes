@@ -285,11 +285,6 @@ export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, se
     showNotice('Generating 500+ word authentic human article draft via Gemini...');
 
     try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-      if (!apiKey) {
-        throw new Error('Gemini API key is not configured.');
-      }
-
       const ingList = ingredients.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ');
 
       const prompt = `Write a 100% original, deeply engaging, 550-word Indian home-cooking article for the recipe "${recipeName.trim()}" with ingredients: ${ingList}.
@@ -309,17 +304,15 @@ Strict instructions:
   (Accompaniments like raita, chutney, paratha, and refrigerating/reheating tips)
 Ensure total word count is between 520 and 580 words. Return raw markdown only.`;
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch('/api/gemini', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
-        })
+        body: JSON.stringify({ prompt, temperature: 0.7, maxOutputTokens: 1200 })
       });
 
+      if (!response.ok) throw new Error('Article generation is unavailable right now.');
       const data = await response.json();
-      const generatedText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const generatedText = data?.text;
 
       if (generatedText) {
         setDetailedArticleText(generatedText.trim());
