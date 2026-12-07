@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import OptimizedImage from './OptimizedImage';
+import { getRegionBadge } from '../utils/recipeLabels';
 
 const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const { toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes() || {};
@@ -28,6 +29,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   };
 
   const diet = getDietaryBadge(recipe?.dietary_type || 'veg');
+  const regionBadge = getRegionBadge(recipe);
 
   return (
     <motion.div
@@ -43,7 +45,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       <div className="relative aspect-4/3 overflow-hidden cursor-pointer" onClick={() => onSelectRecipe(recipe)}>
         <OptimizedImage
           src={recipe.image_url}
-          alt={`${recipe.title} — Authentic ${recipe.cuisine_region} Recipe | Zaayka`}
+          alt={`${recipe.title} — ${regionBadge} Recipe | Zaayka`}
           className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
           aspectRatio="aspect-4/3"
         />
@@ -52,7 +54,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
         {/* Region & Cuisine Tag */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
           <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-white tracking-wide shadow-xs">
-            {recipe.cuisine_region}
+            {regionBadge}
           </span>
           {recipe.featured_today && (
             <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-[10px] font-black text-white flex items-center gap-1 shadow-xs animate-pulse">

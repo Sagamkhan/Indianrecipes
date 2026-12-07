@@ -149,7 +149,7 @@ export const FESTIVAL_RECIPES = [
     difficulty: 'Medium',
     cuisine_region: 'Awadhi & Mughlai',
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
-    description: 'Royal festive preparation of tender marinated mutton slow-cooked with basmati rice, rich saffron milk, fried onions, and whole spices.',
+    description: 'Home-style preparation of tender marinated mutton slow-cooked with basmati rice, rich saffron milk, fried onions, and whole spices.',
     servings: 5,
     prep_time_mins: 25,
     cook_time_mins: 35,

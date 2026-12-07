@@ -1,4 +1,5 @@
 import React from 'react';
+import { getRegionBadge } from '../utils/recipeLabels';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
@@ -130,7 +131,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
                   srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
-                  alt={`${title} — ${rec.cuisine_region || 'Indian'}`}
+                  alt={`${title} — ${getRegionBadge(rec)}`}
                   width="400"
                   height="250"
                   loading="lazy"
@@ -143,7 +144,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                 />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">{rec.cuisine_region}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">{getRegionBadge(rec)}</span>
                 <h3 className="text-sm font-bold text-brand-charcoal dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#C2410C] transition">{title}</h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-1">{desc}</p>
               </div>

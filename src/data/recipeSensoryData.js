@@ -30,9 +30,9 @@ export const RECIPE_SENSORY_GUIDES = {
     doneness_hi: 'किनारों पर मक्खन की चमकदार बूंदें तैरने लगें और ग्रेवी चम्मच के पीछे एकसार टिके'
   },
   'paneer-butter-masala': {
-    aroma: 'Warm royal mace, crushed green cardamom & roasted dried fenugreek leaves',
+    aroma: 'Warm mace, crushed green cardamom & roasted dried fenugreek leaves',
     aroma_hi: 'शाही जावित्री, कुटी हरी इलायची और तवे पर भुनी कसूरी मेथी की शाही महक',
-    texture: 'Pillowy-soft, melt-in-mouth paneer cubes suspended in thick, creamy cashew-tomato sauce',
+    texture: 'Pillowy-soft, very tender paneer cubes suspended in thick, creamy cashew-tomato sauce',
     texture_hi: 'मुलायम रुई जैसे पनीर के टुकड़े और काजू-टमाटर की रेशमी गाढ़ी ग्रेवी',
     visual: 'Rich crimson-amber sauce finished with ivory cream drizzle and roasted kasuri methi flecks',
     visual_hi: 'गहरे केसरिया-लाल रंग की ग्रेवी, ऊपर ताज़ा क्रीम की सफेद लकीरें और मेथी के दाने',
@@ -62,7 +62,7 @@ export const RECIPE_SENSORY_GUIDES = {
   'kaju-katli': {
     aroma: 'Toasted nutty cashew aroma mingled with warm desi ghee and green cardamom',
     aroma_hi: 'देसी घी में सिके ताज़ा काजू की सौंधी मिठास और हरी इलायची की भीनी सुगंध',
-    texture: 'Silky, melt-in-mouth diamond fudge that dissolves smoothly on the tongue',
+    texture: 'Silky, very tender diamond fudge that dissolves smoothly on the tongue',
     texture_hi: 'जीभ पर रखते ही घुल जाने वाली बेहद मुलायम, चिकनी और रेशमी बनावट',
     visual: 'Smooth ivory-beige diamond slices with a soft satin sheen',
     visual_hi: 'हल्के बादामी-सफेद रंग के चमकदार चिकने डायमंड कट पीस',
@@ -102,7 +102,7 @@ export const RECIPE_SENSORY_GUIDES = {
   'chole-bhature': {
     aroma: 'Deep roasted cumin, pungent black salt, tea-tannins & sizzling ginger-ghee chhonk',
     aroma_hi: 'भुना जीरा, काला नमक, चाय की पत्ती की सौंधी खुशबू और घी-अदरक का तड़का',
-    texture: 'Tender, melt-in-mouth dark chickpeas with puffy, hollow, crisp balloon bhature',
+    texture: 'Tender, very tender dark chickpeas with puffy, hollow, crisp balloon bhature',
     texture_hi: 'अंदर तक गले हुए मसालेदार काले छोले और हवा से फूले हुए क्रिस्पी भटूरे',
     visual: 'Dark earthy-brown chole coated in thick spiced sauce next to inflated golden bhature',
     visual_hi: 'गाढ़े मसाले से लिपटे गहरे भूरे पिंडी छोले और गुब्बारे जैसे फूले सुनहरे भटूरे',
@@ -319,7 +319,7 @@ export const RECIPE_SENSORY_GUIDES = {
     doneness: 'Flakes feel steam-soft and warm throughout without clumps or dryness; pressing a flake yields instantly like silk',
     doneness_hi: 'पोहा छूने पर एकदम मुलायम व गर्म लगे और कढ़ाई में नीचे बिल्कुल चिपका न हो'
   },
-  'royal-shahi-pulao': {
+  'warm-shahi-pulao': {
     aroma: 'Saffron milk, ghee-fried onions, green cardamom & toasted cashew sweetness',
     aroma_hi: 'केसरिया दूध, घी में तली प्याज, हरी इलायची और भुने काजू की शाही खुशबू',
     texture: 'Long, separate basmati grains with soft paneer cubes, plump raisins and crisp birista',

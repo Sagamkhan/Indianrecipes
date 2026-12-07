@@ -641,7 +641,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 <span className="text-[11px] text-neutral-500">⏱️ 20m →</span>
               </a>
               <a href={isHi ? '/hi/recipe/veg-pulao' : '/recipe/veg-pulao'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
-                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही वेज पुलाव' : 'Royal Vegetable Pulao'}</span>
+                <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही वेज पुलाव' : 'Vegetable Pulao'}</span>
                 <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
               </a>
             </div>

@@ -27,7 +27,7 @@ const TRENDING_DISCOVERY_ITEMS = [
     path: '/recipe/hyderabadi-dum-biryani',
     enTitle: 'Hyderabadi Chicken Dum Biryani',
     hiTitle: 'शाही हैदराबादी दम बिरयानी विधि',
-    enTag: 'Royal Dum',
+    enTag: 'Slow Dum',
     hiTag: 'शाही दम',
     mins: 80
   },
@@ -175,9 +175,9 @@ const TRENDING_DISCOVERY_ITEMS = [
     id: 'royal-shahi-pulao',
     tab: 'biryani',
     path: '/recipe/royal-shahi-pulao',
-    enTitle: 'Royal Shahi Pulao (Nawabi Saffron Rice)',
+    enTitle: 'Shahi Vegetable Pulao (Nawabi Saffron Rice)',
     hiTitle: 'शाही रॉयल पुलाव बनाने की विधि',
-    enTag: 'Royal Feast',
+    enTag: 'Festive Meal',
     hiTag: 'नवाबी पुलाव',
     mins: 50
   },

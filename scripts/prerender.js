@@ -168,7 +168,7 @@ ${escapeHtml(recipe.title)} का असली ज़ायका पारं�
     : `
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mb-2">From Our Kitchen: Why This Recipe Works</h2>
 <p class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classic Indian slow-roasting technique known as bhunai. When whole spices bloom in warm desi ghee, they release essential lipophilic aromatic oils that form the flavor spine of the entire gravy. Taking time to caramelize onions evenly on medium heat guarantees deep, rich coloration without acrid scorching.
+The authentic flavor of ${escapeHtml(recipe.title)} is forged through the classic Indian slow-roasting technique known as bhunai. When whole spices bloom in warm desi ghee, they release essential lipophilic aromatic oils that form the flavor spine of the entire gravy. Taking time to caramelize onions evenly on medium heat helps build deep colour without scorching.
 </p>
 <h3 class="text-xs font-bold uppercase tracking-wider text-[#C2410C] mb-2">3 Critical Kitchen Mistakes to Avoid</h3>
 <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2">
@@ -451,7 +451,7 @@ Celebrate India's rich festive heritage with authentic regional recipes. From au
 </div>
 <div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Eid-ul-Fitr Specials</h3>
-<p class="text-neutral-500 text-[11px]">Royal dum biryanis, kebabs, and sheer khurma</p>
+<p class="text-neutral-500 text-[11px]">Dum biryanis, kebabs, and sheer khurma</p>
 </div>
 <div class="p-3 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700">
 <h3 class="font-bold text-neutral-900 dark:text-white mb-0.5">Holi Delicacies</h3>
@@ -518,7 +518,7 @@ Celebrate India's rich festive heritage with authentic regional recipes. From au
 </div>
 <div>
 <h3 class="text-sm font-bold text-neutral-900 dark:text-white mb-0.5">The Patience of Bhunai (Slow Roasting Masalas)</h3>
-<p>Bhunai transforms sharp raw aromatics (ginger, garlic, onions) into a sweet, caramelized foundation. Cooking until oil separates cleanly along the edges guarantees authentic restaurant-style depth and prevents watery sauces.</p>
+<p>Bhunai transforms sharp raw aromatics (ginger, garlic, onions) into a sweet, caramelized foundation. Cooking until oil separates cleanly along the edges helps build depth and keeps the sauce from staying watery.</p>
 </div>
 </div>
 </section>

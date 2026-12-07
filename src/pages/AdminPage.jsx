@@ -65,7 +65,7 @@ const INITIAL_COMMUNITY_REVIEWS = [
     recipeTitle: 'Silver Leaf Kaju Katli',
     recipeSlug: 'kaju-katli',
     rating: 4.8,
-    comment: 'First time making Diwali sweets at home! Soft and melt-in-mouth diamonds.',
+    comment: 'First time making Diwali sweets at home! Soft diamonds.',
     imageUrl: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=400&auto=format&fit=crop&q=80',
     date: '3 days ago',
     status: 'Pending'

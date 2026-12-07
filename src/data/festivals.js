@@ -6,7 +6,7 @@ export const INDIAN_FESTIVALS = [
     slug: 'diwali',
     month_name: 'October - November',
     date_display: 'Kartik Amavasya (Autumn)',
-    description: 'The glorious Festival of Lights celebrating victory of light over darkness, celebrated with auspicious sweets, snacks, and royal feasts.',
+    description: 'The glorious Festival of Lights celebrating victory of light over darkness, celebrated with auspicious sweets, snacks, and festive meals.',
     description_hi: 'रोशनी का महापर्व दिवाली बुराई पर अच्छाई और अंधकार पर प्रकाश की विजय का प्रतीक है, जिसे पारंपरिक मिठाइयों, खस्ता नमकीन और शाही व्यंजनों के साथ मनाया जाता है।',
     significance: 'Laxmi Puja, sharing mithai with family and neighbors, illuminating homes with clay diyas.',
     significance_hi: 'महालक्ष्मी पूजा, परिवार व पड़ोसियों के साथ शुद्ध देसी घी की मिठाइयाँ बांटना और मिट्टी के दीपों से घर को रोशन करना।',
@@ -22,7 +22,7 @@ export const INDIAN_FESTIVALS = [
     slug: 'eid',
     month_name: 'Shawwal (Lunar Calendar)',
     date_display: '1st of Shawwal',
-    description: 'The joyous celebration marking the end of holy Ramadan, renowned for royal Dum Biryani, Sheer Khurma, and rich kebabs.',
+    description: 'The joyous celebration marking the end of holy Ramadan, known for Dum Biryani, Sheer Khurma, and rich kebabs.',
     description_hi: 'पवित्र रमज़ान माह की समाप्ति पर उल्लास और शुक्राने का पर्व ईद-उल-फ़ित्र, जो शाही दम बिरयानी, मीठी शीर खुरमा और स्वादिष्ट कबाबों की दावतों के लिए प्रसिद्ध है।',
     significance: 'Feasting with gratitude, charity (Zakat), and sharing sweet vermicelli with all communities.',
     significance_hi: 'पारस्परिक सौहार्द, दान (ज़कात) और सभी के साथ शीर खुरमा व मीठी सेवइयों की मिठास बांटना।',
@@ -176,7 +176,7 @@ export function findFestivalBySlug(rawSlug) {
  * Strict Festival Recipe Filter
  * Guarantees 100% thematic accuracy:
  * - Navratri / Vrat pages strictly show Satvik / Vrat / Pure Veg dishes (Zero Meat / Biryani)
- * - Eid pages show authentic royal Eid specialties
+ * - Eid pages show authentic Eid dishes
  * - Diwali pages show Diwali sweets, snacks, and festive curries
  * - Holi pages show Gujiya, chaat, and festive treats
  */

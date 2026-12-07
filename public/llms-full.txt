@@ -6,39 +6,39 @@
 > Testing Standard: Standardized across Indian home gas burners and induction stoves; cost figures use Zaayka’s manually maintained baseline grocery basket.
 
 ## Table of Contents
-1. [Hyderabadi Chicken Dum Biryani](#recipe-hyderabadi-dum-biryani) — Hyderabadi (Eid & Celebration Special)
-2. [Butter Chicken (Murgh Makhani)](#recipe-butter-chicken) — Punjabi (Restaurant Classic)
-3. [Shahi Paneer Butter Masala](#recipe-paneer-butter-masala) — Punjabi (Restaurant Vegetarian Classic)
+1. [Hyderabadi Chicken Dum Biryani](#recipe-hyderabadi-dum-biryani) — Hyderabad (Eid & Celebration Special)
+2. [Butter Chicken (Murgh Makhani)](#recipe-butter-chicken) — Punjab (Restaurant Classic)
+3. [Shahi Paneer Butter Masala](#recipe-paneer-butter-masala) — Punjab (Restaurant Vegetarian Classic)
 4. [Veg Pulao Recipe (Ghee Basmati, 50 Min)](#recipe-veg-pulao) — North Indian (Comfort & Family Feast)
 5. [Halwai Style Samosa Recipe (Crispy, No Blisters)](#recipe-crispy-samosa) — North Indian (Chai & Festive Favorite)
 6. [Silver Leaf Kaju Katli (Cashew Diamond Fudge)](#recipe-kaju-katli) — North Indian (Diwali Mithai)
 7. [Besan Ladoo Recipe (Danedar, Diwali Special)](#recipe-besan-ladoo) — North Indian (Diwali & Puja Special)
 8. [Crispy Mawa Gujiya (Karanji)](#recipe-mawa-gujiya) — Awadhi & UP Festive Tradition (Holi & Diwali Festive Sweets)
 9. [Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)](#recipe-curd-rice) — South Indian (South Indian Comfort Food)
-10. [Authentic Amritsari Pindi Chole & Bhature](#recipe-chole-bhature) — Punjabi (Punjab Street Feast)
-11. [Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)](#recipe-aloo-gobhi-matar) — Punjabi (Homestyle Veg Classic)
+10. [Authentic Amritsari Pindi Chole & Bhature](#recipe-chole-bhature) — Punjab (Punjab Street Feast)
+11. [Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)](#recipe-aloo-gobhi-matar) — Punjab (Homestyle Veg Classic)
 12. [Shahi Matar Paneer Recipe (Restaurant Style)](#recipe-matar-paneer) — North Indian (Classic Veg Gravy)
-13. [Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)](#recipe-palak-paneer) — Punjabi (Wholesome Greens)
+13. [Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)](#recipe-palak-paneer) — Punjab (Wholesome Greens)
 14. [Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)](#recipe-bhindi-do-pyaza) — North Indian (Homestyle Veg Delicacy)
-15. [Dhaba Style Baingan Bharta (Smoky Direct Flame)](#recipe-baingan-bharta) — Punjabi (Rustic Punjabi Classic)
+15. [Dhaba Style Baingan Bharta (Smoky Direct Flame)](#recipe-baingan-bharta) — Punjab (Rustic Punjabi Classic)
 16. [Mix Veg Recipe Restaurant Style (Shahi Makhani)](#recipe-mix-veg-sabzi) — North Indian (Celebration Veg Feast)
 17. [10-Minute Paneer-Stuffed Besan Cheela](#recipe-10-minute-paneer-stuffed-besan-cheela) — North Indian (Quick Breakfast & Tiffin)
 18. [Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker](#recipe-bhandare-wali-aloo-tamatar-sabzi-cooker) — North Indian (Temple & Bhandara Feast)
 19. [Rava Uttapam Recipe Without Curd (5 Min Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
-20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjabi (Highway Dhaba Classics)
+20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjab (Highway Dhaba Classics)
 21. [Masala Maggi Recipe Street Style (7 Min)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
 22. [Bina Oven Tandoori Paneer Tikka on Tawa](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
 23. [Halwai-Style Crispy Khasta Moong Dal Kachori](#recipe-halwai-style-crispy-khasta-moong-dal-kachori) — Rajasthani (Halwai Street Snacks)
-24. [Mumbai Street-Style Tawa Pulao with Leftover Rice](#recipe-mumbai-street-style-tawa-pulao-leftover-rice) — Mumbai Street Food (Street-Style Rice & Quick Bowls)
-25. [Delhi Street-Style Crispy Aloo Tikki Chaat](#recipe-delhi-style-crispy-aloo-tikki-chaat) — Delhi Street Food (Delhi Street Chaat)
+24. [Mumbai Street-Style Tawa Pulao with Leftover Rice](#recipe-mumbai-street-style-tawa-pulao-leftover-rice) — Street Food (Street-Style Rice & Quick Bowls)
+25. [Delhi Street-Style Crispy Aloo Tikki Chaat](#recipe-delhi-style-crispy-aloo-tikki-chaat) — Street Food (Delhi Street Chaat)
 26. [Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai](#recipe-bina-maida-atta-veg-momos-in-kadhai) — Indo-Chinese (Healthy Street Food & Dumplings)
 27. [Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)](#recipe-sabudana-khichdi-navratri-vrat) — Maharashtrian (Vrat & Fasting Special)
-28. [Creamy Dal Makhani Recipe in Cooker (Restaurant Style)](#recipe-restaurant-style-dal-makhani-cooker) — Punjabi (North Indian Special)
-29. [Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker](#recipe-dhaba-style-rajma-chawal-cooker) — Punjabi (Punjabi Dhaba Special)
+28. [Creamy Dal Makhani Recipe in Cooker (Restaurant Style)](#recipe-restaurant-style-dal-makhani-cooker) — Punjab (North Indian Special)
+29. [Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker](#recipe-dhaba-style-rajma-chawal-cooker) — Punjab (Punjabi Dhaba Special)
 30. [Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)](#recipe-restaurant-style-jeera-rice-fluffy) — North Indian (Rice & Biryani Special)
-31. [Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)](#recipe-indori-kanda-poha-10-min-breakfast) — Indori (Quick Breakfast & Snack)
-32. [Shahi Pulao (Nawabi Saffron Rice)](#recipe-royal-shahi-pulao) — Mughlai (Royal Rice & Pulao)
-33. [Paneer Tikka Dum Biryani (Smoky Layered Rice)](#recipe-tikka-dum-biryani) — Hyderabadi (Dum Biryani & Royal Rice)
+31. [Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)](#recipe-indori-kanda-poha-10-min-breakfast) — Indore (Quick Breakfast & Snack)
+32. [Shahi Pulao (Nawabi Saffron Rice)](#recipe-royal-shahi-pulao) — Mughlai (Rice & Pulao)
+33. [Paneer Tikka Dum Biryani (Smoky Layered Rice)](#recipe-tikka-dum-biryani) — Hyderabad (Dum Biryani & Rice)
 34. [Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)](#recipe-imli-ki-chutney) — North Indian (Chutney & Condiment)
 35. [Malai Kofta Curry (Restaurant Style)](#recipe-malai-kofta-curry) — Mughlai (Shahi Makhani Curries)
 36. [Vegetable Biryani (Dum Style, Home Kitchen)](#recipe-veg-dum-biryani) — Home Kitchen (One-Pot Meals)
@@ -49,8 +49,8 @@
 41. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
 42. [Karela Fry (Bitter Gourd Stir-Fry, Less Bitter)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
 43. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
-44. [Mumbai Vada Pav (Batata Vada Recipe)](#recipe-mumbai-vada-pav) — Mumbai Street Food (Snack & Street Food)
-45. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Mumbai Street Food (Snack & Street Food)
+44. [Mumbai Vada Pav (Batata Vada Recipe)](#recipe-mumbai-vada-pav) — Street Food (Snack & Street Food)
+45. [Mumbai Pav Bhaji (Restaurant Style at Home)](#recipe-pav-bhaji) — Street Food (Snack & Street Food)
 46. [Home-Style Chicken Curry (Onion Tomato Base)](#recipe-home-style-chicken-curry) — North Indian (Chicken Curry)
 47. [Anda Curry (Indian Egg Curry, Home Style)](#recipe-anda-curry) — North Indian (Egg Curry)
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
@@ -59,10 +59,10 @@
 51. [Homemade Garam Masala (Whole Spice Blend)](#recipe-homemade-garam-masala) — Indian (Spices & Masalas)
 52. [Veg Manchurian (Dry and Gravy Versions)](#recipe-veg-manchurian) — Indo-Chinese (Indo-Chinese Favourites)
 53. [Eggless Ice Cream Cake (No Oven Needed, Home Version)](#recipe-eggless-ice-cream-cake) — Desserts (Desserts)
-54. [Kashmiri Mutton Rogan Josh (Home Method)](#recipe-kashmiri-mutton-rogan-josh) — Kashmiri (Mutton Curry)
+54. [Kashmiri Mutton Rogan Josh (Home Method)](#recipe-kashmiri-mutton-rogan-josh) — Kashmir (Mutton Curry)
 55. [Easy Fish Curry (Coconut or Tomato Base, Home Style)](#recipe-easy-fish-curry) — Coastal Indian (Fish Curry)
 56. [Chicken Biryani (Lucknowi Style, Dum Cooked)](#recipe-lucknowi-chicken-biryani) — Awadhi (Biryani)
-57. [Punjabi Kadhi Pakora (Besan Curry with Fritters)](#recipe-punjabi-kadhi-pakora) — Punjabi (Kadhi)
+57. [Punjabi Kadhi Pakora (Besan Curry with Fritters)](#recipe-punjabi-kadhi-pakora) — Punjab (Kadhi)
 
 ---
 
@@ -70,7 +70,7 @@
 ## 1. Hyderabadi Chicken Dum Biryani
 - **Canonical URL**: https://www.zaayka.in/recipe/hyderabadi-dum-biryani
 - **Hindi Title**: शाही दम बिरयानी
-- **Cuisine Region**: Hyderabadi
+- **Cuisine Region**: Hyderabad
 - **Category**: Eid & Celebration Special
 - **Dietary Type**: Non-Vegetarian
 - **Difficulty**: Medium
@@ -83,7 +83,7 @@
 Hyderabadi Chicken Dum Biryani takes approximately 80 minutes to prepare (35 mins prep, 45 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹593 (~₹148 per person). Core ingredients include Basmati Rice (Long-Grain Aged), Chicken (Curry Cut on the Bone), Thick Yogurt (Dahi/Curd), Onions (Thinly Sliced for Birista).
 
 ### Overview & Sensory Description
-This is Hyderabadi chicken dum biryani, a layered dish of basmati rice, marinated chicken, and whole spices cooked under a sealed lid. The key technique is slow dum cooking, where steam trapped in the pot finishes the rice and blends flavors. It suits family meals or occasions when you want a project-style cook. When ready, you should smell warm saffron and whole spices, and the rice grains should look separate and fluffy.
+Marinated chicken, aged basmati and whole spices go into a handi, then the lid is sealed for a slow dum. Saffron steam finishes the grains; look for separate rice, tender meat and a warm spice aroma. A family meal worth the time.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups Basmati Rice (Long-Grain Aged) [Grains]
@@ -143,7 +143,7 @@ For a vegetarian version, substitute chicken with 400g paneer cubes or pressed s
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-In our home, Sunday afternoons were forever marked by the unforgettable aroma of slow-steaming basmati rice and royal spices drifting from the kitchen into the courtyard. Hyderabadi Dum Biryani isn't just another meal on our calendar; it is a celebration dish crafted for Eid feasts, family reunions, and moments when everyone gathers around a large communal platter. You can hear the gentle murmur of anticipation the moment the dough seal on the heavy handi cracks open, releasing clouds of saffron-scented steam. It wraps the entire house in warmth and comfort, bringing back memories of grandparents patiently nursing the coal embers while sharing stories from bygone eras.
+In our home, Sunday afternoons were forever marked by the unforgettable aroma of slow-steaming basmati rice and regional spices drifting from the kitchen into the courtyard. Hyderabadi Dum Biryani isn't just another meal on our calendar; it is a celebration dish crafted for Eid feasts, family reunions, and moments when everyone gathers around a large communal platter. You can hear the gentle murmur of anticipation the moment the dough seal on the heavy handi cracks open, releasing clouds of saffron-scented steam. It wraps the entire house in warmth and comfort, bringing back memories of grandparents patiently nursing the coal embers while sharing stories from bygone eras.
 
 #### 2. What Makes This Version Authentic
 What sets a true Hyderabadi biryani apart from commercial restaurant takeout is the uncompromising art of Kachchi Dum. While many modern restaurants take shortcuts by tossing pre-boiled rice with separately cooked chicken curry, our kitchen stays faithful to the Nawabi heritage. The marinated meat cooks entirely in its own natural juices beneath a sealed blanket of parboiled long-grain rice. As the steam circulates inside the heavy-bottomed vessel, every grain absorbs the rich essence of bone marrow, caramelized fried onions (birista), and pure desi ghee, delivering deep, nuanced layers of flavor without heavy synthetic food coloring.
@@ -179,7 +179,7 @@ A: Yes! For Tikka Dum Biryani, sear marinated chicken tikka or paneer tikka on a
 ## 2. Butter Chicken (Murgh Makhani)
 - **Canonical URL**: https://www.zaayka.in/recipe/butter-chicken
 - **Hindi Title**: बटर चिकन (मुर्ग मखनी)
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Restaurant Classic
 - **Dietary Type**: Non-Vegetarian
 - **Difficulty**: Medium
@@ -192,7 +192,7 @@ A: Yes! For Tikka Dum Biryani, sear marinated chicken tikka or paneer tikka on a
 Butter Chicken takes approximately 55 minutes to prepare (20 mins prep, 35 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹406 (~₹102 per person). Core ingredients include Boneless Chicken Thighs (Bite-Sized), Ripe Red Tomatoes (Roughly Chopped), Amul Salted Butter, Fresh Heavy Cream (Malai).
 
 ### Overview & Sensory Description
-This is butter chicken (murgh makhani), a curry of marinated chicken pieces in a tomato, cashew, butter, and cream gravy. The key technique is charring or searing the chicken before simmering it in a blended sauce so the meat stays tender. It suits weeknight dinners or when serving guests with naan or rice. When ready, the gravy looks smooth and orange-red and coats the spoon with a mild, buttery aroma.
+Char the marinated chicken first, then simmer it in a smooth tomato, cashew and butter gravy. A little cream rounds the sauce. Look for a loose orange-red gravy that coats a spoon and chicken that stays juicy. Great with naan.
 
 ### Ingredients List (for 4 Servings)
 - 600 g Boneless Chicken Thighs (Bite-Sized) [Meat & Poultry]
@@ -287,7 +287,7 @@ A: Yes. Marinate and grill the chicken up to a day ahead, then simmer the tomato
 ## 3. Shahi Paneer Butter Masala
 - **Canonical URL**: https://www.zaayka.in/recipe/paneer-butter-masala
 - **Hindi Title**: शाही पनीर बटर मसाला
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Restaurant Vegetarian Classic
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -300,7 +300,7 @@ A: Yes. Marinate and grill the chicken up to a day ahead, then simmer the tomato
 Shahi Paneer Butter Masala takes approximately 40 minutes to prepare (15 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹382 (~₹96 per person). Core ingredients include Fresh Soft Paneer (Cut into 1-inch cubes), Ripe Red Tomatoes (Chopped), Desi Ghee / Butter, Heavy Cream.
 
 ### Overview & Sensory Description
-This is paneer butter masala, a tomato-cashew gravy cooked with butter, spices, and paneer cubes. The key technique is blending the cooked tomato-cashew base into a smooth sauce before adding paneer, so the gravy stays even. It suits vegetarian dinners and pairs well with roti, naan, or jeera rice. When ready, the sauce looks creamy and reddish-orange, and the paneer cubes feel soft when pressed gently.
+Tomatoes and cashews are cooked, blended, then finished with butter and paneer cubes. The sauce should look even and reddish-orange, with soft paneer and a mild, creamy aroma. Simple with roti or jeera rice on a weeknight.
 
 ### Ingredients List (for 4 Servings)
 - 350 g Fresh Soft Paneer (Cut into 1-inch cubes) [Dairy]
@@ -332,7 +332,7 @@ Allow the boiled mixture to cool for 5 minutes. Transfer to your blender jar and
 
 #### Step 4: Temper Butter with Kashmiri Chili (3 mins) [Heat: Low-Medium Heat]
 Melt 2 tbsp butter in your kadai or pan on low-medium flame. Add 1 bay leaf and 1.5 tsp Kashmiri red chili powder. Sauté for just 15 seconds so the chili blooms in the butter without burning.
-- **Chef Pro Tip**: Blooming Kashmiri chili in warm butter gives the sauce its signature royal red-orange glow.
+- **Chef Pro Tip**: Blooming Kashmiri chili in warm butter gives the sauce its deep red-orange colour.
 - **Kitchen Caution**: Keep heat low; dry chili powder burns in seconds if butter is excessively hot.
 
 #### Step 5: Simmer Makhani Sauce to Perfection (8 mins) [Heat: Medium Flame]
@@ -357,7 +357,7 @@ For a dairy-free or vegan adaptation, substitute paneer with firm pressed tofu a
 On vegetarian festival days and family birthdays, Shahi Paneer Butter Masala was the undisputed centerpiece of our dining table. It is the dish that instantly elevates an everyday gathering into a celebratory feast. The moment fresh cubes of soft paneer slide into the bubbling, aromatic tomato-cashew sauce, the kitchen turns into a haven of comforting aromas. Everyone in the house knows dinner is ready without needing to be called. It brings pure joy to young children who love its creamy mildness and to elders who appreciate the balanced interplay of aromatic whole spices.
 
 #### 2. What Makes This Version Authentic
-Unlike roadside eateries that rely on synthetic orange colors, excessive sugar, and heavy food-service gravies, our home-kitchen recipe derives its vibrant color and velvet texture purely from simmered Kashmiri red chilies, ripe tomatoes, and stone-ground cashews. Authentic Shahi gravies should caress the palate with a luxurious creaminess that feels light, gentle, and digestible rather than greasy or heavy. In our family kitchen, we simmer the gravy with crushed green cardamom seeds and a sliver of mace, lending an intoxicating royal perfume that distinguishes true home cooking from commercial restaurant fare. By gently soaking fresh paneer cubes in warm, lightly salted water prior to simmering, they remain pillowy soft and absorb the aromatic notes of cardamom and mace right down to their core.
+Unlike roadside eateries that rely on synthetic orange colors, excessive sugar, and heavy food-service gravies, our home-kitchen recipe derives its vibrant color and velvet texture purely from simmered Kashmiri red chilies, ripe tomatoes, and stone-ground cashews. Authentic Shahi gravies should caress the palate with a luxurious creaminess that feels light, gentle, and digestible rather than greasy or heavy. In our family kitchen, we simmer the gravy with crushed green cardamom seeds and a sliver of mace, lending an intoxicating regional perfume that distinguishes true home cooking from commercial restaurant fare. By gently soaking fresh paneer cubes in warm, lightly salted water prior to simmering, they remain pillowy soft and absorb the aromatic notes of cardamom and mace right down to their core.
 
 #### 3. Smart Ingredient Selection & Swaps
 The quality of paneer makes or breaks this dish. Look for soft, fresh malai paneer made from full-fat milk, or press your own at home using lemon juice and whole milk. Avoid pre-fried or hard refrigerated rubbery blocks; if your store-bought paneer feels firm, soak the diced cubes in warm water with a pinch of salt for fifteen minutes before adding to the gravy. For the base, select naturally sweet, deep red tomatoes. Whole cashews soaked in warm water grind into a silkier paste than cashew bits. Pure desi ghee and unsalted butter provide the authentic aroma, while Kashmiri chili powder gives a red color without strong heat.
@@ -373,7 +373,7 @@ Garnish with a drizzle of heavy cream, a pinch of crushed toasted Kasuri methi, 
 A: Shahi Paneer Butter Masala requires a total of 40 minutes (15 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
 **Q: What are the key sensory cues and visual signs to know when Shahi Paneer Butter Masala is perfectly cooked?**
-A: Look for three key sensory milestones: (1) Aroma: Warm royal mace, crushed green cardamom & roasted dried fenugreek leaves; (2) Visual cue: Rich crimson-amber sauce finished with ivory cream drizzle and roasted kasuri methi flecks; and (3) Doneness test: Fine beads of butter separate at the rim; paneer springs back gently without feeling rubbery. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+A: Look for three key sensory milestones: (1) Aroma: Warm mace, crushed green cardamom & roasted dried fenugreek leaves; (2) Visual cue: Rich crimson-amber sauce finished with ivory cream drizzle and roasted kasuri methi flecks; and (3) Doneness test: Fine beads of butter separate at the rim; paneer springs back gently without feeling rubbery. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
 **Q: What are the key ingredient measurements and recommended substitutions for Shahi Paneer Butter Masala?**
 A: Core ingredients for 4 servings feature Fresh Soft Paneer (Cut into 1-inch cubes), Ripe Red Tomatoes (Chopped), Desi Ghee / Butter, Heavy Cream. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: For a dairy-free or vegan adaptation, substitute paneer with firm pressed tofu and cream with cashew milk.
@@ -403,7 +403,7 @@ A: Yes! This velvety tomato-cashew butter gravy is the classic North Indian rest
 Veg Pulao Recipe takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹136 (~₹34 per person). Core ingredients include Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced).
 
 ### Overview & Sensory Description
-This is vegetable pulao, a one-pot rice dish cooked with basmati rice, mixed vegetables, and whole spices in ghee. The key technique is sautéing whole spices and rice briefly before adding water, which helps keep grains separate. It suits quick lunches, lunchboxes, or a simple family meal. When done, the rice smells fragrant with ghee and whole spices, and the grains look long, separate, and fluffy.
+Whole spices bloom in ghee before rice and vegetables join the pot. Cooked with the right water, the grains stay long and separate rather than sticky. A quick lunch or lunchbox dish with a clean ghee-and-spice smell.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups Aged Basmati Rice [Grains]
@@ -424,7 +424,7 @@ Gently wash basmati rice 3 times in cool water until the water runs clear. Soak 
 
 #### Step 2: Temper Whole Spices in Desi Ghee (3 mins) [Heat: Medium Flame]
 Heat desi ghee in a heavy-bottomed pot. Crackle shahi jeera, green cardamom, cloves, cinnamon stick, and bay leaf. Let them release their intoxicating aroma for 40 seconds.
-- **Chef Pro Tip**: Shahi jeera gives pulao its distinctive royal Mughlai fragrance.
+- **Chef Pro Tip**: Shahi jeera gives pulao its distinctive Mughlai fragrance.
 - **Kitchen Caution**: Do not allow whole spices to turn black; ghee should be medium-hot, not smoking.
 
 #### Step 3: Sauté Onions, Chilies & Fresh Ginger (4 mins) [Heat: Medium Flame]
@@ -453,7 +453,7 @@ Turn off the heat. Let the pulao rest covered for 5 minutes. Remove lid, scatter
 - **Kitchen Caution**: Never use a flat heavy spoon to fluff hot freshly steamed rice.
 
 ### Smart Ingredient Substitutions
-Add fried paneer cubes or roasted cashews for an extra royal texture and protein boost.
+Add fried paneer cubes or roasted cashews for a richer texture and protein boost.
 
 ### Serving Suggestions & Leftover Storage
 - **Best Served With**: Boondi Raita, mixed vegetable raita, roasted papad, and spicy mango pickle.
@@ -461,13 +461,13 @@ Add fried paneer cubes or roasted cashews for an extra royal texture and protein
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-Whenever unexpected guests arrived or weekend lunch called for something elegant yet wholesome, Royal Vegetable Pulao was our mother's effortless savior. There is something profoundly grounding about the sound of cumin seeds crackling in hot desi ghee, followed by the sweet perfume of star anise, cardamom, and whole cloves blooming together. Paired with seasonal vegetables fresh from the morning market, this one-pot jewel transforms simple pantry staples into a feast fit for royalty, filling the house with an uplifting, festive spirit that makes everyone feel instantly welcome.
+Whenever unexpected guests arrived or weekend lunch called for something elegant yet wholesome, Festive Vegetable Pulao was our mother's effortless savior. There is something profoundly grounding about the sound of cumin seeds crackling in hot desi ghee, followed by the sweet perfume of star anise, cardamom, and whole cloves blooming together. Paired with seasonal vegetables fresh from the morning market, this one-pot jewel transforms simple pantry staples into a feast fit for regionalty, filling the house with an uplifting, festive spirit that makes everyone feel instantly welcome.
 
 #### 2. What Makes This Version Authentic
-While restaurant pulaos often resemble stir-fried yellow rice tossed with frozen peas, traditional royal pulao is cooked using the Dum absorption technique. The basmati rice is toasted in aromatic ghee with whole spices and seasonal vegetables before being simmered in seasoned vegetable broth or water until every single drop of moisture is absorbed. Each grain remains distinct, long, and lightly scented with whole spices, allowing the natural sweetness of carrots, green peas, and cauliflower to shine through without being smothered by heavy powdered curry masalas.
+While restaurant pulaos often resemble stir-fried yellow rice tossed with frozen peas, traditional regional pulao is cooked using the Dum absorption technique. The basmati rice is toasted in aromatic ghee with whole spices and seasonal vegetables before being simmered in seasoned vegetable broth or water until every single drop of moisture is absorbed. Each grain remains distinct, long, and lightly scented with whole spices, allowing the natural sweetness of carrots, green peas, and cauliflower to shine through without being smothered by heavy powdered curry masalas.
 
 #### 3. Smart Ingredient Selection & Swaps
-Always choose aged extra-long grain basmati rice with a fragrant aroma. Wash the grains gently under running water until the starch washes clear, then soak in fresh water for exactly twenty to thirty minutes to allow the grains to hydrate evenly. For the vegetables, use a colorful mix of crisp French beans, sweet carrots, tender cauliflower florets, and fresh green peas. A handful of golden fried cashews and raisins stirred in at the end adds authentic Mughlai texture. Cook with pure desi ghee for the base; its high smoke point and buttery notes are fundamental to achieving an authentic home-style royal pulao.
+Always choose aged extra-long grain basmati rice with a fragrant aroma. Wash the grains gently under running water until the starch washes clear, then soak in fresh water for exactly twenty to thirty minutes to allow the grains to hydrate evenly. For the vegetables, use a colorful mix of crisp French beans, sweet carrots, tender cauliflower florets, and fresh green peas. A handful of golden fried cashews and raisins stirred in at the end adds authentic Mughlai texture. Cook with pure desi ghee for the base; its high smoke point and buttery notes are fundamental to achieving an authentic home-style regional pulao.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
 The golden ratio for fluffy, non-sticky pulao is precisely 1.75 cups of hot water for every 1 cup of soaked, drained basmati rice. Sauté the soaked rice gently in the spiced ghee for two full minutes before adding the hot liquid; this coats every grain in a delicate layer of fat, preventing them from clumping together during boiling. Bring the pot to a vigorous rolling boil, let the liquid reduce until craters form on the rice surface, then cover with a tight-fitting lid, turn the flame to the lowest setting, and let it cook undisturbed for ten minutes. Avoid these three common errors: stirring the rice vigorously while boiling which snaps the long grains, using cold water which shocks the cooking process, and opening the lid immediately after turning off the flame without allowing a ten-minute steam rest.
@@ -483,7 +483,7 @@ A: Veg Pulao Recipe (Ghee Basmati, 50 Min) requires a total of 50 minutes (20 mi
 A: Look for three key sensory milestones: (1) Aroma: Sweet star anise, cracked cloves, whole cinnamon & sizzling cumin in cow ghee; (2) Visual cue: Glistening ivory rice studded with bright orange carrots, emerald peas, and golden cashews; and (3) Doneness test: Moisture craters fully absorb on pot surface; fluffed with a fork without a single clump. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
 **Q: What are the key ingredient measurements and recommended substitutions for Veg Pulao Recipe (Ghee Basmati, 50 Min)?**
-A: Core ingredients for 4 servings feature Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Add fried paneer cubes or roasted cashews for an extra royal texture and protein boost.
+A: Core ingredients for 4 servings feature Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Add fried paneer cubes or roasted cashews for a richer texture and protein boost.
 
 **Q: How do I store leftover Veg Pulao Recipe (Ghee Basmati, 50 Min) and what is the best reheating method?**
 A: Keep in an airtight container in the fridge for up to 2 days. Reheat covered in a microwave or sprinkle a tablespoon of water and steam in a pan.
@@ -510,7 +510,7 @@ A: Rinse and soak aged basmati for exactly 20 minutes, drain fully, then sauté 
 Halwai Style Samosa Recipe takes approximately 60 minutes to prepare (25 mins prep, 35 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1626 (~₹271 per person). Core ingredients include Maida (All-Purpose Flour), Boiled Potatoes (Peeled & Chunky Crushed), Desi Ghee or Oil for Moyan (Pastry Fat), Ajwain (Carom Seeds).
 
 ### Overview & Sensory Description
-This is a potato-filled samosa, a fried pastry with a spiced potato and pea filling. The key technique is rubbing fat into the flour (moyan) and frying slowly on low heat so the crust cooks evenly and stays crisp. It suits tea-time snacks, gatherings, or make-ahead party food. When done, the samosas look golden brown, feel firm and crisp on the outside, and make a light crunch when broken.
+Moyan, or fat rubbed into flour, makes the pastry flaky, while a slow low-heat fry cooks the spiced potato filling through. Break one open: the shell should crackle and the filling stay moist. A dependable tea-time snack.
 
 ### Ingredients List (for 6 Servings)
 - 2 cups Maida (All-Purpose Flour) [Grains]
@@ -532,7 +532,7 @@ In a wide mixing bowl, mix flour, ajwain crushed between palms, and 1 tsp salt. 
 
 #### Step 2: Knead a Very Stiff Dough & Rest (25 mins) [Heat: No Heat]
 Add chilled water in tiny splashes (around 1/3 to 1/2 cup total) and knead into a very stiff, firm dough. It should be much firmer than roti or puri dough. Cover with a damp muslin cloth and rest for 25 minutes.
-- **Chef Pro Tip**: A stiff, low-moisture dough is the exact secret to bubble-free, shatteringly crisp halwai samosas.
+- **Chef Pro Tip**: A stiff, low-moisture dough is the exact secret to even, crisp halwai samosas.
 - **Kitchen Caution**: Do not add excess water; soft dough creates a soft, bubbly, oily crust.
 
 #### Step 3: Sauté Spiced Chunky Potato Stuffing (8 mins) [Heat: Medium Flame]
@@ -551,7 +551,7 @@ Hold the cone in your hand like an ice cream cone. Spoon 2 to 2.5 tablespoons of
 - **Kitchen Caution**: Do not overfill; leave 1/2 inch of space at the top so edges seal cleanly.
 
 #### Step 6: Slow Fry on Low Heat (Halwai Method) (18-20 mins) [Heat: Very Low Flame (Warm Oil)]
-Heat oil in a deep kadai until just warm (when a piece of dough dropped in rises very slowly after 5 seconds). Slide samosas in gently without crowding. Fry on very low heat for 12 to 14 minutes without disturbing until the crust turns pale white and firm. Then increase flame to low-medium and fry for another 6 to 8 minutes until golden and shatteringly crisp.
+Heat oil in a deep kadai until just warm (when a piece of dough dropped in rises very slowly after 5 seconds). Slide samosas in gently without crowding. Fry on very low heat for 12 to 14 minutes without disturbing until the crust turns pale white and firm. Then increase flame to low-medium and fry for another 6 to 8 minutes until golden and crisp.
 - **Chef Pro Tip**: Frying in warm, low-heat oil allows pastry to cook through slowly without blister bubbles.
 - **Kitchen Caution**: Never drop samosas into hot oil; hot oil instantly forms ugly blister bubbles and leaves raw dough inside.
 
@@ -581,7 +581,7 @@ For the dough, use all-purpose flour (maida) mixed with a generous pinch of ajwa
 The single biggest mistake home cooks make is frying samosas in hot oil. Halwai samosas must always slide into moderately warm oil on a low flame. If the oil is too hot, the pastry will form tiny blisters, brown instantly on the exterior, and remain raw and doughy inside. Fry them patiently on low-medium heat for twenty to twenty-five minutes, turning gently until they transform into a uniform, rich golden-amber hue. Two other common mistakes to avoid: kneading a soft dough—the dough must be stiff and firm to support the triangular shape; and failing to seal the edges with a wet fingertip, which causes the seams to burst open in the oil.
 
 #### 5. Best Ways to Serve, Pair & Store
-Serve your samosas piping hot, straight from the kadai, broken slightly open to let the steam escape. Accompany with tangy tamarind-jaggery saunth chutney, spicy fresh coriander-mint chutney, and fried green chilies sprinkled with black salt. If you have leftover fried samosas, store them in a paper-towel-lined container in the fridge for up to two days. Never reheat them in a microwave, which turns the crust rubbery; instead, warm them in an oven or air fryer at 180°C for six to eight minutes to restore their original, shatteringly crisp texture.
+Serve your samosas piping hot, straight from the kadai, broken slightly open to let the steam escape. Accompany with tangy tamarind-jaggery saunth chutney, spicy fresh coriander-mint chutney, and fried green chilies sprinkled with black salt. If you have leftover fried samosas, store them in a paper-towel-lined container in the fridge for up to two days. Never reheat them in a microwave, which turns the crust rubbery; instead, warm them in an oven or air fryer at 180°C for six to eight minutes to restore their original, crisp texture.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Samosa Recipe (Crispy, No Blisters) and how do the built-in step timers work?**
@@ -618,7 +618,7 @@ A: To make quick imli ki chutney, soak 50g seedless tamarind in hot water for 15
 Silver Leaf Kaju Katli takes approximately 30 minutes to prepare (15 mins prep, 15 mins cooking) and serves 8 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹741 (~₹93 per person). Core ingredients include Whole Cashew Nuts (Kaju), Refined White Sugar, Water, Cardamom Powder (Elaichi).
 
 ### Overview & Sensory Description
-This is kaju katli, a cashew-based sweet cut into thin diamond pieces. The key technique is cooking cashew powder with sugar syrup to a soft-dough stage, then rolling it evenly before it sets. It suits festive gifting, celebrations, or a make-ahead dessert. When ready, the mixture looks smooth and pale, holds together without sticking, and the pieces feel soft and slightly firm when bitten.
+Cashew powder and sugar syrup are cooked to a soft-dough stage, rolled thin and cut into diamonds. The pieces should hold their shape yet feel soft when bitten. Make it ahead for gifts or festive boxes.
 
 ### Ingredients List (for 8 Servings)
 - 250 g Whole Cashew Nuts (Kaju) [Nuts]
@@ -671,7 +671,7 @@ Substitute silver vark with crushed green pistachio dust for an elegant natural 
 Every Diwali and Raksha Bandhan, a silver-embossed box of fresh Kaju Katli was the most treasured sweet exchanged among loved ones. The delicate diamond-shaped cashew fudge symbolizes prosperity, warmth, and joyous festivities in Indian culture. Watching our mother stir the fragrant cashew dough in a heavy kadai until it formed a silky, pliable mass was a magical kitchen sight. That unmistakable nutty aroma of toasted cashews mingling with pure ghee and cardamom is forever woven into our holiday memories, signaling that celebration was finally underway.
 
 #### 2. What Makes This Version Authentic
-Authentic Kaju Katli is celebrated for its melt-in-the-mouth silkiness and gentle, nutty sweetness. Many commercial manufacturers cut corners by blending in milk powder, peanuts, or refined flour to bulk up the weight. Our traditional recipe adheres strictly to pure ingredients: premium cashews, fine sugar, water, and a touch of desi ghee. There is zero flour or starch, allowing the natural cashew oils to shine through with a smooth, velvety bite that dissolves effortlessly on your tongue without sticking to your palate. During Diwali and Rakhi, families take immense pride in gifting homemade kaju katli because it conveys genuine respect and festive affection, knowing that no commercial fillers or artificial essences were used in the sacred preparation.
+Authentic Kaju Katli is celebrated for its very tender silkiness and gentle, nutty sweetness. Many commercial manufacturers cut corners by blending in milk powder, peanuts, or refined flour to bulk up the weight. Our traditional recipe adheres strictly to pure ingredients: premium cashews, fine sugar, water, and a touch of desi ghee. There is zero flour or starch, allowing the natural cashew oils to shine through with a smooth, velvety bite that dissolves effortlessly on your tongue without sticking to your palate. During Diwali and Rakhi, families take immense pride in gifting homemade kaju katli because it conveys genuine respect and festive affection, knowing that no commercial fillers or artificial essences were used in the sacred preparation.
 
 #### 3. Smart Ingredient Selection & Swaps
 Always choose fresh, whole or split unsalted cashews that are dry and free from any moisture. If your cashews have been stored in the refrigerator, bring them to room temperature and sun-dry or lightly air-dry them before grinding. Use fine white granulated sugar to ensure a clean, pale color. While rolling out the dough, pure desi ghee greases your rolling pin and hands to prevent sticking. Traditional silver leaf (chandi ka vark) can be applied to the surface for an authentic festive appearance, though it is purely decorative and optional.
@@ -717,7 +717,7 @@ A: Hard katli usually means the sugar syrup crossed one-string consistency or th
 Besan Ladoo Recipe takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 8 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹82 (~₹10 per person). Core ingredients include Besan (Coarse Gram Flour / Ladoo Besan), Pure Desi Ghee, Tagar / Boora Sugar (Craggy Bura), Green Cardamom Powder.
 
 ### Overview & Sensory Description
-This is besan ladoo, a gram-flour sweet made by roasting besan in ghee and shaping it into round balls. The key technique is slow roasting the besan until it smells nutty and changes color evenly. It suits festivals, gifting, or make-ahead snacks. When ready, the roasted mixture smells toasted and nutty, looks golden brown, and the ladoos hold their shape while feeling soft when bitten.
+Besan is roasted slowly in ghee until it turns golden and smells nutty, then shaped into balls while warm. The mixture must stay loose enough to bind without drying. A make-ahead sweet for festivals or gifting.
 
 ### Ingredients List (for 8 Servings)
 - 2 cups Besan (Coarse Gram Flour / Ladoo Besan) [Grains]
@@ -816,7 +816,7 @@ A: If the mixture crumbles, add 2–3 tsp warm ghee, mix well, and press while s
 Crispy Mawa Gujiya takes approximately 55 minutes to prepare (30 mins prep, 25 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹6194 (~₹1032 per person). Core ingredients include Maida (Flour for Pastry), Pure Desi Ghee (Moyan), Fresh Khoya / Mawa (Crumbled), Desiccated Coconut (Dry Nariyal).
 
 ### Overview & Sensory Description
-This is mawa gujiya, a deep-fried pastry filled with khoya, nuts, and coconut. The key technique is sealing the filled pastry well and frying on low heat so the shell cooks through evenly. It suits Holi, Diwali, or festive gatherings where you want a make-ahead sweet. When done, the gujiya looks golden brown, feels crisp on the outside, and the filling smells sweet with cardamom and roasted khoya.
+A khoya-and-nut filling is sealed inside pastry and fried on low heat so the shell cooks through without darkening. When done, the gujiya crackles lightly and smells of cardamom and roasted milk solids. A Holi or Diwali sweet.
 
 ### Ingredients List (for 6 Servings)
 - 2 cups Maida (Flour for Pastry) [Grains]
@@ -856,12 +856,12 @@ Place 1.5 tablespoons of mawa filling in the center of the disc. Brush water alo
 - **Kitchen Caution**: Do not overfill or the seam will burst under hot oil pressure.
 
 #### Step 6: Slow Deep Frying on Low Flame (15 mins) [Heat: Low Flame]
-Heat oil or ghee on medium-low. Lower the flame and slide gujiyas in gently. Fry on low flame for 12 to 14 minutes, turning gently, until they turn uniformly light golden and shatteringly crisp. Drain on wire racks or paper towels.
+Heat oil or ghee on medium-low. Lower the flame and slide gujiyas in gently. Fry on low flame for 12 to 14 minutes, turning gently, until they turn uniformly light golden and crisp. Drain on wire racks or paper towels.
 - **Chef Pro Tip**: Low-temperature slow frying prevents ugly surface blisters and keeps the crust crispy for weeks.
 - **Kitchen Caution**: Avoid crowding the pan, which drops oil temperature and leads to soggy absorption.
 
 ### Smart Ingredient Substitutions
-Dip fried gujiyas in light saffron sugar syrup for an Awadhi royal Shahi Gujiya experience.
+Dip fried gujiyas in light saffron sugar syrup for an Awadhi Shahi Gujiya experience.
 
 ### Serving Suggestions & Leftover Storage
 - **Best Served With**: Served alongside Thandai during Holi, or savored as a rich dessert after festive feasts.
@@ -872,7 +872,7 @@ Dip fried gujiyas in light saffron sugar syrup for an Awadhi royal Shahi Gujiya 
 Holi mornings in our hometown were announced by the rhythmic sound of rolling pins and the sweet fragrance of frying Gujiyas drifting over garden walls. In our household, Gujiya preparation was a lively community affair. Aunts, cousins, and neighbors sat together in a circle, expertly crimping the edges of crescent pastries stuffed with rich khoya, toasted nuts, and aromatic green cardamom. Biting into a freshly fried gujiya while colored powders filled the air is a sensory memory that embodies the festive joy and unity of Indian celebrations. The contrast of the hot, crackling outer pastry with the sweet, cardamom-perfumed khoya interior brings an immediate sense of celebration and shared happiness to every home gathering.
 
 #### 2. What Makes This Version Authentic
-Authentic Mawa Gujiya (also cherished as Karanji in Maharashtra and Nevri in Goa) features a crisp, flaky, blister-free pastry exterior that gives way to a fragrant, moist filling of roasted mawa and dry fruits. Commercial versions often overload their filling with dry coconut and excessive powdered sugar to cut costs on real milk solids. Our recipe stays true to royal Awadhi traditions: slow-roasted fresh khoya enriched with crushed chironji seeds, golden raisins, chopped pistachios, and pure saffron, delivering balanced sweetness and decadent textures.
+Authentic Mawa Gujiya (also cherished as Karanji in Maharashtra and Nevri in Goa) features a crisp, flaky, blister-free pastry exterior that gives way to a fragrant, moist filling of roasted mawa and dry fruits. Commercial versions often overload their filling with dry coconut and excessive powdered sugar to cut costs on real milk solids. Our recipe stays true to regional Awadhi traditions: slow-roasted fresh khoya enriched with crushed chironji seeds, golden raisins, chopped pistachios, and pure saffron, delivering balanced sweetness and decadent textures.
 
 #### 3. Smart Ingredient Selection & Swaps
 For the crust, use fine unbleached maida kneaded with warm desi ghee to ensure a crisp, flaky bite. For the filling, choose fresh, soft mawa (khoya) from a trusted dairy. It should be slow-roasted in a pan until it turns pale pink and releases a nutty aroma; this deepens flavor and prevents the gujiya from spoiling quickly. Chironji (charoli seeds) are traditional in North Indian gujiyas, offering a subtle almond-like crunch. Add freshly grated desiccated coconut, chopped cashews, green cardamom powder, and golden raisins that swell and add juicy sweetness. Use boora or fine cane sugar to sweeten the cooled filling.
@@ -881,19 +881,19 @@ For the crust, use fine unbleached maida kneaded with warm desi ghee to ensure a
 Two technical details ensure perfect gujiyas. First, allow your filling to cool completely to room temperature before assembling; warm mawa will release steam and melt the pastry seam during frying. Second, brush the inner rim with water or milk and press firmly before crimping or hand-pleating (gothna). A good seal helps prevent filling from leaking into hot ghee. Fry slowly on medium-low flame for about fifteen minutes until pale golden. High heat can cause bubbles and uneven texture.
 
 #### 5. Best Ways to Serve, Pair & Store
-Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets into shatteringly crisp layers. Serve them as the centerpiece sweet of your Holi or Diwali spread. If you prefer a richer finish, some gujiyas can be dipped briefly in warm saffron sugar syrup (Chasni Gujiya). Dry mawa gujiyas keep exceptionally well in an airtight tin for up to ten days at room temperature, or up to three weeks in the refrigerator. Enjoy at room temperature for the best contrast between crisp pastry and soft, nutty filling.
+Allow the gujiyas to cool on wire racks so steam escapes and the pastry sets into crisp layers. Serve them as the centerpiece sweet of your Holi or Diwali spread. If you prefer a richer finish, some gujiyas can be dipped briefly in warm saffron sugar syrup (Chasni Gujiya). Dry mawa gujiyas keep exceptionally well in an airtight tin for up to ten days at room temperature, or up to three weeks in the refrigerator. Enjoy at room temperature for the best contrast between crisp pastry and soft, nutty filling.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Royal Crispy Mawa Gujiya and how do the built-in step timers work?**
-A: Royal Crispy Mawa Gujiya requires a total of 55 minutes (30 minutes of active prep and 25 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Crispy Mawa Gujiya and how do the built-in step timers work?**
+A: Crispy Mawa Gujiya requires a total of 55 minutes (30 minutes of active prep and 25 minutes of gentle cooking) for 6 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Royal Crispy Mawa Gujiya is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Crispy Mawa Gujiya is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Slow-roasted khoya, crushed chironji seeds, cardamom & warm ghee; (2) Visual cue: Evenly fried pale golden-ivory crescent turnovers with delicate crimped edges; and (3) Doneness test: Pastry bubbles settle; edges turn golden-ivory while remaining crisp and dry to touch. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Royal Crispy Mawa Gujiya?**
-A: Core ingredients for 6 servings feature Maida (Flour for Pastry), Pure Desi Ghee (Moyan), Fresh Khoya / Mawa (Crumbled), Desiccated Coconut (Dry Nariyal). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Dip fried gujiyas in light saffron sugar syrup for an Awadhi royal Shahi Gujiya experience.
+**Q: What are the key ingredient measurements and recommended substitutions for Crispy Mawa Gujiya?**
+A: Core ingredients for 6 servings feature Maida (Flour for Pastry), Pure Desi Ghee (Moyan), Fresh Khoya / Mawa (Crumbled), Desiccated Coconut (Dry Nariyal). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Dip fried gujiyas in light saffron sugar syrup for an Awadhi Shahi Gujiya experience.
 
-**Q: How do I store leftover Royal Crispy Mawa Gujiya and what is the best reheating method?**
+**Q: How do I store leftover Crispy Mawa Gujiya and what is the best reheating method?**
 A: Stays fresh in a sealed tin for up to 10 days at cool room temperature.
 
 **Q: How do I seal Mawa Gujiya so it does not open or burst while frying?**
@@ -918,7 +918,7 @@ A: Roll the puri slightly thick, place the filling in the centre, and press out 
 Curd Rice Recipe takes approximately 25 minutes to prepare (10 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹158 (~₹40 per person). Core ingredients include Sona Masoori or Ponni Raw Rice, Fresh Thick Curd / Yogurt, Fresh Milk (Cools & Prevents Souring), Desi Ghee or Sesame Oil.
 
 ### Overview & Sensory Description
-This is curd rice (thayir sadam), a South Indian dish of soft cooked rice mixed with yogurt and tempered spices. The key technique is mashing the rice while warm and then mixing with curd so the texture becomes creamy. It suits hot-weather lunches, lunchboxes, or a light meal. When ready, it looks creamy and white, smells mildly tangy, and the tempering adds a crackling mustard and curry-leaf aroma.
+Warm rice is mashed slightly, then mixed with curd so the texture turns creamy. A mustard-and-curry-leaf tadka adds crunch and aroma. Cooling and mild, it works for hot-weather lunches or a light tiffin.
 
 ### Ingredients List (for 4 Servings)
 - 1 cup Sona Masoori or Ponni Raw Rice [Grains]
@@ -1009,7 +1009,7 @@ A: Use fresh, slightly thick curd and add it only after the rice has cooled to l
 ## 10. Authentic Amritsari Pindi Chole & Bhature
 - **Canonical URL**: https://www.zaayka.in/recipe/chole-bhature
 - **Hindi Title**: अमृतसरी पिंडी छोले
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Punjab Street Feast
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
@@ -1022,7 +1022,7 @@ A: Use fresh, slightly thick curd and add it only after the rice has cooled to l
 Authentic Amritsari Pindi Chole & Bhature takes approximately 60 minutes to prepare (20 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹163 (~₹41 per person). Core ingredients include Kabuli Chana (Chickpeas, Soaked Overnight), Tea Bags (For Dark Rich Color), Onions (Finely Pureed or Grated), Tomato Puree.
 
 ### Overview & Sensory Description
-This is chole bhature, a North Indian meal of spiced chickpea curry served with fried bread. The key technique is simmering boiled chickpeas in a spiced onion-tomato base so the gravy thickens and coats the chickpeas. It suits weekend brunch, family meals, or when you want a filling dish. When ready, the chole gravy looks dark brown and thick, and the bhature puff up and smell freshly fried.
+Boiled chickpeas simmer in a dark onion-tomato masala until the gravy clings to each bean. The bhature puff in hot oil and smell freshly fried. A filling weekend brunch with a bowl of tangy chole.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups Kabuli Chana (Chickpeas, Soaked Overnight) [Lentils]
@@ -1076,7 +1076,7 @@ Simmer with an amla (Indian gooseberry) or tea pouch for the authentic natural d
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-Sunday mornings in Punjab and across Delhi are synonymous with the robust sizzle of puffy bhature rising in giant karahis and the rich, dark, earthy aroma of simmering Pindi Chole. In our home, Chole Bhature was the ultimate weekend celebration breakfast that brought everyone running to the table. The dark, tea-infused chickpeas simmered with roasted spices, garlic, and dried pomegranate seeds deliver an unforgettable depth of flavor that warms you from the inside out, turning any ordinary weekend into a festive family feast. Across old Delhi lanes and Amritsari gullies, the sizzling aroma of bhature puffing in wide iron kadhais has signaled joyous weekend family gatherings for over a century, bringing people together over steaming plates of spicy comfort.
+Sunday mornings in Punjab and across Delhi are synonymous with the robust sizzle of puffy bhature rising in giant karahis and the rich, dark, earthy aroma of simmering Pindi Chole. In our home, Chole Bhature was the careful weekend celebration breakfast that brought everyone running to the table. The dark, tea-infused chickpeas simmered with roasted spices, garlic, and dried pomegranate seeds deliver an unforgettable depth of flavor that warms you from the inside out, turning any ordinary weekend into a festive family feast. Across old Delhi lanes and Amritsari gullies, the sizzling aroma of bhature puffing in wide iron kadhais has signaled joyous weekend family gatherings for over a century, bringing people together over steaming plates of spicy comfort.
 
 #### 2. What Makes This Version Authentic
 Unlike commercial restaurant curries that drown chickpeas in generic red onion-tomato gravy, authentic Amritsari Pindi Chole is celebrated for its distinctive dark color, tangy anardana tartness, and thick, dry-spiced coating. The chickpeas are boiled with dried Indian gooseberry (amla) or black tea bags and whole spices, giving them their signature dark hue and earthy complexity. The bhature are crafted with fermented dough that inflates into crisp, hollow golden balloons with a soft, pillowy crumb inside—never greasy, heavy, or rubbery.
@@ -1112,7 +1112,7 @@ A: Soaked chickpeas are pressure-cooked with a tied tea-leaf potli (or dried aml
 ## 11. Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)
 - **Canonical URL**: https://www.zaayka.in/recipe/aloo-gobhi-matar
 - **Hindi Title**: ढाबा स्टाइल आलू गोभी मटर
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Homestyle Veg Classic
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -1125,7 +1125,7 @@ A: Soaked chickpeas are pressure-cooked with a tied tea-leaf potli (or dried aml
 Dhaba Style Aloo Gobhi Matar takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹154 (~₹39 per person). Core ingredients include Potatoes (Aloo - Cut into medium wedges), Cauliflower (Gobhi - Cut into medium florets), Green Peas (Matar - Fresh or Frozen), Tomatoes (Tamatar - Finely Chopped).
 
 ### Overview & Sensory Description
-This is aloo gobhi matar, a dry North Indian vegetable dish made with potatoes, cauliflower, and green peas. The key technique is cooking the vegetables covered on low heat so they become tender without breaking apart. It suits everyday lunches, tiffin, or simple weeknight dinners with roti. When ready, the cauliflower is tender but holds its shape, the potatoes look golden at the edges, and the masala smells of cumin and ginger.
+Potatoes, cauliflower and peas cook covered on low heat, so the cauliflower softens without collapsing. Dry spices and ginger give warmth rather than gravy. A straightforward roti-side dish for everyday lunch or tiffin.
 
 ### Ingredients List (for 4 Servings)
 - 3 piece Potatoes (Aloo - Cut into medium wedges) [Vegetables]
@@ -1229,7 +1229,7 @@ A: Pan-sear or shallow-roast cauliflower florets in hot mustard oil first until 
 Shahi Matar Paneer Recipe takes approximately 40 minutes to prepare (15 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹310 (~₹78 per person). Core ingredients include Fresh Paneer (Cottage Cheese - Cut into 1-inch cubes), Green Peas (Matar - Sweet & Tender), Tomatoes (Tamatar - Pureed), Onions (Pyaz - Finely Chopped or Pureed).
 
 ### Overview & Sensory Description
-This is matar paneer, a curry of paneer cubes and green peas cooked in an onion-tomato base. The key technique is simmering the gravy until the tomatoes cook down, then adding paneer at the end so it stays soft. It suits family dinners and pairs with roti, naan, or rice. When ready, the gravy looks thick and orange-red, and the paneer feels soft while the peas are tender.
+The onion-tomato gravy is cooked down before paneer and peas go in, keeping the cubes soft and the sauce thick. Look for an orange-red masala and tender peas. Pairs with roti, naan or steamed rice.
 
 ### Ingredients List (for 4 Servings)
 - 300 g Fresh Paneer (Cottage Cheese - Cut into 1-inch cubes) [Dairy]
@@ -1256,7 +1256,7 @@ Heat 2 tbsp ghee or oil in your kadai. Crackle cumin seeds and 2 green cardamoms
 
 #### Step 3: Simmer Tomato & Cashew Gravy (6 mins) [Heat: Medium Flame]
 Add ginger-garlic paste and cook for 1 minute. Add tomato puree, soaked cashew paste, turmeric, Kashmiri chili powder, coriander powder, and salt. Cook on medium heat for 6 minutes until gravy thickens and oil begins separating from the edges.
-- **Chef Pro Tip**: Cashew paste lends authentic royal restaurant creaminess without overpowering tomato flavors.
+- **Chef Pro Tip**: Cashew paste lends authentic restaurant creaminess without overpowering tomato flavors.
 - **Kitchen Caution**: Partially cover the pan as thick cashew gravy tends to splatter while bubbling.
 
 #### Step 4: Cook Green Peas in Sauce (5 mins) [Heat: Medium-Low Heat]
@@ -1283,7 +1283,7 @@ Soak paneer cubes in warm salted water for 10 minutes to make them exceptionally
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-Few home curries bring the warm, reassuring comfort of classic North Indian Shahi Matar Paneer. Throughout our childhood winters, this was the crowning curry prepared on chilly Sunday afternoons when market stalls were piled high with tender green pea pods. The gentle clinking of fresh paneer cubes being sliced on the wooden board, paired with the sweet perfume of simmering tomato, onion, and cashew gravy, filled the house with festive anticipation. It is a dish that bridges the rustic homeliness of Punjabi kitchens with the royal elegance of Mughlai cuisine. In wintertime across the northern plains, the arrival of fresh green peas is a celebrated culinary event, inspiring home cooks to prepare this comforting curry that satisfies hearty appetites while providing wholesome, clean nourishment.
+Few home curries bring the warm, reassuring comfort of classic North Indian Shahi Matar Paneer. Throughout our childhood winters, this was the crowning curry prepared on chilly Sunday afternoons when market stalls were piled high with tender green pea pods. The gentle clinking of fresh paneer cubes being sliced on the wooden board, paired with the sweet perfume of simmering tomato, onion, and cashew gravy, filled the house with festive anticipation. It is a dish that bridges the rustic homeliness of Punjabi kitchens with the regional elegance of Mughlai cuisine. In wintertime across the northern plains, the arrival of fresh green peas is a celebrated culinary event, inspiring home cooks to prepare this comforting curry that satisfies hearty appetites while providing wholesome, clean nourishment.
 
 #### 2. What Makes This Version Authentic
 Unlike standard commercial gravies that rely on artificial orange colorants, excessive butter, and heavy restaurant pastes, our traditional version achieves its luscious texture naturally. Ripe tomatoes, slow-caramelized onions, and a handful of soaked cashews are pureed and simmered patiently until the natural spice oils separate. The paneer is kept un-fried and velvety soft, allowing it to soak up the sweet notes of tender green peas and the fragrant warmth of green cardamom and cinnamon, creating a harmonious curry that feels luxurious yet completely light on the stomach.
@@ -1292,7 +1292,7 @@ Unlike standard commercial gravies that rely on artificial orange colorants, exc
 Prioritize fresh, sweet green peas during winter; they possess a delicate natural sugar that complements the rich savory tomato base. If fresh peas are unavailable, choose high-grade petite frozen peas and thaw them in warm water. For the paneer, use fresh full-cream malai paneer cut into generous one-inch cubes. Use ripe, juicy Roma or country tomatoes for the ideal balance of natural sweetness and mild acidity. A paste made of eight to ten soaked raw cashews provides velvety body without requiring flour or heavy cream. Ghee and light mustard oil blend together to create an authentic homestyle cooking medium.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-The secret to succulent, melt-in-the-mouth paneer is avoiding overcooking. Never deep-fry the paneer cubes until they form a tough crust; simply add fresh, raw cubes directly into the simmering gravy during the last four minutes of cooking. If using store-bought paneer, soak the diced cubes in warm, lightly salted water for ten minutes before adding to the curry. For the gravy, execute a thorough 'bhunai' of the onion-tomato-cashew puree on medium-low flame. You will know it is ready when tiny beads of aromatic ghee separate along the rim of the pan. Common mistakes: over-simmering paneer which makes it rubbery, rushing the gravy bhunai which leaves raw onion pungency, and adding too much garam masala which overpowers the sweetness of the peas.
+The secret to succulent, very tender paneer is avoiding overcooking. Never deep-fry the paneer cubes until they form a tough crust; simply add fresh, raw cubes directly into the simmering gravy during the last four minutes of cooking. If using store-bought paneer, soak the diced cubes in warm, lightly salted water for ten minutes before adding to the curry. For the gravy, execute a thorough 'bhunai' of the onion-tomato-cashew puree on medium-low flame. You will know it is ready when tiny beads of aromatic ghee separate along the rim of the pan. Common mistakes: over-simmering paneer which makes it rubbery, rushing the gravy bhunai which leaves raw onion pungency, and adding too much garam masala which overpowers the sweetness of the peas.
 
 #### 5. Best Ways to Serve, Pair & Store
 Garnish with a swirl of fresh cream, a sprinkle of crushed Kasuri methi, and finely chopped coriander. Serve steaming hot alongside warm garlic naans, flaky lachha parathas, or fragrant jeera rice with a side of crunchy cucumber-onion salad. Leftovers can be kept in an airtight container in the refrigerator for up to three days. When reheating, warm gently on low flame with two tablespoons of warm water, stirring gently so the tender paneer cubes remain pristine and intact.
@@ -1319,7 +1319,7 @@ A: Soak the paneer cubes in warm salted water for 10 minutes and add them only i
 ## 13. Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)
 - **Canonical URL**: https://www.zaayka.in/recipe/palak-paneer
 - **Hindi Title**: लहसुनी पालक पनीर
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Wholesome Greens
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -1332,7 +1332,7 @@ A: Soak the paneer cubes in warm salted water for 10 minutes and add them only i
 Lehsuni Palak Paneer takes approximately 35 minutes to prepare (15 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹256 (~₹64 per person). Core ingredients include Fresh Spinach Leaves (Palak - Washed & stemmed), Fresh Paneer (Cut into 1-inch cubes), Garlic (Lahsun - Finely sliced for tadka), Onion (Pyaz - Finely Minced).
 
 ### Overview & Sensory Description
-This is palak paneer, a spinach-based curry with paneer cubes. The key technique is blanching and blending spinach into a smooth puree, then simmering it briefly with spices and paneer to keep the color bright. It suits everyday meals or when you want a vegetable-based curry with protein. When ready, the gravy looks deep green, smells mildly garlicky, and the paneer cubes stay soft in the sauce.
+Spinach is blanched, blended and briefly simmered with spices, which keeps the colour deep green. Paneer goes in last so it stays soft. Mildly garlicky and rich, this suits a simple weekday dinner with roti.
 
 ### Ingredients List (for 4 Servings)
 - 350 g Fresh Spinach Leaves (Palak - Washed & stemmed) [Vegetables]
@@ -1435,7 +1435,7 @@ A: Blanch washed spinach leaves in boiling salted water for just 2 minutes, then
 Bhindi Do Pyaza Recipe takes approximately 35 minutes to prepare (15 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹78 (~₹20 per person). Core ingredients include Fresh Tender Okra (Bhindi - Washed, dried & cut into 1-inch pieces), Onions (Pyaz - 1 finely chopped, 1 cut into large petals), Tomatoes (Tamatar - Finely Chopped), Ginger-Garlic (Adrak-Lahsun - Minced).
 
 ### Overview & Sensory Description
-This is bhindi do pyaza, an okra dish cooked with a higher proportion of onions. The key technique is sautéing okra on medium-high heat and adding acidic or dry spices at the right time to reduce sliminess. It suits everyday lunches or simple roti meals. When ready, the okra looks glossy and cooked through, the onions are soft with slightly browned edges, and the dish smells of roasted cumin and coriander.
+Okra is sautéed on medium-high heat with more onions than usual; dry spices and a touch of acid keep it from turning slimy. The pods stay glossy and whole, with soft browned onion edges. Good with hot rotis.
 
 ### Ingredients List (for 4 Servings)
 - 400 g Fresh Tender Okra (Bhindi - Washed, dried & cut into 1-inch pieces) [Vegetables]
@@ -1525,7 +1525,7 @@ A: Wash and wipe every okra pod bone-dry with a kitchen towel before chopping, s
 ## 15. Dhaba Style Baingan Bharta (Smoky Direct Flame)
 - **Canonical URL**: https://www.zaayka.in/recipe/baingan-bharta
 - **Hindi Title**: ढाबा स्टाइल बैंगन का भर्ता
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Rustic Punjabi Classic
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -1538,7 +1538,7 @@ A: Wash and wipe every okra pod bone-dry with a kitchen towel before chopping, s
 Dhaba Style Baingan Bharta takes approximately 40 minutes to prepare (15 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹116 (~₹29 per person). Core ingredients include Large Bharta Eggplant (Baingan - Shiny & lightweight), Garlic Cloves (To insert into slits), Green Peas (Matar - Sweet & Tender), Onions (Pyaz - Finely Chopped).
 
 ### Overview & Sensory Description
-This is baingan bharta, a mashed roasted eggplant dish cooked with onions, tomatoes, and spices. The key technique is roasting the eggplant over direct flame until the skin chars, which gives the mash a smoky flavor. It suits dinners with roti or paratha, especially when you want a rustic vegetable dish. When ready, the eggplant smells smoky, the mash looks soft and textured, and the tomatoes blend into the mixture.
+The eggplant is roasted over flame until the skin chars, then mashed with onion and tomato. That smoky note is the point. The mash should look soft and textured, not watery. Eat with roti or paratha.
 
 ### Ingredients List (for 4 Servings)
 - 1 piece Large Bharta Eggplant (Baingan - Shiny & lightweight) [Vegetables]
@@ -1641,7 +1641,7 @@ A: Roast the whole eggplant directly over a medium flame, turning every 3–4 mi
 Mix Veg Recipe Restaurant Style takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹195 (~₹49 per person). Core ingredients include Cauliflower (Gobhi - Cut into small florets), Carrots (Gajar - Diced into 1/2-inch cubes), French Beans (Cut into 1-inch pieces), Green Peas (Matar).
 
 ### Overview & Sensory Description
-This is mixed vegetable sabzi, a curry made with several vegetables cooked in a spiced gravy. The key technique is adding vegetables in stages based on their cooking time so they become tender without turning mushy. It suits family meals, parties, or when you need to use multiple vegetables. When ready, the vegetables are tender but distinct, the gravy looks thick, and you can smell cooked tomatoes and warm spices.
+Vegetables go into the pan in stages, so firmer ones soften while peas stay bright. The tomato-based gravy turns thick and smells of cooked spices rather than raw onion. A practical way to use several vegetables at once.
 
 ### Ingredients List (for 4 Servings)
 - 1 cup Cauliflower (Gobhi - Cut into small florets) [Vegetables]
@@ -1670,7 +1670,7 @@ Heat 1 tbsp ghee in a wide pan. Sauté the paneer cubes and diced capsicum for 2
 
 #### Step 3: Build the Onion-Ginger Shahi Base (5 mins) [Heat: Medium Flame]
 In the same kadai, add 1.5 tbsp ghee. Crackle shahi jeera and 1 bay leaf. Add pureed onions and sauté for 5 minutes on medium flame until light golden brown. Add ginger-garlic paste and sauté for 1 minute.
-- **Chef Pro Tip**: Shahi jeera gives the distinct fragrance of royal wedding feasts.
+- **Chef Pro Tip**: Shahi jeera gives the fragrance of wedding feasts.
 - **Kitchen Caution**: Ensure onions are cooked thoroughly so gravy has no raw onion sharpness.
 
 #### Step 4: Cook Tomato-Cashew Makhani Gravy (6 mins) [Heat: Medium Flame]
@@ -1697,7 +1697,7 @@ Add crunchy diced bell peppers (capsicum) towards the end of cooking so they ret
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-Whenever our family hosted festive banquets, wedding dinners, or celebratory get-togethers, Royal Mix Veg Sabzi was the colorful jewel that brought the feast together. A vibrant kaleidoscope of crisp green beans, tender carrots, sweet peas, florets of cauliflower, and golden paneer cubes, this curry brings the abundance of India's seasonal vegetable harvest to your dining table. The aroma of whole cumin seeds crackling in ghee, married with the sweet perfume of slow-simmered onion-cashew-tomato gravy, evokes the warmth of royal North Indian hospitality at its very finest. It is the signature dish that showcases the kitchen's generosity, combining nature's garden harvest into a harmonious, comforting celebration that delights vegetarian food lovers of every generation.
+Whenever our family hosted festive banquets, wedding dinners, or celebratory get-togethers, Festive Mix Veg Sabzi was the colorful jewel that brought the feast together. A vibrant kaleidoscope of crisp green beans, tender carrots, sweet peas, florets of cauliflower, and golden paneer cubes, this curry brings the abundance of India's seasonal vegetable harvest to your dining table. The aroma of whole cumin seeds crackling in ghee, married with the sweet perfume of slow-simmered onion-cashew-tomato gravy, evokes the warmth of regional North Indian hospitality at its very finest. It is the signature dish that showcases the kitchen's generosity, combining nature's garden harvest into a harmonious, comforting celebration that delights vegetarian food lovers of every generation.
 
 #### 2. What Makes This Version Authentic
 Commercial banquet caterers often cut corners by boiling random frozen vegetables and dumping them into generic, oily yellow gravy. Our authentic Shahi Mix Veg recipe treats each vegetable with culinary respect. Every vegetable is par-cooked to retain its distinct crunch, bright color, and natural flavor before being simmered in a rich, stone-ground tomato, onion, and cashew gravy scented with mace, green cardamom, and Kasuri methi. The result is a vibrant, multi-textured masterpiece where every spoonful offers a delightful surprise.
@@ -1746,7 +1746,7 @@ A: Avoid pressure-cooking all vegetables together. Shallow-fry or stir-fry firme
 10-Minute Paneer-Stuffed Besan Cheela takes approximately 10 minutes to prepare (5 mins prep, 5 mins cooking) and serves 2 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹123 (~₹62 per person). Core ingredients include Gram Flour (Besan - Sifted), Fresh Paneer (Grated or Crumbled), Onion (Pyaz - Finely Chopped), Green Chilies (Hari Mirch - Minced).
 
 ### Overview & Sensory Description
-This is paneer-stuffed besan cheela, a savory gram-flour pancake filled with spiced paneer. The key technique is spreading a thin batter on a hot tawa and cooking until the base sets before adding filling and folding. It suits quick breakfasts, tiffin, or a high-protein snack. When ready, the cheela looks golden with light brown spots, feels crisp at the edges, and the paneer filling smells warm with spices.
+A thin besan batter spreads on a hot tawa, sets, then wraps around spiced paneer. The edges turn crisp while the centre stays soft. Quick enough for breakfast or tiffin, with protein from the gram flour and paneer.
 
 ### Ingredients List (for 2 Servings)
 - 1 cup Gram Flour (Besan - Sifted) [Grains]
@@ -1801,7 +1801,7 @@ If paneer is unavailable, substitute with 100g grated firm tofu or seasoned mash
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-In Indian households and bustling college hostels alike, rushed weekday mornings always demand breakfast that is fast, energizing, and deeply satisfying. Paneer-stuffed besan cheela was our mother's ultimate morning lifesaver whenever the school bus honked or morning lecture bells loomed. The unmistakable nutty aroma of roasted gram flour sizzling on a hot cast-iron tawa, paired with the pungent fragrance of ajwain and hing, instantly awakened sleepy appetites. Folding warm, spiced crumbles of fresh paneer inside that golden, paper-crisp savory crepe turns humble pantry staples into a protein-packed powerhouse that keeps you fully charged until lunchtime.
+In Indian households and bustling college hostels alike, rushed weekday mornings always demand breakfast that is fast, energizing, and deeply satisfying. Paneer-stuffed besan cheela was our mother's careful morning lifesaver whenever the school bus honked or morning lecture bells loomed. The unmistakable nutty aroma of roasted gram flour sizzling on a hot cast-iron tawa, paired with the pungent fragrance of ajwain and hing, instantly awakened sleepy appetites. Folding warm, spiced crumbles of fresh paneer inside that golden, paper-crisp savory crepe turns humble pantry staples into a protein-packed powerhouse that keeps you fully charged until lunchtime.
 
 #### 2. What Makes This Version Authentic
 While modern cafes often treat cheela like a thick, rubbery pancake loaded with heavy shredded cheese, traditional North Indian homes prepare it with deliberate restraint. Our authentic recipe focuses on the balance between earthy roasted gram flour (chana dal flour) and fresh, delicately seasoned paneer. We season the batter simply with carom seeds (ajwain) and hing—not just for that nostalgic street-side aroma, but because ajwain adds an earthy, thyme-like herbaceous note that balances dense legume flour. The paneer filling is tossed with crisp raw red onions, fresh green chilies, and tangy chaat masala rather than pre-cooked, preserving a crisp, juicy texture against the crisp crepe shell.
@@ -1813,7 +1813,7 @@ High quality, finely milled besan (gram flour) made from 100% pure chana dal is 
 The biggest secret to a crisp, non-stick besan cheela lies in batter consistency and pan management. The batter must resemble smooth, flowing buttermilk—coating the back of your ladle lightly rather than sticking like thick pakora paste. If your batter is too thick, your cheela will turn out dense, doughy, and limp. Always ensure your tawa is moderately hot before pouring; if the tawa is smoking hot, the batter will stick and clump before you can spread it. If using a traditional iron tawa, rub half a cut onion dipped in oil across the surface to form a natural non-stick patina. Avoid three classic mistakes: flipping before the top batter has completely dried, spreading the batter too thick, and pressing the cheela too hard with your spatula, which expels moisture and ruins edge crispness.
 
 #### 5. Best Ways to Serve, Pair & Store
-Slice the rolled cheela diagonally and serve piping hot straight from the tawa while the outer edges are shatteringly crisp. Pair with tangy homemade coriander-mint chutney, sweet and sour tamarind saunth, or simple tomato ketchup alongside a steaming clay kulhad of ginger masala chai. Besan cheela is meant to be eaten fresh off the skillet. If packing for school or office tiffins, allow it to cool slightly on a wire rack before wrapping loosely in parchment paper to prevent condensation. To reheat, warm both sides on a dry tawa for sixty seconds to revive the crisp edges.
+Slice the rolled cheela diagonally and serve piping hot straight from the tawa while the outer edges are crisp. Pair with tangy homemade coriander-mint chutney, sweet and sour tamarind saunth, or simple tomato ketchup alongside a steaming clay kulhad of ginger masala chai. Besan cheela is meant to be eaten fresh off the skillet. If packing for school or office tiffins, allow it to cool slightly on a wire rack before wrapping loosely in parchment paper to prevent condensation. To reheat, warm both sides on a dry tawa for sixty seconds to revive the crisp edges.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make 10-Minute Paneer-Stuffed Besan Cheela and how do the built-in step timers work?**
@@ -1850,7 +1850,7 @@ A: Whisk the batter to a pouring consistency and rest it for 5 minutes so the be
 Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker takes approximately 20 minutes to prepare (5 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹150 (~₹38 per person). Core ingredients include Potatoes (Aloo - Boiled & Hand-Crushed), Country Tomatoes (Desi Tamatar - Finely Chopped), Ginger (Adrak - Grated or Minced), Green Chilies (Hari Mirch - Slit).
 
 ### Overview & Sensory Description
-This is bhandare-style aloo tamatar sabzi, a potato-tomato curry cooked in a pressure cooker. The key technique is pressure cooking tomatoes and potatoes with spices so the potatoes soften and thicken the gravy naturally. It suits fasting-friendly meals (without onion/garlic), quick lunches, or serving with puri. When ready, the gravy looks red and slightly thick, and the potatoes break easily when pressed with a spoon.
+Tomatoes and potatoes pressure-cook with spices until the potatoes soften and naturally thicken the gravy. No onion or garlic is needed. The finished sabzi looks red and slightly thick, and works with puri or rice.
 
 ### Ingredients List (for 4 Servings)
 - 4 piece Potatoes (Aloo - Boiled & Hand-Crushed) [Vegetables]
@@ -1957,7 +1957,7 @@ A: Roughly crushing a third of the boiled potatoes directly into the simmering t
 Rava Uttapam Recipe Without Curd takes approximately 15 minutes to prepare (5 mins prep, 10 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹107 (~₹36 per person). Core ingredients include Fine Semolina (Suji / Rava), Fresh Lemon Juice (Curd Replacement), Warm Water (To hydrate suji), Baking Soda or Fruit Salt (Eno).
 
 ### Overview & Sensory Description
-This is instant rava uttapam, a semolina pancake topped with chopped vegetables and made without curd or fermentation. The key technique is resting the suji batter briefly so it hydrates, then cooking on a medium-hot tawa until set. It suits quick breakfasts, snacks, or beginner cooks. When ready, the uttapam looks golden on the bottom, feels soft in the center, and the vegetables smell lightly roasted on top.
+Suji batter rests briefly to hydrate, then cooks on a medium-hot tawa with vegetables pressed on top. The base sets golden while the centre stays soft. A quick breakfast for beginners, with no curd or fermentation.
 
 ### Ingredients List (for 3 Servings)
 - 1.5 cups Fine Semolina (Suji / Rava) [Grains]
@@ -2048,7 +2048,7 @@ A: Whisk fine semolina (sooji) with warm water and 1 tablespoon of fresh lemon j
 ## 20. Dhaba Dal Tadka Recipe in Cooker (Double Tadka)
 - **Canonical URL**: https://www.zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins
 - **Hindi Title**: 15-मिनट ढाबा स्टाइल पीली दाल तड़का
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Highway Dhaba Classics
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -2061,7 +2061,7 @@ A: Whisk fine semolina (sooji) with warm water and 1 tablespoon of fresh lemon j
 Dhaba Dal Tadka Recipe in Cooker takes approximately 15 minutes to prepare (3 mins prep, 12 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹198 (~₹50 per person). Core ingredients include Split Pigeon Peas (Toor / Arhar Dal), Yellow Petite Lentils (Dhuli Moong Dal), Garlic Cloves (Lahsun - Sliced Thin), Onion (Pyaz - Finely Chopped).
 
 ### Overview & Sensory Description
-This is yellow dal tadka, a cooked lentil dish finished with a spiced ghee tempering. The key technique is pressure cooking the dal until soft, then pouring a hot tadka over it to add aroma and flavor. It suits everyday meals with rice or roti, especially when you want a simple comfort dish. When ready, the dal looks creamy and yellow, and the tadka smells of ghee, cumin, and garlic.
+Toor dal cooks until soft, then hot ghee with cumin, garlic and spices is poured over it. The tadka carries the aroma; the dal itself stays creamy and mild. Comfort food for everyday meals with rice or roti.
 
 ### Ingredients List (for 4 Servings)
 - 0.75 cup Split Pigeon Peas (Toor / Arhar Dal) [Grains]
@@ -2121,7 +2121,7 @@ To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil o
 Nothing in Indian cooking speaks of soul-comfort quite like the sight of a brass handi filled with yellow dal arriving at a roadside Punjabi dhaba along the Grand Trunk Road. Long road trips across Northern India are forever stamped by memories of late-night stops at open-air dhabas under starry skies, where the rhythmic clanging of heavy iron ladles against steel woks signaled the arrival of steaming dal tadka. That explosive sizzle when smoking desi ghee, crispy garlic slivers, and whole red chilies are poured over creamy lentils at the table is culinary poetry in its purest, most comforting form.
 
 #### 2. What Makes This Version Authentic
-Genuine dhaba-style dal tadka relies on two time-honored secrets: the harmonious blending of two distinct lentils, and the iconic Double Tadka technique. Commercial restaurant shortcuts often dump heavy dairy cream into plain toor dal, drowning its natural legume sweetness in grease. Our authentic dhaba method combines earthy split pigeon peas (toor/arhar dal) for robust body with petite yellow lentils (dhuli moong dal) for natural silkiness. The first tadka of onions, ginger, and ripe tomatoes cooks directly into the boiled lentils, while the second showstopper tadka—blistered garlic cloves, whole dry Kashmiri chilies, and pure desi ghee—is poured sizzling hot right before serving.
+Genuine dhaba-style dal tadka relies on two time-honored secrets: the harmonious blending of two distinct lentils, and the well-known Double Tadka technique. Commercial restaurant shortcuts often dump heavy dairy cream into plain toor dal, drowning its natural legume sweetness in grease. Our authentic dhaba method combines earthy split pigeon peas (toor/arhar dal) for robust body with petite yellow lentils (dhuli moong dal) for natural silkiness. The first tadka of onions, ginger, and ripe tomatoes cooks directly into the boiled lentils, while the second showstopper tadka—blistered garlic cloves, whole dry Kashmiri chilies, and pure desi ghee—is poured sizzling hot right before serving.
 
 #### 3. Smart Ingredient Selection & Swaps
 Seek out unpolished, organic toor dal and yellow moong dal; unpolished lentils retain their nutrient-rich outer husks and cook into a far richer, nuttier broth. Plump, fresh garlic cloves are the absolute hero of this recipe—slice them into uniform thin chips so they roast to a golden crisp in the hot ghee without burning. Ripe country tomatoes add sweet and sour brightness, balancing the earthy lentils. Pure desi cow ghee is non-negotiable for the second tempering; oil simply cannot replicate the authentic roadside aroma. Finish with fragrant Kasuri methi crushed between your warm palms and a squeeze of fresh lemon juice.
@@ -2167,7 +2167,7 @@ A: A blend of 75% toor (arhar) dal with 25% moong dal gives creamy body without 
 Masala Maggi Recipe Street Style takes approximately 7 minutes to prepare (2 mins prep, 5 mins cooking) and serves 2 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹131 (~₹66 per person). Core ingredients include Maggi 2-Minute Noodles, Tastemaker Seasoning Packets, Peanuts (Moongphali - Roasted crunchy), Butter or Desi Ghee.
 
 ### Overview & Sensory Description
-This is street-style masala Maggi, instant noodles cooked with vegetables, spices, and roasted peanuts. The key technique is sautéing vegetables and spices before adding water and noodles, so the masala coats the noodles evenly. It suits quick snacks, students, or late-night meals. When ready, the noodles look glossy with masala, the peanuts add a crunchy bite, and the pan smells of butter, chili, and toasted spices.
+Vegetables and spices are sautéed before water and noodles go in, so the masala coats every strand. Roasted peanuts add crunch, while chilli and butter give a street-stall feel. A fast snack or late-night meal.
 
 ### Ingredients List (for 2 Servings)
 - 2 packs Maggi 2-Minute Noodles [Grains]
@@ -2273,7 +2273,7 @@ A: Toast the peanuts and vegetables first, then add just 1.5 cups of water for t
 Bina Oven Tandoori Paneer Tikka on Tawa takes approximately 25 minutes to prepare (15 mins prep, 10 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹216 (~₹72 per person). Core ingredients include Fresh Malai Paneer (Cut into 1.5-inch thick cubes), Thick Hung Curd (Hung in muslin for 20 mins), Roasted Gram Flour (Bhuna Besan - Slow toasted), Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked).
 
 ### Overview & Sensory Description
-This is tawa paneer tikka, marinated paneer and vegetables cooked on a hot pan instead of in a tandoor. The key technique is marinating in a thick spiced yogurt mixture and searing on high heat to get browned edges. It suits appetizers, snacks, or party platters. When ready, the paneer has charred brown spots, the peppers look slightly blistered, and the marinade smells smoky and spiced.
+Paneer and peppers sit in a thick spiced yogurt marinade, then hit a hot tawa for browned edges. You want charred spots, slightly blistered peppers and a smoky smell. Works as an appetizer or party platter.
 
 ### Ingredients List (for 3 Servings)
 - 300 g Fresh Malai Paneer (Cut into 1.5-inch thick cubes) [Dairy]
@@ -2379,7 +2379,7 @@ A: Absolutely. Toss the smoky charred paneer tikka cubes with a quick tomato-gin
 Halwai-Style Crispy Khasta Moong Dal Kachori takes approximately 45 minutes to prepare (25 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹192 (~₹48 per person). Core ingredients include All-Purpose Flour (Maida - Sifted), Pure Desi Ghee (Melted warm for moyan), Yellow Split Moong Dal (Soaked 2 hours & pulsed), Gram Flour (Besan - To absorb filling moisture).
 
 ### Overview & Sensory Description
-This is moong dal kachori, a fried pastry filled with a spiced lentil mixture. The key technique is frying at low temperature so the dough cooks through and becomes crisp without browning too quickly. It suits snacks, festive breakfast, or serving with chutney. When ready, the kachori looks golden, feels crisp and flaky when tapped, and the filling smells of fennel, coriander, and roasted dal.
+A spiced lentil filling is sealed in dough and fried at low heat, so the pastry cooks through before it browns. Tap one: it should feel crisp and flaky. Fennel and coriander dominate. Serve with chutney.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups All-Purpose Flour (Maida - Sifted) [Grains]
@@ -2445,7 +2445,7 @@ Commercial mass-produced kachoris often suffer from thick, leathery crusts or oi
 Use sifted all-purpose flour (maida) mixed with a pinch of ajwain and salt. Pure desi ghee is the traditional fat of choice for the dough moyan, lending a rich, biscuit-like crumb that vegetable oil simply cannot match. For the filling, choose yellow split moong dal soaked for exactly two hours. A spoonful of gram flour (besan) roasted alongside the spices acts as a moisture sponge, absorbing any residual moisture released by the dal during cooking. Generous crushed fennel seeds (saunf), coarse coriander seeds, and strong compounded hing are non-negotiable halwai aromatics that deliver that authentic market-stall punch.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-The dough for kachoris must be kneaded semi-soft and pliable—far softer than stiff samosa dough—so it can be pleated and flattened around the stuffing without tearing or creating thin leak spots. When flattening, use the heel of your palm to press gently from the center outward, leaving the center slightly thicker to cradle the spiced filling. The ultimate frying secret is temperature: slide kachoris into barely warm oil over the lowest possible flame. They must sit quietly on the bottom of the pan for eight to ten minutes before slowly floating to the surface like golden balls. Avoid these three fatal errors: frying in hot oil which produces unsightly surface blisters and raw interiors, over-grinding the dal into a fine paste, and failing to pinch the top pleats tightly which causes kachoris to burst open in the oil.
+The dough for kachoris must be kneaded semi-soft and pliable—far softer than stiff samosa dough—so it can be pleated and flattened around the stuffing without tearing or creating thin leak spots. When flattening, use the heel of your palm to press gently from the center outward, leaving the center slightly thicker to cradle the spiced filling. The careful frying secret is temperature: slide kachoris into barely warm oil over the lowest possible flame. They must sit quietly on the bottom of the pan for eight to ten minutes before slowly floating to the surface like golden balls. Avoid these three fatal errors: frying in hot oil which produces unsightly surface blisters and raw interiors, over-grinding the dal into a fine paste, and failing to pinch the top pleats tightly which causes kachoris to burst open in the oil.
 
 #### 5. Best Ways to Serve, Pair & Store
 Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. Shelf life: [needs real information from the author]. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
@@ -2472,7 +2472,7 @@ A: Two rules ensure halwai-grade flakiness: roast the spiced moong dal filling c
 ## 24. Mumbai Street-Style Tawa Pulao with Leftover Rice
 - **Canonical URL**: https://www.zaayka.in/recipe/mumbai-street-style-tawa-pulao-leftover-rice
 - **Hindi Title**: बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव
-- **Cuisine Region**: Mumbai Street Food
+- **Cuisine Region**: Street Food
 - **Category**: Street-Style Rice & Quick Bowls
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -2485,7 +2485,7 @@ A: Two rules ensure halwai-grade flakiness: roast the spiced moong dal filling c
 Mumbai Street-Style Tawa Pulao with Leftover Rice takes approximately 15 minutes to prepare (8 mins prep, 7 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹176 (~₹59 per person). Core ingredients include Cooked Leftover Basmati Rice (Chilled & separated), Salted Butter (Amul Butter), Boiled Potatoes (Aloo - Diced into small cubes), Onions (Pyaz - Finely chopped).
 
 ### Overview & Sensory Description
-This is Mumbai-style tawa pulao, a spiced rice dish made by tossing cooked rice with vegetables and pav bhaji masala on a hot pan. The key technique is using cold leftover rice and tossing quickly on high heat so grains stay separate. It suits quick lunches, leftover makeovers, or a one-pan meal. When ready, the rice looks reddish-orange from masala, smells buttery and spicy, and the vegetables stay slightly crisp.
+Cold leftover rice is tossed on a hot pan with vegetables and pav bhaji masala. Quick, high heat keeps the grains separate and gives a reddish-orange colour. Buttery, spicy and ready in one pan for a fast lunch.
 
 ### Ingredients List (for 3 Servings)
 - 3 cups Cooked Leftover Basmati Rice (Chilled & separated) [Grains]
@@ -2547,7 +2547,7 @@ Few sounds evoke the vibrant pulse of Mumbai's street life quite like the rhythm
 While restaurant pulaos often resemble delicate pilafs with gentle whole spices, authentic Mumbai street tawa pulao is bold, tangy, and unapologetically spiced. Street vendors fry the aromatics directly on the same cast-iron flat tawa used for pav bhaji, allowing the seasoned cast-iron patina to impart a whisper of smoky wok char. Generous lashings of salted butter, crunchy green capsicum, boiled potato cubes, and fiery garlic-chili paste are simmered into juicy country tomatoes with authentic Mumbai pav bhaji masala, creating a vibrant red glaze that coats every single rice grain.
 
 #### 3. Smart Ingredient Selection & Swaps
-The undisputed star of this dish is cold leftover cooked basmati rice. Chilled rice grains have firm outer starches that absorb spicy butter without breaking or turning into mush. Use salted Indian dairy butter (such as Amul) for that iconic street-stall taste. For the vegetables, choose crunchy green bell peppers (capsicum), firm red onions, sweet green peas, and boiled potatoes cut into bite-sized cubes. Fresh garlic cloves ground with soaked Kashmiri red chilies provide sweet heat and a dramatic red glow, while a high-quality pav bhaji masala blend supplies the distinct tang of dried mango, star anise, and stone flower.
+The undisputed star of this dish is cold leftover cooked basmati rice. Chilled rice grains have firm outer starches that absorb spicy butter without breaking or turning into mush. Use salted Indian dairy butter (such as Amul) for that well-known street-stall taste. For the vegetables, choose crunchy green bell peppers (capsicum), firm red onions, sweet green peas, and boiled potatoes cut into bite-sized cubes. Fresh garlic cloves ground with soaked Kashmiri red chilies provide sweet heat and a dramatic red glow, while a high-quality pav bhaji masala blend supplies the distinct tang of dried mango, star anise, and stone flower.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
 The master secret of street vendors is the two-tablespoon splash of hot water poured around the hot rim of the tawa immediately after adding the cold rice. This instant burst of steam rehydrates the chilled grains in seconds and emulsifies the spiced tomato butter so it clings to every grain without excessive tossing. Keep your flame roaring on medium-high; quick tossing preserves the loud, sweet crunch of the capsicum and green peas against the tender rice. Avoid these three common pitfalls: using warm, freshly cooked rice which clumps into gummy porridge, over-mashing the vegetables into a puree rather than leaving distinct textured pieces, and skimping on butter which leaves the rice dry and chalky.
@@ -2577,7 +2577,7 @@ A: Yes, but spread the hot rice on a wide tray, drizzle a little oil, and refrig
 ## 25. Delhi Street-Style Crispy Aloo Tikki Chaat
 - **Canonical URL**: https://www.zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat
 - **Hindi Title**: दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट
-- **Cuisine Region**: Delhi Street Food
+- **Cuisine Region**: Street Food
 - **Category**: Delhi Street Chaat
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -2590,7 +2590,7 @@ A: Yes, but spread the hot rice on a wide tray, drizzle a little oil, and refrig
 Delhi Street-Style Crispy Aloo Tikki Chaat takes approximately 30 minutes to prepare (15 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹153 (~₹38 per person). Core ingredients include Starchy Potatoes (Aloo - Boiled & chilled 2 hours), Thick Flattened Rice (Poha - Washed & drained), Green Peas (Matar - Boiled & lightly mashed), Fresh Ginger & Green Chilies (Minced).
 
 ### Overview & Sensory Description
-This is aloo tikki chaat, crisp potato patties served with chutneys, yogurt, and toppings. The key technique is shallow-frying potato patties on a heavy tawa until the outside forms a crisp crust. It suits evening snacks, parties, or street-food style meals at home. When ready, the tikki looks golden brown, sounds crisp when cut, and the chaat smells tangy from chutneys and fresh coriander.
+Potato patties shallow-fry on a heavy tawa until a crisp crust forms. They are then topped with chutneys, curd and sev. The contrast of hot potato and cool toppings is the point. A classic evening snack.
 
 ### Ingredients List (for 4 Servings)
 - 4 piece Starchy Potatoes (Aloo - Boiled & chilled 2 hours) [Vegetables]
@@ -2613,7 +2613,7 @@ Boil potatoes until just tender, drain, and refrigerate for at least 2 hours unt
 
 #### Step 2: Bind Potato Dough with Washed Poha (3 mins) [Heat: No Heat (Kneading)]
 Wash 1/2 cup poha under water for 30 seconds, drain completely, and let rest for 3 minutes until soft. Mash the softened poha into the grated potatoes with salt and 1/2 tsp cumin powder to form a smooth, non-sticky potato dough.
-- **Chef Pro Tip**: Poha absorbs residual vegetable moisture and fries into a shatteringly crisp crust without requiring cornstarch.
+- **Chef Pro Tip**: Poha absorbs residual vegetable moisture and fries into a crisp crust without requiring cornstarch.
 - **Kitchen Caution**: Do not over-knead into a wet paste.
 
 #### Step 3: Cook Spiced Green Pea Stuffing (3 mins) [Heat: Medium Flame]
@@ -2657,7 +2657,7 @@ Select starchy, floury russet or red potatoes that cook through with low residua
 Never mash warm boiled potatoes with a potato masher, which shears the starch cells and produces gluey, gummy dough that disintegrates in hot fat. Grate completely cold potatoes through the medium holes of a box grater, then gently knead with the softened poha until a smooth, crack-free dough forms. Shape into thick patties and ensure the green pea stuffing is completely enclosed with seamless edges so hot ghee cannot enter the core. Shallow-fry on a heavy cast-iron tawa on medium-low heat for four minutes per side without nudging, allowing a thick golden crust to develop. Avoid these mistakes: frying in smoking hot oil which browns the exterior while leaving the inside raw and doughy, assembling the chaat ahead of time which turns the crust soggy, and using thin, watery yogurt.
 
 #### 5. Best Ways to Serve, Pair & Store
-Place two sizzling tikkis into a shallow bowl, crush the center lightly with the back of a spoon to create craters, and immediately blanket with chilled sweet dahi, tangy tamarind-saunth chutney, and spicy green mint chutney. Finish with a dusting of roasted cumin powder, black salt, chaat masala, thin nylon sev, and fresh ruby-red pomegranate arils. Serve immediately while the temperature contrast between hot potato and chilled curd is at its peak. Uncooked shaped tikkis can be stored covered in the refrigerator for up to twenty-four hours before frying. Reheat cooked tikkis in an air fryer or on a dry tawa to restore their shatteringly crisp crust.
+Place two sizzling tikkis into a shallow bowl, crush the center lightly with the back of a spoon to create craters, and immediately blanket with chilled sweet dahi, tangy tamarind-saunth chutney, and spicy green mint chutney. Finish with a dusting of roasted cumin powder, black salt, chaat masala, thin nylon sev, and fresh ruby-red pomegranate arils. Serve immediately while the temperature contrast between hot potato and chilled curd is at its peak. Uncooked shaped tikkis can be stored covered in the refrigerator for up to twenty-four hours before frying. Reheat cooked tikkis in an air fryer or on a dry tawa to restore their crisp crust.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Delhi Street Style Crispy Aloo Tikki Chaat and how do the built-in step timers work?**
@@ -2694,7 +2694,7 @@ A: Simmer strained seedless tamarind pulp with equal jaggery (gur), dry ginger p
 Bina Maida Whole Wheat takes approximately 32 minutes to prepare (20 mins prep, 12 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹135 (~₹45 per person). Core ingredients include Fine Whole Wheat Flour (Chakki Atta), Cabbage (Patta Gobhi - Extremely finely minced), Carrots (Gajar - Finely grated), Red Onion (Pyaz - Extremely finely minced).
 
 ### Overview & Sensory Description
-This is whole wheat veg momos, steamed dumplings filled with chopped vegetables. The key technique is rolling thin dough, sealing the filling well, and steaming until the wrapper turns translucent. It suits snacks, light meals, or steamed appetizer platters. When ready, the momos look slightly glossy and translucent, feel soft and tender, and the filling smells of ginger, garlic, and vegetables.
+Thin whole-wheat wrappers are sealed around a vegetable filling and steamed until slightly translucent. The dough should feel soft, not sticky, and the filling should smell of ginger and garlic. A light snack or appetizer.
 
 ### Ingredients List (for 3 Servings)
 - 1.5 cups Fine Whole Wheat Flour (Chakki Atta) [Grains]
@@ -2799,7 +2799,7 @@ A: Place a steel ring or an inverted bowl in the kadhai, add water below the rin
 Non-Sticky Sabudana Khichdi Recipe takes approximately 22 minutes to prepare (10 mins prep, 12 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹167 (~₹56 per person). Core ingredients include Medium Sabudana (Tapioca Pearls), Roasted Peanuts (Coarsely Crushed), Potatoes (Boiled, Peeled & Cubed), Pure Cow Desi Ghee.
 
 ### Overview & Sensory Description
-This is sabudana khichdi, a tapioca pearl dish cooked with potatoes, peanuts, and mild spices, often eaten during vrat. The key technique is soaking sabudana just enough so pearls turn soft and separate, not sticky. It suits fasting days, light breakfasts, or gluten-free meals. When ready, the pearls look translucent, feel separate and soft, and the dish smells nutty from roasted peanuts and ghee.
+Sabudana soaks just enough for the pearls to soften without turning sticky, then fries with potato, peanuts and mild spices. The pearls should look translucent and separate. A common vrat breakfast, also naturally gluten-free.
 
 ### Ingredients List (for 3 Servings)
 - 1 cup Medium Sabudana (Tapioca Pearls) [Grains]
@@ -2890,7 +2890,7 @@ A: Sticky khichdi usually comes from over-soaking or too much water. Rinse the p
 ## 28. Creamy Dal Makhani Recipe in Cooker (Restaurant Style)
 - **Canonical URL**: https://www.zaayka.in/recipe/restaurant-style-dal-makhani-cooker
 - **Hindi Title**: क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल)
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: North Indian Special
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
@@ -2903,7 +2903,7 @@ A: Sticky khichdi usually comes from over-soaking or too much water. Rinse the p
 Creamy Dal Makhani Recipe in Cooker takes approximately 55 minutes to prepare (15 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹229 (~₹57 per person). Core ingredients include Whole Black Urad Dal (Sabut Urad), Dark Red Kidney Beans (Rajma), Fresh Tomatoes (Finely Pureed), Ginger-Garlic Paste (Freshly Ground).
 
 ### Overview & Sensory Description
-This is dal makhani, a slow-simmered lentil dish made with whole urad dal, rajma, butter, and cream. The key technique is cooking the lentils until very soft, then simmering with a tomato-butter base to develop a thick, creamy texture. It suits dinner with naan or rice, especially when you want a rich lentil dish. When ready, the dal looks dark and creamy, and smells buttery with mild spice.
+Whole urad dal and rajma simmer for a long time with tomato, butter and a little cream. The lentils break down into a dark, thick, creamy sauce. Rich but mild; best with naan or rice on a slow evening.
 
 ### Ingredients List (for 4 Servings)
 - 1 cup Whole Black Urad Dal (Sabut Urad) [Lentils & Pulses]
@@ -2942,7 +2942,7 @@ Pour boiled lentils along with all cooking liquid into the simmering tomato masa
 
 #### Step 5: Slow Simmer with Butter for Velvet Texture (20 mins) [Heat: Low Flame Simmer]
 Drop flame to low, add remaining 1 tbsp butter and 0.5 cup warm water. Simmer gently for 20 minutes, stirring every few minutes to prevent sticking. As the dal simmers, it turns rich, thick, and velvety.
-- **Chef Pro Tip**: The secret of iconic restaurant dal makhani is slow simmering with butter.
+- **Chef Pro Tip**: The key to restaurant-style dal makhani is slow simmering with butter.
 - **Kitchen Caution**: Stir frequently from the pot base as thick urad dal tends to catch at the bottom.
 
 #### Step 6: Finish with Kasuri Methi & Cream (2 mins) [Heat: Lowest Flame]
@@ -2959,7 +2959,7 @@ For a no-garlic satvik version, omit garlic and use 1.5 tbsp fresh ginger julien
 
 ### Deep Culinary Story & Kitchen Heritage Guide
 #### 1. From Our Kitchen: Personal Story
-Across the roadside dhabas lining the Grand Trunk Road and the bustling dining halls of Old Delhi, the soul of North Indian hospitality is forever anchored in a slow-simmering copper cauldron of Dal Makhani. In our family home, preparing this iconic dish was a deliberate act of love reserved for Sunday family lunches and celebratory Diwali dinners. The anticipation begins the night before as dark black lentils hydrate on the kitchen counter. By Sunday noon, the kitchen fills with the intoxicating perfume of rich white butter, sweet green cardamom, and hand-crushed kasuri methi simmering together. It is the dish that brings grandparents and youngsters lingering around the dining table, eagerly ripping hot tandoori rotis to swipe through the velvety gravy until the bowl shines clean.
+Across the roadside dhabas lining the Grand Trunk Road and the bustling dining halls of Old Delhi, the soul of North Indian hospitality is forever anchored in a slow-simmering copper cauldron of Dal Makhani. In our family home, preparing this well-known dish was a deliberate act of love reserved for Sunday family lunches and celebratory Diwali dinners. The anticipation begins the night before as dark black lentils hydrate on the kitchen counter. By Sunday noon, the kitchen fills with the intoxicating perfume of rich white butter, sweet green cardamom, and hand-crushed kasuri methi simmering together. It is the dish that brings grandparents and youngsters lingering around the dining table, eagerly ripping hot tandoori rotis to swipe through the velvety gravy until the bowl shines clean.
 
 #### 2. What Makes This Version Authentic
 The tragedy of commercial restaurant shortcuts is the overuse of heavy industrial cream and canned tomato paste, which leaves the dal feeling heavy, cloying, and artificial. Our authentic Punjabi recipe cooked in a home pressure cooker preserves the true soul of dhaba cooking while cutting hours of tedious stovetop boiling. The whole black urad dal and dark red rajma are scrubbed firmly between palms before cooking to remove cloudy black starches, allowing the gravy to cook down into its signature mahogany-red hue. Rather than dumping raw spices at once, the boiled lentils are slow-simmered in a bhunai base of ripe fresh tomato puree and pure butter, allowing the natural starches of the urad dal to emulsify into luxurious, silky richness.
@@ -2995,7 +2995,7 @@ A: Pressure-cook the soaked urad dal and rajma until completely soft, then mash 
 ## 29. Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker
 - **Canonical URL**: https://www.zaayka.in/recipe/dhaba-style-rajma-chawal-cooker
 - **Hindi Title**: ढाबा स्टाइल पंजाबी राजमा चावल कुकर में
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Punjabi Dhaba Special
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -3008,7 +3008,7 @@ A: Pressure-cook the soaked urad dal and rajma until completely soft, then mash 
 Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹228 (~₹57 per person). Core ingredients include Red Kidney Beans (Jammu or Chitra Rajma), Onions (Finely Grated or Pureed), Tomatoes (Freshly Pureed), Ginger-Garlic Paste.
 
 ### Overview & Sensory Description
-This is rajma, a red kidney bean curry commonly served with rice. The key technique is pressure cooking soaked rajma until tender, then simmering in a browned onion-tomato masala so the gravy thickens. It suits meal prep, family lunches, or comfort dinners. When ready, the beans are soft when pressed, the gravy looks reddish-brown and thick, and the aroma is warm with cumin and coriander.
+Soaked kidney beans are pressure-cooked until tender, then simmered in browned onion and tomato masala. The gravy thickens around the beans rather than staying watery. Warm cumin and coriander dominate. A dependable rice accompaniment.
 
 ### Ingredients List (for 4 Servings)
 - 1.25 cups Red Kidney Beans (Jammu or Chitra Rajma) [Lentils & Pulses]
@@ -3117,7 +3117,7 @@ A: Sauté grated onion until deep golden, then mash about 10 boiled rajma beans 
 Restaurant-Style Jeera Rice Recipe takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹166 (~₹42 per person). Core ingredients include Aged Long-Grain Basmati Rice, Whole Cumin Seeds (Jeera or Shah Jeera), Pure Desi Ghee, Green Cardamom (Chhoti Elaichi).
 
 ### Overview & Sensory Description
-This is jeera rice, basmati rice flavored with cumin seeds and ghee. The key technique is blooming cumin in ghee and cooking soaked rice with the right water ratio so grains stay separate. It suits pairing with dal, curry, or raita for everyday meals. When ready, the rice smells toasty with cumin and ghee, and the grains look long, white, and fluffy without clumping.
+Cumin blooms in ghee, then soaked basmati cooks with a measured amount of water. The grains should stay long, white and separate, with a toasty cumin smell. A simple partner for dal, curry or raita.
 
 ### Ingredients List (for 4 Servings)
 - 1.5 cups Aged Long-Grain Basmati Rice [Grains]
@@ -3178,7 +3178,7 @@ Few simple pleasures in Indian cuisine can match the comforting elegance of fres
 The hallmark of genuine restaurant-grade Jeera Rice is its feather-light, fluffy separation: every single grain of basmati stands long, pristine white, and completely non-sticky, coated in a glistening veil of aromatic cumin-scented ghee. Many home cooks struggle with soggy, clumpy rice or bitter burnt cumin seeds because they boil the rice like everyday porridge or stir it vigorously while hot. Our tested recipe uses an exact 1:1.5 water-to-rice ratio, toasts the soaked grains in spiced ghee before simmering, and adds a few drops of fresh lemon juice. The subtle citric acid strengthens the delicate starch exterior, keeping the grains brilliantly white, firm, and separate without altering the savory taste.
 
 #### 3. Smart Ingredient Selection & Swaps
-The foundation begins with aged extra-long grain basmati rice—look for grains aged at least eighteen to twenty-four months that are slender, pale cream, and distinctly aromatic. Aged rice has lower surface moisture and higher amylose content, which allows grains to expand to twice their length without splitting. Use plump, fragrant whole cumin seeds (jeera), or elevate with Royal Shah Jeera (black cumin) for a more regal, delicate perfume. Pure cow desi ghee provides the authentic richness and high smoking point needed to toast whole spices without burning. A single green cardamom pod cracked open, two cloves, and a bay leaf round out the aromatic profile, while three drops of fresh lemon juice work culinary magic on the texture.
+The foundation begins with aged extra-long grain basmati rice—look for grains aged at least eighteen to twenty-four months that are slender, pale cream, and distinctly aromatic. Aged rice has lower surface moisture and higher amylose content, which allows grains to expand to twice their length without splitting. Use plump, fragrant whole cumin seeds (jeera), or elevate with Festive Shah Jeera (black cumin) for a more regal, delicate perfume. Pure cow desi ghee provides the authentic richness and high smoking point needed to toast whole spices without burning. A single green cardamom pod cracked open, two cloves, and a bay leaf round out the aromatic profile, while three drops of fresh lemon juice work culinary magic on the texture.
 
 #### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
 Mastering non-sticky jeera rice is a three-step dance of rinsing, toasting, and resting. First, rinse the dry basmati gently under cold water three times until the runoff is clear of cloudy loose starch, then soak in fresh water for exactly twenty minutes. Drain thoroughly in a colander. Second, bloom your cumin seeds and whole spices in hot ghee on medium heat for fifteen to twenty seconds until they turn fragrant and deep golden—never let them turn black or acrid. Slide in the drained rice and sauté gently for ninety seconds. This ghee-coating seals each grain against moisture overload. Pour in boiling hot water in an exact 1:1.5 ratio with salt and three drops of lemon juice. Bring to a rolling boil until craters appear on the surface, then cover tightly with a lid and cook on the lowest simmer for six minutes. Three critical mistakes to avoid: stirring the boiling rice with a metal spoon which fractures fragile expanding grains; using cold tap water which shocks the cooking process; and lifting the lid immediately when the timer ends—the rice must rest covered off the heat for eight to ten minutes so trapped steam redistributes evenly before fluffing with a fork.
@@ -3208,7 +3208,7 @@ A: For 1 cup of aged basmati, use 1.5 cups of water when cooking in a heavy-bott
 ## 31. Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)
 - **Canonical URL**: https://www.zaayka.in/recipe/indori-kanda-poha-10-min-breakfast
 - **Hindi Title**: इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता)
-- **Cuisine Region**: Indori
+- **Cuisine Region**: Indore
 - **Category**: Quick Breakfast & Snack
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -3221,7 +3221,7 @@ A: For 1 cup of aged basmati, use 1.5 cups of water when cooking in a heavy-bott
 Indori & Mumbai Style Kanda Poha takes approximately 15 minutes to prepare (5 mins prep, 10 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹191 (~₹64 per person). Core ingredients include Thick Flattened Rice (Jada Poha), Raw Peanuts (Mungphali), Potatoes (Finely Diced into 1/2 cm Cubes), Red Onions (Finely Sliced or Chopped).
 
 ### Overview & Sensory Description
-This is kanda poha, a flattened-rice breakfast dish cooked with onions, peanuts, and mild spices. The key technique is rinsing poha briefly so it softens without becoming mushy, then steaming it gently with the tempering. It suits quick breakfasts or light snacks. When ready, the poha looks yellow and fluffy, the onions are soft, and the dish smells fresh with lemon, coriander, and mustard seeds.
+Poha is rinsed briefly, not soaked, then steamed with onion, peanuts and mustard seeds. It stays fluffy rather than mushy, with a fresh lemon and coriander finish. A dependable ten-minute breakfast or light snack.
 
 ### Ingredients List (for 3 Servings)
 - 2 cups Thick Flattened Rice (Jada Poha) [Grains]
@@ -3317,7 +3317,7 @@ A: Use thick poha and rinse it in a colander under running water for just 25–3
 - **Canonical URL**: https://www.zaayka.in/recipe/royal-shahi-pulao
 - **Hindi Title**: शाही रॉयल पुलाव (नवाबी केसरिया चावल)
 - **Cuisine Region**: Mughlai
-- **Category**: Royal Rice & Pulao
+- **Category**: Rice & Pulao
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
 - **Prep Time**: 20 minutes | **Cook Time**: 30 minutes | **Total Time**: 50 minutes
@@ -3329,7 +3329,7 @@ A: Use thick poha and rinse it in a colander under running water for just 25–3
 Shahi Pulao takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹412 (~₹103 per person). Core ingredients include Aged Basmati Rice, Paneer (1-inch Cubes), Mixed Vegetables (Carrot, Beans, Peas), Onions (Thinly Sliced for Birista).
 
 ### Overview & Sensory Description
-This is shahi pulao, a fragrant rice dish cooked with whole spices, nuts, and aromatic additions. The key technique is layering or gently cooking soaked basmati with spiced ingredients so the grains absorb flavor while staying separate. It suits festive meals, special lunches, or serving with raita and curry. When ready, the rice smells aromatic with whole spices, looks fluffy with visible long grains, and the nuts add a light crunch.
+Soaked basmati cooks gently with whole spices, nuts and aromatic additions so each grain picks up flavour without turning soft. Saffron and fried onion give warmth. A festive lunch dish with raita or a mild curry.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups Aged Basmati Rice [Grains]
@@ -3357,8 +3357,8 @@ Heat 2 tbsp desi ghee in a heavy pot. Fry the sliced onions on medium heat until
 - **Chef Pro Tip**: A pinch of salt in the onions speeds up even browning without burning.
 - **Kitchen Caution**: Raisins puff in seconds; remove them before they turn bitter.
 
-#### Step 3: Bloom the Royal Whole Spices (2 mins) [Heat: Medium-Low Flame]
-Add 1 tbsp ghee to the pot and crackle shahi jeera, green cardamom, cloves, cinnamon and bay leaf for about 40 seconds until the kitchen fills with a warm royal aroma. Do not let the spices darken.
+#### Step 3: Bloom the Whole Spices (2 mins) [Heat: Medium-Low Flame]
+Add 1 tbsp ghee to the pot and crackle shahi jeera, green cardamom, cloves, cinnamon and bay leaf for about 40 seconds until the kitchen fills with a warm spice aroma. Do not let the spices darken.
 - **Chef Pro Tip**: Blooming whole spices in ghee releases fat-soluble aromas that water can never extract.
 - **Kitchen Caution**: If the spices smoke or turn black, discard and start again; burnt spices make the rice bitter.
 
@@ -3372,9 +3372,9 @@ Spread the drained rice evenly over the vegetables. Pour 3 cups of hot water sea
 - **Chef Pro Tip**: Hot water keeps the rice grains from turning gluey at the start of cooking.
 - **Kitchen Caution**: Do not stir after layering; stirring breaks the delicate grains.
 
-#### Step 6: Slow Dum, Rest & Royal Garnish (15 mins) [Heat: Lowest Flame]
+#### Step 6: Slow Dum, Rest & Garnish (15 mins) [Heat: Lowest Flame]
 Place a heavy tawa under the pot and cook on the lowest flame for 12 to 15 minutes until all water is absorbed and the rice is fluffy. Turn off the heat and rest covered for 5 minutes. Fluff gently with a fork and crown with the reserved birista, cashews, raisins and fresh herbs.
-- **Chef Pro Tip**: The tawa diffuses heat so the bottom layer never scorches during dum.
+- **Chef Pro Tip**: The tawa diffuses heat so the bottom layer is less likely to scorch during dum.
 - **Kitchen Caution**: Open the lid away from your face; the trapped saffron steam is very hot.
 
 ### Smart Ingredient Substitutions
@@ -3384,36 +3384,20 @@ No saffron? Soak 1/4 tsp turmeric in 2 tbsp warm milk for the same golden hue. S
 - **Best Served With**: Cool boondi raita, shahi paneer or dal makhani, and a crisp kachumber salad.
 - **Storage & Reheating**: Store in an airtight box in the fridge for up to 2 days. Sprinkle 1 tbsp milk or water and reheat covered on low flame for 5 minutes to bring back the soft, separate grains.
 
-### Deep Culinary Story & Kitchen Heritage Guide
-#### 1. From Our Kitchen: Personal Story
-In the old Nawabi kitchens of Lucknow and Hyderabad, a royal dastarkhwan was never judged by the number of dishes alone. It was judged by the pulao. The moment the heavy brass handi was opened, saffron steam would rise through the room, carrying the sweetness of fried onions, the warmth of green cardamom, and the nutty richness of ghee. At home, we make a simpler version of that same celebration for Eid lunches, wedding-style dinners and the rare Sunday when the family sits down together without watching the clock. The cashews and raisins are not decoration; they are reminders that a handful of ordinary pantry ingredients can still feel generous.
-
-#### 2. What Makes This Version Authentic
-A genuine shahi pulao is deliberately delicate. It does not carry the dark, heavy masala of a biryani, nor the everyday simplicity of plain jeera rice. Its identity comes from three things: aged basmati, real saffron milk, and onions fried slowly until they are deep amber and crisp. Many restaurant versions load the rice with orange colour and sugar to fake richness. Our version keeps the sweetness gentle, uses yogurt only to bind the vegetables, and lets the natural perfume of whole spices do the heavy lifting. The paneer stays soft and white rather than fried hard, so each cube contrasts with the golden rice instead of disappearing into it.
-
-#### 3. Smart Ingredient Selection & Swaps
-Use basmati that has aged for at least a year; fresh rice releases too much starch and turns sticky during dum. Soak it for exactly twenty minutes, then drain it completely in a colander so no cold water cools the pot later. For the birista, choose red onions and slice them evenly, because uneven slices brown at different speeds. Kashmiri saffron strands should be rubbed between your fingers and soaked in two tablespoons of warm milk for ten minutes before use; turmeric can mimic the colour but never the fragrance. Small, whole cashews toast more evenly than broken pieces, and thick raisins plump up beautifully without turning bitter. If you are using frozen peas, thaw them first so they do not release cold water into the hot ghee.
-
-#### 4. 3 Critical Kitchen Mistakes to Avoid & Secrets to Getting Taste and Texture Right
-The most common mistake is treating pulao like a stir-fry and mixing it repeatedly. Once the rice goes in, the pot should be disturbed as little as possible. Fry the onions on medium heat, not high, and stir them often; burnt onion edges will make the entire pulao taste bitter. Bloom the whole spices in ghee for less than a minute, then lower the flame before adding yogurt, otherwise it will split and leave white flecks on the vegetables. Use hot water, not cold, and bring it to a boil before covering. Place a flat tawa under the pot during the final dum so the bottom layer cooks in gentle indirect heat. Rest the pulao off the flame for five minutes, then fluff it with a fork from the sides. If you stir it with a ladle while hot, the long grains will snap and the dish will look like broken rice.
-
-#### 5. Best Ways to Serve, Pair & Store
-Serve shahi pulao with a cool boondi raita and a simple kachumber of cucumber, onion and tomato. It also pairs beautifully with paneer butter masala, dal makhani or a dry bhindi sabzi. Leftovers keep in the fridge for two days in a tightly covered box. Reheat by sprinkling a tablespoon of milk or water over the rice, covering it, and steaming on the lowest flame for five minutes. Do not microwave it uncovered, as the grains dry out and turn chewy. Any extra birista can be stored in an airtight jar for two days and sprinkled over raita or dal for a crunchy finish.
-
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Royal Shahi Pulao Recipe (Nawabi Saffron Rice) and how do the built-in step timers work?**
-A: Royal Shahi Pulao Recipe (Nawabi Saffron Rice) requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Shahi Vegetable Pulao (Nawabi Saffron Rice) and how do the built-in step timers work?**
+A: Shahi Vegetable Pulao (Nawabi Saffron Rice) requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Royal Shahi Pulao Recipe (Nawabi Saffron Rice) is perfectly cooked?**
-A: Look for three key sensory milestones: (1) Aroma: Saffron milk, ghee-fried onions, green cardamom & toasted cashew sweetness; (2) Visual cue: Golden saffron streaks across pearly rice, crowned with dark birista, cashews and green herbs; and (3) Doneness test: All water absorbed, grains spring back when pressed, and a gentle rest releases saffron steam. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+**Q: What are the key sensory cues and visual signs to know when Shahi Vegetable Pulao (Nawabi Saffron Rice) is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Royal Shahi Pulao Recipe (Nawabi Saffron Rice)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Shahi Vegetable Pulao (Nawabi Saffron Rice)?**
 A: Core ingredients for 4 servings feature Aged Basmati Rice, Paneer (1-inch Cubes), Mixed Vegetables (Carrot, Beans, Peas), Onions (Thinly Sliced for Birista). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: No saffron? Soak 1/4 tsp turmeric in 2 tbsp warm milk for the same golden hue. Skip paneer and double the vegetables for a lighter pulao.
 
-**Q: How do I store leftover Royal Shahi Pulao Recipe (Nawabi Saffron Rice) and what is the best reheating method?**
+**Q: How do I store leftover Shahi Vegetable Pulao (Nawabi Saffron Rice) and what is the best reheating method?**
 A: Store in an airtight box in the fridge for up to 2 days. Sprinkle 1 tbsp milk or water and reheat covered on low flame for 5 minutes to bring back the soft, separate grains.
 
-**Q: What is the difference between Royal Shahi Pulao and Hyderabadi Dum Biryani?**
+**Q: What is the difference between Shahi Vegetable Pulao and Hyderabadi Dum Biryani?**
 A: Shahi pulao is a lighter, mildly sweet Nawabi rice dish where soaked rice cooks directly with saffron milk, ghee, nuts and vegetables in one pot. Dum biryani is a layered dish of parboiled rice and a rich marinated meat or paneer base, sealed and slow-cooked for a stronger, smoky flavour.
 
 ---
@@ -3422,8 +3406,8 @@ A: Shahi pulao is a lighter, mildly sweet Nawabi rice dish where soaked rice coo
 ## 33. Paneer Tikka Dum Biryani (Smoky Layered Rice)
 - **Canonical URL**: https://www.zaayka.in/recipe/tikka-dum-biryani
 - **Hindi Title**: पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)
-- **Cuisine Region**: Hyderabadi
-- **Category**: Dum Biryani & Royal Rice
+- **Cuisine Region**: Hyderabad
+- **Category**: Dum Biryani & Rice
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
 - **Prep Time**: 30 minutes | **Cook Time**: 40 minutes | **Total Time**: 70 minutes
@@ -3435,7 +3419,7 @@ A: Shahi pulao is a lighter, mildly sweet Nawabi rice dish where soaked rice coo
 Paneer Tikka Dum Biryani takes approximately 70 minutes to prepare (30 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹526 (~₹132 per person). Core ingredients include Aged Basmati Rice, Paneer (1.5-inch Cubes), Hung Curd (Thick Yogurt), Roasted Besan.
 
 ### Overview & Sensory Description
-This is paneer tikka dum biryani, a layered rice dish with spiced paneer tikka, basmati rice, and aromatics. The key technique is marinating and searing paneer, then layering with partially cooked rice and finishing on dum. It suits vegetarian celebrations or weekend meals. When ready, the rice smells smoky and spiced, the layers look distinct, and the paneer pieces feel tender with browned edges.
+Paneer is marinated and seared, then layered with part-cooked basmati and aromatics for a slow dum. The rice carries a smoky, spiced smell and the paneer keeps browned edges. A vegetarian celebratory meal.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups Aged Basmati Rice [Grains]
@@ -3543,7 +3527,7 @@ A: Yes. Use any heavy-bottomed pot with a tight lid. Place it on a flat tawa ove
 Imli Ki Chutney takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 8 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹61 (~₹10 per person). Core ingredients include Seedless Tamarind (Imli), Jaggery (Gur), Grated, Hot Water, Roasted Cumin Powder.
 
 ### Overview & Sensory Description
-This is imli ki chutney, a sweet-tangy tamarind sauce used with chaats and snacks. The key technique is simmering tamarind pulp with sweetener and spices until it thickens to a pouring consistency. It suits chaat platters, samosas, or make-ahead condiment prep. When ready, the chutney looks dark brown and glossy, coats the spoon, and smells tangy-sweet with roasted cumin and ginger.
+Tamarind pulp simmers with sweetener, roasted cumin and ginger until it thickens enough to coat a spoon. The result is dark, glossy and sweet-tangy. Keep a jar for samosas, chaats and fried snacks.
 
 ### Ingredients List (for 8 Servings)
 - 100 g Seedless Tamarind (Imli) [Condiments]
@@ -3640,7 +3624,7 @@ A: Stored in a clean glass jar in the fridge, it stays fresh for 2 to 3 weeks. I
 Malai Kofta Curry takes approximately 65 minutes to prepare (30 mins prep, 35 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹245 (~₹61 per person). Core ingredients include Fresh Paneer (Grated), Boiled Potatoes (Mashed), Cornflour, Cashews (for stuffing & gravy).
 
 ### Overview & Sensory Description
-This is malai kofta, fried paneer-potato dumplings served in a creamy tomato-cashew gravy. The key technique is shaping soft koftas that hold together while frying, then adding them to gravy just before serving. It suits special dinners or restaurant-style meals at home. When ready, the gravy looks smooth and pale orange, smells mildly sweet and spiced, and the koftas stay soft inside.
+Soft paneer-potato dumplings are shaped and fried, then slid into a creamy tomato-cashew gravy just before serving. The koftas stay tender inside and the sauce coats a spoon. A restaurant-style dinner at home.
 
 ### Ingredients List (for 4 Servings)
 - 250 g Fresh Paneer (Grated) [Dairy]
@@ -3748,7 +3732,7 @@ A: Koftas break when the paneer-potato mix is too wet, over-kneaded, or fried in
 Vegetable Biryani takes approximately 85 minutes to prepare (35 mins prep, 50 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹2424 (~₹606 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This is a home-style vegetable biryani made by layering spiced vegetables with rice and finishing on gentle steam. The key technique is par-cooking aged basmati rice to around 70 percent so the grains stay distinct during dum rather than turning soft. It suits a relaxed weekend meal when you want something warm and filling without extra fuss. When ready, the rice looks fluffy with separate grains, the vegetables feel tender, and the pot carries a clear scent of spices and saffron.
+Spiced vegetables and 70%-cooked basmati are layered and left on gentle steam. The grains finish cooking in the pot and stay separate, while the vegetables turn tender. A relaxed weekend meal with raita.
 
 ### Ingredients List (for 4 Servings)
 - 2 cups undefined [Grains]
@@ -4236,7 +4220,7 @@ A: Refrigerate for up to 2 days in an airtight container. Reheat in a pan on low
 Masala Edamame takes approximately 15 minutes to prepare (5 mins prep, 10 mins cooking) and serves 2 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹75 (~₹38 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-This is shelled edamame tossed with Indian spices right after a quick boil. The key technique is salting the boiling water properly and avoiding overcooking so the beans stay firm and vibrant. It works well as a quick snack or a side when you want something warm with a bit of heat. When ready, the beans look bright green, take a gentle bite without turning soft, and carry a balanced aroma of cumin, chilli, and lemon.
+Shelled edamame boil briefly in salted water, then toss with cumin, chilli, chaat masala and lemon. The beans should stay bright green and firm, not soft. A quick warm snack with a clean, spicy aroma.
 
 ### Ingredients List (for 2 Servings)
 - 250 g undefined [Frozen]
@@ -4285,7 +4269,7 @@ A: Refrigerator: up to 2 days in a sealed container. Reheat by steaming 1–2 mi
 ## 44. Mumbai Vada Pav (Batata Vada Recipe)
 - **Canonical URL**: https://www.zaayka.in/recipe/mumbai-vada-pav
 - **Hindi Title**: मुंबई वडा पाव (बटाटा वडा रेसिपी)
-- **Cuisine Region**: Mumbai Street Food
+- **Cuisine Region**: Street Food
 - **Category**: Snack & Street Food
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Easy
@@ -4372,7 +4356,7 @@ A: Batata vada filling can be refrigerated for up to 1 day in a sealed container
 ## 45. Mumbai Pav Bhaji (Restaurant Style at Home)
 - **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
 - **Hindi Title**: मुंबई पाव भाजी (घर पर रेस्टोरेंट जैसा स्वाद)
-- **Cuisine Region**: Mumbai Street Food
+- **Cuisine Region**: Street Food
 - **Category**: Snack & Street Food
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium
@@ -5014,7 +4998,7 @@ A: Keep the assembled cake in an airtight container in the freezer for up to 1 d
 ## 54. Kashmiri Mutton Rogan Josh (Home Method)
 - **Canonical URL**: https://www.zaayka.in/recipe/kashmiri-mutton-rogan-josh
 - **Hindi Title**: काश्मीरी मटन रोगन जोश (घर की विधि)
-- **Cuisine Region**: Kashmiri
+- **Cuisine Region**: Kashmir
 - **Category**: Mutton Curry
 - **Dietary Type**: Non-Vegetarian
 - **Difficulty**: Medium
@@ -5248,7 +5232,7 @@ A: Refrigerate in an airtight container for up to 2 days. Reheat covered on low 
 ## 57. Punjabi Kadhi Pakora (Besan Curry with Fritters)
 - **Canonical URL**: https://www.zaayka.in/recipe/punjabi-kadhi-pakora
 - **Hindi Title**: पंजाबी कढ़ी पकौड़े (बेसन करी और पकौड़े)
-- **Cuisine Region**: Punjabi
+- **Cuisine Region**: Punjab
 - **Category**: Kadhi
 - **Dietary Type**: Vegetarian
 - **Difficulty**: Medium

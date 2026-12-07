@@ -124,7 +124,7 @@ export default function AdminBulkUploadPage({ onNavigate, darkMode, setDarkMode 
   const handleDownloadTemplate = () => {
     const csvContent = 
       "Title,Cuisine_Region,Dietary_Type,Prep_Time_Mins,Cook_Time_Mins,Servings,Description,Ingredients,Steps\n" +
-      '"Hyderabadi Dum Biryani","Hyderabadi","non_veg",30,45,4,"Royal aromatic basmati rice layered with spiced chicken","Basmati rice 500g, Chicken 500g, Onions 2, Yogurt 100g, Ghee 3tbsp","Soak rice for 30 mins; Marinate chicken with yogurt and spices; Layer and cook on dum for 25 mins"\n' +
+      '"Hyderabadi Dum Biryani","Hyderabadi","non_veg",30,45,4,"Aromatic basmati rice layered with spiced chicken","Basmati rice 500g, Chicken 500g, Onions 2, Yogurt 100g, Ghee 3tbsp","Soak rice for 30 mins; Marinate chicken with yogurt and spices; Layer and cook on dum for 25 mins"\n' +
       '"Shahi Paneer Butter Masala","North Indian","veg",15,25,4,"Rich creamy cottage cheese gravy cooked in butter and tomatoes","Paneer 250g, Butter 50g, Tomato puree 1 cup, Fresh cream 2tbsp","Saute ginger-garlic paste in butter; Add tomato puree and spices; Simmer with paneer cubes for 10 mins"\n' +
       '"Ukadiche Modak","Maharashtrian","veg",25,20,6,"Steamed rice flour dumplings filled with grated coconut and jaggery","Rice flour 1 cup, Grated coconut 1 cup, Jaggery 3/4 cup, Cardamom 1/2 tsp","Cook coconut and jaggery filling; Knead soft rice dough; Stuff filling and steam for 12 mins"';
 

@@ -11,7 +11,7 @@ const CATEGORIES = [
   { nameEn: 'Street Food & Snacks', nameHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', slug: 'street-food-snacks-recipes' },
   { nameEn: 'South Indian Classics', nameHi: 'दक्षिण भारतीय खास पकवान', slug: 'south-indian-recipes' },
   { nameEn: 'North Indian Classics', nameHi: 'उत्तर भारतीय एवं अवधी', slug: 'north-indian-recipes' },
-  { nameEn: 'Mughlai & Royal Feasts', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' }
+  { nameEn: 'Mughlai & Awadhi Feasts', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' }
 ];
 
 export default function CategoriesPage({ onNavigate }) {

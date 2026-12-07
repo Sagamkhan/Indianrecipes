@@ -95,7 +95,7 @@ export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, se
   const [customSlug, setCustomSlug] = useState('hyderabadi-dum-biryani');
   const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
   const [description, setDescription] = useState(
-    'A majestic royal feast of fragrant saffron basmati rice layered with aromatic spices, caramelized golden onions, and slow-cooked dum flavors.'
+    'A fragrant saffron basmati rice dish layered with aromatic spices, caramelized golden onions, and slow-cooked dum flavors.'
   );
   const [category, setCategory] = useState('Main Course');
   const [cuisineRegion, setCuisineRegion] = useState('Hyderabadi Awadhi');

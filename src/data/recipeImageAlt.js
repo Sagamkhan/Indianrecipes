@@ -60,7 +60,7 @@ const RECIPE_IMAGE_SPECS = {
   },
   'veg-pulao': {
     en: {
-      dish: 'royal veg pulao',
+      dish: 'vegetable pulao',
       vessel: 'a brass serving platter',
       garnish: 'fried cashews, peas and coriander',
       texture: 'separate basmati grains, carrots, beans and peas',
@@ -508,7 +508,7 @@ const RECIPE_IMAGE_SPECS = {
   },
   'royal-shahi-pulao': {
     en: {
-      dish: 'royal shahi pulao',
+      dish: 'shahi vegetable pulao',
       vessel: 'a brass handi',
       garnish: 'saffron, cashews, raisins and birista',
       texture: 'layered saffron rice with paneer and vegetables',

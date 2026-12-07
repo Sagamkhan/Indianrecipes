@@ -492,7 +492,7 @@ const LONG_TAIL_FAQS = {
   },
   'royal-shahi-pulao': {
     en: {
-      question: 'What is the difference between Royal Shahi Pulao and Hyderabadi Dum Biryani?',
+      question: 'What is the difference between Shahi Vegetable Pulao and Hyderabadi Dum Biryani?',
       answer: 'Shahi pulao is a lighter, mildly sweet Nawabi rice dish where soaked rice cooks directly with saffron milk, ghee, nuts and vegetables in one pot. Dum biryani is a layered dish of parboiled rice and a rich marinated meat or paneer base, sealed and slow-cooked for a stronger, smoky flavour.'
     },
     hi: {

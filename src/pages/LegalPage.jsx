@@ -365,7 +365,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                         <Clock className="w-4 h-4 text-[#C2410C]" /> Built-in Live Cooking Timers
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages so tadkas never scorch.
+                        Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages so tadkas are less likely to scorch.
                       </p>
                     </div>
 
@@ -915,7 +915,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Reader Submissions & Community Conduct</h3>
                   <p>
-                    By submitting comments, culinary modifications, recipe reviews, or feedback on Zaayka, you grant the platform a perpetual, royalty-free, worldwide license to display, adapt, translate, and feature your contributions across our digital channels. Users agree to refrain from submitting defamatory, harassing, or trademark-infringing material.
+                    By submitting comments, culinary modifications, recipe reviews, or feedback on Zaayka, you grant the platform a perpetual, worldwide license to display, adapt, translate, and feature your contributions across our digital channels. Users agree to refrain from submitting defamatory, harassing, or trademark-infringing material.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Limitation of Culinary & Kitchen Liability</h3>
@@ -1196,7 +1196,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     🍛 {isHi ? 'लोकप्रिय श्रेणियां' : 'Popular Categories'}
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
-                    <li><a href={isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Royal Pulao'}</a></li>
+                    <li><a href={isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Pulao'}</a></li>
                     <li><a href={isHi ? '/hi/category/paneer-curries-recipes' : '/category/paneer-curries-recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
                     <li><a href={isHi ? '/hi/category/mithai-sweets-recipes' : '/category/mithai-sweets-recipes'} className="hover:text-[#C2410C] block">🪔 {isHi ? 'त्योहारों की पारंपरिक मिठाइयाँ' : 'Festive Mithai & Sweets'}</a></li>
                     <li><a href={isHi ? '/hi/category/street-food-snacks-recipes' : '/category/street-food-snacks-recipes'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>

@@ -296,7 +296,7 @@ export function subscribeEmail(email, source = 'Footer') {
 
   return { 
     success: true, 
-    message: 'Welcome to Zaayka! 🥘 Check your inbox for secret royal spice ratios.' 
+    message: 'Welcome to Zaayka! 🥘 Check your inbox for spice ratios.' 
   };
 }
 

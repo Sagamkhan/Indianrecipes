@@ -67,6 +67,7 @@ const {
 const { estimateRecipeTotalCost } = await import('../src/utils/costCalculator.js');
 const { getRecipeHelpfulGuide } = await import('../src/data/recipeHelpfulGuides.js');
 const { getRelatedRecipes } = await import('../src/utils/recipeCategoryMap.js');
+const { getRegionBadge } = await import('../src/utils/recipeLabels.js');
 const {
   generateRecipeJsonLd,
   generateFaqPageJsonLd,
@@ -171,7 +172,7 @@ const categoryList = [
   { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') || r.slug.includes('chutney') },
   { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') || r.slug.includes('uttapam') },
   { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') || r.slug.includes('dal') || r.slug.includes('rajma') },
-  { slug: 'mughlai-recipes', titleEn: 'Royal Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') },
+  { slug: 'mughlai-recipes', titleEn: 'Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') },
   { slug: 'non-veg-curries-recipes', titleEn: 'Non-Veg Curries & Kebabs', titleHi: 'नॉन-वेज करी एवं कबाब', filter: r => r.dietary_type === 'non_veg' && !r.slug.includes('biryani') }
 ];
 
@@ -367,7 +368,7 @@ function buildHomepageRootHtml(lang = 'en') {
     return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition">
           <a href="${prefix}/recipe/${escapeHtml(r.slug)}" class="block group">
-            <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian')}</span>
+            <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(getRegionBadge(r))}</span>
             <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-2">${escapeHtml(cardTitle)}</h3>
             <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">${escapeHtml(cardDesc)}</p>
             <div class="flex items-center gap-3 text-xs font-medium text-neutral-600 dark:text-neutral-300">
@@ -518,12 +519,12 @@ function buildHomepageRootHtml(lang = 'en') {
     <div class="space-y-4 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300">
       <div>
         <h3 class="font-bold text-base text-neutral-900 dark:text-neutral-100 mb-1">
-          ${isHi ? 'ज़ायका रेसिपी में प्रामाणिक स्वाद की क्या गारंटी है?' : 'How does Zaayka guarantee authentic Indian flavor in recipes?'}
+          ${isHi ? 'ज़ायका रेसिपी में प्रामाणिक स्वाद कैसे जोड़ा जाता है?' : 'How does Zaayka describe authentic Indian flavour in recipes?'}
         </h3>
         <p class="leading-relaxed">
           ${isHi
-            ? 'ज़ायका की हर रेसिपी धीमी आंच पर भुनाई, दम कुकिंग और सटीक तड़के की पारंपरिक भारतीय विधियों से किचन में परखी जाती है।'
-            : 'Every recipe on Zaayka is kitchen-tested using traditional Indian techniques like bhunai (slow pan-roasting of spices), dum cooking, and precise tempering (tadka). We specify exact heat settings and sensory aroma cues so spices never scorch.'
+            ? 'हर रेसिपी में कम, मध्यम और तेज़ आंच के चरण और दृश्य संकेत दिए गए हैं, जैसे प्याज सुनहरा होना, टमाटर नरम होना और किनारों पर तेल दिखना। इन संकेतों से मसालों के पकने का अंदाज़ होता है और जलने की संभावना कम होती है।'
+            : 'Each recipe lists low, medium and high flame stages along with visual cues such as onions turning golden, tomatoes softening and oil separating at the edges. These cues help home cooks judge when spices are cooked and reduce the chance of scorching.'
           }
         </p>
       </div>
@@ -1434,7 +1435,7 @@ const hubPages = [
   {
     path: 'festivals',
     titleEn: 'Indian Festival Recipes Calendar — Diwali, Eid, Holi | Zaayka',
-    descEn: 'Celebrate Indian festivals with authentic traditional sweets, snacks, and royal feast recipes tested for family celebrations.',
+    descEn: 'Celebrate Indian festivals with authentic traditional sweets, snacks, and festive meal recipes tested for family celebrations.',
     titleHi: 'भारतीय त्योहार रेसिपी कैलेंडर — दिवाली, ईद, होली | ज़ायका',
     descHi: 'त्योहारों के खास पकवान, पारंपरिक मिठाइयाँ और शाही दावत रेसिपीज़ ज़ायका कैलेंडर के साथ।'
   },
@@ -1588,7 +1589,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity</h2>
-        <p>Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. When a home cook invests in fresh ingredients, a failed recipe is a betrayal of trust. Our 4-stage policy guarantees culinary reliability.</p>
+        <p>Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. When a home cook invests in fresh ingredients, a failed recipe is a betrayal of trust. Our 4-stage editorial policy supports culinary reliability.</p>
         <h3 class="text-base font-bold text-[#C2410C]">The 4-Stage Kitchen Verification Workflow</h3>
         <ul class="list-disc list-inside space-y-2">
           <li><strong>Stage 1: Historical Research & Spice Formulation:</strong> Contextual research on regional classics and micro-weighed whole spice balance.</li>
@@ -1630,7 +1631,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
           </div>
         </div>
-        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (Response guaranteed within 24 business hours).</p>
+        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (We aim to respond within 24 business hours).</p>
       </section>
     `;
   } else if (isPrivacy) {
@@ -2342,7 +2343,7 @@ function buildPantryRootHtml(lang = 'en') {
       combo: isHi ? 'बचे हुए उबले चावल + मिक्स वेज' : 'Leftover Cooked Rice + Mixed Veggies',
       dishes: [
         { slug: 'mumbai-street-style-tawa-pulao-leftover-rice', title: isHi ? 'मुंबई स्ट्रीट स्टाइल तवा पुलाव' : 'Mumbai Street Tawa Pulao', time: '15m' },
-        { slug: 'veg-pulao', title: isHi ? 'शाही वेज पुलाव' : 'Royal Vegetable Pulao', time: '50m' }
+        { slug: 'veg-pulao', title: isHi ? 'शाही वेज पुलाव' : 'Vegetable Pulao', time: '50m' }
       ]
     },
     {

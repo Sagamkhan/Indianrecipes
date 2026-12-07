@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getRegionBadge } from '../utils/recipeLabels';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { 
@@ -162,7 +163,7 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
                       {rec.title}
                     </h3>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
-                      {rec.cuisine_region} • {rec.prep_time_mins + rec.cook_time_mins} mins
+                      {getRegionBadge(rec)} • {rec.prep_time_mins + rec.cook_time_mins} mins
                     </p>
                     <div className="flex items-center gap-2 mt-2">
                       <button

@@ -22,7 +22,7 @@ export const SLUG_TO_EN_TITLE = {
   'crispy-samosa': 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
   'kaju-katli': 'Halwai Style Kaju Katli',
   'besan-ladoo': 'Besan Ladoo Recipe (Danedar, Diwali Special)',
-  'mawa-gujiya': 'Royal Crispy Mawa Gujiya',
+  'mawa-gujiya': 'Crispy Mawa Gujiya',
   'kesari-thandai': 'Kesari Badaam Thandai',
   'dahi-bhalla-chaat': 'Delhi Dahi Bhalla Chaat',
   'holi-gujiya': 'Holi Khoya & Dry-Fruit Gujiya',
@@ -58,7 +58,7 @@ export const SLUG_TO_EN_TITLE = {
   'dhaba-style-rajma-chawal-cooker': 'Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker',
   'restaurant-style-jeera-rice-fluffy': 'Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)',
   'indori-kanda-poha-10-min-breakfast': 'Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)',
-  'royal-shahi-pulao': 'Royal Shahi Pulao Recipe (Nawabi Saffron Rice)',
+  'royal-shahi-pulao': 'Shahi Vegetable Pulao (Nawabi Saffron Rice)',
   'tikka-dum-biryani': 'Paneer Tikka Dum Biryani Recipe (Smoky & Layered)',
   'imli-ki-chutney': 'Imli Ki Chutney Recipe (Sweet & Tangy Saunth)',
   'malai-kofta-curry': 'Malai Kofta Curry Recipe (Restaurant Style)'
@@ -110,7 +110,7 @@ export const SLUG_TO_HI_TITLE = {
   'dhaba-style-rajma-chawal-cooker': 'ढाबा स्टाइल पंजाबी राजमा चावल कुकर में',
   'restaurant-style-jeera-rice-fluffy': 'रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल)',
   'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता)',
-  'royal-shahi-pulao': 'शाही रॉयल पुलाव (नवाबी केसरिया चावल)',
+  'royal-shahi-pulao': 'शाही वेज पुलाव (नवाबी केसरिया चावल)',
   'tikka-dum-biryani': 'पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)',
   'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ चटनी)',
   'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)'
@@ -162,7 +162,7 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'dhaba-style-rajma-chawal-cooker': 'असली पंजाबी ढाबा स्टाइल रसेदार राजमा चावल कुकर में। कद्दूकस किए प्याज की धीमी भुनाई, साबुत खड़े मसाले और पके राजमा को मैश करके बनाई गई गाढ़ी मखमली तरी बिना किसी कॉर्नफ्लोर के।',
   'restaurant-style-jeera-rice-fluffy': 'शादियों और रेस्टोरेंट जैसा एक-एक दाना खिला हुआ जीरा राइस। पुराने बासमती चावल, देसी घी में चटकते जीरे व खड़े मसालों की खुशबू, और नींबू की कुछ बूंदों से चमकते हुए लंबे-लंबे मोती जैसे चावल।',
   'indori-kanda-poha-10-min-breakfast': 'इंदौर और मुंबई की गलियों का मशहूर सॉफ्ट कांदा पोहा। जाड़े पोहे को छलनी में धोकर पहले से सीज़न करने की ट्रिक, तली मूंगफली, मुलायम प्याज, उबले आलू और 2 मिनट की हल्की भाप से बनता है रुई जैसा कोमल नाश्ता।',
-  'royal-shahi-pulao': 'नवाबी दावतों जैसा शाही रॉयल पुलाव। पुराने बासमती चावल की परतों में केसरिया दूध, देसी घी में तली बरिस्ता, कुरकुरे काजू-किशमिश, मुलायम पनीर और रंग-बिरंगी सब्जियों की शाही खुशबू।',
+  'royal-shahi-pulao': 'नवाबी दावतों जैसा शाही वेज पुलाव। पुराने बासमती चावल की परतों में केसरिया दूध, देसी घी में तली बरिस्ता, कुरकुरे काजू-किशमिश, मुलायम पनीर और रंग-बिरंगी सब्जियों की शाही खुशबू।',
   'tikka-dum-biryani': 'रेस्टोरेंट स्टाइल पनीर टिक्का दम बिरयानी घर पर। तवे पर सेके स्मोकी मसाला पनीर, 70% उबले केसरिया बासमती चावल, तली प्याज और पुदीने की परतें, फिर धीमी दम आंच पर सीलबंद पकाई गई।',
   'imli-ki-chutney': 'समोसा, कचौरी, आलू टिक्की और दही भल्ले का स्वाद दोगुना करने वाली चमकदार खट्टी-मीठी इमली की चटनी। इमली, गुड़, भुना जीरा, सौंफ और सोंठ से बनी बाज़ार जैसी सोंठ चटनी।',
   'malai-kofta-curry': 'शादियों और रेस्टोरेंट जैसी मलाई कोफ्ता करी। काजू-किशमिश भरी मुलायम पनीर-आलू की कोफ्तियां, मखमली टमाटर-काजू की मखनी ग्रेवी, ताज़ी मलाई और कसूरी मेथी की भीनी खुशबू।'

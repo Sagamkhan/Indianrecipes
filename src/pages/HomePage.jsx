@@ -63,7 +63,7 @@ const HERO_SLIDER_RECIPES = [
     subtitle: 'Slow Cooked Spices',
     accentBadge: 'Dum Handi Special',
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=750&auto=format&fit=crop&q=72',
-    description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and royal whole spices.'
+    description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and whole spices.'
   },
   {
     id: 'trending-2',
@@ -682,7 +682,7 @@ const FESTIVAL_RECIPES = [
       { name: 'Bhatura Dough (Fermented)', quantity: 4, unit: 'portions' }
     ],
     steps: [
-      { step_number: 1, instruction: 'Pressure cook soaked chickpeas with tea pouch, black cardamom, and salt until melt-in-mouth tender.', timer_seconds: 900, tip: 'Tea gives signature dark Amritsari color.' },
+      { step_number: 1, instruction: 'Pressure cook soaked chickpeas with tea pouch, black cardamom, and salt until very tender.', timer_seconds: 900, tip: 'Tea gives signature dark Amritsari color.' },
       { step_number: 2, instruction: 'Temper chole with crushed anardana, kasuri methi, ginger juliennes, and hing ghee tadka.', timer_seconds: 480, tip: 'Mash a few chickpeas to thicken gravy.' },
       { step_number: 3, instruction: 'Roll bhatura dough oval and deep fry in smoking hot oil, pressing down gently until puffed like a balloon.', timer_seconds: 180, tip: 'Hot oil is key to instant puffing.' }
     ]

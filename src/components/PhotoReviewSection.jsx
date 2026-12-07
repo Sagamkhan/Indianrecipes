@@ -17,7 +17,7 @@ const DEFAULT_COMMUNITY_REVIEWS = [
     rating: 5,
     date: '2 days ago',
     outcomeTags: ['✅ Turned Out Perfect', '👨‍👩‍👧 Family Loved It', '⏱️ Quick & Easy'],
-    comment: 'Cooked this for our Sunday family dinner! The aroma of saffron and caramelized onions was incredible. The chicken was melt-in-mouth juicy.',
+    comment: 'Cooked this for our Sunday family dinner! The aroma of saffron and caramelized onions was incredible. The chicken was very juicy.',
     kitchenTip: 'Tip: Add 1 tsp of kewra water right before sealing the lid for authentic Awadhi dum aroma!',
     photoUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
     helpfulCount: 24

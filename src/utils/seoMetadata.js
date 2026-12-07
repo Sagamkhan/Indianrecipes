@@ -47,11 +47,11 @@ export const KNOWN_RECIPE_NAMES = {
   'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
   'butter-chicken': 'Butter Chicken (Murgh Makhani)',
   'paneer-butter-masala': 'Shahi Paneer Butter Masala Gravy',
-  'veg-pulao': 'Royal Veg Pulao Recipe (50 Min)',
+  'veg-pulao': 'Veg Pulao Recipe (Ghee Basmati, 50 Min)',
   'crispy-samosa': 'Halwai Style Crispy Samosa Recipe (60 Min)',
   'kaju-katli': 'Halwai Style Kaju Katli',
   'besan-ladoo': 'Danedar Besan Ladoo Recipe (45 Min)',
-  'mawa-gujiya': 'Royal Crispy Mawa Gujiya',
+  'mawa-gujiya': 'Crispy Mawa Gujiya',
   'curd-rice': 'Curd Rice Recipe (Thayir Sadam)',
   'chole-bhature': 'Amritsari Chole Bhature Recipe',
   'aloo-gobhi-matar': 'Aloo Gobi Matar Dhaba Style (35 Min)',
@@ -111,8 +111,8 @@ const RECIPE_SEO_OVERRIDES = {
   },
   'veg-pulao': {
     en: {
-      title: "Royal Veg Pulao Recipe (Ghee Basmati, 50m) | Zaayka",
-      description: "Cook fluffy Royal Veg Pulao in 50 minutes with aged basmati, pure desi ghee and whole spices—step-by-step timers, serving ideas and a ₹ cost breakdown."
+      title: "Veg Pulao Recipe (Ghee Basmati, 50m) | Zaayka",
+      description: "Cook fluffy Veg Pulao in 50 minutes with aged basmati, pure desi ghee and whole spices—step-by-step timers, serving ideas and a ₹ cost breakdown."
     },
     hi: {
       title: "शाही वेज पुलाव रेसिपी 50 मिनट में (देसी घी) | Zaayka",
@@ -132,7 +132,7 @@ const RECIPE_SEO_OVERRIDES = {
   'kaju-katli': {
     en: {
       title: "Kaju Katli Recipe (Halwai Style, 30 Min) | Zaayka",
-      description: "Make melt-in-mouth Kaju Katli in 30 minutes with one-string sugar syrup, exact gram measurements with step timers and ₹ cost estimate included."
+      description: "Make soft Kaju Katli in 30 minutes with one-string sugar syrup, exact gram measurements with step timers and ₹ cost estimate included."
     },
     hi: {
       title: "काजू कतली रेसिपी (हलवाई स्टाइल, 30 मिनट) | Zaayka",
@@ -391,8 +391,8 @@ const RECIPE_SEO_OVERRIDES = {
   },
   'royal-shahi-pulao': {
     en: {
-      title: "Royal Shahi Pulao Recipe (Nawabi, 50m) | Zaayka",
-      description: "Make Nawabi Royal Shahi Pulao in 50 minutes with saffron milk, ghee birista, cashews, raisins and soft paneer—layered-rice timers and festive serving tips."
+      title: "Shahi Vegetable Pulao (Nawabi, 50m) | Zaayka",
+      description: "Make Nawabi Shahi Vegetable Pulao in 50 minutes with saffron milk, ghee birista, cashews, raisins and soft paneer—layered-rice timers and festive serving tips."
     },
     hi: {
       title: "शाही रॉयल पुलाव रेसिपी (नवाबी स्टाइल) | Zaayka",
@@ -585,7 +585,7 @@ const CATEGORY_SEO_META = {
   'mithai-sweets': {
     en: {
       title: 'Kaju Katli, Besan Ladoo & Diwali Mithai | Zaayka',
-      description: 'Make Halwai Kaju Katli, Danedar Besan Ladoo & Royal Mawa Gujiya at home with 1-string syrup guides and step timers.'
+      description: 'Make Kaju Katli, Besan Ladoo & Mawa Gujiya at home with 1-string syrup guides and step timers.'
     },
     hi: {
       title: 'काजू कतली, बेसन लड्डू व पारंपरिक मिठाइयाँ | Zaayka',
@@ -625,7 +625,7 @@ const CATEGORY_SEO_META = {
   'mughlai': {
     en: {
       title: 'Hyderabadi Dum Biryani & Mughlai Recipes | Zaayka',
-      description: 'Royal Mughlai classics: Hyderabadi Chicken Dum Biryani, Murgh Makhani Butter Chicken & Shahi Paneer with dum timers.'
+      description: 'Mughlai classics: Hyderabadi Chicken Dum Biryani, Murgh Makhani Butter Chicken & Shahi Paneer with dum timers.'
     },
     hi: {
       title: 'शाही मुगलई बिरयानी व मखनी व्यंजन रेसिपीज़ | Zaayka',
@@ -723,7 +723,7 @@ export function getFestivalMetadata(festival, lang = 'en') {
       description = 'Authentic Navratri & Durga Puja satvik recipes, fasting vrat dishes, sweets & bhog on Zaayka.';
     } else if (slug === 'eid') {
       title = 'Eid-ul-Fitr Special Recipes 2026 | Zaayka';
-      description = 'Authentic Eid recipes, royal dum biryani, rich kebabs, sheer khurma & festive dishes on Zaayka.';
+      description = 'Authentic Eid recipes, dum biryani, rich kebabs, sheer khurma & festive dishes on Zaayka.';
     } else if (slug === 'diwali') {
       title = 'Diwali Special Recipes 2026 | Zaayka';
       description = 'Authentic Diwali recipes, traditional festive sweets, savory snacks & celebration menus on Zaayka.';
