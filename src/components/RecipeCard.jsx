@@ -45,7 +45,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       <div className="relative aspect-4/3 overflow-hidden cursor-pointer" onClick={() => onSelectRecipe(recipe)}>
         <OptimizedImage
           src={recipe.image_url}
-          alt={`${recipe.title} — ${regionBadge} Recipe | Zaayka`}
+          alt={`${recipe.title} dish`}
           className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
           aspectRatio="aspect-4/3"
         />

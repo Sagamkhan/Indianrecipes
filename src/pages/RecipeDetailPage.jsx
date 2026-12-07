@@ -1736,7 +1736,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 >
                   <OptimizedImage
                     src={rel.image_url}
-                    alt={`${relTitle} — ${currentLang === 'hi' ? 'ज़ायका प्रामाणिक भारतीय रेसिपी' : 'Authentic Indian Recipe | Zaayka'}`}
+                    alt={`${relTitle} dish`}
                     aspectRatio="aspect-[16/10]"
                     className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
                   />

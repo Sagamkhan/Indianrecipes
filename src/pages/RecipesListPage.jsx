@@ -131,7 +131,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
                   srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
-                  alt={`${title} — ${getRegionBadge(rec)}`}
+                  alt={`${title} dish`}
                   width="400"
                   height="250"
                   loading="lazy"

@@ -30,13 +30,13 @@ export function clampText(text, maxChars) {
 export const HOMEPAGE_METADATA = {
   en: {
     title: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
-    description: 'Cook Indian food recipes—Dum Biryani, Chole Bhature, Dal Tadka & Paneer—with step-by-step timer, ₹ cost & fridge tool.',
+    description: 'Explore 57 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
     ogTitle: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
     ogDescription: 'Cook authentic Indian food recipes with live step timers, ₹ grocery cost calculator & smart fridge ingredient finder.',
   },
   hi: {
     title: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
-    description: 'ज़ायका हिंदी में बनाएं दाल तड़का, बिरयानी, पनीर, छोले व स्नैक्स—स्टेप टाइमर, ₹ लागत कैलकुलेटर और फ्रिज टूल सहित।',
+    description: 'ज़ायका पर 57 घरेलू भारतीय रेसिपीज़ देखें—पनीर रेसिपी, दम बिरयानी, कुकर दाल और चाट—लाइव स्टेप टाइमर और ₹ लागत गाइड के साथ। आज ही खाना बनाना शुरू करें।',
     ogTitle: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
     ogDescription: 'ज़ायका पर पारंपरिक भारतीय व्यंजन बनाएं लाइव कुकिंग टाइमर, ₹ बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।',
   }

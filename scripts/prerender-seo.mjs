@@ -325,37 +325,37 @@ function buildHomepageRootHtml(lang = 'en') {
   const sectionDefs = [
     {
       id: 'biryani',
-      title: isHi ? 'बिरयानी, पुलाव एवं फ्राइड राइस' : 'Biryani, Pulao & Fried Rice',
+      title: isHi ? 'दम बिरयानी, पुलाव और फ्राइड राइस रेसिपी' : 'Dum Biryani, Pulao & Fried Rice Recipes',
       url: `${prefix}/category/biryani-rice-dishes-recipes`,
       slugs: ['hyderabadi-dum-biryani', 'veg-pulao', 'curd-rice', 'mumbai-street-style-tawa-pulao-leftover-rice', 'restaurant-style-jeera-rice-fluffy', 'royal-shahi-pulao', 'tikka-dum-biryani', 'veg-dum-biryani', 'veg-fried-rice', 'lucknowi-chicken-biryani']
     },
     {
       id: 'paneer',
-      title: isHi ? 'पनीर एवं मुगलई करी' : 'Rich Paneer & Mughlai Curries',
+      title: isHi ? 'पनीर रेसिपी और मुगलई करी' : 'Paneer Recipes & Mughlai Curries',
       url: `${prefix}/category/paneer-recipes`,
       slugs: ['butter-chicken', 'paneer-butter-masala', 'matar-paneer', 'palak-paneer', '10-minute-paneer-stuffed-besan-cheela', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'malai-kofta-curry']
     },
     {
       id: 'dal-sabzi',
-      title: isHi ? 'दाल, छोले, करेला और घरेलू सब्ज़ी' : 'Dal, Chole, Karela & Homestyle Sabzi',
+      title: isHi ? 'कुकर दाल, छोले और घरेलू सब्ज़ी रेसिपी' : 'Cooker Dal, Chole & Homestyle Sabzi Recipes',
       url: `${prefix}/category/dal-sabzi-recipes`,
       slugs: ['chole-bhature', 'aloo-gobhi-matar', 'bhindi-do-pyaza', 'baingan-bharta', 'mix-veg-sabzi', 'bhandare-wali-aloo-tamatar-sabzi-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'halwai-style-crispy-khasta-moong-dal-kachori', 'restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'karela-sabzi', 'karela-fry', 'punjabi-kadhi-pakora']
     },
     {
       id: 'snacks',
-      title: isHi ? 'स्ट्रीट फूड, चाट व झटपट नाश्ता' : 'Street Food, Chaat & Quick Breakfast',
+      title: isHi ? 'स्ट्रीट फूड, चाट और झटपट नाश्ता' : 'Street Food & Chaat Recipes, Quick Breakfasts',
       url: `${prefix}/category/street-food-chaat`,
       slugs: ['crispy-samosa', 'instant-suji-rava-uttapam-without-curd', 'street-style-masala-maggi-roasted-peanuts', 'delhi-style-crispy-aloo-tikki-chaat', 'bina-maida-atta-veg-momos-in-kadhai', 'indori-kanda-poha-10-min-breakfast', 'imli-ki-chutney', 'mumbai-vada-pav', 'pav-bhaji']
     },
     {
       id: 'sweets',
-      title: isHi ? 'मिठाई, व्रत एवं डेज़र्ट' : 'Mithai, Vrat & Desserts',
+      title: isHi ? 'मिठाई, व्रत और डेज़र्ट रेसिपी' : 'Mithai, Vrat & Dessert Recipes',
       url: `${prefix}/category/mithai-sweets-recipes`,
       slugs: ['kaju-katli', 'besan-ladoo', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'gulab-jamun', 'mysore-pak', 'eggless-ice-cream-cake']
     },
     {
       id: 'non-veg',
-      title: isHi ? 'नॉन-वेज करी एवं अंडा व्यंजन' : 'Non-Veg Curries, Fish & Eggs',
+      title: isHi ? 'नॉन-वेज करी, फिश और अंडा रेसिपी' : 'Non-Veg Curries, Fish & Egg Recipes',
       url: `${prefix}/category/non-veg-curries-recipes`,
       slugs: ['home-style-chicken-curry', 'anda-curry', 'mutton-curry', 'fish-curry', 'kashmiri-mutton-rogan-josh', 'easy-fish-curry']
     },
@@ -450,8 +450,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
-        : 'Tested in real kitchens, timed to the minute, and scaled to your family.'
+        ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
+        : 'Tested in real kitchens, timed to the minute, and scaled to your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is written for an ordinary home kitchen.'
       }
     </p>
     <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">

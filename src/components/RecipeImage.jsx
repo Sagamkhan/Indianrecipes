@@ -27,7 +27,7 @@ const LOCAL_WEBP_SLUGS = new Set([
  */
 export default function RecipeImage({
   src,
-  alt = 'Zaayka Recipe',
+  alt = 'Indian dish',
   className = 'w-full h-full object-cover',
   containerClassName = '',
   aspectRatio = 'aspect-[16/9]',
@@ -58,7 +58,7 @@ export default function RecipeImage({
               Zaayka
             </span>
             <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 block line-clamp-1 max-w-[180px]">
-              {alt || 'Authentic Indian Recipe'}
+              {alt || 'Indian dish'}
             </span>
           </div>
         </div>
