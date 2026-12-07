@@ -1591,6 +1591,11 @@ function buildHubRootHtml(hub, lang = 'en') {
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
           <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
         </div>
+
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">हम रेसिपीज़ का परीक्षण कैसे करते हैं</h3>
+        <p>हर रेसिपी घरेलू रसोई में कम, मध्यम और तेज़ आंच पर बनाई जाती है; माप ग्राम/मिलीलीटर/कटोरी में दर्ज किए जाते हैं और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत लिखे जाते हैं। प्रयोगशाला परीक्षण और प्रति-रेसिपी वास्तविक परीक्षण-तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">फ़ोटो दिशानिर्देश</h3>
+        <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार पुष्टि: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1608,6 +1613,11 @@ function buildHubRootHtml(hub, lang = 'en') {
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
           <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
         </div>
+
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">How We Test Our Recipes</h3>
+        <p>Each recipe is cooked in a home kitchen across low, medium and high flame stages. Ingredient weights and spoon measures are recorded along with visual cues such as golden onions, softened tomatoes and oil separating at the edges. Lab testing and per-recipe kitchen test dates: [needs real information from the author].</p>
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">Photo Guidelines</h3>
+        <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights confirmation: [needs real information from the author].</p>
       </section>
     `;
   } else if (isEditorial) {
@@ -1653,7 +1663,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
           </div>
         </div>
-        <p><strong>कार्य समय:</strong> सोमवार से शनिवार, प्रातः 10:00 से सायं 6:00 बजे IST। 24 व्यावसायिक घंटों के भीतर उत्तर दिया जाता है।</p>
+        <p><strong>कार्य समय:</strong> सोमवार से शनिवार, प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से वास्तविक जानकारी आवश्यक]। अनुमानित प्रतिक्रिया समय: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1669,7 +1679,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
           </div>
         </div>
-        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (We aim to respond within 24 business hours).</p>
+        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (We aim to respond within 24 business hours; exact response time: [needs real information from the author]).</p>
       </section>
     `;
   } else if (isPrivacy) {
