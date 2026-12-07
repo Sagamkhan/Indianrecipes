@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'gulab-jamun': {
+    en: {
+      title: 'Soft Gulab Jamun from Milk Powder | Zaayka',
+      description: 'Make gulab jamun soft at home. Try this soft gulab jamun recipe from milk powder at home for tender balls soaked in warm cardamom syrup—start cooking now.'
+    },
+    hi: {
+      title: 'गुलाब जामुन रेसिपी (मिल्क पाउडर) | Zaayka',
+      description: 'घर पर मिल्क पाउडर से नरम गुलाब जामुन बनाएं। धीमी आंच पर तली गोलियाँ गर्म इलायची सिरप में भिगोएँ—आज ही ट्राय करें।'
+    }
+  },
   'karela-fry': {
     en: {
       title: 'Karela Fry: Less Bitter Home Style | Zaayka',
