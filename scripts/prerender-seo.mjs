@@ -1950,7 +1950,12 @@ function buildHubRootHtml(hub, lang = 'en') {
 ${buildFooterHtml(isHi)}`;
 }
 
+// 301 alias routes are handled by hosting redirects; do not emit indexable
+// HTML (with canonical + hreflang) for paths that never return 200.
+const REDIRECT_ONLY_HUBS = new Set(['about-us', 'contact', 'terms', 'categories']);
+
 for (const hub of hubPages) {
+  if (REDIRECT_ONLY_HUBS.has(hub.path)) continue;
   const canonicalPath =
     hub.path === 'about-us' ? 'about'
     : hub.path === 'contact' ? 'contact-us'
