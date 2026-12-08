@@ -579,19 +579,6 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 </span>
               </div>
 
-              {/* Star Rating & Reviews */}
-              <div className="flex items-center gap-2 pt-0.5">
-                <div className="flex items-center text-amber-500">
-                  {'★'.repeat(5)}
-                </div>
-                <span className="text-xs font-extrabold text-[#1F2937] dark:text-white">
-                  {recipe.rating || 4.9}
-                </span>
-                <span className="text-xs text-neutral-400">
-                  • {recipe.reviews_count || 324} {t('communityRatings', 'Community Ratings')}
-                </span>
-              </div>
-
               {/* 2-3 Sentence Authentic Description */}
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed pt-1">
                 {recipe.description}
