@@ -213,7 +213,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     const all = (contextRecipes && contextRecipes.length > 0)
       ? contextRecipes 
       : ((propRecipes && propRecipes.length > 0) ? propRecipes : INITIAL_RECIPES);
-    return getRelatedRecipes(recipe, all, 4);
+    return getRelatedRecipes(recipe, all, 5);
   }, [contextRecipes, propRecipes, recipe]);
 
 
@@ -1619,11 +1619,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             </a>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            {t('authorTrustBio', 'Written and reviewed by the Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). This recipe is developed for home kitchens and reviewed against our editorial process before publishing. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates. [needs real information from the author]: confirm test-run count and stove/model details for this recipe.')}
+            {t('authorTrustBio', 'Written and reviewed by the Zaayka Kitchen Team • Published by Shahroz Khan (Kakrala, Budaun). This recipe is developed for home kitchens and reviewed against our editorial process before publishing. Nutrition values are estimates; ₹ cost breakdowns use Zaayka’s baseline Indian grocery rates. Test-run details and equipment notes for this recipe are being documented.')}
           </p>
           <p className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
             <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम परीक्षण तिथि:' : 'Last tested on:'}</span>{' '}
-            <span>[needs real information from the author]</span>
+            <span>To be confirmed.</span>
             <span className="text-neutral-400 dark:text-neutral-500"> {' • '} </span>
             <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</span>{' '}
             <time dateTime={recipe.date_modified || recipe.date_published || '2026-11-20'}>

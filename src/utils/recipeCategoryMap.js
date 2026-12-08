@@ -1,15 +1,6 @@
 /**
  * Comprehensive Recipe Topic Cluster Category Mapping
  * File: src/utils/recipeCategoryMap.js
- * 
- * Maps every recipe slug cleanly to its parent Topic Cluster:
- * - /category/paneer-recipes
- * - /category/dal-lentil-recipes
- * - /category/street-food-chaat
- * - /category/vrat-fasting-recipes
- * - /category/biryani-rice-dishes-recipes
- * - /category/mughlai-recipes
- * - /category/dal-sabzi-recipes
  */
 
 export function getRecipeCategoryInfo(recipe, lang = 'en') {
@@ -99,37 +90,52 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   };
 }
 
+function getMainIngredientTags(recipe) {
+  const tags = new Set();
+  if (!recipe) return [];
+  const slug = (recipe.slug || recipe.id || '').toLowerCase();
+  const title = (recipe.title || '').toLowerCase();
+  const ingText = Array.isArray(recipe.ingredients)
+    ? recipe.ingredients.map(i => ((i.name || i.name_en || i.name_hi || '') + '')).join(' ').toLowerCase()
+    : '';
+  const blob = `${slug} ${title} ${ingText}`;
+
+  if (/\bpaneer\b/.test(blob)) tags.add('paneer');
+  if (/\bchicken\b/.test(blob)) tags.add('chicken');
+  if (/\bmutton\b|\blamb\b/.test(blob)) tags.add('mutton');
+  if (/\begg\b|\banda\b|\bande\b/.test(blob)) tags.add('egg');
+  if (/\bbasmati\b|\brice\b|\bpulao\b|\bbiryani\b|\bjeera rice\b|\bcurd rice\b|\bthayir\b/.test(blob)) tags.add('rice');
+  if (/\bdal\b|\blentil\b|\bmasoor\b|\btoor\b|\bmoong\b|\burad\b|\bchana\b|\bchole\b|\bkabuli\b|\brajma\b/.test(blob)) tags.add('dal');
+  if (/\bbesan\b|gram flour\b|chickpea flour\b/.test(blob)) tags.add('besan');
+  if (/\bpotato\b|\baloo\b/.test(blob)) tags.add('potato');
+  if (/\bcauliflower\b|\bgobi\b/.test(blob)) tags.add('gobi');
+  if (/\bpeas\b|\bmatar\b/.test(blob)) tags.add('matar');
+  if (/\bspinach\b|\bpalak\b/.test(blob)) tags.add('palak');
+  return Array.from(tags);
+}
+
 /**
  * Curated high-relevance topic cluster mappings for all recipes
  */
 const SIBLING_CLUSTER_MAP = {
-  // Sabzi cluster
   'bhindi-do-pyaza': ['aloo-gobhi-matar', 'mix-veg-sabzi', 'baingan-bharta', 'bhandare-wali-aloo-tamatar-sabzi-cooker'],
   'aloo-gobhi-matar': ['bhindi-do-pyaza', 'mix-veg-sabzi', 'baingan-bharta', 'bhandare-wali-aloo-tamatar-sabzi-cooker'],
   'mix-veg-sabzi': ['aloo-gobhi-matar', 'bhindi-do-pyaza', 'baingan-bharta', 'paneer-butter-masala'],
   'baingan-bharta': ['aloo-gobhi-matar', 'bhindi-do-pyaza', 'mix-veg-sabzi', 'dhaba-style-yellow-dal-tadka-15-mins'],
   'bhandare-wali-aloo-tamatar-sabzi-cooker': ['halwai-style-crispy-khasta-moong-dal-kachori', 'aloo-gobhi-matar', 'bhindi-do-pyaza', 'sabudana-khichdi-navratri-vrat'],
-
-  // Vrat / Breakfast cluster
   'sabudana-khichdi-navratri-vrat': ['indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd', 'bhandare-wali-aloo-tamatar-sabzi-cooker', '10-minute-paneer-stuffed-besan-cheela'],
   'indori-kanda-poha-10-min-breakfast': ['sabudana-khichdi-navratri-vrat', 'instant-suji-rava-uttapam-without-curd', '10-minute-paneer-stuffed-besan-cheela', 'bhandare-wali-aloo-tamatar-sabzi-cooker'],
   'instant-suji-rava-uttapam-without-curd': ['indori-kanda-poha-10-min-breakfast', '10-minute-paneer-stuffed-besan-cheela', 'sabudana-khichdi-navratri-vrat', 'curd-rice'],
   '10-minute-paneer-stuffed-besan-cheela': ['indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd', 'sabudana-khichdi-navratri-vrat', 'paneer-butter-masala'],
-
-  // Paneer cluster
   'paneer-butter-masala': ['matar-paneer', 'palak-paneer', 'bhindi-do-pyaza', 'aloo-gobhi-matar'],
   'matar-paneer': ['paneer-butter-masala', 'palak-paneer', 'malai-kofta-curry', 'aloo-gobhi-matar'],
   'palak-paneer': ['paneer-butter-masala', 'matar-paneer', 'malai-kofta-curry', 'dhaba-style-yellow-dal-tadka-15-mins'],
   'bina-oven-tandoori-paneer-tikka-on-tawa': ['paneer-butter-masala', 'tikka-dum-biryani', 'delhi-style-crispy-aloo-tikki-chaat', 'palak-paneer'],
   'malai-kofta-curry': ['paneer-butter-masala', 'palak-paneer', 'matar-paneer', 'restaurant-style-jeera-rice-fluffy'],
-
-  // Dals & Curries cluster
   'restaurant-style-dal-makhani-cooker': ['dhaba-style-rajma-chawal-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'restaurant-style-jeera-rice-fluffy', 'paneer-butter-masala'],
   'dhaba-style-rajma-chawal-cooker': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'restaurant-style-jeera-rice-fluffy', 'chole-bhature'],
   'dhaba-style-yellow-dal-tadka-15-mins': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'restaurant-style-jeera-rice-fluffy', 'aloo-gobhi-matar'],
   'chole-bhature': ['halwai-style-crispy-khasta-moong-dal-kachori', 'crispy-samosa', 'delhi-style-crispy-aloo-tikki-chaat', 'imli-ki-chutney'],
-
-  // Rice & Biryani cluster
   'hyderabadi-dum-biryani': ['royal-shahi-pulao', 'tikka-dum-biryani', 'veg-pulao', 'butter-chicken'],
   'royal-shahi-pulao': ['tikka-dum-biryani', 'hyderabadi-dum-biryani', 'veg-pulao', 'paneer-butter-masala'],
   'tikka-dum-biryani': ['hyderabadi-dum-biryani', 'royal-shahi-pulao', 'malai-kofta-curry', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
@@ -138,41 +144,38 @@ const SIBLING_CLUSTER_MAP = {
   'mumbai-street-style-tawa-pulao-leftover-rice': ['veg-pulao', 'delhi-style-crispy-aloo-tikki-chaat', 'street-style-masala-maggi-roasted-peanuts', 'instant-suji-rava-uttapam-without-curd'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
-
-  // Royal Mughlai
   'butter-chicken': ['hyderabadi-dum-biryani', 'paneer-butter-masala', 'restaurant-style-dal-makhani-cooker', 'restaurant-style-jeera-rice-fluffy'],
-
-  // Street Food & Chaat
   'crispy-samosa': ['halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'imli-ki-chutney', 'bina-maida-atta-veg-momos-in-kadhai'],
   'delhi-style-crispy-aloo-tikki-chaat': ['crispy-samosa', 'halwai-style-crispy-khasta-moong-dal-kachori', 'imli-ki-chutney', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
   'halwai-style-crispy-khasta-moong-dal-kachori': ['crispy-samosa', 'imli-ki-chutney', 'delhi-style-crispy-aloo-tikki-chaat', 'chole-bhature'],
   'imli-ki-chutney': ['crispy-samosa', 'halwai-style-crispy-khasta-moong-dal-kachori', 'delhi-style-crispy-aloo-tikki-chaat', 'chole-bhature'],
   'street-style-masala-maggi-roasted-peanuts': ['bina-maida-atta-veg-momos-in-kadhai', 'mumbai-street-style-tawa-pulao-leftover-rice', 'delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa'],
   'bina-maida-atta-veg-momos-in-kadhai': ['street-style-masala-maggi-roasted-peanuts', 'crispy-samosa', 'delhi-style-crispy-aloo-tikki-chaat', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
-
-  // Mithai & Sweets
   'kaju-katli': ['besan-ladoo', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'restaurant-style-jeera-rice-fluffy'],
   'besan-ladoo': ['kaju-katli', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'halwai-style-crispy-khasta-moong-dal-kachori'],
   'mawa-gujiya': ['kaju-katli', 'besan-ladoo', 'sabudana-khichdi-navratri-vrat', 'halwai-style-crispy-khasta-moong-dal-kachori']
 };
 
 /**
- * Returns dynamic related sibling recipes prioritizing curated clusters and categories
+ * Returns related recipes: curated first, then same category, then shared main ingredients, then fill.
+ * Shows 3–5 related recipes (default 4).
  */
 export function getRelatedRecipes(currentRecipe, allRecipes = [], limit = 4) {
+  const maxN = Math.max(3, Math.min(5, Number(limit) || 4));
   if (!currentRecipe || !Array.isArray(allRecipes) || allRecipes.length === 0) return [];
 
   const currentSlug = (typeof currentRecipe === 'string' ? currentRecipe : (currentRecipe.slug || currentRecipe.id || '')).toLowerCase();
   const currentKey = currentRecipe.slug || currentRecipe.id || currentSlug;
   const currentCategory = getRecipeCategoryInfo(currentRecipe).slug;
+  const currentTags = new Set(getMainIngredientTags(currentRecipe));
 
   const result = [];
   const addedSlugs = new Set([currentSlug, currentKey]);
 
-  // 1. Pick from curated cluster map
+  // 1. Curated cluster
   const curatedSlugs = SIBLING_CLUSTER_MAP[currentSlug] || [];
   for (const s of curatedSlugs) {
-    if (result.length >= limit) break;
+    if (result.length >= maxN) break;
     const match = allRecipes.find(r => (r.slug || r.id) === s);
     if (match && !addedSlugs.has(match.slug || match.id)) {
       result.push(match);
@@ -180,38 +183,59 @@ export function getRelatedRecipes(currentRecipe, allRecipes = [], limit = 4) {
     }
   }
 
-  // 2. Pick from same topic cluster category
-  if (result.length < limit) {
+  // 2. Same topic cluster category
+  if (result.length < maxN) {
     for (const r of allRecipes) {
       if (!r || typeof r !== 'object') continue;
-      if (result.length >= limit) break;
+      if (result.length >= maxN) break;
       const rKey = r.slug || r.id;
       if (!rKey) continue;
-      if (!addedSlugs.has(rKey) && getRecipeCategoryInfo(r).slug === currentCategory) {
+      if (addedSlugs.has(rKey)) continue;
+      if (getRecipeCategoryInfo(r).slug === currentCategory) {
         result.push(r);
         addedSlugs.add(rKey);
       }
     }
   }
 
-  // 3. Pick from same cuisine region or category label
-  if (result.length < limit) {
+  // 3. Shared main ingredient (then by cuisine/label as soft tie-break inside loop)
+  if (result.length < maxN) {
+    const candidates = [];
     for (const r of allRecipes) {
       if (!r || typeof r !== 'object') continue;
-      if (result.length >= limit) break;
       const rKey = r.slug || r.id;
-      if (!rKey) continue;
-      if (!addedSlugs.has(rKey) && (r.category_label === currentRecipe.category_label || r.cuisine_region === currentRecipe.cuisine_region)) {
+      if (!rKey || addedSlugs.has(rKey)) continue;
+      const rTags = getMainIngredientTags(r);
+      const shared = rTags.some(t => currentTags.has(t));
+      if (shared) {
+        candidates.push({ r, rKey, score: (r.category_label === currentRecipe.category_label ? 1 : 0) + (r.cuisine_region === currentRecipe.cuisine_region ? 1 : 0) });
+      }
+    }
+    candidates.sort((a, b) => b.score - a.score);
+    for (const c of candidates) {
+      if (result.length >= maxN) break;
+      result.push(c.r);
+      addedSlugs.add(c.rKey);
+    }
+  }
+
+  // 4. Fill from same cuisine/label if still short
+  if (result.length < maxN) {
+    for (const r of allRecipes) {
+      if (result.length >= maxN) break;
+      const rKey = r.slug || r.id;
+      if (!rKey || addedSlugs.has(rKey)) continue;
+      if (r.category_label === currentRecipe.category_label || r.cuisine_region === currentRecipe.cuisine_region) {
         result.push(r);
         addedSlugs.add(rKey);
       }
     }
   }
 
-  // 4. Fill remaining with any distinct recipes
-  if (result.length < limit) {
+  // 5. Fill any
+  if (result.length < maxN) {
     for (const r of allRecipes) {
-      if (result.length >= limit) break;
+      if (result.length >= maxN) break;
       const rKey = r.slug || r.id;
       if (!addedSlugs.has(rKey)) {
         result.push(r);
@@ -220,5 +244,5 @@ export function getRelatedRecipes(currentRecipe, allRecipes = [], limit = 4) {
     }
   }
 
-  return result.slice(0, limit);
+  return result;
 }
