@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "generate-sitemap": "node scripts/generate-sitemap.js",
     "validate:guides": "node scripts/validate-recipe-guides.mjs",
-    "check:images": "node scripts/check-images.js"
+    "check:images": "node scripts/check-images.js",
+    "test": "node scripts/check-images.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
