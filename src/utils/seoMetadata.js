@@ -29,14 +29,14 @@ export function clampText(text, maxChars) {
  */
 export const HOMEPAGE_METADATA = {
   en: {
-    title: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
-    description: 'Explore 59 Indian home recipes—paneer recipe, dum biryani recipe, cooker dal & chaat—with live step timers and ₹ cost guides. Start cooking today at home.',
+    title: 'Zaayka: Indian Recipes with Live Timers & ₹ Cost',
+    description: 'Cook Indian recipes at home with live step timers, ₹ cost estimates, and clear steps. Start with paneer, biryani, dal, or chaat.',
     ogTitle: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
     ogDescription: 'Cook authentic Indian food recipes with live step timers, ₹ grocery cost calculator & smart fridge ingredient finder.',
   },
   hi: {
-    title: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
-    description: 'ज़ायका पर 58 घरेलू भारतीय रेसिपीज़ देखें—पनीर रेसिपी, दम बिरयानी, कुकर दाल और चाट—लाइव स्टेप टाइमर और ₹ लागत गाइड के साथ। आज ही खाना बनाना शुरू करें।',
+    title: 'Zaayka: भारतीय रेसिपी, लाइव टाइमर व ₹ लागत',
+    description: 'घर पर भारतीय रेसिपी बनाएं लाइव स्टेप टाइमर और ₹ लागत के साथ। पनीर, बिरयानी, दाल या चाट से आज एक आसान डिश आज़माएँ।',
     ogTitle: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
     ogDescription: 'ज़ायका पर पारंपरिक भारतीय व्यंजन बनाएं लाइव कुकिंग टाइमर, ₹ बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।',
   }
@@ -79,6 +79,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 const RECIPE_SEO_OVERRIDES = {
+  'masoor-dal-tadka': {
+    en: {
+      title: 'Masoor Dal Tadka with Ghee | Zaayka',
+      description: 'Make masoor dal tadka at home. This homestyle red lentil masoor dal tadka recipe with ghee tempering uses simple spices for a warm, everyday dal—start now.'
+    },
+    hi: {
+      title: 'मसूर दाल तड़का रेसिपी | Zaayka',
+      description: 'घर पर मसूर दाल तड़का बनाएं घी के तड़के के साथ। नरम दाल, हल्के मसाले और लहसुन-जीरे की खुशबू—रोटी या चावल के साथ आज ही बनाएं।'
+    }
+  },
   'gujarati-khaman-dhokla': {
     en: {
       title: 'Khaman Dhokla Recipe (Soft, Spongy) | Zaayka',
@@ -161,12 +171,12 @@ const RECIPE_SEO_OVERRIDES = {
   },
   'hyderabadi-dum-biryani': {
     en: {
-      title: "Hyderabadi Chicken Dum Biryani Recipe (80m) | Zaayka",
-      description: "Cook Hyderabadi Chicken Dum Biryani in 80 minutes with saffron basmati, crisp birista and sealed dum—plus live step timers, FAQs and a ₹ cost estimate."
+      title: "Hyderabadi Dum Biryani Recipe (80 Min) | Zaayka",
+      description: "Cook Hyderabadi dum biryani in 80 minutes with layered basmati, saffron milk, and sealed dum. Use timed steps and a ₹ cost guide."
     },
     hi: {
-      title: "हैदराबादी दम बिरयानी रेसिपी (80 मिनट) | Zaayka",
-      description: "80 मिनट में बनाएं शाही हैदराबादी चिकन दम बिरयानी—केसरिया बासमती, कुरकुरी बरिस्ता और सीलबंद दम विधि, साथ में लाइव टाइमर, सवाल-जवाब और ₹ लागत का सटीक अनुमान।"
+      title: "हैदराबादी चिकन दम बिरयानी रेसिपी (80 मिनट) | Zaayka",
+      description: "80 मिनट में हैदराबादी चिकन दम बिरयानी: परतदार बासमती, केसर दूध और सीलबंद दम। लाइव टाइमर और ₹ लागत गाइड के साथ बनाएं।"
     }
   },
   'butter-chicken': {
@@ -177,6 +187,26 @@ const RECIPE_SEO_OVERRIDES = {
     hi: {
       title: "बटर चिकन (मुर्ग मखनी) बनाने की विधि | Zaayka",
       description: "55 मिनट में बनाएं दिल्ली जैसा बटर चिकन—चारकोल जैसा भुना चिकन, टमाटर-काजू मखनी ग्रेवी और कसूरी मेथी, साथ में स्टेप टाइमर, स्टोरेज टिप्स और ₹ खर्च का सटीक अनुमान।"
+    }
+  },
+  'chole-bhature': {
+    en: {
+      title: "Amritsari Chole Bhature Recipe with Timers | Zaayka",
+      description: "Make Amritsari chole bhature at home with spiced chole and puffed bhature. Follow timed steps for a clear method."
+    },
+    hi: {
+      title: "अमृतसरी छोले भटूरे रेसिपी (स्टेप टाइमर) | Zaayka",
+      description: "घर पर अमृतसरी छोले भटूरे बनाएं मसालेदार छोले और फूले भटूरे के साथ। स्पष्ट विधि के लिए स्टेप टाइमर अपनाएँ।"
+    }
+  },
+  'matar-paneer': {
+    en: {
+      title: "Shahi Matar Paneer Recipe with Timers | Zaayka",
+      description: "Cook shahi matar paneer with peas in a tomato-cashew gravy. Follow timed steps and adjust servings in the recipe."
+    },
+    hi: {
+      title: "शाही मटर पनीर रेसिपी (स्टेप टाइमर) | Zaayka",
+      description: "मटर और पनीर की शाही ग्रेवी टमाटर-काजू बेस से बनाएं। स्टेप टाइमर के साथ बनाएं और सर्विंग अपनी जरूरत के हिसाब से बदलें।"
     }
   },
   'paneer-butter-masala': {
@@ -201,12 +231,12 @@ const RECIPE_SEO_OVERRIDES = {
   },
   'crispy-samosa': {
     en: {
-      title: "Crispy Samosa Recipe (Halwai Style, 60 Min) | Zaayka",
-      description: "Fry blister-free Halwai Style Samosa in 60 minutes with a flaky ajwain crust and spiced potato-pea filling—plus imli chutney tips and live frying timers."
+      title: "Halwai Style Samosa Recipe (Crispy, 60 Min) | Zaayka",
+      description: "Fry halwai-style samosa at home with a flaky crust and spiced potato filling. Follow timed frying steps for even color."
     },
     hi: {
-      title: "क्रिस्पी समोसा रेसिपी (हलवाई स्टाइल, 60 मिनट) | Zaayka",
-      description: "60 मिनट में तलें बिना बुलबुले वाले हलवाई स्टाइल क्रिस्पी समोसे—अजवाइन की खस्ता परत और आलू-मटर भरावन, साथ में इमली चटनी टिप्स, स्टोरेज और लाइव तलने के टाइमर।"
+      title: "हलवाई स्टाइल कुरकुरा समोसा रेसिपी (60 मिनट) | Zaayka",
+      description: "घर पर हलवाई स्टाइल कुरकुरा समोसा बनाएं खस्तादार परत और मसालेदार आलू भरावन के साथ। समान रंग के लिए टाइम्ड तलने के चरण अपनाएँ।"
     }
   },
   'kaju-katli': {
@@ -222,7 +252,7 @@ const RECIPE_SEO_OVERRIDES = {
   'besan-ladoo': {
     en: {
       title: "Besan Ladoo Recipe (Danedar, Diwali, 45m) | Zaayka",
-      description: "Roast coarse besan in pure desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life: [needs real information from the author]."
+      description: "Roast coarse besan in pure desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life depends on storage conditions."
     },
     hi: {
       title: "दानेदार बेसन लड्डू रेसिपी (45 मिनट) | Zaayka",
@@ -341,12 +371,12 @@ const RECIPE_SEO_OVERRIDES = {
   },
   'instant-suji-rava-uttapam-without-curd': {
     en: {
-      title: 'Instant Suji Rava Uttapam Without Curd (15m) | Zaayka',
-      description: 'Make spongy Instant Suji Rava Uttapam without curd or fermentation in 15 mins! 5-min batter, crunchy veggies & live timers.'
+      title: 'Rava Uttapam Without Curd Recipe (15 Min) | Zaayka',
+      description: 'Make soft rava uttapam without curd in 15 minutes. Quick batter, vegetable topping, and timed steps for even cooking.'
     },
     hi: {
-      title: 'बिना दही झटपट सूजी उत्तपम रेसिपी (15 मिनट) | Zaayka',
-      description: 'बिना दही व फर्मेंटेशन 15 मिनट में बनाएं जालीदार सूजी रवा उत्तपम—5 मिनट का बैटर, सब्जियां और स्टेप टाइमर के साथ।'
+      title: 'बिना दही सूजी उत्तपम रेसिपी (15 मिनट) | Zaayka',
+      description: 'बिना दही 15 मिनट में नरम सूजी उत्तपम बनाएं। झटपट बैटर, सब्ज़ियों की टॉपिंग और समान पकने के लिए स्टेप टाइमर।'
     }
   },
   'dhaba-style-yellow-dal-tadka-15-mins': {
@@ -664,12 +694,12 @@ const CATEGORY_SEO_META = {
   },
   'mithai-sweets': {
     en: {
-      title: 'Kaju Katli, Besan Ladoo & Diwali Mithai | Zaayka',
-      description: 'Make Kaju Katli, Besan Ladoo & Mawa Gujiya at home with 1-string syrup guides and step timers.'
+      title: 'Mithai Recipes: Kaju Katli, Ladoo & More | Zaayka',
+      description: 'Make Indian mithai at home with clear steps and timers. Try kaju katli, besan ladoo, gujiya, and more with ₹ cost notes.'
     },
     hi: {
-      title: 'काजू कतली, बेसन लड्डू व पारंपरिक मिठाइयाँ | Zaayka',
-      description: 'हलवाई स्टाइल काजू कतली, दानेदार बेसन के लड्डू और मावा गुजिया घर पर बनाएं सटीक चाशनी और देसी घी के साथ।'
+      title: 'मिठाई रेसिपी: काजू कतली, लड्डू और गुजिया | Zaayka',
+      description: 'घर पर मिठाई बनाएं आसान स्टेप और टाइमर के साथ। काजू कतली, बेसन लड्डू, गुजिया और और भी—₹ लागत के साथ।'
     }
   },
   'south-indian': {

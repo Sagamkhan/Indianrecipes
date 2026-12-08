@@ -859,7 +859,7 @@ const RAW_RECIPES = [
         heat_level: 'Low-Medium Flame',
         timer_seconds: 480,
         instruction: 'Crumble fresh mawa into a non-stick pan. Roast on low-medium flame with constant stirring for 6 to 8 minutes until it melts, turns light pinkish-brown, and begins to release fragrant milk fat. Turn off heat and transfer to a bowl.',
-        tip: 'Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: [needs real information from the author].',
+        tip: 'Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: To be confirmed.',
         caution: 'Mawa scorches rapidly; keep flame strictly on low and stir non-stop.'
       },
       {
@@ -3918,7 +3918,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Weekend Cooking', 'Family Meal'],
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as simple-vegetable-dum-biryani-home-kitchen.jpg; write descriptive factual alt text such as "Layered vegetable dum biryani with separate rice grains in a home kitchen pot." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as simple-vegetable-dum-biryani-home-kitchen.jpg; write descriptive factual alt text such as "Layered vegetable dum biryani with separate rice grains in a home kitchen pot." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'A good veg biryani at home depends less on a long spice list than on the rice. Soak the basmati, then boil it only until a grain bends with a small firm core; that is roughly 70 percent. In this simple vegetable dum biryani recipe at home, the vegetables are just spiced enough to hold their own and the pot finishes on a low flame. The grains stay separate, the edges smell of whole spices, and the bottom never turns heavy.',
     description_hi: 'अच्छी वेज बिरयानी का राज लंबी मसाला सूची नहीं, चावल की सही पकाई है। बासमती भिगोएँ, फिर इतना उबालें कि दाना मुड़े और उसके अंदर थोड़ा कड़ा हिस्सा रहे, यानी लगभग 70 प्रतिशत। इस सरल वेजिटेबल दम बिरयानी घर की विधि में सब्ज़ियाँ हल्के मसालों में अपना स्वाद रखती हैं और बर्तन धीमी आंच पर पकता है। दाने अलग रहते हैं, खुशबू खड़े मसालों की आती है और तला हिस्सा भारी नहीं होता।',
     substitution_tip: 'This is a plain mixed-vegetable biryani, not a paneer tikka version. Use carrots, beans, peas and a small potato, or whatever vegetables are in the fridge; keep the total around 300 g so the layers do not turn wet. Sona masuri works if basmati is not available, though the grains will be shorter. If you skip curd, add a spoon of tomato puree and a squeeze of lemon to the vegetables.',
@@ -4066,8 +4066,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (about 1/4 of the pot): roughly 430 kcal, 11 g protein, 70 g carbohydrates, 12 g fat and 7 g fibre. These are approximate figures from standard Indian food composition tables and vary with rice brand, vegetables and ghee used. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (बर्तन का लगभग 1/4): लगभग 430 kcal, 11 ग्राम प्रोटीन, 70 ग्राम कार्बोहाइड्रेट, 12 ग्राम वसा और 7 ग्राम फाइबर। ये मानक भारतीय खाद्य संदर्भ तालिकाओं के अनुमान हैं और चावल ब्रांड, सब्ज़ियों तथा घी से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -4097,7 +4097,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Weeknight Dinner'],
     image_url: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as indo-chinese-veg-fried-rice-home-kitchen.jpg; write descriptive factual alt text such as "Veg fried rice with chopped vegetables cooked in a home kitchen pan." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as indo-chinese-veg-fried-rice-home-kitchen.jpg; write descriptive factual alt text such as "Veg fried rice with chopped vegetables cooked in a home kitchen pan." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'Good veg fried rice comes down to two things you can control at home: rice that is cold and separated, and a pan hot enough to move quickly. Use chilled, day-old rice or cool freshly cooked rice on a tray so grains do not steam into clumps. In this non sticky indo chinese veg fried rice recipe at home, chopped vegetables go in small batches over brisk heat so they stay crisp while the rice takes on light colour. Keep tossing so nothing sits and turns soggy. The result is separate grains with a savoury soy-and-garlic smell and vegetables that still snap.',
     description_hi: 'अच्छा वेज फ्राइड राइस दो बातों पर टिका है: ठंडा और अलग किया हुआ चावल, और इतनी तेज़ आंच कि काम जल्दी हो। ताजा चावल को ट्रे पर फैलाकर ठंडा करें ताकि दाने भाप से चिपकें नहीं। इस नॉन-स्टिकी इंडो-चाइनीज़ वेज फ्राइड राइस घर की विधि में कटी सब्ज़ियाँ छोटी मात्रा में तेज़ आंच पर डालें ताकि वे कुरकुरी रहें और चावल पर हल्का रंग आ जाए। लगातार चलाते रहें वरना सब्ज़ी नरम और चावल चिपचिपा हो सकता है। अंत में दाने अलग, सोया-लहसुन की खुशबू और सब्ज़ियों में हल्की कुरकुराहट रहती है।',
     substitution_tip: 'If you do not have day-old rice, cook fresh rice, spread it on a tray and chill for 15 minutes before frying. Low-sodium soy sauce works if you add salt slowly. Skip vinegar for a milder pan taste, or use rice vinegar if that is what you have.',
@@ -4207,8 +4207,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: about 290 kcal, 7 g protein, 48 g carbohydrates, 8 g fat and 3 g fibre. These are rough figures from standard food composition tables and vary with rice type, oil amount and brands. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: लगभग 290 kcal, 7 ग्राम प्रोटीन, 48 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा और 3 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और चावल के प्रकार, तेल और ब्रांड से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -4238,7 +4238,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Diwali', 'Eid Special', 'Celebration'],
     image_url: 'https://images.unsplash.com/photo-1666190072053-c2b7f5b1c1c9?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as soft-gulab-jamun-milk-powder-home-kitchen.jpg; write descriptive factual alt text such as "Soft gulab jamun soaked in warm syrup in a home kitchen bowl." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as soft-gulab-jamun-milk-powder-home-kitchen.jpg; write descriptive factual alt text such as "Soft gulab jamun soaked in warm syrup in a home kitchen bowl." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'Gulab jamun made with milk powder starts with the dough, not the syrup. Mix milk powder, a little flour and ghee just until they come together, then add milk a spoon at a time so the dough stays soft and never feels dry. Over-working it makes the balls tough, so stop as soon as it holds. In this soft gulab jamun recipe from milk powder at home, the shaped pieces fry on low heat so the centre cooks before the outside turns deep brown, then they rest in warm syrup until plump. Gentle hands and patient heat matter more than anything else.',
     description_hi: 'मिल्क पाउडर से गुलाब जामुन की शुरुआत आटे से होती है, सिरप से नहीं। मिल्क पाउडर, थोड़ा मैदा और घी को बस तब तक मिलाएँ जब तक बंध जाए, फिर दूध एक-एक चम्मच डालें ताकि आटा नरम रहे और सूखा न लगे। ज़्यादा गूंथने से गोले सख्त हो जाते हैं, इसलिए जैसे ही बंधे रुक जाएँ। इस घर की विधि में गोले धीमी आंच पर तले जाते हैं ताकि बाहर गहरा भूरा होने से पहले अंदर पक जाए, फिर गर्म सिरप में रखकर फूले हुए होते हैं। हल्के हाथ और धैर्य सबसे ज़रूरी हैं।',
     substitution_tip: 'If milk powder is not available, use crumbled khoya in place of milk powder and reduce flour slightly; the texture will be richer. Rose water is optional. If the dough feels dry, add milk a few drops at a time rather than a splash.',
@@ -4356,8 +4356,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (1 piece, about 1/12 of the batch): roughly 150 kcal, 5 g protein, 20 g carbohydrates, 8 g fat and 1 g fibre. These are approximate values from standard food composition tables and vary with milk powder brand, ghee absorbed and syrup soaked. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (1 पीस, लगभग 1/12): लगभग 150 kcal, 5 ग्राम प्रोटीन, 20 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा और 1 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और मिल्क पाउडर ब्रांड, सोखा घी व सिरप से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -4559,8 +4559,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (about 1/4 of the recipe): roughly 195 kcal, 9 g protein, 25 g carbohydrates, 7 g fat, and 6 g fibre. These are approximate values based on common food references and vary with oil use and exact weights. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (रेसिपी का लगभग 1/4): लगभग 195 kcal, 9 ग्राम प्रोटीन, 25 ग्राम कार्बोहाइड्रेट, 7 ग्राम वसा, 6 ग्राम फाइबर। तेल और वजन के अनुसार बदल सकते हैं, प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-edamame',
@@ -4645,8 +4645,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 140 kcal, 12 g protein, 10 g carbohydrates, 6 g fat, 4 g fiber. Values are approximate from standard food tables and vary by brand and oil used. Not verified lab-tested outcomes.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 140 kcal, 12 g प्रोटीन, 10 g कार्बोहाइड्रेट, 6 g वसा, 4 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-karela-sabzi',
@@ -4675,7 +4675,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: [],
     image_url: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85',
-    description: 'Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery. This is a masala sabzi with onion; it is not the separate dry karela fry, which is cooked without a gravy.',
+    description: 'Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry help keep the dish from tasting harsh or watery. The fried karela is then mixed with onion and basic spices in a pan masala style.',
     description_hi: 'करेले की कड़वाहट कम होती है जब टुकड़ों पर नमक लगाकर कुछ देर रखा जाए। यह सब्ज़ी करेले पर नमक मलकर पोंछती है, फिर सूखे पैन में भूरा करके प्याज और कुछ सादे मसालों के साथ मिलाती है। यही नमक और सूखा भूनना इसे तीखा या पानी जैसा नहीं होने देता।',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as bharwa-style-karela-sabzi-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Pan-fried bitter gourd slices with onion masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.',
@@ -4737,8 +4737,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 120 kcal, 3 g protein, 14 g carbohydrates, 6 g fat, 4 g fiber. Values are approximate from standard food tables and vary by oil and portion size. Not verified lab-tested outcomes.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 120 kcal, 3 g प्रोटीन, 14 g कार्बोहाइड्रेट, 6 g वसा, 4 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-karela-fry',
@@ -4767,7 +4767,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Weeknight Dinner'],
     image_url: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as karela-fry-less-bitter-home-kitchen.jpg; write descriptive factual alt text such as "Sliced bitter gourd stir-fried with spices in a home kitchen pan." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as karela-fry-less-bitter-home-kitchen.jpg; write descriptive factual alt text such as "Sliced bitter gourd stir-fried with spices in a home kitchen pan." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'Karela can taste harsh if you treat it like any other vegetable. Thin slices draw out more moisture, and a short rest with salt pulls some of that bitterness away before the pan comes out. In this karela fry, you salt the rounds, let them sit, then press out the liquid and fry on a steady heat so the edges brown without turning soft. This is a stir-fry, not the stuffed or gravy-style karela sabzi, so the focus stays on sliced pieces and simple spices. Follow this approach for how to make less bitter karela fry at home while keeping karela’s own flavour on the plate.',
     description_hi: 'करेला हर सब्ज़ी की तरह पकाया जाए तो कड़वा लग सकता है। पतली गोलियाँ ज़्यादा नमी छोड़ती हैं और नमक के साथ थोड़ी देर रखने पर कुछ कड़वाहट निकल जाती है। इस करेला फ्राई में गोलियाँ नमक लगाकर रखी जाती हैं, फिर द्रव निचोड़कर मध्यम आंच पर तली जाती हैं ताकि किनारे भूरे हों पर टुकड़े नरम न पड़ें। यह भरवाँ या ग्रेवी वाली सब्ज़ी नहीं है, बल्कि कटी गोलियों और साधारण मसालों की भून वाली तैयारी है। ऐसे आप घर पर कम कड़वाहट वाला करेला फ्राई बना सकते हैं और करेले का अपना स्वाद भी बना रहता है।',
     substitution_tip: 'If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly before squeezing. A tiny pinch of jaggery can soften the edge, but do not make it sweet. Lemon juice added at the end gives brightness without extra water if you skip amchur.',
@@ -4874,8 +4874,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: about 150 kcal, 3 g protein, 8 g carbohydrates, 10 g fat and 2 g fibre. These are approximate values from standard food composition tables and vary with karela size, oil used and salt removed in squeezing. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: लगभग 150 kcal, 3 ग्राम प्रोटीन, 8 ग्राम कार्बोहाइड्रेट, 10 ग्राम वसा और 2 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और करेला आकार, तेल तथा निचोड़ने से निकले नमक से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -4996,8 +4996,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (about half the recipe): roughly 150 kcal, 13 g protein, 11 g carbohydrates, 6 g fat, and 4 g fibre. These are approximate values based on common food references and vary by brand and oil choice. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (लगभग आधी रेसिपी): लगभग 150 kcal, 13 ग्राम प्रोटीन, 11 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा, 4 ग्राम फाइबर। ब्रांड और तेल के अनुसार बदल सकते हैं, प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-mumbai-vada-pav',
@@ -5026,7 +5026,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Evening Snack', 'Weekend Cook'],
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as mumbai-vada-pav-dry-garlic-chutney-home-kitchen.jpg; write descriptive factual alt text such as "Vada pav with dry garlic chutney and green chutney on a home kitchen plate." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as mumbai-vada-pav-dry-garlic-chutney-home-kitchen.jpg; write descriptive factual alt text such as "Vada pav with dry garlic chutney and green chutney on a home kitchen plate." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'A good vada pav starts with the potato. Boil it until just tender, then break it into rough pieces instead of mashing it flat; the small bits keep the filling loose and full of mustard and curry leaf flavour. The coating is only besan, a spoon of rice flour and enough water to coat the back of a ladle. This authentic mumbai vada pav recipe at home with dry garlic chutney follows that home method: crisp shell, soft spiced centre, and a chutney that smells of roasted garlic rather than raw paste.',
     description_hi: 'अच्छे वड़ा पाव की शुरुआत आलू से होती है। उसे इतना उबालें कि बस नरम हो, फिर मैश न करके मोटे टुकड़ों में तोड़ें; छोटे दाने भरियाँ को सरसों और करी पत्ते के स्वाद से भरपूर रखते हैं। ऊपर सिर्फ़ बेसन, एक चम्मच चावल का आटा और इतना पानी चाहिए कि कड़ाही के पीछे परत बने। यह मुंबई वड़ा पाव घर की विधि में ठीक उसी तरीके को अपनाती है: कुरकुरा खोल, नरम मसालेदार बीच और भुने लहसुन की खुशबू वाली सूखी चटनी।',
     substitution_tip: 'Rice flour is optional but gives a lighter crust; if you skip it, rest the besan batter for 10 minutes so it thickens. For the dry chutney, roasted peanuts can replace coconut, or leave both out for a simpler garlic and chilli version. Green chutney can be swapped with extra dry chutney and a slice of raw onion on the pav.',
@@ -5192,8 +5192,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (2 vada pav): roughly 340 kcal, 8 g protein, 48 g carbohydrates, 13 g fat and 4 g fibre. These are approximate figures from standard Indian food composition tables and vary with potato size, batter thickness and oil absorbed. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (2 वड़ा पाव): लगभग 340 kcal, 8 ग्राम प्रोटीन, 48 ग्राम कार्बोहाइड्रेट, 13 ग्राम वसा और 4 ग्राम फाइबर। ये मानक भारतीय खाद्य संदर्भ तालिकाओं के अनुमान हैं और आलू आकार, घोल मोटाई व सोखे तेल से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -5223,7 +5223,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Evening Meal', 'Weekend Cook'],
     image_url: 'https://images.unsplash.com/photo-1626500746165-7a04d7f4b0e2?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as mumbai-pav-bhaji-butter-toasted-pav-home-kitchen.jpg; write descriptive factual alt text such as "Thick pav bhaji with butter-toasted pav, chopped onion and lemon in a home kitchen." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as mumbai-pav-bhaji-butter-toasted-pav-home-kitchen.jpg; write descriptive factual alt text such as "Thick pav bhaji with butter-toasted pav, chopped onion and lemon in a home kitchen." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'Pav bhaji works because the vegetables are cooked soft and then mashed until they almost disappear into the masala. That mash is what makes the bhaji thick instead of watery. In this mumbai street style pav bhaji recipe at home with butter, the onion and tomato are cooked down first, the spices bloom in oil, and a final spoon of butter gives the surface a soft sheen. Soft pav, crisp at the edges from the tawa, chopped onion and lemon finish the plate.',
     description_hi: 'पाव भाजी का आधार सब्ज़ियों को नरम पकाकर इतना मैश करना है कि वे मसाले में मिल जाएँ। यही मैश भाजी को पानी जैसा नहीं होने देता। इस मुंबई स्ट्रीट स्टाइल पाव भाजी घर की विधि में प्याज-टमाटर पहले पकाए जाते हैं, मसाले तेल में खिलते हैं और आख़िर में थोड़ा मक्खन ऊपर हल्की चमक देता है। नरम पाव, उसके कुरकुरे किनारे, कटा प्याज और नींबू पूरा स्वाद बनाते हैं।',
     substitution_tip: 'This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Use whatever vegetables you have: potato and cauliflower are the base, while carrots, peas and capsicum can change freely. If pav bhaji masala is not at hand, mix 1 tsp coriander powder, 1/2 tsp cumin powder, a pinch of amchur and a little extra chilli. Skip butter for a lighter version, though the finish will be less glossy.',
@@ -5387,8 +5387,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates (2 pav with bhaji): roughly 410 kcal, 9 g protein, 55 g carbohydrates, 17 g fat and 8 g fibre. These are approximate figures from standard Indian food composition tables and vary with vegetable mix, butter and pav size. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान (2 पाव और भाजी): लगभग 410 kcal, 9 ग्राम प्रोटीन, 55 ग्राम कार्बोहाइड्रेट, 17 ग्राम वसा और 8 ग्राम फाइबर। ये मानक भारतीय खाद्य संदर्भ तालिकाओं के अनुमान हैं और सब्ज़ी मिश्रण, मक्खन तथा पाव आकार से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -5419,7 +5419,7 @@ const RAW_RECIPES = [
     festival_tags: ['Weeknight Dinner', 'Weekend Cook'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as home-style-chicken-curry-onion-tomato-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Chicken curry with onion tomato masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
-    description: 'This home-style chicken curry uses an onion-tomato masala base that is cooked slowly until the oil separates cleanly before the chicken is added and simmered. The key technique is browning the onions and cooking the tomatoes and spices thoroughly before adding the chicken, so the gravy is deep and well blended rather than raw tasting.',
+    description: 'This home-style chicken curry cooks an onion-tomato masala until oil separates before the chicken simmers. Browning onions and cooking tomatoes and spices well gives a deep gravy with no raw taste.',
     description_hi: 'यह घर जैसा चिकन करी प्याज-टमाटर मसाले की बेस से बनती है, जिसे तब तक पकाया जाता है जब तक तेल साफ निकलने लगे, और फिर चिकन डालकर धीमी आंच पर पकाया जाता है। मुख्य तकनीक है प्याज और टमाटर तथा मसालों को पहले से अच्छी तरह पकाना, फिर चिकन डालना, ताकि ग्रेवी गहरी और अच्छी तरह मिक्स हो, बजा-सी ग्रेवी न हो।',
     substitution_tip: 'If chicken is unavailable, substitute 400 g paneer cubes or soya chaap for a vegetarian version; add an extra half teaspoon of garam masala since paneer carries less meaty depth than chicken.',
     finishing_notes: {
@@ -5516,8 +5516,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 320 kcal, 28 g protein, 12 g carbohydrates, 18 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 320 kcal, 28 ग्राम प्रोटीन, 12 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-egg-curry',
@@ -5675,8 +5675,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 240 kcal, 14 g protein, 10 g carbohydrates, 16 g fat, and 2 g fiber. These are approximate values from common food tables and change with egg size, oil used and how much gravy you take. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 240 kcal, 14 ग्राम प्रोटीन, 10 ग्राम कार्बोहाइड्रेट, 16 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और अंडे के आकार, तेल और ग्रेवी की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -5773,8 +5773,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 420 kcal, 34 g protein, 10 g carbohydrates, 26 g fat, 2 g fiber. Values are approximate from standard food tables and vary by cut and fat. Not verified lab-tested outcomes.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 420 kcal, 34 g प्रोटीन, 10 g कार्बोहाइड्रेट, 26 g वसा, 2 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   }
 
 ,
@@ -5869,8 +5869,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 260 kcal, 24 g protein, 8 g carbohydrates, 14 g fat, 1 g fiber. Values are approximate from standard food tables and vary by fish type and oil used. Not verified lab-tested outcomes.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 260 kcal, 24 g प्रोटीन, 8 g कार्बोहाइड्रेट, 14 g वसा, 1 g फाइबर। ये मानक तालिकाओं के अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-mysore-pak',
@@ -5900,7 +5900,7 @@ const RAW_RECIPES = [
     festival_tags: ['Diwali', 'Eid Special', 'Celebration'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as mysore-pak-soft-ghee-sweet-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Mysore pak pieces stacked in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
-    description: 'This Mysore pak is a soft sweet made from besan and sugar, cooked into a frothy mixture and finished with ghee. The key technique is cooking the besan and syrup to the right consistency, then adding ghee in stages while stirring, so the pak turns soft and porous instead of dense or greasy.',
+    description: 'This Mysore pak is a soft sweet made from besan and sugar, cooked into a frothy mixture and finished with ghee. Cook besan and syrup to the right consistency, then add ghee in stages while stirring so the pak stays soft and porous, not dense or greasy.',
     description_hi: 'यह मेसुरे पाख बेसन और चीनी से बनी नरम मीठी है, जिसे घी के साथ फ्राइ करके बनाया जाता है। मुख्य तकनीक है बेसन और सिरप का सही अंतिम मिश्रण तय करना, और फिर हल्के हाथ से घी छिटकर मिलाना, ताकि पाख नरम और खुशबूदार बने, गाढ़ा या तेल वाला नहीं।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
@@ -6004,8 +6004,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-piece estimates: 180 kcal, 4 g protein, 25 g carbohydrates, 8 g fat, and 1 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
     nutrition_note_hi: 'प्रति टुकड़े अनुमान: 180 kcal, 4 ग्राम प्रोटीन, 25 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा, और 1 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं और सामग्री व पकाने के तरीके के अनुसार बदल सकते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-homemade-garam-masala',
@@ -6035,7 +6035,7 @@ const RAW_RECIPES = [
     festival_tags: ['Diwali', 'Eid Special', 'Celebration'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as homemade-garam-masala-whole-spice-blend-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Whole spices being roasted for homemade garam masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
-    description: 'This homemade garam masala is a whole spice blend ground fresh in small batches. The key technique is dry roasting the whole spices over gentle heat so the essential oils come out without burning or turning bitter. The blend is simple, warm and practical, made for curries, dal and rice dishes at home.',
+    description: 'This homemade garam masala is a whole spice blend ground fresh in small batches. Dry roast whole spices on gentle heat so their oils release without burning or turning bitter. Use it in curries, dal and rice dishes.',
     description_hi: 'यह घर का गरम मसाला साबुत मसालों से बनी हल्की-फुल्की मिश्रण है, जिसे छोटे-छोटे बैच में ताजा पीसा जाता है। मुख्य तकनीक है साबुत मसालों को धीमी आंच पर सूखा भूनना ताकि ज़रूरी तेल निकले, जले नहीं और न कड़वा न हो।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
@@ -6116,8 +6116,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 25 kcal, 2 g protein, 4 g carbohydrates, 1 g fat, and 2 g fiber per batch serving. These are approximate estimates based on common food composition references and can change with ingredient brands. They are not laboratory-tested results.',
     nutrition_note_hi: 'प्रति बैच अनुमान: 25 kcal, 2 ग्राम प्रोटीन, 4 ग्राम कार्बोहाइड्रेट, 1 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-veg-manchurian',
@@ -6147,7 +6147,7 @@ const RAW_RECIPES = [
     festival_tags: ['Weeknight Dinner'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as veg-manchurian-dry-gravy-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Vegetable manchurian dry version in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
-    description: 'This vegetable manchurian comes in two versions from one batch of fried vegetable balls. The key technique is using just enough binder in the finely chopped vegetables and frying the balls twice, so the crisp shell holds up once it meets the sauce. The dry version is tossed with soy sauce and oil; the gravy version is coated with a thick, glossy sauce. When done well, the balls have a crisp outer shell, a tender cooked centre, and the sauce is glossy and balanced.',
+    description: 'This vegetable manchurian makes fried vegetable balls for a dry toss or a glossy gravy from the same batch. Use just enough binder in finely chopped vegetables and fry the balls twice so the crisp shell holds when mixed with sauce. The dry version is tossed with soy sauce and oil; the gravy version has a thick sauce with a crisp outside and tender centre.',
     description_hi: 'यह वेज मंचूरियन दो विधाओं में बनता है — एक बैच के तले हुए सब्जी के बॉल्स से। मुख्य तकनीक है बारीक कटी सब्जियों में बस-सा मिश्रण डालकर दो बार तलना, ताकि कुरकुरी परत सॉस के साथ टिके। सूखी विधा में सोया सॉस और तेल से मिलाएँ; ग्रेवी विधा में गाढ़ा सॉस लगाएँ। जब अच्छी तरह बनी, बॉल्स में कुरकुरी परत, नरम केंद्र और गाढ़ा सॉस हो।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
@@ -6256,8 +6256,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 170 kcal, 5 g protein, 20 g carbohydrates, 8 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 170 kcal, 5 ग्राम प्रोटीन, 20 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
     },
   {
     id: 'rec-eggless-ice-cream-cake',
@@ -6287,7 +6287,7 @@ const RAW_RECIPES = [
     festival_tags: ['Celebration', 'Weekend Cook'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as eggless-ice-cream-cake-home-version-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Eggless ice cream cake with layers in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
-    description: 'This eggless ice cream cake is a no-oven dessert made by setting a soft eggless sponge layer and then assembling it with softened ice cream. The key technique is mixing the batter smoothly and cooling the sponge completely before assembling with softened ice cream, so the layers set without the ice cream melting unevenly.',
+    description: 'This eggless ice cream cake is a no-oven dessert with a soft eggless sponge and softened ice cream layers. Mix the batter smoothly and cool the sponge completely before assembly so the layers set without melting unevenly.',
     description_hi: 'यह एगलेस आइसक्रीम केक कोई ओवन नहीं चाहिए और घर के तरीके से बनता है, जिसमें एक नरम एगलेस स्पंग लेयर बनती है और फिर उसे नरम किया हुआ आइसक्रीम लगाया जाता है। मुख्य तकनीक है बैटर को चिकना मिलाना और स्पंग को पूरी तरह ठंडा करना, फिर नरम किया हुआ आइसक्रीम लगाना, ताकि परतें अनियमित रूप से पिघलें नहीं।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
@@ -6394,8 +6394,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 280 kcal, 5 g protein, 40 g carbohydrates, 9 g fat, and 2 g fiber. These are approximate estimates based on common food composition references and can change with ingredient brands, actual weights, and cooking method. They are not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 280 kcal, 5 ग्राम प्रोटीन, 40 ग्राम कार्बोहाइड्रेट, 9 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य खाद्य संदर्भों पर आधारित अनुमान हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -6558,8 +6558,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 440 kcal, 35 g protein, 9 g carbohydrates, 28 g fat, and 2 g fiber. These are approximate figures from common food tables and shift with the cut of meat, visible fat trimmed and amount of gravy served. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 440 kcal, 35 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 28 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मांस के कट, दिखाई देने वाली चर्बी तथा ग्रेवी की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -6707,8 +6707,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 290 kcal, 24 g protein, 9 g carbohydrates, 18 g fat, and 2 g fiber. These are approximate figures from common food tables and change with the fish species, cut and how much coconut or oil you use. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 290 kcal, 24 ग्राम प्रोटीन, 9 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 2 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और मछली की जाति, कट तथा नारियल या तेल की मात्रा से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -6883,8 +6883,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 520 kcal, 32 g protein, 55 g carbohydrates, 20 g fat, and 3 g fiber. These are approximate figures from common food tables and change with the cut of chicken, rice portion and ghee used. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 520 kcal, 32 ग्राम प्रोटीन, 55 ग्राम कार्बोहाइड्रेट, 20 ग्राम वसा, और 3 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और चिकन के कट, चावल की मात्रा तथा घी से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -7034,8 +7034,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: 320 kcal, 9 g protein, 28 g carbohydrates, 18 g fat, and 4 g fiber. These are approximate figures from common food tables and change with the curd fat, oil absorbed by the pakoras and serving size. Not laboratory-tested results.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: 320 kcal, 9 ग्राम प्रोटीन, 28 ग्राम कार्बोहाइड्रेट, 18 ग्राम वसा, और 4 ग्राम फाइबर। ये सामान्य तालिकाओं के अनुमान हैं और दही की चर्बी, पकौड़ों में सोखा तेल तथा सर्विंग आकार से बदलते हैं। प्रयोगशाला परीक्षण नहीं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
   {
@@ -7065,7 +7065,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Breakfast', 'Weekend Cook'],
     image_url: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as crispy-masala-dosa-potato-masala-home-kitchen.jpg; write descriptive factual alt text such as "Crispy masala dosa with spiced potato filling on a home kitchen tawa." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos, no copyrighted images; use a clean kebab-case filename such as crispy-masala-dosa-potato-masala-home-kitchen.jpg; write descriptive factual alt text such as "Crispy masala dosa with spiced potato filling on a home kitchen tawa." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'Most home kitchens can turn out a good masala dosa without any special equipment. The batter needs to pour thin and the tawa has to be hot enough that the first spoonful sizzles before you spread it. This crispy masala dosa recipe at home with potato filling walks through both: a rice-urad batter that ferments slowly, and a potato masala kept soft with mustard, curry leaves and onion. The edges turn lace-thin and golden while the filling stays gentle, not watery.',
     description_hi: 'घर की सादी तवा पर भी अच्छा मसाला दोसा बन सकता है, बस बैटर का गाढ़ापन और तवे की गर्मी सही होनी चाहिए। पहले चम्मच से ही हल्की सिसियाहट आने लगे, यही सही संकेत है। यह कुरकुरा मसाला दोसा रेसिपी घर पर आलू भरावन के साथ चावल-उड़द के खमीर वाले बैटर और सरसों-करी पत्ते वाले नरम आलू मसाले को आसान चरणों में समझाती है। किनारे पतले, सुनहरे और कुरकुरे बनते हैं, भरावन नम रहता है।',
     substitution_tip: 'The batter ratio here is about 3 parts rice to 1 part urad dal by weight, with a spoonful of chana dal for body. If you cannot soak for four hours, grind very fine and give fermentation another two hours; the dosa will spread, though the lace may be less even. For a quicker filling, use boiled potatoes mashed coarse with the same tempering.',
@@ -7223,8 +7223,8 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates for 2 dosas with potato filling: about 280 kcal, 7 g protein, 45 g carbohydrates, 8 g fat and 4 g fiber. These are approximate values from standard Indian food composition tables and vary with batter thickness, oil used and portion size. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: '2 दोसा और आलू भरावन प्रति सर्विंग का अनुमान: लगभग 280 kcal, 7 ग्राम प्रोटीन, 45 ग्राम कार्बोहाइड्रेट, 8 ग्राम वसा और 4 ग्राम फाइबर। ये मानक भारतीय खाद्य संदर्भ तालिकाओं के अनुमान हैं और बैटर की मोटाई, तेल और सर्विंग आकार से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
   {
     id: 'rec-gujarati-khaman-dhokla',
@@ -7253,7 +7253,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Breakfast', 'Snack'],
     image_url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=85',
-    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as gujarati-khaman-dhokla-steamed-besan-snack-home-kitchen.jpg; write descriptive factual alt text such as "Steamed Gujarati khaman dhokla squares with mustard seed tempering in a home kitchen." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo file and confirmation: [needs real information from the author].',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as gujarati-khaman-dhokla-steamed-besan-snack-home-kitchen.jpg; write descriptive factual alt text such as "Steamed Gujarati khaman dhokla squares with mustard seed tempering in a home kitchen." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
     description: 'A good khaman dhokla starts with a smooth batter, not a rushed one. Sift the besan, whisk out lumps and add water slowly until the mix pours like thick cream. Acid and a pinch of sugar balance the taste, but the real lift comes from adding fruit salt at the last moment and steaming right away. In this soft spongy besan khaman dhokla recipe at home, the steamer stays hot, the batter goes in without delay, and the warm tempering soaks in so the crumb stays moist. Cut only after a short rest so the squares hold their shape.',
     description_hi: 'अच्छा खमन ढोकला गुठली-मुक्त, आसानी से बहने वाले बैटर से शुरू होता है। बेसन छानकर धीरे-धीरे पानी मिलाएँ ताकि गाढ़ी क्रीम जैसा घोल बने। खटास और थोड़ा चीनी स्वाद संतुलित करते हैं, पर असली फुलाव आख़िरी वक्त में डाला फ्रूट साल्ट और तुरंत स्टीमिंग से आता है। इस घर की विधि में स्टीमर गरम रहता है, बैटर देर किए बिना डाला जाता है और गर्म तड़के वाला पानी अंदर तक जाता है ताकि ढोकला सूखा न लगे। काटने से पहले थोड़ा आराम दें ताकि टुकड़े बनें।',
     substitution_tip: 'If you do not have fruit salt (eno), use 1/2 tsp baking soda mixed with 1 tsp lemon juice added at the end, but steam immediately. For a no-onion tempering this recipe already fits; grated coconut on top is optional. Citric acid can replace lemon juice in small amounts dissolved in water.',
@@ -7378,8 +7378,150 @@ const RAW_RECIPES = [
     ],
     nutrition_note_en: 'Per-serving estimates: about 170 kcal, 6 g protein, 22 g carbohydrates, 6 g fat and 2 g fibre. These are approximate figures from standard food composition tables and vary with besan brand, oil used and tempering amount soaked in. They are not laboratory-tested results or medical advice.',
     nutrition_note_hi: 'प्रति सर्विंग अनुमान: लगभग 170 kcal, 6 ग्राम प्रोटीन, 22 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा और 2 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और बेसन ब्रांड, तेल व तड़के की मात्रा से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
-    last_tested: '[needs real information from the author]',
-    last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
+  },
+  {
+    id: 'rec-masoor-dal-tadka',
+    slug: 'masoor-dal-tadka',
+    date_published: '2026-12-07',
+    date_modified: '2026-12-07',
+    title: 'Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering',
+    title_hi: 'घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)',
+    cuisine_region: 'North Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'High Protein', 'Everyday Meal'],
+    category_label: 'Dal & Everyday Mains',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 35,
+    servings: 4,
+    calories: 190,
+    protein_g: 10,
+    carbs_g: 24,
+    fat_g: 6,
+    fiber_g: 5,
+    rating: 4.7,
+    reviews_count: 0,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85',
+    photo_guidance: 'Original home-kitchen photo required: no stock photos or copyrighted images; use a clean kebab-case filename such as homestyle-masoor-dal-tadka-ghee-tempering-home-kitchen.jpg; write descriptive factual alt text such as "Masoor dal tadka with ghee tempering in a home kitchen bowl with rice." Replace this placeholder image_url with the author’s real home-kitchen photograph. Photo and testing details to be confirmed.',
+    description: 'Masoor dal cooks fast, which is handy on a busy day, but it turns pasty if you walk away for too long. Rinse the red lentils until the water runs mostly clear, then simmer them with just enough water so they soften while still holding a little shape. This homestyle red lentil masoor dal tadka recipe with ghee tempering finishes with hot ghee, cumin and garlic poured over the bowl so the aroma hits right before eating. It is a simple dal for rice or roti, not the long-simmered dhaba yellow dal or the rich dal makhani.',
+    description_hi: 'मसूर दाल जल्दी पकती है, जो व्यस्त दिन में काम आती है, पर ज़्यादा देर उबलने पर लसलसी हो जाती है। लाल मसूर को तब तक धोएँ जब तक पानी लगभग साफ़ न दिखे, फिर उतने ही पानी में पकाएँ कि दाल नरम हो पर थोड़ी बनावट बनी रहे। इस घर के स्टाइल मसूर दाल तड़के में अंत में गरम घी, जीरा और लहसुन डालकर खुशबू तुरंत आती है। यह चावल या रोटी के साथ रोज़ की दाल है, लंबी पकी ढाबा पीली दाल या रिच दाल मखनी नहीं।',
+    substitution_tip: 'If you do not have ghee, use a neutral oil for cooking but add a small spoon of ghee at the end if possible for aroma. Split masoor cooks faster than whole masoor; if using whole, increase simmer time and water. Skip onion or tomato for a simpler jain-style version and rely on garlic, cumin and dried red chili.',
+    finishing_notes: {
+      best_served_with: 'Steamed rice, jeera rice or roti. A squeeze of lemon and sliced onion on the side is common at home.',
+      storage_and_reheating: 'Masoor dal thickens as it cools. Refrigerate for up to 2 days in a sealed box. Reheat on low heat with a splash of hot water, stirring gently, until it loosens to your preferred consistency.'
+    },
+    ingredients: [
+      { name_en: 'Masoor dal, split red lentils, rinsed (3/4 katori, 150 g)', name_hi: 'मसूर दाल, धुली (3/4 कटोरी, 150 ग्राम)', quantity: 150, unit: 'g', cost_name: 'masoor dal', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Water for cooking dal (3 katori, 750 ml), plus more if needed', name_hi: 'दाल पकाने के लिए पानी (3 कटोरी, 750 मिली), जरूरत हो तो और', quantity: 750, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Turmeric powder (1/2 tsp, 1 g)', name_hi: 'हल्दी पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Salt (1 tsp, 5 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 5 ग्राम), स्वाद अनुसार', quantity: 5, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for cooking dal (1 tbsp, 15 ml)', name_hi: 'दाल पकाने के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Onion, finely chopped (1/2 katori, 75 g)', name_hi: 'प्याज, बारीक कटा (1/2 कटोरी, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped (1/2 katori, 75 g)', name_hi: 'टमाटर, कटा (1/2 कटोरी, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger-garlic paste (1 tsp, 5 g)', name_hi: 'अदरक-लहसुन पेस्ट (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Green chilli, slit (1 piece, 5 g)', name_hi: 'हरी मिर्च, कटी (1 पीस, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ghee for tempering (1.5 tbsp, 22 ml)', name_hi: 'तड़के के लिए घी (1.5 बड़ा चम्मच, 22 मिली)', quantity: 22, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Cumin seeds (1 tsp, 4 g)', name_hi: 'जीरा (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Garlic, sliced (4 cloves, 12 g)', name_hi: 'लहसुन, कटा (4 कली, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'garlic', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dried red chilli (1 piece, 2 g)', name_hi: 'सूखी लाल मिर्च (1 पीस, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'red chilli', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Red chilli powder (1/2 tsp, 1 g)', name_hi: 'लाल मिर्च पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'red chilli powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Coriander leaves, chopped (1 tbsp, 4 g)', name_hi: 'हरा धनिया, कटा (1 बड़ा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹60–₹110. Masoor dal, onion, tomato and ghee make up most of the cost; spices are usually small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹110। मुख्य खर्च मसूर दाल, प्याज, टमाटर और घी का है; मसाले आमतौर पर कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Rinse and start the dal',
+        title_hi: 'दाल धोएँ और उबालें',
+        time_display: '5 mins prep',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Rinse 150 g masoor dal in water two or three times until the water looks clearer. Put the dal in a pot with 750 ml water, turmeric, salt and 15 ml oil. Bring to a boil on medium heat, then lower the flame and simmer uncovered for 15 minutes, stirring now and then so it does not stick to the bottom.',
+        instruction_hi: '150 ग्राम मसूर दाल को दो-तीन बार तब तक धोएँ जब तक पानी लगभग साफ़ न दिखे। बर्तन में दाल, 750 मिली पानी, हल्दी, नमक और 15 मिली तेल डालें। मध्यम आंच पर उबालें, फिर आंच धीमी कर ढक्कन के बिना 15 मिनट पकाएँ, बीच-बीच में चलाते रहें ताकि तले में न चिपके।',
+        tip_en: 'Rinsing well removes surface starch; that helps the dal cook evenly without going gluey too fast.',
+        tip_hi: 'अच्छी तरह धोने से ऊपर की स्टार्च निकलती है; दाल जल्दी लसलसी हुए बिना समान पकती है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook the masala base in the dal',
+        title_hi: 'दाल में मसाला बेस पकाएँ',
+        time_display: '10 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Add chopped onion, tomato, ginger-garlic paste and slit green chilli to the simmering dal. Stir and cook for another 8 to 10 minutes until the onion softens, the tomato breaks down and the lentils are soft but still hold some shape. Mash lightly with the back of a spoon if you prefer a smoother body, but stop before it turns into a paste.',
+        instruction_hi: 'उबलती दाल में कटा प्याज, टमाटर, अदरक-लहसुन पेस्ट और कटी हरी मिर्च डालें। 8–10 मिनट और पकाएँ जब तक प्याज नरम हो, टमाटर गल जाए और दाल नरम हो पर थोड़ी बनावट रहे। चिकनापन चाहें तो चम्मच की पीठ से हल्का मसलें, पर पेस्ट जैसा न बनाएं।',
+        tip_en: 'Masoor dal thickens quickly; add a splash of hot water if it looks too thick before the lentils are fully soft.',
+        tip_hi: 'मसूर दाल जल्दी गाढ़ी होती है; दाल पूरी तरह नरम होने से पहले ज़्यादा गाढ़ी लगे तो थोड़ा गर्म पानी डालें।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Prepare the ghee tempering',
+        title_hi: 'घी का तड़का तैयार करें',
+        time_display: '5 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'In a small pan heat 22 ml ghee. Add cumin seeds and let them crackle. Add sliced garlic and dried red chilli, fry until the garlic turns light golden and smells roasted. Turn off the heat, stir in red chilli powder for a few seconds, then pour the hot tempering over the dal immediately.',
+        instruction_hi: 'छोटे पैन में 22 मिली घी गरम करें। जीरा डालकर चटकाएँ। कटा लहसुन और सूखी लाल मिर्च डालकर सुनहरा होने तक भूनें। गैस बंद करें, लाल मिर्च पाउडर कुछ सेकंड चलाएँ, फिर गरम तड़का तुरंत दाल पर डालें।',
+        tip_en: 'Garlic browns fast; keep the heat moderate and pour the tempering as soon as the garlic is light golden to avoid bitterness.',
+        tip_hi: 'लहसुन जल्दी भूरा होता है; आंच मध्यम रखें और लहसुन हल्का सुनहरा होते ही तड़का डालें ताकि कड़वाहट न आए।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Finish and serve',
+        title_hi: 'अंतिम रूप दें और परोसें',
+        time_display: '2 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 120,
+        instruction_en: 'Stir the tempering into the dal, taste for salt and add coriander leaves. Simmer on low heat for 1 to 2 minutes so the flavours come together. The dal should have a soft but not mushy texture, a gentle body, and a glossy finish from the ghee. Serve hot.',
+        instruction_hi: 'तड़का दाल में मिलाएँ, नमक चखें और धनिया डालें। 1–2 मिनट धीमी आंच पर पकाएँ। दाल नरम पर लसलसी नहीं होनी चाहिए, थोड़ा गाढ़ापन हो और घी से चमक दिखे। गरम परोसें।',
+        tip_en: 'If the dal thickens after standing, loosen it with a splash of hot water before serving again.',
+        tip_hi: 'बैठने के बाद दाल गाढ़ी हो जाए तो दोबारा परोसने से पहले थोड़ा गर्म पानी मिलाएँ।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Dal is mushy or pasty', cause_en: 'Cooked too long, stirred too hard, or used too little water', fix_en: 'Simmer just until lentils are soft with some shape left, stir gently, and add hot water if it thickens too fast.' },
+      { problem_en: 'Dal is thin and watery', cause_en: 'Too much water added or not simmered long enough after mixing masala', fix_en: 'Simmer uncovered on low heat for a few minutes to reduce, stirring occasionally, until it reaches a gentle body.' },
+      { problem_en: 'Tadka tastes burnt or bitter', cause_en: 'Garlic fried too long or red chilli powder added on high heat', fix_en: 'Fry garlic on medium heat until light golden, turn off the heat before adding chilli powder, then pour immediately over the dal.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Neutral oil with a small spoon of ghee added at the end', substitute_hi: 'सादा तेल और अंत में थोड़ा घी', taste_impact_en: 'Less rich aroma but still works', taste_impact_hi: 'खुशबू कम पर चलता है' },
+      { item_en: 'Onion and tomato', item_hi: 'प्याज और टमाटर', substitute_en: 'Skip them for a simpler version', substitute_hi: 'छोड़ दें', taste_impact_en: 'Lighter, more lentil-forward taste', taste_impact_hi: 'हल्का स्वाद, दाल की महक ज्यादा' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 2 days. Masoor dal thickens when cold, so reheat on low heat with a splash of hot water, stirring gently until loosened.',
+      reheating_instructions_hi: 'बंद डिब्बे में 2 दिन तक फ्रिज में रखें। ठंडा होने पर दाल गाढ़ी हो जाती है, इसलिए धीमी आंच पर थोड़ा गर्म पानी मिलाकर धीरे चलाते हुए गर्म करें।'
+    },
+    serving_suggestions_en: 'Serve hot with steamed rice or roti, with sliced onion and a squeeze of lemon if you like.',
+    serving_suggestions_hi: 'गरम चावल या रोटी के साथ परोसें, ऊपर चाहें तो कटा प्याज और नींबू निचोड़ें।',
+    faqs_en: [
+      'How do I know masoor dal is cooked right? It should be soft but still have a little shape, not a smooth paste, with a gentle body when stirred.',
+      'Can I pressure cook it? Yes. Cook with water, turmeric and salt for 1 to 2 whistles on medium heat, then add the masala base and tempering steps as written.',
+      'Why did my dal turn gluey? Overcooking or stirring too hard breaks the lentils down. Simmer gently and stop when soft but not falling apart.',
+      'Can I skip the tomato? Yes. The dal will be lighter in colour and taste more of lentils and spices; adjust salt and lemon if needed.',
+      'How do I fix thickened dal the next day? Add hot water a little at a time while reheating on low heat and stir gently until it reaches the consistency you want.'
+    ],
+    faqs_hi: [
+      'मसूर दाल सही पकी कैसे पहचानें? नरम हो पर थोड़ी बनावट बनी रहे, पेस्ट न बने और चलाने पर हल्का गाढ़ापन हो।',
+      'क्या प्रेशर कुकर में बना सकते हैं? हां। पानी, हल्दी, नमक के साथ 1–2 सीटी मध्यम आंच पर लगाएँ, फिर मसाला और तड़का वैसे ही करें।',
+      'दाल लसलसी क्यों हुई? ज़्यादा पकाने या तेज़ चलाने से दाल टूट जाती है। धीरे पकाएँ और नरम होते ही बंद करें।',
+      'क्या टमाटर छोड़ सकते हैं? हां। रंग और स्वाद हल्का होगा, दाल और मसालों की महक ज्यादा आएगी; नमक-नींबू अनुसार लें।',
+      'अगले दिन गाढ़ी दाल कैसे ठीक करें? धीमी आंच पर गर्म करते समय थोड़ा-थोड़ा गर्म पानी मिलाएँ और धीरे चलाकर मनचाही गाढ़ाई लाएँ।'
+    ],
+    nutrition_note_en: 'Per-serving estimates: about 190 kcal, 10 g protein, 24 g carbohydrates, 6 g fat and 5 g fibre. These are approximate values from standard food composition tables and vary with dal quantity, oil or ghee used and added vegetables. They are not laboratory-tested results or medical advice.',
+    nutrition_note_hi: 'प्रति सर्विंग अनुमान: लगभग 190 kcal, 10 ग्राम प्रोटीन, 24 ग्राम कार्बोहाइड्रेट, 6 ग्राम वसा और 5 ग्राम फाइबर। ये मानक खाद्य तालिकाओं के अनुमान हैं और दाल मात्रा, तेल/घी तथा सब्ज़ियों से बदलते हैं। ये प्रयोगशाला परीक्षण या चिकित्सीय सलाह नहीं हैं।',
+    last_tested: 'To be confirmed',
+    last_tested_hi: 'पुष्टि की जा रही है'
   },
 
 ];

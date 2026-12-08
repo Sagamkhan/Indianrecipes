@@ -133,7 +133,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
               {isHi
                 ? 'शहरोज़ खान भारतीय डिजिटल पाक कला मंच ज़ायका (zaayka.in) के संस्थापक और प्रधान संपादक हैं। ऐतिहासिक शहर ककराला (बदायूं, उत्तर प्रदेश) में जन्मे शहरोज़ ने पारंपरिक उत्तर भारतीय, अवधी, हैदराबादी और दक्षिण भारतीय पारिवारिक व्यंजनों को वैज्ञानिक व घरेलू रसोई मानकों के अनुसार मानकीकृत किया है। इनका मुख्य उद्देश्य भारतीय कुकिंग को हर शुरुआती गृहणी और शौकिया कुक के लिए शत-प्रतिशत आसान, तनावमुक्त और स्वादिष्ट बनाना है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या अन्य समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।'
-                : 'Shahroz Khan is the founder and culinary editor of Zaayka (zaayka.in), an Indian cooking platform focused on making home recipes clear, practical, and approachable. Based in Kakrala, District Budaun, Uttar Pradesh, India, he leads Zaayka’s editorial direction for recipe presentation, including step-by-step instructions, sensory cooking cues, and ingredient guidance designed for domestic kitchens. His work emphasizes transparent recipe communication: measurements, timing, heat cues, and substitutions are written to help home cooks understand not just what to do, but why it matters. Zaayka also publishes estimated nutrition values and grocery-cost breakdowns as general guidance, with methodology and limitations disclosed on-site. Shahroz oversees recipe updates and reader feedback through Zaayka’s editorial process. Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author]. Professional culinary training or certifications: [needs real information from the author]. Years of hands-on cooking experience: [needs real information from the author].'}
+                : 'Shahroz Khan is the founder and culinary editor of Zaayka (zaayka.in), an Indian cooking platform focused on making home recipes clear, practical, and approachable. Based in Kakrala, District Budaun, Uttar Pradesh, India, he leads Zaayka’s editorial direction for recipe presentation, including step-by-step instructions, sensory cooking cues, and ingredient guidance designed for domestic kitchens. His work emphasizes transparent recipe communication: measurements, timing, heat cues, and substitutions are written to help home cooks understand not just what to do, but why it matters. Zaayka also publishes estimated nutrition values and grocery-cost breakdowns as general guidance, with methodology and limitations disclosed on-site. Shahroz oversees recipe updates and reader feedback through Zaayka’s editorial process. Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: To be confirmed. Professional culinary training or certifications: To be confirmed. Years of hands-on cooking experience: To be confirmed.'}
             </p>
           </div>
         </div>
@@ -300,8 +300,8 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         </h2>
         <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
           {isHi
-            ? 'रेसिपी सुझाव, सुधार, साझेदारी या संपादकीय पूछताछ के लिए hello@zaayka.in पर लिखें। कृपया रेसिपी URL और अपना सवाल स्पष्ट लिखें। प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक]।'
-            : 'For recipe feedback, corrections, partnerships, or editorial inquiries, email hello@zaayka.in. Please include the recipe URL and a clear description of your question. Response time: [needs real information from the author].'}
+            ? 'रेसिपी सुझाव, सुधार, साझेदारी या संपादकीय पूछताछ के लिए hello@zaayka.in पर लिखें। कृपया रेसिपी URL और अपना सवाल स्पष्ट लिखें। प्रतिक्रिया समय: पुष्टि की जा रही है।'
+            : 'For recipe feedback, corrections, partnerships, or editorial inquiries, email hello@zaayka.in. Please include the recipe URL and a clear description of your question. Response time: To be confirmed.'}
         </p>
         <div className="pt-2 flex flex-wrap items-center gap-3">
           <a
@@ -312,7 +312,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <span>hello@zaayka.in</span>
           </a>
           <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
-            {isHi ? 'प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक]' : 'Response time: [needs real information from the author]'}
+            {isHi ? 'प्रतिक्रिया समय: पुष्टि की जा रही है' : 'Response time: To be confirmed'}
           </span>
         </div>
       </section>

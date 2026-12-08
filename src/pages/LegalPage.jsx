@@ -346,7 +346,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>—a pinch of this, a fistful of that, cook until "the aroma feels right." While second nature to seasoned grandmothers, this intuitive methodology often creates anxiety for beginners, young professionals living away from home, and diaspora cooks yearning for childhood flavors.
                   </p>
                   <p>
-                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our home-kitchen testing process, we aim to make it clear and repeatable in yours. Results can vary by ingredients and equipment. [needs real information from the author]
+                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our home-kitchen testing process, we aim to make it clear and repeatable in yours. Results can vary by ingredients and equipment. To be confirmed
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">The Four Cornerstones of Zaayka</h3>
@@ -477,13 +477,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
                   <p>
-                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे। प्रतिक्रिया जवाब समय: <strong>[लेखक से पुष्टि आवश्यक]</strong>।
+                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे। प्रतिक्रिया जवाब समय: <strong>पुष्टि की जा रही है</strong>।
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models, or last test dates are not yet documented, we mark them as <strong>[needs real information from the author]</strong>.
+                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models, or last test dates are not yet documented, we mark them as <strong>To be confirmed</strong>.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">The 4-Stage Kitchen Verification Workflow</h3>
@@ -531,13 +531,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       We use a documented editorial review process for recipes published on Zaayka. Where specific records are not yet available, we disclose that clearly instead of making unverified claims.
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
-                      <li><strong>Test runs:</strong> Target process is at least 1 documented home-kitchen test before publish and re-review after meaningful reader feedback. Actual test-run count per recipe: <strong>[needs real information from the author]</strong>.</li>
-                      <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output, and cookware brands used: <strong>[needs real information from the author]</strong>.</li>
-                      <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. Any lab/nutrition testing: <strong>[needs real information from the author]</strong>.</li>
-                      <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Public change-log format/location: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>Test runs:</strong> Target process is at least 1 documented home-kitchen test before publish and re-review after meaningful reader feedback. Actual test-run count per recipe: <strong>To be confirmed</strong>.</li>
+                      <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output, and cookware brands used: <strong>To be confirmed</strong>.</li>
+                      <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. Any lab/nutrition testing: <strong>To be confirmed</strong>.</li>
+                      <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Public change-log format/location: <strong>To be confirmed</strong>.</li>
                     </ul>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Last tested on: <strong>[needs real information from the author]</strong> (until a verified per-recipe test date is added to recipe pages/data).
+                      Last tested on: <strong>To be confirmed</strong> (until a verified per-recipe test date is added to recipe pages/data).
                     </p>
                   </div>
 
@@ -548,12 +548,12 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
                       <li><strong>Real home-kitchen photos:</strong> Prefer original photos taken during real cooking/prep in a home kitchen. No synthetic styling chemicals or inedible substitutes.</li>
-                      <li><strong>No stock images presented as original Zaayka test photos:</strong> If stock/licensed images are ever used temporarily, they must be clearly labeled and replaced with original photos. Current image source status per recipe: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>No stock images presented as original Zaayka test photos:</strong> If stock/licensed images are ever used temporarily, they must be clearly labeled and replaced with original photos. Current image source status per recipe: <strong>To be confirmed</strong>.</li>
                       <li><strong>File naming:</strong> Use descriptive kebab-case names, e.g. <code>hyderabadi-dum-biryani-final-dish-home-kitchen.jpg</code> (include recipe slug, stage/angle, and source if needed).</li>
                       <li><strong>Alt text rule:</strong> Write descriptive, factual alt text that names the dish and visible context, e.g. "Hyderabadi chicken dum biryani in a handi with raita on the side." Avoid keyword stuffing.</li>
                     </ul>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Photography workflow/equipment and image rights confirmation: <strong>[needs real information from the author]</strong>.
+                      Photography workflow/equipment and image rights confirmation: <strong>To be confirmed</strong>.
                     </p>
                   </div>
 
@@ -564,7 +564,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
                   <p>
-                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made. Response time target: <strong>[needs real information from the author]</strong>.
+                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made. Response time target: <strong>To be confirmed</strong>.
                   </p>
                 </>
               )}
@@ -635,7 +635,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       <Clock className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-neutral-900 dark:text-white block">{isHi ? 'सहायता समय / प्रतिक्रिया समय:' : 'Support Hours / Response Time:'}</strong>
-                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से पुष्टि आवश्यक]. प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक].' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST [needs real information from the author]. Response time: [needs real information from the author].'}</span>
+                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST पुष्टि की जा रही है. प्रतिक्रिया समय: पुष्टि की जा रही है.' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST To be confirmed. Response time: To be confirmed.'}</span>
                       </div>
                     </div>
                   </div>

@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'masoor-dal-tadka': 'Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering',
   'gujarati-khaman-dhokla': 'Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)',
   'gulab-jamun': 'Soft Gulab Jamun from Milk Powder (Home Method)',
   'karela-fry': 'Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)',
@@ -73,6 +74,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'masoor-dal-tadka': 'घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)',
   'gujarati-khaman-dhokla': 'नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक)',
   'gulab-jamun': 'मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका)',
   'karela-fry': 'करेला फ्राई (कम कड़वाहट, घर की विधि)',
@@ -133,6 +135,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'masoor-dal-tadka': 'धुली मसूर दाल को नरम पकाकर प्याज-टमाटर के साथ मसाला मिलाया जाता है और ऊपर घी, जीरा व लहसुन का गरम तड़का डाला जाता है। चावल या रोटी के साथ रोज़ का आसान खाना।',
   'gujarati-khaman-dhokla': 'छना बेसन, धीरे मिला पानी, समय पर फ्रूट साल्ट और स्टीम से बना स्पंजी खमन ढोकला। गर्म सरसों-करी पत्ते के तड़के से नम और स्वादिष्ट—नाश्ते या चाय के साथ।',
   'gulab-jamun': 'मिल्क पाउडर, मैदा और घी से बना नरम आटा, धीमी आंच पर तली गोलियाँ और गर्म इलायची सिरप में भीगना—यही घर की गुलाब जामुन है।',
   'karela-fry': 'पतली कटी करेला को नमक लगाकर रखने, निचोड़ने और तेज़ भूनने से कड़वाहट कम होती है। किनारे हल्के कुरकुरे और मसालों की खुशबू—रोटी-दाल के साथ परोसें।',

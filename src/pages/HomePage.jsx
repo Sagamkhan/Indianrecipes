@@ -1101,8 +1101,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             {/* Subtitle — unique value-prop copy (no longer repeats the About/Footer mission paragraph) */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
               {currentLang === 'hi'
-                ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
-                : 'Tested in real kitchens, timed to the minute, and scaled to your family.'}
+                ? 'घरेलू रसोई के लिए लिखा, स्टेप टाइमर के साथ, और परिवार के अनुसार सर्विंग बदली जा सकती है।'
+                : 'Written for home kitchens, with step timers and servings adjusted for your family.'}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
@@ -2191,8 +2191,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </h2>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
               {currentLang === 'hi'
-                ? 'ज़ायका (zaayka.in) एक द्विभाषी भारतीय कुकिंग प्लेटफ़ॉर्म है, जहाँ अंग्रेज़ी और हिंदी में घरेलू रसोई के लिए रेसिपीज़ उपलब्ध हैं। हमारा लक्ष्य है कि हर रेसिपी स्पष्ट, उपयोगी और समझने में आसान हो। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है। हर रेसिपी में सामग्री, चरण-दर-चरण विधि, समय, सर्विंग और उपयोगी कुकिंग संकेत दिए जाते हैं ताकि आप रसोई में आत्मविश्वास के साथ खाना बना सकें।'
-                : 'Zaayka (zaayka.in) is a bilingual Indian cooking platform that publishes recipes in English and Hindi for everyday home kitchens. Our goal is to make recipes clear, useful, and easy to follow. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is written for an ordinary home kitchen. Each recipe includes ingredients, step-by-step instructions, timings, servings, and practical cooking cues so home cooks can understand what to do and what to look for while cooking. The site is designed for readers who want reliable guidance without unnecessary hype.'}
+                ? 'ज़ायका (zaayka.in) एक द्विभाषी भारतीय कुकिंग प्लेटफ़ॉर्म है, जहाँ अंग्रेज़ी और हिंदी में घरेलू रसोई के लिए रेसिपीज़ उपलब्ध हैं। हमारा लक्ष्य है कि हर रेसिपी स्पष्ट, उपयोगी और समझने में आसान हो। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, चरण घरेलू रसोई के हिसाब से लिखे जाते हैं। हर रेसिपी में सामग्री, चरण-दर-चरण विधि, समय, सर्विंग और उपयोगी कुकिंग संकेत दिए जाते हैं ताकि आप रसोई में आत्मविश्वास के साथ खाना बना सकें।'
+                : 'Zaayka (zaayka.in) is a bilingual Indian cooking platform that publishes recipes in English and Hindi for everyday home kitchens. Our goal is to make recipes clear, useful, and easy to follow. Whether you want a paneer recipe, a weekend dum biryani or a quick cooker dal, steps are written with home kitchens in mind. Each recipe includes ingredients, step-by-step instructions, timings, servings, and practical cooking cues so home cooks can understand what to do and what to look for while cooking. The site is designed for readers who want reliable guidance without unnecessary hype.'}
             </p>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
               {currentLang === 'hi'
@@ -2211,16 +2211,16 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <h3 className="text-base font-bold text-[#C2410C] dark:text-orange-400">{currentLang === 'hi' ? 'हम रेसिपीज़ कैसे तैयार करते हैं' : 'How Recipes Are Tested'}</h3>
               <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 {currentLang === 'hi'
-                  ? 'हम रेसिपीज़ को घरेलू रसोई के लिए स्पष्ट माप, समय, आंच संकेत और संवेदी संकेतों (रंग, बनावट, खुशबू) के साथ लिखते हैं। प्रकाशित करने से पहले रेसिपी हमारी संपादकीय समीक्षा प्रक्रिया से गुजरती है। विशिष्ट परीक्षण-रन संख्या, उपकरण मॉडल और प्रति-रेसिपी अंतिम परीक्षण तिथि: [लेखक से पुष्टि आवश्यक]।'
-                  : 'Recipes on Zaayka are written with clear measurements, timings, heat cues, and sensory cues such as color, texture, aroma, or sound. Before publishing, recipes go through our editorial review process for clarity and completeness. We do not claim unverifiable lab tests or guaranteed outcomes. Specific test-run counts, equipment models, and per-recipe last kitchen-test dates: [needs real information from the author].'}
+                  ? 'हम रेसिपीज़ को घरेलू रसोई के लिए स्पष्ट माप, समय, आंच संकेत और संवेदी संकेतों (रंग, बनावट, खुशबू) के साथ लिखते हैं। प्रकाशित करने से पहले रेसिपी हमारी संपादकीय समीक्षा प्रक्रिया से गुजरती है।'
+                  : 'Recipes on Zaayka are written with clear measurements, timings, heat cues, and sensory cues such as color, texture, aroma, or sound. Before publishing, recipes go through our editorial review process for clarity and completeness. We do not claim unverifiable lab tests or guaranteed outcomes.'}
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-[#FFF8F3] dark:bg-neutral-900/40 border border-[#F3E5D8] dark:border-neutral-800 space-y-2">
               <h3 className="text-base font-bold text-[#C2410C] dark:text-orange-400">{currentLang === 'hi' ? 'नई रेसिपीज़ कितनी बार जोड़ते हैं' : 'How Often New Recipes Are Added'}</h3>
               <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 {currentLang === 'hi'
-                  ? 'हम समय-समय पर नई रेसिपीज़ और अपडेट जोड़ते हैं। नई रेसिपी प्रकाशन आवृत्ति और अपडेट शेड्यूल: [लेखक से पुष्टि आवश्यक]। जब भी किसी रेसिपी में महत्वपूर्ण बदलाव होता है, हम तारीख/बदलाव रिकॉर्ड करने की प्रक्रिया का पालन करने का लक्ष्य रखते हैं।'
-                  : 'We add new recipes and update existing ones over time. New recipe publication frequency and update schedule: [needs real information from the author]. When a recipe is meaningfully updated, our goal is to record what changed and why through our editorial process. Readers can report corrections or feedback at hello@zaayka.in.'}
+                  ? 'हम समय-समय पर नई रेसिपीज़ और अपडेट जोड़ते हैं। जब भी किसी रेसिपी में महत्वपूर्ण बदलाव होता है, हम तारीख/बदलाव रिकॉर्ड करने की प्रक्रिया का पालन करने का लक्ष्य रखते हैं।'
+                  : 'We add new recipes and update existing ones over time. When a recipe is meaningfully updated, our goal is to record what changed and why through our editorial process. Readers can report corrections or feedback at hello@zaayka.in.'}
               </p>
             </div>
           </div>
@@ -2231,15 +2231,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </h3>
             <p className="leading-relaxed">
               {currentLang === 'hi'
-                ? 'कुछ कुल समय विस्तृत चरण टाइमर और भिगोने/आराम/दम के पैसिव चरणों के अनुसार संशोधित किए गए हैं, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। सामग्री मात्रा और चरण क्रम नहीं बदले। सटीक पुनः-परीक्षण तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।'
-                : 'Some totals were revised to match detailed step timers and passive stages such as soaking, resting and dum, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and step order did not change. Exact re-test dates: [needs real information from the author].'}
+                ? 'कुछ कुल समय विस्तृत चरण टाइमर और भिगोने/आराम/दम के पैसिव चरणों के अनुसार संशोधित किए गए हैं, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। सामग्री मात्रा और चरण क्रम नहीं बदले।'
+                : 'Some totals were revised to match detailed step timers and passive stages such as soaking, resting and dum, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and step order did not change.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 border-t border-[#F3E5D8] dark:border-neutral-800 pt-4">
             <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</strong> 7 December 2026</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
-            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '57 प्रकाशित रेसिपीज़ (EN + HI)' : '57 published recipes (EN + HI)'}</span>
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '60 प्रकाशित रेसिपीज़ (EN + HI)' : '60 published recipes (EN + HI)'}</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
             <a href={currentLang === 'hi' ? '/hi/methodology' : '/methodology'} onClick={(e)=>{e.preventDefault(); onNavigate && onNavigate(currentLang==='hi'?'/hi/methodology':'/methodology');}} className="text-[#C2410C] font-semibold hover:underline">{currentLang === 'hi' ? 'कॉस्ट कार्यप्रणाली देखें' : 'View cost methodology'}</a>
           </div>
