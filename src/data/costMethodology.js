@@ -76,7 +76,7 @@ export const COST_METHODOLOGY = {
               ],
               [
                 'Public online grocery catalogs (BigBasket, Blinkit, Amazon Fresh)',
-                'Documented 3 Dec 2026; source verification: [needs real information from the author]',
+                'Documented 3 Dec 2026',
                 'Editorial benchmark only; not scraped or synced'
               ],
               [
@@ -142,7 +142,7 @@ export const COST_METHODOLOGY = {
         blocks: [
           {
             type: 'p',
-            text: 'Reference region: India-wide retail baseline. Anchor city: Delhi NCR (Tier-1 metro). Exact anchor-city price verification: [needs real information from the author].'
+            text: 'Reference region: India-wide retail baseline. Anchor city: Delhi NCR (Tier-1 metro).'
           },
           {
             type: 'p',
