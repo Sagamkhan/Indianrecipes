@@ -1,0 +1,4 @@
+slug,field,old,new,reason
+(changelog),various,"[needs real information from the author] / [लेखक…] placeholders",neutral texts ("To be confirmed" / removed sentences),"Removed placeholders per content cleanup (Prompt 2/3); no facts invented"
+karela-sabzi,description,"internal/editorial comparison sentence",reader-facing rewritten text,"Removed editor-note style comparison from reader-facing description"
+rec-home-style-chicken-curry,description,"contained 'The key technique is…' phrase",shortened rewrite,"Removed repeated phrase per style rule"
