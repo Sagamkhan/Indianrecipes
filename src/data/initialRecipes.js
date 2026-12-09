@@ -8166,7 +8166,129 @@ const RAW_RECIPES = [
     last_tested: '[needs real information from the author]',
     last_tested_hi: '[लेखक से वास्तविक जानकारी आवश्यक]'
   },
-
+  {
+    id: 'rec-induction-aloo-matar-sabzi',
+    slug: 'induction-aloo-matar-sabzi',
+    date_published: '2026-12-09',
+    date_modified: '2026-12-09',
+    title: 'Induction Aloo Matar Sabzi at Home (Dry, No Gas)',
+    title_hi: 'इंडक्शन आलू मटर सब्जी घर पर (सूखी, बिना गैस)',
+    title_ur: 'انڈکشن آلو مٹر سبزی گھر پر',
+    description: 'Dry potato and pea sabzi cooked in one pan on an induction cooktop, with everyday spices and no gas stove.',
+    description_hi: 'इंडक्शन कुकटॉप पर एक ही पैन में पकी सूखी आलू-मटर सब्ज़ी, रोज़ के मसालों के साथ और बिना गैस चूल्हा।',
+    cuisine_region: 'Punjab',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Vegan', 'Gluten-Free'],
+    category_label: 'Homestyle Veg Classic',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    servings: 4,
+    featured_today: false,
+    festival_tags: ['Family Dinner', 'Comfort Food', 'Daily Rasoi'],
+    image_url: '',
+    image_placeholder: true,
+    substitution_tip: 'Frozen peas can go straight into the pan at the peas stage. Fresh peas may need the full covered cooking time to soften.',
+    finishing_notes: {
+      best_served_with: 'Hot rotis or parathas, with dahi or raita and lemon wedges if you like.',
+      storage_and_reheating: 'Refrigerate in an airtight container and reheat gently, covered, until hot through. Storage duration for this version has not been tested.'
+    },
+    ingredients: [
+      { name: 'Potatoes (Aloo - Cut into medium wedges)', quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Fresh or Frozen)', quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly crushed)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Mustard Oil or Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili & Turmeric Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander (Dhaniya)', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+    ],
+    steps: [
+      {
+        step_number: 1,
+        title: 'Prep the Vegetables',
+        title_hi: 'सब्ज़ियाँ तैयार करें',
+        time_display: '10 mins',
+        heat_level: 'No Heat',
+        timer_seconds: 0,
+        instruction: 'Wash the potatoes, peel if you like, and cut into medium wedges. Keep the peas ready. Finely chop the onion and tomatoes.',
+        instruction_hi: 'आलू धोएँ, चाहें तो छीलें और मध्यम वेज में काटें। मटर तैयार रखें। प्याज़ और टमाटर बारीक काटें।'
+      },
+      {
+        step_number: 2,
+        title: 'Heat the Pan',
+        title_hi: 'पैन गरम करें',
+        time_display: '1 min',
+        heat_level: 'Medium Flame',
+        timer_seconds: 60,
+        instruction: 'Place a flat-bottom kadhai or pan on the induction cooktop. Set medium heat (about setting 5-6 on most models). Let the pan heat for a minute.',
+        instruction_hi: 'चपटे तल वाली कड़ाही या पैन इंडक्शन कुकटॉप पर रखें। मध्यम हीट रखें (ज़्यादातर मॉडल पर सेटिंग 5-6 के आसपास)। पैन को एक मिनट गरम होने दें।'
+      },
+      {
+        step_number: 3,
+        title: 'Temper the Spices',
+        title_hi: 'तड़का लगाएँ',
+        time_display: '1 min',
+        heat_level: 'Medium Flame',
+        timer_seconds: 60,
+        instruction: 'Add the mustard oil or ghee. When it shimmers, add jeera. Let it crackle for 15-20 seconds.',
+        instruction_hi: 'सरसों तेल या घी डालें। चमकने लगे तो जीरा डालें। 15-20 सेकंड चटकने दें।'
+      },
+      {
+        step_number: 4,
+        title: 'Brown the Onions',
+        title_hi: 'प्याज़ भूनें',
+        time_display: '4-5 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 270,
+        instruction: 'Add the chopped onion. Cook on medium, stirring now and then, until light golden.',
+        instruction_hi: 'कटा प्याज़ डालें। मध्यम आंच पर, कभी-कभी चलाते हुए, हल्का सुनहरा होने तक पकाएँ।'
+      },
+      {
+        step_number: 5,
+        title: 'Cook Ginger-Garlic and Tomato',
+        title_hi: 'अदरक-लहसुन और टमाटर पकाएँ',
+        time_display: '5-6 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 330,
+        instruction: 'Stir in the ginger-garlic paste for a minute. Add tomatoes, haldi, lal mirch and salt. Cook until the tomatoes melt down and oil shows at the edges.',
+        instruction_hi: 'अदरक-लहसुन पेस्ट एक मिनट चलाएँ। टमाटर, हल्दी, लाल मिर्च और नमक डालें। टमाटर गलने और किनारों पर तेल दिखने तक पकाएँ।'
+      },
+      {
+        step_number: 6,
+        title: 'Add Potatoes and Peas',
+        title_hi: 'आलू और मटर डालें',
+        time_display: '8-10 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 540,
+        instruction: 'Stir in the potato wedges and peas. Add 2-3 tablespoons of water. Mix well so every piece is coated in masala.',
+        instruction_hi: 'आलू वेज और मटर चलाएँ। 2-3 बड़े चम्मच पानी डालें। अच्छी तरह मिलाएँ ताकि हर टुकड़ा मसाले से लिपट जाए।'
+      },
+      {
+        step_number: 7,
+        title: 'Cover and Steam to Tender',
+        title_hi: 'ढककर नरम होने तक भापें',
+        time_display: '8-10 mins',
+        heat_level: 'Low Flame',
+        timer_seconds: 540,
+        instruction: 'Lower the heat to low-medium (about setting 3-4). Cover with a lid. Cook until a fork pierces a potato wedge easily. Stir once in between.',
+        instruction_hi: 'हीट धीमी-मध्यम कर दें (सेटिंग 3-4 के आसपास)। ढक्कन लगाएँ। तब तक पकाएँ जब तक कांटा आलू वेज में आसानी से न जाए। बीच में एक बार चलाएँ।'
+      },
+      {
+        step_number: 8,
+        title: 'Finish and Serve',
+        title_hi: 'समाप्त करें और परोसें',
+        time_display: '1 min',
+        heat_level: 'Lowest Flame',
+        timer_seconds: 60,
+        instruction: 'Turn off the heat. Sprinkle garam masala and crushed kasuri methi, and coriander. Mix gently and serve hot.',
+        instruction_hi: 'आंच बंद करें। गरम मसाला, कुचली कसूरी मेथी और धनिया छिड़कें। धीरे मिलाएँ और गरम परोसें।'
+      }
+    ]
+  },
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
