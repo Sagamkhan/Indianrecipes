@@ -173,7 +173,11 @@ because the repo contains no test records. To restore specific claims, supply:
 
 With those facts, the claims can return — dated and specific, not generic.
 
-## 8. Author-page facts still marked `[needs real information from the author]`
+## 8. Author-page facts still pending (markers removed from data — Kami #11, 2026-12-09)
+
+The `[needs real information from the author]` marker fields were removed
+from shipped recipe data (`last_tested`, `photo_guidance`, nutrition notes);
+pending facts are tracked here and in §7 instead:
 
 - Official social profile handles (currently a visible placeholder).
 - Professional culinary training / certifications, if any.
