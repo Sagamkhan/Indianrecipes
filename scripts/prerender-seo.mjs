@@ -1582,7 +1582,7 @@ function buildHubRootHtml(hub, lang = 'en') {
       <article class="space-y-6 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
-          <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h1>
+          <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h2>
           <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
           <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         </header>
@@ -1600,7 +1600,7 @@ function buildHubRootHtml(hub, lang = 'en') {
       <article class="space-y-6 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
-          <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
+          <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h2>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
           <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels.</p>
         </header>
