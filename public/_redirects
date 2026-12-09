@@ -100,8 +100,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/recipe/homestyle-chicken-curry /hi/recipe/home-style-chicken-curry 301
 /recipe/egg-curry         /recipe/anda-curry            301
 /hi/recipe/egg-curry      /hi/recipe/anda-curry         301
-/recipe/mutton-dum-biryani /recipe/mutton-curry         301
-/hi/recipe/mutton-dum-biryani /hi/recipe/mutton-curry   301
 /recipe/dahi-bhalla-chaat /recipe/delhi-style-crispy-aloo-tikki-chaat 301
 /hi/recipe/dahi-bhalla-chaat /hi/recipe/delhi-style-crispy-aloo-tikki-chaat 301
 /recipe/holi-gujiya       /recipe/mawa-gujiya           301
@@ -112,14 +110,8 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/recipe/sabudana-khichdi /hi/recipe/sabudana-khichdi-navratri-vrat 301
 /recipe/samak-rice-kheer  /recipe/gulab-jamun           301
 /hi/recipe/samak-rice-kheer /hi/recipe/gulab-jamun       301
-/recipe/mathri-meethi-feni /recipe/halwai-style-crispy-khasta-moong-dal-kachori 301
-/hi/recipe/mathri-meethi-feni /hi/recipe/halwai-style-crispy-khasta-moong-dal-kachori 301
 /recipe/punjabi-dum-aloo  /recipe/aloo-gobhi-matar      301
 /hi/recipe/punjabi-dum-aloo /hi/recipe/aloo-gobhi-matar 301
-/recipe/kesari-phirni     /recipe/mysore-pak            301
-/hi/recipe/kesari-phirni  /hi/recipe/mysore-pak         301
-/recipe/aloo-pyaaz-pakora /recipe/punjabi-kadhi-pakora  301
-/hi/recipe/aloo-pyaaz-pakora /hi/recipe/punjabi-kadhi-pakora 301
 /recipe/mini-veg-uttapam  /recipe/instant-suji-rava-uttapam-without-curd 301
 /hi/recipe/mini-veg-uttapam /hi/recipe/instant-suji-rava-uttapam-without-curd 301
 
