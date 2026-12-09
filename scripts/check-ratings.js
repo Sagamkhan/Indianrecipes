@@ -12,6 +12,10 @@
  *  - A rating may only be shown when it is computed from real, approved user
  *    reviews (RecipeReviewSection / PhotoReviewSection).
  *  - aggregateRating is emitted only with >= 5 approved reviews.
+ *  - Testing-process claims ("4-stage kitchen testing", "tested & approved",
+ *    trial counts, kitchen-lab narratives) are NOT evidence without documented
+ *    records and must never be rendered (Task I). Honest lines that carry a
+ *    "[needs real information from the author]" disclosure are exempt.
  */
 import fs from 'fs';
 import path from 'path';
@@ -42,6 +46,25 @@ const FORBIDDEN = [
   // fabricated social-proof counters ("1,200+ Home Cooks", "10K+ users", ...)
   { re: /\b\d[\d,.]*\s*[KkMm]?\+?\s*(?:Home Cooks|Home Chefs|Indian Families|Families Trust|families trust|users|cooks)\b/,
     label: 'fabricated social-proof counter' },
+  // unverified testing-process claims (Task I) - may only return with documented
+  // evidence (per-recipe test counts / dates), never as a bare narrative.
+  { re: /4-Stage Kitchen (Testing|Verification)/i, label: 'unverified 4-stage testing claim' },
+  { re: /4-स्तरीय पाक परीक्षण/, label: 'unverified 4-stage testing claim (HI)' },
+  { re: /4-चरणीय (रसोई|संपादकीय|पाक परीक्षण)/, label: 'unverified 4-stage process claim (HI)' },
+  { re: /undergoes this rigorous 4-step testing/, label: 'unverified 4-step testing claim' },
+  { re: /ककराला किचन लैब/, label: 'unverified kitchen-lab claim' },
+  { re: /Tested and approved for home kitchens/, label: 'unverified tested-and-approved claim' },
+  { re: /multi-round kitchen trials/i, label: 'unverified multi-round trials claim' },
+  { re: /dozens of kitchen trials/i, label: 'unverified trial-count claim' },
+  { re: /Utensil Trials/, label: 'unverified utensil-trials claim' },
+  { re: /कम से कम तीन बार अलग-अलग आंच पर बनाकर/, label: 'unverified three-times cooking claim' },
+  { re: /तीन बार पकाने का परीक्षण/, label: 'unverified three-times test claim' },
+  { re: /घंटों की मेहनत, स्वाद परीक्षण/, label: 'unverified taste-testing claim' },
+  { re: /We conduct our recipe development inside/, label: 'unverified recipe-development claim' },
+  { re: /Home-Kitchen Tested Recipes/, label: 'unverified home-kitchen tested claim' },
+  { re: /Home-kitchen tested Indian recipes/, label: 'unverified home-kitchen tested claim' },
+  { re: /Tested in real kitchens/, label: 'unverified tested-in claim' },
+  { re: /Cooking times are tested in our home kitchen/, label: 'unverified tested-times claim' },
 ];
 
 function walk(dir, out = []) {
@@ -69,6 +92,27 @@ for (const file of walk(srcDir)) {
         // Admin-only tooling shows seeded demo counters for layout purposes;
         // they are never user-facing (tracked as a TODO in content/changes.csv).
         if (label === 'fabricated social-proof counter' && rel.startsWith('src/pages/Admin')) continue;
+        // Honest disclosures ("... [needs real information from the author]")
+        // may mention testing; only bare narrative claims are banned.
+        if (/testing|tested|trial|kitchen-lab|recipe-development/.test(label) && (line.includes('[needs') || line.includes('[लेखक'))) continue;
+        console.error(`UNVERIFIED_METRIC: ${rel}:${i + 1} uses ${label}: ${trimmed.slice(0, 110)}`);
+        failed = true;
+      }
+    }
+  });
+}
+
+// --- 1b. prerendered static pages must not resurrect the testing narrative -
+{
+  const rel = 'scripts/prerender-seo.mjs';
+  const prePath = path.join(rootDir, 'scripts', 'prerender-seo.mjs');
+  fs.readFileSync(prePath, 'utf8').split('\n').forEach((line, i) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('*') || trimmed.startsWith('//')) return;
+    for (const { re, label } of FORBIDDEN) {
+      if (!re.test(line)) continue;
+      if (/testing|tested|trial|kitchen-lab|recipe-development/.test(label) && (line.includes('[needs') || line.includes('[लेखक'))) continue;
+      if (/4-Stage|4-स्तरीय|4-चरणीय|trials|Trials|tested|Tested|तीन बार|किचन लैब/.test(line) || /testing|tested|trial/.test(label)) {
         console.error(`UNVERIFIED_METRIC: ${rel}:${i + 1} uses ${label}: ${trimmed.slice(0, 110)}`);
         failed = true;
       }

@@ -70,7 +70,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
       switch (type) {
         case 'about':
         case 'about-us': return 'हमारे बारे में (About Us)';
-        case 'editorial-policy': return 'संपादकीय एवं पाक परीक्षण नीति';
+        case 'editorial-policy': return 'संपादकीय एवं रेसिपी मानक नीति';
         case 'contact-us': return 'हमसे संपर्क करें (Contact Us)';
         case 'privacy-policy': return 'गोपनीयता नीति (Privacy Policy)';
         case 'terms-and-conditions': return 'नियम एवं शर्तें (Terms & Conditions)';
@@ -163,7 +163,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
         description={
           isHi
             ? `ज़ायका (zaayka.in) का आधिकारिक ${getPageTitle(normalizedPageType)} पृष्ठ। प्रामाणिक भारतीय रेसिपीज और पारदर्शिता।`
-            : `${getPageTitle(normalizedPageType)} for Zaayka (zaayka.in). Home-kitchen tested Indian recipes, accurate measurements, and culinary standards.`
+            : `${getPageTitle(normalizedPageType)} for Zaayka (zaayka.in). Indian home recipes, accurate measurements, and culinary standards.`
         }
         canonical={getCanonicalPath(normalizedPageType)}
         breadcrumbs={[
@@ -226,7 +226,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               {isHi ? 'महत्वपूर्ण नीतियां एवं विवरण' : 'Core Policies & Guidelines'}
             </span>
             {navItem('about', 'About Us', 'हमारे बारे में', Info)}
-            {navItem('editorial-policy', 'Editorial & Kitchen Testing Policy', 'संपादकीय एवं पाक परीक्षण नीति', BookOpen)}
+            {navItem('editorial-policy', 'Editorial & Recipe Standards', 'संपादकीय एवं रेसिपी मानक नीति', BookOpen)}
             {navItem('methodology', 'Cost Calculator Methodology', 'लागत कैलकुलेटर कार्यप्रणाली', Scale)}
             {navItem('contact-us', 'Contact Us', 'हमसे संपर्क करें', Mail)}
             {navItem('privacy-policy', 'Privacy Policy', 'गोपनीयता नीति', ShieldCheck)}
@@ -279,17 +279,17 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" (अंदाज से चुटकी भर हल्दी या एक मुट्ठी धनिया) से बनता आया है। यह अंदाज़ अनुभवी माताओं के हाथों में तो अद्भुत काम करता है, लेकिन नए सीखने वाले युवाओं, हॉस्टल में रहने वाले छात्रों और कामकाजी लोगों के लिए अक्सर असमंजस का कारण बन जाता है। इंटरनेट पर मिलने वाली अधिकांश रेसिपीज या तो विदेशों से प्रेरित होकर बेस्वाद हो जाती हैं या फिर उनमें होटल के महंगे उपकरणों की मांग होती है।
                   </p>
                   <p>
-                    ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।
+                    ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी आम घरेलू रसोई — गैस स्टोव, कड़ाही, पतीला और मिक्सी — में इस्तेमाल होने वाले उपकरणों को ध्यान में रखकर लिखी जाती है। ग्राम, मिलीलीटर और कटोरी के सटीक माप दिए जाते हैं ताकि आपकी पहली कोशिश में भी परिणाम स्पष्ट रहे।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">ज़ायका के चार मुख्य स्तंभ</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Utensils className="w-4 h-4 text-[#C2410C]" /> घरेलू रसोई में परखी प्रामाणिक रेसिपीज़
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> घरेलू रसोई की रेसिपीज़
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।
+                        हर व्यंजन में ग्राम, मिलीलीटर और कटोरी के सटीक माप दिए जाते हैं ताकि अंदाज़े की ज़रूरत न रहे।
                       </p>
                     </div>
 
@@ -346,7 +346,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>—a pinch of this, a fistful of that, cook until "the aroma feels right." While second nature to seasoned grandmothers, this intuitive methodology often creates anxiety for beginners, young professionals living away from home, and diaspora cooks yearning for childhood flavors.
                   </p>
                   <p>
-                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers. No multi-thousand-dollar combi-ovens or studio lighting tricks. If a recipe works in our home-kitchen testing process, we aim to make it clear and repeatable in yours. Results can vary by ingredients and equipment. [needs real information from the author]
+                    At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. Recipes are written for standard domestic home kitchens — everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers — so the method fits the equipment most home cooks already have. Results can vary by ingredients and equipment.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">The Four Cornerstones of Zaayka</h3>
@@ -356,7 +356,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                         <Utensils className="w-4 h-4 text-[#C2410C]" /> Home-Kitchen Recipes
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.
+                        Every dish is written with standardized gram, milliliter, and katori measurements to eliminate guesswork.
                       </p>
                     </div>
 
@@ -413,7 +413,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
                 <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-                  {isHi ? 'संपादकीय एवं पाक परीक्षण नीति: शुद्धता और प्रामाणिकता की गारंटी' : 'Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity'}
+                  {isHi ? 'संपादकीय एवं रेसिपी मानक नीति: शुद्धता और प्रामाणिकता' : 'Editorial & Recipe Standards: Our Standard of Culinary Integrity'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
                   {isHi ? 'स्पष्ट विधि, सटीक माप, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : 'Clear Method, Accurate Measurements, Nutrition Transparency & Zero-Additive Policy'}
@@ -423,10 +423,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               {isHi ? (
                 <>
                   <p>
-                    ज़ायका पर प्रकाशित होने वाली प्रत्येक रेसिपी केवल शब्दों या तस्वीरों का संग्रह नहीं है, बल्कि हमारे पाक विशेषज्ञों द्वारा रसोई में घंटों की मेहनत, स्वाद परीक्षण और वैज्ञानिक संतुलन का परिणाम है। हमारा स्पष्ट मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। इसी उत्तरदायित्व को निभाने के लिए हमने एक कठोर <strong>4-चरणीय संपादकीय नीति</strong> बनाई है।
+                    ज़ायका पर प्रकाशित प्रत्येक रेसिपी स्पष्ट माप, संवेदी संकेतों और घरेलू रसोई की व्यावहारिकता पर केंद्रित होकर लिखी जाती है। हमारा मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। हम सत्यापित न होने वाले परीक्षण रिकॉर्ड का दावा नहीं करते; जहाँ परीक्षण संख्या, उपकरण विवरण या अंतिम परीक्षण तिथि दर्ज नहीं है, वहाँ स्पष्ट रूप से <strong>[लेखक से वास्तविक जानकारी आवश्यक]</strong> लिखा जाता है।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">हमारी 4-चरणीय रसोई सत्यापन प्रक्रिया</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">हर रेसिपी कैसे लिखी जाती है</h3>
                   <div className="space-y-4 pt-1">
                     <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
                       <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
@@ -439,10 +439,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                     <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
                       <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
-                        चरण 2: घरेलू गैस स्टोव पर प्रत्यक्ष परीक्षण (Real Domestic Cooking)
+                        चरण 2: घरेलू गैस व इंडक्शन के लिए आंच मार्गदर्शन
                       </strong>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        रेसिपी को आम भारतीय घरों में प्रयुक्त होने वाले बर्नर (धीमी, मध्यम और तेज आंच) पर पकाया जाता है। हम पानी की बूंद-बूंद और तेल की मात्रा को मिलीलीटर में नापते हैं ताकि ग्रेवी न तो अत्यधिक गाढ़ी हो और न ही पानी जैसी पतली।
+                        आंच के स्तर आम भारतीय घरों के बर्नर (धीमी, मध्यम, तेज) और सामान्य इंडक्शन के अनुसार बताए जाते हैं, और पानी व तेल के माप मिलीलीटर/ग्राम में दिए जाते हैं ताकि ग्रेवी की गाढ़ापन स्पष्ट रहे।
                       </p>
                     </div>
 
@@ -465,9 +465,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">शून्य कृत्रिम सामग्री एवं वास्तविक तस्वीरें</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">वास्तविक भोजन एवं कृत्रिम सामग्री से बचाव</h3>
                   <p>
-                    ज़ायका पर उपयोग की जाने वाली सभी तस्वीरें और प्रस्तुतियाँ वास्तविक भोजन की हैं। हम भोजन को आकर्षक दिखाने के लिए मोटर ऑयल, शेविंग क्रीम, या कृत्रिम रंगों जैसे फूड-स्टाइलिंग ट्रिक्स का पूर्ण बहिष्कार करते हैं। हमारी तस्वीरें वैसी ही दिखती हैं जैसा भोजन आपकी थाली में परोसा जाएगा।
+                    ज़ायका पर तस्वीरों के लिए हमारा मानक यही है कि केवल असली, खाने योग्य भोजन दिखाया जाए। भोजन को आकर्षक दिखाने के लिए मोटर ऑयल, शेविंग क्रीम या कृत्रिम रंगों जैसे फूड-स्टाइलिंग ट्रिक्स का उपयोग नहीं किया जाता। जब असली घर-खाना तस्वीरें उपयोग होती हैं, तो वे वही व्यंजन दिखाती हैं जो आपकी थाली में परोसा जाएगा।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">पोषण एवं लागत अनुमान की कार्यप्रणाली</h3>
@@ -486,23 +486,23 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models, or last test dates are not yet documented, we mark them as <strong>[needs real information from the author]</strong>.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">The 4-Stage Kitchen Verification Workflow</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">How Each Recipe Is Written</h3>
                   <div className="space-y-4 pt-1">
                     <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
                       <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
                         Stage 1: Historical Research & Spice Formulation
                       </strong>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        We research the cultural origin and spice dynamics of each regional classic. Whole spices (shahi jeera, green cardamom, mace, cinnamon) are weighed in precise ratios to ensure aromatic harmony rather than sharp bitterness.
+                        We research the cultural origin and spice dynamics of each regional classic. Whole spices (shahi jeera, green cardamom, mace, cinnamon) are listed in precise ratios so the blend stays aromatic rather than sharply bitter.
                       </p>
                     </div>
 
                     <div className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFDF9] dark:bg-neutral-900/50 space-y-1">
                       <strong className="text-neutral-900 dark:text-white block font-bold text-sm">
-                        Stage 2: Domestic Burner & Utensil Trials
+                        Stage 2: Heat Guidance for Home Stoves & Utensils
                       </strong>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-                        Cooking trials are conducted across standard household double and triple-burner LPG stoves. We calibrate recipes across cast-iron kadhais, aluminum pressure cookers, and stainless-steel saucepans to record exact flame responses.
+                        Heat levels are described for standard household LPG stoves and common utensils (cast-iron kadhai, pressure cooker, saucepan), so flame response and cooking pace are easy to judge on your own stove.
                       </p>
                     </div>
 
@@ -525,19 +525,19 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-2">How We Test Our Recipes</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-2">Recipe Review Process</h3>
                   <div className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
                     <p>
                       We use a documented editorial review process for recipes published on Zaayka. Where specific records are not yet available, we disclose that clearly instead of making unverified claims.
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
-                      <li><strong>Test runs:</strong> Target process is at least 1 documented home-kitchen test before publish and re-review after meaningful reader feedback. Actual test-run count per recipe: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>Documentation:</strong> Per-recipe test counts and last-tested dates are not yet documented: <strong>[needs real information from the author]</strong>. Recipes are re-reviewed when reader feedback points to a correction.</li>
                       <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output, and cookware brands used: <strong>[needs real information from the author]</strong>.</li>
                       <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. Any lab/nutrition testing: <strong>[needs real information from the author]</strong>.</li>
                       <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Public change-log format/location: <strong>[needs real information from the author]</strong>.</li>
                     </ul>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Last tested on: <strong>[needs real information from the author]</strong> (until a verified per-recipe test date is added to recipe pages/data).
+                      Last reviewed on: <strong>[needs real information from the author]</strong> (until a verified per-recipe test date is added to recipe pages/data).
                     </p>
                   </div>
 
@@ -1211,7 +1211,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
                     <li><a href={isHi ? '/hi/about' : '/about'} className="hover:text-[#C2410C] block">{isHi ? 'हमारे बारे में (About Us)' : 'About Us (Zaayka & Shahroz Khan)'}</a></li>
-                    <li><a href={isHi ? '/hi/editorial-policy' : '/editorial-policy'} className="hover:text-[#C2410C] block">{isHi ? 'संपादकीय एवं पाक परीक्षण नीति' : 'Editorial & Kitchen Testing Policy'}</a></li>
+                    <li><a href={isHi ? '/hi/editorial-policy' : '/editorial-policy'} className="hover:text-[#C2410C] block">{isHi ? 'संपादकीय एवं रेसिपी मानक नीति' : 'Editorial & Recipe Standards'}</a></li>
                     <li><a href={isHi ? '/hi/contact-us' : '/contact-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमसे संपर्क करें (Contact Desk)' : 'Contact Us (Kitchen Desk)'}</a></li>
                     <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (AdSense & IT Act)'}</a></li>
                     <li><a href={isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions'} className="hover:text-[#C2410C] block">{isHi ? 'नियम एवं शर्तें (Terms & Conditions)' : 'Terms & Conditions'}</a></li>
