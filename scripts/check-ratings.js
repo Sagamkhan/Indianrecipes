@@ -5,9 +5,10 @@
  * approved reviews exist.
  *
  * Policy (see src/utils/recipeJsonLd.js):
- *  - The seeded `rating`, `reviews_count`, `reviews`, `cooked_today` fields in
- *    recipe data and homepage fixtures are NOT evidence of anything and must
- *    never be displayed or put into structured data.
+ *  - Seeded `rating`, `reviews_count`, `reviews`, `cooked_today` fields are NOT
+ *    evidence of anything. They were deleted from src/data/initialRecipes.js
+ *    and from every homepage/festival fixture, and this script now fails if
+ *    they ever reappear in the recipe data.
  *  - A rating may only be shown when it is computed from real, approved user
  *    reviews (RecipeReviewSection / PhotoReviewSection).
  *  - aggregateRating is emitted only with >= 5 approved reviews.
@@ -79,6 +80,16 @@ for (const file of walk(srcDir)) {
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { buildRecipeJsonLd } = await import('../src/utils/recipeJsonLd.js');
 
+// --- 2a. recipe data must not carry seeded rating fields ------------------
+for (const r of INITIAL_RECIPES) {
+  for (const field of ['rating', 'reviews_count', 'reviews', 'cooked_today']) {
+    if (field in r) {
+      console.error(`SEEDED_RATING_FIELD: recipe "${r.slug}" carries "${field}" in src/data/initialRecipes.js - delete it (ratings come only from approved reviews)`);
+      failed = true;
+    }
+  }
+}
+
 const sample = INITIAL_RECIPES[0];
 const makeReviews = (n) =>
   Array.from({ length: n }, (_, i) => ({
@@ -117,4 +128,4 @@ if (failed) {
   console.error('\ncheck-ratings: FAILED');
   process.exit(1);
 }
-console.log('check-ratings: OK (no unverified ratings rendered; JSON-LD rating policy holds)');
+console.log(`check-ratings: OK (${INITIAL_RECIPES.length} recipes free of seeded rating fields; no unverified ratings rendered; JSON-LD rating policy holds)`);
