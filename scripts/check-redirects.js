@@ -131,6 +131,23 @@ for (const src of REQUIRED_RETIRED.filter((x) => x.startsWith('/category/'))) {
   }
 }
 
+// No redirect may shadow a live recipe page (a stale alias rule would send
+// readers to a different dish even though the real recipe now exists).
+for (const r of rules.filter(is301)) {
+  const m = r.source.match(/^\/(?:hi\/)?recipe\/([a-z0-9-]+)$/);
+  if (m && recipeSlugs.has(m[1])) {
+    console.error(`REDIRECT_SHADOWS_RECIPE: ${r.source} redirects to ${r.target} but recipe "${m[1]}" exists`);
+    failed = true;
+  }
+}
+for (const r of vercel.redirects || []) {
+  const m = String(r.source || '').match(/^\/(?:hi\/)?recipe\/([a-z0-9-]+)$/);
+  if (m && recipeSlugs.has(m[1])) {
+    console.error(`VERCEL_REDIRECT_SHADOWS_RECIPE: ${r.source} redirects to ${r.destination} but recipe "${m[1]}" exists`);
+    failed = true;
+  }
+}
+
 if (failed) {
   console.error('\ncheck-redirects: FAILED');
   process.exit(1);
