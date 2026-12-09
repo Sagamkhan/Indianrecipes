@@ -1,35 +1,60 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { INITIAL_RECIPES } from '../data/initialRecipes';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 
 const RecipeContext = createContext();
 
 export function RecipeProvider({ children }) {
-  const [recipes, setRecipes] = useState(() => {
-    const saved = localStorage.getItem('zaayka_recipes_v3');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= INITIAL_RECIPES.length) {
-          return parsed;
-        }
-      } catch (e) {}
-    }
-    // Cleanly merge user additions with new detailed INITIAL_RECIPES
+  // Summaries-first loading (Kami #10, mobile speed): list surfaces render
+  // from RECIPE_SUMMARIES (~35KB); the full data chunk (ingredients/steps)
+  // loads in the background via ensureRecipes() so the homepage doesn't pay
+  // the ~1MB recipe-data download/parse upfront. A previously saved FULL
+  // list (admin-added recipes) is still honoured instantly.
+  const savedFullRef = useRef(undefined);
+  if (savedFullRef.current === undefined) {
+    savedFullRef.current = null;
     try {
-      const oldSaved = localStorage.getItem('zaayka_recipes');
-      if (oldSaved) {
-        const oldParsed = JSON.parse(oldSaved);
-        if (Array.isArray(oldParsed)) {
-          const customUserRecipes = oldParsed.filter(oldR => !INITIAL_RECIPES.some(initR => initR.slug === oldR.slug || initR.id === oldR.id));
-          const merged = [...INITIAL_RECIPES, ...customUserRecipes];
-          localStorage.setItem('zaayka_recipes_v3', JSON.stringify(merged));
-          return merged;
+      const saved = localStorage.getItem('zaayka_recipes_v3');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length >= RECIPE_SUMMARIES.length && parsed.some((r) => Array.isArray(r.ingredients))) {
+          savedFullRef.current = parsed;
         }
       }
     } catch (e) {}
-    localStorage.setItem('zaayka_recipes_v3', JSON.stringify(INITIAL_RECIPES));
-    return INITIAL_RECIPES;
-  });
+  }
+
+  const [recipes, setRecipes] = useState(() => savedFullRef.current || RECIPE_SUMMARIES);
+  const [recipesReady, setRecipesReady] = useState(() => Boolean(savedFullRef.current));
+  const fullLoadPromiseRef = useRef(null);
+
+  const ensureRecipes = useCallback(() => {
+    if (fullLoadPromiseRef.current) return fullLoadPromiseRef.current;
+    fullLoadPromiseRef.current = import('../data/initialRecipes')
+      .then((mod) => {
+        const full = mod.INITIAL_RECIPES;
+        let merged = full;
+        // Cleanly merge user additions with new detailed INITIAL_RECIPES
+        try {
+          const oldSaved = localStorage.getItem('zaayka_recipes');
+          if (oldSaved) {
+            const oldParsed = JSON.parse(oldSaved);
+            if (Array.isArray(oldParsed)) {
+              const customUserRecipes = oldParsed.filter(oldR => !full.some(initR => initR.slug === oldR.slug || initR.id === oldR.id));
+              merged = [...full, ...customUserRecipes];
+            }
+          }
+        } catch (e) {}
+        setRecipes(merged);
+        setRecipesReady(true);
+        return merged;
+      })
+      .catch((e) => { fullLoadPromiseRef.current = null; throw e; });
+    return fullLoadPromiseRef.current;
+  }, []);
+
+  useEffect(() => {
+    if (!recipesReady) ensureRecipes().catch(() => {});
+  }, [recipesReady, ensureRecipes]);
 
   const [savedRecipeIds, setSavedRecipeIds] = useState(() => {
     const saved = localStorage.getItem('zaayka_saved_ids');
@@ -59,9 +84,12 @@ export function RecipeProvider({ children }) {
   ]);
   const [activeCookingRecipe, setActiveCookingRecipe] = useState(null);
 
+  // Persist only FULL data — never overwrite a saved full list with summaries.
   useEffect(() => {
-    localStorage.setItem('zaayka_recipes_v3', JSON.stringify(recipes));
-  }, [recipes]);
+    if (recipesReady) {
+      localStorage.setItem('zaayka_recipes_v3', JSON.stringify(recipes));
+    }
+  }, [recipes, recipesReady]);
 
   useEffect(() => {
     localStorage.setItem('zaayka_saved_ids', JSON.stringify(savedRecipeIds));
@@ -140,7 +168,7 @@ export function RecipeProvider({ children }) {
       (rec.title_ur && rec.title_ur.includes(searchQuery)) ||
       rec.cuisine_region.toLowerCase().includes(searchQuery.toLowerCase()) ||
       rec.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rec.ingredients.some(ing => ing.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      (rec.ingredients || []).some(ing => ing.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
     // Dietary filter
     let matchesDiet = true;
@@ -160,6 +188,8 @@ export function RecipeProvider({ children }) {
   return (
     <RecipeContext.Provider value={{
       recipes,
+      recipesReady,
+      ensureRecipes,
       setRecipes,
       filteredRecipes,
       todayRecipe,

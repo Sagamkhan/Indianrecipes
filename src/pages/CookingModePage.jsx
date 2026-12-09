@@ -109,7 +109,7 @@ export default function CookingModePage({
   setDarkMode 
 }) {
   const { t } = useLanguage();
-  const { recipes } = useRecipes();
+  const { recipes, recipesReady, ensureRecipes } = useRecipes();
 
   // Dynamically resolve active recipe by slug or ID with auto-translation
   const rawRecipe = (recipes || INITIAL_RECIPES).find(
@@ -468,6 +468,17 @@ export default function CookingModePage({
       displayAmount: formattedAmount
     };
   });
+
+  // Summaries-first: wait for full steps/ingredients instead of flashing
+  // the fallback biryani steps for a different dish.
+  if (!recipesReady && !rawRecipe?.steps?.length) {
+    ensureRecipes?.();
+    return (
+      <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 flex items-center justify-center">
+        <p className="text-sm font-bold">Loading recipe… / रेसिपी लोड हो रही है…</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 transition-colors pb-16">

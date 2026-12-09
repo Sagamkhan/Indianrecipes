@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, X, Flame, Clock, ArrowRight } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 
 export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
-  const { recipes } = useRecipes();
+  const { recipes, ensureRecipes } = useRecipes();
   const [searchTerm, setSearchTerm] = useState('');
+
+  useEffect(() => { if (isOpen) ensureRecipes?.(); }, [isOpen, ensureRecipes]);
 
   if (!isOpen) return null;
 
@@ -14,7 +16,7 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
     ? recipes.filter(r => 
         r.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         r.cuisine_region.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        r.ingredients.some(ing => ing.name.toLowerCase().includes(searchTerm.toLowerCase()))
+        (r.ingredients || []).some(ing => ing.name.toLowerCase().includes(searchTerm.toLowerCase()))
       )
     : recipes.slice(0, 4);
 

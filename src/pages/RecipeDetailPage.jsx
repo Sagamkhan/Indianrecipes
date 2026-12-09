@@ -44,7 +44,7 @@ const PrintPreviewModal = lazy(() => import('../components/PrintPreviewModal'));
 const DEFAULT_RECIPE_IMAGE = 'https://www.zaayka.in/zaayka-logo.webp';
 
 export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propRecipes = [], onBack, onNavigate }) {
-  const { recipes: contextRecipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
+  const { recipes: contextRecipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode, recipesReady, ensureRecipes } = useRecipes();
   const { t, currentLang } = useLanguage();
   const localizedBase = useMemo(() => {
     return getLocalizedRecipe(initialRecipe, currentLang) || initialRecipe;
@@ -86,6 +86,20 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   const [showEmbedModal, setShowEmbedModal] = useState(false);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Summaries-first loading: while the full data chunk loads in the
+  // background, show a loader instead of a broken summary render or a
+  // premature "Not Found".
+  useEffect(() => { if (!recipesReady) ensureRecipes?.(); }, [recipesReady, ensureRecipes]);
+
+  if ((!recipe || !recipe.ingredients) && !recipesReady) {
+    return (
+      <div className="text-center py-24 space-y-4 font-sans">
+        <h2 className="text-xl font-bold text-[#1F2937] dark:text-white">Loading recipe…</h2>
+        <p className="text-xs text-neutral-500">पूरी रेसिपी लोड हो रही है…</p>
+      </div>
+    );
+  }
 
   if (!recipe) {
     return (
