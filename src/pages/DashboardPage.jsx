@@ -8,6 +8,43 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useAuth } from '../context/AuthContext';
 
+// Real cooking history: same localStorage source CookingHistoryCard
+// (ProfilePage) and src/lib/supabase.js recordCookedMeal() use, so every
+// history surface agrees. Records may carry created_at (local) or cooked_at
+// (Supabase) timestamps. Returns [] when nothing is logged yet.
+function readLocalCookingHistory() {
+  if (typeof localStorage === 'undefined') return [];
+  let parsed = [];
+  try {
+    const saved = localStorage.getItem('zaayka_cooking_history');
+    if (saved) {
+      const arr = JSON.parse(saved);
+      if (Array.isArray(arr)) parsed = arr;
+    }
+  } catch (e) {
+    return [];
+  }
+  return parsed
+    .map((item, idx) => {
+      const d = new Date(item.created_at || item.cooked_at || item.cooked_date || '');
+      if (Number.isNaN(d.getTime())) return null;
+      const name = item.recipe_name || item.title || 'Homemade dish';
+      return {
+        id: item.id || `local-${idx}-${d.getTime()}`,
+        name,
+        image: item.image_url || '',
+        servings: item.servings_cooked || item.servings || 4,
+        date: d,
+        day: d.getDate(),
+        month: d.getMonth(),
+        year: d.getFullYear(),
+        time: d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.date - a.date);
+}
+
 export default function DashboardPage({ onNavigate, onSelectRecipe }) {
   const { recipes } = useRecipes();
   const { user } = useAuth();
@@ -39,25 +76,61 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
   // ---------------------------------------------------------------------------
   const [selectedDay, setSelectedDay] = useState(null);
   const [showFullHistory, setShowFullHistory] = useState(false);
-  const [historyMonth, setHistoryMonth] = useState('October 2024');
+  // Calendar cursor: the current month by default, moved with the arrows.
+  const [monthCursor, setMonthCursor] = useState(() => {
+    const now = new Date();
+    return { month: now.getMonth(), year: now.getFullYear() };
+  });
+  const historyMonthLabel = useMemo(
+    () => new Date(monthCursor.year, monthCursor.month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+    [monthCursor]
+  );
+  const historyMonthShort = useMemo(
+    () => new Date(monthCursor.year, monthCursor.month, 1).toLocaleDateString('en-US', { month: 'short' }),
+    [monthCursor]
+  );
+  const shiftMonth = (delta) => {
+    setSelectedDay(null);
+    setMonthCursor((c) => {
+      const d = new Date(c.year, c.month + delta, 1);
+      return { month: d.getMonth(), year: d.getFullYear() };
+    });
+  };
 
-  // October 2024 starts on Tuesday (index 2 when Sunday is 0), has 31 days.
-  // No cooked days are seeded: markers appear only for real logged cooking.
+  // Real logged cooking (localStorage), newest first.
+  const cookingRecords = useMemo(() => readLocalCookingHistory(), []);
+
+  const recordsInCursorMonth = useMemo(
+    () => cookingRecords.filter((r) => r.month === monthCursor.month && r.year === monthCursor.year),
+    [cookingRecords, monthCursor]
+  );
+
+  // Calendar for the cursor month: a day is marked cooked only when a real
+  // record exists for it. Nothing is seeded.
   const calendarGrid = useMemo(() => {
-    // 2 empty slots for Sunday, Monday before 1st Oct
-    const cells = [{ empty: true }, { empty: true }];
-    for (let d = 1; d <= 31; d++) {
-      cells.push({ day: d, cooked: false, label: null });
+    const firstWeekday = new Date(monthCursor.year, monthCursor.month, 1).getDay();
+    const daysInMonth = new Date(monthCursor.year, monthCursor.month + 1, 0).getDate();
+    const cells = Array.from({ length: firstWeekday }, () => ({ empty: true }));
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dayRecords = recordsInCursorMonth.filter((r) => r.day === d);
+      cells.push({
+        day: d,
+        cooked: dayRecords.length > 0,
+        label: dayRecords.length > 0 ? dayRecords[0].name : null,
+      });
     }
-    // Pad to 35 cells (2 empty slots at end)
-    while (cells.length < 35) {
+    while (cells.length % 7 !== 0) {
       cells.push({ empty: true });
     }
     return cells;
-  }, []);
+  }, [monthCursor, recordsInCursorMonth]);
 
-  // No seeded activities: this list stays empty until real cooking history is wired in.
-  const displayedRecentActivities = useMemo(() => [], [selectedDay, showFullHistory]);
+  const displayedRecentActivities = useMemo(() => {
+    const scoped = selectedDay
+      ? recordsInCursorMonth.filter((r) => r.day === selectedDay)
+      : recordsInCursorMonth;
+    return showFullHistory ? scoped : scoped.slice(0, 5);
+  }, [recordsInCursorMonth, selectedDay, showFullHistory]);
 
   const cookedDaysThisMonth = useMemo(
     () => calendarGrid.filter((c) => c.cooked).length,
@@ -229,10 +302,10 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
             {/* Monthly Calendar Container */}
             <div className="bg-[#FAF6F0] dark:bg-[#161616] rounded-2xl p-4 sm:p-5 border border-[#EFE5D8] dark:border-[#2E2E2E] space-y-4">
               
-              {/* Month Navigation Header: ← October 2024 → */}
+              {/* Month Navigation Header */}
               <div className="flex items-center justify-between">
                 <button
-                  onClick={() => setHistoryMonth('September 2024')}
+                  onClick={() => shiftMonth(-1)}
                   className="p-1.5 rounded-xl hover:bg-white dark:hover:bg-[#252525] text-neutral-600 dark:text-neutral-300 transition cursor-pointer"
                   title="Previous Month"
                   aria-label="Previous Month"
@@ -241,11 +314,11 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                 </button>
 
                 <h3 className="text-sm sm:text-base font-black text-neutral-900 dark:text-white tracking-tight">
-                  ← {historyMonth} →
+                  ← {historyMonthLabel} →
                 </h3>
 
                 <button
-                  onClick={() => setHistoryMonth('November 2024')}
+                  onClick={() => shiftMonth(1)}
                   className="p-1.5 rounded-xl hover:bg-white dark:hover:bg-[#252525] text-neutral-600 dark:text-neutral-300 transition cursor-pointer"
                   title="Next Month"
                   aria-label="Next Month"
@@ -316,7 +389,7 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                     onClick={() => setSelectedDay(null)}
                     className="text-xs text-[#F97316] font-bold hover:underline"
                   >
-                    Clear Filter ({selectedDay} Oct) ✕
+                    Clear Filter ({selectedDay} {historyMonthShort}) ✕
                   </button>
                 )}
               </div>
@@ -386,12 +459,12 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                 </div>
                 <div>
                   <p className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white leading-tight">
-                    {cookedDaysThisMonth > 0
-                      ? `${cookedDaysThisMonth} recipe${cookedDaysThisMonth === 1 ? '' : 's'} cooked this month`
-                      : 'No recipes cooked this month'}
+                    {recordsInCursorMonth.length > 0
+                      ? `${recordsInCursorMonth.length} recipe${recordsInCursorMonth.length === 1 ? '' : 's'} cooked in ${historyMonthLabel}`
+                      : `No recipes cooked in ${historyMonthLabel}`}
                   </p>
                   <p className="text-[11px] text-neutral-500 dark:text-[#A1A1AA] font-medium">
-                    October 2024 activity log
+                    {historyMonthLabel} activity log
                   </p>
                 </div>
               </div>
