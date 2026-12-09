@@ -83,9 +83,28 @@ if (/className=\{?["'`][^"'`]*\bfixed\b/.test(adslot)) {
   failed = true;
 }
 
+// --- 4b. Recipe-page ad placement: none inside the method, <=1 in-content -
+const recipeDetail = read('src/pages/RecipeDetailPage.jsx');
+const allAdSlots = [...recipeDetail.matchAll(/<AdSlot\b[^>]*>/g)].map((m) => m[0]);
+const inContentAds = allAdSlots.filter((tag) => !/placement="footer"|position="footer"/.test(tag));
+if (inContentAds.length > 1) {
+  console.error(`POLICY_FAIL: RecipeDetailPage renders ${inContentAds.length} in-content ad slots (allowed at most 1)`);
+  failed = true;
+}
+const methodStart = recipeDetail.indexOf('id="method"');
+const reviewsStart = recipeDetail.indexOf('id="reviews"');
+if (methodStart !== -1 && reviewsStart > methodStart && /<AdSlot\b/.test(recipeDetail.slice(methodStart, reviewsStart))) {
+  console.error('POLICY_FAIL: an ad slot sits inside the method section of RecipeDetailPage');
+  failed = true;
+}
+if (/<AdSlot\b/.test(read('src/components/CookingModeModal.jsx'))) {
+  console.error('POLICY_FAIL: CookingModeModal renders an ad during cooking');
+  failed = true;
+}
+
 // --- 5. Owner-only items (reported, never failed here) ---------------------
 const adsTxt = read('public/ads.txt').trim();
-if (!adsTxt || adsTxt.startsWith('#')) {
+if (!adsTxt || /pub-XXXXXXXX/.test(adsTxt)) {
   todos.push('public/ads.txt still holds the placeholder line - owner must paste the approved AdSense publisher line (ca-pub-...) before ads go live.');
 }
 if (!/adsbygoogle/.test(read('src/components/AdSlot.jsx'))) {
@@ -101,4 +120,4 @@ if (failed) {
   console.error('\ncheck-policy: FAILED');
   process.exit(1);
 }
-console.log('check-policy: OK (footer policy links, no ads in print/restricted routes, AdSlot guardrails intact)');
+console.log('check-policy: OK (footer policy links, no ads in print/method/restricted routes, <=1 in-content slot, AdSlot guardrails intact)');
