@@ -423,7 +423,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               {isHi ? (
                 <>
                   <p>
-                    ज़ायका पर प्रकाशित प्रत्येक रेसिपी स्पष्ट माप, संवेदी संकेतों और घरेलू रसोई की व्यावहारिकता पर केंद्रित होकर लिखी जाती है। हमारा मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। हम सत्यापित न होने वाले परीक्षण रिकॉर्ड का दावा नहीं करते; जहाँ परीक्षण संख्या, उपकरण विवरण या अंतिम परीक्षण तिथि दर्ज नहीं है, वहाँ स्पष्ट रूप से <strong>[लेखक से वास्तविक जानकारी आवश्यक]</strong> लिखा जाता है।
+                    ज़ायका पर प्रकाशित प्रत्येक रेसिपी स्पष्ट माप, संवेदी संकेतों और घरेलू रसोई की व्यावहारिकता पर केंद्रित होकर लिखी जाती है। हमारा मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। हम सत्यापित न होने वाले परीक्षण रिकॉर्ड का दावा नहीं करते; जहाँ परीक्षण संख्या, उपकरण विवरण या अंतिम परीक्षण तिथि दर्ज नहीं है, वहाँ वे प्रकाशित नहीं किए जाते।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">हर रेसिपी कैसे लिखी जाती है</h3>
@@ -477,13 +477,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
                   <p>
-                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे। प्रतिक्रिया जवाब समय: <strong>[लेखक से पुष्टि आवश्यक]</strong>।
+                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे।
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models, or last test dates are not yet documented, we mark them as <strong>[needs real information from the author]</strong>.
+                    Every recipe published on <strong>Zaayka (zaayka.in)</strong> is developed with a focus on clear measurements, sensory cues, and home-kitchen practicality. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records. Where specific test counts, equipment models or last test dates are not documented, we do not publish them.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">How Each Recipe Is Written</h3>
@@ -531,13 +531,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       We use a documented editorial review process for recipes published on Zaayka. Where specific records are not yet available, we disclose that clearly instead of making unverified claims.
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
-                      <li><strong>Documentation:</strong> Per-recipe test counts and last-tested dates are not yet documented: <strong>[needs real information from the author]</strong>. Recipes are re-reviewed when reader feedback points to a correction.</li>
-                      <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output, and cookware brands used: <strong>[needs real information from the author]</strong>.</li>
-                      <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. Any lab/nutrition testing: <strong>[needs real information from the author]</strong>.</li>
-                      <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Public change-log format/location: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>Documentation:</strong> Per-recipe test counts and last-tested dates are not published. Recipes are re-reviewed when reader feedback points to a correction.</li>
+                      <li><strong>Kitchen equipment:</strong> Recipes are written for domestic home kitchens (gas stove/induction, basic kadhai/pan/pressure cooker as applicable). Exact stove models, burner output and cookware brands used are not published.</li>
+                      <li><strong>What is measured:</strong> Ingredients (weight/volume/spoon measures), prep/cook/total time, heat cues, sensory doneness cues (texture, aroma, color), and serving yield. No laboratory nutrition testing is claimed; nutrition values are estimates (see Methodology).</li>
+                      <li><strong>How changes are recorded:</strong> Recipe updates should be logged with date, what changed, and reason (editorial review or reader feedback). Meaningful recipe updates are recorded on the Changelog page.</li>
                     </ul>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Last reviewed on: <strong>[needs real information from the author]</strong> (until a verified per-recipe test date is added to recipe pages/data).
+                      Per-recipe test dates are not published.
                     </p>
                   </div>
 
@@ -548,12 +548,12 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
                       <li><strong>Real home-kitchen photos:</strong> Prefer original photos taken during real cooking/prep in a home kitchen. No synthetic styling chemicals or inedible substitutes.</li>
-                      <li><strong>No stock images presented as original Zaayka test photos:</strong> If stock/licensed images are ever used temporarily, they must be clearly labeled and replaced with original photos. Current image source status per recipe: <strong>[needs real information from the author]</strong>.</li>
+                      <li><strong>No stock images presented as original Zaayka test photos:</strong> If stock/licensed images are ever used temporarily, they must be clearly labeled and replaced with original photos. Each recipe page shows its current image status (real photo or placeholder card).</li>
                       <li><strong>File naming:</strong> Use descriptive kebab-case names, e.g. <code>hyderabadi-dum-biryani-final-dish-home-kitchen.jpg</code> (include recipe slug, stage/angle, and source if needed).</li>
                       <li><strong>Alt text rule:</strong> Write descriptive, factual alt text that names the dish and visible context, e.g. "Hyderabadi chicken dum biryani in a handi with raita on the side." Avoid keyword stuffing.</li>
                     </ul>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Photography workflow/equipment and image rights confirmation: <strong>[needs real information from the author]</strong>.
+                      Photography workflow, equipment and image-rights details are not published.
                     </p>
                   </div>
 
@@ -564,7 +564,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
                   <p>
-                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made. Response time target: <strong>[needs real information from the author]</strong>.
+                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made.
                   </p>
                 </>
               )}
@@ -634,8 +634,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <div className="flex items-start gap-2.5">
                       <Clock className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'सहायता समय / प्रतिक्रिया समय:' : 'Support Hours / Response Time:'}</strong>
-                        <span>{isHi ? 'सोमवार से शनिवार: प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से पुष्टि आवश्यक]. प्रतिक्रिया समय: [लेखक से पुष्टि आवश्यक].' : 'Monday – Saturday: 10:00 AM – 6:00 PM IST [needs real information from the author]. Response time: [needs real information from the author].'}</span>
+                        <strong className="text-neutral-900 dark:text-white block">{isHi ? 'संपर्क:' : 'Contact:'}</strong>
+                        <span>{isHi ? 'ईमेल: hello@zaayka.in' : 'Email: hello@zaayka.in'}</span>
                       </div>
                     </div>
                   </div>

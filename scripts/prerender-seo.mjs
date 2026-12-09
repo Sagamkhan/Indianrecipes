@@ -459,8 +459,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'मिनट में टाइम किया, परिवार के अनुसार सर्विंग में ढाला हुआ। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
-        : 'Timed to the minute, scaled to your family, and written for an ordinary home kitchen. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is spelled out before you start.'
+        ? 'हर चरण में स्टेप टाइमर का पालन करें, और सर्विंग अपने परिवार के अनुसार बदलें। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, सामग्री, समय और संकेत हर रेसिपी में पहले से स्पष्ट दिए जाते हैं।'
+        : 'Follow step timers at every stage, and adjust servings for your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, each recipe spells out ingredients, timings and cues before you start.'
       }
     </p>
     <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">

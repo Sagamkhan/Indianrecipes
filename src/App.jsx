@@ -49,6 +49,7 @@ const AuthorPage = lazyWithRetry(() => import('./pages/AuthorPage'));
 const FamilyPreferencesPage = lazyWithRetry(() => import('./pages/FamilyPreferencesPage'));
 const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
+const ChangelogPage = lazyWithRetry(() => import('./pages/ChangelogPage'));
 const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
 
 // Lightweight & sleek warm loader for Suspense fallback
@@ -305,6 +306,10 @@ function AppContent() {
           onNavigate={navigate}
         />
       );
+    }
+
+    if (coreRoute === '/changelog') {
+      return <ChangelogPage onNavigate={navigate} />;
     }
 
     if (coreRoute === '/dashboard') {

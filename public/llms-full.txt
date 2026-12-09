@@ -682,7 +682,7 @@ Always choose fresh, whole or split unsalted cashews that are dry and free from 
 The art of Kaju Katli hinges entirely on how you grind the cashews. Pulse your dry cashews in your mixer grinder in short two-second bursts. Running the grinder continuously heats up the nuts, releasing their natural oils and turning your powder into a greasy paste instead of fine flour. Sift the ground powder through a medium mesh to remove coarse bits. For the syrup, cook sugar and water to a single-string consistency (one-tar chasni). Once the cashew powder is stirred in, cook on low flame for only four to six minutes until the mixture leaves the sides of the pan. Overcooking dries out the fudge, making it hard and crumbly instead of smooth and pliable. Knead the warm dough gently for two minutes before rolling between parchment sheets.
 
 #### 5. Best Ways to Serve, Pair & Store
-Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Store Kaju Katli in an airtight container. Shelf life and refrigeration guidance: [needs real information from the author]. Serve at room temperature for a softer texture.
+Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Store Kaju Katli in an airtight container. Serve at room temperature for a softer texture.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Kaju Katli and how do the built-in step timers work?**
@@ -781,7 +781,7 @@ Seek out coarsely ground gram flour, often labeled as 'Ladoo Besan' or 'Mota Bes
 Patience is the single most vital ingredient when roasting besan. The flour must be roasted in warm ghee on a gentle, low flame with continuous, rhythmic stirring for twenty-five to thirty minutes. You will know it is ready when the flour transforms from pale yellow to a warm golden-brown hue, becomes light and frothy, and releases an intoxicating nutty fragrance. When fully roasted, sprinkle two teaspoons of water over the hot besan; it will sizzle vigorously, creating millions of tiny granules that define the danedar texture. The most common mistake: adding the sugar while the roasted besan is still hot. If you mix sugar into hot besan, the sugar will melt into syrup, leaving you with runny paste that cannot be shaped into round ladoos. Always let it cool until just lukewarm.
 
 #### 5. Best Ways to Serve, Pair & Store
-Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Keep Besan Ladoo in an airtight container in a cool, dry place. Shelf life: [needs real information from the author]. They pair well with masala chai as a festive snack or gift.
+Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Keep Besan Ladoo in an airtight container in a cool, dry place. They pair well with masala chai as a festive snack or gift.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Besan Ladoo Recipe (Danedar, Diwali Special) and how do the built-in step timers work?**
@@ -839,7 +839,7 @@ In a wide bowl, rub flour with warm desi ghee for 4 minutes until it resembles c
 
 #### Step 2: Slow Roast Khoya to Golden Brown (8 mins) [Heat: Low-Medium Flame]
 Crumble fresh mawa into a non-stick pan. Roast on low-medium flame with constant stirring for 6 to 8 minutes until it melts, turns light pinkish-brown, and begins to release fragrant milk fat. Turn off heat and transfer to a bowl.
-- **Chef Pro Tip**: Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: [needs real information from the author].
+- **Chef Pro Tip**: Roasting mawa removes excess moisture and helps the filling stay drier during storage.
 - **Kitchen Caution**: Mawa scorches rapidly; keep flame strictly on low and stir non-stop.
 
 #### Step 3: Toast Coconut & Assemble Stuffing (5 mins) [Heat: Low Flame]
@@ -2450,7 +2450,7 @@ Use sifted all-purpose flour (maida) mixed with a pinch of ajwain and salt. Pure
 The dough for kachoris must be kneaded semi-soft and pliable—far softer than stiff samosa dough—so it can be pleated and flattened around the stuffing without tearing or creating thin leak spots. When flattening, use the heel of your palm to press gently from the center outward, leaving the center slightly thicker to cradle the spiced filling. The careful frying secret is temperature: slide kachoris into barely warm oil over the lowest possible flame. They must sit quietly on the bottom of the pan for eight to ten minutes before slowly floating to the surface like golden balls. Avoid these three fatal errors: frying in hot oil which produces unsightly surface blisters and raw interiors, over-grinding the dal into a fine paste, and failing to pinch the top pleats tightly which causes kachoris to burst open in the oil.
 
 #### 5. Best Ways to Serve, Pair & Store
-Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. Shelf life: [needs real information from the author]. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
+Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Khasta Moong Dal Kachori and how do the built-in step timers work?**
@@ -4094,7 +4094,7 @@ A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minu
 Bharwa-Style Karela Sabzi takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹83 (~₹21 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery. This is a masala sabzi with onion; it is not the separate dry karela fry, which is cooked without a gravy.
+Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery.
 
 ### Ingredients List (for 4 Servings)
 - 4 piece undefined [Vegetables]

@@ -843,7 +843,7 @@ const RAW_RECIPES = [
         heat_level: 'Low-Medium Flame',
         timer_seconds: 480,
         instruction: 'Crumble fresh mawa into a non-stick pan. Roast on low-medium flame with constant stirring for 6 to 8 minutes until it melts, turns light pinkish-brown, and begins to release fragrant milk fat. Turn off heat and transfer to a bowl.',
-        tip: 'Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: [needs real information from the author].',
+        tip: 'Roasting mawa removes excess moisture and helps the filling stay drier during storage.',
         caution: 'Mawa scorches rapidly; keep flame strictly on low and stir non-stop.'
       },
       {
@@ -4618,7 +4618,7 @@ const RAW_RECIPES = [
     festival_tags: [],
     image_url: '',
     image_placeholder: true,
-    description: 'Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery. This is a masala sabzi with onion; it is not the separate dry karela fry, which is cooked without a gravy.',
+    description: 'Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery.',
     description_hi: 'करेले की कड़वाहट कम होती है जब टुकड़ों पर नमक लगाकर कुछ देर रखा जाए। यह सब्ज़ी करेले पर नमक मलकर पोंछती है, फिर सूखे पैन में भूरा करके प्याज और कुछ सादे मसालों के साथ मिलाती है। यही नमक और सूखा भूनना इसे तीखा या पानी जैसा नहीं होने देता।',
     photo_guidance: 'Original home-kitchen photo required: no stock photos; use a clean kebab-case filename such as bharwa-style-karela-sabzi-home-kitchen.jpg; write descriptive factual alt text naming the dish and visible context, e.g. "Pan-fried bitter gourd slices with onion masala in a home kitchen." Replace the current image_url with the author’s real home-kitchen photo. If no real photo is available, mark this step as untested.',
     substitution_tip: 'If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild.',
