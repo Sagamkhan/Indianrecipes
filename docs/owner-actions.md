@@ -182,7 +182,10 @@ pending facts are tracked here and in §7 instead:
 - Official social profile handles (currently a visible placeholder).
 - Professional culinary training / certifications, if any.
 - Years of hands-on cooking experience, if stated.
-- Reader-response time target (shown on AuthorPage contact block).
+- Reader-response time target: RESOLVED by Kami #12 — the invented
+  "reply within 24 business hours" claim was removed from the contact
+  form (EN+HI) and the "purge within 24 hours" privacy line softened to
+  "promptly". Publish a specific target only if/when a real one exists.
 - `hello@zaayka.in` vs any other desk inbox that is actually monitored.
 
 ## 9. Decisions already prepared in code (just confirm or revert)

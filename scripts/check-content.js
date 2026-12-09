@@ -27,6 +27,10 @@ const FORBIDDEN = [
   { re: /\[needs\b|\[VERIFY\b|लेखक से (पुष्टि|वास्तविक जानकारी)/, label: 'placeholder marker in reader-facing text' },
   { re: /lorem ipsum/i, label: 'lorem ipsum placeholder' },
   { re: /TODO\(author\)/, label: 'TODO(author) in reader-facing text' },
+  // Kami #12: no invented support-response/deletion timers. Food-safety
+  // timings (refrigerate within 2 hours, freeze within 24 hours of cooking)
+  // are legitimate recipe content and intentionally not matched.
+  { re: /within \d+\s*business\s*hours|कार्य घंटों के भीतर|purge the record[^<]*within \d+\s*hours/i, label: 'invented contact/service timing promise' },
 ];
 
 function isCommentLine(trimmed) {
