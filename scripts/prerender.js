@@ -18,6 +18,7 @@
  */
 
 import fs from 'fs';
+import { getPrepMins, getCookMins, getTotalMins } from '../src/utils/recipeTime.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -88,8 +89,8 @@ function generateRecipeHtml(rawRecipe, lang = 'en') {
   const article = RECIPE_ARTICLES[slug] || {};
   const faqs = getRecipeFaqs(recipe, 180, lang);
 
-  const prepTime = recipe.prep_time_mins || 15;
-  const cookTime = recipe.cook_time_mins || 30;
+  const prepTime = getPrepMins(recipe);
+  const cookTime = getCookMins(recipe);
   const totalTime = prepTime + cookTime;
   const servings = recipe.servings || 4;
 
@@ -353,7 +354,7 @@ ${INITIAL_RECIPES.filter(r => (r.slug || r.id) !== slug).slice(0, 3).map(rel => 
   return `
 <a href="${relLink}" class="p-3 rounded-xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] hover:border-[#C2410C] transition block">
 <h3 class="text-xs font-bold text-neutral-900 dark:text-white truncate mb-0.5">${escapeHtml(relLoc.title)}</h3>
-<p class="text-[11px] text-neutral-500">${escapeHtml(relLoc.cuisine_region || (isHindi ? 'भारतीय' : 'Indian'))} • ${(relLoc.prep_time_mins || 15) + (relLoc.cook_time_mins || 30)} ${isHindi ? 'मिनट' : 'mins'}</p>
+<p class="text-[11px] text-neutral-500">${escapeHtml(relLoc.cuisine_region || (isHindi ? 'भारतीय' : 'Indian'))} • ${getTotalMins(relLoc)} ${isHindi ? 'मिनट' : 'mins'}</p>
 </a>`;
 }).join('')}
 </div>
@@ -421,7 +422,7 @@ ${INITIAL_RECIPES.map(rec => {
 </div>
 </div>
 <div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
-<span>⏱️ ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} mins</span>
+<span>⏱️ ${getTotalMins(loc)} mins</span>
 <a href="/recipe/${slug}" class="font-bold text-[#C2410C] hover:underline">View Recipe →</a>
 </div>
 </article>`;
@@ -591,7 +592,7 @@ ${INITIAL_RECIPES.map(rec => {
 </div>
 </div>
 <div class="pt-2.5 mt-2 border-t border-[#F3E5D8] flex items-center justify-between text-xs text-neutral-500">
-<span>⏱️ ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} मिनट</span>
+<span>⏱️ ${getTotalMins(loc)} मिनट</span>
 <a href="/hi/recipe/${slug}" class="font-bold text-[#C2410C] hover:underline">रेसिपी देखें →</a>
 </div>
 </article>`;
@@ -662,7 +663,7 @@ ${INITIAL_RECIPES.map(r => {
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/recipe/${slug}">${escapeHtml(loc.title)}</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(loc.description)}</p>
-<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'Indian')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} mins</span>
+<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'Indian')} • ${getTotalMins(loc)} mins</span>
 </li>`;
 }).join('')}
 </ul>`
@@ -814,7 +815,7 @@ ${INITIAL_RECIPES.map(r => {
 <li class="p-3 bg-white dark:bg-neutral-800 rounded-xl border border-orange-100">
 <h3 class="font-bold text-sm text-neutral-900 dark:text-white mb-1"><a href="/hi/recipe/${slug}">${escapeHtml(loc.title)}</a></h3>
 <p class="text-neutral-500 mb-1">${escapeHtml(loc.description)}</p>
-<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'भारतीय')} • ${(loc.prep_time_mins || 15) + (loc.cook_time_mins || 30)} मिनट</span>
+<span class="text-[#C2410C] font-semibold">${escapeHtml(loc.cuisine_region || 'भारतीय')} • ${getTotalMins(loc)} मिनट</span>
 </li>`;
 }).join('')}
 </ul>`

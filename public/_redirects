@@ -70,6 +70,8 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/recipe/dahi-bhalla-chaat /hi/recipe/delhi-style-crispy-aloo-tikki-chaat 301
 /recipe/holi-gujiya       /recipe/mawa-gujiya           301
 /hi/recipe/holi-gujiya    /hi/recipe/mawa-gujiya        301
+/recipe/gujiya            /recipe/mawa-gujiya           301
+/hi/recipe/gujiya         /hi/recipe/mawa-gujiya        301
 /recipe/sabudana-khichdi  /recipe/sabudana-khichdi-navratri-vrat 301
 /hi/recipe/sabudana-khichdi /hi/recipe/sabudana-khichdi-navratri-vrat 301
 /recipe/kuttu-puri-aloo   /recipe/sabudana-khichdi-navratri-vrat 301

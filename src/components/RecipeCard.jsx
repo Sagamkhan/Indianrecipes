@@ -4,7 +4,9 @@ import { motion } from 'framer-motion';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import OptimizedImage from './OptimizedImage';
+import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 import { getRegionBadge } from '../utils/recipeLabels';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const { toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes() || {};
@@ -43,13 +45,19 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       
       {/* Top Media & Tags */}
       <div className="relative aspect-4/3 overflow-hidden cursor-pointer" onClick={() => onSelectRecipe(recipe)}>
-        <OptimizedImage
-          src={recipe.image_url}
-          alt={`${recipe.title} dish`}
-          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
-          aspectRatio="aspect-4/3"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+        {recipe.image_placeholder || !recipe.image_url ? (
+          <RecipeImagePlaceholder recipe={recipe} className="group-hover:scale-[1.02] transition-transform duration-700 ease-out" />
+        ) : (
+          <>
+            <OptimizedImage
+              src={recipe.image_url}
+              alt={`${recipe.title} dish`}
+              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+              aspectRatio="aspect-4/3"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+          </>
+        )}
 
         {/* Region & Cuisine Tag */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
@@ -108,7 +116,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
         <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800">
           <span className="flex items-center gap-1 font-medium">
             <Clock className="w-3.5 h-3.5 text-zaayka-600" />
-            {recipe.prep_time_mins + recipe.cook_time_mins} {t('mins', 'mins')}
+            {getTotalMins(recipe)} {t('mins', 'mins')}
           </span>
           <span className="flex items-center gap-1 font-medium">
             <Users className="w-3.5 h-3.5 text-amber-500" />

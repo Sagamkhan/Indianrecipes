@@ -8,28 +8,6 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useAuth } from '../context/AuthContext';
 
-// October 2024 Seed Data for Cooking History
-const OCT_2024_COOKED_DAYS = {
-  5: { label: 'Veg Pulao', servings: 4, name: 'Veg Pulao', time: '5 Oct 2024 • 19:00', image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=300&auto=format&fit=crop&q=80' },
-  9: { label: 'Curry & Rice', servings: 3, name: 'Curry & Rice', time: '9 Oct 2024 • 13:10', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop&q=80' },
-  12: { label: 'Paneer Butter Masala', servings: 4, name: 'Paneer Butter Masala', time: '12 Oct 2024 • 20:15', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&auto=format&fit=crop&q=80' },
-  14: { label: 'Biryani', servings: 5, name: 'Biryani', time: '14 Oct 2024 • 19:30', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&auto=format&fit=crop&q=80' },
-  16: { label: 'Butter Chicken', servings: 4, name: 'Butter Chicken', time: '16 Oct 2024 • 20:30', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=300&auto=format&fit=crop&q=80' },
-  19: { label: 'Dal Makhani', servings: 4, name: 'Dal Makhani', time: '19 Oct 2024 • 12:45', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop&q=80' },
-  21: { label: 'Masala Dosa', servings: 2, name: 'Masala Dosa', time: '21 Oct 2024 • 19:15', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=300&auto=format&fit=crop&q=80' },
-  24: { label: 'Gulab Jamun', servings: 6, name: 'Gulab Jamun', time: '24 Oct 2024 • 18:00', image: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=300&auto=format&fit=crop&q=80' },
-  26: { label: 'Palak Paneer', servings: 4, name: 'Palak Paneer', time: '26 Oct 2024 • 20:00', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&auto=format&fit=crop&q=80' },
-  28: { label: 'Aloo Gobi', servings: 3, name: 'Aloo Gobi', time: '28 Oct 2024 • 13:30', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80' },
-  30: { label: 'Dum Biryani', servings: 5, name: 'Hyderabadi Dum Biryani', time: '30 Oct 2024 • 19:45', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&auto=format&fit=crop&q=80' }
-};
-
-const SEED_ACTIVITIES = [
-  { id: 'act-1', name: 'Biryani', servings: 5, time: '14 Oct 2024 • 19:30', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&auto=format&fit=crop&q=80' },
-  { id: 'act-2', name: 'Paneer Butter Masala', servings: 4, time: '12 Oct 2024 • 20:15', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&auto=format&fit=crop&q=80' },
-  { id: 'act-3', name: 'Curry & Rice', servings: 3, time: '9 Oct 2024 • 13:10', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop&q=80' },
-  { id: 'act-4', name: 'Veg Pulao', servings: 4, time: '5 Oct 2024 • 19:00', image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=300&auto=format&fit=crop&q=80' }
-];
-
 export default function DashboardPage({ onNavigate, onSelectRecipe }) {
   const { recipes } = useRecipes();
   const { user } = useAuth();
@@ -63,17 +41,13 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
   const [showFullHistory, setShowFullHistory] = useState(false);
   const [historyMonth, setHistoryMonth] = useState('October 2024');
 
-  // October 2024 starts on Tuesday (index 2 when Sunday is 0), has 31 days
+  // October 2024 starts on Tuesday (index 2 when Sunday is 0), has 31 days.
+  // No cooked days are seeded: markers appear only for real logged cooking.
   const calendarGrid = useMemo(() => {
     // 2 empty slots for Sunday, Monday before 1st Oct
     const cells = [{ empty: true }, { empty: true }];
     for (let d = 1; d <= 31; d++) {
-      const cooked = OCT_2024_COOKED_DAYS[d];
-      cells.push({
-        day: d,
-        cooked: Boolean(cooked),
-        label: cooked ? cooked.label : null
-      });
+      cells.push({ day: d, cooked: false, label: null });
     }
     // Pad to 35 cells (2 empty slots at end)
     while (cells.length < 35) {
@@ -82,22 +56,13 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
     return cells;
   }, []);
 
-  const displayedRecentActivities = useMemo(() => {
-    if (selectedDay && OCT_2024_COOKED_DAYS[selectedDay]) {
-      const item = OCT_2024_COOKED_DAYS[selectedDay];
-      return [{ id: `sel-${selectedDay}`, name: item.name, servings: item.servings, time: item.time, image: item.image }];
-    }
-    if (showFullHistory) {
-      return Object.entries(OCT_2024_COOKED_DAYS).map(([d, item]) => ({
-        id: `full-${d}`,
-        name: item.name,
-        servings: item.servings,
-        time: item.time,
-        image: item.image
-      }));
-    }
-    return SEED_ACTIVITIES;
-  }, [selectedDay, showFullHistory]);
+  // No seeded activities: this list stays empty until real cooking history is wired in.
+  const displayedRecentActivities = useMemo(() => [], [selectedDay, showFullHistory]);
+
+  const cookedDaysThisMonth = useMemo(
+    () => calendarGrid.filter((c) => c.cooked).length,
+    [calendarGrid]
+  );
 
   // Today's Recipe object
   const todayRecipe = useMemo(() => {
@@ -107,7 +72,7 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
       description: 'Classic creamy tomato gravy with tender chicken',
       cook_time_mins: 45,
       servings: 4,
-      image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80'
+      image_url: ''
     };
   }, [recipes]);
 
@@ -251,9 +216,11 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                 Cooking History
               </h2>
             </div>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">
-              12 Cooked
-            </span>
+            {cookedDaysThisMonth > 0 && (
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">
+                {cookedDaysThisMonth} Cooked
+              </span>
+            )}
           </div>
 
           {/* Card Body */}
@@ -356,6 +323,16 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
 
               {/* Activity rows */}
               <div className="space-y-2.5">
+                {displayedRecentActivities.length === 0 && (
+                  <div className="p-5 text-center rounded-xl bg-[#FAF6F0] dark:bg-[#161616] border border-[#EFE5D8] dark:border-[#2E2E2E] text-xs space-y-1">
+                    <p className="text-neutral-600 dark:text-neutral-300 font-medium">
+                      No cooking activity recorded yet.
+                    </p>
+                    <p className="text-neutral-500 dark:text-neutral-400">
+                      Cook a recipe and it will show up here.
+                    </p>
+                  </div>
+                )}
                 {displayedRecentActivities.map((act) => (
                   <div
                     key={act.id}
@@ -363,11 +340,20 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                     className="p-3 sm:p-3.5 rounded-xl border border-neutral-100 dark:border-[#2E2E2E] bg-white dark:bg-[#161616] hover:border-orange-200 dark:hover:border-neutral-700 shadow-xs transition flex items-center justify-between gap-3 cursor-pointer"
                   >
                     {/* Dish thumbnail */}
-                    <img
-                      src={act.image}
-                      alt={act.name}
-                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shadow-xs shrink-0"
-                    />
+                    {act.image ? (
+                      <img
+                        src={act.image}
+                        alt={act.name}
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shadow-xs shrink-0"
+                      />
+                    ) : (
+                      <div
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 border border-orange-200/60 dark:border-neutral-700 shadow-xs shrink-0 flex items-center justify-center text-[#9A3412] dark:text-orange-400 font-black text-sm"
+                        aria-hidden="true"
+                      >
+                        {(act.name || '?').charAt(0).toUpperCase()}
+                      </div>
+                    )}
 
                     {/* Timestamp + Recipe Name + Servings */}
                     <div className="flex-1 min-w-0">
@@ -400,7 +386,9 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
                 </div>
                 <div>
                   <p className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white leading-tight">
-                    12 recipes cooked this month
+                    {cookedDaysThisMonth > 0
+                      ? `${cookedDaysThisMonth} recipe${cookedDaysThisMonth === 1 ? '' : 's'} cooked this month`
+                      : 'No recipes cooked this month'}
                   </p>
                   <p className="text-[11px] text-neutral-500 dark:text-[#A1A1AA] font-medium">
                     October 2024 activity log
@@ -409,12 +397,14 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
               </div>
 
               {/* Clickable orange link "View full history →" */}
-              <button
-                onClick={() => setShowFullHistory(!showFullHistory)}
-                className="text-xs sm:text-sm font-bold text-[#F97316] hover:underline cursor-pointer flex items-center gap-1 shrink-0 transition"
-              >
-                <span>{showFullHistory ? 'Show Recent ↑' : 'View full history →'}</span>
-              </button>
+              {displayedRecentActivities.length > 0 && (
+                <button
+                  onClick={() => setShowFullHistory(!showFullHistory)}
+                  className="text-xs sm:text-sm font-bold text-[#F97316] hover:underline cursor-pointer flex items-center gap-1 shrink-0 transition"
+                >
+                  <span>{showFullHistory ? 'Show Recent ↑' : 'View full history →'}</span>
+                </button>
+              )}
             </div>
 
           </div>

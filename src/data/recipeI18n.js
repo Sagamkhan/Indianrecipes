@@ -26,6 +26,7 @@ import {
   getCleanRecipeTitle,
   getCleanRecipeDescription
 } from './recipeTitlesI18n.js';
+import { getPrepMins, getCookMins } from '../utils/recipeTime.js';
 
 export {
   hasDevanagari,
@@ -707,8 +708,8 @@ export function getRecipeFaqs(recipe, estCost = 180, lang = 'en') {
   const slug = recipe?.slug || recipe?.id || '';
   const title = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en');
   const servings = recipe?.servings || 4;
-  const prep = recipe?.prep_time_mins || 15;
-  const cook = recipe?.cook_time_mins || 30;
+  const prep = getPrepMins(recipe);
+  const cook = getCookMins(recipe);
   const total = prep + cook;
   const sensory = getRecipeSensoryGuide(slug, isHi ? 'hi' : 'en');
 

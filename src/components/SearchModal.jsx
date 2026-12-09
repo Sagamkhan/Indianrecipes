@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Search, X, Flame, Clock, ArrowRight } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
+import { getTotalMins } from '../utils/recipeTime.js';
+import { ZaaykaEmblem } from './ZaaykaLogo';
 
 export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
   const { recipes } = useRecipes();
@@ -66,15 +68,24 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
                 className="flex items-center justify-between p-3 rounded-xl hover:bg-brand-peach/40 dark:hover:bg-brand-darkBorder cursor-pointer transition group"
               >
                 <div className="flex items-center gap-3">
-                  <img
-                    src={recipe.image_url?.includes('images.unsplash.com') ? `${recipe.image_url.split('?')[0]}?w=96&h=96&auto=format&fit=crop&q=70` : recipe.image_url}
-                    alt={recipe.title}
-                    width="48"
-                    height="48"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-12 h-12 rounded-xl object-cover"
-                  />
+                  {recipe.image_url ? (
+                    <img
+                      src={recipe.image_url}
+                      alt={recipe.title}
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-12 h-12 rounded-xl object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="w-12 h-12 rounded-xl bg-[#FCEEE3] dark:bg-[#251D18] border border-orange-200/60 dark:border-neutral-800 flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <ZaaykaEmblem className="w-6 h-6" />
+                    </div>
+                  )}
                   <div>
                     <div className="text-xs sm:text-sm font-bold text-brand-charcoal dark:text-neutral-100 group-hover:text-[#C2410C] transition-colors">
                       {recipe.title}
@@ -84,7 +95,7 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
                       <span>•</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#C2410C] dark:text-orange-400" />
-                        {recipe.prep_time_mins + recipe.cook_time_mins} mins
+                        {getTotalMins(recipe)} mins
                       </span>
                     </span>
                   </div>

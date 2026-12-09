@@ -8,6 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+const { getPrepMins, getCookMins, getTotalMins } = await import('../src/utils/recipeTime.js');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,8 +85,8 @@ export async function generateLlmsTxt() {
   for (const r of INITIAL_RECIPES) {
     const diet = r.dietary_type === 'veg' ? 'Vegetarian' : (r.dietary_type === 'non_veg' ? 'Non-Vegetarian' : 'Vegetarian');
     const cat = r.category_label || r.cuisine_region || 'Indian Classic';
-    const prep = r.prep_time_mins || 15;
-    const cook = r.cook_time_mins || 30;
+    const prep = getPrepMins(r);
+    const cook = getCookMins(r);
     const desc = (r.description || '').replace(/\s+/g, ' ').trim();
     lines.push(`- [${r.title}](${BASE_URL}/recipe/${r.slug}): ${desc} (${cat} | Prep: ${prep}m, Cook: ${cook}m | ${diet}).`);
   }
@@ -153,8 +154,8 @@ export async function generateLlmsFullTxt() {
     const slug = r.slug || r.id;
     const url = `${BASE_URL}/recipe/${slug}`;
     const diet = r.dietary_type === 'veg' ? 'Vegetarian' : (r.dietary_type === 'non_veg' ? 'Non-Vegetarian' : 'Vegetarian');
-    const prep = r.prep_time_mins || 15;
-    const cook = r.cook_time_mins || 30;
+    const prep = getPrepMins(r);
+    const cook = getCookMins(r);
     const totalTime = prep + cook;
     const servings = r.servings || 4;
     const cost = estimateRecipeTotalCost(r.ingredients, servings, servings);

@@ -22,9 +22,9 @@ import {
   formatCookedToday, 
   getLocalizedFestivalLabel 
 } from '../utils/localizationFormatters';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
 // Live Animated Ticker Messages for Hero Header
 const HERO_TICKERS = [
@@ -48,7 +48,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'hyderabadi-dum-biryani',
     rank: '#1 Trending in India',
     rankNumber: '01',
-    title: 'Hyderabadi Shahi Dum Biryani',
+    title: 'Hyderabadi Chicken Dum Biryani',
     shortTitle: 'Shahi Dum Biryani',
     categoryLabel: '🔥 #1 Trending Dish',
     cuisine_region: 'Hyderabadi',
@@ -56,13 +56,10 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 35,
     cook_time_mins: 45,
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 1840,
-    cooked_today: '1,840+ cooked today',
     trendBadge: '👑 National #1 Viral Dish',
     subtitle: 'Slow Cooked Spices',
     accentBadge: 'Dum Handi Special',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=750&auto=format&fit=crop&q=72',
+    image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
     description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and whole spices.'
   },
   {
@@ -70,7 +67,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'paneer-butter-masala',
     rank: '#2 Trending in India',
     rankNumber: '02',
-    title: 'Restaurant Style Paneer Butter Masala',
+    title: 'Shahi Paneer Butter Masala',
     shortTitle: 'Paneer Butter Masala',
     categoryLabel: '🧈 #2 Trending Gravy',
     cuisine_region: 'North Indian',
@@ -78,13 +75,10 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 15,
     cook_time_mins: 25,
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 1520,
-    cooked_today: '1,520+ cooked today',
     trendBadge: '🧈 Most Loved Veg Gravy',
     subtitle: 'Rich Cashew Makhani Gravy',
     accentBadge: 'Vegetarian Favorite',
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=70',
+    image_url: '/images/recipes/paneer-butter-masala.webp',
     description: 'Velvety smooth tomato-cashew makhani gravy with tender cottage cheese cubes, finished with fragrant kasuri methi and fresh cream.'
   },
   {
@@ -92,21 +86,18 @@ const HERO_SLIDER_RECIPES = [
     slug: 'mutton-curry',
     rank: '#3 Trending in India',
     rankNumber: '03',
-    title: 'Kolkata Shahi Mutton Dum Biryani',
-    shortTitle: 'Kolkata Mutton Biryani',
+    title: 'Homestyle Mutton Curry (Slow-Simmered)',
+    shortTitle: 'Homestyle Mutton Curry',
     categoryLabel: '🍖 #3 Trending Feast',
     cuisine_region: 'Mughlai',
     cook_time_display: '60 min',
     prep_time_mins: 30,
     cook_time_mins: 60,
     difficulty: 'Hard',
-    rating: 4.9,
-    reviews: 1420,
-    cooked_today: '1,420+ cooked today',
     trendBadge: '✨ Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
     accentBadge: 'Heritage',
-    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=70',
+    image_url: '',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.'
   },
   {
@@ -114,7 +105,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'butter-chicken',
     rank: '#4 Trending in India',
     rankNumber: '04',
-    title: 'Delhi Shahi Butter Chicken Makhani',
+    title: 'Butter Chicken (Murgh Makhani)',
     shortTitle: 'Butter Chicken',
     categoryLabel: '🍗 #4 Trending Classic',
     cuisine_region: 'Delhi',
@@ -122,37 +113,12 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 20,
     cook_time_mins: 35,
     difficulty: 'Medium',
-    rating: 4.8,
-    reviews: 1680,
-    cooked_today: '1,680+ cooked today',
     trendBadge: '🍗 All-Time National Favorite',
     subtitle: 'Silky Velvet Makhani',
     accentBadge: 'Chef Signature',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=70',
+    image_url: '/images/recipes/butter-chicken.webp',
     description: 'Charred tandoori chicken tikka pieces in a silky, mildly sweet buttery tomato gravy infused with fenugreek.'
   },
-  {
-    id: 'trending-5',
-    slug: 'gulab-jamun',
-    rank: '#5 Trending in India',
-    rankNumber: '05',
-    title: 'Shahi Kesari Sheer Khurma',
-    shortTitle: 'Sheer Khurma',
-    categoryLabel: '🍨 #5 Trending Dessert',
-    cuisine_region: 'North Indian',
-    cook_time_display: '25 min',
-    prep_time_mins: 15,
-    cook_time_mins: 25,
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 950,
-    cooked_today: '950+ cooked today',
-    trendBadge: '✨ Festive Sweet',
-    subtitle: 'Whole Milk & Roasted Nuts',
-    accentBadge: 'Festive Delight',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=70',
-    description: 'Traditional rich festive dessert made with whole milk, fine roasted vermicelli, soaked dry dates, and ghee-roasted nuts.'
-  }
 ];
 
 // Festival & Special Day Categories
@@ -179,9 +145,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 642,
-    image_url: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/kaju-katli.webp',
     description: 'Diamond cut delicate cashew fudge infused with cardamom and topped with traditional silver vark.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -201,15 +165,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'diwali-2',
     slug: 'besan-ladoo',
-    title: 'Ghee Roasted Besan Ladoo',
+    title: 'Besan Ladoo Recipe (Danedar, Diwali Special)',
     category: 'diwali',
     categoryLabel: 'Diwali Special',
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 498,
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laddu_Sweet.JPG/960px-Laddu_Sweet.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+    image_url: '/images/recipes/besan-ladoo.webp',
     description: 'Aromatic roasted gram flour spherical sweets flavored with green cardamom, roasted almonds, and desi ghee.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -226,34 +188,6 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Shape firmly into tight round ladoos and garnish with almond slivers.', timer_seconds: 360, tip: 'Roll between palms for a glossy finish.' }
     ]
   },
-  {
-    id: 'diwali-3',
-    slug: 'mawa-gujiya',
-    title: 'Crispy Mawa Gujiya',
-    category: 'diwali',
-    categoryLabel: 'Diwali Special',
-    prepTime: '30 min',
-    cookTime: '25 min',
-    difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 580,
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-    description: 'Crispy golden pastry pockets stuffed with slow-roasted khoya (mawa), dry coconut, raisins, and pistachios.',
-    cuisine_region: 'Awadhi',
-    dietary_type: 'veg',
-    servings: 6,
-    ingredients: [
-      { name: 'All Purpose Flour (Maida)', quantity: 250, unit: 'g' },
-      { name: 'Fresh Mawa (Khoya)', quantity: 200, unit: 'g' },
-      { name: 'Powdered Sugar', quantity: 100, unit: 'g' },
-      { name: 'Ghee for frying', quantity: 300, unit: 'ml' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Knead firm maida dough with ghee moyan and rest covered for 20 mins.', timer_seconds: 600, tip: 'Adequate ghee moyan helps create a flaky crust.' },
-      { step_number: 2, instruction: 'Roast mawa until fragrant pink, cool and mix with sugar and chopped dry fruits.', timer_seconds: 400, tip: 'Do not overheat mawa.' },
-      { step_number: 3, instruction: 'Roll thin puris, stuff with mawa, crimp edges with fork or mould, and deep fry golden.', timer_seconds: 500, tip: 'Fry on medium-low flame for crispy crust.' }
-    ]
-  },
 
   // Eid Special
   {
@@ -265,9 +199,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '45 min',
     difficulty: 'Medium',
-    rating: 5.0,
-    reviews: 980,
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
     description: 'Slow-cooked layered basmati rice and marinated tender chicken sealed with dough and steamed on fragrant dum.',
     cuisine_region: 'Hyderabadi',
     dietary_type: 'non_veg',
@@ -288,15 +220,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'eid-2',
     slug: 'mutton-curry',
-    title: 'Kolkata Shahi Mutton Dum Biryani',
+    title: 'Homestyle Mutton Curry (Slow-Simmered)',
     category: 'eid',
     categoryLabel: 'Eid Special',
     prepTime: '40 min',
     cookTime: '60 min',
     difficulty: 'Hard',
-    rating: 4.9,
-    reviews: 615,
-    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.',
     cuisine_region: 'Kolkata',
     dietary_type: 'non_veg',
@@ -314,77 +244,18 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Layer mutton gravy, fried potatoes, rice, saffron milk, and meetha ittar; steam on dum over tawa.', timer_seconds: 1800, tip: 'Keep a heavy weight on the lid during dum.' }
     ]
   },
-  {
-    id: 'eid-3',
-    slug: 'gulab-jamun',
-    title: 'Shahi Sheer Khurma',
-    category: 'eid',
-    categoryLabel: 'Eid Special',
-    prepTime: '15 min',
-    cookTime: '25 min',
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 432,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Traditional rich festive Eid dessert made with whole milk, fine roasted vermicelli, soaked dry dates (chhuara), and nuts.',
-    cuisine_region: 'Mughlai',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Full Cream Milk', quantity: 1, unit: 'liter' },
-      { name: 'Fine Seviyan (Vermicelli)', quantity: 70, unit: 'g' },
-      { name: 'Dry Dates (Chhuara)', quantity: 5, unit: 'pieces' },
-      { name: 'Ghee & Mixed Nuts', quantity: 3, unit: 'tbsp' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Soak sliced dry dates in warm milk for 30 mins; roast nuts and seviyan in ghee until golden.', timer_seconds: 300, tip: 'Roast seviyan gently to avoid burning.' },
-      { step_number: 2, instruction: 'Bring whole milk to a rolling boil and simmer on low heat until reduced by one-fourth.', timer_seconds: 720, tip: 'Stir bottom frequently.' },
-      { step_number: 3, instruction: 'Add roasted seviyan, dates, nuts, sugar, and crushed cardamom; simmer for 8 minutes until creamy.', timer_seconds: 480, tip: 'Serve warm or chilled.' }
-    ]
-  },
 
   // Holi
   {
-    id: 'holi-1',
-    slug: 'gulab-jamun',
-    title: 'Kesari Badaam Thandai',
-    category: 'holi',
-    categoryLabel: 'Holi Special',
-    prepTime: '15 min',
-    cookTime: '10 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 380,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Cooling Holi drink infused with ground almonds, fennel seeds, watermelon seeds, black pepper, and saffron.',
-    cuisine_region: 'Banarasi',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Chilled Milk', quantity: 1, unit: 'liter' },
-      { name: 'Almonds & Pistachios', quantity: 0.5, unit: 'cup' },
-      { name: 'Fennel (Saunf)', quantity: 1.5, unit: 'tbsp' },
-      { name: 'Black Peppercorns', quantity: 1, unit: 'tsp' },
-      { name: 'Kesar & Rose Petals', quantity: 1, unit: 'pinch' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Soak almonds, poppy seeds, fennel, and melon seeds in warm water for 2 hours.', timer_seconds: 300, tip: 'Peel almond skins for extra smooth drink.' },
-      { step_number: 2, instruction: 'Grind into an ultra-smooth aromatic paste with black pepper and rose water.', timer_seconds: 240, tip: 'Add a splash of milk while grinding.' },
-      { step_number: 3, instruction: 'Whisk paste with chilled boiled milk and saffron; strain and serve over crushed ice.', timer_seconds: 180, tip: 'Chill for 1 hour before serving.' }
-    ]
-  },
-  {
     id: 'holi-2',
     slug: 'delhi-style-crispy-aloo-tikki-chaat',
-    title: 'Delhi Dahi Bhalla Chaat',
+    title: 'Delhi Street-Style Crispy Aloo Tikki Chaat',
     category: 'holi',
     categoryLabel: 'Holi Special',
     prepTime: '30 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 512,
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Soft urad dal vadas soaked in whipped yogurt, topped with tangy imli chutney and roasted cumin.',
     cuisine_region: 'Delhi Street Food',
     dietary_type: 'veg',
@@ -404,15 +275,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'holi-3',
     slug: 'mawa-gujiya',
-    title: 'Holi Khoya & Dry-Fruit Gujiya',
+    title: 'Crispy Mawa Gujiya (Karanji)',
     category: 'holi',
     categoryLabel: 'Holi Special',
     prepTime: '25 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 440,
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+    image_url: '/images/recipes/mawa-gujiya.webp',
     description: 'Festive crescent-shaped dumplings with a flaky pastry shell stuffed with roasted khoya, grated coconut, and cardamom.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -440,9 +309,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 420,
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Perfect non-sticky tapioca pearls tossed with coarse roasted peanuts, boiled potatoes, green chillies, and sendha namak.',
     cuisine_region: 'Maharashtrian',
     dietary_type: 'veg',
@@ -459,76 +326,18 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Heat ghee, temper cumin, chillies and potatoes, add sabudana and cook covered for 4 minutes until translucent.', timer_seconds: 240, tip: 'Finish with lemon juice and fresh coriander.' }
     ]
   },
-  {
-    id: 'navratri-2',
-    slug: 'sabudana-khichdi-navratri-vrat',
-    title: 'Kuttu Puri & Vrat Wale Aloo',
-    category: 'navratri',
-    categoryLabel: 'Navratri / Vrat',
-    prepTime: '20 min',
-    cookTime: '20 min',
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 360,
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
-    description: 'Crispy buckwheat (kuttu) flatbreads paired with a comforting spiced potato curry tempered with cumin and rock salt (sendha namak).',
-    cuisine_region: 'North Indian',
-    dietary_type: 'veg',
-    servings: 3,
-    ingredients: [
-      { name: 'Kuttu Atta (Buckwheat)', quantity: 1.5, unit: 'cups' },
-      { name: 'Mashed Boiled Potatoes', quantity: 2, unit: 'pieces' },
-      { name: 'Sendha Namak & Cumin', quantity: 1, unit: 'tsp' },
-      { name: 'Desi Ghee', quantity: 200, unit: 'ml' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Knead kuttu flour with boiled mashed potato without adding water.', timer_seconds: 300, tip: 'Potato binds the gluten-free buckwheat dough.' },
-      { step_number: 2, instruction: 'Pat between greased plastic sheets into round puris and fry in hot ghee until puffed.', timer_seconds: 240, tip: 'Fry on high heat so puris puff immediately.' },
-      { step_number: 3, instruction: 'Simmer crushed boiled potatoes in cumin, tomato, and sendha namak gravy for 8 minutes.', timer_seconds: 480, tip: 'Garnish with fresh green coriander.' }
-    ]
-  },
-  {
-    id: 'navratri-3',
-    slug: 'gulab-jamun',
-    title: 'Samak Rice Kesari Kheer',
-    category: 'navratri',
-    categoryLabel: 'Navratri / Vrat',
-    prepTime: '10 min',
-    cookTime: '20 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 290,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Creamy barnyard millet pudding simmered with reduced whole milk, fragrant saffron, green cardamom, and toasted pistachios.',
-    cuisine_region: 'North Indian',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Samak Rice (Barnyard Millet)', quantity: 0.5, unit: 'cup' },
-      { name: 'Whole Milk', quantity: 1, unit: 'liter' },
-      { name: 'Sugar / Jaggery', quantity: 0.5, unit: 'cup' },
-      { name: 'Saffron & Cardamom', quantity: 1, unit: 'pinch' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Rinse samak rice and saute lightly in 1 tsp ghee for 2 minutes.', timer_seconds: 120, tip: 'Light roasting gives nutty aroma.' },
-      { step_number: 2, instruction: 'Add boiling full cream milk and simmer on low flame until rice grains turn soft and creamy.', timer_seconds: 720, tip: 'Stir frequently to prevent scorching.' },
-      { step_number: 3, instruction: 'Stir in sugar, saffron soaked in warm milk, and crushed cardamom; cook 3 mins and serve.', timer_seconds: 180, tip: 'Garnish with slivered almonds.' }
-    ]
-  },
 
   // Ganesh Chaturthi
   {
     id: 'ganesh-1',
     slug: 'halwai-style-crispy-khasta-moong-dal-kachori',
-    title: 'Amritsari Mathri & Meethi Feni',
+    title: 'Halwai-Style Crispy Khasta Moong Dal Kachori',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '20 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 310,
-    image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -548,15 +357,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'ganesh-2',
     slug: 'aloo-gobhi-matar',
-    title: 'Punjabi Shahi Dum Aloo',
+    title: 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 415,
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/aloo-gobhi-matar.webp',
     description: 'Golden baby potatoes simmered in a luscious curd and cashew gravy perfumed with roasted kasuri methi and whole spices.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -576,15 +383,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'ganesh-3',
     slug: 'mysore-pak',
-    title: 'Varanasi Kesari Phirni',
+    title: 'Mysore Pak (Soft Ghee Sweet, Home Method)',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
     cookTime: '20 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 375,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Classic slow-cooked ground basmati rice pudding set in chilled earthenware shikoras, scented with saffron and rose water.',
     cuisine_region: 'Awadhi',
     dietary_type: 'veg',
@@ -606,15 +411,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'onam-1',
     slug: 'butter-chicken',
-    title: 'Butter Chicken Masala',
+    title: 'Butter Chicken (Murgh Makhani)',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 840,
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/butter-chicken.webp',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
     cuisine_region: 'Punjabi',
     dietary_type: 'non_veg',
@@ -640,9 +443,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 730,
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/paneer-butter-masala.webp',
     description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -662,15 +463,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'onam-3',
     slug: 'chole-bhature',
-    title: 'Amritsari Pindi Chole Bhature',
+    title: 'Authentic Amritsari Pindi Chole & Bhature',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '25 min',
     cookTime: '35 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 910,
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/chole-bhature.webp',
     description: 'Dark, spice-rich chickpeas slow-cooked with tea leaf decoction and anardana, served alongside balloon-puffed crispy bhaturas.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -692,15 +491,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-1',
     slug: 'crispy-samosa',
-    title: 'Halwai Style Crispy Samosa',
+    title: 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 620,
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/crispy-samosa.webp',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -720,15 +517,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-2',
     slug: 'punjabi-kadhi-pakora',
-    title: 'Crispy Aloo Pyaaz Pakora',
+    title: 'Punjabi Kadhi Pakora (Besan Curry with Fritters)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 480,
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -748,15 +543,13 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-3',
     slug: 'instant-suji-rava-uttapam-without-curd',
-    title: 'Mini Rainbow Veg Uttapam',
+    title: 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '10 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 260,
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
     cuisine_region: 'South Indian',
     dietary_type: 'veg',
@@ -788,12 +581,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
   // Search input state
   const [searchInput, setSearchInput] = useState('');
   const [poppedHeartId, setPoppedHeartId] = useState(null);
-
-  // Automatic clean fallback image handler
-  const handleImageError = (e) => {
-    e.currentTarget.onerror = null;
-    e.currentTarget.src = DEFAULT_RECIPE_IMAGE;
-  };
 
   // Festival & Special Day Menu Category Filter State & Pagination
   const [activeCategory, setActiveCategory] = useState('all');
@@ -972,6 +759,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
     onSelectRecipe(fullRecipe);
   };
 
+  // Single source of truth: a homepage card fixture must never disagree with
+  // the live recipe it links to — title, time and difficulty come from data.
+  const resolveLiveRecipe = (card) =>
+    (recipes || []).find((r) => r.slug === card.slug) || card;
+
   // Filtered Festival Recipes
   const displayedFestivalRecipes = useMemo(() => {
     if (activeCategory === 'all') {
@@ -986,51 +778,35 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       id: 'rec-butter-chicken',
       slug: 'butter-chicken',
       title: 'Butter Chicken',
-      rating: 4.8,
-      reviews_count: 324,
       cook_time_display: '35 min',
       difficulty: 'Medium',
-      image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/butter-chicken.webp'
     },
     recipes.find(r => r.slug === 'paneer-butter-masala') || {
       id: 'rec-paneer-butter-masala',
       slug: 'paneer-butter-masala',
       title: 'Paneer Butter Masala',
-      rating: 4.9,
-      reviews_count: 512,
       cook_time_display: '25 min',
       difficulty: 'Easy',
-      image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/paneer-butter-masala.webp'
     },
     recipes.find(r => r.slug === 'veg-pulao') || {
       id: 'rec-veg-pulao',
       slug: 'veg-pulao',
       title: 'Veg Pulao',
-      rating: 4.5,
-      reviews_count: 198,
       cook_time_display: '30 min',
       difficulty: 'Easy',
-      image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/veg-pulao.webp'
     },
     recipes.find(r => r.slug === 'crispy-samosa') || {
       id: 'rec-crispy-samosa',
       slug: 'crispy-samosa',
       title: 'Crispy Samosa',
-      rating: 4.6,
-      reviews_count: 276,
       cook_time_display: '35 min',
       difficulty: 'Medium',
-      image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/crispy-samosa.webp'
     }
   ], [recipes]);
-
-  // Biryani Hero Recipe
-  const biryaniRecipe = useMemo(() => recipes.find(r => r.slug === 'hyderabadi-dum-biryani' || r.title?.toLowerCase().includes('biryani')) || {
-    id: 'rec-biryani-hero',
-    title: 'Hyderabadi Dum Biryani',
-    cook_time_display: '45 min',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1000&auto=format&fit=crop&q=80'
-  }, [recipes]);
 
   const homepageSchemas = useMemo(() => {
     return [
@@ -1131,27 +907,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </div>
             </form>
 
-            {/* Animated Stats Row: Compact grid on mobile */}
+            {/* Stats Row: only facts we can compute from the recipe data */}
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '58 Tested Recipes')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statChefs', '12+ Home Chefs')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent col-span-2 sm:col-span-1 hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statCooks', '1,200+ Home Cooks')}</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                  {currentLang === 'hi' ? `${recipes.length} रेसिपीज़` : `${recipes.length} Recipes`}
+                </span>
               </div>
             </div>
 
@@ -1235,7 +999,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 className="w-full h-full flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${heroSlideIndex * 100}%)` }}
               >
-                {HERO_SLIDER_RECIPES.map((recipe, index) => (
+                {HERO_SLIDER_RECIPES.map((recipe, index) => {
+                  const liveRecipe = resolveLiveRecipe(recipe);
+                  return (
                   <a 
                     key={recipe.id}
                     href={currentLang === 'hi' ? `/hi/recipe/${recipe.slug}` : `/recipe/${recipe.slug}`}
@@ -1273,31 +1039,22 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500/80 text-white border border-orange-400/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
                           {currentLang === 'hi' ? (index === 0 ? '👑 देश का #1 वायरल व्यंजन' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : index === 3 ? '🍗 सर्वकालिक राष्ट्रीय पसंदीदा' : '🍨 शाही पर्व मिठाई') : recipe.trendBadge}
                         </span>
-                        <div className="flex items-center gap-1 text-[11px] font-black text-amber-300 shrink-0">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          <span>{recipe.rating}</span>
-                          <span className="text-white/60 font-normal">({recipe.reviews})</span>
-                        </div>
                       </div>
 
                       {/* Row 2: Recipe Title */}
                       <h2 className="text-base sm:text-lg font-black leading-tight text-white group-hover:text-amber-200 transition-colors line-clamp-1 drop-shadow-md">
-                        {getCleanRecipeTitle(recipe, currentLang)}
+                        {getCleanRecipeTitle(liveRecipe, currentLang)}
                       </h2>
 
                       {/* Row 3: Meta details */}
                       <div className="flex items-center justify-between text-[11px] text-neutral-300 pt-0.5">
                         <span className="flex items-center gap-1 font-medium">
                           <Clock className="w-3 h-3 text-amber-300" />
-                          <span>{formatTimeDisplay((recipe.prep_time_mins && recipe.cook_time_mins) ? `${recipe.prep_time_mins + recipe.cook_time_mins} min` : recipe.cook_time_display, currentLang)}</span>
+                          <span>{formatTimeDisplay(`${getTotalMins(liveRecipe)} min`, currentLang)}</span>
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="font-semibold text-amber-200/90">
-                          {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[recipe.cuisine_region] || recipe.cuisine_region) : recipe.cuisine_region}
-                        </span>
-                        <span className="text-white/70">•</span>
-                        <span className="text-emerald-300 font-bold">
-                          {currentLang === 'hi' ? `${recipe.reviews}+ लोगों ने आज बनाया` : recipe.cooked_today}
+                          {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[liveRecipe.cuisine_region] || liveRecipe.cuisine_region) : liveRecipe.cuisine_region}
                         </span>
                       </div>
 
@@ -1311,7 +1068,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     </div>
 
                   </a>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Prev Navigation Arrow */}
@@ -1592,7 +1350,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <div className="flex items-center gap-3 text-[11px] text-neutral-600 dark:text-neutral-300 pt-1 border-t border-[#F3E5D8]/60 dark:border-[#2E2E2E]">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3 text-[#C2410C]" />
-                            {(r.prep_time_mins || 15) + (r.cook_time_mins || 25)} {currentLang === 'hi' ? 'मिनट' : 'mins'}
+                            {getTotalMins(r)} {currentLang === 'hi' ? 'मिनट' : 'mins'}
                           </span>
                           <span className="flex items-center gap-1">
                             <Users className="w-3 h-3 text-neutral-500" />
@@ -1749,6 +1507,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {displayedFestivalRecipes.slice(0, festivalDisplayCount).map((rec) => {
             const isSaved = isRecipeSaved(rec.id);
             const isPopped = poppedHeartId === rec.id;
+            const liveRecipe = resolveLiveRecipe(rec);
 
             return (
               <a
@@ -1803,28 +1562,23 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div>
                     {/* Dish Name */}
                     <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
-                      {getCleanRecipeTitle(rec, currentLang)}
+                      {getCleanRecipeTitle(liveRecipe, currentLang)}
                     </h3>
 
                     {/* Metadata Row: Prep Time, Difficulty, Rating */}
                     <div className="flex items-center gap-2 mt-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                       <span className="flex items-center gap-1 font-medium">
                         <Clock className="w-3 h-3 text-[#C2410C]" />
-                        <span>{formatTimeDisplay(rec.prepTime || '20 min', currentLang)}</span>
+                        <span>{formatTimeDisplay(`${getTotalMins(liveRecipe)} min`, currentLang)}</span>
                       </span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
-                        {formatDifficulty(rec.difficulty || 'Easy', currentLang)}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-0.5 font-bold text-amber-500">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        <span>{rec.rating || 4.8}</span>
+                        {formatDifficulty(liveRecipe.difficulty || 'Easy', currentLang)}
                       </span>
                     </div>
 
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-2 leading-relaxed">
-                      {getCleanRecipeDescription(rec, currentLang)}
+                      {getCleanRecipeDescription(liveRecipe, currentLang)}
                     </p>
                   </div>
 
@@ -1938,21 +1692,12 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       {getCleanRecipeTitle(card, currentLang)}
                     </h3>
 
-                    <div className="flex items-center gap-1.5 mt-1 text-xs">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                      <span className="font-bold text-[#1F2937] dark:text-neutral-200">
-                        {card.rating || 4.8} ★
-                      </span>
-                      <span className="text-[11px] text-neutral-600 dark:text-neutral-300">
-                        ({card.reviews_count || 324} {currentLang === 'hi' ? 'रेटिंग्स' : 'reviews'})
-                      </span>
-                    </div>
                   </div>
 
                   <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
-                      <span>{formatTimeDisplay((card.prep_time_mins && card.cook_time_mins) ? `${card.prep_time_mins + card.cook_time_mins} min` : (card.cook_time_display || '30 min'), currentLang)}</span>
+                      <span>{formatTimeDisplay(`${getTotalMins(card)} min`, currentLang)}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
                         {formatDifficulty(card.difficulty || 'Easy', currentLang)}
@@ -1988,15 +1733,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{t('trustBadgeVerified', '✓ Home-Kitchen Tested Recipes')}</span>
+            <span>{t('trustBadgeVerified', '✓ Made for Home Kitchens')}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
-            {t('trustSectionTitle', 'Why 1,200+ Indian Families Trust Zaayka')}
+            {t('trustSectionTitle', 'Why Indian Families Trust Zaayka')}
           </h2>
 
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-            {t('trustSectionSubtitle', 'Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.')}
+            {t('trustSectionSubtitle', 'Accurate measurements, family-friendly allergy tags, and clutter-free guidance built for home kitchens.')}
           </p>
         </div>
 

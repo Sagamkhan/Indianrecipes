@@ -33,6 +33,7 @@ if (!fs.existsSync(templatePath)) {
 
 // Import project datasets and utilities
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
+const { getPrepMins, getCookMins, getTotalMins, toIsoDuration } = await import('../src/utils/recipeTime.js');
 const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { COST_METHODOLOGY } = await import('../src/data/costMethodology.js');
 const {
@@ -376,7 +377,7 @@ function buildHomepageRootHtml(lang = 'en') {
   const renderCard = (r) => {
     const cardTitle = getCleanRecipeTitle(r, lang) || r.title;
     const cardDesc = getCleanRecipeDescription(r, lang) || r.description;
-    const totalMins = r.total_time_mins || (r.prep_time_mins || 15) + (r.cook_time_mins || 30);
+    const totalMins = getTotalMins(r);
     return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition">
           <a href="${prefix}/recipe/${escapeHtml(r.slug)}" class="block group">
@@ -816,8 +817,8 @@ function buildHelpfulGuideHtml(guide, isHi) {
 
 function buildRecipeRootHtml(recipe, lang = 'en') {
   const isHi = lang === 'hi';
-  const prep = recipe.prep_time_mins || 15;
-  const cook = recipe.cook_time_mins || 30;
+  const prep = getPrepMins(recipe);
+  const cook = getCookMins(recipe);
   const total = prep + cook;
   const servings = recipe.servings || 4;
   const cost = estimateRecipeTotalCost(recipe.ingredients, servings, servings);
@@ -957,10 +958,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       </div>
       <div class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
         <strong>${isHi ? 'समय विवरण:' : 'Time breakdown:'}</strong>
-        ${isHi ? 'हाथ से तैयारी' : 'Hands-on prep'} ${recipe.prep_time_mins || 15} ${isHi ? 'मिनट' : 'min'} •
-        ${isHi ? 'सक्रिय पकाना' : 'Active cooking'} ${recipe.cook_time_mins || 30} ${isHi ? 'मिनट' : 'min'} •
+        ${isHi ? 'हाथ से तैयारी' : 'Hands-on prep'} ${getPrepMins(recipe)} ${isHi ? 'मिनट' : 'min'} •
+        ${isHi ? 'सक्रिय पकाना' : 'Active cooking'} ${getCookMins(recipe)} ${isHi ? 'मिनट' : 'min'} •
         ${isHi ? 'भिगोना/आराम/दम' : 'Soak / rest / dum'} ${getPassiveStepMins(recipe)} ${isHi ? 'मिनट' : 'min'} •
-        ${isHi ? 'प्रकाशित कुल' : 'Published total'} ${(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 30)} ${isHi ? 'मिनट' : 'min'}.
+        ${isHi ? 'प्रकाशित कुल' : 'Published total'} ${getTotalMins(recipe)} ${isHi ? 'मिनट' : 'min'}.
         ${isHi ? 'पैसिव टाइमर अपने चरणों में दिए गए हैं और सक्रिय पकाने से ओवरलैप हो सकते हैं।' : 'Passive timers sit inside their own steps and may overlap with active cooking.'}
       </div>
       <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
@@ -1812,7 +1813,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     const catalogCardsHtml = INITIAL_RECIPES.map(r => {
       const rTitle = isHi && r.title_hi ? r.title_hi : r.title;
       const rDesc = isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description;
-      const totalTime = (r.prep_time_mins || 15) + (r.cook_time_mins || 30);
+      const totalTime = getTotalMins(r);
       const recipeUrl = isHi ? `/hi/recipe/${r.slug}` : `/recipe/${r.slug}`;
       return `
         <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between p-4 space-y-3">
@@ -2207,7 +2208,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
           ${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}
         </p>
         <div class="flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
-          <span>⏱️ ${escapeHtml(r.cook_time_display || `${r.cook_time_mins || 30} min`)}</span>
+          <span>⏱️ ${escapeHtml(`${getCookMins(r)} min`)}</span>
           <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
           <span>📊 ${escapeHtml(r.difficulty || 'Easy')}</span>
         </div>
@@ -2625,7 +2626,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   const recipesHtml = matchingRecipes.map(r => {
     const recTitle = getCleanRecipeTitle(r, lang) || r.title;
     const recDesc = getCleanRecipeDescription(r, lang) || r.description;
-    const totalMins = (r.prep_time_mins || 15) + (r.cook_time_mins || 30);
+    const totalMins = getTotalMins(r);
     return `
     <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
       <div>

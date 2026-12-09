@@ -13,8 +13,8 @@ import SEOHead from '../components/SEOHead';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { PANTRY_TOOL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateWebApplicationJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
 
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
 export default function KitchenPantryPage({ onSelectRecipe }) {
   const { recipes } = useRecipes();
@@ -76,7 +76,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
     return rawMatches.filter(item => {
       const r = item.recipe;
       if (activeChip === 'quick') {
-        const totalTime = (r.prep_time_mins || 15) + (r.cook_time_mins || 20);
+        const totalTime = getTotalMins(r);
         return totalTime <= 30;
       }
       if (activeChip === 'veg') {
@@ -429,7 +429,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   matchedRecipes.map((item) => {
                     const recipe = item.recipe;
                     const recipeTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
-                    const totalTime = (recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 20);
+                    const totalTime = getTotalMins(recipe);
 
                     return (
                       <div
@@ -490,10 +490,6 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           {/* Bottom Row: Rating + "View Recipe →" button */}
                           <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
                             <div className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-300 font-semibold">
-                              <span className="flex items-center text-amber-500 font-bold">
-                                {recipe.rating || 4.8} ★
-                              </span>
-                              <span className="text-neutral-300 dark:text-neutral-600">•</span>
                               <span className="text-neutral-500 dark:text-neutral-400 font-medium">
                                 {recipe.category_label || recipe.cuisine_region || 'Indian Classic'}
                               </span>

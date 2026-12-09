@@ -10,7 +10,7 @@ export default function PrintPreviewModal({
   onClose, 
   servings = 5,
   recipeTitle = 'Basmati Biryani',
-  dishPhoto = 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80'
+  dishPhoto = ''
 }) {
   const cardRef = useRef(null);
 
@@ -186,7 +186,7 @@ export default function PrintPreviewModal({
     </div>
     <div class="body">
       <div class="summary-pill">Cooking Mode | Biryani | Serves ${servings} | Approx 45 Minutes</div>
-      <img src="${dishPhoto}" class="dish-img" alt="${recipeTitle}">
+      ${dishPhoto ? `<img src="${dishPhoto}" class="dish-img" alt="${recipeTitle}">` : ''}
       <h1 class="title">${recipeTitle}</h1>
       <div class="meta">Family Favorite • ${servings} Servings | 45 Minutes | Easy</div>
       <div class="divider"></div>
@@ -314,14 +314,16 @@ export default function PrintPreviewModal({
               <span>Cooking Mode | Biryani | Serves {servings} | Approx 45 Minutes</span>
             </div>
 
-            {/* Dish Photo: Centered, rounded-corner high-resolution photo */}
-            <div className="overflow-hidden rounded-2xl border border-neutral-150 dark:border-neutral-800 shadow-sm">
-              <img
-                src={dishPhoto}
-                alt={recipeTitle}
-                className="w-full h-48 sm:h-56 object-cover hover:scale-102 transition duration-300"
-              />
-            </div>
+            {/* Dish Photo: only when a real photo exists (no stock fallback) */}
+            {dishPhoto ? (
+              <div className="overflow-hidden rounded-2xl border border-neutral-150 dark:border-neutral-800 shadow-sm">
+                <img
+                  src={dishPhoto}
+                  alt={recipeTitle}
+                  className="w-full h-48 sm:h-56 object-cover hover:scale-102 transition duration-300"
+                />
+              </div>
+            ) : null}
 
             {/* Recipe Title & Metadata */}
             <div>

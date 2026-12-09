@@ -7,6 +7,8 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
+import RecipeImage from '../components/RecipeImage';
 
 const CAT_NAMES_HI = {
   'paneer': 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)',
@@ -250,16 +252,12 @@ export default function CategoryDetailPage({
               className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] p-4 cursor-pointer hover:-translate-y-1 hover:shadow-lg transition space-y-3 block"
             >
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
-                <img 
-                  src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
-                  srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
-                  alt={getCleanRecipeTitle(rec, isHi ? 'hi' : 'en')} 
-                  width="400"
-                  height="250"
-                  className="w-full h-full object-cover" 
-                  loading="lazy" 
-                  decoding="async"
+                <RecipeImage
+                  src={rec.image_url}
+                  alt={getCleanRecipeTitle(rec, isHi ? 'hi' : 'en')}
+                  slug={rec.slug}
+                  className="w-full h-full object-cover"
+                  containerClassName="w-full h-full"
                 />
               </div>
               <h3 className="font-extrabold text-sm text-[#1F2937] dark:text-white line-clamp-1">
@@ -271,7 +269,7 @@ export default function CategoryDetailPage({
               <div className="text-xs font-bold text-[#C2410C] dark:text-orange-400 flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800">
                 <span>{isHi ? 'विधि देखें →' : 'View Recipe →'}</span>
                 <span className="text-neutral-600 dark:text-neutral-400 font-normal">
-                  {(rec.prep_time_mins || 15) + (rec.cook_time_mins || 30)} {isHi ? 'मिनट' : 'mins'}
+                  {getTotalMins(rec)} {isHi ? 'मिनट' : 'mins'}
                 </span>
               </div>
             </a>

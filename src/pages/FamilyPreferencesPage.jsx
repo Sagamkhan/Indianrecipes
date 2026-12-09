@@ -7,6 +7,8 @@ import {
   Sparkles, CheckCircle2, ShieldAlert
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { getTotalMins } from '../utils/recipeTime.js';
+import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 
 export default function FamilyPreferencesPage({ onSelectRecipe }) {
   const { 
@@ -149,12 +151,22 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
                   key={rec.id}
                   className="bg-white dark:bg-spice-darkCard rounded-3xl p-4 border border-orange-100 dark:border-spice-darkBorder shadow-xs hover:shadow-warm transition flex items-center gap-3.5"
                 >
-                  <img
-                    src={rec.image_url}
-                    alt={rec.title}
-                    className="w-20 h-20 rounded-2xl object-cover shrink-0 cursor-pointer"
-                    onClick={() => onSelectRecipe(rec)}
-                  />
+                  {rec.image_url ? (
+                    <img
+                      src={rec.image_url}
+                      alt={rec.title}
+                      className="w-20 h-20 rounded-2xl object-cover shrink-0 cursor-pointer"
+                      onClick={() => onSelectRecipe(rec)}
+                    />
+                  ) : (
+                    <div
+                      className="w-20 h-20 rounded-2xl bg-[#FCEEE3] dark:bg-[#251D18] border border-orange-200/60 dark:border-neutral-800 flex items-center justify-center shrink-0 cursor-pointer"
+                      onClick={() => onSelectRecipe(rec)}
+                      aria-hidden="true"
+                    >
+                      <ZaaykaEmblem className="w-9 h-9" />
+                    </div>
+                  )}
                   <div className="flex-1 min-w-0">
                     <h3
                       onClick={() => onSelectRecipe(rec)}
@@ -163,7 +175,7 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
                       {rec.title}
                     </h3>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
-                      {getRegionBadge(rec)} • {rec.prep_time_mins + rec.cook_time_mins} mins
+                      {getRegionBadge(rec)} • {getTotalMins(rec)} mins
                     </p>
                     <div className="flex items-center gap-2 mt-2">
                       <button

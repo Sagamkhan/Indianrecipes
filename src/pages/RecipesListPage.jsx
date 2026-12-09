@@ -8,6 +8,8 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { RECIPES_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
+import RecipeImage from '../components/RecipeImage';
 
 const HUB_CATEGORY_LINKS = [
   { slug: 'biryani-rice-dishes-recipes', en: 'Biryani & Rice', hi: 'बिरयानी व पुलाव' },
@@ -110,7 +112,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
         {safeRecipes.map((rec) => {
           const title = getCleanRecipeTitle(rec, isHi ? 'hi' : 'en') || rec.title;
           const desc = getCleanRecipeDescription(rec, isHi ? 'hi' : 'en') || rec.description;
-          const totalTime = (rec.prep_time_mins || 15) + (rec.cook_time_mins || 30);
+          const totalTime = getTotalMins(rec);
           const recSlug = rec.slug || rec.id;
           const recHref = isHi ? `/hi/recipe/${recSlug}` : `/recipe/${recSlug}`;
 
@@ -127,20 +129,12 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
               className="bg-white dark:bg-brand-darkCard rounded-2xl overflow-hidden border border-brand-border dark:border-brand-darkBorder shadow-warm hover:shadow-warm-hover cursor-pointer transition p-4 flex flex-col justify-between group"
             >
               <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl mb-3 bg-[#FCEEE3] dark:bg-neutral-800">
-                <img 
-                  src={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : rec.image_url} 
-                  srcSet={rec.image_url?.includes('images.unsplash.com') ? `${rec.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${rec.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
+                <RecipeImage
+                  src={rec.image_url}
                   alt={`${title} dish`}
-                  width="400"
-                  height="250"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                  slug={rec.slug}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  containerClassName="w-full h-full"
                 />
               </div>
               <div>

@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+/**
+ * Build-time check: no two recipe slugs share the same primary image path,
+ * and every recipe has an image_url or is explicitly marked placeholder.
+ * (Perceptual hash check is optional and not enforced here without native deps.)
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
+
+let failed = false;
+const byImage = new Map();
+
+for (const r of INITIAL_RECIPES) {
+  const slug = r.slug || r.id;
+  const img = (r.image_url || '').trim();
+  const placeholder = r.image_placeholder === true;
+
+  if (!img && !placeholder) {
+    console.error(`MISSING_IMAGE: recipe "${slug}" has no image_url and is not image_placeholder:true`);
+    failed = true;
+    continue;
+  }
+  if (placeholder) continue; // allowed to have no shared real image enforcement beyond presence
+
+  if (!byImage.has(img)) byImage.set(img, []);
+  byImage.get(img).push(slug);
+}
+
+for (const [img, slugs] of byImage.entries()) {
+  if (slugs.length > 1) {
+    console.error(`DUPLICATE_IMAGE_PATH: "${img}" used by: ${slugs.join(', ')}`);
+    failed = true;
+  }
+}
+
+// --- No stock photo may be presented as a real dish photo -----------------
+// Hard-coded third-party photography (Unsplash/Wikimedia/etc.) is allowed only
+// in files that are explicitly exempted below (user avatars, admin tooling,
+// generic image optimizers, and seeded demo content tracked separately).
+const EXTERNAL_PHOTO_ALLOWLIST = new Set([
+  'src/context/AuthContext.jsx',        // demo user avatars
+  'src/pages/ProfilePage.jsx',          // avatar fallback
+  'src/pages/LoginPage.jsx',            // avatar fallback
+  'src/pages/AdminPage.jsx',            // admin-only preview thumbnails
+  'src/context/AdminContext.jsx',       // admin-only seeded records
+  'src/pages/AdminRecipeFormPage.jsx',  // admin form placeholder
+]);
+const EXTERNAL_PHOTO_RE = /https?:\/\/(?:images\.unsplash\.com\/photo-|thumb\.wikimedia\.org\/|live\.staticflickr\.com\/|[^'"\s]+\.(?:jpg|jpeg|png|webp)\?utm_source)/;
+
+function walkSources(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      walkSources(full, out);
+    } else if (/\.(js|jsx|mjs)$/.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+for (const dir of ['src']) {
+  const abs = path.join(rootDir, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const file of walkSources(abs)) {
+    const rel = path.relative(rootDir, file).split(path.sep).join('/');
+    if (EXTERNAL_PHOTO_ALLOWLIST.has(rel)) continue;
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (EXTERNAL_PHOTO_RE.test(line)) {
+        console.error(`STOCK_PHOTO: ${rel}:${i + 1} hard-codes a third-party photo: ${line.trim().slice(0, 110)}`);
+        failed = true;
+      }
+    });
+  }
+}
+
+if (failed) {
+  console.error('\ncheck-images: FAILED');
+  process.exit(1);
+}
+console.log('check-images: OK');

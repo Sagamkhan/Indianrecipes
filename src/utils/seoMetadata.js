@@ -8,6 +8,7 @@
  */
 
 const BASE_URL = 'https://www.zaayka.in';
+import { getPrepMins, getCookMins } from './recipeTime.js';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
 
 /**
@@ -536,8 +537,8 @@ export function getRecipeMetadata(recipe, lang = 'en') {
 
   const isHindi = lang === 'hi';
   const slug = recipe?.slug || recipe?.id || '';
-  const prepTime = recipe.prep_time_mins || 15;
-  const cookTime = recipe.cook_time_mins || 30;
+  const prepTime = getPrepMins(recipe);
+  const cookTime = getCookMins(recipe);
   const totalTime = prepTime + cookTime;
   const cleanName = getCleanRecipeName(recipe, lang);
   const imageUrl = recipe.image_url || DEFAULT_OG_IMAGE;

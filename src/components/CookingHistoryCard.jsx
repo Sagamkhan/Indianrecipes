@@ -6,166 +6,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-// Sample Seed Cooking History Data (with exact requested seed items)
-export const INITIAL_COOKING_HISTORY = [
-  {
-    id: 'ch-1',
-    recipe_name: 'Biryani',
-    servings: 5,
-    cooked_at: '2024-10-14T19:30:00.000Z',
-    display_date: '14 Oct 2024 • 19:30',
-    day_number: 14,
-    month: 9, // October (0-indexed: 9)
-    year: 2024,
-    inline_label: 'Biryani',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-2',
-    recipe_name: 'Paneer Butter Masala',
-    servings: 4,
-    cooked_at: '2024-10-12T20:15:00.000Z',
-    display_date: '12 Oct 2024 • 20:15',
-    day_number: 12,
-    month: 9,
-    year: 2024,
-    inline_label: 'Paneer Butter Masala',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-3',
-    recipe_name: 'Curry & Rice',
-    servings: 3,
-    cooked_at: '2024-10-09T13:10:00.000Z',
-    display_date: '9 Oct 2024 • 13:10',
-    day_number: 9,
-    month: 9,
-    year: 2024,
-    inline_label: 'Curry & Rice',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-4',
-    recipe_name: 'Veg Pulao',
-    servings: 4,
-    cooked_at: '2024-10-05T19:00:00.000Z',
-    display_date: '5 Oct 2024 • 19:00',
-    day_number: 5,
-    month: 9,
-    year: 2024,
-    inline_label: 'Veg Pulao',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=300&auto=format&fit=crop&q=80'
-  },
-  // Additional 8 items in October 2024 to make total 12 recipes cooked this month
-  {
-    id: 'ch-5',
-    recipe_name: 'Chana Masala',
-    servings: 4,
-    cooked_at: '2024-10-02T13:00:00.000Z',
-    display_date: '2 Oct 2024 • 13:00',
-    day_number: 2,
-    month: 9,
-    year: 2024,
-    inline_label: 'Chana Masala',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-6',
-    recipe_name: 'Butter Chicken',
-    servings: 4,
-    cooked_at: '2024-10-16T20:30:00.000Z',
-    display_date: '16 Oct 2024 • 20:30',
-    day_number: 16,
-    month: 9,
-    year: 2024,
-    inline_label: 'Butter Chicken',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-7',
-    recipe_name: 'Dal Makhani',
-    servings: 4,
-    cooked_at: '2024-10-19T12:45:00.000Z',
-    display_date: '19 Oct 2024 • 12:45',
-    day_number: 19,
-    month: 9,
-    year: 2024,
-    inline_label: 'Dal Makhani',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-8',
-    recipe_name: 'Masala Dosa',
-    servings: 2,
-    cooked_at: '2024-10-21T19:15:00.000Z',
-    display_date: '21 Oct 2024 • 19:15',
-    day_number: 21,
-    month: 9,
-    year: 2024,
-    inline_label: 'Masala Dosa',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-9',
-    recipe_name: 'Gulab Jamun',
-    servings: 6,
-    cooked_at: '2024-10-24T18:00:00.000Z',
-    display_date: '24 Oct 2024 • 18:00',
-    day_number: 24,
-    month: 9,
-    year: 2024,
-    inline_label: 'Gulab Jamun',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-10',
-    recipe_name: 'Palak Paneer',
-    servings: 4,
-    cooked_at: '2024-10-26T20:00:00.000Z',
-    display_date: '26 Oct 2024 • 20:00',
-    day_number: 26,
-    month: 9,
-    year: 2024,
-    inline_label: 'Palak Paneer',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-11',
-    recipe_name: 'Aloo Gobi',
-    servings: 3,
-    cooked_at: '2024-10-28T13:30:00.000Z',
-    display_date: '28 Oct 2024 • 13:30',
-    day_number: 28,
-    month: 9,
-    year: 2024,
-    inline_label: 'Aloo Gobi',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80'
-  },
-  {
-    id: 'ch-12',
-    recipe_name: 'Hyderabadi Dum Biryani',
-    servings: 5,
-    cooked_at: '2024-10-30T19:45:00.000Z',
-    display_date: '30 Oct 2024 • 19:45',
-    day_number: 30,
-    month: 9,
-    year: 2024,
-    inline_label: 'Dum Biryani',
-    status: 'Completed',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&auto=format&fit=crop&q=80'
-  }
-];
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -220,17 +60,16 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
               year: dateObj.getFullYear(),
               meal_time: item.meal_time || 'Dinner',
               servings_cooked: item.servings_cooked || 4,
-              rating: item.rating || 5,
               cooking_time_mins: item.cooking_time_mins || 35,
               status: 'Completed',
-              image_url: item.image_url || 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80'
+              image_url: item.image_url || ''
             };
           });
         }
       }
     } catch (e) {}
 
-    return [...INITIAL_COOKING_HISTORY, ...localHistory];
+    return localHistory;
   }, []);
 
   // Get cooked records for current month
@@ -483,15 +322,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
                     >
                       Show All Month Dishes
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleResetToOctober2024}
-                      className="px-3.5 py-1.5 rounded-full bg-[#F97316] hover:bg-orange-600 text-white font-bold text-[11px] transition shadow-xs cursor-pointer"
-                    >
-                      View Sample History (Oct 2024)
-                    </button>
-                  )}
+                  ) : null}
                 </div>
               </div>
             ) : (
@@ -503,12 +334,21 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
                 >
                   {/* Left: Circular dish thumbnail image */}
                   <div className="relative shrink-0">
-                    <img
-                      src={act.image_url}
-                      alt={act.recipe_name}
-                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shadow-xs"
-                      loading="lazy"
-                    />
+                    {act.image_url ? (
+                      <img
+                        src={act.image_url}
+                        alt={act.recipe_name}
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shadow-xs"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 border border-orange-200/60 dark:border-neutral-700 shadow-xs flex items-center justify-center text-[#9A3412] dark:text-orange-400 font-black text-sm shrink-0"
+                        aria-hidden="true"
+                      >
+                        {(act.recipe_name || '?').charAt(0).toUpperCase()}
+                      </div>
+                    )}
                   </div>
 
                   {/* Center: Top line with date/time muted, bottom line bold recipe name & servings */}

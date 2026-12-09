@@ -9,6 +9,8 @@ import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
+import { getTotalMins } from '../utils/recipeTime.js';
+import RecipeImage from '../components/RecipeImage';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVALS_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -106,17 +108,15 @@ export const FESTIVALS_DATA_2025_2026 = {
 export const FESTIVAL_RECIPES = [
   {
     id: 'fest-rec-1',
-    slug: 'gujiya',
+    slug: 'mawa-gujiya',
     title: 'Gujiya',
     festival_tag: 'Diwali',
     badge_type: 'normal',
     subtitle: 'Diwali Special • Sweet',
-    rating: '4.9',
-    reviews_count: 892,
     cook_time: '45 min',
     difficulty: 'Easy',
     cuisine_region: 'North Indian',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/mawa-gujiya.webp',
     description: 'Golden, flaky handmade pastry crescents stuffed with rich mawa (khoya), roasted dry fruits, and aromatic green cardamom.',
     servings: 6,
     prep_time_mins: 20,
@@ -143,12 +143,10 @@ export const FESTIVAL_RECIPES = [
     badge_type: 'green',
     badge_text: 'Eid Special • Main Course',
     subtitle: 'Eid Special • Main Course',
-    rating: '4.8',
-    reviews_count: '1.2K',
     cook_time: '60 min',
     difficulty: 'Medium',
     cuisine_region: 'Awadhi & Mughlai',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Home-style preparation of tender marinated mutton slow-cooked with basmati rice, rich saffron milk, fried onions, and whole spices.',
     servings: 5,
     prep_time_mins: 25,
@@ -175,12 +173,10 @@ export const FESTIVAL_RECIPES = [
     badge_type: 'pink',
     badge_text: 'Holi Special • Sweet',
     subtitle: 'Holi Special • Sweet',
-    rating: '4.7',
-    reviews_count: 756,
     cook_time: '25 min',
     difficulty: 'Easy',
     cuisine_region: 'Traditional Indian',
-    image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Silky, creamy dessert made by simmering roasted thin vermicelli in cardamom-infused full cream milk, crowned with saffron and toasted nuts.',
     servings: 4,
     prep_time_mins: 5,
@@ -619,23 +615,26 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           <div className="space-y-4">
             {displayedRecipes.map((recipe) => {
               const isSaved = isRecipeSaved(recipe.id);
-              const recTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
+              // Single source: title/time/difficulty come from the linked recipe
+              // when it exists in recipe data (fixture only as a fallback).
+              const liveRecipe = recipes.find(r => r.slug === recipe.slug) || recipe;
+              const recTitle = getCleanRecipeTitle(liveRecipe, isHi ? 'hi' : 'en') || liveRecipe.title;
               return (
                 <div
                   key={recipe.id}
                   onClick={() => {
-                    const full = recipes.find(r => r.slug === recipe.slug || r.id === recipe.id) || recipe;
-                    if (onSelectRecipe) onSelectRecipe(full);
+                    if (onSelectRecipe) onSelectRecipe(liveRecipe);
                   }}
                   className="bg-white dark:bg-[#1C1510] rounded-[16px] border border-[#F3E5D8] dark:border-[#2E2219] shadow-warm overflow-hidden hover:shadow-warm-hover transition cursor-pointer group"
                 >
                   {/* Dish Hero Photo with floating white circular Heart icon */}
                   <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                    <img
+                    <RecipeImage
                       src={recipe.image_url}
                       alt={recTitle}
+                      slug={recipe.slug}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
+                      containerClassName="w-full h-full"
                     />
 
                     {/* Floating white circular Heart (Favorite) icon on top-right */}
@@ -679,24 +678,14 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                       {recipe.subtitle}
                     </p>
 
-                    {/* Yellow star rating with review count */}
-                    <div className="flex items-center justify-center gap-1.5 text-xs">
-                      <span className="flex items-center text-amber-500 font-bold">
-                        ★ {recipe.rating}
-                      </span>
-                      <span className="text-[#6B7280] dark:text-neutral-400 font-medium">
-                        ({recipe.reviews_count} {isHi ? 'रिव्यूज' : 'reviews'})
-                      </span>
-                    </div>
-
                     {/* Bottom metadata row (clock icon + cook time + difficulty + festival tag) */}
                     <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 flex items-center justify-between text-xs text-[#6B7280] dark:text-neutral-400 font-medium">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#F97316]" />
-                        {recipe.cook_time}
+                        {`${getTotalMins(liveRecipe)} min`}
                       </span>
                       <span>•</span>
-                      <span>{recipe.difficulty}</span>
+                      <span>{liveRecipe.difficulty}</span>
                       <span>•</span>
                       <span className="font-bold text-[#F97316] bg-[#FCEEE3] dark:bg-amber-950/40 px-2.5 py-0.5 rounded-full text-[10px]">
                         {recipe.festival_tag}

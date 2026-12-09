@@ -35,12 +35,13 @@ import {
   formatCostPerServing, 
   cleanIngredientName 
 } from '../utils/localizationFormatters';
+import { getPrepMins, getCookMins, getTotalMins } from '../utils/recipeTime.js';
 
 // Code-split heavy interactive modal & review components for fast INP and high speed score
 const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
 const PrintPreviewModal = lazy(() => import('../components/PrintPreviewModal'));
 
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
+const DEFAULT_RECIPE_IMAGE = 'https://www.zaayka.in/zaayka-logo.webp';
 
 export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propRecipes = [], onBack, onNavigate }) {
   const { recipes: contextRecipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
@@ -120,8 +121,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     return def;
   };
 
-  const prepTimeMins = parseNum(recipe.prep_time_mins, 15);
-  const cookTimeMins = parseNum(recipe.cook_time_mins, 30);
+  const prepTimeMins = getPrepMins(recipe);
+  const cookTimeMins = getCookMins(recipe);
   const totalTimeMins = prepTimeMins + cookTimeMins;
   const passiveStepMins = Math.round((recipe.steps || [])
     .filter(step => /soak|marinat|rest|dum|chill|refrigerat|rise|ferment/i.test(`${step.title_en || ''} ${step.title_hi || ''} ${step.title || ''}`))
@@ -579,19 +580,6 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 </span>
               </div>
 
-              {/* Star Rating & Reviews */}
-              <div className="flex items-center gap-2 pt-0.5">
-                <div className="flex items-center text-amber-500">
-                  {'★'.repeat(5)}
-                </div>
-                <span className="text-xs font-extrabold text-[#1F2937] dark:text-white">
-                  {recipe.rating || 4.9}
-                </span>
-                <span className="text-xs text-neutral-400">
-                  • {recipe.reviews_count || 324} {t('communityRatings', 'Community Ratings')}
-                </span>
-              </div>
-
               {/* 2-3 Sentence Authentic Description */}
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed pt-1">
                 {recipe.description}
@@ -648,7 +636,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             {t('prepTime', 'Prep Time')}
           </span>
           <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
-            {recipe.prep_time_mins || 15} {t('mins', 'Mins')}
+            {prepTimeMins} {t('mins', 'Mins')}
           </span>
         </div>
 
@@ -659,7 +647,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             {t('cookTime', 'Cook Time')}
           </span>
           <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
-            {recipe.cook_time_mins || 30} {t('mins', 'Mins')}
+            {cookTimeMins} {t('mins', 'Mins')}
           </span>
         </div>
 
@@ -735,7 +723,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 {t('whyThisWorksTitle', 'From Our Kitchen: Why This Recipe Works')}
               </h2>
               <p className="text-xs text-neutral-500">
-                {t('whyThisWorksSubtitle', 'Traditional home-kitchen testing, aroma cues & culinary technique')}
+                {t('whyThisWorksSubtitle', 'Traditional home-kitchen method, aroma cues & culinary technique')}
               </p>
             </div>
           </div>
@@ -1379,7 +1367,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
           {/* Bottom Trust Line */}
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
-            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team')}</span>
+            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written by Zaayka Culinary Team')}</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('adsenseCertified', '✓ AdSense Certified')}</span>
           </div>
         </article>
@@ -1603,7 +1591,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="flex-1 text-center sm:text-left space-y-1.5">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-              {t('testedByTeam', 'Tested & Written by Zaayka Kitchen Team')}
+              {t('testedByTeam', 'Written by Zaayka Kitchen Team')}
             </h2>
             <a
               href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
@@ -1655,7 +1643,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               }}
               className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>{t('editorialPolicyLink', 'Editorial Policy & Testing Standards')}</span>
+              <span>{t('editorialPolicyLink', 'Editorial Policy & Recipe Standards')}</span>
               <span>→</span>
             </a>
           </div>
@@ -1752,7 +1740,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
-                    <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} {t('mins', 'mins')}</span>
+                    <span>⏱️ {getTotalMins(rel)} {t('mins', 'mins')}</span>
                     <span className="text-[#F97316] font-bold">{t('cookNow', 'Cook Now →')}</span>
                   </div>
                 </a>
@@ -1843,7 +1831,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             onClose={() => setPrintModalOpen(false)}
             servings={servings}
             recipeTitle={recipe.title}
-            dishPhoto={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+            dishPhoto={recipe.image_url || ''}
           />
         </Suspense>
       )}
@@ -1861,7 +1849,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="flex flex-col min-w-0 pr-2">
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
             <Clock className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
-            <span>{(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 25)} {t('mins', 'mins')}</span>
+            <span>{totalTimeMins} {t('mins', 'mins')}</span>
             <span>•</span>
             <span>{servings} {servings === 1 ? t('person', 'person') : t('people', 'people')}</span>
           </div>
