@@ -103,7 +103,10 @@ function validateRecipe(recipe, locale) {
     });
   }
 
-  if (!schema.nutrition || typeof schema.nutrition.calories !== 'string') failures.push(`${label}: missing nutrition calories`);
+  const recipeCalories = Number(recipe.calories);
+  const hasNutritionData = Number.isFinite(recipeCalories) && recipeCalories > 0;
+  if (hasNutritionData && (!schema.nutrition || typeof schema.nutrition.calories !== 'string')) failures.push(`${label}: missing nutrition calories`);
+  if (!hasNutritionData && schema.nutrition) failures.push(`${label}: nutrition emitted without source nutrition data`);
 
   const rating = schema.aggregateRating;
   // Policy: aggregateRating is emitted ONLY from >= 5 approved, real user
