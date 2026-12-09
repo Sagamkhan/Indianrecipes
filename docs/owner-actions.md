@@ -44,11 +44,21 @@ browser (demo/localhost use) — it does not change what live visitors see.
 1. What is the approved `ca-pub-...` / `pub-...` ID for ads.txt?
 2. Has the AdSense application been approved yet?
 
-## 2. Lighthouse (mobile) — needs a browser
+## 2. Lighthouse (mobile) — code-side speed done (Kami #10), owner run still needed
 
-No browser/Lighthouse exists in the build environment, so scores cannot be
-produced here. Run on a machine with Chrome, before/with the AdSense
-application.
+**Code-side work done 2026-12-09:** the homepage previously downloaded the
+full ~1MB `recipe-data` chunk (267KB gzip, 53% of initial JS) before first
+interaction. List surfaces now load lightweight `recipeSummaries.js`
+(generated, sync-guarded by `check-count`) and the full data loads in the
+background (`RecipeContext.ensureRecipes`); recipe/cooking pages wait for
+full data with a loader. Initial homepage JS dropped from ~502KB to ~245KB
+gzip. Already in place before this: vendor code-splitting, lazy pages,
+async fonts, WebP images (≤184KB), immutable cache headers for hashed
+assets. A PageSpeed Insights API attempt returned 429 (no API key quota
+available here), so an owner-side Lighthouse run is still the measurement
+of record — run it on a machine with Chrome, before/with the AdSense
+application. Easiest: paste each URL into https://pagespeed.web.dev/
+(Mobile mode) and copy the four scores into the table below.
 
 **Verified attempt (2026-12-09, this build environment):** the environment is
 aarch64 Android (Bionic, no glibc). Puppeteer's platform detection returns

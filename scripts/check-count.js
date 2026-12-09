@@ -83,6 +83,34 @@ for (const rel of ['public/llms.txt', 'public/llms-full.txt']) {
   }
 }
 
+// --- recipe summaries sync (Kami #10: summaries-first loading) -------------
+// src/data/recipeSummaries.js is generated from INITIAL_RECIPES by
+// scripts/generate-recipe-summaries.mjs. It must match slug-for-slug and
+// field-for-field, or list pages silently render stale card data.
+const { RECIPE_SUMMARIES, RECIPE_SUMMARY_FIELDS } = await import('../src/data/recipeSummaries.js');
+if (!Array.isArray(RECIPE_SUMMARIES) || RECIPE_SUMMARIES.length !== INITIAL_RECIPES.length) {
+  console.error(`SUMMARY_STALE: recipeSummaries.js has ${RECIPE_SUMMARIES?.length} entries but data has ${INITIAL_RECIPES.length} recipes (run: node scripts/generate-recipe-summaries.mjs)`);
+  failed = true;
+} else {
+  for (let i = 0; i < INITIAL_RECIPES.length; i++) {
+    const sum = RECIPE_SUMMARIES[i];
+    const full = INITIAL_RECIPES[i];
+    if (sum.slug !== full.slug) {
+      console.error(`SUMMARY_STALE: entry ${i} is "${sum.slug}" but data recipe is "${full.slug}" (run: node scripts/generate-recipe-summaries.mjs)`);
+      failed = true;
+      break;
+    }
+    for (const field of RECIPE_SUMMARY_FIELDS) {
+      if (JSON.stringify(sum[field]) !== JSON.stringify(full[field])) {
+        console.error(`SUMMARY_STALE: "${full.slug}" field "${field}" differs between recipeSummaries.js and initialRecipes.js (run: node scripts/generate-recipe-summaries.mjs)`);
+        failed = true;
+        break;
+      }
+    }
+    if (failed) break;
+  }
+}
+
 if (failed) {
   console.error('\ncheck-count: FAILED');
   process.exit(1);

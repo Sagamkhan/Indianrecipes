@@ -78,6 +78,9 @@ export default defineConfig({
             }
             return 'vendor-libs';
           }
+          if (id.includes('src/data/recipeSummaries')) {
+            return 'recipe-summaries';
+          }
           if (id.includes('src/data/initialRecipes') || id.includes('src/data/recipeArticles')) {
             return 'recipe-data';
           }
