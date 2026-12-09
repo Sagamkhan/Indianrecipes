@@ -665,12 +665,12 @@
     },
     {
       "source": "/category/paneer-curries",
-      "destination": "/category/paneer-curries-recipes",
+      "destination": "/category/paneer-recipes",
       "permanent": true
     },
     {
       "source": "/hi/category/paneer-curries",
-      "destination": "/hi/category/paneer-curries-recipes",
+      "destination": "/hi/category/paneer-recipes",
       "permanent": true
     },
     {
@@ -695,12 +695,12 @@
     },
     {
       "source": "/category/street-food-snacks",
-      "destination": "/category/street-food-snacks-recipes",
+      "destination": "/category/street-food-chaat",
       "permanent": true
     },
     {
       "source": "/hi/category/street-food-snacks",
-      "destination": "/hi/category/street-food-snacks-recipes",
+      "destination": "/hi/category/street-food-chaat",
       "permanent": true
     },
     {
@@ -1100,46 +1100,22 @@
     },
     {
       "source": "/category/paneer-curries-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/category/paneer-recipes",
+      "destination": "/category/paneer-recipes",
       "permanent": true
     },
     {
       "source": "/hi/category/paneer-curries-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/category/paneer-recipes",
+      "destination": "/hi/category/paneer-recipes",
       "permanent": true
     },
     {
       "source": "/category/street-food-snacks-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/category/street-food-chaat",
+      "destination": "/category/street-food-chaat",
       "permanent": true
     },
     {
       "source": "/hi/category/street-food-snacks-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
+      "destination": "/hi/category/street-food-chaat",
       "permanent": true
     }
   ],
