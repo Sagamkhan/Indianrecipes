@@ -31,4 +31,5 @@ dist-ssr
 *service-account*.json
 *-credentials*.json
 
+# Audit artifacts (downloaded image cache; generated CSV is committed as evidence)
 reports/audit-images-cache/

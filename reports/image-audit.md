@@ -43,8 +43,7 @@ Representative examples (from CSV):
 | `photo-1589301760014-...` | `aloo-gobhi-matar; bhandare-wali-aloo-tamatar-sabzi-cooker` | `8450e27a…` | **Confirmed duplicate image reference for two different recipes** (matches known issue: same image used for both). |
 | `photo-1668236543090-...` | `10-minute-paneer-stuffed-besan-cheela; crispy-masala-dosa` | `52de9f01…` | Same image reused — **duplicate usage**. |
 | `photo-1606491956689-...` | `sabudana-khichdi-navratri-vrat; home-style-chicken-curry; mysore-pak; homemade-garam-masala; veg-manchurian; eggless-ice-cream-cake; gujarati-khaman-dhokla` | `e8976cf5…` | One image used across many unrelated dishes — **severe duplicate usage** (needs human review/replacement). |
-| `photo-1666190072053-...` | `gulab-jamun` | `4ae437f8…` | Single slug in repo. Also same SHA-256 as `pav-bhaji` URL below? See next rows: `pav-bhaji` uses `photo-1626500746165-...` with SHA `4ae4…1585`? Wait — check CSV carefully: `gulab-jamun` row shows `photo-1666190072053...` sha `4ae437f84d93257eb0632b48b6e3e85bc0d36c9e3fe939bd04e5d3e0d2f81585`; `pav-bhaji` row shows `photo-1626500746165...` same sha `4ae437f84d93257eb0632b48b6e3e85bc0d36c9e3fe939bd04e5d3e0d2f81585`. **Different Unsplash photo IDs but identical file hash** — these are the **same image file content** served/returned? Or cached same bytes? This is a **critical duplicate (exact same bytes)** across different URLs/slugs (`gulab-jamun` and `pav-bhaji`). |
-| `photo-1626500746165-...` | `pav-bhaji` | `4ae437f8…` (same as gulab-jamun above) | **Same image bytes as `gulab-jamun`** — duplicate content. |
+| `photo-1666190072053-...` (`gulab-jamun`) and `photo-1626500746165-...` (`pav-bhaji`) | `gulab-jamun`; `pav-bhaji` | `4ae437f8…` (both) | **Exact-byte duplicate across different dishes:** two different Unsplash photo IDs return the same file content (identical SHA-256). Same dish image used for both a sweet and a savoury recipe — must be replaced. |
 | Others | (various single-use or small groups) | see `reports/image-hashes.csv` | Several other groups reuse one image across multiple slugs (e.g. edamame/masala-edamame share; karela-sabzi/karela-fry share; mutton/fish variants share). |
 
 **Perceptual (pHash/dHash):** Not computed (no library). Any “near-duplicate” visual matches beyond identical URL/hash require manual/human review.
@@ -111,8 +110,10 @@ Representative examples (from CSV):
 
 ## Files produced by this audit
 - `scripts/audit-images.mjs` (audit helper; downloads remote images to `reports/audit-images-cache/`, writes CSV)
-- `reports/image-hashes.csv`
+- `reports/image-hashes.csv` (committed: slug → URL → SHA-256 mapping, 33 URLs / 59 recipes)
 - `reports/image-audit.md` (this file)
+
+**Reproduce:** `npm run audit:images` (re-downloads each referenced image, recomputes SHA-256, rewrites the CSV). Report-only branch: no recipe, image or UI file was modified.
 
 ## Recommendations (no deletions made)
 1. Replace duplicate/wrong images starting with: `gulab-jamun` vs `pav-bhaji` (same bytes), `aloo-gobhi-matar` vs `bhandare-wali-aloo-tamatar-sabzi-cooker`, the large multi-use Unsplash set (`photo-1606491956689…` used by 7 slugs), and `crispy-samosa` group.
