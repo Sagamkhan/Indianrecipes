@@ -106,7 +106,7 @@ export const FESTIVALS_DATA_2025_2026 = {
 export const FESTIVAL_RECIPES = [
   {
     id: 'fest-rec-1',
-    slug: 'gujiya',
+    slug: 'mawa-gujiya',
     title: 'Gujiya',
     festival_tag: 'Diwali',
     badge_type: 'normal',

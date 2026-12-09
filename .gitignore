@@ -30,3 +30,5 @@ dist-ssr
 *.p12
 *service-account*.json
 *-credentials*.json
+
+reports/audit-images-cache/

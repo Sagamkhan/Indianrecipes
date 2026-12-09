@@ -131,28 +131,6 @@ const HERO_SLIDER_RECIPES = [
     image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=70',
     description: 'Charred tandoori chicken tikka pieces in a silky, mildly sweet buttery tomato gravy infused with fenugreek.'
   },
-  {
-    id: 'trending-5',
-    slug: 'gulab-jamun',
-    rank: '#5 Trending in India',
-    rankNumber: '05',
-    title: 'Shahi Kesari Sheer Khurma',
-    shortTitle: 'Sheer Khurma',
-    categoryLabel: '🍨 #5 Trending Dessert',
-    cuisine_region: 'North Indian',
-    cook_time_display: '25 min',
-    prep_time_mins: 15,
-    cook_time_mins: 25,
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 950,
-    cooked_today: '950+ cooked today',
-    trendBadge: '✨ Festive Sweet',
-    subtitle: 'Whole Milk & Roasted Nuts',
-    accentBadge: 'Festive Delight',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=70',
-    description: 'Traditional rich festive dessert made with whole milk, fine roasted vermicelli, soaked dry dates, and ghee-roasted nuts.'
-  }
 ];
 
 // Festival & Special Day Categories
@@ -226,34 +204,6 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Shape firmly into tight round ladoos and garnish with almond slivers.', timer_seconds: 360, tip: 'Roll between palms for a glossy finish.' }
     ]
   },
-  {
-    id: 'diwali-3',
-    slug: 'mawa-gujiya',
-    title: 'Crispy Mawa Gujiya',
-    category: 'diwali',
-    categoryLabel: 'Diwali Special',
-    prepTime: '30 min',
-    cookTime: '25 min',
-    difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 580,
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-    description: 'Crispy golden pastry pockets stuffed with slow-roasted khoya (mawa), dry coconut, raisins, and pistachios.',
-    cuisine_region: 'Awadhi',
-    dietary_type: 'veg',
-    servings: 6,
-    ingredients: [
-      { name: 'All Purpose Flour (Maida)', quantity: 250, unit: 'g' },
-      { name: 'Fresh Mawa (Khoya)', quantity: 200, unit: 'g' },
-      { name: 'Powdered Sugar', quantity: 100, unit: 'g' },
-      { name: 'Ghee for frying', quantity: 300, unit: 'ml' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Knead firm maida dough with ghee moyan and rest covered for 20 mins.', timer_seconds: 600, tip: 'Adequate ghee moyan helps create a flaky crust.' },
-      { step_number: 2, instruction: 'Roast mawa until fragrant pink, cool and mix with sugar and chopped dry fruits.', timer_seconds: 400, tip: 'Do not overheat mawa.' },
-      { step_number: 3, instruction: 'Roll thin puris, stuff with mawa, crimp edges with fork or mould, and deep fry golden.', timer_seconds: 500, tip: 'Fry on medium-low flame for crispy crust.' }
-    ]
-  },
 
   // Eid Special
   {
@@ -314,65 +264,8 @@ const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Layer mutton gravy, fried potatoes, rice, saffron milk, and meetha ittar; steam on dum over tawa.', timer_seconds: 1800, tip: 'Keep a heavy weight on the lid during dum.' }
     ]
   },
-  {
-    id: 'eid-3',
-    slug: 'gulab-jamun',
-    title: 'Shahi Sheer Khurma',
-    category: 'eid',
-    categoryLabel: 'Eid Special',
-    prepTime: '15 min',
-    cookTime: '25 min',
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 432,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Traditional rich festive Eid dessert made with whole milk, fine roasted vermicelli, soaked dry dates (chhuara), and nuts.',
-    cuisine_region: 'Mughlai',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Full Cream Milk', quantity: 1, unit: 'liter' },
-      { name: 'Fine Seviyan (Vermicelli)', quantity: 70, unit: 'g' },
-      { name: 'Dry Dates (Chhuara)', quantity: 5, unit: 'pieces' },
-      { name: 'Ghee & Mixed Nuts', quantity: 3, unit: 'tbsp' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Soak sliced dry dates in warm milk for 30 mins; roast nuts and seviyan in ghee until golden.', timer_seconds: 300, tip: 'Roast seviyan gently to avoid burning.' },
-      { step_number: 2, instruction: 'Bring whole milk to a rolling boil and simmer on low heat until reduced by one-fourth.', timer_seconds: 720, tip: 'Stir bottom frequently.' },
-      { step_number: 3, instruction: 'Add roasted seviyan, dates, nuts, sugar, and crushed cardamom; simmer for 8 minutes until creamy.', timer_seconds: 480, tip: 'Serve warm or chilled.' }
-    ]
-  },
 
   // Holi
-  {
-    id: 'holi-1',
-    slug: 'gulab-jamun',
-    title: 'Kesari Badaam Thandai',
-    category: 'holi',
-    categoryLabel: 'Holi Special',
-    prepTime: '15 min',
-    cookTime: '10 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 380,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Cooling Holi drink infused with ground almonds, fennel seeds, watermelon seeds, black pepper, and saffron.',
-    cuisine_region: 'Banarasi',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Chilled Milk', quantity: 1, unit: 'liter' },
-      { name: 'Almonds & Pistachios', quantity: 0.5, unit: 'cup' },
-      { name: 'Fennel (Saunf)', quantity: 1.5, unit: 'tbsp' },
-      { name: 'Black Peppercorns', quantity: 1, unit: 'tsp' },
-      { name: 'Kesar & Rose Petals', quantity: 1, unit: 'pinch' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Soak almonds, poppy seeds, fennel, and melon seeds in warm water for 2 hours.', timer_seconds: 300, tip: 'Peel almond skins for extra smooth drink.' },
-      { step_number: 2, instruction: 'Grind into an ultra-smooth aromatic paste with black pepper and rose water.', timer_seconds: 240, tip: 'Add a splash of milk while grinding.' },
-      { step_number: 3, instruction: 'Whisk paste with chilled boiled milk and saffron; strain and serve over crushed ice.', timer_seconds: 180, tip: 'Chill for 1 hour before serving.' }
-    ]
-  },
   {
     id: 'holi-2',
     slug: 'delhi-style-crispy-aloo-tikki-chaat',
@@ -457,62 +350,6 @@ const FESTIVAL_RECIPES = [
       { step_number: 1, instruction: 'Rinse sabudana 3 times to remove starch; soak with water level just matching the top for 5 hours.', timer_seconds: 300, tip: 'Drain excess water completely.' },
       { step_number: 2, instruction: 'Mix crushed roasted peanuts directly into drained sabudana before cooking.', timer_seconds: 120, tip: 'Peanuts coat pearls and prevent stickiness.' },
       { step_number: 3, instruction: 'Heat ghee, temper cumin, chillies and potatoes, add sabudana and cook covered for 4 minutes until translucent.', timer_seconds: 240, tip: 'Finish with lemon juice and fresh coriander.' }
-    ]
-  },
-  {
-    id: 'navratri-2',
-    slug: 'sabudana-khichdi-navratri-vrat',
-    title: 'Kuttu Puri & Vrat Wale Aloo',
-    category: 'navratri',
-    categoryLabel: 'Navratri / Vrat',
-    prepTime: '20 min',
-    cookTime: '20 min',
-    difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 360,
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
-    description: 'Crispy buckwheat (kuttu) flatbreads paired with a comforting spiced potato curry tempered with cumin and rock salt (sendha namak).',
-    cuisine_region: 'North Indian',
-    dietary_type: 'veg',
-    servings: 3,
-    ingredients: [
-      { name: 'Kuttu Atta (Buckwheat)', quantity: 1.5, unit: 'cups' },
-      { name: 'Mashed Boiled Potatoes', quantity: 2, unit: 'pieces' },
-      { name: 'Sendha Namak & Cumin', quantity: 1, unit: 'tsp' },
-      { name: 'Desi Ghee', quantity: 200, unit: 'ml' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Knead kuttu flour with boiled mashed potato without adding water.', timer_seconds: 300, tip: 'Potato binds the gluten-free buckwheat dough.' },
-      { step_number: 2, instruction: 'Pat between greased plastic sheets into round puris and fry in hot ghee until puffed.', timer_seconds: 240, tip: 'Fry on high heat so puris puff immediately.' },
-      { step_number: 3, instruction: 'Simmer crushed boiled potatoes in cumin, tomato, and sendha namak gravy for 8 minutes.', timer_seconds: 480, tip: 'Garnish with fresh green coriander.' }
-    ]
-  },
-  {
-    id: 'navratri-3',
-    slug: 'gulab-jamun',
-    title: 'Samak Rice Kesari Kheer',
-    category: 'navratri',
-    categoryLabel: 'Navratri / Vrat',
-    prepTime: '10 min',
-    cookTime: '20 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 290,
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
-    description: 'Creamy barnyard millet pudding simmered with reduced whole milk, fragrant saffron, green cardamom, and toasted pistachios.',
-    cuisine_region: 'North Indian',
-    dietary_type: 'veg',
-    servings: 4,
-    ingredients: [
-      { name: 'Samak Rice (Barnyard Millet)', quantity: 0.5, unit: 'cup' },
-      { name: 'Whole Milk', quantity: 1, unit: 'liter' },
-      { name: 'Sugar / Jaggery', quantity: 0.5, unit: 'cup' },
-      { name: 'Saffron & Cardamom', quantity: 1, unit: 'pinch' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Rinse samak rice and saute lightly in 1 tsp ghee for 2 minutes.', timer_seconds: 120, tip: 'Light roasting gives nutty aroma.' },
-      { step_number: 2, instruction: 'Add boiling full cream milk and simmer on low flame until rice grains turn soft and creamy.', timer_seconds: 720, tip: 'Stir frequently to prevent scorching.' },
-      { step_number: 3, instruction: 'Stir in sugar, saffron soaked in warm milk, and crushed cardamom; cook 3 mins and serve.', timer_seconds: 180, tip: 'Garnish with slivered almonds.' }
     ]
   },
 
