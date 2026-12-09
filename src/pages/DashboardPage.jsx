@@ -52,9 +52,9 @@ export default function DashboardPage({ onNavigate, onSelectRecipe }) {
   // ---------------------------------------------------------------------------
   // Card 1: Login • OTP Interactive State
   // ---------------------------------------------------------------------------
-  const [emailInput, setEmailInput] = useState('priya@zaayka.in');
+  const [emailInput, setEmailInput] = useState('');
   // First 4 filled with bold white digits 6, 3, 8, 1, last 2 dashed as requested
-  const [otpDigits, setOtpDigits] = useState(['6', '3', '8', '1', '', '']);
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const [otpSentFeedback, setOtpSentFeedback] = useState(false);
   const [resendSeconds, setResendSeconds] = useState(32);
 

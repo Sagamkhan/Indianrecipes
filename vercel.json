@@ -1127,6 +1127,46 @@
       "source": "/hi/recipe/gujiya",
       "destination": "/hi/recipe/mawa-gujiya",
       "permanent": true
+    },
+    {
+      "source": "/category/paneer",
+      "destination": "/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer",
+      "destination": "/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/dal-lentil",
+      "destination": "/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/dal-lentil",
+      "destination": "/hi/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/non-veg-curries",
+      "destination": "/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/non-veg-curries",
+      "destination": "/hi/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/vrat-fasting",
+      "destination": "/category/vrat-fasting-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/vrat-fasting",
+      "destination": "/hi/category/vrat-fasting-recipes",
+      "permanent": true
     }
   ],
   "rewrites": [
