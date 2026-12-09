@@ -539,6 +539,16 @@ export const RECIPE_SEO_OVERRIDES = {
       title: 'इंडक्शन पर दाल तड़का रेसिपी (पैन विधि) | ज़ायका',
       description: 'इंडक्शन पर पैन में बनी दाल तड़का, बिना प्रेशर कुकर। पानी, हीट सेटिंग और गलने का समय अंदर।'
     }
+  },
+  'malai-barfi': {
+    en: {
+      title: 'Malai Barfi Recipe at Home (Soft Milk Sweet) | Zaayka',
+      description: 'How to make malai barfi at home from milk and sugar. Ingredients, method steps, setting and cutting inside.'
+    },
+    hi: {
+      title: 'मलाई बर्फी रेसिपी घर पर | ज़ायका',
+      description: 'घर पर दूध और चीनी से मलाई बर्फी बनाने की विधि। सामग्री मात्रा, पकाने और जमाने का समय अंदर।'
+    }
   }
 };
 

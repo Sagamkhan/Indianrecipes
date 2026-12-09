@@ -18,7 +18,6 @@ const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const dataSlugs = new Set(INITIAL_RECIPES.map((r) => r.slug));
 
 const DRAFT_SLUGS = [
-  'malai-barfi',
 ];
 
 // --- 1. draft files exist and say DRAFT ------------------------------------
