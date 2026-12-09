@@ -24,7 +24,7 @@
 16. [Mix Veg Recipe Restaurant Style (Shahi Makhani)](#recipe-mix-veg-sabzi) — North Indian (Celebration Veg Feast)
 17. [10-Minute Paneer-Stuffed Besan Cheela](#recipe-10-minute-paneer-stuffed-besan-cheela) — North Indian (Quick Breakfast & Tiffin)
 18. [Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker](#recipe-bhandare-wali-aloo-tamatar-sabzi-cooker) — North Indian (Temple & Bhandara Feast)
-19. [Rava Uttapam Recipe Without Curd (5 Min Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
+19. [Rava Uttapam Recipe Without Curd (Instant Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
 20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjab (Highway Dhaba Classics)
 21. [Masala Maggi Recipe Street Style (7 Min)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
 22. [Tandoori Paneer Tikka on Tawa (No Oven)](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
@@ -1958,7 +1958,7 @@ A: Roughly crushing a third of the boiled potatoes directly into the simmering t
 ---
 
 <a id="recipe-instant-suji-rava-uttapam-without-curd"></a>
-## 19. Rava Uttapam Recipe Without Curd (5 Min Batter)
+## 19. Rava Uttapam Recipe Without Curd (Instant Batter)
 - **Canonical URL**: https://www.zaayka.in/recipe/instant-suji-rava-uttapam-without-curd
 - **Hindi Title**: बिना दही और बिना फर्मेंटेशन के झटपट सूजी उत्तपम
 - **Cuisine Region**: South Indian
