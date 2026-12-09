@@ -51,7 +51,7 @@ full ~1MB `recipe-data` chunk (267KB gzip, 53% of initial JS) before first
 interaction. List surfaces now load lightweight `recipeSummaries.js`
 (generated, sync-guarded by `check-count`) and the full data loads in the
 background (`RecipeContext.ensureRecipes`); recipe/cooking pages wait for
-full data with a loader. Initial homepage JS dropped from ~502KB to ~245KB
+full data with a loader. Initial homepage JS dropped from ~502KB to ~269KB
 gzip. Already in place before this: vendor code-splitting, lazy pages,
 async fonts, WebP images (≤184KB), immutable cache headers for hashed
 assets. A PageSpeed Insights API attempt returned 429 (no API key quota
