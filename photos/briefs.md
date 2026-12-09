@@ -1,9 +1,11 @@
 # Photo briefs — one per recipe (author own photos only)
 
-**Status:** planning document. No image in this file was generated or downloaded.
+**Status:** thumbnails live (2026-12-09, image-restore Step 3). Every recipe without a
+real photo shows a labelled text thumbnail card ("Photo coming soon", generated SVG in
+`public/images/thumbnails/`) — never a stock or AI photo. These briefs remain the shoot
+list for replacing thumbnails with real author photos.
 **Rule for every brief:** shoot the actual home-cooked dish only. No stock photos, no AI images,
-no garnish that is not in the recipe. Until the author photo exists, the site shows the
-placeholder card ("Photo coming soon").
+no garnish that is not in the recipe.
 
 **Delivery spec (all briefs):** WebP, landscape 16:10, at least 1200 px wide, sRGB,
 saved as `public/images/recipes/<slug>.webp`, then set `image_url` in
@@ -11,7 +13,7 @@ saved as `public/images/recipes/<slug>.webp`, then set `image_url` in
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 74 recipes — 7 with a verified-correct local photo, 67 still needing a photo.
+**Coverage:** 74 recipes — 7 with a verified real photo, 67 with a labelled text thumbnail (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -19,7 +21,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `lucknowi-chicken-biryani` — Chicken Biryani (Lucknowi Style, Dum Cooked)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/lucknowi-chicken-biryani.webp`
 - **Vessel:** steel thali
 - **Surface:** brass tray
@@ -36,7 +38,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mutton-dum-biryani` — Mutton Dum Biryani Recipe (Hyderabadi Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mutton-dum-biryani.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -70,7 +72,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `dahi-bhalla` — Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/dahi-bhalla.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -85,7 +87,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `aloo-pyaaz-pakora` — Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/aloo-pyaaz-pakora.webp`
 - **Vessel:** banana leaf
 - **Surface:** steel plate
@@ -119,7 +121,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `home-style-chicken-curry` — Home-Style Chicken Curry (Onion Tomato Base)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/home-style-chicken-curry.webp`
 - **Vessel:** steel thali
 - **Surface:** brass tray
@@ -136,7 +138,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `imli-ki-chutney` — Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/imli-ki-chutney.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -153,7 +155,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `matar-paneer` — Shahi Matar Paneer Recipe (Restaurant Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/matar-paneer.webp`
 - **Vessel:** steel thali
 - **Surface:** white marble counter
@@ -168,7 +170,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `shahi-dum-aloo` — Shahi Dum Aloo Recipe (Royal Gravy Potatoes)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/shahi-dum-aloo.webp`
 - **Vessel:** banana leaf
 - **Surface:** brass tray
@@ -185,7 +187,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `veg-pulao` — Veg Pulao Recipe (Ghee Basmati, 50 Min)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/veg-pulao.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -200,7 +202,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `induction-veg-pulao` — Induction Veg Pulao: Fluffy Rice on an Induction Cooktop
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/induction-veg-pulao.webp`
 - **Vessel:** banana leaf
 - **Surface:** banana leaf
@@ -217,7 +219,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `delhi-style-crispy-aloo-tikki-chaat` — Delhi Street-Style Crispy Aloo Tikki Chaat
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/delhi-style-crispy-aloo-tikki-chaat.webp`
 - **Vessel:** steel thali
 - **Surface:** polished wood table
@@ -234,7 +236,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `gulab-jamun` — Soft Gulab Jamun from Milk Powder (Home Method)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/gulab-jamun.webp`
 - **Vessel:** steel thali
 - **Surface:** steel plate
@@ -249,7 +251,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `eggless-ice-cream-cake` — Eggless Ice Cream Cake (No Oven Needed, Home Version)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/eggless-ice-cream-cake.webp`
 - **Vessel:** banana leaf
 - **Surface:** linen cloth over wood
@@ -283,7 +285,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `kaju-katli` — Silver Leaf Kaju Katli (Cashew Diamond Fudge)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/kaju-katli.webp`
 - **Vessel:** steel thali
 - **Surface:** brass tray
@@ -300,7 +302,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `crispy-masala-dosa` — Crispy Masala Dosa with Spiced Potato Masala
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/crispy-masala-dosa.webp`
 - **Vessel:** steel thali
 - **Surface:** steel plate
@@ -317,7 +319,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `tikka-dum-biryani` — Paneer Tikka Dum Biryani (Smoky Layered Rice)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/tikka-dum-biryani.webp`
 - **Vessel:** steel thali
 - **Surface:** linen cloth over wood
@@ -334,7 +336,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `anda-curry` — Anda Curry (Indian Egg Curry, Home Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/anda-curry.webp`
 - **Vessel:** steel thali
 - **Surface:** woven mat
@@ -368,7 +370,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mysore-pak` — Mysore Pak (Soft Ghee Sweet, Home Method)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mysore-pak.webp`
 - **Vessel:** steel thali
 - **Surface:** matte ceramic tile
@@ -383,7 +385,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `malai-barfi` — Malai Barfi at Home: Soft, Milky, Simple
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/malai-barfi.webp`
 - **Vessel:** banana leaf
 - **Surface:** linen cloth over wood
@@ -398,7 +400,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mathri-meethi-feni` — Mathri Recipe (Khasta Mathri & Meethi Feni)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mathri-meethi-feni.webp`
 - **Vessel:** ceramic bowl
 - **Surface:** polished wood table
@@ -413,7 +415,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `kesari-phirni` — Kesari Phirni Recipe (Saffron Rice Pudding)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/kesari-phirni.webp`
 - **Vessel:** brass plate
 - **Surface:** woven mat
@@ -428,7 +430,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `sheer-khurma` — Sheer Khurma Recipe (Vermicelli Milk Dessert)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/sheer-khurma.webp`
 - **Vessel:** small kadhai
 - **Surface:** matte ceramic tile
@@ -443,7 +445,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `kesari-thandai` — Kesari Thandai Recipe (Almond Saffron Drink)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/kesari-thandai.webp`
 - **Vessel:** handi
 - **Surface:** banana leaf
@@ -458,7 +460,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `seviyan-kheer` — Seviyan Kheer Recipe (Vermicelli Pudding)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/seviyan-kheer.webp`
 - **Vessel:** slate board
 - **Surface:** linen cloth over wood
@@ -473,7 +475,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `ukadiche-modak` — Ukadiche Modak Recipe (Steamed Rice Flour Modak)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/ukadiche-modak.webp`
 - **Vessel:** wooden board
 - **Surface:** light kitchen counter
@@ -490,7 +492,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `fish-curry` — Homestyle Fish Curry (Onion-Tomato Gravy)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/fish-curry.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -505,7 +507,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `easy-fish-curry` — Easy Fish Curry (Coconut or Tomato Base, Home Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/easy-fish-curry.webp`
 - **Vessel:** banana leaf
 - **Surface:** polished wood table
@@ -522,7 +524,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `gujarati-khaman-dhokla` — Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/gujarati-khaman-dhokla.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -539,7 +541,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `halwai-style-crispy-khasta-moong-dal-kachori` — Halwai-Style Crispy Khasta Moong Dal Kachori
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/halwai-style-crispy-khasta-moong-dal-kachori.webp`
 - **Vessel:** steel thali
 - **Surface:** linen cloth over wood
@@ -556,7 +558,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `edamame` — Garlic Chili Edamame (Steamed Snack)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/edamame.webp`
 - **Vessel:** steel thali
 - **Surface:** matte ceramic tile
@@ -571,7 +573,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `masala-edamame` — Masala Edamame (Spiced Soybeans, Indian Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/masala-edamame.webp`
 - **Vessel:** banana leaf
 - **Surface:** linen cloth over wood
@@ -588,7 +590,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `bina-maida-atta-veg-momos-in-kadhai` — Whole Wheat (Atta) Veg Momos in Kadhai (No Maida)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/bina-maida-atta-veg-momos-in-kadhai.webp`
 - **Vessel:** steel thali
 - **Surface:** brass tray
@@ -605,7 +607,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `dhaba-style-yellow-dal-tadka-15-mins` — Dhaba Dal Tadka Recipe in Cooker (Double Tadka)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/dhaba-style-yellow-dal-tadka-15-mins.webp`
 - **Vessel:** steel thali
 - **Surface:** matte ceramic tile
@@ -620,7 +622,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `induction-dal-tadka-pan` — Dal Tadka on Induction: Pan Method, No Cooker
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/induction-dal-tadka-pan.webp`
 - **Vessel:** banana leaf
 - **Surface:** white marble counter
@@ -654,7 +656,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `aloo-gobhi-matar` — Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/aloo-gobhi-matar.webp`
 - **Vessel:** steel thali
 - **Surface:** banana leaf
@@ -669,7 +671,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `induction-aloo-matar-sabzi` — Induction Aloo Matar Sabzi at Home (Dry, No Gas)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/induction-aloo-matar-sabzi.webp`
 - **Vessel:** banana leaf
 - **Surface:** matte ceramic tile
@@ -686,7 +688,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `bhindi-do-pyaza` — Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/bhindi-do-pyaza.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -703,7 +705,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `veg-fried-rice` — Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/veg-fried-rice.webp`
 - **Vessel:** steel thali
 - **Surface:** woven mat
@@ -718,7 +720,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `veg-manchurian` — Veg Manchurian (Dry and Gravy Versions)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/veg-manchurian.webp`
 - **Vessel:** banana leaf
 - **Surface:** white marble counter
@@ -735,7 +737,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `instant-suji-rava-uttapam-without-curd` — Rava Uttapam Recipe Without Curd (5 Min Batter)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/instant-suji-rava-uttapam-without-curd.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -752,7 +754,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `punjabi-kadhi-pakora` — Punjabi Kadhi Pakora (Besan Curry with Fritters)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/punjabi-kadhi-pakora.webp`
 - **Vessel:** steel thali
 - **Surface:** woven mat
@@ -769,7 +771,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mutton-curry` — Homestyle Mutton Curry (Slow-Simmered)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mutton-curry.webp`
 - **Vessel:** steel thali
 - **Surface:** steel plate
@@ -784,7 +786,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `kashmiri-mutton-rogan-josh` — Kashmiri Mutton Rogan Josh (Home Method)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/kashmiri-mutton-rogan-josh.webp`
 - **Vessel:** banana leaf
 - **Surface:** light kitchen counter
@@ -801,7 +803,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `restaurant-style-dal-makhani-cooker` — Creamy Dal Makhani Recipe in Cooker (Restaurant Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/restaurant-style-dal-makhani-cooker.webp`
 - **Vessel:** steel thali
 - **Surface:** steel plate
@@ -818,7 +820,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `veg-dum-biryani` — Simple Vegetable Dum Biryani at Home
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/veg-dum-biryani.webp`
 - **Vessel:** steel thali
 - **Surface:** brass tray
@@ -835,7 +837,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `chole-bhature` — Authentic Amritsari Pindi Chole & Bhature
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/chole-bhature.webp`
 - **Vessel:** steel thali
 - **Surface:** matte ceramic tile
@@ -852,7 +854,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `dhaba-style-rajma-chawal-cooker` — Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/dhaba-style-rajma-chawal-cooker.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -869,7 +871,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `indori-kanda-poha-10-min-breakfast` — Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/indori-kanda-poha-10-min-breakfast.webp`
 - **Vessel:** steel thali
 - **Surface:** banana leaf
@@ -886,7 +888,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `10-minute-paneer-stuffed-besan-cheela` — 10-Minute Paneer-Stuffed Besan Cheela
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/10-minute-paneer-stuffed-besan-cheela.webp`
 - **Vessel:** steel thali
 - **Surface:** woven mat
@@ -937,7 +939,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `restaurant-style-jeera-rice-fluffy` — Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/restaurant-style-jeera-rice-fluffy.webp`
 - **Vessel:** steel thali
 - **Surface:** matte ceramic tile
@@ -954,7 +956,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `royal-shahi-pulao` — Shahi Pulao (Nawabi Saffron Rice)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/royal-shahi-pulao.webp`
 - **Vessel:** steel thali
 - **Surface:** white marble counter
@@ -971,7 +973,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `baingan-bharta` — Dhaba Style Baingan Bharta (Smoky Direct Flame)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/baingan-bharta.webp`
 - **Vessel:** steel thali
 - **Surface:** polished wood table
@@ -988,7 +990,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `karela-sabzi` — Bharwa-Style Karela Sabzi (Less Bitter)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/karela-sabzi.webp`
 - **Vessel:** steel thali
 - **Surface:** banana leaf
@@ -1003,7 +1005,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `karela-fry` — Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/karela-fry.webp`
 - **Vessel:** banana leaf
 - **Surface:** white marble counter
@@ -1020,7 +1022,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `malai-kofta-curry` — Malai Kofta Curry (Restaurant Style)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/malai-kofta-curry.webp`
 - **Vessel:** steel thali
 - **Surface:** polished wood table
@@ -1037,7 +1039,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `chickpea-falafel-balls` — Crispy Chickpea Falafel Balls
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/chickpea-falafel-balls.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -1054,7 +1056,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `curd-rice` — Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/curd-rice.webp`
 - **Vessel:** steel thali
 - **Surface:** dark slate
@@ -1071,7 +1073,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `homemade-garam-masala` — Homemade Garam Masala (Whole Spice Blend)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/homemade-garam-masala.webp`
 - **Vessel:** steel thali
 - **Surface:** banana leaf
@@ -1088,7 +1090,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mumbai-vada-pav` — Mumbai Vada Pav with Dry Garlic Chutney
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mumbai-vada-pav.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -1103,7 +1105,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `pav-bhaji` — Mumbai Street Style Pav Bhaji with Butter-Toasted Pav
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/pav-bhaji.webp`
 - **Vessel:** banana leaf
 - **Surface:** polished wood table
@@ -1120,7 +1122,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `street-style-masala-maggi-roasted-peanuts` — Masala Maggi Recipe Street Style (7 Min)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/street-style-masala-maggi-roasted-peanuts.webp`
 - **Vessel:** steel thali
 - **Surface:** banana leaf
@@ -1137,7 +1139,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `mumbai-street-style-tawa-pulao-leftover-rice` — Mumbai Street-Style Tawa Pulao with Leftover Rice
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/mumbai-street-style-tawa-pulao-leftover-rice.webp`
 - **Vessel:** steel thali
 - **Surface:** light kitchen counter
@@ -1154,7 +1156,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `bina-oven-tandoori-paneer-tikka-on-tawa` — Tandoori Paneer Tikka on Tawa (No Oven)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/bina-oven-tandoori-paneer-tikka-on-tawa.webp`
 - **Vessel:** steel thali
 - **Surface:** white marble counter
@@ -1171,7 +1173,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `bhandare-wali-aloo-tamatar-sabzi-cooker` — Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/bhandare-wali-aloo-tamatar-sabzi-cooker.webp`
 - **Vessel:** steel thali
 - **Surface:** steel plate
@@ -1188,7 +1190,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `sabudana-khichdi-navratri-vrat` — Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/sabudana-khichdi-navratri-vrat.webp`
 - **Vessel:** steel thali
 - **Surface:** woven mat
@@ -1203,7 +1205,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `kuttu-puri-aloo` — Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/kuttu-puri-aloo.webp`
 - **Vessel:** banana leaf
 - **Surface:** white marble counter
@@ -1220,7 +1222,7 @@ Variety check (enforced by the generator): within each category, no two recipes 
 
 ### `palak-paneer` — Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese)
 
-- **Status:** placeholder card now — photo needed
+- **Status:** labelled thumbnail live — real photo still needed (this brief)
 - **Target file:** `public/images/recipes/palak-paneer.webp`
 - **Vessel:** steel thali
 - **Surface:** linen cloth over wood
