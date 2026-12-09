@@ -9,7 +9,7 @@ export default function CookingCelebrationModal({
   recipeTitle = 'Hyderabadi Dum Biryani',
   servings = 5,
   totalSteps = 6,
-  dishPhoto = 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+  dishPhoto = '',
   onTakeReview,
   onViewHistory,
   onGoHome

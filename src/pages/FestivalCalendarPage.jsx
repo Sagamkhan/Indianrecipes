@@ -10,6 +10,7 @@ import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import { getTotalMins } from '../utils/recipeTime.js';
+import RecipeImage from '../components/RecipeImage';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVALS_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -115,7 +116,7 @@ export const FESTIVAL_RECIPES = [
     cook_time: '45 min',
     difficulty: 'Easy',
     cuisine_region: 'North Indian',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/mawa-gujiya.webp',
     description: 'Golden, flaky handmade pastry crescents stuffed with rich mawa (khoya), roasted dry fruits, and aromatic green cardamom.',
     servings: 6,
     prep_time_mins: 20,
@@ -145,7 +146,7 @@ export const FESTIVAL_RECIPES = [
     cook_time: '60 min',
     difficulty: 'Medium',
     cuisine_region: 'Awadhi & Mughlai',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Home-style preparation of tender marinated mutton slow-cooked with basmati rice, rich saffron milk, fried onions, and whole spices.',
     servings: 5,
     prep_time_mins: 25,
@@ -175,7 +176,7 @@ export const FESTIVAL_RECIPES = [
     cook_time: '25 min',
     difficulty: 'Easy',
     cuisine_region: 'Traditional Indian',
-    image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Silky, creamy dessert made by simmering roasted thin vermicelli in cardamom-infused full cream milk, crowned with saffron and toasted nuts.',
     servings: 4,
     prep_time_mins: 5,
@@ -628,11 +629,12 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                 >
                   {/* Dish Hero Photo with floating white circular Heart icon */}
                   <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                    <img
+                    <RecipeImage
                       src={recipe.image_url}
                       alt={recTitle}
+                      slug={recipe.slug}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
+                      containerClassName="w-full h-full"
                     />
 
                     {/* Floating white circular Heart (Favorite) icon on top-right */}

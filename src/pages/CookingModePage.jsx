@@ -36,7 +36,7 @@ const BIRYANI_STEPS = [
     time_display: '8-10 minutes',
     timer_seconds: 600, // 10 minutes default
     instruction: 'Heat 2 tbsp oil in a pan. Add the sliced onions and sauté until golden brown. Then add the ginger-garlic paste, turmeric, coriander powder, and biryani masala. Sauté for 1 minute.',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'Sauté onions on low heat until golden brown',
     caution: 'Do not burn the spices'
   },
@@ -46,7 +46,7 @@ const BIRYANI_STEPS = [
     time_display: '12 minutes',
     timer_seconds: 720,
     instruction: 'In a large pot, bring water to a rolling boil with whole cloves, bay leaves, and salt. Add soaked basmati rice and boil until 70% cooked (grain breaks into 3 parts when pressed). Drain immediately.',
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'Do not overcook the rice at this stage; it will finish steaming in dum',
     caution: 'Drain well in a colander so excess moisture does not make the biryani soggy'
   },
@@ -56,7 +56,7 @@ const BIRYANI_STEPS = [
     time_display: '10 minutes',
     timer_seconds: 600,
     instruction: 'Combine whisked yogurt, marinated chicken/mutton, and half the sautéed golden onions. Cook gently on medium-low flame until the chicken is tender and fragrant oil floats to the top.',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'Whisk yogurt with a fork beforehand to prevent curdling in hot gravy',
     caution: 'Maintain medium-low flame while stirring yogurt into the hot pan'
   },
@@ -66,7 +66,7 @@ const BIRYANI_STEPS = [
     time_display: '15 minutes',
     timer_seconds: 900,
     instruction: 'In a heavy-bottomed handi or pot, layer the cooked chicken gravy at the bottom, spread the par-cooked basmati rice evenly over it, and drizzle milk, saffron, and mint leaves.',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'Seal the rim with wheat dough or double aluminum foil for airtight dum',
     caution: 'Use a heavy tawa underneath the pot to distribute heat evenly and prevent burning'
   },
@@ -76,7 +76,7 @@ const BIRYANI_STEPS = [
     time_display: '3 minutes',
     timer_seconds: 180,
     instruction: 'Gently uncover the pot. Scatter reserved crispy brown onions (birista), toasted cashews, chopped coriander, and a spoonful of desi ghee over the steaming rice.',
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'A spoonful of ghee on top keeps the rice glistening and aromatic',
     caution: 'Steam will be intensely hot when unsealing the pot'
   },
@@ -86,7 +86,7 @@ const BIRYANI_STEPS = [
     time_display: '5 minutes',
     timer_seconds: 300,
     instruction: 'Let the biryani rest undisturbed for 5 minutes. Use a flat saucer or gentle spatula to dig deep from the bottom so layers of rice and masala stay intact. Serve hot with raita and mirchi ka salan!',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80',
+    image_url: '',
     tip: 'Resting allows juices to settle back into every grain of rice',
     caution: 'Do not stir aggressively with a ladle to avoid breaking long rice grains'
   }
@@ -421,7 +421,7 @@ export default function CookingModePage({
         recipe_id: activeRecipe?.id || 'rec-biryani',
         recipe_name: activeRecipe?.title || 'Hyderabadi Dum Biryani',
         servings: servings,
-        image_url: activeRecipe?.image_url || 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+        image_url: activeRecipe?.image_url || '',
         status: 'Completed',
         cooked_at: new Date().toISOString()
       });
@@ -1146,7 +1146,7 @@ export default function CookingModePage({
         onClose={() => setPrintModalOpen(false)}
         servings={servings}
         recipeTitle={activeRecipe?.title || 'Basmati Biryani'}
-        dishPhoto={activeRecipe?.image_url || 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80'}
+        dishPhoto={activeRecipe?.image_url || ''}
       />
 
       {/* =========================================================================

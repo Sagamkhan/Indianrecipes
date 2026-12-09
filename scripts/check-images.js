@@ -40,6 +40,51 @@ for (const [img, slugs] of byImage.entries()) {
   }
 }
 
+// --- No stock photo may be presented as a real dish photo -----------------
+// Hard-coded third-party photography (Unsplash/Wikimedia/etc.) is allowed only
+// in files that are explicitly exempted below (user avatars, admin tooling,
+// generic image optimizers, and seeded demo content tracked separately).
+const EXTERNAL_PHOTO_ALLOWLIST = new Set([
+  'src/context/AuthContext.jsx',        // demo user avatars
+  'src/pages/ProfilePage.jsx',          // avatar fallback
+  'src/pages/LoginPage.jsx',            // avatar fallback
+  'src/pages/AdminPage.jsx',            // admin-only preview thumbnails
+  'src/context/AdminContext.jsx',       // admin-only seeded records
+  'src/pages/AdminRecipeFormPage.jsx',  // admin form placeholder
+  'src/components/PhotoReviewSection.jsx', // seeded demo reviews (tracked TODO)
+  'src/components/CookingHistoryCard.jsx', // seeded demo history (tracked TODO)
+  'src/pages/DashboardPage.jsx',           // seeded demo activity (tracked TODO)
+]);
+const EXTERNAL_PHOTO_RE = /https?:\/\/(?:images\.unsplash\.com\/photo-|thumb\.wikimedia\.org\/|live\.staticflickr\.com\/|[^'"\s]+\.(?:jpg|jpeg|png|webp)\?utm_source)/;
+
+function walkSources(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      walkSources(full, out);
+    } else if (/\.(js|jsx|mjs)$/.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+for (const dir of ['src']) {
+  const abs = path.join(rootDir, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const file of walkSources(abs)) {
+    const rel = path.relative(rootDir, file).split(path.sep).join('/');
+    if (EXTERNAL_PHOTO_ALLOWLIST.has(rel)) continue;
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (EXTERNAL_PHOTO_RE.test(line)) {
+        console.error(`STOCK_PHOTO: ${rel}:${i + 1} hard-codes a third-party photo: ${line.trim().slice(0, 110)}`);
+        failed = true;
+      }
+    });
+  }
+}
+
 if (failed) {
   console.error('\ncheck-images: FAILED');
   process.exit(1);

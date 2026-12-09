@@ -25,7 +25,6 @@ import {
 import { getTotalMins } from '../utils/recipeTime.js';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
 // Live Animated Ticker Messages for Hero Header
 const HERO_TICKERS = [
@@ -60,7 +59,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '👑 National #1 Viral Dish',
     subtitle: 'Slow Cooked Spices',
     accentBadge: 'Dum Handi Special',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=750&auto=format&fit=crop&q=72',
+    image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
     description: 'Slow-cooked dum biryani layered with saffron-infused long grain basmati rice, crispy golden fried onions, desi ghee, and whole spices.'
   },
   {
@@ -79,7 +78,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '🧈 Most Loved Veg Gravy',
     subtitle: 'Rich Cashew Makhani Gravy',
     accentBadge: 'Vegetarian Favorite',
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=70',
+    image_url: '/images/recipes/paneer-butter-masala.webp',
     description: 'Velvety smooth tomato-cashew makhani gravy with tender cottage cheese cubes, finished with fragrant kasuri methi and fresh cream.'
   },
   {
@@ -98,7 +97,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '✨ Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
     accentBadge: 'Heritage',
-    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&auto=format&fit=crop&q=70',
+    image_url: '',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.'
   },
   {
@@ -117,7 +116,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '🍗 All-Time National Favorite',
     subtitle: 'Silky Velvet Makhani',
     accentBadge: 'Chef Signature',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=70',
+    image_url: '/images/recipes/butter-chicken.webp',
     description: 'Charred tandoori chicken tikka pieces in a silky, mildly sweet buttery tomato gravy infused with fenugreek.'
   },
 ];
@@ -146,7 +145,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/kaju-katli.webp',
     description: 'Diamond cut delicate cashew fudge infused with cardamom and topped with traditional silver vark.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -172,7 +171,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Easy',
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laddu_Sweet.JPG/960px-Laddu_Sweet.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+    image_url: '/images/recipes/besan-ladoo.webp',
     description: 'Aromatic roasted gram flour spherical sweets flavored with green cardamom, roasted almonds, and desi ghee.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -200,7 +199,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '45 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
     description: 'Slow-cooked layered basmati rice and marinated tender chicken sealed with dough and steamed on fragrant dum.',
     cuisine_region: 'Hyderabadi',
     dietary_type: 'non_veg',
@@ -227,7 +226,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '40 min',
     cookTime: '60 min',
     difficulty: 'Hard',
-    image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.',
     cuisine_region: 'Kolkata',
     dietary_type: 'non_veg',
@@ -256,7 +255,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Soft urad dal vadas soaked in whipped yogurt, topped with tangy imli chutney and roasted cumin.',
     cuisine_region: 'Delhi Street Food',
     dietary_type: 'veg',
@@ -282,7 +281,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+    image_url: '/images/recipes/mawa-gujiya.webp',
     description: 'Festive crescent-shaped dumplings with a flaky pastry shell stuffed with roasted khoya, grated coconut, and cardamom.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -310,7 +309,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Perfect non-sticky tapioca pearls tossed with coarse roasted peanuts, boiled potatoes, green chillies, and sendha namak.',
     cuisine_region: 'Maharashtrian',
     dietary_type: 'veg',
@@ -338,7 +337,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -364,7 +363,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/aloo-gobhi-matar.webp',
     description: 'Golden baby potatoes simmered in a luscious curd and cashew gravy perfumed with roasted kasuri methi and whole spices.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -390,7 +389,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '20 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Classic slow-cooked ground basmati rice pudding set in chilled earthenware shikoras, scented with saffron and rose water.',
     cuisine_region: 'Awadhi',
     dietary_type: 'veg',
@@ -418,7 +417,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/butter-chicken.webp',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
     cuisine_region: 'Punjabi',
     dietary_type: 'non_veg',
@@ -444,7 +443,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/paneer-butter-masala.webp',
     description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -470,7 +469,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '35 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/chole-bhature.webp',
     description: 'Dark, spice-rich chickpeas slow-cooked with tea leaf decoction and anardana, served alongside balloon-puffed crispy bhaturas.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -498,7 +497,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '/images/recipes/crispy-samosa.webp',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -524,7 +523,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -550,7 +549,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
+    image_url: '',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
     cuisine_region: 'South Indian',
     dietary_type: 'veg',
@@ -582,12 +581,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
   // Search input state
   const [searchInput, setSearchInput] = useState('');
   const [poppedHeartId, setPoppedHeartId] = useState(null);
-
-  // Automatic clean fallback image handler
-  const handleImageError = (e) => {
-    e.currentTarget.onerror = null;
-    e.currentTarget.src = DEFAULT_RECIPE_IMAGE;
-  };
 
   // Festival & Special Day Menu Category Filter State & Pagination
   const [activeCategory, setActiveCategory] = useState('all');
@@ -787,7 +780,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Butter Chicken',
       cook_time_display: '35 min',
       difficulty: 'Medium',
-      image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/butter-chicken.webp'
     },
     recipes.find(r => r.slug === 'paneer-butter-masala') || {
       id: 'rec-paneer-butter-masala',
@@ -795,7 +788,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Paneer Butter Masala',
       cook_time_display: '25 min',
       difficulty: 'Easy',
-      image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/paneer-butter-masala.webp'
     },
     recipes.find(r => r.slug === 'veg-pulao') || {
       id: 'rec-veg-pulao',
@@ -803,7 +796,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Veg Pulao',
       cook_time_display: '30 min',
       difficulty: 'Easy',
-      image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/veg-pulao.webp'
     },
     recipes.find(r => r.slug === 'crispy-samosa') || {
       id: 'rec-crispy-samosa',
@@ -811,17 +804,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Crispy Samosa',
       cook_time_display: '35 min',
       difficulty: 'Medium',
-      image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80'
+      image_url: '/images/recipes/crispy-samosa.webp'
     }
   ], [recipes]);
-
-  // Biryani Hero Recipe
-  const biryaniRecipe = useMemo(() => recipes.find(r => r.slug === 'hyderabadi-dum-biryani' || r.title?.toLowerCase().includes('biryani')) || {
-    id: 'rec-biryani-hero',
-    title: 'Hyderabadi Dum Biryani',
-    cook_time_display: '45 min',
-    image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1000&auto=format&fit=crop&q=80'
-  }, [recipes]);
 
   const homepageSchemas = useMemo(() => {
     return [

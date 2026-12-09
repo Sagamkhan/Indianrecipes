@@ -15,7 +15,6 @@ import { PANTRY_TOOL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateWebApplicationJsonLd } from '../utils/schemaGenerator';
 import { getTotalMins } from '../utils/recipeTime.js';
 
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
 export default function KitchenPantryPage({ onSelectRecipe }) {
   const { recipes } = useRecipes();

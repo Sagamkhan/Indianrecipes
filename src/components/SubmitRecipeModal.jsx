@@ -53,7 +53,7 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
       fat_g: 16,
       fiber_g: 5,
       description: description || 'Delicious homemade Indian recipe shared by community chef.',
-      image_url: imageUrl || 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
+      image_url: imageUrl || '',
       ingredients: ingredients.filter(i => i.name.trim()),
       steps: [
         { step_number: 1, instruction: 'Prep all fresh ingredients, heat ghee or oil in a pan.', timer_seconds: 180, tip: 'Keep heat medium.' },

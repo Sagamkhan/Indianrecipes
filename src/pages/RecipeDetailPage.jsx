@@ -41,7 +41,7 @@ import { getPrepMins, getCookMins, getTotalMins } from '../utils/recipeTime.js';
 const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
 const PrintPreviewModal = lazy(() => import('../components/PrintPreviewModal'));
 
-const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
+const DEFAULT_RECIPE_IMAGE = 'https://www.zaayka.in/zaayka-logo.webp';
 
 export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propRecipes = [], onBack, onNavigate }) {
   const { recipes: contextRecipes = [], toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes();
@@ -1831,7 +1831,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             onClose={() => setPrintModalOpen(false)}
             servings={servings}
             recipeTitle={recipe.title}
-            dishPhoto={recipe.image_url || DEFAULT_RECIPE_IMAGE}
+            dishPhoto={recipe.image_url || ''}
           />
         </Suspense>
       )}

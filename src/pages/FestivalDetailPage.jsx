@@ -9,6 +9,7 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVAL_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import { getCookMins } from '../utils/recipeTime.js';
+import RecipeImage from '../components/RecipeImage';
 
 export default function FestivalDetailPage({
   currentRoute,
@@ -203,16 +204,12 @@ export default function FestivalDetailPage({
                 >
                   <div className="space-y-3">
                     <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
-                      <img
-                        src={recipe.image_url?.includes('images.unsplash.com') ? `${recipe.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70` : recipe.image_url}
-                        srcSet={recipe.image_url?.includes('images.unsplash.com') ? `${recipe.image_url.split('?')[0]}?w=400&h=250&auto=format&fit=crop&q=70 400w, ${recipe.image_url.split('?')[0]}?w=600&h=375&auto=format&fit=crop&q=72 600w` : undefined}
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px"
+                      <RecipeImage
+                        src={recipe.image_url}
                         alt={recipeTitle}
-                        width="400"
-                        height="250"
+                        slug={recipe.slug}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
-                        decoding="async"
+                        containerClassName="w-full h-full"
                       />
                       <button
                         onClick={(e) => {
