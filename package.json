@@ -14,9 +14,11 @@
     "check:times": "node scripts/check-times.js",
     "check:ratings": "node scripts/check-ratings.js",
     "validate:jsonld": "node scripts/validate-recipe-jsonld.mjs",
-    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js",
+    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js",
     "audit:images": "node scripts/audit-images.mjs",
-    "photo-briefs": "node scripts/generate-photo-briefs.mjs"
+    "photo-briefs": "node scripts/generate-photo-briefs.mjs",
+    "check:meta": "node scripts/check-meta.js",
+    "check:policy": "node scripts/check-policy.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

@@ -187,7 +187,7 @@ export const TRANSLATIONS = {
     nonVegetarian: "Non-Vegetarian",
 
     // Extended Homepage Keys
-    heroHeadline: "Authentic Indian Recipes & Step-by-Step Cooking Guide",
+    heroHeadline: "Indian Recipes & Dishes | Paneer, Biryani, Dal & More | Zaayka",
     heroSubtitle: "Authentic Indian recipes developed for home kitchens, with step-by-step guidance and practical cooking cues. Cook with ingredients you already have!",
     searchBtnText: "Search Recipes",
     trendingLabel: "Trending:",
@@ -499,7 +499,7 @@ export const TRANSLATIONS = {
     nonVegetarian: "मांसाहारी",
 
     // Extended Homepage Keys
-    heroHeadline: "पारंपरिक भारतीय व्यंजन एवं चरण-दर-चरण पाक विधि",
+    heroHeadline: "भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका",
     heroSubtitle: "प्रामाणिक रेसिपीज़, चरण-दर-चरण मार्गदर्शन के साथ। घर में रखी सामग्री से तुरंत स्वादिष्ट खाना बनाएं!",
     searchBtnText: "रेसिपी खोजें",
     trendingLabel: "लोकप्रिय:",

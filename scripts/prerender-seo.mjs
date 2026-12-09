@@ -5,7 +5,7 @@
  * Runs automatically after 'vite build':
  * 1. Reads the compiled 'dist/index.html' containing production Vite JS/CSS assets.
  * 2. Injects rich, semantic, crawlable HTML into <div id="root"> of dist/index.html:
- *    - Single <h1>: "Authentic Indian Recipes & Smart Step-by-Step Cooking"
+ *    - Single <h1>: same string as the React hero headline (HOMEPAGE copy)
  *    - 500+ words of keyword-rich content
  *    - Real <a href="/recipe/..."> internal links for all recipes
  *    - FAQs and E-E-A-T footer links
@@ -196,6 +196,10 @@ function buildFooterHtml(isHi) {
   const aboutPath = isHi ? '/hi/about' : '/about';
   const methodologyPath = isHi ? '/hi/methodology' : '/methodology';
   const contactPath = isHi ? '/hi/contact-us' : '/contact-us';
+  const privacyPath = isHi ? '/hi/privacy' : '/privacy';
+  const cookiePath = isHi ? '/hi/cookie-policy' : '/cookie-policy';
+  const disclaimerPath = isHi ? '/hi/disclaimer' : '/disclaimer';
+  const termsPath = isHi ? '/hi/terms' : '/terms';
   const tagline = isHi ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.';
   const languageLabel = isHi ? 'English' : 'हिंदी (Hindi)';
 
@@ -211,6 +215,10 @@ function buildFooterHtml(isHi) {
       <a href="${aboutPath}" class="hover:underline">About</a>
       <a href="${methodologyPath}" class="hover:underline">${isHi ? 'कार्यप्रणाली' : 'Methodology'}</a>
       <a href="${contactPath}" class="hover:underline">Contact</a>
+      <a href="${privacyPath}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy'}</a>
+      <a href="${cookiePath}" class="hover:underline">${isHi ? 'कुकी नीति' : 'Cookies'}</a>
+      <a href="${disclaimerPath}" class="hover:underline">${isHi ? 'अस्वीकरण' : 'Disclaimer'}</a>
+      <a href="${termsPath}" class="hover:underline">${isHi ? 'नियम व शर्तें' : 'Terms'}</a>
     </nav>
     <p>© 2026 Zaayka. All rights reserved.</p>
     <p class="pt-1"><a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${languageLabel}</a></p>
@@ -447,7 +455,7 @@ function buildHomepageRootHtml(lang = 'en') {
       ✨ ${isHi ? 'घरेलू रसोई के लिए बनी भारतीय रेसिपीज़' : 'Recipes Built for Home Kitchens'}
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
-      ${isHi ? 'प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड' : 'Authentic Indian Recipes &amp; Smart Step-by-Step Cooking'}
+      ${isHi ? 'भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका' : 'Indian Recipes &amp; Dishes | Paneer, Biryani, Dal &amp; More | Zaayka'}
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
@@ -665,6 +673,18 @@ const enHomeSchemas = {
 };
 
 let injectedHomepageHtml = baseHtml;
+// EN homepage title/description come from the single source (HOMEPAGE_METADATA);
+// without this the page kept the static index.html title forever.
+injectedHomepageHtml = applyHtmlMetadata(injectedHomepageHtml, {
+  lang: 'en',
+  title: HOMEPAGE_METADATA.en.title,
+  description: HOMEPAGE_METADATA.en.description,
+  canonicalUrl: `${BASE_URL}/`,
+  alternateEnUrl: `${BASE_URL}/`,
+  alternateHiUrl: `${BASE_URL}/hi`,
+  imageUrl: `${BASE_URL}/zaayka-logo.webp`,
+  schemaJson: enHomeSchemas
+});
 injectedHomepageHtml = injectedHomepageHtml.replace(
   /<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i,
   `<link rel="canonical" href="${BASE_URL}/" />`
