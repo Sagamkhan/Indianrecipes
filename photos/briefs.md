@@ -11,7 +11,7 @@ saved as `public/images/recipes/<slug>.webp`, then set `image_url` in
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 59 recipes — 7 with a verified-correct local photo, 52 still needing a photo.
+**Coverage:** 63 recipes — 7 with a verified-correct local photo, 56 still needing a photo.
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -133,6 +133,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Veg Pulao Recipe (Ghee Basmati, 50 Min) served in a steel thali on light kitchen counter
 - **Alt text (HI):** वेजीटेबल पुलाव — हल्का रसोई काउंटर पर स्टील थाली में परोसी हुई
+
+### `induction-veg-pulao` — Induction Veg Pulao: Fluffy Rice on an Induction Cooktop
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/induction-veg-pulao.webp`
+- **Vessel:** banana leaf
+- **Surface:** banana leaf
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** lemon wedge; steel spoon
+- **Colour palette:** saffron gold, white rice, green herbs
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Induction Veg Pulao: Fluffy Rice on an Induction Cooktop served in a banana leaf on banana leaf
+- **Alt text (HI):** इंडक्शन वेज पुलाव: इंडक्शन कुकटॉप पर खिला चावल — केले का पत्ता पर केले का पत्ता में परोसी हुई
 
 ## Delhi Street Chaat
 
@@ -302,6 +317,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Alt text (EN):** Mysore Pak (Soft Ghee Sweet, Home Method) served in a steel thali on matte ceramic tile
 - **Alt text (HI):** मेसुरे पाख (नरम घी मीठा, घर का तरीका) — मैट सिरेमिक टाइल पर स्टील थाली में परोसी हुई
 
+### `malai-barfi` — Malai Barfi at Home: Soft, Milky, Simple
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/malai-barfi.webp`
+- **Vessel:** banana leaf
+- **Surface:** linen cloth over wood
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** cardamom pods; pistachio slivers
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Malai Barfi at Home: Soft, Milky, Simple served in a banana leaf on linen cloth over wood
+- **Alt text (HI):** मलाई बर्फी घर पर: नरम, दूधिया, आसान — लकड़ी पर लिनन कपड़ा पर केले का पत्ता में परोसी हुई
+
 ## Fish Curry
 
 ### `fish-curry` — Homestyle Fish Curry (Onion-Tomato Gravy)
@@ -434,6 +464,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Alt text (EN):** Dhaba Dal Tadka Recipe in Cooker (Double Tadka) served in a steel thali on matte ceramic tile
 - **Alt text (HI):** 15-मिनट ढाबा स्टाइल पीली दाल तड़का — मैट सिरेमिक टाइल पर स्टील थाली में परोसी हुई
 
+### `induction-dal-tadka-pan` — Dal Tadka on Induction: Pan Method, No Cooker
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/induction-dal-tadka-pan.webp`
+- **Vessel:** banana leaf
+- **Surface:** white marble counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** steel spoon; lemon wedges
+- **Colour palette:** yellow-orange with green accents
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Dal Tadka on Induction: Pan Method, No Cooker served in a banana leaf on white marble counter
+- **Alt text (HI):** इंडक्शन पर दाल तड़का: पैन विधि, बिना कुकर — सफ़ेद संगमरमर काउंटर पर केले का पत्ता में परोसी हुई
+
 ## Holi & Diwali Festive Sweets
 
 ### `mawa-gujiya` — Crispy Mawa Gujiya (Karanji)
@@ -467,6 +512,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min) served in a steel thali on banana leaf
 - **Alt text (HI):** ढाबा स्टाइल आलू गोभी मटर — केले का पत्ता पर स्टील थाली में परोसी हुई
+
+### `induction-aloo-matar-sabzi` — Induction Aloo Matar Sabzi at Home (Dry, No Gas)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/induction-aloo-matar-sabzi.webp`
+- **Vessel:** banana leaf
+- **Surface:** matte ceramic tile
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** lemon wedge; linen napkin edge
+- **Colour palette:** warm earthy tones
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Induction Aloo Matar Sabzi at Home (Dry, No Gas) served in a banana leaf on matte ceramic tile
+- **Alt text (HI):** इंडक्शन आलू मटर सब्जी घर पर (सूखी, बिना गैस) — मैट सिरेमिक टाइल पर केले का पत्ता में परोसी हुई
 
 ## Homestyle Veg Delicacy
 
