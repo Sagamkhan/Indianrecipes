@@ -369,7 +369,8 @@ const RAW_RECIPES = [
     fiber_g: 5,
     featured_today: false,
     festival_tags: ['Lunch', 'Kids Friendly', 'Comfort Food', 'Sunday Meal', 'Onam Special'],
-    image_url: '/images/recipes/veg-pulao.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Add fried paneer cubes or roasted cashews for a richer texture and protein boost.',
     finishing_notes: {
       best_served_with: 'Boondi Raita, mixed vegetable raita, roasted papad, and spicy mango pickle.',
@@ -602,7 +603,8 @@ const RAW_RECIPES = [
     fiber_g: 1,
     featured_today: false,
     festival_tags: ['Diwali Special', 'Festive Sweets', 'Celebration', 'Gift Special'],
-    image_url: '/images/recipes/kaju-katli.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Substitute silver vark with crushed green pistachio dust for an elegant natural topping.',
     finishing_notes: {
       best_served_with: 'Served at room temperature with masala chai, savory namak pare, or festive dry fruit assortments.',
@@ -914,7 +916,8 @@ const RAW_RECIPES = [
     fiber_g: 2,
     featured_today: false,
     festival_tags: ['Summer Special', 'Navratri Prasadam', 'Comfort Food', 'Kids Friendly', 'Onam Special'],
-    image_url: '/images/recipes/curd-rice.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Top with fresh pomegranate seeds (anar) and grated raw green mango for a refreshing festival presentation.',
     finishing_notes: {
       best_served_with: 'Spicy South Indian mango pickle (avakkai), fried mor milagai (sun-dried curd chilies), and crunchy appalam papad.',
@@ -1022,7 +1025,8 @@ const RAW_RECIPES = [
     fiber_g: 9,
     featured_today: false,
     festival_tags: ['Sunday Feast', 'Brunch Special', 'Street Food'],
-    image_url: '/images/recipes/chole-bhature.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Simmer with an amla (Indian gooseberry) or tea pouch for the authentic natural dark brown Amritsari color.',
     finishing_notes: {
       best_served_with: 'Crispy puffed bhature or kulchas, pickled green chilies, and sliced red onions soaked in lemon juice.',
@@ -1129,7 +1133,8 @@ const RAW_RECIPES = [
     fiber_g: 6,
     featured_today: false,
     festival_tags: ['Family Dinner', 'Comfort Food', 'Daily Rasoi', 'Ganesh Chaturthi'],
-    image_url: '/images/recipes/aloo-gobhi-matar.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Shallow fry or air fry the cauliflower and potato florets for 5 minutes before adding to the gravy to keep them crispy and prevent mushiness.',
     finishing_notes: {
       best_served_with: 'Piping hot phulkas with ghee, layered parathas, boondi raita, and green mango pickle.',
@@ -1237,7 +1242,8 @@ const RAW_RECIPES = [
     fiber_g: 5,
     featured_today: false,
     festival_tags: ['Sunday Lunch', 'Diwali Dinner', 'Dinner Party'],
-    image_url: '/images/recipes/matar-paneer.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Soak paneer cubes in warm salted water for 10 minutes to make them exceptionally soft without any frying.',
     finishing_notes: {
       best_served_with: 'Butter naan, tandoori rotis, fragrant jeera rice, and sliced cucumber-onion salad.',
@@ -1344,7 +1350,8 @@ const RAW_RECIPES = [
     fiber_g: 4,
     featured_today: false,
     festival_tags: ['Winter Special', 'Comfort Food', 'Healthy Living'],
-    image_url: '/images/recipes/palak-paneer.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Blanch spinach with a pinch of baking soda and immediately plunge into ice-cold water to lock in the vibrant emerald green restaurant color.',
     finishing_notes: {
       best_served_with: 'Missi roti, garlic butter naan, makki ki roti, or steamed jeera rice with lemon wedges.',
@@ -1451,7 +1458,8 @@ const RAW_RECIPES = [
     fiber_g: 5,
     featured_today: false,
     festival_tags: ['Lunch Box', 'Daily Sabzi', 'Comfort Meal'],
-    image_url: '/images/recipes/bhindi-do-pyaza.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Always ensure washed bhindi is 100% dry before cutting, and never cover with a lid while frying to avoid sliminess completely.',
     finishing_notes: {
       best_served_with: 'Warm butter phulkas, arhar dal tadka, steamed rice, and fresh boondi raita.',
@@ -1558,7 +1566,8 @@ const RAW_RECIPES = [
     fiber_g: 6,
     featured_today: false,
     festival_tags: ['Winter Comfort', 'Dhaba Feast', 'Homestyle Dinner'],
-    image_url: '/images/recipes/baingan-bharta.webp',
+    image_url: '',
+    image_placeholder: true,
     substitution_tip: 'Insert whole garlic cloves into deep slits in the eggplant before fire-roasting; the garlic roasts to sweet smoky perfection inside the eggplant flesh.',
     finishing_notes: {
       best_served_with: 'Crispy makki ki roti with white butter (makhan), tandoori roti, dal tadka, and raw onion rings with lemon.',
