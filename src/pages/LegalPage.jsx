@@ -651,8 +651,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       </p>
                       <p className="text-xs text-emerald-700 dark:text-emerald-300">
                         {isHi 
-                          ? 'संस्थापक शाहरोज खान और ज़ायका टीम 24 कार्य घंटों के भीतर आपके दिए गए ईमेल पर संपर्क करेगी।'
-                          : 'Shahroz Khan and the Zaayka culinary desk have received your message and will reply to your email within 24 business hours.'}
+                          ? 'संस्थापक शाहरोज खान और ज़ायका टीम को आपका संदेश मिल गया है। हम हर संदेश सावधानी से पढ़ते हैं और यथासंभव जल्द आपके ईमेल पर जवाब देंगे।'
+                          : 'Shahroz Khan and the Zaayka culinary desk have received your message. We read every message carefully and will reply to your email as soon as we reasonably can.'}
                       </p>
                     </div>
                   ) : (
@@ -838,7 +838,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Protection of Children’s Privacy</h3>
                   <p>
-                    Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If a parent or guardian discovers that a child has provided contact details on our website, notify us immediately at <strong>hello@zaayka.in</strong>, and we will purge the record from our system within 24 hours.
+                    Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If a parent or guardian discovers that a child has provided contact details on our website, notify us immediately at <strong>hello@zaayka.in</strong>, and we will promptly delete the record from our system.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Statutory Grievance Redressal Officer</h3>
