@@ -48,8 +48,8 @@ export default function ListingSeoSection({ seoData, isHi = false, className = '
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
               {isHi
-                ? 'घरेलू रसोई में परखे गए पाक दिशानिर्देश और ज़ायका टिप्स'
-                : 'Home-kitchen tested guidelines and culinary tips from Zaayka'}
+                ? 'घरेलू रसोई के पाक दिशानिर्देश और ज़ायका टिप्स'
+                : 'Home-kitchen guidelines and culinary tips from Zaayka'}
             </p>
           </div>
 

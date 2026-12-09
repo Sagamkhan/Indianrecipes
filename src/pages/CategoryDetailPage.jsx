@@ -194,7 +194,7 @@ export default function CategoryDetailPage({
             {isHi ? `${catName}` : `${catName} Recipes`}
           </h1>
           <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5">
-            {isHi ? `${displayRecipes.length} प्रामाणिक परखे हुए पकवान` : `${displayRecipes.length} Authentic Kitchen-Tested Dishes`}
+            {isHi ? `${displayRecipes.length} प्रामाणिक भारतीय पकवान` : `${displayRecipes.length} Authentic Indian Dishes`}
           </p>
         </div>
         <a

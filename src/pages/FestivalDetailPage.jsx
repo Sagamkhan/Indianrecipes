@@ -167,7 +167,7 @@ export default function FestivalDetailPage({
                 : `Featured Authentic ${cleanFestName} Recipes`}
             </h2>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
-              {displayRecipes.length} {isHi ? 'रसोई में परखे गए प्रामाणिक पकवान' : 'Kitchen-Tested Authentic Festive Dishes'}
+              {displayRecipes.length} {isHi ? 'प्रामाणिक त्योहार पकवान' : 'Authentic Festive Dishes'}
             </p>
           </div>
 

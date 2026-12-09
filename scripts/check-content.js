@@ -31,6 +31,9 @@ const FORBIDDEN = [
   // timings (refrigerate within 2 hours, freeze within 24 hours of cooking)
   // are legitimate recipe content and intentionally not matched.
   { re: /within \d+\s*business\s*hours|कार्य घंटों के भीतर|purge the record[^<]*within \d+\s*hours/i, label: 'invented contact/service timing promise' },
+  // Audit 2026-12-09: no unverified kitchen-tested claims (site states test
+  // counts/dates are not published; claims must not contradict that).
+  { re: /kitchen[- ]tested|thoroughly tested|fail-safe/i, label: 'unverified kitchen-tested claim' },
 ];
 
 function isCommentLine(trimmed) {

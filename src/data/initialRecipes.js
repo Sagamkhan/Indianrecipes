@@ -2430,7 +2430,7 @@ const RAW_RECIPES = [
     slug: 'instant-suji-rava-uttapam-without-curd',
     date_published: '2024-10-15',
     date_modified: '2026-11-21',
-    title: 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
+    title: 'Rava Uttapam Recipe Without Curd (Instant Batter)',
     title_hi: 'बिना दही और बिना फर्मेंटेशन के झटपट सूजी उत्तपम',
     title_ur: 'بغیر دہی سوجی کا جھٹپٹ اتپم',
     description: 'Suji batter rests briefly to hydrate, then cooks on a medium-hot tawa with vegetables pressed on top. The base sets golden while the centre stays soft. A quick breakfast for beginners, with no curd or fermentation.',

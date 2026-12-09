@@ -280,8 +280,9 @@ function applyHtmlMetadata(html, {
   }
 
   if (imageUrl) {
-    res = res.replace(/<meta[^>]*property="og:image"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`);
-    res = res.replace(/<meta[^>]*name="twitter:image"[^>]*content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`);
+    const absImageUrl = /^https?:\/\//i.test(imageUrl) ? imageUrl : `${BASE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+    res = res.replace(/<meta[^>]*property="og:image"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(absImageUrl)}" />`);
+    res = res.replace(/<meta[^>]*name="twitter:image"[^>]*content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(absImageUrl)}" />`);
   }
 
   if (ogType) {
@@ -1501,7 +1502,7 @@ const hubPages = [
   {
     path: 'recipes',
     titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
-    descEn: 'Browse 57 kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
+    descEn: 'Browse authentic Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
     titleHi: 'सभी भारतीय रेसिपीज़ — बिरयानी, पनीर व दाल | Zaayka',
     descHi: 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
   },
@@ -2805,7 +2806,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
     <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
       ${isHi
         ? `ज़ायका के साथ बनाएं ${catTitle} की सर्वश्रेष्ठ और परखी हुई रेसिपीज़। हर डिश के लिए सामग्री का सटीक माप, खुशबूदार तड़के के राज और लाइव कुकिंग टाइमर।`
-        : `Explore authentic, kitchen-tested ${catTitle} recipes from traditional Indian kitchens. Discover balanced spice blends, traditional cooking techniques, and step-by-step guidance.`
+        : `Explore authentic ${catTitle} recipes from traditional Indian kitchens. Discover balanced spice blends, traditional cooking techniques, and step-by-step guidance.`
       }
     </p>
   </section>
