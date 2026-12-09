@@ -868,8 +868,8 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   const h1 = escapeHtml(getPrerenderRecipeH1(recipe, lang));
   const heroAlt = recipe.image_placeholder
     ? recipeImageAlt(recipe, lang)
-    : (getRecipeImageAltOptions(recipe, lang)[0]
-      || (isHi ? `${recipe.title} की ताज़ी बनी तस्वीर` : `Freshly made ${recipe.title}`));
+    : ((isHi ? recipe.image_alt_hi : recipe.image_alt) || getRecipeImageAltOptions(recipe, lang)[0]
+      || (isHi ? `${recipe.title} की तस्वीर` : `${recipe.title} dish photo`));
 
   const ingredientsList = (recipe.ingredients || [])
     .map((ing) => {
@@ -1340,7 +1340,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: enCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: enRecipe.image_placeholder ? '' : enRecipe.image_url,
+    imageUrl: enRecipe.image_placeholder ? '' : (enRecipe.og_image_url || enRecipe.image_url),
     ogType: 'article',
     schemaJson: enSchemas,
     publishedTime: enRecipe.date_published || '2024-01-15',
@@ -1385,7 +1385,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: hiCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: hiRecipe.image_placeholder ? '' : hiRecipe.image_url,
+    imageUrl: hiRecipe.image_placeholder ? '' : (hiRecipe.og_image_url || hiRecipe.image_url),
     ogType: 'article',
     schemaJson: hiSchemas,
     publishedTime: hiRecipe.date_published || '2024-01-15',
@@ -1900,7 +1900,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <div class="space-y-2">
             <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
               ${r.image_url
-                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(r.image_placeholder ? recipeImageAlt(r, isHi ? 'hi' : 'en') : rTitle)}" class="w-full h-full object-cover" loading="lazy" />`
+                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(r.image_placeholder ? recipeImageAlt(r, isHi ? 'hi' : 'en') : ((isHi ? r.image_alt_hi : r.image_alt) || rTitle))}" class="w-full h-full object-cover" loading="lazy" />`
                 : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-[11px] font-bold text-[#9A3412] p-3 text-center">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</div>`}
             </div>
             <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCEEE3] text-[#9A3412]">

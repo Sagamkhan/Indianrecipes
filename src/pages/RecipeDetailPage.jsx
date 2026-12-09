@@ -319,7 +319,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         title={recipeMeta.title}
         description={recipeMeta.description}
         canonical={recipeMeta.canonical}
-        ogImage={recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE)}
+        ogImage={recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipe.og_image_url || recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE)}
         ogType="article"
         publishedTime={recipe.date_published || recipe.datePublished || null}
         modifiedTime={recipe.date_modified || recipe.date_published || recipe.datePublished || null}
@@ -1539,7 +1539,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
           {/* Pinterest */}
           <a
-            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipe.image_url || DEFAULT_RECIPE_IMAGE))}&description=${encodeURIComponent(recipe.title)}`}
+            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipe.og_image_url || recipe.image_url || DEFAULT_RECIPE_IMAGE))}&description=${encodeURIComponent(recipe.title)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"

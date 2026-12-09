@@ -20,5 +20,7 @@ export function recipeImageAlt(recipe, lang = 'en') {
       ? `${dish} का टेक्स्ट थंबनेल। अभी फ़ोटो उपलब्ध नहीं है।`
       : `Text thumbnail for ${dish}. No photo available yet.`;
   }
+  if (isHi && recipe?.image_alt_hi) return recipe.image_alt_hi;
+  if (recipe?.image_alt) return recipe.image_alt;
   return `${recipe?.title || 'Indian dish'} dish`;
 }
