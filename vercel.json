@@ -422,17 +422,6 @@
       "permanent": true
     },
     {
-      "source": "/hi/recipe/mutton-dum-biryani",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/recipe/mutton-curry",
-      "permanent": true
-    },
-    {
       "source": "/hi/recipe/dahi-bhalla-chaat",
       "has": [
         {
@@ -925,16 +914,6 @@
       "permanent": true
     },
     {
-      "source": "/recipe/mutton-dum-biryani",
-      "destination": "/recipe/mutton-curry",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/mutton-dum-biryani",
-      "destination": "/hi/recipe/mutton-curry",
-      "permanent": true
-    },
-    {
       "source": "/recipe/dahi-bhalla-chaat",
       "destination": "/recipe/delhi-style-crispy-aloo-tikki-chaat",
       "permanent": true
@@ -975,16 +954,6 @@
       "permanent": true
     },
     {
-      "source": "/recipe/mathri-meethi-feni",
-      "destination": "/recipe/halwai-style-crispy-khasta-moong-dal-kachori",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/mathri-meethi-feni",
-      "destination": "/hi/recipe/halwai-style-crispy-khasta-moong-dal-kachori",
-      "permanent": true
-    },
-    {
       "source": "/recipe/punjabi-dum-aloo",
       "destination": "/recipe/aloo-gobhi-matar",
       "permanent": true
@@ -992,26 +961,6 @@
     {
       "source": "/hi/recipe/punjabi-dum-aloo",
       "destination": "/hi/recipe/aloo-gobhi-matar",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/kesari-phirni",
-      "destination": "/recipe/mysore-pak",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/kesari-phirni",
-      "destination": "/hi/recipe/mysore-pak",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/aloo-pyaaz-pakora",
-      "destination": "/recipe/punjabi-kadhi-pakora",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/aloo-pyaaz-pakora",
-      "destination": "/hi/recipe/punjabi-kadhi-pakora",
       "permanent": true
     },
     {
