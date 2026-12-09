@@ -444,15 +444,15 @@ function buildHomepageRootHtml(lang = 'en') {
   <!-- Hero Section with Single Heading -->
   <section class="text-center max-w-3xl mx-auto space-y-4">
     <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
-      ✨ ${isHi ? 'घरेलू रसोई में परखी प्रामाणिक भारतीय रेसिपीज़' : 'Home-Kitchen Tested Recipes'}
+      ✨ ${isHi ? 'घरेलू रसोई के लिए बनी भारतीय रेसिपीज़' : 'Recipes Built for Home Kitchens'}
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
       ${isHi ? 'प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड' : 'Authentic Indian Recipes &amp; Smart Step-by-Step Cooking'}
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
-        : 'Tested in real kitchens, timed to the minute, and scaled to your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is written for an ordinary home kitchen.'
+        ? 'मिनट में टाइम किया, परिवार के अनुसार सर्विंग में ढाला हुआ। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
+        : 'Timed to the minute, scaled to your family, and written for an ordinary home kitchen. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is spelled out before you start.'
       }
     </p>
     <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
@@ -585,8 +585,8 @@ function buildHomepageRootHtml(lang = 'en') {
   <section class="text-xs text-neutral-600 dark:text-neutral-300 border-t border-[#F3E5D8] pt-6 leading-relaxed">
     <p>
       <strong>${isHi ? 'ज़ायका (zaayka.in) के बारे में:' : 'About Zaayka (zaayka.in):'}</strong> ${isHi ? 'यह शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। ' : 'This is an independent Indian home-cooking publication by Shahroz Khan, unaffiliated with zaykakatadka.com or similarly named food websites and channels. '}${isHi
-        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हमारी घरेलू रसोई में परखा गया है। पोषण मान अनुमान हैं।'
-        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are tested in our home kitchen. Nutrition values are estimates.'
+        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हर स्टेप के साथ दिया गया है। पोषण मान अनुमान हैं।'
+        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are listed for every step. Nutrition values are estimates.'
       }
     </p>
   </section>
@@ -1403,10 +1403,10 @@ const hubPages = [
   },
   {
     path: 'editorial-policy',
-    titleEn: 'Editorial & Kitchen Testing Policy — Zaayka Culinary Integrity',
-    descEn: 'Discover Zaayka’s 4-stage kitchen verification workflow, domestic flame calibration, sensory aroma cues, and ICMR-informed nutritional estimates.',
-    titleHi: 'संपादकीय एवं पाक परीक्षण नीति — ज़ायका प्रामाणिकता और शुद्धता',
-    descHi: 'ज़ायका की 4-चरणीय पाक परीक्षण प्रक्रिया, घरेलू आंच नियंत्रण, खुशबूदार संकेत और पोषण शुद्धता की विस्तृत जानकारी।'
+    titleEn: 'Editorial & Recipe Standards — Zaayka Culinary Integrity',
+    descEn: 'Discover how Zaayka recipes are written: exact measurements, heat guidance for home stoves, sensory aroma cues, and ICMR-informed nutrition estimates.',
+    titleHi: 'संपादकीय एवं रेसिपी मानक नीति — ज़ायका प्रामाणिकता और शुद्धता',
+    descHi: 'जानिए ज़ायका रेसिपीज़ कैसे लिखी जाती हैं: सटीक माप, घरेलू आंच मार्गदर्शन, खुशबूदार संकेत और पोषण अनुमानों की विस्तृत जानकारी।'
   },
   {
     path: 'methodology',
@@ -1547,12 +1547,12 @@ function buildHubRootHtml(hub, lang = 'en') {
           <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। आधिकारिक सोशल प्रोफ़ाइल हैण्डल: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
-          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी 4-स्तरीय पाक परीक्षण विधि</h2>
+          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी रेसिपी लेखन विधि</h2>
           <ul class="list-disc list-inside space-y-1.5">
             <li><strong>चरण 1: सांस्कृतिक व मसाला अनुपात निर्धारण:</strong> पारंपरिक खड़े मसालों के सही अनुपात का ग्राम/चम्मच में निर्धारण।</li>
-            <li><strong>चरण 2: घरेलू गैस चूल्हा व इंडक्शन अंशांकन:</strong> धीमी, मध्यम और तेज आंच पर बार-बार प्रत्यक्ष परीक्षण।</li>
+            <li><strong>चरण 2: घरेलू गैस व इंडक्शन के लिए आंच मार्गदर्शन:</strong> धीमी, मध्यम और तेज आंच के स्तर आम घरेलू चूल्हों के अनुसार बताए जाते हैं।</li>
             <li><strong>चरण 3: संवेदी व सुगंध के ठोस संकेत:</strong> रोगन अलग होने और खुशबूदार भुनाई के स्पष्ट संकेत।</li>
-            <li><strong>चरण 4: IFCT 2017 पोषण एवं आधारभूत लागत दरें:</strong> आईसीएमआर की भारतीय खाद्य संरचना तालिका से सटीक पोषण मूल्य और ज़ायका की आधारभूत किराना दरों से ₹ खर्च।</li>
+            <li><strong>चरण 4: IFCT 2017 पोषण एवं आधारभूत लागत दरें:</strong> आईसीएमआर की भारतीय खाद्य संरचना तालिका से पोषण अनुमान और ज़ायका की आधारभूत किराना दरों से ₹ खर्च।</li>
           </ul>
         </section>
       </article>
@@ -1562,13 +1562,13 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
-          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on flame calibration across domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author].</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author].</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
-          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">The Zaayka 4-Stage Kitchen Testing Standard</h2>
+          <h2 class="text-lg font-bold text-neutral-900 dark:text-white">How Zaayka Writes Recipes</h2>
           <ul class="list-disc list-inside space-y-1.5">
             <li><strong>Stage 1: Heritage Sourcing & Ratio Locking:</strong> Traditional proportions converted into exact grams, milliliters, and domestic spoon metrics.</li>
-            <li><strong>Stage 2: Domestic LPG & Induction Calibration:</strong> Multi-round trials across household gas burners (low, medium, high) and induction cooktops.</li>
+            <li><strong>Stage 2: Heat Guidance for Home Stoves:</strong> Heat levels described for household LPG burners (low, medium, high) and common induction cooktops.</li>
             <li><strong>Stage 3: Sensory Aroma & Texture Doneness Cues:</strong> Clear milestone markers for spice blooming, bhunai, and fat separation.</li>
             <li><strong>Stage 4: IFCT 2017 Nutrition &amp; Baseline Cost Estimation:</strong> Nutritional estimates are calculated from the listed ingredients using the Indian Food Composition Tables (IFCT 2017, ICMR-NIN).</li>
           </ul>
@@ -1581,10 +1581,10 @@ function buildHubRootHtml(hub, lang = 'en') {
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू</h2>
         <p><strong>ज़ायका (Zaayka — zaayka.in)</strong> एक भारतीय कुकिंग प्लेटफॉर्म है जो लाइव कुकिंग टाइमर और सुगंध-संकेतों के साथ स्टेप-बाय-स्टेप रेसिपीज़, स्मार्ट फ्रिज व पैंट्री इंग्रेडिएंट मैचर, और भारतीय किराना व सर्विंग लागत कैलकुलेटर (₹) प्रदान करता है। भारत के उत्तर प्रदेश राज्य के ऐतिहासिक जिले बदायूँ के ककराला कस्बे में <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा स्थापित ज़ायका आज देश और दुनिया भर के लाखों होम कुक्स के लिए एक भरोसेमंद पाक मार्गदर्शक बन चुका है। यह एक स्वतंत्र प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         <h3 class="text-base font-bold text-[#C2410C]">भारतीय कुकिंग में "अंदाज़" का वैज्ञानिक समाधान</h3>
-        <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।</p>
+        <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी आम घरेलू रसोई — गैस स्टोव, कड़ाही, पतीला और मिक्सी — में इस्तेमाल होने वाले उपकरणों को ध्यान में रखकर लिखी जाती है। ग्राम, मिलीलीटर और कटोरी के सटीक माप दिए जाते हैं ताकि आपकी पहली कोशिश में भी परिणाम स्पष्ट रहे।</p>
         <h3 class="text-base font-bold text-[#C2410C]">ज़ायका के चार मुख्य स्तंभ</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>घरेलू रसोई में परखी प्रामाणिक रेसिपीज़:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
+          <li><strong>घरेलू रसोई की रेसिपीज़:</strong> हर व्यंजन में ग्राम, मिलीलीटर और कटोरी के सटीक माप दिए जाते हैं ताकि अंदाज़े की ज़रूरत न रहे।</li>
           <li><strong>लाइव इंटरैक्टिव कुकिंग टाइमर:</strong> धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं।</li>
           <li><strong>अनुमानित किराना लागत कैलकुलेटर (₹):</strong> ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान। <a href="/hi/methodology" class="text-[#C2410C] font-semibold underline">कार्यप्रणाली देखें</a>।</li>
           <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
@@ -1593,8 +1593,8 @@ function buildHubRootHtml(hub, lang = 'en') {
           <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
         </div>
 
-        <h3 class="text-base font-bold text-[#C2410C] pt-2">हम रेसिपीज़ का परीक्षण कैसे करते हैं</h3>
-        <p>हर रेसिपी घरेलू रसोई में कम, मध्यम और तेज़ आंच पर बनाई जाती है; माप ग्राम/मिलीलीटर/कटोरी में दर्ज किए जाते हैं और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत लिखे जाते हैं। प्रयोगशाला परीक्षण और प्रति-रेसिपी वास्तविक परीक्षण-तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">रेसिपीज़ कैसे लिखी और समीक्षा की जाती हैं</h3>
+        <p>हर रेसिपी में माप ग्राम/मिलीलीटर/कटोरी में दिए जाते हैं, कम-मध्यम-तेज़ आंच का मार्गदर्शन लिखा जाता है और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत दिए जाते हैं। प्रति-रेसिपी समीक्षा तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">फ़ोटो दिशानिर्देश</h3>
         <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार पुष्टि: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
       </section>
@@ -1603,10 +1603,10 @@ function buildHubRootHtml(hub, lang = 'en') {
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">The Zaayka Story: Preserving Authentic Flavors in Every Indian Home</h2>
         <p>Welcome to <strong>Zaayka (zaayka.in)</strong> — an Indian cooking platform featuring step-by-step recipes with live cooking timers and sensory cues, a Fridge &amp; Pantry Ingredient Matcher, and an Indian Grocery &amp; Serving Cost Calculator in ₹. Founded by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a> in the historic town of Kakrala, District Budaun, Uttar Pradesh, Zaayka was born from a singular passion: to dismantle the intimidation around Indian cooking and make heritage recipes accessible, foolproof, and enjoyable for every home cook around the globe.</p>
         <h3 class="text-base font-bold text-[#C2410C]">Bridging the Gap Between "Andaaza" and Science</h3>
-        <p>For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>. At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers.</p>
+        <p>For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>. At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. Recipes are written for standard domestic home kitchens — everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers.</p>
         <h3 class="text-base font-bold text-[#C2410C]">The Four Cornerstones of Zaayka</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>Home-Kitchen Tested Recipes:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
+          <li><strong>Home-Kitchen Recipes:</strong> Every dish is written with standardized gram, milliliter, and katori measurements to eliminate guesswork.</li>
           <li><strong>Built-in Live Cooking Timers:</strong> Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages.</li>
           <li><strong>Estimated Grocery Cost Calculator (₹):</strong> Per-serving estimates from Zaayka’s baseline grocery basket, scaled to the servings you select. <a href="/methodology" class="text-[#C2410C] font-semibold underline">See the methodology</a>.</li>
           <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>
@@ -1615,8 +1615,8 @@ function buildHubRootHtml(hub, lang = 'en') {
           <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
         </div>
 
-        <h3 class="text-base font-bold text-[#C2410C] pt-2">How We Test Our Recipes</h3>
-        <p>Each recipe is cooked in a home kitchen across low, medium and high flame stages. Ingredient weights and spoon measures are recorded along with visual cues such as golden onions, softened tomatoes and oil separating at the edges. Lab testing and per-recipe kitchen test dates: [needs real information from the author].</p>
+        <h3 class="text-base font-bold text-[#C2410C] pt-2">How Recipes Are Written &amp; Reviewed</h3>
+        <p>Each recipe is written with ingredient weights and spoon measures, heat guidance for low, medium and high flame, and visual cues such as golden onions, softened tomatoes and oil separating at the edges. Per-recipe review dates: [needs real information from the author].</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">Photo Guidelines</h3>
         <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights confirmation: [needs real information from the author].</p>
       </section>
@@ -1624,29 +1624,29 @@ function buildHubRootHtml(hub, lang = 'en') {
   } else if (isEditorial) {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">संपादकीय एवं पाक परीक्षण नीति</h2>
-        <p>ज़ायका पर प्रकाशित होने वाली प्रत्येक रेसिपी हमारे पाक विशेषज्ञों द्वारा रसोई में घंटों की मेहनत, स्वाद परीक्षण और वैज्ञानिक संतुलन का परिणाम है। हमारा स्पष्ट मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है।</p>
-        <h3 class="text-base font-bold text-[#C2410C]">हमारी 4-चरणीय रसोई सत्यापन प्रक्रिया</h3>
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">संपादकीय एवं रेसिपी मानक नीति</h2>
+        <p>ज़ायका पर प्रकाशित प्रत्येक रेसिपी स्पष्ट माप, संवेदी संकेतों और घरेलू रसोई की व्यावहारिकता पर केंद्रित होकर लिखी जाती है। हमारा मानना है कि अगर किसी पाठक की कोई सामग्री या समय खराब होता है, तो वह हमारी विफलता है। हम सत्यापित न होने वाले परीक्षण रिकॉर्ड का दावा नहीं करते।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">हर रेसिपी कैसे लिखी जाती है</h3>
         <ul class="list-disc list-inside space-y-2">
           <li><strong>चरण 1: सांस्कृतिक एवं मसाला अनुसंधान:</strong> व्यंजन की ऐतिहासिक जड़ों और प्रामाणिक खड़े मसालों के सही अनुपात का अध्ययन।</li>
-          <li><strong>चरण 2: घरेलू गैस स्टोव पर प्रत्यक्ष परीक्षण:</strong> आम भारतीय घरों में प्रयुक्त होने वाले बर्नर (धीमी, मध्यम और तेज आंच) पर तीन बार पकाने का परीक्षण।</li>
+          <li><strong>चरण 2: घरेलू गैस व इंडक्शन के लिए आंच मार्गदर्शन:</strong> आम भारतीय घरों के बर्नर (धीमी, मध्यम और तेज आंच) और सामान्य इंडक्शन के अनुसार आंच के स्तर बताए जाते हैं।</li>
           <li><strong>चरण 3: संवेदी एवं खुशबूदार संकेत:</strong> केवल मिनट नहीं, बल्कि दृश्य और सुगंध के संकेत जैसे "जब प्याज का रंग बादामी हो जाए और रोगन अलग होने लगे"।</li>
           <li><strong>चरण 4: शुरुआती रसोइयों के लिए समस्या निवारण:</strong> यदि ग्रेवी पतली हो या नमक अधिक हो जाए तो तुरंत सुधारने के व्यावहारिक नुस्खे।</li>
         </ul>
-        <p><strong>शून्य कृत्रिम सामग्री नीति:</strong> ज़ायका पर उपयोग की जाने वाली सभी तस्वीरें 100% खाद्य और वास्तविक भोजन की हैं। हम किसी भी कृत्रिम फूड स्टाइलिंग रसायनों का पूर्ण बहिष्कार करते हैं।</p>
+        <p><strong>वास्तविक भोजन की तस्वीरें:</strong> ज़ायका पर तस्वीरों के लिए हमारा मानक है कि केवल असली, खाने योग्य भोजन दिखाया जाए और किसी भी कृत्रिम फूड स्टाइलिंग रसायनों का उपयोग न हो।</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity</h2>
-        <p>Every recipe published on <strong>Zaayka (zaayka.in)</strong> represents dozens of kitchen trials, spice balance tastings, and precise timing recordings. When a home cook invests in fresh ingredients, a failed recipe is a betrayal of trust. Our 4-stage editorial policy supports culinary reliability.</p>
-        <h3 class="text-base font-bold text-[#C2410C]">The 4-Stage Kitchen Verification Workflow</h3>
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Editorial & Recipe Standards: Our Standard of Culinary Integrity</h2>
+        <p>Every recipe published on <strong>Zaayka (zaayka.in)</strong> is written with clear measurements, sensory cues, and home-kitchen practicality, so a home cook who invests in fresh ingredients gets a method they can judge at every step. We aim to make recipes reliable for domestic cooks, but we do not claim unverifiable testing records.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">How Each Recipe Is Written</h3>
         <ul class="list-disc list-inside space-y-2">
           <li><strong>Stage 1: Historical Research & Spice Formulation:</strong> Contextual research on regional classics and micro-weighed whole spice balance.</li>
-          <li><strong>Stage 2: Domestic Burner & Utensil Trials:</strong> Cooked across real household LPG gas burners, iron kadhais, and pressure cookers.</li>
+          <li><strong>Stage 2: Heat Guidance for Home Stoves & Utensils:</strong> Heat levels described for household LPG burners, iron kadhais, and pressure cookers.</li>
           <li><strong>Stage 3: Sensory Aroma & Visual Milestones:</strong> Explicit visual cues ("until roghan blooms and aroma envelopes kitchen") rather than arbitrary minutes.</li>
           <li><strong>Stage 4: Beginner Failure-Proofing & Substitutions:</strong> Concrete troubleshooting for curdled gravies, salt adjustments, and ingredient swaps.</li>
         </ul>
-        <p><strong>Strict Policy Against Fake Studio Food:</strong> The food photographed on Zaayka is 100% edible and enjoyed by our kitchen staff immediately after testing.</p>
+        <p><strong>Honest Food Photography:</strong> Food shown on Zaayka should be real and edible; we do not use inedible styling substitutes to fake a dish.</p>
       </section>
     `;
   } else if (isContact) {
