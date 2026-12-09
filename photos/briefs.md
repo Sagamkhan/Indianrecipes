@@ -11,7 +11,7 @@ saved as `public/images/recipes/<slug>.webp`, then set `image_url` in
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 63 recipes — 7 with a verified-correct local photo, 56 still needing a photo.
+**Coverage:** 74 recipes — 7 with a verified-correct local photo, 67 still needing a photo.
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -32,6 +32,23 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Alt text (EN):** Chicken Biryani (Lucknowi Style, Dum Cooked) served in a steel thali on brass tray
 - **Alt text (HI):** चिकन बिरयानी (लखनऊई शैली, दम से पकी) — पीतल ट्रे पर स्टील थाली में परोसी हुई
 
+## Biryani & Rice Dishes
+
+### `mutton-dum-biryani` — Mutton Dum Biryani Recipe (Hyderabadi Style)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/mutton-dum-biryani.webp`
+- **Vessel:** steel thali
+- **Surface:** dark slate
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** mint leaves; fried onions (only if in recipe)
+- **Colour palette:** saffron gold, white rice, green herbs
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Mutton Dum Biryani Recipe (Hyderabadi Style) served in a steel thali on dark slate
+- **Alt text (HI):** मटन दम बिरयानी रेसिपी (हैदराबादी स्टाइल) — गहरा स्लेट पर स्टील थाली में परोसी हुई
+
 ## Celebration Veg Feast
 
 ### `mix-veg-sabzi` — Mix Veg Recipe Restaurant Style (Shahi Makhani)
@@ -48,6 +65,38 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Mix Veg Recipe Restaurant Style (Shahi Makhani) served in a steel thali on brass tray
 - **Alt text (HI):** शाही मिक्स वेज सब्ज़ी — पीतल ट्रे पर स्टील थाली में परोसी हुई
+
+## Chaat & Street Food
+
+### `dahi-bhalla` — Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/dahi-bhalla.webp`
+- **Vessel:** steel thali
+- **Surface:** light kitchen counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** silver plate edge; rose petals (only if already in recipe)
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) served in a steel thali on light kitchen counter
+- **Alt text (HI):** दही भल्ला रेसिपी (नरम भल्ले, मीठा दही) — हल्का रसोई काउंटर पर स्टील थाली में परोसी हुई
+
+### `aloo-pyaaz-pakora` — Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/aloo-pyaaz-pakora.webp`
+- **Vessel:** banana leaf
+- **Surface:** steel plate
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** mint chutney bowl (only if served); lemon wedge
+- **Colour palette:** street-food colours: chutney greens, tamarind browns, golden fried tones
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters) served in a banana leaf on steel plate
+- **Alt text (HI):** आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे प्याज़ पकोड़े) — स्टील प्लेट पर केले का पत्ता में परोसी हुई
 
 ## Chai & Festive Favorite
 
@@ -116,6 +165,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Shahi Matar Paneer Recipe (Restaurant Style) served in a steel thali on white marble counter
 - **Alt text (HI):** शाही मटर पनीर — सफ़ेद संगमरमर काउंटर पर स्टील थाली में परोसी हुई
+
+### `shahi-dum-aloo` — Shahi Dum Aloo Recipe (Royal Gravy Potatoes)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/shahi-dum-aloo.webp`
+- **Vessel:** banana leaf
+- **Surface:** brass tray
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** fresh coriander; steel serving spoon
+- **Colour palette:** warm earthy tones
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Shahi Dum Aloo Recipe (Royal Gravy Potatoes) served in a banana leaf on brass tray
+- **Alt text (HI):** शाही दम आलू रेसिपी (शाही ग्रेवी आलू) — पीतल ट्रे पर केले का पत्ता में परोसी हुई
 
 ## Comfort & Family Feast
 
@@ -331,6 +395,96 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Malai Barfi at Home: Soft, Milky, Simple served in a banana leaf on linen cloth over wood
 - **Alt text (HI):** मलाई बर्फी घर पर: नरम, दूधिया, आसान — लकड़ी पर लिनन कपड़ा पर केले का पत्ता में परोसी हुई
+
+### `mathri-meethi-feni` — Mathri Recipe (Khasta Mathri & Meethi Feni)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/mathri-meethi-feni.webp`
+- **Vessel:** ceramic bowl
+- **Surface:** polished wood table
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** silver plate edge; rose petals (only if already in recipe)
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Mathri Recipe (Khasta Mathri & Meethi Feni) served in a ceramic bowl on polished wood table
+- **Alt text (HI):** मठरी रेसिपी (खस्ता मठरी और मीठी फेणी) — पॉलिश लकड़ी मेज़ पर सिरेमिक कटोरा में परोसी हुई
+
+### `kesari-phirni` — Kesari Phirni Recipe (Saffron Rice Pudding)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/kesari-phirni.webp`
+- **Vessel:** brass plate
+- **Surface:** woven mat
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** steel spoon; cardamom pods
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Kesari Phirni Recipe (Saffron Rice Pudding) served in a brass plate on woven mat
+- **Alt text (HI):** केसरी फिरनी रेसिपी (केसर चावल पुडिंग) — बुनी चटाई पर पीतल प्लेट में परोसी हुई
+
+### `sheer-khurma` — Sheer Khurma Recipe (Vermicelli Milk Dessert)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/sheer-khurma.webp`
+- **Vessel:** small kadhai
+- **Surface:** matte ceramic tile
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** silver plate edge; rose petals (only if already in recipe)
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Sheer Khurma Recipe (Vermicelli Milk Dessert) served in a small kadhai on matte ceramic tile
+- **Alt text (HI):** शीर खुरमा रेसिपी (सेवइयाँ दूध मिठाई) — मैट सिरेमिक टाइल पर छोटी कड़ाही में परोसी हुई
+
+### `kesari-thandai` — Kesari Thandai Recipe (Almond Saffron Drink)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/kesari-thandai.webp`
+- **Vessel:** handi
+- **Surface:** banana leaf
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** cardamom pods; pistachio slivers
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Kesari Thandai Recipe (Almond Saffron Drink) served in a handi on banana leaf
+- **Alt text (HI):** केसरी ठंडई रेसिपी (बादाम केसर पेय) — केले का पत्ता पर हांडी में परोसी हुई
+
+### `seviyan-kheer` — Seviyan Kheer Recipe (Vermicelli Pudding)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/seviyan-kheer.webp`
+- **Vessel:** slate board
+- **Surface:** linen cloth over wood
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** silver plate edge; rose petals (only if already in recipe)
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Seviyan Kheer Recipe (Vermicelli Pudding) served in a slate board on linen cloth over wood
+- **Alt text (HI):** सेवइयाँ खीर रेसिपी (सेवइयाँ पुडिंग) — लकड़ी पर लिनन कपड़ा पर स्लेट बोर्ड में परोसी हुई
+
+### `ukadiche-modak` — Ukadiche Modak Recipe (Steamed Rice Flour Modak)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/ukadiche-modak.webp`
+- **Vessel:** wooden board
+- **Surface:** light kitchen counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** silver plate edge; rose petals (only if already in recipe)
+- **Colour palette:** warm golds and cream
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Ukadiche Modak Recipe (Steamed Rice Flour Modak) served in a wooden board on light kitchen counter
+- **Alt text (HI):** उकड़ीचे मोदक रेसिपी (भापे चावल आटा मोदक) — हल्का रसोई काउंटर पर लकड़ी बोर्ड में परोसी हुई
 
 ## Fish Curry
 
@@ -1046,6 +1200,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special) served in a steel thali on woven mat
 - **Alt text (HI):** खिली-खिली साबूदाना खिचड़ी (नवरात्रि व्रत स्पेशल) — बुनी चटाई पर स्टील थाली में परोसी हुई
+
+### `kuttu-puri-aloo` — Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri)
+
+- **Status:** placeholder card now — photo needed
+- **Target file:** `public/images/recipes/kuttu-puri-aloo.webp`
+- **Vessel:** banana leaf
+- **Surface:** white marble counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** whole spices from the recipe; steel spoon
+- **Colour palette:** warm earthy tones
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri) served in a banana leaf on white marble counter
+- **Alt text (HI):** कुट्टू पूरी रेसिपी (व्रत आलू सब्ज़ी के साथ) — सफ़ेद संगमरमर काउंटर पर केले का पत्ता में परोसी हुई
 
 ## Wholesome Greens
 
