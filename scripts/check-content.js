@@ -106,6 +106,31 @@ for (const [slug, entry] of Object.entries(RECIPE_SEO_OVERRIDES || {})) {
   checkTitleStray(`seo override ${slug} en.title`, entry?.en?.title);
 }
 
+// --- 3. localized steps must never render blank -----------------------------
+const { getLocalizedRecipe } = await import('../src/data/recipeI18n.js');
+for (const r of INITIAL_RECIPES) {
+  for (const lang of ['en', 'hi']) {
+    let loc;
+    try {
+      loc = getLocalizedRecipe(r, lang);
+    } catch (e) {
+      console.error(`STEP_LOCALIZE_ERROR: ${r.slug} (${lang}): ${e.message}`);
+      failed = true;
+      continue;
+    }
+    for (const st of loc?.steps || []) {
+      if (!st.instruction || !String(st.instruction).trim()) {
+        console.error(`STEP_TEXT_MISSING: ${r.slug} (${lang}) step ${st.step_number} has no instruction after localization`);
+        failed = true;
+      }
+      if (!st.title || !String(st.title).trim()) {
+        console.error(`STEP_TITLE_MISSING: ${r.slug} (${lang}) step ${st.step_number} has no title after localization`);
+        failed = true;
+      }
+    }
+  }
+}
+
 if (failed) {
   console.error('\ncheck-content: FAILED');
   process.exit(1);

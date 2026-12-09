@@ -6,6 +6,7 @@
  * (Perceptual hash check is optional and not enforced here without native deps.)
  */
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -44,6 +45,25 @@ for (const r of INITIAL_RECIPES) {
 for (const [img, slugs] of byImage.entries()) {
   if (slugs.length > 1) {
     console.error(`DUPLICATE_IMAGE_PATH: "${img}" used by: ${slugs.join(', ')}`);
+    failed = true;
+  }
+}
+
+// Identical file bytes under different paths are also a duplicate photo
+// (the same picture claimed for two different dishes).
+const byHash = new Map();
+for (const r of INITIAL_RECIPES) {
+  const img = (r.image_url || '').trim();
+  if (!img.startsWith('/images/recipes/')) continue;
+  const abs = path.join(rootDir, 'public', img);
+  if (!fs.existsSync(abs)) continue; // reported by the existence check below
+  const hash = crypto.createHash('md5').update(fs.readFileSync(abs)).digest('hex');
+  if (!byHash.has(hash)) byHash.set(hash, []);
+  byHash.get(hash).push(`${r.slug} (${img})`);
+}
+for (const [hash, owners] of byHash.entries()) {
+  if (owners.length > 1) {
+    console.error(`DUPLICATE_IMAGE_CONTENT: identical photo bytes (md5 ${hash}) used by: ${owners.join(', ')}`);
     failed = true;
   }
 }

@@ -135,6 +135,45 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
   }
 }
 
+// --- 6. every prerendered page: unique title, title <=60, description <=155 -
+if (fs.existsSync(distDir)) {
+  const seenTitles = new Map();
+  const walkHtml = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkHtml(full);
+      else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        if (html.includes('name="robots" content="noindex')) continue; // SPA shells
+        const rel = path.relative(rootDir, full);
+        const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/&amp;/g, '&').trim();
+        if (!title) {
+          console.error(`META_MISSING_TITLE: ${rel} has no <title>`);
+          failed = true;
+          continue;
+        }
+        if (title.length > 60) {
+          console.error(`META_TITLE_TOO_LONG: ${rel} title is ${title.length} chars: ${title.slice(0, 70)}`);
+          failed = true;
+        }
+        const prev = seenTitles.get(title);
+        if (prev) {
+          console.error(`META_DUPLICATE_TITLE_DIST: "${title}" used by ${prev} and ${rel}`);
+          failed = true;
+        } else {
+          seenTitles.set(title, rel);
+        }
+        const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+        if (desc.length > 155) {
+          console.error(`META_DESC_TOO_LONG: ${rel} description is ${desc.length} chars`);
+          failed = true;
+        }
+      }
+    }
+  };
+  walkHtml(distDir);
+}
+
 if (failed) {
   console.error('\ncheck-meta: FAILED');
   process.exit(1);

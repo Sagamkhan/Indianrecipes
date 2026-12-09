@@ -102,6 +102,11 @@ const REQUIRED_RETIRED = [
   '/recipe/sheer-khurma',
   '/recipe/kesari-thandai',
   '/recipe/kuttu-puri-aloo',
+  '/category/paneer', '/category/biryani-rice-dishes', '/category/dal-lentil',
+  '/category/mithai-sweets', '/category/dal-sabzi', '/category/south-indian',
+  '/category/mughlai', '/category/non-veg-curries', '/category/vrat-fasting',
+  '/festival/diwali', '/festival/eid', '/festival/holi', '/festival/ganesh-chaturthi',
+  '/festival/navratri-durga-puja', '/festival/pongal-makar-sankranti', '/festival/onam',
 ];
 for (const src of REQUIRED_RETIRED) {
   if (!bySource.has(src)) {

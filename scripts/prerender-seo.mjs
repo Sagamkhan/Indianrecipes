@@ -962,7 +962,9 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
 
   <article class="space-y-6">
     <figure class="rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FCEEE3] dark:bg-neutral-800">
-      <img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" width="1200" height="750" loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />
+      ${recipe.image_url
+        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" width="1200" height="750" loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
+        : `<div class="w-full h-[280px] sm:h-[360px] flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-center p-6"><p class="text-sm font-bold text-[#9A3412]">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</p><p class="text-xs text-neutral-500 mt-1">${escapeHtml(heroAlt)}</p></div>`}
     </figure>
     <header class="space-y-3">
       <a href="${catInfo.url}" class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition">
@@ -1405,29 +1407,29 @@ const hubPages = [
   {
     path: 'author/shahroz-khan',
     titleEn: 'Shahroz Khan — Founder & Culinary Editor | Zaayka',
-    descEn: 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka (zaayka.in) — an independent Indian home-cooking publication with step timers and cost guides, unaffiliated with zaykakatadka.com.',
+    descEn: 'Meet Shahroz Khan, founder and culinary editor of Zaayka (zaayka.in), an independent Indian home-cooking publication.',
     titleHi: 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka',
     descHi: 'ज़ायका (zaayka.in) के संस्थापक शाहरोज़ खान का परिचय — एक स्वतंत्र भारतीय घर-खाना प्रकाशन, जो zaykakatadka.com या समान नाम वाली साइटों से संबंधित नहीं है।'
   },
   {
     path: 'about-us',
     titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
-    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan in Kakrala, Budaun, UP, with step timers and cost guides. Unaffiliated with zaykakatadka.com.',
-    titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
+    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan from Kakrala, Budaun, with step timers and cost guides.',
+    titleHi: 'हमारे बारे में — ज़ायका',
     descHi: 'ज़ायका (zaayka.in), संस्थापक शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है। zaykakatadka.com या समान नाम वाली साइटों से इसका संबंध नहीं है।'
   },
   {
     path: 'about',
     titleEn: 'About Us — Zaayka Authentic Indian Home Cooking & Heritage',
-    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan in Kakrala, Budaun, UP, with step timers and cost guides. Unaffiliated with zaykakatadka.com.',
-    titleHi: 'हमारे बारे में (About Us) — ज़ायका प्रामाणिक भारतीय रसोई परंपरा',
+    descEn: 'Learn about Zaayka (zaayka.in), an independent Indian home-cooking publication by Shahroz Khan from Kakrala, Budaun, with step timers and cost guides.',
+    titleHi: 'हमारे बारे में — ज़ायका',
     descHi: 'ज़ायका (zaayka.in), संस्थापक शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है। zaykakatadka.com या समान नाम वाली साइटों से इसका संबंध नहीं है।'
   },
   {
     path: 'editorial-policy',
     titleEn: 'Editorial & Recipe Standards — Zaayka Culinary Integrity',
     descEn: 'Discover how Zaayka recipes are written: exact measurements, heat guidance for home stoves, sensory aroma cues, and ICMR-informed nutrition estimates.',
-    titleHi: 'संपादकीय एवं रेसिपी मानक नीति — ज़ायका प्रामाणिकता और शुद्धता',
+    titleHi: 'संपादकीय एवं रेसिपी मानक नीति — ज़ायका',
     descHi: 'जानिए ज़ायका रेसिपीज़ कैसे लिखी जाती हैं: सटीक माप, घरेलू आंच मार्गदर्शन, खुशबूदार संकेत और पोषण अनुमानों की विस्तृत जानकारी।'
   },
   {
@@ -1455,7 +1457,7 @@ const hubPages = [
     path: 'privacy-policy',
     titleEn: 'Privacy Policy — Zaayka Indian Recipes Platform',
     descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee, and IT Act compliance.',
-    titleHi: 'गोपनीयता नीति (Privacy Policy) — ज़ायका डेटा सुरक्षा एवं पारदर्शिता',
+    titleHi: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा',
     descHi: 'ज़ायका प्लेटफॉर्म की प्राइवेसी पॉलिसी, डेटा सुरक्षा, गूगल ऐडसेंस कुकीज़ और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।'
   },
   {
@@ -1509,7 +1511,7 @@ const hubPages = [
   },
   {
     path: 'festivals',
-    titleEn: 'Indian Festival Recipes Calendar — Diwali, Eid, Holi | Zaayka',
+    titleEn: 'Indian Festival Recipes — Diwali, Eid, Holi | Zaayka',
     descEn: 'Celebrate Indian festivals with authentic traditional sweets, snacks, and festive meal recipes tested for family celebrations.',
     titleHi: 'भारतीय त्योहार रेसिपी कैलेंडर — दिवाली, ईद, होली | ज़ायका',
     descHi: 'त्योहारों के खास पकवान, पारंपरिक मिठाइयाँ और शाही दावत रेसिपीज़ ज़ायका कैलेंडर के साथ।'
@@ -1893,7 +1895,9 @@ function buildHubRootHtml(hub, lang = 'en') {
         <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between p-4 space-y-3">
           <div class="space-y-2">
             <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
-              <img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(rTitle)}" class="w-full h-full object-cover" loading="lazy" />
+              ${r.image_url
+                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(rTitle)}" class="w-full h-full object-cover" loading="lazy" />`
+                : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-[11px] font-bold text-[#9A3412] p-3 text-center">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</div>`}
             </div>
             <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCEEE3] text-[#9A3412]">
               ${escapeHtml(r.cuisine_region || 'Indian Classic')}
@@ -2254,10 +2258,13 @@ console.log('✓ Generated English & Hindi hub and trust pages');
 // static shell copy (noindex) so direct visits return 200 HTML on any static
 // host, instead of relying solely on rewrite fallback rules.
 const SPA_SHELL_ROUTES = [
-  '/aaj-ki-recipe', '/all-recipes', '/categories', '/dashboard', '/explore',
-  '/family-favorites', '/festivals-calendar', '/fridge', '/guides', '/history',
-  '/home', '/kitchen', '/kitchen-pantry', '/login', '/meal-plan', '/pantry',
+  '/aaj-ki-recipe', '/dashboard', '/explore',
+  '/family-favorites', '/guides', '/history',
+  '/home', '/kitchen', '/kitchen-pantry', '/login', '/meal-plan',
   '/profile', '/shop', '/today', '/admin'
+  // '/pantry', '/categories', '/all-recipes', '/festivals-calendar' and
+  // '/fridge' deliberately excluded: 301 redirects to their canonical pages
+  // are registered in _redirects + vercel.json.
 ];
 const SPA_SHELL_TITLES = {
   '/dashboard': ['Dashboard', 'डैशबोर्ड'],
@@ -2437,11 +2444,8 @@ for (const festival of INDIAN_FESTIVALS) {
 
   // Save to /festival/:slug-special-recipes/index.html & /festival/:slug/index.html
   const festEnDir1 = path.resolve(distDir, 'festival', `${slug}-special-recipes`);
-  const festEnDir2 = path.resolve(distDir, 'festival', slug);
   fs.mkdirSync(festEnDir1, { recursive: true });
-  fs.mkdirSync(festEnDir2, { recursive: true });
   fs.writeFileSync(path.resolve(festEnDir1, 'index.html'), htmlEn, 'utf8');
-  fs.writeFileSync(path.resolve(festEnDir2, 'index.html'), htmlEn, 'utf8');
 
   // 2. Hindi Festival Hub
   const metaHi = getFestivalMetadata(festival, 'hi');
@@ -2470,11 +2474,8 @@ for (const festival of INDIAN_FESTIVALS) {
   htmlHi = replaceRoot(htmlHi, buildFestivalRootHtml(festival, festRecipes, 'hi'));
 
   const festHiDir1 = path.resolve(distDir, 'hi', 'festival', `${slug}-special-recipes`);
-  const festHiDir2 = path.resolve(distDir, 'hi', 'festival', slug);
   fs.mkdirSync(festHiDir1, { recursive: true });
-  fs.mkdirSync(festHiDir2, { recursive: true });
   fs.writeFileSync(path.resolve(festHiDir1, 'index.html'), htmlHi, 'utf8');
-  fs.writeFileSync(path.resolve(festHiDir2, 'index.html'), htmlHi, 'utf8');
 
   festivalCount++;
 }
@@ -2628,8 +2629,8 @@ ${buildFooterHtml(isHi)}`;
 
 // English Pantry Hub
 const pantryCanonicalEn = `${BASE_URL}/pantry/recipes-by-ingredients`;
-const pantryTitleEn = 'Indian Fridge & Pantry Ingredient Matcher – Find Recipes by Ingredients | Zaayka';
-const pantryDescEn = 'Match Indian recipes using available fridge vegetables and pantry staples. Find delicious curries, sabzis, and rice dishes with step-by-step cooking timers.';
+const pantryTitleEn = 'Find Recipes by Ingredients You Have | Zaayka';
+const pantryDescEn = 'Match Indian recipes using available fridge vegetables and pantry staples. Find curries, sabzis, and rice dishes with step-by-step cooking timers.';
 const pantrySchemaEn = [
   generateWebApplicationJsonLd('en'),
   generateFaqPageJsonLd(PANTRY_TOOL_SEO.en.faqs, 'en'),
@@ -2653,15 +2654,12 @@ pantryHtmlEn = applyHtmlMetadata(pantryHtmlEn, {
 pantryHtmlEn = replaceRoot(pantryHtmlEn, buildPantryRootHtml('en'));
 
 const pDir1 = path.resolve(distDir, 'pantry', 'recipes-by-ingredients');
-const pDir2 = path.resolve(distDir, 'pantry');
 fs.mkdirSync(pDir1, { recursive: true });
-fs.mkdirSync(pDir2, { recursive: true });
 fs.writeFileSync(path.resolve(pDir1, 'index.html'), pantryHtmlEn, 'utf8');
-fs.writeFileSync(path.resolve(pDir2, 'index.html'), pantryHtmlEn, 'utf8');
 
 // Hindi Pantry Hub
 const pantryCanonicalHi = `${BASE_URL}/hi/pantry/recipes-by-ingredients`;
-const pantryTitleHi = 'फ्रिज में रखी सामग्री से भारतीय रेसिपी खोजें (Ingredient Matcher) | ज़ायका';
+const pantryTitleHi = 'फ्रिज सामग्री से रेसिपी खोजें | ज़ायका';
 const pantryDescHi = 'अपने फ्रिज में रखी सब्जियों और मसालों से बनाएं स्वादिष्ट भारतीय रेसिपी। जीरो-वेस्ट कुकिंग, लाइव टाइमर और सटीक सामग्री माप के साथ।';
 const pantrySchemaHi = [
   generateWebApplicationJsonLd('hi'),
@@ -2686,11 +2684,8 @@ pantryHtmlHi = applyHtmlMetadata(pantryHtmlHi, {
 pantryHtmlHi = replaceRoot(pantryHtmlHi, buildPantryRootHtml('hi'));
 
 const pHiDir1 = path.resolve(distDir, 'hi', 'pantry', 'recipes-by-ingredients');
-const pHiDir2 = path.resolve(distDir, 'hi', 'pantry');
 fs.mkdirSync(pHiDir1, { recursive: true });
-fs.mkdirSync(pHiDir2, { recursive: true });
 fs.writeFileSync(path.resolve(pHiDir1, 'index.html'), pantryHtmlHi, 'utf8');
-fs.writeFileSync(path.resolve(pHiDir2, 'index.html'), pantryHtmlHi, 'utf8');
 
 console.log('✓ Pre-rendered Smart Pantry route in English and Hindi');
 
@@ -2875,11 +2870,8 @@ for (const cat of categoryList) {
   htmlEn = replaceRoot(htmlEn, buildCategoryRootHtml(cat.slug, catRecipes, 'en'));
 
   const catEnDir1 = path.resolve(distDir, 'category', cat.slug);
-  const catEnDir2 = path.resolve(distDir, 'category', cat.slug.replace(/-recipes$/, ''));
   fs.mkdirSync(catEnDir1, { recursive: true });
-  fs.mkdirSync(catEnDir2, { recursive: true });
   fs.writeFileSync(path.resolve(catEnDir1, 'index.html'), htmlEn, 'utf8');
-  fs.writeFileSync(path.resolve(catEnDir2, 'index.html'), htmlEn, 'utf8');
 
   // Hindi Category Hub
   const metaHi = getCategoryMetadata(cat.slug, 'hi');
@@ -2907,11 +2899,8 @@ for (const cat of categoryList) {
   htmlHi = replaceRoot(htmlHi, buildCategoryRootHtml(cat.slug, catRecipes, 'hi'));
 
   const catHiDir1 = path.resolve(distDir, 'hi', 'category', cat.slug);
-  const catHiDir2 = path.resolve(distDir, 'hi', 'category', cat.slug.replace(/-recipes$/, ''));
   fs.mkdirSync(catHiDir1, { recursive: true });
-  fs.mkdirSync(catHiDir2, { recursive: true });
   fs.writeFileSync(path.resolve(catHiDir1, 'index.html'), htmlHi, 'utf8');
-  fs.writeFileSync(path.resolve(catHiDir2, 'index.html'), htmlHi, 'utf8');
 
   catCount++;
 }
