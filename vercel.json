@@ -257,28 +257,6 @@
       "permanent": true
     },
     {
-      "source": "/cookie-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/cookie-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/privacy-policy",
-      "permanent": true
-    },
-    {
       "source": "/privacy",
       "has": [
         {
@@ -518,16 +496,6 @@
         }
       ],
       "destination": "https://www.zaayka.in/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/cookie-policy",
-      "destination": "/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/cookie-policy",
-      "destination": "/hi/privacy-policy",
       "permanent": true
     },
     {
@@ -1365,7 +1333,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

@@ -40,8 +40,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/copyright             /hi/terms-and-conditions     301
 /ad-disclosure            /editorial-policy            301
 /hi/ad-disclosure         /hi/editorial-policy         301
-/cookie-policy            /privacy-policy              301
-/hi/cookie-policy         /hi/privacy-policy           301
 /fssai-policy             /editorial-policy            301
 /hi/fssai-policy          /hi/editorial-policy         301
 /return-refund-policy     /terms-and-conditions        301

@@ -31,8 +31,8 @@ const REDIRECT_ONLY_PATHS = new Set([
   '/categories', '/hi/categories', '/sitemap', '/hi/sitemap', '/hi/hi',
   '/family-favorites', '/hi/family-favorites', '/fridge', '/hi/fridge',
   '/pantry', '/hi/pantry', '/about-us', '/hi/about-us', '/contact', '/hi/contact',
-  '/terms', '/hi/terms', '/privacy', '/hi/privacy', '/cookie-policy',
-  '/hi/cookie-policy', '/fssai-policy', '/hi/fssai-policy', '/dmca', '/hi/dmca',
+  '/terms', '/hi/terms', '/privacy', '/hi/privacy',
+  '/fssai-policy', '/hi/fssai-policy', '/dmca', '/hi/dmca',
   '/copyright', '/hi/copyright', '/ad-disclosure', '/hi/ad-disclosure',
   '/return-refund-policy', '/hi/return-refund-policy'
 ]);
@@ -86,6 +86,8 @@ export async function generateSitemap() {
     { enPath: '/privacy-policy', hiPath: '/hi/privacy-policy', lastmod: '2026-11-15' },
     { enPath: '/terms-and-conditions', hiPath: '/hi/terms-and-conditions', lastmod: '2026-11-15' },
     { enPath: '/disclaimer', hiPath: '/hi/disclaimer', lastmod: '2026-11-18' },
+    { enPath: '/cookie-policy', hiPath: '/hi/cookie-policy', lastmod: '2026-12-09' },
+    { enPath: '/changelog', hiPath: '/hi/changelog', lastmod: '2026-12-09' },
     { enPath: '/author/shahroz-khan', hiPath: '/hi/author/shahroz-khan', lastmod: '2026-11-24' }
   ];
 

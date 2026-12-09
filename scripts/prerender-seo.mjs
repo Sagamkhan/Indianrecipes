@@ -194,10 +194,10 @@ function buildFooterHtml(isHi) {
   const aboutPath = isHi ? '/hi/about' : '/about';
   const methodologyPath = isHi ? '/hi/methodology' : '/methodology';
   const contactPath = isHi ? '/hi/contact-us' : '/contact-us';
-  const privacyPath = isHi ? '/hi/privacy' : '/privacy';
+  const privacyPath = isHi ? '/hi/privacy-policy' : '/privacy-policy';
   const cookiePath = isHi ? '/hi/cookie-policy' : '/cookie-policy';
   const disclaimerPath = isHi ? '/hi/disclaimer' : '/disclaimer';
-  const termsPath = isHi ? '/hi/terms' : '/terms';
+  const termsPath = isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions';
   const tagline = isHi ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.';
   const languageLabel = isHi ? 'English' : 'हिंदी (Hindi)';
 
@@ -1480,6 +1480,20 @@ const hubPages = [
     descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
   },
   {
+    path: 'cookie-policy',
+    titleEn: 'Cookie Policy — Zaayka',
+    descEn: 'How Zaayka uses cookies and local browser storage: essential preferences, aggregate analytics, and advertising cookies (not used at present).',
+    titleHi: 'कुकी नीति — ज़ायका',
+    descHi: 'ज़ायका कुकीज़ और लोकल स्टोरेज का उपयोग कैसे करता है: आवश्यक वरीयताएँ, समग्र विश्लेषण और विज्ञापन कुकीज़ (वर्तमान में उपयोग नहीं)।'
+  },
+  {
+    path: 'changelog',
+    titleEn: 'Changelog — Zaayka',
+    descEn: 'A record of meaningful changes to Zaayka recipes.',
+    titleHi: 'परिवर्तन सूची — ज़ायका',
+    descHi: 'ज़ायका रेसिपीज़ में हुए महत्वपूर्ण बदलावों का रिकॉर्ड।'
+  },
+  {
     path: 'recipes',
     titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
     descEn: 'Browse 57 kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
@@ -1556,6 +1570,8 @@ function buildHubRootHtml(hub, lang = 'en') {
   const isCategories = hub.path === 'categories';
   const isMethodology = hub.path === 'methodology';
   const isGlossary = hub.path === 'glossary';
+  const isCookie = hub.path === 'cookie-policy';
+  const isChangelog = hub.path === 'changelog';
 
   let bodyContent = '';
 
@@ -1829,6 +1845,42 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>Paneer:</strong> Fresh non-melting cheese; soak briefly in warm water before gravies and avoid hard boiling after adding.</li>
         </ul>
         <p><a href="/recipes" class="text-[#C2410C] font-bold underline">Browse recipes →</a></p>
+      </section>
+    `;
+  } else if (isCookie) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">कुकी नीति: कुकीज़ एवं लोकल स्टोरेज का उपयोग</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>आवश्यक कुकीज़ एवं लोकल स्टोरेज:</strong> डार्क मोड या लाइट मोड थीम को याद रखने, बुकमार्क की गई रेसिपीज और स्मार्ट फ्रिज में चुनी गई सामग्रियों को सहेजने के लिए।</li>
+          <li><strong>प्रदर्शन विश्लेषण:</strong> समग्र उपयोग मापने के लिए (होमपेज से Signal/Webotapp ट्रैकर लोड होता है; गूगल एनालिटिक्स तभी लोड होता है जब प्रशासक द्वारा कॉन्फ़िगर किया गया हो)।</li>
+          <li><strong>गूगल विज्ञापन कुकीज़:</strong> वर्तमान में उपयोग नहीं होतीं: आज ज़ायका पर कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में ऐडसेंस सक्षम होने पर गूगल प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ सेट कर सकता है।</li>
+        </ul>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Cookie Policy: How We Use Cookies &amp; Local Browser Storage</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>Essential &amp; Functional Cookies:</strong> Essential for saving theme mode (Dark/Light), bookmarking recipes, and preserving fridge ingredients.</li>
+          <li><strong>Performance Analytics:</strong> Used to measure aggregate usage (a Signal/Webotapp tracker script loads from the homepage; Google Analytics loads only if configured by the site administrator).</li>
+          <li><strong>Google AdSense Advertising Cookies:</strong> Not used at present: no Google advertising scripts are loaded on Zaayka today. If AdSense is enabled in future, Google may set cookies to serve relevant ads based on prior browsing.</li>
+        </ul>
+      </section>
+    `;
+  } else if (isChangelog) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">परिवर्तन सूची</h2>
+        <p>यहाँ रेसिपीज़ में हुए महत्वपूर्ण बदलाव दर्ज किए जाते हैं।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">7 दिसंबर 2026 — रेसिपी समय के कुल योग संशोधित किए गए</h3>
+        <p>कुछ कुल समय विस्तृत चरण टाइमर और भिगोने/आराम/दम के पैसिव चरणों के अनुसार संशोधित किए गए हैं, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। सामग्री मात्रा और चरण क्रम नहीं बदले।</p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Changelog</h2>
+        <p>Meaningful changes to recipes are recorded here.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">7 December 2026 — Recipe timing totals revised</h3>
+        <p>Some totals were revised to match detailed step timers and passive stages such as soaking, resting and dum, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and step order did not change.</p>
       </section>
     `;
   } else if (isRecipes) {
@@ -2198,6 +2250,57 @@ fs.writeFileSync(path.resolve(hiHomeDir, 'index.html'), hiHomeHtml, 'utf8');
 console.log('✓ Generated English & Hindi hub and trust pages');
 
 // ---------------------------------------------------------------------------
+// 3b. SPA APP SHELL PAGES: interactive app routes that need JavaScript get a
+// static shell copy (noindex) so direct visits return 200 HTML on any static
+// host, instead of relying solely on rewrite fallback rules.
+const SPA_SHELL_ROUTES = [
+  '/aaj-ki-recipe', '/all-recipes', '/categories', '/dashboard', '/explore',
+  '/family-favorites', '/festivals-calendar', '/fridge', '/guides', '/history',
+  '/home', '/kitchen', '/kitchen-pantry', '/login', '/meal-plan', '/pantry',
+  '/profile', '/shop', '/today', '/admin'
+];
+const SPA_SHELL_TITLES = {
+  '/dashboard': ['Dashboard', 'डैशबोर्ड'],
+  '/login': ['Login', 'लॉगिन'],
+  '/profile': ['Your Profile', 'आपकी प्रोफ़ाइल'],
+  '/history': ['Cooking History', 'खाना बनाने का इतिहास'],
+  '/family-favorites': ['Family Favorites', 'परिवार की पसंद'],
+  '/meal-plan': ['Meal Plan', 'मील योजना'],
+  '/shop': ['Shop', 'शॉप'],
+  '/explore': ['Explore Recipes', 'रेसिपीज़ खोजें'],
+  '/today': ["Today's Recipe", 'आज की रेसिपी'],
+  '/fridge': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/pantry': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/kitchen-pantry': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/kitchen': ['Kitchen', 'रसोई'],
+  '/guides': ['Guides', 'गाइड'],
+  '/categories': ['Categories', 'श्रेणियाँ'],
+  '/all-recipes': ['All Recipes', 'सभी रेसिपीज़'],
+  '/aaj-ki-recipe': ["Today's Recipe", 'आज की रेसिपी'],
+  '/home': ['Home', 'होम'],
+  '/festivals-calendar': ['Festival Calendar', 'त्योहार कैलेंडर'],
+  '/admin': ['Admin', 'प्रशासन']
+};
+for (const route of SPA_SHELL_ROUTES) {
+  for (const isHi of [false, true]) {
+    const dirPath = isHi ? `/hi${route}` : route;
+    const targetDir = path.resolve(distDir, dirPath.replace(/^\//, ''));
+    if (fs.existsSync(path.join(targetDir, 'index.html'))) continue;
+    let shell = baseHtml;
+    shell = shell.replace(/<meta[^>]*name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />');
+    if (!shell.includes('noindex')) {
+      shell = shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
+    }
+    const [enTitle, hiTitle] = SPA_SHELL_TITLES[route] || [route, route];
+    shell = shell.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(isHi ? `${hiTitle} — ज़ायका` : `${enTitle} — Zaayka`)}</title>`);
+    shell = shell.replace(/<link[^>]*rel="canonical"[^>]*>/i, `<link rel="canonical" href="${BASE_URL}${dirPath}" />`);
+    if (isHi) shell = shell.replace(/<html lang="en">/i, '<html lang="hi">');
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(path.join(targetDir, 'index.html'), shell, 'utf8');
+  }
+}
+console.log('✓ SPA shell pages generated for app routes');
+
 // 4. GENERATE PRE-RENDERED FESTIVAL HUB PAGES (dist/festival/:slug/index.html)
 // ---------------------------------------------------------------------------
 function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {

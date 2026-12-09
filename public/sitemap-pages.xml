@@ -170,6 +170,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/disclaimer"/>
   </url>
   <url>
+    <loc>https://www.zaayka.in/cookie-policy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/cookie-policy"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/cookie-policy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/cookie-policy"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/changelog</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/changelog"/>
+  </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/changelog</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/changelog"/>
+  </url>
+  <url>
     <loc>https://www.zaayka.in/author/shahroz-khan</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/author/shahroz-khan"/>
