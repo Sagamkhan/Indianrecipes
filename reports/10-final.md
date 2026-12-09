@@ -1,94 +1,108 @@
-# Final report — complete zaayka.in fixes (recovery + content + UX + SEO)
+# Final report — zaayka.in full implementation run
 
-**Date:** 2026-12-09 · **Base:** `origin/main` @ `00d3f46` · **Branch:** `feature/zaayka-complete-fixes`
-**Inventory:** `reports/00-inventory.md` (Part A)
+**Date:** 2026-12-09 · **Base:** `origin/main` @ `6a087e9` · **Branch:** `feature/zaayka-full-implementation`
+**Inventory:** `reports/00-inventory.md` · **Originality logs:** `reports/originality/{slug}.md`
+**Photo briefs:** `photos/briefs.md` · **Draft pages:** `drafts/` (unrouted, unpublished)
 
-## Part A — recovery summary
+## Summary
 
-- Uncommitted changes: **0** · Stashes: **0** · Unpushed commits: **0** · Untracked non-ignored files: **0** · Extra worktrees: **0**
-- All 13 pre-existing feature branches are pushed and merged into base except
-  `feature/seo-ux-overhaul` (PR #3 closed as superseded; essentials ported via PR #12).
-  Nothing was cherry-picked because everything kept is already in base.
-- Ignored artifacts excluded from the work: `dist/` (build output), `reports/audit-images-cache/`
-  (regenerable download cache), `.env` (secrets, never inspected or committed).
-- No branch, stash, or commit from before this run was deleted or rewritten.
+Everything from the previous recovery run (PRs #1–#17) is already merged into base, so
+Section 2 defects are overwhelmingly **Already fixed** on current main — each was re-verified
+in code/data this run. This branch adds: inventory, draft pages for the four induction/malai
+recipes plus mithai-hub proposal and paneer decision notes (all pending author inputs,
+none linked or in sitemap), photo briefs for all 59 recipes, ads-placement guard in
+`check-policy` (plus removal of the in-content ad slot and the unverified
+"AdSense Certified" badge found during verification), a draft-publication guard, and the
+JSON-LD validator wired into `npm test`.
 
-## Part B — status table (B1–B15)
+## Section 2 status
 
-| # | Status | Evidence / what was done |
+| # | Status | Evidence |
 |---|---|---|
-| B1 Placeholder text | **Fixed** | Homepage "Recent Recipe Updates" block removed (`src/pages/HomePage.jsx`); its real note (timing totals revised, quantities unchanged) moved to new `/changelog` page (`src/pages/ChangelogPage.jsx`, route in `src/App.jsx`, linked from homepage last-updated row). Every reader-facing `[needs …]`/`[लेखक से …]` marker removed from pages, translations defaults, rendered data texts and prerender strings — replaced with factual absence statements ("are not published") or deleted clauses. Internal non-rendered data fields (`last_tested` ×24, `photo_guidance` ×8 in `src/data/initialRecipes.js`) still carry markers as author TODOs — not rendered anywhere (verified by grep), listed in Questions. |
-| B2 Editor note | **Fixed** | Karela Sabzi description (`karela-sabzi` in `src/data/initialRecipes.js`): final internal-comparison sentence ("This is a masala sabzi with onion; it is not the separate dry karela fry…") removed. Steps/ingredients/Hindi untouched (Hindi had no equivalent sentence). |
-| B3 Title prefixes | **Fixed** (2 hits) / **Not reproducible** (rest) | Removed `Bina` prefix artefacts preserving meaning: `bina-oven-tandoori-paneer-tikka-on-tawa` → "Tandoori Paneer Tikka on Tawa (No Oven)", `bina-maida-atta-veg-momos-in-kadhai` → "Whole Wheat (Atta) Veg Momos in Kadhai (No Maida)" (data + `src/data/recipeTitlesI18n.js`; slugs unchanged). Recorded in `content/changes.csv` (slug \| field \| old \| new \| reason). No `Food/Kitchen/Desserts/Indian Sweets/Indian Food/Street Food Mumbai` prefixes and no "Hyderabad Hyderabadi" anywhere in recipe titles or SEO overrides (verified by scan). |
-| B4 Recipe count | **Fixed** | Only hard-coded count in reader-facing text was homepage "57 published recipes" → now computed `` `${recipes.length}` `` from data (59). Category totals are data-driven. New `scripts/check-count.js` fails if any hard-coded count in homepage metadata/`index.html`/`HomePage.jsx` differs from `INITIAL_RECIPES.length` (negative-tested). |
-| B5 Category integrity | **Fixed** | Butter Chicken moved out of "Paneer Recipes & Mughlai Curries" (`scripts/prerender-seo.mjs` paneer card retitled "Paneer Curries", butter-chicken removed; new "Non-Veg Curries & Kebabs" card carries it); `getRecipeCategoryInfo` (`src/utils/recipeCategoryMap.js`) now classifies non-veg non-biryani recipes as `non-veg-curries-recipes` before the Mughlai branch; `CategoryDetailPage` gained the missing explicit non-veg filter. Canonical slugs unified to `paneer-recipes` and `street-food-chaat` in all internal links (header, homepage chips, CategoriesPage, LegalPage, TrendingDiscovery, RecipeDetailPage, prerender cards all already used these except LegalPage/CategoriesPage, now fixed); duplicate prerender defs removed; "Kitchen Essentials & Spice Blends" card retitled "North Indian Classics" to match its linked category. 301s (EN+HI) added in `public/_redirects` **and** `vercel.json` for `paneer-curries(-recipes)`, `street-food-snacks(-recipes)`, `north-indian`. |
-| B6 Near-duplicates | **Needs author input** | Report only (no merges, per instructions). Pairs analysed from data (ingredient overlap via shared ingredient names, method similarity via word Jaccard): Fish Curry ↔ Easy Fish Curry (shared marinade/base, 35 vs 40 min — same intent, merge candidate OR keep with distinct titles as now); Karela Sabzi (bharwa, masala) ↔ Karela Fry (dry stir-fry) — distinct intent, keep both; Shahi Matar Paneer ↔ Shahi Paneer Butter Masala — shared paneer/tomato-cashew base, different hero ingredient, keep both; Veg Pulao (everyday ghee) ↔ Shahi Pulao (Nawabi saffron) — keep both, titles already distinct. Recommendation for all: keep both with current clearer titles; merge only fish curries if author wants one canonical page (then 301 the other slug). |
-| B7 Unverified claims | **Fixed** / sub-item **Not reproducible** | Replaced "Timed to the minute…" and "every step is written for an ordinary home kitchen" (EN+HI, React hero + about block + prerender static hero) with factual step-timer/serving/ingredients-timings-cues wording; homepage card "How Recipes Are Tested" renamed "How Recipes Are Written & Reviewed". No templated "This authentic… recipe at home…" descriptions exist — all 59 descriptions are individually written (17 exceed 60 words; left unchanged rather than compressing bespoke copy — see Questions). |
-| B8 Homepage | **Fixed** | Search input already in hero above fold with EN/HI placeholder (`searchPlaceholder` translation). Added three compact feature cards (Live Step Timers → `/recipes`, ₹ Cost Calculator → `/methodology`, What's in My Fridge → `/pantry/recipes-by-ingredients`; EN+HI, descriptions 9–12 words). Popular/trending discovery already sits below festival/category sections (Section 4.5 after Sections 3–4); no FAQ block exists on the homepage to move. Hindi banner: EN/हिंदी language switch in hero links to `/hi` (plus header selector). |
-| B9 Footer & policy | **Fixed** (footer/pages already present) + **Needs author input** (ads.txt/ad units) | Footer links Privacy/Cookies/Disclaimer/Terms exist in React footer and prerendered footer (verified in `dist/*.html`); all four policy pages exist EN+HI via `LegalPage` (`/privacy`, `/cookie-policy`, `/disclaimer`, `/terms` routes in `src/App.jsx`) — no drafts needed. Advertising/cookie wording rewritten to match code: no `adsbygoogle` scripts anywhere (grep-verified), AdSlot renders a labelled placeholder, GA4 loads only with an admin-configured `G-…` ID (`src/utils/analyticsTracker.js`), Signal/Webotapp tracker loads from `index.html` — Privacy §2/§4, Cookie Policy row and Disclaimer §4 now state this conditionally/factually (EN+HI). |
-| B10 Ratings & chat | **Already fixed** | Card ratings: seeded `rating`/`reviews_count` deleted from data (Task H) and guarded by `scripts/check-ratings.js`; JSON-LD `aggregateRating` only from ≥5 approved reviews (`src/utils/recipeJsonLd.js`), real review counts shown by review components only. No hard-coded 4.8/4.9 on cards (grep). Chat: no chat/helpdesk widget exists in the production build (grep for tawk/crisp/intercom/tidio/zendesk/hubspot/drift/livechat/chatwoot = no hits; only Signal analytics script, conditional GA4, CookieConsent banner, GlobalTranslator pill, PWA install prompt, MobileBottomNav — none is a chat bubble). |
-| B11 Gulab Jamun | **Already fixed** | Exactly one `gulab-jamun` recipe in data (45 min via single-source `src/utils/recipeTime.js`, enforced by `check-times.js`); tags are Diwali/Eid Special/Celebration (no Holi). No Eid/Holi duplicate cards remain (wrong-dish cards removed in Task A; verified by grep of HomePage/FestivalCalendarPage/prerender). No second slug exists, so no merge/301 needed. |
-| B12 Image uniqueness | **Already fixed** | `scripts/check-images.js` fails on duplicate `image_url` paths across slugs, missing local files, and hard-coded stock-photo URLs in `src/` (allowlist: avatars/admin previews only). 16 recipes use unique local `/images/recipes/<slug>.webp`; 43 use the placeholder card. Placeholder text is already "Photo coming soon" / "फ़ोटो जल्द आ रही है" (`src/components/RecipeImagePlaceholder.jsx`). |
-| B13 Technical SEO | **Fixed** | Sitemap: EN+HI URLs with `xhtml:link` hreflang (en-IN/hi-IN/x-default), only live prerendered URLs emitted (118 recipe URLs + 62 page URLs); `lastmod` now always from content (recipe `date_modified`/`date_published`; index = max content date) — build-date `TODAY` fallback removed from `scripts/generate-sitemap.js`. Robots.txt links all three sitemaps and allows `/recipe/`, `/category/` etc. (only admin disallowed). `ads.txt` exists with placeholder publisher line (kept; ID not invented). Recipe JSON-LD generated from the same recipe object as the page (`recipeJsonLd.js`); FAQPage JSON-LD only from FAQ arrays that are also rendered visibly (RecipeDetailPage `faqs.map`, list pages' `ListingSeoSection`). All slug changes this run (B5 categories) have EN+HI 301s in `public/_redirects` and `vercel.json`. |
-| B14 Hindi parity | **Needs author input** | `/hi` recipe pages exist for all 59 recipes (title/description/ingredient names Hindi 59/59; prerendered `/hi/recipe/*` for every slug). Step-level Hindi is incomplete: 127/340 steps (24 recipes complete; 35 listed in `docs/owner-actions.md` appendix). Which 10 pages matter most needs the owner's GSC impressions export — not available in-repo, so no prioritisation invented. |
-| B15 Tests/checks | **Fixed** | `npm test` now runs 9 checks: images, times, ratings, festival, meta (title ≤60, description ≤155 after trimming 23 over-length descriptions), policy, **content** (new), **count** (new), **redirects** (new). New checks negative-tested. |
+| 2.1 | Fixed | Homepage "Recent Recipe Updates" block removed; note moved to `/changelog` (prerendered EN+HI); no `[needs…]` in reader-facing text (dist scan: 0 hits). |
+| 2.2 | Fixed | Karela Sabzi editor-note sentence absent from description (grep 0 hits); steps untouched. |
+| 2.3 | Fixed / Not reproducible | Two `Bina …` titles retitled with meaning preserved (logged in `content/changes.csv`); no other template prefixes and no "Hyderabad Hyderabadi" anywhere (data + SEO overrides scanned). |
+| 2.4 | Fixed | Only hard-coded count was homepage "57 published recipes" → computed `recipes.length` (59); `scripts/check-count.js` guards metadata/homepage counts (negative-tested). |
+| 2.5 | Fixed | Butter Chicken moved to Non-Veg (prerender card, `getRecipeCategoryInfo`, CategoryDetail non-veg filter); canonical category slugs unified with EN+HI 301s in `_redirects` + `vercel.json`; "Kitchen Essentials & Spice Blends" card retitled "North Indian Classics" to match its linked category. |
+| 2.6 | Needs author input | Report only, no merges. Recommendations (from data comparison): Fish Curry ↔ Easy Fish Curry — same intent, near-identical marinade/base, merge candidate (one 301 to the survivor) or keep both with current distinct titles; Karela Sabzi (bharwa) ↔ Karela Fry (dry) — distinct intent, keep both; Matar Paneer ↔ Paneer Butter Masala — shared tomato-cashew base, different hero, keep both; Veg Pulao ↔ Shahi Pulao — everyday vs nawabi saffron, keep both. Questions in the PR. |
+| 2.7 | Fixed / Not reproducible | "Timed to the minute…", "every step is written for an ordinary home kitchen", "Cooking times are tested…" all replaced with factual wording (EN+HI, React + prerender). No templated "This authentic… recipe at home…" descriptions exist — all descriptions are individually written (17 exceed 60 words and were deliberately not compressed). |
+| 2.8 | Fixed | Search input in hero with EN/HI placeholder; three compact feature cards (timers/cost/fridge, 9–12-word descriptions, working page links); popular/trending already below festival/category sections; no FAQ block on homepage to move; EN/हिंदी switch links to `/hi`. |
+| 2.9 | Fixed / Needs author input | Footer links Privacy/Cookies/Disclaimer/Terms (React + prerendered footer); all four pages exist EN+HI — no drafts needed. Advertising/cookie wording rewritten to match code (no ad scripts loaded; labelled placeholders; GA4 conditional; Signal tracker disclosed). Remaining: ads.txt publisher ID + real ad units (owner, blocked on AdSense approval). |
+| 2.10 | Already fixed | Seeded ratings deleted from data; JSON-LD aggregateRating only from ≥5 approved reviews; no hard-coded 4.8/4.9 on cards (grep). |
+| 2.11 | Already fixed | No chat/helpdesk widget in production build (grep: no tawk/crisp/intercom/etc.; only Signal analytics script, conditional GA4, CookieConsent, GlobalTranslator, PWA prompt, MobileBottomNav). |
+| 2.12 | Already fixed | Single `gulab-jamun` recipe, one time source (`recipeTime.js`, guarded by check-times); no Eid/Holi duplicate cards (wrong-dish cards removed in Task A). |
+| 2.13 | Fixed / Already fixed | This run's base already had the corrected photo set (PR #17: 9 wrong/duplicate photos removed, identical-content md5 guard in `check-images`, placeholder text "Photo coming soon" EN+HI). Verified this run: 7 correct local photos, 52 placeholder recipes; no shared paths, no identical bytes, no missing files. |
+| 2.14 | Already fixed | Sitemap EN+HI with hreflang, live URLs only, `lastmod` from content dates (build-date fallback removed). robots.txt links sitemaps and allows recipe/category pages. `public/ads.txt` exists with placeholder publisher line (ID pending owner — not invented). |
+| 2.15 | Fixed (wiring) | Recipe JSON-LD generated from the same recipe object as the page; FAQPage only for visibly rendered FAQs. The existing `scripts/validate-recipe-jsonld.mjs` validator passes (exit 0; translator-parity warnings only) and is now wired into `npm test` this run. |
+| 2.16 | Fixed | Every changed/removed slug in this run's history (categories, gujiya, legal aliases) has EN+HI 301s in both `public/_redirects` and `vercel.json`, enforced by `check-redirects.js` (114 paired 301s). |
 
-## Part C — verification
+Additional defect found and fixed this run: an unverified **"AdSense Certified"** badge on
+recipe pages was removed (EN+HI keys deleted), and the in-content ad slot inside the
+recipe flow was removed — `check-policy` now enforces: no ad in print, none in the
+method-to-reviews region, none in CookingModeModal, at most one in-content slot
+(currently zero; the footer slot remains).
 
-- **Install:** dependencies were already installed in the working copy (`node_modules` present);
-  a fresh install was not rerun to avoid lockfile churn (repo uses pnpm lockfile; no
-  `package-lock.json` should be introduced). Build + tests below ran against the installed tree.
-- **Tests:** `npm test` PASS — check-images, check-times (59 recipes), check-ratings,
-  check-festival (16 cards), check-meta (homepage + 43 SEO entries, ≤60/≤155), check-policy,
-  check-content, check-count (59), check-redirects (84 paired 301s). `POLICY_TODO` lines for
-  ads.txt/ad units are owner items by design and do not fail the check.
-- **Build:** `npm run build` PASS — 216 prerendered pages (8 fewer than before: two duplicate
-  category defs removed in B5, covered by 301s), 59 recipes.
-- **Browser check (360px): NOT RUN — environment cannot execute a browser.** Verified this run
-  and last run: aarch64 Android (Bionic); Puppeteer platform detection returns `undefined`,
-  `npx` shims are permission-denied, and a downloaded Chrome-for-Testing headless-shell
-  linux-arm64 binary cannot exec (`/lib/ld-linux-aarch64.so.1` glibc loader absent).
-  Proxy evidence instead: built `dist` was inspected statically — EN/HI homepage titles + H1,
-  footer policy links, search/feature-card strings present in built assets, placeholder text
-  present in compiled placeholder component. Owner should still eyeball 360px on a real device.
-- **Security scan:** `git diff origin/main...HEAD` scanned for keys/tokens/passwords/private keys —
-  **clean**. `.env` is gitignored and untracked (verified with `git check-ignore` / `git ls-files`).
-  No secrets were committed in this run.
+## Section 3 — draft pages (not published)
 
-## Commits on this branch
+No `author-inputs/<slug>.md` files exist in the repo, so per instructions the pages below
+were created as **unrouted draft files** under `drafts/` with `[VERIFY]`/`[AUTHOR_INPUT]`
+placeholders preserved. They are not linked from the homepage and not in any sitemap
+(enforced by `scripts/check-drafts.js`). Photo entries point to `/author-photos/{slug}.webp`;
+all are missing, so each draft would use the placeholder card if published.
 
-1. `docs(recovery): inventory of unfinished work`
-2. `fix(content): remove placeholders and internal editor notes` (B1, B2, B7)
-3. `fix(titles): remove template prefixes and repeated words` (B3)
-4. `fix(recipes): correct recipe count and category links` (B4, B5)
-5. `feat(home): search above fold and compact feature blocks` (B8)
-6. `feat(policy): footer links and draft policy pages` (B9)
-7. `feat(seo): sitemap, robots, ads.txt placeholder, JSON-LD, redirects` (B13 + meta trims)
-8. `test: content, count, image, metadata, time and redirect checks` (B15)
-9. `docs: final verification report` (this file)
+| Slug | Draft file | Status |
+|---|---|---|
+| `induction-aloo-matar-sabzi` | `drafts/induction-aloo-matar-sabzi.md` | Draft — needs `author-inputs/induction-aloo-matar.md` |
+| `induction-veg-pulao` | `drafts/induction-veg-pulao.md` | Draft — needs author input; links existing `/recipe/veg-pulao` and the verified Jeera Rice slug `/recipe/restaurant-style-jeera-rice-fluffy` |
+| `induction-dal-tadka-pan` | `drafts/induction-dal-tadka-pan.md` | Draft — needs author input; links cooker version, duplicates none of its steps/timings |
+| `malai-barfi` | `drafts/malai-barfi.md` | Draft — needs author input; **no yield, shelf life or storage time stated anywhere** |
+| `mithai-hub` (hub at `/category/mithai-sweets-recipes`) | `drafts/mithai-hub.md` | Proposal text only; live hub remains the generated listing. Malai Barfi not linked (page unpublished). Sabudana Khichdi excluded (savory vrat dish, not a sweet). |
+| Zaayka Special Paneer Masala | `drafts/zaayka-special-paneer.md` | Paused — decision recorded: no new page until author's recipe arrives; overlap check vs the three paneer pages included |
+| Cheese Paneer variant | `drafts/cheese-paneer-variant.md` | Draft section text only (placement decided: H3 inside Method on `/recipe/paneer-butter-masala`, linking back to `#method`). Not applied to the live page while placeholders remain. H1 unchanged; meta change conditional only. |
+
+Originality: `reports/originality/{slug}.md` for the four recipe drafts + mithai hub —
+sentence-level word-overlap scan against the related existing recipe texts. All PASS
+(max similarity 0.27–0.43, zero sentences over 0.50). No sentence was copied from any
+external site; drafts were written from the briefs with placeholder values only.
+
+## Section 4 — photo briefs
+
+`photos/briefs.md`: one brief for each of the 59 recipes (vessel, surface, angle, light,
+2–3 serving props, palette, framing, realism notes, EN+HI alt text). Variety enforced by
+the generator: within each category no two recipes share both vessel and angle; 10 distinct
+surfaces used. 7 recipes already have a verified-correct photo; 52 need the author's photo
+(target `public/images/recipes/<slug>.webp`). No generated image was added anywhere.
+
+## Section 5 — checks (all in `npm test`)
+
+content, count, images (path + identical-content + missing-file + stock scan), metadata
+(lengths, uniqueness, plus full dist title/description scan), times, ratings, festival,
+policy (footer links, print/method/restricted ads, ≤1 in-content slot, AdSlot guardrails),
+redirects (EN↔HI pairing, target existence, retired slugs, `_redirects`↔`vercel.json` mirror),
+drafts (new), JSON-LD validator (wired in this run). **11 checks, all PASS** (see below).
+
+## Section 7 — verification
+
+- **Install:** dependencies were already installed in the working copy; a fresh install was
+  not rerun to avoid lockfile churn (repo uses the pnpm lockfile). Build + all checks ran
+  against the installed tree.
+- **Lint:** no lint script is configured in `package.json` — nothing to run (recorded, not faked).
+- **Build:** PASS (184 prerendered content pages + SPA shells).
+- **Browser check (360px): NOT RUN** — this environment cannot execute a browser (aarch64
+  Android/Bionic: no glibc loader for Chrome binaries; verified in the previous run and
+  unchanged). Proxy evidence: static dist inspection (titles, links, placeholders, shells)
+  plus live URL probes after deploy in the previous run.
+- **Security scan:** `git diff origin/main...HEAD` scanned for keys/tokens/passwords/.env
+  values — clean (see PR). `.env` is gitignored and untracked.
 
 ## Not done, and why
 
-- **B6 merges:** instruction says report and ask — no recipes merged or redirected.
-- **B14 top-10 prioritisation:** needs Search Console export (owner data, not in repo).
-- **Hindi step translations for 35 recipes:** content authoring; queued behind the top-10 list.
-- **Real dish photos (43), missing dish recipes (11), ads.txt publisher ID, real ad units,
-  Supabase remote-state confirmation:** owner inputs only — see `docs/owner-actions.md`.
-  Nothing was invented for these.
-- **360px headless-browser check:** impossible in this environment (see above); needs owner's machine.
-
-## Questions for the author
-
-1. What is the approved AdSense publisher ID for `ads.txt`, and has the application been approved?
-2. Is the Signal/Webotapp tracker in `index.html` the intended analytics provider, and should its data collection be described further in the Privacy Policy?
-3. Supply test-run counts/dates, equipment models and tester details if the removed testing claims should return; otherwise confirm the current "not published" wording (B1/B7).
-4. Supply the author-bio facts currently omitted (social handles, training/certifications, years of experience) and a real response-time target if one should be stated.
-5. Support hours were removed from the Contact block (they were an unverified placeholder). Confirm real hours, or keep email-only contact.
-6. Internal data markers needing values: `last_tested` (24 recipes) and `photo_guidance` (8 recipes) in `src/data/initialRecipes.js` — not reader-facing, listed here per instructions.
-7. Confirm the two retitled dishes (Bina Oven → "Tandoori Paneer Tikka on Tawa (No Oven)"; Bina Maida → "Whole Wheat (Atta) Veg Momos in Kadhai (No Maida)") read correctly.
-8. Confirm the Non-Veg card's slug list (butter-chicken, chicken curry, anda curry, mutton curry, two fish curries, rogan josh) and that retiring the duplicate `paneer-curries` / `street-food-snacks` category pages behind 301s is acceptable.
-9. Wrong-dish 301 targets still in place: `/recipe/sheer-khurma` and `/recipe/kesari-thandai` → `gulab-jamun`, `/recipe/kuttu-puri-aloo` → `sabudana-khichdi…`. Provide the real recipes (then retarget), keep, or remove (404 risk)?
-10. Which of the advertised-but-missing dishes (Dahi Bhalla, Mathri & Meethi Feni, Shahi Dum Aloo, Kesari Phirni, Aloo Pyaaz Pakora, Mutton Dum Biryani, Sheer Khurma, Thandai, Kuttu Puri, Seviyan Kheer, Modak) should become real recipes, with authored recipe text?
-11. Paste the Search Console top-10 pages by impressions so Hindi step translations can be prioritised (35 recipes currently lack full Hindi steps).
-12. Confirm remote Supabase has `schema.sql` + `rls-hardening.sql` + `storage-policies.sql` applied (needed before wiring photo reviews to the `review-photos` bucket).
-13. Confirm `/dashboard` (demo OTP page, still unlinked) should be linked or removed — history itself is wired (Task K).
+- **Publishing any Section 3 draft:** blocked on `author-inputs/*.md` + `/author-photos/*`
+  (owner inputs). Drafts stay unrouted by design; `check-drafts` fails the build if they leak
+  into data/sitemap/homepage.
+- **Zaayka Special Paneer Masala page/section decision:** blocked on the author's recipe
+  (decision rule recorded in the draft).
+- **Cheese variant on the live page:** blocked on author variant test details.
+- **Real dish photos (52), ads.txt publisher ID, real ad units, Supabase remote-state
+  confirmation, GSC list:** owner inputs only — see `docs/owner-actions.md`. Nothing invented.
+- **360px headless-browser verification:** environment cannot run a browser (above).
