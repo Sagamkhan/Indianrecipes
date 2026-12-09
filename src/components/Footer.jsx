@@ -58,7 +58,11 @@ export default function Footer({ onNavigate }) {
     { label: currentLang === 'hi' ? 'सभी रेसिपीज़' : 'All Recipes', path: '/recipes' },
     { label: currentLang === 'hi' ? 'हमारे बारे में' : 'About', path: '/about' },
     { label: currentLang === 'hi' ? 'कार्यप्रणाली' : 'Methodology', path: '/methodology' },
-    { label: currentLang === 'hi' ? 'संपर्क करें' : 'Contact', path: '/contact-us' }
+    { label: currentLang === 'hi' ? 'संपर्क करें' : 'Contact', path: '/contact-us' },
+    { label: currentLang === 'hi' ? 'गोपनीयता नीति' : 'Privacy', path: '/privacy' },
+    { label: currentLang === 'hi' ? 'कुकी नीति' : 'Cookies', path: '/cookie-policy' },
+    { label: currentLang === 'hi' ? 'अस्वीकरण' : 'Disclaimer', path: '/disclaimer' },
+    { label: currentLang === 'hi' ? 'नियम व शर्तें' : 'Terms', path: '/terms' }
   ];
 
   const languageLinks = [

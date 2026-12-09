@@ -30,3 +30,6 @@ dist-ssr
 *.p12
 *service-account*.json
 *-credentials*.json
+
+# Audit artifacts (downloaded image cache)
+reports/audit-images-cache/
