@@ -160,7 +160,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Meal",
    "Onam Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/veg-pulao.svg",
   "image_placeholder": true,
   "substitution_tip": "Add fried paneer cubes or roasted cashews for a richer texture and protein boost."
  },
@@ -239,7 +239,7 @@ export const RECIPE_SUMMARIES = [
    "Celebration",
    "Gift Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/kaju-katli.svg",
   "image_placeholder": true,
   "substitution_tip": "Substitute silver vark with crushed green pistachio dust for an elegant natural topping."
  },
@@ -357,7 +357,7 @@ export const RECIPE_SUMMARIES = [
    "Kids Friendly",
    "Onam Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/curd-rice.svg",
   "image_placeholder": true,
   "substitution_tip": "Top with fresh pomegranate seeds (anar) and grated raw green mango for a refreshing festival presentation."
  },
@@ -396,7 +396,7 @@ export const RECIPE_SUMMARIES = [
    "Brunch Special",
    "Street Food"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/chole-bhature.svg",
   "image_placeholder": true,
   "substitution_tip": "Simmer with an amla (Indian gooseberry) or tea pouch for the authentic natural dark brown Amritsari color."
  },
@@ -436,7 +436,7 @@ export const RECIPE_SUMMARIES = [
    "Daily Rasoi",
    "Ganesh Chaturthi"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/aloo-gobhi-matar.svg",
   "image_placeholder": true,
   "substitution_tip": "Shallow fry or air fry the cauliflower and potato florets for 5 minutes before adding to the gravy to keep them crispy and prevent mushiness."
  },
@@ -475,7 +475,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali Dinner",
    "Dinner Party"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/matar-paneer.svg",
   "image_placeholder": true,
   "substitution_tip": "Soak paneer cubes in warm salted water for 10 minutes to make them exceptionally soft without any frying."
  },
@@ -514,7 +514,7 @@ export const RECIPE_SUMMARIES = [
    "Comfort Food",
    "Healthy Living"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/palak-paneer.svg",
   "image_placeholder": true,
   "substitution_tip": "Blanch spinach with a pinch of baking soda and immediately plunge into ice-cold water to lock in the vibrant emerald green restaurant color."
  },
@@ -553,7 +553,7 @@ export const RECIPE_SUMMARIES = [
    "Daily Sabzi",
    "Comfort Meal"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/bhindi-do-pyaza.svg",
   "image_placeholder": true,
   "substitution_tip": "Always ensure washed bhindi is 100% dry before cutting, and never cover with a lid while frying to avoid sliminess completely."
  },
@@ -592,7 +592,7 @@ export const RECIPE_SUMMARIES = [
    "Dhaba Feast",
    "Homestyle Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/baingan-bharta.svg",
   "image_placeholder": true,
   "substitution_tip": "Insert whole garlic cloves into deep slits in the eggplant before fire-roasting; the garlic roasts to sweet smoky perfection inside the eggplant flesh."
  },
@@ -671,7 +671,7 @@ export const RECIPE_SUMMARIES = [
    "Hostel Friendly",
    "High Protein Morning"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/10-minute-paneer-stuffed-besan-cheela.svg",
   "image_placeholder": true,
   "substitution_tip": "If paneer is unavailable, substitute with 100g grated firm tofu or seasoned mashed potatoes with boiled green peas."
  },
@@ -714,7 +714,7 @@ export const RECIPE_SUMMARIES = [
    "Satvik Feast",
    "Pongal Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/bhandare-wali-aloo-tamatar-sabzi-cooker.svg",
   "image_placeholder": true,
   "substitution_tip": "If dry mango powder (amchur) is unavailable, substitute with 1 tsp fresh lemon juice or 1/2 tsp crushed anardana (pomegranate seed powder)."
  },
@@ -757,7 +757,7 @@ export const RECIPE_SUMMARIES = [
    "Budget Feast",
    "Pongal Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/instant-suji-rava-uttapam-without-curd.svg",
   "image_placeholder": true,
   "substitution_tip": "If fresh lemon juice is unavailable, substitute with 1/2 tsp dry mango powder (amchur) or 1 tsp white vinegar dissolved in warm water to replicate natural fermentation acidity."
  },
@@ -799,7 +799,7 @@ export const RECIPE_SUMMARIES = [
    "Hostel Special",
    "Quick Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/dhaba-style-yellow-dal-tadka-15-mins.svg",
   "image_placeholder": true,
   "substitution_tip": "To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil or fragrant peanut oil for the double tadka."
  },
@@ -840,7 +840,7 @@ export const RECIPE_SUMMARIES = [
    "Hill Station Nostalgia",
    "Quick Snack"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/street-style-masala-maggi-roasted-peanuts.svg",
   "image_placeholder": true,
   "substitution_tip": "For an extra protein punch, toss in 50g of pan-seared paneer cubes or half a boiled egg across the top."
  },
@@ -882,7 +882,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali Feast",
    "Barbecue Comfort"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/bina-oven-tandoori-paneer-tikka-on-tawa.svg",
   "image_placeholder": true,
   "substitution_tip": "If paneer is unavailable, swap with firm pressed tofu or button mushrooms; for the live charcoal smoke, a drop of smoked paprika or liquid smoke in the mustard oil provides instant wood-fired depth."
  },
@@ -924,7 +924,7 @@ export const RECIPE_SUMMARIES = [
    "Halwai Feast",
    "Ganesh Chaturthi"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/halwai-style-crispy-khasta-moong-dal-kachori.svg",
   "image_placeholder": true,
   "substitution_tip": "For a gluten-free twist, replace all-purpose flour with a blend of fine rice flour and roasted gram flour; for stuffing, soaked yellow split peas (chana dal) can replace moong dal."
  },
@@ -965,7 +965,7 @@ export const RECIPE_SUMMARIES = [
    "Hostel Special",
    "Monsoon Comfort"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mumbai-street-style-tawa-pulao-leftover-rice.svg",
   "image_placeholder": true,
   "substitution_tip": "If leftover cooked rice is unavailable, cook fresh basmati rice, spread it across a wide tray, and refrigerate for 30 minutes to firm up the grains before tossing."
  },
@@ -1006,7 +1006,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali Snack",
    "Sunday Evening Street Food"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/delhi-style-crispy-aloo-tikki-chaat.svg",
   "image_placeholder": true,
   "substitution_tip": "Instead of washed flattened rice (poha) or rice flour for binding, use 2 tbsp arrowroot or roasted singhare ka atta for a Navratri fasting (vrat) variation."
  },
@@ -1048,7 +1048,7 @@ export const RECIPE_SUMMARIES = [
    "Hostel Special",
    "Street Food Upgrade"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/bina-maida-atta-veg-momos-in-kadhai.svg",
   "image_placeholder": true,
   "substitution_tip": "For stuffing variations, add 100g finely grated paneer, crumbled soya granules, or minced mushrooms with the cabbage and carrots."
  },
@@ -1089,7 +1089,7 @@ export const RECIPE_SUMMARIES = [
    "Ekadashi Fast",
    "Satvik Feast"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/sabudana-khichdi-navratri-vrat.svg",
   "image_placeholder": true,
   "substitution_tip": "For regular breakfast days outside fasting, you can toss in 1/4 cup boiled green peas and a pinch of mustard seeds."
  },
@@ -1129,7 +1129,7 @@ export const RECIPE_SUMMARIES = [
    "Celebration",
    "Family Gathering"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/restaurant-style-dal-makhani-cooker.svg",
   "image_placeholder": true,
   "substitution_tip": "For a no-garlic satvik version, omit garlic and use 1.5 tbsp fresh ginger juliennes with a pinch of hing."
  },
@@ -1169,7 +1169,7 @@ export const RECIPE_SUMMARIES = [
    "Comfort Food",
    "Daily Rasoi"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/dhaba-style-rajma-chawal-cooker.svg",
   "image_placeholder": true,
   "substitution_tip": "Jammu Rajma gives the most authentic velvety texture, but Chitra Rajma or regular red kidney beans work wonderfully too."
  },
@@ -1209,7 +1209,7 @@ export const RECIPE_SUMMARIES = [
    "Everyday Feast",
    "Quick Lunch"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/restaurant-style-jeera-rice-fluffy.svg",
   "image_placeholder": true,
   "substitution_tip": "Use Shah Jeera (black cumin) for a regal, subtle aroma, or regular jeera for bold everyday restaurant flavor."
  },
@@ -1250,7 +1250,7 @@ export const RECIPE_SUMMARIES = [
    "Evening Chai",
    "Hostel Friendly"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/indori-kanda-poha-10-min-breakfast.svg",
   "image_placeholder": true,
   "substitution_tip": "For an Indori street-vendor twist, dust finished poha with a pinch of Jeeravan masala and add sweet pomegranate pearls."
  },
@@ -1292,7 +1292,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali",
    "Pongal Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/royal-shahi-pulao.svg",
   "image_placeholder": true,
   "substitution_tip": "No saffron? Soak 1/4 tsp turmeric in 2 tbsp warm milk for the same golden hue. Skip paneer and double the vegetables for a lighter pulao."
  },
@@ -1333,7 +1333,7 @@ export const RECIPE_SUMMARIES = [
    "Eid Special",
    "Restaurant Style"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/tikka-dum-biryani.svg",
   "image_placeholder": true,
   "substitution_tip": "Swap paneer with 300g soya chaap or button mushrooms for a vegan version. No hung curd? Hang regular curd in muslin for 30 minutes."
  },
@@ -1374,7 +1374,7 @@ export const RECIPE_SUMMARIES = [
    "Holi",
    "Evening Snack"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/imli-ki-chutney.svg",
   "image_placeholder": true,
   "substitution_tip": "No jaggery? Use 4 tbsp sugar or 3 tbsp honey and simmer 2 minutes longer. Dates (4 soft, pitted) blended with the tamarind add a deeper sweetness."
  },
@@ -1415,7 +1415,7 @@ export const RECIPE_SUMMARIES = [
    "Party Menu",
    "Restaurant Style"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/malai-kofta-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "Make it no-onion-garlic by doubling the cashew paste and skipping onion. For a lighter version, air-fry the koftas and use milk instead of cream."
  },
@@ -1451,7 +1451,7 @@ export const RECIPE_SUMMARIES = [
    "Weekend Cooking",
    "Family Meal"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/veg-dum-biryani.svg",
   "image_placeholder": true,
   "substitution_tip": "This is a plain mixed-vegetable biryani, not a paneer tikka version. Use carrots, beans, peas and a small potato, or whatever vegetables are in the fridge; keep the total around 300 g so the layers do not turn wet. Sona masuri works if basmati is not available, though the grains will be shorter. If you skip curd, add a spoon of tomato puree and a squeeze of lemon to the vegetables."
  },
@@ -1485,7 +1485,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Weeknight Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/veg-fried-rice.svg",
   "image_placeholder": true,
   "substitution_tip": "If you do not have day-old rice, cook fresh rice, spread it on a tray and chill for 15 minutes before frying. Low-sodium soy sauce works if you add salt slowly. Skip vinegar for a milder pan taste, or use rice vinegar if that is what you have."
  },
@@ -1520,7 +1520,7 @@ export const RECIPE_SUMMARIES = [
    "Eid Special",
    "Celebration"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/gulab-jamun.svg",
   "image_placeholder": true,
   "substitution_tip": "If milk powder is not available, use crumbled khoya in place of milk powder and reduce flour slightly; the texture will be richer. Rose water is optional. If the dough feels dry, add milk a few drops at a time rather than a splash."
  },
@@ -1555,7 +1555,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Ramzan Iftar"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/chickpea-falafel-balls.svg",
   "image_placeholder": true,
   "substitution_tip": "If the mixture feels loose, add 1 tablespoon besan (chickpea flour) and chill for 15 minutes. Keep using soaked dried chickpeas only; canned chickpeas are not used in this recipe."
  },
@@ -1589,7 +1589,7 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 4,
   "featured_today": false,
   "festival_tags": [],
-  "image_url": "",
+  "image_url": "/images/thumbnails/edamame.svg",
   "image_placeholder": true,
   "substitution_tip": "Use frozen edamame in pods; no need to thaw fully before steaming. For gluten-free, use tamari instead of soy sauce."
  },
@@ -1623,7 +1623,7 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 4,
   "featured_today": false,
   "festival_tags": [],
-  "image_url": "",
+  "image_url": "/images/thumbnails/karela-sabzi.svg",
   "image_placeholder": true,
   "substitution_tip": "If karela is very bitter, increase salting time to 30 minutes and rinse well. Use jaggery only if desired for balance; reduce chili if preferred mild."
  },
@@ -1659,7 +1659,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Weeknight Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/karela-fry.svg",
   "image_placeholder": true,
   "substitution_tip": "If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly before squeezing. A tiny pinch of jaggery can soften the edge, but do not make it sweet. Lemon juice added at the end gives brightness without extra water if you skip amchur."
  },
@@ -1695,7 +1695,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Quick Snack"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/masala-edamame.svg",
   "image_placeholder": true,
   "substitution_tip": "Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish."
  },
@@ -1731,7 +1731,7 @@ export const RECIPE_SUMMARIES = [
    "Evening Snack",
    "Weekend Cook"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mumbai-vada-pav.svg",
   "image_placeholder": true,
   "substitution_tip": "Rice flour is optional but gives a lighter crust; if you skip it, rest the besan batter for 10 minutes so it thickens. For the dry chutney, roasted peanuts can replace coconut, or leave both out for a simpler garlic and chilli version. Green chutney can be swapped with extra dry chutney and a slice of raw onion on the pav."
  },
@@ -1767,7 +1767,7 @@ export const RECIPE_SUMMARIES = [
    "Evening Meal",
    "Weekend Cook"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/pav-bhaji.svg",
   "image_placeholder": true,
   "substitution_tip": "This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Use whatever vegetables you have: potato and cauliflower are the base, while carrots, peas and capsicum can change freely. If pav bhaji masala is not at hand, mix 1 tsp coriander powder, 1/2 tsp cumin powder, a pinch of amchur and a little extra chilli. Skip butter for a lighter version, though the finish will be less glossy."
  },
@@ -1803,7 +1803,7 @@ export const RECIPE_SUMMARIES = [
    "Weeknight Dinner",
    "Weekend Cook"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/home-style-chicken-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "If chicken is unavailable, substitute 400 g paneer cubes or soya chaap for a vegetarian version; add an extra half teaspoon of garam masala since paneer carries less meaty depth than chicken."
  },
@@ -1839,7 +1839,7 @@ export const RECIPE_SUMMARIES = [
    "Quick Dinner",
    "Budget Friendly"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/anda-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "If you prefer a smoother gravy, blend the cooked onion and tomato before adding water. A little cashew paste can stand in for cream, but it is not needed for an everyday home version."
  },
@@ -1874,7 +1874,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Feast",
    "Eid Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mutton-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "Use goat meat (mutton) on the bone for best flavor. If using pressure cooker, reduce simmer time after pressure cooking to adjust gravy consistency."
  },
@@ -1909,7 +1909,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Quick Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/fish-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "Use firm white fish (rohu, katla, or tilapia). Marinate briefly with turmeric and salt to reduce fishy smell. Avoid over-stirring after adding fish to prevent breaking."
  },
@@ -1945,7 +1945,7 @@ export const RECIPE_SUMMARIES = [
    "Celebration",
    "Ganesh Chaturthi"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mysore-pak.svg",
   "image_placeholder": true,
   "substitution_tip": "If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred."
  },
@@ -1983,7 +1983,7 @@ export const RECIPE_SUMMARIES = [
    "Eid Special",
    "Celebration"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/homemade-garam-masala.svg",
   "image_placeholder": true,
   "substitution_tip": "If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred."
  },
@@ -2017,7 +2017,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Weeknight Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/veg-manchurian.svg",
   "image_placeholder": true,
   "substitution_tip": "If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred."
  },
@@ -2053,7 +2053,7 @@ export const RECIPE_SUMMARIES = [
    "Celebration",
    "Weekend Cook"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/eggless-ice-cream-cake.svg",
   "image_placeholder": true,
   "substitution_tip": "If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred."
  },
@@ -2089,7 +2089,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Feast",
    "Winter Cooking"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/kashmiri-mutton-rogan-josh.svg",
   "image_placeholder": true,
   "substitution_tip": "Bone-in goat meat gives the best texture and gravy. Boneless pieces work if you shorten the simmer and expect a lighter gravy. For a faster cook, pressure cook the browned meat with the spiced yogurt for 12 to 15 minutes, then simmer uncovered to thicken."
  },
@@ -2125,7 +2125,7 @@ export const RECIPE_SUMMARIES = [
    "Quick Dinner",
    "Weeknight Meal"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/easy-fish-curry.svg",
   "image_placeholder": true,
   "substitution_tip": "Choose one base before you start: coconut milk gives a mild, creamy gravy; tomato gives a lighter, tangy one. Any firm white fish works, but thin fillets need only 3 to 4 minutes in the gravy, while thicker steaks need 6 to 7."
  },
@@ -2161,7 +2161,7 @@ export const RECIPE_SUMMARIES = [
    "Weekend Cook",
    "Family Meal"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/lucknowi-chicken-biryani.svg",
   "image_placeholder": true,
   "substitution_tip": "If saffron is not available, skip it; the biryani will still taste good, just less fragrant and pale in colour. Kewra water is optional too. Boneless chicken can be used, but reduce the dum time slightly and expect a milder gravy."
  },
@@ -2197,7 +2197,7 @@ export const RECIPE_SUMMARIES = [
    "Comfort Food",
    "Lunch"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/punjabi-kadhi-pakora.svg",
   "image_placeholder": true,
   "substitution_tip": "If the curd is very sour, mix in a spoon of fresh cream or use less curd and more water. Katori measures here are the small steel bowls used at home; a regular cup holds about twice as much, so adjust if you are using a cup."
  },
@@ -2233,7 +2233,7 @@ export const RECIPE_SUMMARIES = [
    "Breakfast",
    "Weekend Cook"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/crispy-masala-dosa.svg",
   "image_placeholder": true,
   "substitution_tip": "The batter ratio here is about 3 parts rice to 1 part urad dal by weight, with a spoonful of chana dal for body. If you cannot soak for four hours, grind very fine and give fermentation another two hours; the dosa will spread, though the lace may be less even. For a quicker filling, use boiled potatoes mashed coarse with the same tempering."
  },
@@ -2270,7 +2270,7 @@ export const RECIPE_SUMMARIES = [
    "Breakfast",
    "Snack"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/gujarati-khaman-dhokla.svg",
   "image_placeholder": true,
   "substitution_tip": "If you do not have fruit salt (eno), use 1/2 tsp baking soda mixed with 1 tsp lemon juice added at the end, but steam immediately. For a no-onion tempering this recipe already fits; grated coconut on top is optional. Citric acid can replace lemon juice in small amounts dissolved in water."
  },
@@ -2308,7 +2308,7 @@ export const RECIPE_SUMMARIES = [
    "Comfort Food",
    "Daily Rasoi"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/induction-aloo-matar-sabzi.svg",
   "image_placeholder": true,
   "substitution_tip": "Frozen peas can go straight into the pan at the peas stage. Fresh peas may need the full covered cooking time to soften."
  },
@@ -2349,7 +2349,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Meal",
    "Onam Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/induction-veg-pulao.svg",
   "image_placeholder": true,
   "substitution_tip": "Add fried paneer cubes or roasted cashews for a richer texture and protein boost."
  },
@@ -2390,7 +2390,7 @@ export const RECIPE_SUMMARIES = [
    "Hostel Special",
    "Quick Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/induction-dal-tadka-pan.svg",
   "image_placeholder": true,
   "substitution_tip": "To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil or fragrant peanut oil for the double tadka."
  },
@@ -2427,7 +2427,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali",
    "Family Gathering"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/malai-barfi.svg",
   "image_placeholder": true,
   "substitution_tip": "Full-cream milk gives the richest set. With toned milk, reduce it a little longer and expect a slightly firmer barfi."
  },
@@ -2463,7 +2463,7 @@ export const RECIPE_SUMMARIES = [
    "Chaat Party",
    "Holi Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/dahi-bhalla.svg",
   "image_placeholder": true,
   "substitution_tip": "Moong dal bhallas hold shape better for beginners; soak and grind moong the same way and fry in smaller batches."
  },
@@ -2498,7 +2498,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali",
    "Festive Sweets"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mathri-meethi-feni.svg",
   "image_placeholder": true,
   "substitution_tip": "Roll mathris slightly thicker for a softer centre, or thinner for a biscuit-crisp bite. Feni strands fry in seconds; keep the oil calm."
  },
@@ -2534,7 +2534,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Feast",
    "Family Dinner"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/shahi-dum-aloo.svg",
   "image_placeholder": true,
   "substitution_tip": "No baby potatoes? Use larger potatoes cut into even wedges and shallow-fry them the same way."
  },
@@ -2570,7 +2570,7 @@ export const RECIPE_SUMMARIES = [
    "Festive Sweets",
    "Diwali"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/kesari-phirni.svg",
   "image_placeholder": true,
   "substitution_tip": "No saffron? Use cardamom and a few drops of rose water instead; the texture stays the same."
  },
@@ -2606,7 +2606,7 @@ export const RECIPE_SUMMARIES = [
    "Monsoon & Chai",
    "Evening Snack"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/aloo-pyaaz-pakora.svg",
   "image_placeholder": true,
   "substitution_tip": "Add a handful of chopped spinach or cauliflower florets to the same batter for mixed pakoras."
  },
@@ -2644,7 +2644,7 @@ export const RECIPE_SUMMARIES = [
    "Sunday Feast",
    "Celebration"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/mutton-dum-biryani.svg",
   "image_placeholder": true,
   "substitution_tip": "Chicken works with the same marinade and layering; reduce the dum time by about 10 minutes and check tenderness before opening."
  },
@@ -2679,7 +2679,7 @@ export const RECIPE_SUMMARIES = [
    "Eid Special",
    "Ramzan Iftar"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/sheer-khurma.svg",
   "image_placeholder": true,
   "substitution_tip": "Seedless dates give the best texture. If using dates with seeds, simmer them first, then remove the seeds before adding vermicelli."
  },
@@ -2715,7 +2715,7 @@ export const RECIPE_SUMMARIES = [
    "Holi Special",
    "Summer Special"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/kesari-thandai.svg",
   "image_placeholder": true,
   "substitution_tip": "Sugar can be adjusted to taste, or swapped for an equal amount of jaggery syrup simmered a minute extra."
  },
@@ -2752,7 +2752,7 @@ export const RECIPE_SUMMARIES = [
    "Navratri Feast",
    "Satvik Feast"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/kuttu-puri-aloo.svg",
   "image_placeholder": true,
   "substitution_tip": "Kuttu flour cracks easily; knead with warm water and roll between butter paper or plastic as needed."
  },
@@ -2787,7 +2787,7 @@ export const RECIPE_SUMMARIES = [
    "Eid Special",
    "Festive Sweets"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/seviyan-kheer.svg",
   "image_placeholder": true,
   "substitution_tip": "Thin roasted vermicelli cooks fastest. If using thick vermicelli, break it small and add 2-3 extra minutes of simmering."
  },
@@ -2823,7 +2823,7 @@ export const RECIPE_SUMMARIES = [
    "Ganesh Chaturthi",
    "Prasad"
   ],
-  "image_url": "",
+  "image_url": "/images/thumbnails/ukadiche-modak.svg",
   "image_placeholder": true,
   "substitution_tip": "Modak moulds make shaping easier. By hand, keep the dough covered with a damp cloth while you work so it does not dry and crack."
  }
