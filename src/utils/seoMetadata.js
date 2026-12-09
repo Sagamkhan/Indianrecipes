@@ -509,6 +509,16 @@ export const RECIPE_SEO_OVERRIDES = {
       title: "मलाई कोफ्ता करी रेसिपी (रेस्टोरेंट स्टाइल) | Zaayka",
       description: "65 मिनट में बनाएं रेस्टोरेंट जैसी मलाई कोफ्ता करी—काजू-किशमिश भरे पनीर कोफ्ते और छनी हुई टमाटर-मलाई मखनी ग्रेवी, साथ में टाइमर और ₹ लागत अनुमान।"
     }
+  },
+  'induction-aloo-matar-sabzi': {
+    en: {
+      title: 'Induction Aloo Matar Sabzi Recipe (Dry, No Gas) | Zaayka',
+      description: 'Make dry aloo matar sabzi on an induction cooktop with everyday spices and simple steps — no gas stove needed.'
+    },
+    hi: {
+      title: 'इंडक्शन आलू मटर सब्जी रेसिपी | ज़ायका',
+      description: 'इंडक्शन पर सूखी आलू मटर सब्जी बनाएं — रोज़ के मसाले, आसान विधि, बिना गैस चूल्हा।'
+    }
   }
 };
 

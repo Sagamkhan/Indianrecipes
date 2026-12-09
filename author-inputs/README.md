@@ -54,7 +54,7 @@ only after review — the slug is confirmed when the page is built).
 
 | File | Planned slug | Status |
 |---|---|---|
-| `induction-aloo-matar.md` | `induction-aloo-matar-sabzi` | Missing — draft exists at `drafts/induction-aloo-matar-sabzi.md` |
+| `induction-aloo-matar.md` | `induction-aloo-matar-sabzi` | Published — live at `/recipe/induction-aloo-matar-sabzi` (quantities adapted from the existing aloo-gobhi-matar recipe; author's own induction test numbers + photo still welcome) |
 | `induction-veg-pulao.md` | `induction-veg-pulao` | Missing — draft exists at `drafts/induction-veg-pulao.md` |
 | `induction-dal-tadka.md` | `induction-dal-tadka-pan` | Missing — draft exists at `drafts/induction-dal-tadka-pan.md` |
 | `malai-barfi.md` | `malai-barfi` | Missing — draft exists at `drafts/malai-barfi.md` |
