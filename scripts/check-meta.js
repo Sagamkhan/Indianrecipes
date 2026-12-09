@@ -4,7 +4,7 @@
  *
  * Enforces, for every locale we ship:
  *  - title and meta description stay inside the lengths Google shows in full
- *    (title 40-60 chars, description 110-165 chars)
+ *    (title 40-60 chars, description 110-155 chars)
  *  - no two recipes share the same title or the same meta description
  *    (duplicate titles/descriptions suppress pages in search results)
  *  - recipe slugs and titles are unique in the recipe data itself
@@ -28,7 +28,7 @@ const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const TITLE_MIN = 40;
 const TITLE_MAX = 60;
 const DESC_MIN = 110;
-const DESC_MAX = 165;
+const DESC_MAX = 155;
 
 function checkLen(label, text, min, max) {
   const n = (text || '').length;

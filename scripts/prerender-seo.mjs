@@ -490,8 +490,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h2>
     <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'कुछ रेसिपीज़ के कुल समय में बदलाव किया गया है ताकि वे विस्तृत चरण टाइमर और भिगोने/आराम/दम जैसे पैसिव चरणों से मेल खाएँ। उदाहरण: जीरा चावल 12 मिनट से 45 मिनट और हैदराबादी बिरयानी 45 मिनट से 80 मिनट। सामग्री मात्रा और चरणों के क्रम में परिवर्तन नहीं किया गया। सटीक पुनः-परीक्षण तिथियाँ और परिवर्तन रिकॉर्ड: [लेखक से वास्तविक जानकारी आवश्यक]।'
-        : 'A few recipe totals were revised so they match the detailed step timers and passive stages such as soaking, resting and dum. Examples: Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and the order of steps were not changed. Exact re-test dates and change log: [needs real information from the author].'}
+        ? 'कुछ रेसिपीज़ के कुल समय में बदलाव किया गया है ताकि वे विस्तृत चरण टाइमर और भिगोने/आराम/दम जैसे पैसिव चरणों से मेल खाएँ। उदाहरण: जीरा चावल 12 मिनट से 45 मिनट और हैदराबादी बिरयानी 45 मिनट से 80 मिनट। सामग्री मात्रा और चरणों के क्रम में परिवर्तन नहीं किया गया।'
+        : 'A few recipe totals were revised so they match the detailed step timers and passive stages such as soaking, resting and dum. Examples: Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and the order of steps were not changed.'}
     </p>
   </section>
 
@@ -977,8 +977,6 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <span>${isHi ? 'प्रकाशित:' : 'Published:'} <time datetime="${recipe.date_published || '2026-11-20'}">${recipe.date_published || '2026-11-20'}</time></span>
         <span>•</span>
         <span>${isHi ? 'अंतिम अपडेट:' : 'Last Updated:'} <time datetime="${recipe.date_modified || '2026-11-20'}">${recipe.date_modified || '2026-11-20'}</time></span>
-        <span>•</span>
-        <span>${isHi ? 'अंतिम परीक्षण:' : 'Last tested on:'} [needs real information from the author]</span>
       </div>
       <div class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
         <strong>${isHi ? 'समय विवरण:' : 'Time breakdown:'}</strong>
@@ -1568,7 +1566,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h1>
           <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
-          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। आधिकारिक सोशल प्रोफ़ाइल हैण्डल: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी रेसिपी लेखन विधि</h2>
@@ -1586,7 +1584,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
-          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author].</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels.</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">How Zaayka Writes Recipes</h2>
@@ -1618,9 +1616,9 @@ function buildHubRootHtml(hub, lang = 'en') {
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">रेसिपीज़ कैसे लिखी और समीक्षा की जाती हैं</h3>
-        <p>हर रेसिपी में माप ग्राम/मिलीलीटर/कटोरी में दिए जाते हैं, कम-मध्यम-तेज़ आंच का मार्गदर्शन लिखा जाता है और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत दिए जाते हैं। प्रति-रेसिपी समीक्षा तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p>हर रेसिपी में माप ग्राम/मिलीलीटर/कटोरी में दिए जाते हैं, कम-मध्यम-तेज़ आंच का मार्गदर्शन लिखा जाता है और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत दिए जाते हैं। प्रति-रेसिपी समीक्षा तिथियाँ प्रकाशित नहीं की जातीं।</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">फ़ोटो दिशानिर्देश</h3>
-        <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार पुष्टि: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार विवरण प्रकाशित नहीं किए जाते।</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1640,9 +1638,9 @@ function buildHubRootHtml(hub, lang = 'en') {
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">How Recipes Are Written &amp; Reviewed</h3>
-        <p>Each recipe is written with ingredient weights and spoon measures, heat guidance for low, medium and high flame, and visual cues such as golden onions, softened tomatoes and oil separating at the edges. Per-recipe review dates: [needs real information from the author].</p>
+        <p>Each recipe is written with ingredient weights and spoon measures, heat guidance for low, medium and high flame, and visual cues such as golden onions, softened tomatoes and oil separating at the edges. Per-recipe review dates are not published.</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">Photo Guidelines</h3>
-        <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights confirmation: [needs real information from the author].</p>
+        <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights details are not published.</p>
       </section>
     `;
   } else if (isEditorial) {
@@ -1688,7 +1686,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
           </div>
         </div>
-        <p><strong>कार्य समय:</strong> सोमवार से शनिवार, प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से वास्तविक जानकारी आवश्यक]। अनुमानित प्रतिक्रिया समय: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p><strong>संपर्क:</strong> ईमेल: hello@zaayka.in</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1704,7 +1702,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
           </div>
         </div>
-        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (We aim to respond within 24 business hours; exact response time: [needs real information from the author]).</p>
+        <p><strong>Contact:</strong> Email: hello@zaayka.in</p>
       </section>
     `;
   } else if (isPrivacy) {
