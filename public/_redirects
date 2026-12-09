@@ -146,3 +146,7 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 
 # 4. Universal SPA Fallback
 /*                       /index.html                 200
+# Retired 2026-12-09 (Kami #9): /dashboard was an unlinked duplicate of
+# /profile (account + cooking history). Canonical account page is /profile.
+/dashboard /profile 301
+/hi/dashboard /hi/profile 301

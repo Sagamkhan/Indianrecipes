@@ -178,9 +178,12 @@ With those facts, the claims can return — dated and specific, not generic.
 - **Admin users (Task J):** counts are real now; wiring to
   `public.profiles` needs the missing columns decided
   (status / allergy / dishes-cooked / last-login sources).
-- **Dashboard (Task K):** history is wired to localStorage; decide whether
-  `/dashboard` gets linked anywhere or removed (linked surface today is
-  `/history` -> ProfilePage).
+- **Dashboard (Task K, resolved 2026-12-09 — Kami #9):** `/dashboard`
+  removed. It was an unlinked orphan duplicating `/profile` (account +
+  cooking history, linked via bottom nav and `/history`), not in the
+  sitemap, with no SEOHead and a non-functional OTP card. The route now
+  301s to `/profile` (EN+HI, `_redirects` + `vercel.json`, guarded by
+  `check-redirects`).
 - **Festival tags/cards (Tasks L/M):** confirm the tag additions and the
   five card replacements per recipe/card; each is a one-line revert.
 

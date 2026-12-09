@@ -48,7 +48,6 @@ const FestivalDetailPage = lazyWithRetry(() => import('./pages/FestivalDetailPag
 const AuthorPage = lazyWithRetry(() => import('./pages/AuthorPage'));
 const FamilyPreferencesPage = lazyWithRetry(() => import('./pages/FamilyPreferencesPage'));
 const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
-const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
 const ChangelogPage = lazyWithRetry(() => import('./pages/ChangelogPage'));
 const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
 
@@ -310,15 +309,6 @@ function AppContent() {
 
     if (coreRoute === '/changelog') {
       return <ChangelogPage onNavigate={navigate} />;
-    }
-
-    if (coreRoute === '/dashboard') {
-      return (
-        <DashboardPage
-          onSelectRecipe={handleSelectRecipe}
-          onNavigate={navigate}
-        />
-      );
     }
 
     if (coreRoute === '/login') {
