@@ -17,14 +17,28 @@ Last verified against the code: 2026-12-09.
 Replace `pub-XXXXXXXXXXXXXXXX` with the approved publisher ID from the
 AdSense account (format: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
 
-**Real ad units:** `src/components/AdSlot.jsx` currently renders a static
-partner placeholder box (label "Advertisement", route suppression for
-Cooking Mode / Login / Admin / 404, pre-allocated min-height). When the
-account is approved, wire real `<ins class="adsbygoogle">` units into that
-placeholder area and keep: the visible label, the route suppression, and the
-min-height (no CLS, no fixed positioning). PR #3 (`feature/seo-ux-overhaul`)
-adds `scripts/check-policy.js` + `compliance/adsense-checklist.md` guarding
-exactly these properties — merge that first or keep the rules by hand.
+**Real ad units (code wired, waiting on the owner's account values):**
+`src/components/AdSlot.jsx` now renders a real `<ins class="adsbygoogle">`
+unit whenever a valid client ID **and** a slot ID for that placement are
+configured, and otherwise shows the labelled placeholder box exactly as
+before. It keeps: the visible "Advertisement" label, route suppression
+(Cooking Mode / Login / Admin / 404), pre-allocated min-height (no CLS, no
+fixed positioning), and loads the adsbygoogle script only when a real unit
+renders. `scripts/check-policy.js` enforces these properties.
+
+To switch real ads on (owner actions, in order):
+1. Get the AdSense account approved and create ad units; copy the publisher
+   ID (`ca-pub-...` / `pub-...`) and the slot ID for each placement you want.
+2. Replace the `pub-XXXXXXXXXXXXXXXX` placeholder in `public/ads.txt` with
+   the real publisher line (same ID — keep the two in sync).
+3. Set the build environment variables (Vercel → Settings → Environment
+   Variables, Production): `VITE_ADSENSE_CLIENT_ID`, and per placement
+   `VITE_ADSENSE_SLOT_HEADER`, `VITE_ADSENSE_SLOT_BELOW_CONTENT`,
+   `VITE_ADSENSE_SLOT_FOOTER`, `VITE_ADSENSE_SLOT_SIDEBAR` (see
+   `.env.example`). These IDs are public identifiers shown in page source;
+   they are not secrets. Redeploy after setting them.
+The admin-page Publisher ID field only stores the setting in that one
+browser (demo/localhost use) — it does not change what live visitors see.
 
 **Exact questions for the owner**
 1. What is the approved `ca-pub-...` / `pub-...` ID for ads.txt?

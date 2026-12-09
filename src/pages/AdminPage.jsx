@@ -89,7 +89,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
   const [selectedRecipeIds, setSelectedRecipeIds] = useState([]);
 
   // AdSense & Site Settings state
-  const [publisherId, setPublisherId] = useState(adsenseConfig.publisherId || 'pub-1234567890123456');
+  const [publisherId, setPublisherId] = useState(adsenseConfig.publisherId || '');
   const [adsEnabled, setAdsEnabled] = useState(adsenseConfig.enabled !== false);
   const [heroRecipeId, setHeroRecipeId] = useState(recipes[0]?.id || 'trending-1');
 

@@ -13,7 +13,12 @@ export function AdminProvider({ children }) {
     }
     return {
       enabled: true,
-      clientId: 'ca-pub-8923048912384912',
+      clientId: '',
+      publisherId: '',
+      slotHeader: '',
+      slotBelowContent: '',
+      slotFooter: '',
+      slotSidebar: '',
       headerBanner: true,
       inFeedAds: true,
       recipeFooter: true
