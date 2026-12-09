@@ -71,7 +71,7 @@ export default function CategoryDetailPage({
       return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('curd-rice') || slug.includes('sabudana') || slug.includes('bhandare') || catLabel.includes('vrat') || region.includes('satvik');
     }
     if (catSlug === 'mithai-sweets' || catSlug === 'mithai-dessert') {
-      return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('mysore') || slug.includes('jamun') || slug.includes('barfi') || slug.includes('malai') || catLabel.includes('mithai');
+      return slug.includes('ladoo') || slug.includes('katli') || slug.includes('gujiya') || slug.includes('mysore') || slug.includes('jamun') || slug.includes('barfi') || slug.includes('malai') || slug.includes('mathri') || slug.includes('phirni') || slug.includes('khurma') || slug.includes('thandai') || slug.includes('modak') || slug.includes('seviyan') || catLabel.includes('mithai');
     }
     if (catSlug === 'dal-lentil') {
       return slug.includes('dal') || slug.includes('chole') || slug.includes('kachori') || slug.includes('rajma');
