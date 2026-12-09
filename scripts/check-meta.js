@@ -135,7 +135,7 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
   }
 }
 
-// --- 6. every prerendered page: unique title, title <=60, description <=155 -
+// --- 6. every prerendered page: unique title, title <=60, description <=155, exactly one H1 -
 if (fs.existsSync(distDir)) {
   const seenTitles = new Map();
   const walkHtml = (dir) => {
@@ -166,6 +166,11 @@ if (fs.existsSync(distDir)) {
         const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
         if (desc.length > 155) {
           console.error(`META_DESC_TOO_LONG: ${rel} description is ${desc.length} chars`);
+          failed = true;
+        }
+        const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+        if (h1Count !== 1) {
+          console.error(`META_H1_COUNT: ${rel} has ${h1Count} <h1> elements (expected exactly 1)`);
           failed = true;
         }
       }
