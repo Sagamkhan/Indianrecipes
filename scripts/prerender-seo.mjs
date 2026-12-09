@@ -2258,7 +2258,7 @@ console.log('✓ Generated English & Hindi hub and trust pages');
 // static shell copy (noindex) so direct visits return 200 HTML on any static
 // host, instead of relying solely on rewrite fallback rules.
 const SPA_SHELL_ROUTES = [
-  '/aaj-ki-recipe', '/dashboard', '/explore',
+  '/aaj-ki-recipe', '/explore',
   '/family-favorites', '/guides', '/history',
   '/home', '/kitchen', '/kitchen-pantry', '/login', '/meal-plan',
   '/profile', '/shop', '/today', '/admin'
@@ -2267,7 +2267,6 @@ const SPA_SHELL_ROUTES = [
   // are registered in _redirects + vercel.json.
 ];
 const SPA_SHELL_TITLES = {
-  '/dashboard': ['Dashboard', 'डैशबोर्ड'],
   '/login': ['Login', 'लॉगिन'],
   '/profile': ['Your Profile', 'आपकी प्रोफ़ाइल'],
   '/history': ['Cooking History', 'खाना बनाने का इतिहास'],

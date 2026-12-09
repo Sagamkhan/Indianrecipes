@@ -104,6 +104,8 @@ const REQUIRED_RETIRED = [
   '/category/mughlai', '/category/non-veg-curries', '/category/vrat-fasting',
   '/festival/diwali', '/festival/eid', '/festival/holi', '/festival/ganesh-chaturthi',
   '/festival/navratri-durga-puja', '/festival/pongal-makar-sankranti', '/festival/onam',
+  // Kami #9: /dashboard retired (unlinked duplicate of /profile) -> /profile
+  '/dashboard', '/hi/dashboard',
 ];
 for (const src of REQUIRED_RETIRED) {
   if (!bySource.has(src)) {

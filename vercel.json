@@ -1042,6 +1042,16 @@
       "source": "/hi/category/vrat-fasting",
       "destination": "/hi/category/vrat-fasting-recipes",
       "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/profile",
+      "permanent": true
+    },
+    {
+      "source": "/hi/dashboard",
+      "destination": "/hi/profile",
+      "permanent": true
     }
   ],
   "rewrites": [
