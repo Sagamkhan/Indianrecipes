@@ -8,6 +8,30 @@ marked as such; nothing below is guessed.
 
 Last verified against the code: 2026-12-09.
 
+## Status 2026-12-09 — all 12 numbered fixes (#1–#12) are done and live
+
+Every numbered kami from the deep-check is complete, merged and
+live-verified (74 recipes, EN+HI). What remains below needs **owner-only
+inputs** that cannot be produced from the repository — each is a small,
+one-time action:
+
+1. **AdSense publisher ID + slot IDs** (§1) — from your approved AdSense
+   account; send them (or set the Vercel env vars yourself) and the real
+   `ads.txt` line + ad units go live. Code is already wired.
+2. **Supabase one-time setup** (§4) — run the 3 SQL files in the Supabase
+   SQL editor, enable Email auth, set `VITE_SUPABASE_URL` /
+   `VITE_SUPABASE_ANON_KEY` in Vercel env, redeploy. Photo/text reviews
+   then run on the backend; until then they stay browser-local.
+3. **Real dish photos** (§9 / `photos/briefs.md`) — 67 recipes still need
+   owner-shot photos to the briefs; drop them in, nothing else changes.
+4. **Lighthouse scores** (§2) — paste the 3 URLs into
+   https://pagespeed.web.dev/ (Mobile) and fill the scores table. The
+   PageSpeed API quota is unavailable in the build environment (429), so
+   this needs your browser.
+
+Nothing else is outstanding in code. If you send items 1–2, they can be
+applied and redeployed the same day.
+
 ---
 
 ## 1. AdSense — publisher line and real ad units
@@ -190,8 +214,10 @@ pending facts are tracked here and in §7 instead:
 
 ## 9. Decisions already prepared in code (just confirm or revert)
 
-- **Photos (Task N):** `docs/photo-briefs.md` is the exact 43-photo work
-  list; shoot real home-cooked dishes to those filenames.
+- **Photos (Task K/N):** `photos/briefs.md` is the current work list
+  (67 recipes still need a real photo; 7 verified photos are live).
+  Shoot home-cooked dishes to those briefs/filenames. (The older
+  `docs/photo-briefs.md` 43-photo list is superseded.)
 - **Admin users (Task J):** counts are real now; wiring to
   `public.profiles` needs the missing columns decided
   (status / allergy / dishes-cooked / last-login sources).
