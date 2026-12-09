@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/**
+ * Build-time content check: no placeholder/editorial markers in reader-facing
+ * text, and no stray template words at the start of recipe titles.
+ *
+ * Scans reader-facing surfaces (pages except admin tooling, components,
+ * translations, rendered data texts, prerendered static strings). Comment
+ * lines are skipped. Internal non-rendered data fields in initialRecipes.js
+ * (last_tested, photo_guidance) are author TODO markers by design and are
+ * NOT scanned here; rendered fields (descriptions, tips, steps) are.
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+let failed = false;
+
+const FORBIDDEN = [
+  { re: /\[needs\b|\[VERIFY\b|लेखक से (पुष्टि|वास्तविक जानकारी)/, label: 'placeholder marker in reader-facing text' },
+  { re: /lorem ipsum/i, label: 'lorem ipsum placeholder' },
+  { re: /TODO\(author\)/, label: 'TODO(author) in reader-facing text' },
+];
+
+function isCommentLine(trimmed) {
+  return (
+    trimmed.startsWith('//') ||
+    trimmed.startsWith('/*') ||
+    trimmed.startsWith('*') ||
+    trimmed.startsWith('{/*')
+  );
+}
+
+function scanFile(relPath, { renderedDataFields = false } = {}) {
+  const full = path.join(rootDir, relPath);
+  if (!fs.existsSync(full)) return;
+  fs.readFileSync(full, 'utf8').split('\n').forEach((line, i) => {
+    const trimmed = line.trim();
+    if (isCommentLine(trimmed)) return;
+    if (renderedDataFields && !/(description|description_hi|tip|caution|instruction|substitution_tip|finishing_notes|helpfulGuide)/.test(line)) return;
+    for (const { re, label } of FORBIDDEN) {
+      if (re.test(line)) {
+        console.error(`CONTENT_PLACEHOLDER: ${relPath}:${i + 1} uses ${label}: ${trimmed.slice(0, 110)}`);
+        failed = true;
+      }
+    }
+  });
+}
+
+function walk(dir, exts, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      walk(full, exts, out);
+    } else if (exts.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+// --- 1. reader-facing source files -----------------------------------------
+const excluded = (rel) => /(^|\/)Admin[^/]*\.jsx$/.test(rel); // admin tooling is not public reader-facing text
+for (const dir of ['src/pages', 'src/components']) {
+  for (const full of walk(path.join(rootDir, dir), /\.jsx$/)) {
+    const rel = path.relative(rootDir, full).split(path.sep).join('/');
+    if (excluded(rel)) continue;
+    scanFile(rel);
+  }
+}
+scanFile('src/i18n/translations.js');
+scanFile('src/data/recipeArticles.js');
+scanFile('src/data/listingSeoContent.js');
+scanFile('src/data/costMethodology.js');
+scanFile('scripts/prerender-seo.mjs');
+// Rendered fields inside recipe data (internal last_tested/photo_guidance exempt).
+scanFile('src/data/initialRecipes.js', { renderedDataFields: true });
+
+// --- 2. stray template words at the start of recipe titles ------------------
+const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
+const { RECIPE_SEO_OVERRIDES } = await import('../src/utils/seoMetadata.js');
+
+const STRAY_PREFIXES = ['Food ', 'Kitchen ', 'Desserts ', 'Indian Sweets', 'Bina ', 'Indian Food', 'Street Food Mumbai'];
+function checkTitleStray(label, title) {
+  if (!title) return;
+  for (const p of STRAY_PREFIXES) {
+    if (title.startsWith(p)) {
+      console.error(`STRAY_TITLE_PREFIX: ${label} starts with template artefact "${p}": ${JSON.stringify(title)}`);
+      failed = true;
+    }
+  }
+  if (/Hyderabad Hyderabadi/i.test(title)) {
+    console.error(`STRAY_TITLE_REPEAT: ${label} repeats Hyderabad Hyderabadi: ${JSON.stringify(title)}`);
+    failed = true;
+  }
+}
+
+for (const r of INITIAL_RECIPES) {
+  checkTitleStray(`recipe ${r.slug} title`, r.title);
+}
+for (const [slug, entry] of Object.entries(RECIPE_SEO_OVERRIDES || {})) {
+  checkTitleStray(`seo override ${slug} en.title`, entry?.en?.title);
+}
+
+if (failed) {
+  console.error('\ncheck-content: FAILED');
+  process.exit(1);
+}
+console.log('check-content: OK (no placeholder markers in reader-facing text, no stray title prefixes)');

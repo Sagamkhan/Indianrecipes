@@ -97,6 +97,9 @@ export default function CategoryDetailPage({
     if (catSlug === 'mughlai' || catSlug === 'awadhi') {
       return region.includes('mughlai') || slug.includes('biryani') || slug.includes('chicken') || slug.includes('paneer-butter-masala');
     }
+    if (catSlug === 'non-veg-curries' || catSlug === 'non-veg') {
+      return r.dietary_type === 'non_veg' && !slug.includes('biryani');
+    }
 
     return catLabel.includes(cleanKeyword) ||
       region.includes(cleanKeyword) ||
@@ -122,7 +125,8 @@ export default function CategoryDetailPage({
     'south-indian': 'south-indian',
     'north-indian': 'north-indian',
     'mughlai': 'mughlai',
-    'awadhi': 'mughlai'
+    'awadhi': 'mughlai',
+    'non-veg-curries': 'non-veg-curries'
   };
   const normalizedCatKey = NORM_CAT_MAP[catSlug] || catSlug;
   const rawSeo = CATEGORY_DETAIL_SEO[normalizedCatKey];

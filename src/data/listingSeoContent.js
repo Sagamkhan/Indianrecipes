@@ -124,7 +124,7 @@ export const FESTIVAL_DETAIL_SEO = {
         },
         {
           "q": "How do you achieve crisp, flaky texture when deep-frying festive savory Mathri?",
-          "a": "Rub melted ghee thoroughly into spiced carom seed (ajwain) flour until it resembles breadcrumbs (moyen), knead a firm dough with cold water, prick discs with a fork, and fry on steady low heat until evenly golden. Pricking helps steam escape evenly, which can help keep mathri crisp when stored properly. Shelf life: [needs real information from the author]."
+          "a": "Rub melted ghee thoroughly into spiced carom seed (ajwain) flour until it resembles breadcrumbs (moyen), knead a firm dough with cold water, prick discs with a fork, and fry on steady low heat until evenly golden. Pricking helps steam escape evenly, which can help keep mathri crisp when stored properly."
         },
         {
           "q": "How can I assemble a balanced Diwali festive hamper platter for guests?",

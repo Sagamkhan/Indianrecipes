@@ -241,8 +241,8 @@ export default function MethodologyPage({ onNavigate }) {
           </h2>
           <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
             {isHi
-              ? 'कुछ रेसिपीज़ के कुल समय को विस्तृत चरण टाइमर और भिगोने, मैरीनेट, आराम व दम के पैसिव चरणों से मेल खाने के लिए बढ़ाया गया है, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। हर रेसिपी पृष्ठ पर हाथ से तैयारी, सक्रिय पकाना और पैसिव चरण अलग दिखाए जाते हैं। सामग्री मात्रा और चरण क्रम नहीं बदले। सटीक पुनः-परीक्षण तिथियाँ और परिवर्तन रिकॉर्ड: [लेखक से वास्तविक जानकारी आवश्यक]।'
-              : 'Some recipe totals were increased to match detailed step timers and passive soaking, marinating, resting and dum stages, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Each recipe page now shows hands-on prep, active cooking and passive stages separately. Ingredient quantities and step order were not changed. Exact re-test dates and change log: [needs real information from the author].'}
+              ? 'कुछ रेसिपीज़ के कुल समय को विस्तृत चरण टाइमर और भिगोने, मैरीनेट, आराम व दम के पैसिव चरणों से मेल खाने के लिए बढ़ाया गया है, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। हर रेसिपी पृष्ठ पर हाथ से तैयारी, सक्रिय पकाना और पैसिव चरण अलग दिखाए जाते हैं। सामग्री मात्रा और चरण क्रम नहीं बदले।'
+              : 'Some recipe totals were increased to match detailed step timers and passive soaking, marinating, resting and dum stages, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Each recipe page now shows hands-on prep, active cooking and passive stages separately. Ingredient quantities and step order were not changed.'}
           </p>
           <h2 className="text-lg font-black text-[#1F2937] dark:text-white pt-2">
             {isHi ? 'ऑफलाइन एक्सेस कैसे काम करता है' : 'How Offline Access Works'}

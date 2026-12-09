@@ -43,6 +43,9 @@ Legend: `[x]` implemented and machine-checked · `[ ]` pending owner action · `
 | `npm run check:ratings` | no unverified rating / social-proof number rendered |
 | `npm run check:meta` | title/description lengths + uniqueness (SEO) |
 | `npm run check:times` | single-sourced cooking times |
+| `npm run check:content` | no placeholder markers in reader-facing text, no stray title prefixes |
+| `npm run check:count` | hard-coded recipe counts match the data |
+| `npm run check:redirects` | paired EN/HI 301s, targets exist, retired category slugs present |
 | `npm run check:festival` | homepage festival cards agree with festival pages/tags |
 | `npm test` | all of the above in sequence |
 

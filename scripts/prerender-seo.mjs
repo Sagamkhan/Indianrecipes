@@ -178,10 +178,8 @@ const categoryList = [
   { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') || r.slug.includes('sabudana') || r.slug.includes('bhandare') },
   { slug: 'dal-lentil-recipes', titleEn: 'Dal & Lentil Recipes', titleHi: 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा)', filter: r => r.slug.includes('dal') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('rajma') },
   { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('kachori') || r.slug.includes('chutney') },
-  { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') || r.slug.includes('kofta') },
   { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
   { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('dal') || r.slug.includes('rajma') || r.slug.includes('chole') || r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') || r.slug.includes('sabudana') },
-  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') || r.slug.includes('chutney') },
   { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') || r.slug.includes('uttapam') },
   { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') || r.slug.includes('dal') || r.slug.includes('rajma') },
   { slug: 'mughlai-recipes', titleEn: 'Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') },
@@ -196,10 +194,10 @@ function buildFooterHtml(isHi) {
   const aboutPath = isHi ? '/hi/about' : '/about';
   const methodologyPath = isHi ? '/hi/methodology' : '/methodology';
   const contactPath = isHi ? '/hi/contact-us' : '/contact-us';
-  const privacyPath = isHi ? '/hi/privacy' : '/privacy';
+  const privacyPath = isHi ? '/hi/privacy-policy' : '/privacy-policy';
   const cookiePath = isHi ? '/hi/cookie-policy' : '/cookie-policy';
   const disclaimerPath = isHi ? '/hi/disclaimer' : '/disclaimer';
-  const termsPath = isHi ? '/hi/terms' : '/terms';
+  const termsPath = isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions';
   const tagline = isHi ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.';
   const languageLabel = isHi ? 'English' : 'हिंदी (Hindi)';
 
@@ -340,9 +338,15 @@ function buildHomepageRootHtml(lang = 'en') {
     },
     {
       id: 'paneer',
-      title: isHi ? 'पनीर रेसिपी और मुगलई करी' : 'Paneer Recipes & Mughlai Curries',
+      title: isHi ? 'शाही पनीर करी' : 'Paneer Curries',
       url: `${prefix}/category/paneer-recipes`,
-      slugs: ['butter-chicken', 'paneer-butter-masala', 'matar-paneer', 'palak-paneer', '10-minute-paneer-stuffed-besan-cheela', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'malai-kofta-curry']
+      slugs: ['paneer-butter-masala', 'matar-paneer', 'palak-paneer', '10-minute-paneer-stuffed-besan-cheela', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'malai-kofta-curry']
+    },
+    {
+      id: 'non-veg',
+      title: isHi ? 'नॉन-वेज करी एवं कबाब' : 'Non-Veg Curries & Kebabs',
+      url: `${prefix}/category/non-veg-curries-recipes`,
+      slugs: ['butter-chicken', 'home-style-chicken-curry', 'anda-curry', 'mutton-curry', 'fish-curry', 'easy-fish-curry', 'kashmiri-mutton-rogan-josh']
     },
     {
       id: 'dal-sabzi',
@@ -371,12 +375,12 @@ function buildHomepageRootHtml(lang = 'en') {
     {
       id: 'fusion',
       title: isHi ? 'ग्लोबल एवं फ्यूज़न स्नैक्स' : 'Global & Fusion Snacks',
-      url: `${prefix}/category/street-food-snacks-recipes`,
+      url: `${prefix}/category/street-food-chaat`,
       slugs: ['chickpea-falafel-balls', 'edamame', 'masala-edamame', 'veg-manchurian']
     },
     {
       id: 'essentials',
-      title: isHi ? 'रसोई की ज़रूरी चीज़ें' : 'Kitchen Essentials & Spice Blends',
+      title: isHi ? 'उत्तर भारतीय स्वादिष्ट व्यंजन' : 'North Indian Classics',
       url: `${prefix}/category/north-indian-recipes`,
       slugs: ['homemade-garam-masala']
     }
@@ -459,8 +463,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'मिनट में टाइम किया, परिवार के अनुसार सर्विंग में ढाला हुआ। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
-        : 'Timed to the minute, scaled to your family, and written for an ordinary home kitchen. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is spelled out before you start.'
+        ? 'हर चरण में स्टेप टाइमर का पालन करें, और सर्विंग अपने परिवार के अनुसार बदलें। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, सामग्री, समय और संकेत हर रेसिपी में पहले से स्पष्ट दिए जाते हैं।'
+        : 'Follow step timers at every stage, and adjust servings for your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, each recipe spells out ingredients, timings and cues before you start.'
       }
     </p>
     <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
@@ -486,8 +490,8 @@ function buildHomepageRootHtml(lang = 'en') {
     </h2>
     <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'कुछ रेसिपीज़ के कुल समय में बदलाव किया गया है ताकि वे विस्तृत चरण टाइमर और भिगोने/आराम/दम जैसे पैसिव चरणों से मेल खाएँ। उदाहरण: जीरा चावल 12 मिनट से 45 मिनट और हैदराबादी बिरयानी 45 मिनट से 80 मिनट। सामग्री मात्रा और चरणों के क्रम में परिवर्तन नहीं किया गया। सटीक पुनः-परीक्षण तिथियाँ और परिवर्तन रिकॉर्ड: [लेखक से वास्तविक जानकारी आवश्यक]।'
-        : 'A few recipe totals were revised so they match the detailed step timers and passive stages such as soaking, resting and dum. Examples: Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and the order of steps were not changed. Exact re-test dates and change log: [needs real information from the author].'}
+        ? 'कुछ रेसिपीज़ के कुल समय में बदलाव किया गया है ताकि वे विस्तृत चरण टाइमर और भिगोने/आराम/दम जैसे पैसिव चरणों से मेल खाएँ। उदाहरण: जीरा चावल 12 मिनट से 45 मिनट और हैदराबादी बिरयानी 45 मिनट से 80 मिनट। सामग्री मात्रा और चरणों के क्रम में परिवर्तन नहीं किया गया।'
+        : 'A few recipe totals were revised so they match the detailed step timers and passive stages such as soaking, resting and dum. Examples: Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and the order of steps were not changed.'}
     </p>
   </section>
 
@@ -973,8 +977,6 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <span>${isHi ? 'प्रकाशित:' : 'Published:'} <time datetime="${recipe.date_published || '2026-11-20'}">${recipe.date_published || '2026-11-20'}</time></span>
         <span>•</span>
         <span>${isHi ? 'अंतिम अपडेट:' : 'Last Updated:'} <time datetime="${recipe.date_modified || '2026-11-20'}">${recipe.date_modified || '2026-11-20'}</time></span>
-        <span>•</span>
-        <span>${isHi ? 'अंतिम परीक्षण:' : 'Last tested on:'} [needs real information from the author]</span>
       </div>
       <div class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
         <strong>${isHi ? 'समय विवरण:' : 'Time breakdown:'}</strong>
@@ -1478,6 +1480,20 @@ const hubPages = [
     descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
   },
   {
+    path: 'cookie-policy',
+    titleEn: 'Cookie Policy — Zaayka',
+    descEn: 'How Zaayka uses cookies and local browser storage: essential preferences, aggregate analytics, and advertising cookies (not used at present).',
+    titleHi: 'कुकी नीति — ज़ायका',
+    descHi: 'ज़ायका कुकीज़ और लोकल स्टोरेज का उपयोग कैसे करता है: आवश्यक वरीयताएँ, समग्र विश्लेषण और विज्ञापन कुकीज़ (वर्तमान में उपयोग नहीं)।'
+  },
+  {
+    path: 'changelog',
+    titleEn: 'Changelog — Zaayka',
+    descEn: 'A record of meaningful changes to Zaayka recipes.',
+    titleHi: 'परिवर्तन सूची — ज़ायका',
+    descHi: 'ज़ायका रेसिपीज़ में हुए महत्वपूर्ण बदलावों का रिकॉर्ड।'
+  },
+  {
     path: 'recipes',
     titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
     descEn: 'Browse 57 kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
@@ -1554,6 +1570,8 @@ function buildHubRootHtml(hub, lang = 'en') {
   const isCategories = hub.path === 'categories';
   const isMethodology = hub.path === 'methodology';
   const isGlossary = hub.path === 'glossary';
+  const isCookie = hub.path === 'cookie-policy';
+  const isChangelog = hub.path === 'changelog';
 
   let bodyContent = '';
 
@@ -1564,7 +1582,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h1>
           <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
-          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। आधिकारिक सोशल प्रोफ़ाइल हैण्डल: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+          <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">हमारी रेसिपी लेखन विधि</h2>
@@ -1582,7 +1600,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h1>
           <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
-          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels. Official social profile handles: [needs real information from the author].</p>
+          <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels.</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <h2 class="text-lg font-bold text-neutral-900 dark:text-white">How Zaayka Writes Recipes</h2>
@@ -1614,9 +1632,9 @@ function buildHubRootHtml(hub, lang = 'en') {
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">रेसिपीज़ कैसे लिखी और समीक्षा की जाती हैं</h3>
-        <p>हर रेसिपी में माप ग्राम/मिलीलीटर/कटोरी में दिए जाते हैं, कम-मध्यम-तेज़ आंच का मार्गदर्शन लिखा जाता है और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत दिए जाते हैं। प्रति-रेसिपी समीक्षा तिथियाँ: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p>हर रेसिपी में माप ग्राम/मिलीलीटर/कटोरी में दिए जाते हैं, कम-मध्यम-तेज़ आंच का मार्गदर्शन लिखा जाता है और प्याज का सुनहरा होना, टमाटर का नरम होना तथा तेल का अलग होना जैसे दृश्य संकेत दिए जाते हैं। प्रति-रेसिपी समीक्षा तिथियाँ प्रकाशित नहीं की जातीं।</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">फ़ोटो दिशानिर्देश</h3>
-        <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार पुष्टि: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p>हम केवल मूल घर-खाना तस्वीरें रखते हैं: स्टॉक फ़ोटो नहीं, साफ़ kebab-case फ़ाइल नाम, और वास्तविक दिखने वाली सामग्री का वर्णन करने वाला alt टेक्स्ट। फ़ोटो प्रक्रिया, उपकरण और अधिकार विवरण प्रकाशित नहीं किए जाते।</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1636,9 +1654,9 @@ function buildHubRootHtml(hub, lang = 'en') {
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">How Recipes Are Written &amp; Reviewed</h3>
-        <p>Each recipe is written with ingredient weights and spoon measures, heat guidance for low, medium and high flame, and visual cues such as golden onions, softened tomatoes and oil separating at the edges. Per-recipe review dates: [needs real information from the author].</p>
+        <p>Each recipe is written with ingredient weights and spoon measures, heat guidance for low, medium and high flame, and visual cues such as golden onions, softened tomatoes and oil separating at the edges. Per-recipe review dates are not published.</p>
         <h3 class="text-base font-bold text-[#C2410C] pt-2">Photo Guidelines</h3>
-        <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights confirmation: [needs real information from the author].</p>
+        <p>We use original home-kitchen photos only: no stock images, clean kebab-case filenames, and factual alt text describing what is actually visible. Photography workflow, equipment and image-rights details are not published.</p>
       </section>
     `;
   } else if (isEditorial) {
@@ -1684,7 +1702,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
           </div>
         </div>
-        <p><strong>कार्य समय:</strong> सोमवार से शनिवार, प्रातः 10:00 से सायं 6:00 बजे IST [लेखक से वास्तविक जानकारी आवश्यक]। अनुमानित प्रतिक्रिया समय: [लेखक से वास्तविक जानकारी आवश्यक]।</p>
+        <p><strong>संपर्क:</strong> ईमेल: hello@zaayka.in</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1700,7 +1718,7 @@ function buildHubRootHtml(hub, lang = 'en') {
             <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
           </div>
         </div>
-        <p><strong>Support Hours:</strong> Monday – Saturday: 10:00 AM – 6:00 PM IST (We aim to respond within 24 business hours; exact response time: [needs real information from the author]).</p>
+        <p><strong>Contact:</strong> Email: hello@zaayka.in</p>
       </section>
     `;
   } else if (isPrivacy) {
@@ -1827,6 +1845,42 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>Paneer:</strong> Fresh non-melting cheese; soak briefly in warm water before gravies and avoid hard boiling after adding.</li>
         </ul>
         <p><a href="/recipes" class="text-[#C2410C] font-bold underline">Browse recipes →</a></p>
+      </section>
+    `;
+  } else if (isCookie) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">कुकी नीति: कुकीज़ एवं लोकल स्टोरेज का उपयोग</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>आवश्यक कुकीज़ एवं लोकल स्टोरेज:</strong> डार्क मोड या लाइट मोड थीम को याद रखने, बुकमार्क की गई रेसिपीज और स्मार्ट फ्रिज में चुनी गई सामग्रियों को सहेजने के लिए।</li>
+          <li><strong>प्रदर्शन विश्लेषण:</strong> समग्र उपयोग मापने के लिए (होमपेज से Signal/Webotapp ट्रैकर लोड होता है; गूगल एनालिटिक्स तभी लोड होता है जब प्रशासक द्वारा कॉन्फ़िगर किया गया हो)।</li>
+          <li><strong>गूगल विज्ञापन कुकीज़:</strong> वर्तमान में उपयोग नहीं होतीं: आज ज़ायका पर कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में ऐडसेंस सक्षम होने पर गूगल प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ सेट कर सकता है।</li>
+        </ul>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Cookie Policy: How We Use Cookies &amp; Local Browser Storage</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>Essential &amp; Functional Cookies:</strong> Essential for saving theme mode (Dark/Light), bookmarking recipes, and preserving fridge ingredients.</li>
+          <li><strong>Performance Analytics:</strong> Used to measure aggregate usage (a Signal/Webotapp tracker script loads from the homepage; Google Analytics loads only if configured by the site administrator).</li>
+          <li><strong>Google AdSense Advertising Cookies:</strong> Not used at present: no Google advertising scripts are loaded on Zaayka today. If AdSense is enabled in future, Google may set cookies to serve relevant ads based on prior browsing.</li>
+        </ul>
+      </section>
+    `;
+  } else if (isChangelog) {
+    bodyContent = isHi ? `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">परिवर्तन सूची</h2>
+        <p>यहाँ रेसिपीज़ में हुए महत्वपूर्ण बदलाव दर्ज किए जाते हैं।</p>
+        <h3 class="text-base font-bold text-[#C2410C]">7 दिसंबर 2026 — रेसिपी समय के कुल योग संशोधित किए गए</h3>
+        <p>कुछ कुल समय विस्तृत चरण टाइमर और भिगोने/आराम/दम के पैसिव चरणों के अनुसार संशोधित किए गए हैं, जैसे जीरा चावल 12 से 45 मिनट और हैदराबादी बिरयानी 45 से 80 मिनट। सामग्री मात्रा और चरण क्रम नहीं बदले।</p>
+      </section>
+    ` : `
+      <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Changelog</h2>
+        <p>Meaningful changes to recipes are recorded here.</p>
+        <h3 class="text-base font-bold text-[#C2410C]">7 December 2026 — Recipe timing totals revised</h3>
+        <p>Some totals were revised to match detailed step timers and passive stages such as soaking, resting and dum, for example Jeera Rice from 12 to 45 minutes and Hyderabadi Biryani from 45 to 80 minutes. Ingredient quantities and step order did not change.</p>
       </section>
     `;
   } else if (isRecipes) {
@@ -2196,6 +2250,57 @@ fs.writeFileSync(path.resolve(hiHomeDir, 'index.html'), hiHomeHtml, 'utf8');
 console.log('✓ Generated English & Hindi hub and trust pages');
 
 // ---------------------------------------------------------------------------
+// 3b. SPA APP SHELL PAGES: interactive app routes that need JavaScript get a
+// static shell copy (noindex) so direct visits return 200 HTML on any static
+// host, instead of relying solely on rewrite fallback rules.
+const SPA_SHELL_ROUTES = [
+  '/aaj-ki-recipe', '/all-recipes', '/categories', '/dashboard', '/explore',
+  '/family-favorites', '/festivals-calendar', '/fridge', '/guides', '/history',
+  '/home', '/kitchen', '/kitchen-pantry', '/login', '/meal-plan', '/pantry',
+  '/profile', '/shop', '/today', '/admin'
+];
+const SPA_SHELL_TITLES = {
+  '/dashboard': ['Dashboard', 'डैशबोर्ड'],
+  '/login': ['Login', 'लॉगिन'],
+  '/profile': ['Your Profile', 'आपकी प्रोफ़ाइल'],
+  '/history': ['Cooking History', 'खाना बनाने का इतिहास'],
+  '/family-favorites': ['Family Favorites', 'परिवार की पसंद'],
+  '/meal-plan': ['Meal Plan', 'मील योजना'],
+  '/shop': ['Shop', 'शॉप'],
+  '/explore': ['Explore Recipes', 'रेसिपीज़ खोजें'],
+  '/today': ["Today's Recipe", 'आज की रेसिपी'],
+  '/fridge': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/pantry': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/kitchen-pantry': ["What's in My Fridge", 'मेरे फ्रिज में क्या है'],
+  '/kitchen': ['Kitchen', 'रसोई'],
+  '/guides': ['Guides', 'गाइड'],
+  '/categories': ['Categories', 'श्रेणियाँ'],
+  '/all-recipes': ['All Recipes', 'सभी रेसिपीज़'],
+  '/aaj-ki-recipe': ["Today's Recipe", 'आज की रेसिपी'],
+  '/home': ['Home', 'होम'],
+  '/festivals-calendar': ['Festival Calendar', 'त्योहार कैलेंडर'],
+  '/admin': ['Admin', 'प्रशासन']
+};
+for (const route of SPA_SHELL_ROUTES) {
+  for (const isHi of [false, true]) {
+    const dirPath = isHi ? `/hi${route}` : route;
+    const targetDir = path.resolve(distDir, dirPath.replace(/^\//, ''));
+    if (fs.existsSync(path.join(targetDir, 'index.html'))) continue;
+    let shell = baseHtml;
+    shell = shell.replace(/<meta[^>]*name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />');
+    if (!shell.includes('noindex')) {
+      shell = shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
+    }
+    const [enTitle, hiTitle] = SPA_SHELL_TITLES[route] || [route, route];
+    shell = shell.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(isHi ? `${hiTitle} — ज़ायका` : `${enTitle} — Zaayka`)}</title>`);
+    shell = shell.replace(/<link[^>]*rel="canonical"[^>]*>/i, `<link rel="canonical" href="${BASE_URL}${dirPath}" />`);
+    if (isHi) shell = shell.replace(/<html lang="en">/i, '<html lang="hi">');
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(path.join(targetDir, 'index.html'), shell, 'utf8');
+  }
+}
+console.log('✓ SPA shell pages generated for app routes');
+
 // 4. GENERATE PRE-RENDERED FESTIVAL HUB PAGES (dist/festival/:slug/index.html)
 // ---------------------------------------------------------------------------
 function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {

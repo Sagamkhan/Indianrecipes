@@ -30,7 +30,7 @@ const read = (rel) => {
 
 // --- 1. Footer must expose the policy pages -------------------------------
 const footer = read('src/components/Footer.jsx');
-for (const p of ['/privacy', '/terms', '/disclaimer', '/cookie-policy']) {
+for (const p of ['/privacy-policy', '/terms-and-conditions', '/disclaimer', '/cookie-policy']) {
   if (!footer.includes(`'${p}'`) && !footer.includes(`"${p}"`)) {
     console.error(`POLICY_FAIL: src/components/Footer.jsx does not link ${p}`);
     failed = true;

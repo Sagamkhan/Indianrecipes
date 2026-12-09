@@ -177,7 +177,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "बटर चिकन (मुर्ग मखनी) बनाने की विधि | Zaayka",
-      description: "55 मिनट में बनाएं दिल्ली जैसा बटर चिकन—चारकोल जैसा भुना चिकन, टमाटर-काजू मखनी ग्रेवी और कसूरी मेथी, साथ में स्टेप टाइमर, स्टोरेज टिप्स और ₹ खर्च का सटीक अनुमान।"
+      description: "55 मिनट में बनाएं दिल्ली जैसा बटर चिकन—चारकोल जैसा भुना चिकन, टमाटर-काजू मखनी ग्रेवी और कसूरी मेथी, साथ में स्टेप टाइमर, स्टोरेज टिप्स और ₹ खर्च का अनुमान।"
     }
   },
   'paneer-butter-masala': {
@@ -187,7 +187,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "शाही पनीर बटर मसाला रेसिपी (40 मिनट) | Zaayka",
-      description: "40 मिनट में तैयार करें मखमली शाही पनीर बटर मसाला—काजू-टमाटर ग्रेवी, मुलायम पनीर और लाइव भुनाई टाइमर, साथ में स्टोरेज टिप्स, आम सवालों के जवाब और ₹ लागत अनुमान।"
+      description: "40 मिनट में तैयार करें मखमली शाही पनीर बटर मसाला—काजू-टमाटर ग्रेवी, मुलायम पनीर और लाइव भुनाई टाइमर, साथ में आम सवालों के जवाब और ₹ लागत अनुमान।"
     }
   },
   'veg-pulao': {
@@ -207,7 +207,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "क्रिस्पी समोसा रेसिपी (हलवाई स्टाइल, 60 मिनट) | Zaayka",
-      description: "60 मिनट में तलें बिना बुलबुले वाले हलवाई स्टाइल क्रिस्पी समोसे—अजवाइन की खस्ता परत और आलू-मटर भरावन, साथ में इमली चटनी टिप्स, स्टोरेज और लाइव तलने के टाइमर।"
+      description: "60 मिनट में तलें बिना बुलबुले वाले हलवाई स्टाइल क्रिस्पी समोसे—अजवाइन की खस्ता परत और आलू-मटर भरावन, साथ में स्टोरेज और लाइव तलने के टाइमर।"
     }
   },
   'kaju-katli': {
@@ -223,7 +223,7 @@ export const RECIPE_SEO_OVERRIDES = {
   'besan-ladoo': {
     en: {
       title: "Besan Ladoo Recipe (Danedar, Diwali, 45m) | Zaayka",
-      description: "Roast besan in desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life depends on storage conditions."
+      description: "Roast besan in desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with measurements and a ₹ cost estimate. Shelf life depends on storage conditions."
     },
     hi: {
       title: "दानेदार बेसन लड्डू रेसिपी (45 मिनट) | Zaayka",
@@ -247,7 +247,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "दक्षिण भारतीय दही चावल (थायिर सादम) रेसिपी | Zaayka",
-      description: "25 मिनट में बनाएं क्रीमी दक्षिण भारतीय दही चावल—ठंडा दही, कढ़ी पत्ता-अदरक का तड़का और काजू, साथ में आसान लंचबॉक्स टिप्स, लाइव टाइमर और ₹ लागत का सटीक अनुमान।"
+      description: "25 मिनट में बनाएं क्रीमी दक्षिण भारतीय दही चावल—ठंडा दही, कढ़ी पत्ता-अदरक का तड़का और काजू, साथ में आसान लंचबॉक्स टिप्स, लाइव टाइमर और ₹ लागत का अनुमान।"
     }
   },
   'chole-bhature': {
@@ -257,17 +257,17 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "अमृतसरी छोले भटूरे बनाने की विधि (60 मिनट) | Zaayka",
-      description: "60 मिनट में बनाएं गहरे अमृतसरी पिंडी छोले और फूले भटूरे—चाय पत्ती की ट्रिक, लाइव भुनाई टाइमर, स्टेप गाइड और चार लोगों के लिए ₹ लागत का अनुमान, स्टेप टाइमर सहित।"
+      description: "60 मिनट में बनाएं गहरे अमृतसरी पिंडी छोले और फूले भटूरे—चाय पत्ती की ट्रिक, लाइव भुनाई टाइमर, स्टेप गाइड और चार लोगों के लिए ₹ लागत का अनुमान।"
     }
   },
   'aloo-gobhi-matar': {
     en: {
       title: "Aloo Gobi Matar Dhaba Style (Dry Sabzi, 35m) | Zaayka",
-      description: "Make Dhaba Style Aloo Gobi Matar in 35 minutes—crisp cauliflower, mustard-oil tempering and a no-water dry sabzi method with live timers and a ₹ cost breakdown."
+      description: "Make Dhaba Style Aloo Gobi Matar in 35 minutes—cauliflower, mustard-oil tempering and a no-water dry sabzi method with timers and a ₹ cost breakdown."
     },
     hi: {
       title: "ढाबा स्टाइल आलू गोभी मटर की सूखी सब्जी | Zaayka",
-      description: "35 मिनट में बनाएं ढाबा स्टाइल आलू गोभी मटर—खिली गोभी, सरसों के तेल का तड़का और बिना पानी वाली सूखी सब्जी, साथ में लाइव टाइमर, परोसने के टिप्स और ₹ खर्च अनुमान।"
+      description: "35 मिनट में बनाएं ढाबा स्टाइल आलू गोभी मटर—खिली गोभी, सरसों के तेल का तड़का और बिना पानी वाली सूखी सब्जी, साथ में लाइव टाइमर और ₹ खर्च अनुमान।"
     }
   },
   'matar-paneer': {
@@ -277,7 +277,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "शाही मटर पनीर ग्रेवी बनाने की विधि | Zaayka",
-      description: "40 मिनट में बनाएं रेस्टोरेंट जैसा शाही मटर पनीर—मीठी हरी मटर, मुलायम पनीर और प्याज-टमाटर-काजू की गाढ़ी ग्रेवी, साथ में स्टेप टाइमर, स्टोरेज टिप्स और ₹ लागत।"
+      description: "40 मिनट में बनाएं रेस्टोरेंट जैसा शाही मटर पनीर—मीठी हरी मटर, मुलायम पनीर और प्याज-टमाटर-काजू की गाढ़ी ग्रेवी, साथ में स्टेप टाइमर और ₹ लागत।"
     }
   },
   'palak-paneer': {
@@ -303,7 +303,7 @@ export const RECIPE_SEO_OVERRIDES = {
   'baingan-bharta': {
     en: {
       title: "Baingan Bharta Recipe (Dhaba Style, 40m) | Zaayka",
-      description: "Make smoky Dhaba Style Baingan Bharta in 40 minutes with fire-roasted eggplant, mustard oil and garlic—plus direct-flame tips, timers and a ₹ cost estimate."
+      description: "Make Dhaba Style Baingan Bharta in 40 minutes with fire-roasted eggplant, mustard oil and garlic—plus direct-flame tips, timers and a ₹ cost estimate."
     },
     hi: {
       title: "ढाबा स्टाइल स्मोकी बैंगन का भर्ता रेसिपी | Zaayka",
@@ -417,7 +417,7 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "कढ़ाई में बिना मैदा गेहूं आटे के वेज मोमोज़ | Zaayka",
-      description: "32 मिनट में कढ़ाई में भाप दें 100% गेहूं के आटे के वेज मोमोज़—बिना मैदा, रसीला सब्जी भरावन और तीखी लाल चटनी, साथ में स्टेप टाइमर, स्टीमिंग टिप्स और लागत अनुमान।"
+      description: "32 मिनट में कढ़ाई में भाप दें 100% गेहूं के आटे के वेज मोमोज़—बिना मैदा, रसीला सब्जी भरावन और तीखी लाल चटनी, स्टेप टाइमर और लागत अनुमान के साथ।"
     }
   },
   'sabudana-khichdi-navratri-vrat': {
@@ -443,11 +443,11 @@ export const RECIPE_SEO_OVERRIDES = {
   'dhaba-style-rajma-chawal-cooker': {
     en: {
       title: "Rajma Chawal Recipe (Dhaba Style, 45m) | Zaayka",
-      description: "Make thick Dhaba Style Punjabi Rajma Chawal in a pressure cooker in 45 minutes with grated-onion bhunai, whole spices and fluffy aged basmati rice, with timers."
+      description: "Make Dhaba Style Punjabi Rajma Chawal in a pressure cooker in 45 minutes with grated-onion bhunai, whole spices and fluffy aged basmati rice, with timers."
     },
     hi: {
       title: "ढाबा स्टाइल पंजाबी राजमा चावल कुकर में | Zaayka",
-      description: "45 मिनट में कुकर में बनाएं गाढ़ा ढाबा स्टाइल पंजाबी राजमा चावल—कद्दूकस प्याज की भुनाई, खड़े मसाले और खिले बासमती चावल, आसान स्टेप्स, टाइमर और ₹ लागत के साथ।"
+      description: "45 मिनट में कुकर में बनाएं गाढ़ा ढाबा स्टाइल पंजाबी राजमा चावल—कद्दूकस प्याज की भुनाई, खड़े मसाले और खिले बासमती चावल, टाइमर और ₹ लागत के साथ।"
     }
   },
   'restaurant-style-jeera-rice-fluffy': {
@@ -457,23 +457,23 @@ export const RECIPE_SEO_OVERRIDES = {
     },
     hi: {
       title: "रेस्टोरेंट स्टाइल खिला-खिला जीरा राइस रेसिपी | Zaayka",
-      description: "45 मिनट में बनाएं रेस्टोरेंट जैसा खिला-खिला जीरा राइस—पुरानी बासमती, घी में भुना जीरा और सही पानी का अनुपात, साथ में आसान टाइमर, पानी अनुपात और ₹ लागत अनुमान।"
+      description: "45 मिनट में बनाएं रेस्टोरेंट जैसा खिला-खिला जीरा राइस—पुरानी बासमती, घी में भुना जीरा और सही पानी का अनुपात, साथ में टाइमर और ₹ लागत अनुमान।"
     }
   },
   'indori-kanda-poha-10-min-breakfast': {
     en: {
       title: "Indori Kanda Poha Recipe (15-Min Breakfast) | Zaayka",
-      description: "Make soft Indori Kanda Poha in 15 minutes with a strainer hydration trick, crunchy peanuts, sweet onions and a sev garnish—plus anti-sogginess kitchen tips."
+      description: "Make Indori Kanda Poha in 15 minutes with a strainer hydration trick, crunchy peanuts, sweet onions and a sev garnish—plus anti-sogginess kitchen tips."
     },
     hi: {
       title: "इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट) | Zaayka",
-      description: "15 मिनट में बनाएं रुई जैसा सॉफ्ट इंदौरी कांदा पोहा—छननी से पानी निचोड़ने की ट्रिक, कुरकुरी मूंगफली, मीठा प्याज और सेव गार्निश, साथ में टाइमर और स्टोरेज टिप्स।"
+      description: "15 मिनट में बनाएं रुई जैसा सॉफ्ट इंदौरी कांदा पोहा—छननी से पानी निचोड़ने की ट्रिक, कुरकुरी मूंगफली, मीठा प्याज और सेव गार्निश, साथ में टाइमर।"
     }
   },
   'royal-shahi-pulao': {
     en: {
       title: "Shahi Vegetable Pulao (Nawabi, 50m) | Zaayka",
-      description: "Make Nawabi Shahi Vegetable Pulao in 50 minutes with saffron milk, ghee birista, cashews, raisins and soft paneer—layered-rice timers and festive serving tips."
+      description: "Make Nawabi Shahi Vegetable Pulao in 50 minutes with saffron milk, ghee birista, cashews, raisins and soft paneer—layered-rice timers and serving tips."
     },
     hi: {
       title: "शाही रॉयल पुलाव रेसिपी (नवाबी स्टाइल) | Zaayka",
@@ -483,31 +483,31 @@ export const RECIPE_SEO_OVERRIDES = {
   'tikka-dum-biryani': {
     en: {
       title: "Paneer Tikka Dum Biryani Recipe (70m) | Zaayka",
-      description: "Layer Paneer Tikka Dum Biryani in 70 minutes with smoky seared tikka, 70% parboiled basmati, saffron and a sealed dum—step timers, FAQs and ₹ cost included."
+      description: "Layer Paneer Tikka Dum Biryani in 70 minutes with smoky seared tikka, 70% parboiled basmati, saffron and a sealed dum—timers, FAQs and ₹ cost."
     },
     hi: {
       title: "पनीर टिक्का दम बिरयानी रेसिपी (70 मिनट) | Zaayka",
-      description: "70 मिनट में बनाएं पनीर टिक्का दम बिरयानी—स्मोकी टिक्का, 70% पकी बासमती, केसर और सीलबंद दम, साथ में लाइव स्टेप टाइमर, आम सवालों के जवाब और ₹ लागत का पूरा अनुमान।"
+      description: "70 मिनट में बनाएं पनीर टिक्का दम बिरयानी—स्मोकी टिक्का, 70% पकी बासमती, केसर और सीलबंद दम, साथ में लाइव स्टेप टाइमर, आम सवालों के जवाब और ₹ लागत का अनुमान।"
     }
   },
   'imli-ki-chutney': {
     en: {
       title: "Imli Ki Chutney Recipe (Sweet & Tangy) | Zaayka",
-      description: "Make glossy sweet-and-tangy Imli Ki Chutney in 45 minutes with tamarind, jaggery, roasted cumin and fennel—the perfect samosa, kachori and chaat dipping sauce."
+      description: "Make sweet-and-tangy Imli Ki Chutney in 45 minutes with tamarind, jaggery, roasted cumin and fennel—the perfect samosa, kachori and chaat dipping sauce."
     },
     hi: {
       title: "इमली की चटनी रेसिपी (खट्टी-मीठी सोंठ) | Zaayka",
-      description: "45 मिनट में बनाएं चमकदार खट्टी-मीठी इमली की चटनी—इमली, गुड़, भुना जीरा और सौंफ, समोसा, कचौरी और चाट के लिए परफेक्ट डिप, साथ में आसान स्टोरेज और सर्विंग टिप्स।"
+      description: "45 मिनट में बनाएं चमकदार खट्टी-मीठी इमली की चटनी—इमली, गुड़, भुना जीरा और सौंफ, समोसा, कचौरी और चाट के लिए परफेक्ट डिप।"
     }
   },
   'malai-kofta-curry': {
     en: {
       title: "Malai Kofta Curry Recipe (Restaurant Style) | Zaayka",
-      description: "Make silky restaurant-style Malai Kofta Curry in 65 minutes with paneer-cashew koftas in a strained tomato-cream makhani gravy—step timers and ₹ cost included."
+      description: "Make restaurant-style Malai Kofta Curry in 65 minutes with paneer-cashew koftas in a strained tomato-cream makhani gravy—step timers and ₹ cost included."
     },
     hi: {
       title: "मलाई कोफ्ता करी रेसिपी (रेस्टोरेंट स्टाइल) | Zaayka",
-      description: "65 मिनट में बनाएं रेस्टोरेंट जैसी मलाई कोफ्ता करी—काजू-किशमिश भरे पनीर कोफ्ते और छनी हुई टमाटर-मलाई मखनी ग्रेवी, साथ में टाइमर, स्टोरेज टिप्स और ₹ लागत अनुमान।"
+      description: "65 मिनट में बनाएं रेस्टोरेंट जैसी मलाई कोफ्ता करी—काजू-किशमिश भरे पनीर कोफ्ते और छनी हुई टमाटर-मलाई मखनी ग्रेवी, साथ में टाइमर और ₹ लागत अनुमान।"
     }
   }
 };

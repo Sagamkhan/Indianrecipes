@@ -27,11 +27,11 @@
 19. [Rava Uttapam Recipe Without Curd (5 Min Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
 20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjab (Highway Dhaba Classics)
 21. [Masala Maggi Recipe Street Style (7 Min)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
-22. [Bina Oven Tandoori Paneer Tikka on Tawa](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
+22. [Tandoori Paneer Tikka on Tawa (No Oven)](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
 23. [Halwai-Style Crispy Khasta Moong Dal Kachori](#recipe-halwai-style-crispy-khasta-moong-dal-kachori) — Rajasthani (Halwai Street Snacks)
 24. [Mumbai Street-Style Tawa Pulao with Leftover Rice](#recipe-mumbai-street-style-tawa-pulao-leftover-rice) — Street Food (Street-Style Rice & Quick Bowls)
 25. [Delhi Street-Style Crispy Aloo Tikki Chaat](#recipe-delhi-style-crispy-aloo-tikki-chaat) — Street Food (Delhi Street Chaat)
-26. [Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai](#recipe-bina-maida-atta-veg-momos-in-kadhai) — Indo-Chinese (Healthy Street Food & Dumplings)
+26. [Whole Wheat (Atta) Veg Momos in Kadhai (No Maida)](#recipe-bina-maida-atta-veg-momos-in-kadhai) — Indo-Chinese (Healthy Street Food & Dumplings)
 27. [Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special)](#recipe-sabudana-khichdi-navratri-vrat) — Maharashtrian (Vrat & Fasting Special)
 28. [Creamy Dal Makhani Recipe in Cooker (Restaurant Style)](#recipe-restaurant-style-dal-makhani-cooker) — Punjab (North Indian Special)
 29. [Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker](#recipe-dhaba-style-rajma-chawal-cooker) — Punjab (Punjabi Dhaba Special)
@@ -682,7 +682,7 @@ Always choose fresh, whole or split unsalted cashews that are dry and free from 
 The art of Kaju Katli hinges entirely on how you grind the cashews. Pulse your dry cashews in your mixer grinder in short two-second bursts. Running the grinder continuously heats up the nuts, releasing their natural oils and turning your powder into a greasy paste instead of fine flour. Sift the ground powder through a medium mesh to remove coarse bits. For the syrup, cook sugar and water to a single-string consistency (one-tar chasni). Once the cashew powder is stirred in, cook on low flame for only four to six minutes until the mixture leaves the sides of the pan. Overcooking dries out the fudge, making it hard and crumbly instead of smooth and pliable. Knead the warm dough gently for two minutes before rolling between parchment sheets.
 
 #### 5. Best Ways to Serve, Pair & Store
-Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Store Kaju Katli in an airtight container. Shelf life and refrigeration guidance: [needs real information from the author]. Serve at room temperature for a softer texture.
+Let the rolled sheet cool completely for fifteen minutes before cutting it into traditional diamond shapes using a sharp, lightly greased knife or pizza cutter. Arrange them neatly on a silver or brass platter for festive occasions. Store Kaju Katli in an airtight container. Serve at room temperature for a softer texture.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Kaju Katli and how do the built-in step timers work?**
@@ -781,7 +781,7 @@ Seek out coarsely ground gram flour, often labeled as 'Ladoo Besan' or 'Mota Bes
 Patience is the single most vital ingredient when roasting besan. The flour must be roasted in warm ghee on a gentle, low flame with continuous, rhythmic stirring for twenty-five to thirty minutes. You will know it is ready when the flour transforms from pale yellow to a warm golden-brown hue, becomes light and frothy, and releases an intoxicating nutty fragrance. When fully roasted, sprinkle two teaspoons of water over the hot besan; it will sizzle vigorously, creating millions of tiny granules that define the danedar texture. The most common mistake: adding the sugar while the roasted besan is still hot. If you mix sugar into hot besan, the sugar will melt into syrup, leaving you with runny paste that cannot be shaped into round ladoos. Always let it cool until just lukewarm.
 
 #### 5. Best Ways to Serve, Pair & Store
-Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Keep Besan Ladoo in an airtight container in a cool, dry place. Shelf life: [needs real information from the author]. They pair well with masala chai as a festive snack or gift.
+Shape the lukewarm mixture into smooth round balls by pressing firmly between your palms, garnishing the top of each ladoo with a sliver of toasted pistachio or sliced almond. Keep Besan Ladoo in an airtight container in a cool, dry place. They pair well with masala chai as a festive snack or gift.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Besan Ladoo Recipe (Danedar, Diwali Special) and how do the built-in step timers work?**
@@ -839,7 +839,7 @@ In a wide bowl, rub flour with warm desi ghee for 4 minutes until it resembles c
 
 #### Step 2: Slow Roast Khoya to Golden Brown (8 mins) [Heat: Low-Medium Flame]
 Crumble fresh mawa into a non-stick pan. Roast on low-medium flame with constant stirring for 6 to 8 minutes until it melts, turns light pinkish-brown, and begins to release fragrant milk fat. Turn off heat and transfer to a bowl.
-- **Chef Pro Tip**: Roasting mawa removes excess moisture and helps the filling stay drier during storage. Shelf life: [needs real information from the author].
+- **Chef Pro Tip**: Roasting mawa removes excess moisture and helps the filling stay drier during storage.
 - **Kitchen Caution**: Mawa scorches rapidly; keep flame strictly on low and stir non-stop.
 
 #### Step 3: Toast Coconut & Assemble Stuffing (5 mins) [Heat: Low Flame]
@@ -2259,7 +2259,7 @@ A: Toast the peanuts and vegetables first, then add just 1.5 cups of water for t
 ---
 
 <a id="recipe-bina-oven-tandoori-paneer-tikka-on-tawa"></a>
-## 22. Bina Oven Tandoori Paneer Tikka on Tawa
+## 22. Tandoori Paneer Tikka on Tawa (No Oven)
 - **Canonical URL**: https://www.zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa
 - **Hindi Title**: तवे पर बिना ओवन तंदूरी पनीर टिक्का
 - **Cuisine Region**: North Indian
@@ -2272,7 +2272,7 @@ A: Toast the peanuts and vegetables first, then add just 1.5 cups of water for t
 - **Nutrition Facts (Per Serving)**: 310 kcal, 19g Protein, 14g Carbs, 21g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Bina Oven Tandoori Paneer Tikka on Tawa takes approximately 25 minutes to prepare (15 mins prep, 10 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹216 (~₹72 per person). Core ingredients include Fresh Malai Paneer (Cut into 1.5-inch thick cubes), Thick Hung Curd (Hung in muslin for 20 mins), Roasted Gram Flour (Bhuna Besan - Slow toasted), Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked).
+Tandoori Paneer Tikka on Tawa takes approximately 25 minutes to prepare (15 mins prep, 10 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹216 (~₹72 per person). Core ingredients include Fresh Malai Paneer (Cut into 1.5-inch thick cubes), Thick Hung Curd (Hung in muslin for 20 mins), Roasted Gram Flour (Bhuna Besan - Slow toasted), Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked).
 
 ### Overview & Sensory Description
 Paneer and peppers sit in a thick spiced yogurt marinade, then hit a hot tawa for browned edges. You want charred spots, slightly blistered peppers and a smoky smell. Works as an appetizer or party platter.
@@ -2347,16 +2347,16 @@ The golden secret to restaurant-grade charring at home is high heat and cast-iro
 Slide the sizzling paneer tikka onto a warm platter, dust immediately with tangy chaat masala, and squeeze fresh lemon juice over the blistered edges. Serve hot alongside thinly sliced laccha pyaz (onion rings) tossed in lemon juice and black salt, accompanied by chilled green mint-coriander yogurt chutney. Paneer tikka is at its absolute prime sizzling straight from the skillet. If preparing ahead for a party, keep the skewered or marinated paneer refrigerated for up to twenty-four hours and sear right before guests arrive. Reheat any leftovers on a hot, dry tawa for two minutes rather than a microwave, which turns paneer chewy.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Bina Oven Tandoori Paneer Tikka on Tawa and how do the built-in step timers work?**
-A: Bina Oven Tandoori Paneer Tikka on Tawa requires a total of 25 minutes (15 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spiced yogurt marination, tawa searing, and smoky charring—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Tandoori Paneer Tikka on Tawa (No Oven) and how do the built-in step timers work?**
+A: Tandoori Paneer Tikka on Tawa (No Oven) requires a total of 25 minutes (15 minutes of active prep and 10 minutes of gentle cooking) for 3 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spiced yogurt marination, tawa searing, and smoky charring—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Bina Oven Tandoori Paneer Tikka on Tawa is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Tandoori Paneer Tikka on Tawa (No Oven) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Smoky charcoal char, roasted besan marinade, carom seeds & tangy chaat masala; (2) Visual cue: Vibrant crimson-orange paneer cubes with authentic dark tandoor blister spots; and (3) Doneness test: Marinade sets firm and sizzles; paneer softens throughout while holding shape. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Bina Oven Tandoori Paneer Tikka on Tawa?**
+**Q: What are the key ingredient measurements and recommended substitutions for Tandoori Paneer Tikka on Tawa (No Oven)?**
 A: Core ingredients for 3 servings feature Fresh Malai Paneer (Cut into 1.5-inch thick cubes), Thick Hung Curd (Hung in muslin for 20 mins), Roasted Gram Flour (Bhuna Besan - Slow toasted), Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If paneer is unavailable, swap with firm pressed tofu or button mushrooms; for the live charcoal smoke, a drop of smoked paprika or liquid smoke in the mustard oil provides instant wood-fired depth.
 
-**Q: How do I store leftover Bina Oven Tandoori Paneer Tikka on Tawa and what is the best reheating method?**
+**Q: How do I store leftover Tandoori Paneer Tikka on Tawa (No Oven) and what is the best reheating method?**
 A: Best enjoyed immediately off the tawa while sizzling hot. Leftovers store in an airtight container for up to 2 days. Reheat on a hot dry tawa for 2 minutes to restore blistered edges.
 
 **Q: Can leftover Tawa Paneer Tikka be used to make Paneer Tikka Dum Biryani?**
@@ -2450,7 +2450,7 @@ Use sifted all-purpose flour (maida) mixed with a pinch of ajwain and salt. Pure
 The dough for kachoris must be kneaded semi-soft and pliable—far softer than stiff samosa dough—so it can be pleated and flattened around the stuffing without tearing or creating thin leak spots. When flattening, use the heel of your palm to press gently from the center outward, leaving the center slightly thicker to cradle the spiced filling. The careful frying secret is temperature: slide kachoris into barely warm oil over the lowest possible flame. They must sit quietly on the bottom of the pan for eight to ten minutes before slowly floating to the surface like golden balls. Avoid these three fatal errors: frying in hot oil which produces unsightly surface blisters and raw interiors, over-grinding the dal into a fine paste, and failing to pinch the top pleats tightly which causes kachoris to burst open in the oil.
 
 #### 5. Best Ways to Serve, Pair & Store
-Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. Shelf life: [needs real information from the author]. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
+Poke a hole in the center of the crispy crown and serve hot filled with spicy hing-aloo rassa sabzi, tangy tamarind saunth chutney, and fresh mint chutney, garnished with fried green chilies. Because the moong dal filling is roasted dry, kachoris may stay crisp longer when stored in an airtight container at room temperature. To reheat, warm in an air fryer or oven at 160°C for a few minutes; avoid microwaving if you want to preserve crispness.
 
 ### Frequently Asked Questions (Kitchen FAQs)
 **Q: How long does it take to make Halwai Style Khasta Moong Dal Kachori and how do the built-in step timers work?**
@@ -2680,7 +2680,7 @@ A: Simmer strained seedless tamarind pulp with equal jaggery (gur), dry ginger p
 ---
 
 <a id="recipe-bina-maida-atta-veg-momos-in-kadhai"></a>
-## 26. Bina Maida Whole Wheat (Atta) Veg Momos in Kadhai
+## 26. Whole Wheat (Atta) Veg Momos in Kadhai (No Maida)
 - **Canonical URL**: https://www.zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai
 - **Hindi Title**: कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़
 - **Cuisine Region**: Indo-Chinese
@@ -2693,7 +2693,7 @@ A: Simmer strained seedless tamarind pulp with equal jaggery (gur), dry ginger p
 - **Nutrition Facts (Per Serving)**: 195 kcal, 7g Protein, 38g Carbs, 3g Fat, 5g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Bina Maida Whole Wheat takes approximately 32 minutes to prepare (20 mins prep, 12 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹135 (~₹45 per person). Core ingredients include Fine Whole Wheat Flour (Chakki Atta), Cabbage (Patta Gobhi - Extremely finely minced), Carrots (Gajar - Finely grated), Red Onion (Pyaz - Extremely finely minced).
+Whole Wheat takes approximately 32 minutes to prepare (20 mins prep, 12 mins cooking) and serves 3 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹135 (~₹45 per person). Core ingredients include Fine Whole Wheat Flour (Chakki Atta), Cabbage (Patta Gobhi - Extremely finely minced), Carrots (Gajar - Finely grated), Red Onion (Pyaz - Extremely finely minced).
 
 ### Overview & Sensory Description
 Thin whole-wheat wrappers are sealed around a vegetable filling and steamed until slightly translucent. The dough should feel soft, not sticky, and the filling should smell of ginger and garlic. A light snack or appetizer.
@@ -4094,7 +4094,7 @@ A: Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minu
 Bharwa-Style Karela Sabzi takes approximately 45 minutes to prepare (20 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹83 (~₹21 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
-Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery. This is a masala sabzi with onion; it is not the separate dry karela fry, which is cooked without a gravy.
+Bitter gourd tastes milder when you salt the slices first and let them sweat before cooking. This sabzi rubs salt into the karela, wipes it dry, then pan-fries the pieces before mixing them with onion and a few basic spices. The salting and the dry pan-fry are what keep the dish from tasting harsh or watery.
 
 ### Ingredients List (for 4 Servings)
 - 4 piece undefined [Vegetables]

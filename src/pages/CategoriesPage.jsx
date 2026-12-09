@@ -5,10 +5,10 @@ import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORIES = [
   { nameEn: 'Biryani & Rice Dishes', nameHi: 'शाही बिरयानी एवं पुलाव', slug: 'biryani-rice-dishes-recipes' },
-  { nameEn: 'Paneer Curries', nameHi: 'शाही पनीर करी', slug: 'paneer-curries-recipes' },
+  { nameEn: 'Paneer Recipes', nameHi: 'पनीर रेसिपीज़', slug: 'paneer-recipes' },
   { nameEn: 'Traditional Mithai & Sweets', nameHi: 'पारंपरिक भारतीय मिठाइयाँ', slug: 'mithai-sweets-recipes' },
   { nameEn: 'Homestyle Dal & Sabzi', nameHi: 'दाल एवं स्वादिष्ट सब्जी', slug: 'dal-sabzi-recipes' },
-  { nameEn: 'Street Food & Snacks', nameHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', slug: 'street-food-snacks-recipes' },
+  { nameEn: 'Street Food & Chaat', nameHi: 'स्ट्रीट फूड व चाट', slug: 'street-food-chaat' },
   { nameEn: 'South Indian Classics', nameHi: 'दक्षिण भारतीय खास पकवान', slug: 'south-indian-recipes' },
   { nameEn: 'North Indian Classics', nameHi: 'उत्तर भारतीय एवं अवधी', slug: 'north-indian-recipes' },
   { nameEn: 'Mughlai & Awadhi Feasts', nameHi: 'शाही मुगलई एवं अवधी दावत', slug: 'mughlai-recipes' }

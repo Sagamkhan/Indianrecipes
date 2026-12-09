@@ -40,8 +40,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/copyright             /hi/terms-and-conditions     301
 /ad-disclosure            /editorial-policy            301
 /hi/ad-disclosure         /hi/editorial-policy         301
-/cookie-policy            /privacy-policy              301
-/hi/cookie-policy         /hi/privacy-policy           301
 /fssai-policy             /editorial-policy            301
 /hi/fssai-policy          /hi/editorial-policy         301
 /return-refund-policy     /terms-and-conditions        301
@@ -56,6 +54,16 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/category/maharashtrian-recipes /hi/recipes          301
 /category/street-food-chaat-recipes /category/street-food-chaat 301
 /hi/category/street-food-chaat-recipes /hi/category/street-food-chaat 301
+/category/paneer-curries-recipes /category/paneer-recipes 301
+/hi/category/paneer-curries-recipes /hi/category/paneer-recipes 301
+/category/paneer-curries /category/paneer-recipes 301
+/hi/category/paneer-curries /hi/category/paneer-recipes 301
+/category/street-food-snacks-recipes /category/street-food-chaat 301
+/hi/category/street-food-snacks-recipes /hi/category/street-food-chaat 301
+/category/street-food-snacks /category/street-food-chaat 301
+/hi/category/street-food-snacks /hi/category/street-food-chaat 301
+/category/north-indian /category/north-indian-recipes 301
+/hi/category/north-indian /hi/category/north-indian-recipes 301
 /recipe/homestyle-chicken-curry /recipe/home-style-chicken-curry 301
 /hi/recipe/homestyle-chicken-curry /hi/recipe/home-style-chicken-curry 301
 /recipe/egg-curry         /recipe/anda-curry            301
