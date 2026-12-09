@@ -1824,9 +1824,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
          ========================================================================= */}
       <section id="photo-reviews" className="pt-2">
         <Suspense fallback={<div className="h-24 flex items-center justify-center text-xs text-neutral-400">Loading reviews...</div>}>
-          <PhotoReviewSection 
-            recipeId={recipe.id || recipe.slug || 'recipe'} 
-            recipeTitle={recipe.title} 
+          <PhotoReviewSection
+            recipeId={recipe.id || recipe.slug || 'recipe'}
+            recipeSlug={recipe.slug || recipe.id}
+            locale={currentLang}
+            recipeTitle={recipe.title}
           />
         </Suspense>
       </section>

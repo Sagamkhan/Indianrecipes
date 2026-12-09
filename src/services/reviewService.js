@@ -7,23 +7,53 @@ import { TABLES } from '../lib/supabase.js';
 const REVIEWS_TABLE = TABLES.REVIEWS || 'reviews';
 
 // Save a new review submission (status: "pending" by default — moderated before publishing)
+// Column names match supabase/rls-hardening.sql ("userName", not "name").
 export async function submitReview(reviewData) {
-  const { recipeSlug, locale, ...reviewFields } = reviewData;
+  const { recipeSlug, locale = 'en', name, userName, rating, comment, photoUrl, helpfulCount, authorId } = reviewData;
+
+  const payload = {
+    recipeSlug,
+    locale,
+    userName: userName || name || '',
+    rating: Number(rating) || 5,
+    comment: comment || '',
+    photoUrl: photoUrl || null,
+    helpfulCount: Number(helpfulCount) || 0,
+    status: 'pending', // ONLY approved reviews appear publicly
+    createdAt: new Date().toISOString()
+  };
+  if (authorId) payload.authorId = authorId;
 
   const { data, error } = await supabase
     .from(REVIEWS_TABLE)
-    .insert({
-      ...reviewFields,
-      recipeSlug,
-      locale,
-      status: 'pending', // ONLY approved reviews appear publicly
-      createdAt: new Date().toISOString()
-    })
+    .insert(payload)
     .select()
     .single();
 
   if (error) throw error;
   return data;
+}
+
+// Upload a review photo (WebP data URL from the client compressor) to the
+// public `review-photos` bucket under the signed-in user's own folder
+// (storage policy: review-photos/<auth.uid()>/<name>.webp, <=5MB, images only).
+// Returns the public URL, or throws.
+export async function uploadReviewPhoto({ dataUrl, userId }) {
+  if (!dataUrl || !userId) throw new Error('Missing photo data or user');
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const path = `${userId}/${crypto.randomUUID()}.webp`;
+  const { error } = await supabase.storage
+    .from('review-photos')
+    .upload(path, blob, { contentType: blob.type || 'image/webp', upsert: false });
+  if (error) throw error;
+  const { data } = supabase.storage.from('review-photos').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+// Submit a photo review: same moderated `reviews` table, with photoUrl.
+export async function submitPhotoReview(reviewData) {
+  return submitReview(reviewData);
 }
 
 // Get all approved reviews for a recipe (locale-specific)
@@ -77,11 +107,18 @@ export async function deleteReview(reviewId) {
   return;
 }
 
-// Increment helpful vote count for a review
+// Increment helpful vote count for a review (read-modify-write; low traffic)
 export async function incrementHelpful(reviewId) {
+  const { data: current, error: readError } = await supabase
+    .from(REVIEWS_TABLE)
+    .select('helpfulCount')
+    .eq('id', reviewId)
+    .single();
+  if (readError) throw readError;
+
   const { data, error } = await supabase
     .from(REVIEWS_TABLE)
-    .update({ helpfulCount: supabase.rn('helpfulCount') + 1 })
+    .update({ helpfulCount: (current.helpfulCount || 0) + 1 })
     .eq('id', reviewId)
     .select('helpfulCount')
     .single();

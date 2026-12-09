@@ -1129,8 +1129,9 @@ export default function CookingModePage({
             3. REAL-TIME PHOTO REVIEW & RATING SECTION ("I Made This!")
         ========================================================================= */}
         <div ref={photoReviewRef} className="mt-12 pt-8 border-t border-[#F2E8DC] dark:border-neutral-800">
-          <PhotoReviewSection 
-            recipeId={recipeId || 'biryani'} 
+          <PhotoReviewSection
+            recipeId={recipeId || 'biryani'}
+            recipeSlug={recipeId || 'biryani'}
             recipeTitle="Hyderabadi Dum Biryani"
             autoOpenForm={reviewFormAutoOpen}
           />

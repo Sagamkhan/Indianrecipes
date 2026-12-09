@@ -134,7 +134,7 @@ CREATE TABLE IF NOT EXISTS public.admin_settings (
 -- Seed default Admin Monetization Settings
 INSERT INTO public.admin_settings (key, value)
 VALUES 
-    ('adsense', '{"enabled": true, "client_id": "ca-pub-9876543210123456", "header_banner": true, "in_feed_ads": true, "recipe_footer": true}'::jsonb),
+    ('adsense', '{"enabled": false, "client_id": "", "header_banner": true, "in_feed_ads": true, "recipe_footer": true}'::jsonb),
     ('announcements', '{"active": true, "text": "Shubh Navratri! Explore special Vrat & Satvik recipes on Zaayka.", "link": "#festivals"}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
 

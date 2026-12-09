@@ -7,13 +7,53 @@ import {
 } from 'lucide-react';
 import { playStepCompleteChime } from '../utils/audioKitchenLazy';
 import { compressImageToWebP } from '../utils/imageCompressor';
+import { supabase, isConfigured } from '../lib/supabase';
+import { getApprovedReviews, submitPhotoReview, uploadReviewPhoto } from '../services/reviewService';
 
 
-export default function PhotoReviewSection({ 
-  recipeId = 'biryani', 
+export default function PhotoReviewSection({
+  recipeId = 'biryani',
   recipeTitle = 'Hyderabadi Dum Biryani',
-  autoOpenForm = false
+  autoOpenForm = false,
+  recipeSlug,
+  locale = 'en'
 }) {
+  const slug = recipeSlug || recipeId;
+  // Approved photo reviews from the Supabase `reviews` table (moderated).
+  // Empty until Supabase is configured and a review is approved.
+  const [remoteReviews, setRemoteReviews] = useState([]);
+  const [toastText, setToastText] = useState('');
+
+  useEffect(() => {
+    if (!isConfigured || !slug) return;
+    let mounted = true;
+    getApprovedReviews(slug, locale)
+      .then((rows) => {
+        if (!mounted) return;
+        const mapped = (Array.isArray(rows) ? rows : [])
+          .filter((r) => r.photoUrl)
+          .map((r) => ({
+            id: r.id,
+            remoteId: r.id,
+            source: 'remote',
+            userName: r.userName || 'Home Cook',
+            city: 'Verified Cook',
+            rating: Number(r.rating) || 5,
+            date: r.createdAt
+              ? new Date(r.createdAt).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+              : '',
+            outcomeTags: [],
+            comment: r.comment || '',
+            kitchenTip: '',
+            photoUrl: r.photoUrl,
+            helpfulCount: r.helpfulCount || 0
+          }));
+        setRemoteReviews(mapped);
+      })
+      .catch(() => { if (mounted) setRemoteReviews([]); });
+    return () => { mounted = false; };
+  }, [slug, locale]);
+
   // Only the visitor's own, locally submitted reviews. No seeded/fake reviews.
   const [reviews, setReviews] = useState(() => {
     const saved = localStorage.getItem(`zaayka_reviews_${recipeId}`);
@@ -97,7 +137,7 @@ export default function PhotoReviewSection({
     }
   };
 
-  const handlePostReview = (e) => {
+  const handlePostReview = async (e) => {
     e.preventDefault();
     if (!name.trim() || !comment.trim()) return;
 
@@ -113,47 +153,89 @@ export default function PhotoReviewSection({
       comment: comment.trim(),
       kitchenTip: kitchenTip.trim(),
       photoUrl: photoPreview || null,
-      helpfulCount: 0
+      helpfulCount: 0,
+      pendingModeration: false
     };
 
-    setTimeout(() => {
-      setReviews(prev => [newReview, ...prev]);
-      setIsSubmitting(false);
-      setShowSuccessToast(true);
-      setShowForm(false);
-      playStepCompleteChime();
+    // Backend path (only with a real Supabase session): upload the photo to
+    // the review-photos bucket and insert a pending (moderated) review row.
+    // Any failure falls back to the browser-local copy below.
+    let submittedRemote = false;
+    if (isConfigured) {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const uid = session?.user?.id;
+        if (uid) {
+          let remotePhotoUrl = null;
+          if (photoPreview) {
+            remotePhotoUrl = await uploadReviewPhoto({ dataUrl: photoPreview, userId: uid });
+          }
+          const row = await submitPhotoReview({
+            recipeSlug: slug,
+            locale,
+            userName: name.trim(),
+            rating: Number(rating) || 5,
+            comment: comment.trim() + (kitchenTip.trim() ? `\n\nSecret Twist: ${kitchenTip.trim()}` : ''),
+            photoUrl: remotePhotoUrl,
+            authorId: uid
+          });
+          newReview.pendingModeration = true;
+          newReview.remoteId = row?.id || null;
+          submittedRemote = true;
+        }
+      } catch (err) {
+        console.warn('Photo review backend submit failed, saving locally:', err?.message || err);
+      }
+    }
 
-      // Reset form
-      setName('');
-      setComment('');
-      setKitchenTip('');
-      setPhotoPreview(null);
-      setSelectedTags(['✅ Turned Out Perfect']);
+    setReviews(prev => [newReview, ...prev]);
+    setIsSubmitting(false);
+    setToastText(submittedRemote
+      ? '🎉 Submitted! Your photo review will appear in the community feed after moderation. It is saved on this device meanwhile.'
+      : '');
+    setShowSuccessToast(true);
+    setShowForm(false);
+    playStepCompleteChime();
 
-      setTimeout(() => setShowSuccessToast(false), 4000);
-    }, 400);
+    // Reset form
+    setName('');
+    setComment('');
+    setKitchenTip('');
+    setPhotoPreview(null);
+    setSelectedTags(['✅ Turned Out Perfect']);
+
+    setTimeout(() => setShowSuccessToast(false), 5000);
   };
 
   const handleHelpfulClick = (reviewId) => {
     if (helpfulVoted[reviewId]) return;
     setHelpfulVoted(prev => ({ ...prev, [reviewId]: true }));
-    setReviews(prev => prev.map(r => 
+    setReviews(prev => prev.map(r =>
+      r.id === reviewId ? { ...r, helpfulCount: (r.helpfulCount || 0) + 1 } : r
+    ));
+    setRemoteReviews(prev => prev.map(r =>
       r.id === reviewId ? { ...r, helpfulCount: (r.helpfulCount || 0) + 1 } : r
     ));
   };
 
+  // Visitor's own (local) reviews first, then approved community reviews.
+  const displayReviews = [
+    ...reviews,
+    ...remoteReviews.filter(rr => !reviews.some(r => r.remoteId && r.remoteId === rr.id))
+  ];
+
   // Filtered reviews
-  const filteredReviews = reviews.filter(rev => {
+  const filteredReviews = displayReviews.filter(rev => {
     if (activeFilter === 'photos') return !!rev.photoUrl;
     if (activeFilter === 'highest') return rev.rating === 5;
     return true;
   });
 
   const averageRating = (
-    reviews.reduce((acc, r) => acc + r.rating, 0) / (reviews.length || 1)
+    displayReviews.reduce((acc, r) => acc + r.rating, 0) / (displayReviews.length || 1)
   ).toFixed(1);
 
-  const reviewsWithPhotos = reviews.filter(r => !!r.photoUrl);
+  const reviewsWithPhotos = displayReviews.filter(r => !!r.photoUrl);
 
   return (
     <section className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm p-6 sm:p-10 space-y-8 font-sans">
@@ -190,7 +272,7 @@ export default function PhotoReviewSection({
         <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 flex items-center justify-between animate-fade-in">
           <div className="flex items-center gap-2 text-xs font-bold">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <span>🎉 Shabaash! Your photo and review have been published to the community feed!</span>
+            <span>{toastText || '🎉 Shabaash! Your photo and review have been published to the community feed!'}</span>
           </div>
           <button onClick={() => setShowSuccessToast(false)} className="text-emerald-700 hover:text-emerald-900">
             <X className="w-4 h-4" />
@@ -208,7 +290,7 @@ export default function PhotoReviewSection({
               <Sparkles className="w-4 h-4 text-[#F97316]" />
               <span>Share Your Cooking Result</span>
             </h3>
-            <span className="text-xs text-[#6B7280]">No Login Required • Public Cook Badge</span>
+            <span className="text-xs text-[#6B7280]">Real home cooks only • No fake reviews</span>
           </div>
 
           {/* 1. Live Camera / Gallery Upload Box */}
@@ -425,12 +507,12 @@ export default function PhotoReviewSection({
          ========================================================================= */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
         <div className="flex items-center gap-3">
-          {reviews.length > 0 ? (
+          {displayReviews.length > 0 ? (
             <>
               <div className="flex items-center gap-1.5 text-base font-black text-[#1F2937] dark:text-white">
                 <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
                 <span>{averageRating}</span>
-                <span className="text-xs font-normal text-[#6B7280]">({reviews.length} reviews)</span>
+                <span className="text-xs font-normal text-[#6B7280]">({displayReviews.length} reviews)</span>
               </div>
             </>
           ) : (
@@ -470,7 +552,7 @@ export default function PhotoReviewSection({
           <div className="p-8 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-center space-y-2">
             <Camera className="w-10 h-10 text-[#C2410C] dark:text-orange-400 mx-auto opacity-70" />
             <p className="text-sm font-bold text-[#1F2937] dark:text-white">
-              {reviews.length === 0 ? 'No photo reviews yet' : 'No reviews matching this filter'}
+              {displayReviews.length === 0 ? 'No photo reviews yet' : 'No reviews matching this filter'}
             </p>
             <p className="text-xs text-neutral-600 dark:text-neutral-300">Be the first to share a photo of your cooked dish!</p>
           </div>
@@ -495,6 +577,11 @@ export default function PhotoReviewSection({
                       <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 text-[10px] font-bold">
                         ✓ Made This
                       </span>
+                      {rev.pendingModeration && (
+                        <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-[10px] font-bold">
+                          ⏳ Pending moderation
+                        </span>
+                      )}
                     </div>
                     <span className="text-[11px] text-[#6B7280]">{rev.city || 'Verified Cook'} • {rev.date}</span>
                   </div>
