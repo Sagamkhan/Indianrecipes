@@ -410,14 +410,14 @@ const FESTIVAL_RECIPES = [
   // Onam Sadya & Feasts
   {
     id: 'onam-1',
-    slug: 'butter-chicken',
-    title: 'Butter Chicken (Murgh Makhani)',
+    slug: 'curd-rice',
+    title: 'Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
-    image_url: '/images/recipes/butter-chicken.webp',
+    image_url: '/images/recipes/curd-rice.webp',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
     cuisine_region: 'Punjabi',
     dietary_type: 'non_veg',
@@ -436,14 +436,14 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'onam-2',
-    slug: 'paneer-butter-masala',
-    title: 'Shahi Paneer Butter Masala',
+    slug: 'veg-pulao',
+    title: 'Veg Pulao Recipe (Ghee Basmati, 50 Min)',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    image_url: '/images/recipes/paneer-butter-masala.webp',
+    image_url: '/images/recipes/veg-pulao.webp',
     description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -462,14 +462,14 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'onam-3',
-    slug: 'chole-bhature',
-    title: 'Authentic Amritsari Pindi Chole & Bhature',
+    slug: 'mix-veg-sabzi',
+    title: 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '25 min',
     cookTime: '35 min',
     difficulty: 'Medium',
-    image_url: '/images/recipes/chole-bhature.webp',
+    image_url: '/images/recipes/mix-veg-sabzi.webp',
     description: 'Dark, spice-rich chickpeas slow-cooked with tea leaf decoction and anardana, served alongside balloon-puffed crispy bhaturas.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -490,14 +490,14 @@ const FESTIVAL_RECIPES = [
   // Pongal & Makar Sankranti
   {
     id: 'pongal-1',
-    slug: 'crispy-samosa',
-    title: 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
+    slug: 'bhandare-wali-aloo-tamatar-sabzi-cooker',
+    title: 'Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    image_url: '/images/recipes/crispy-samosa.webp',
+    image_url: '',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -516,8 +516,8 @@ const FESTIVAL_RECIPES = [
   },
   {
     id: 'pongal-2',
-    slug: 'punjabi-kadhi-pakora',
-    title: 'Punjabi Kadhi Pakora (Besan Curry with Fritters)',
+    slug: 'royal-shahi-pulao',
+    title: 'Shahi Pulao (Nawabi Saffron Rice)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '15 min',
@@ -877,8 +877,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             {/* Subtitle — unique value-prop copy (no longer repeats the About/Footer mission paragraph) */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
               {currentLang === 'hi'
-                ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
-                : 'Tested in real kitchens, timed to the minute, and scaled to your family.'}
+                ? 'मिनट में टाइम किया, और परिवार के अनुसार सर्विंग में ढाला हुआ।'
+                : 'Timed to the minute, and scaled to your family.'}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}

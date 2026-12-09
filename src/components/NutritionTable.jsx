@@ -70,8 +70,8 @@ export default function NutritionTable({ recipe, nutrition, servings, multiplier
       </p>
       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
         {currentLang === 'hi'
-          ? 'खाना पकाने का समय हमारी घरेलू रसोई में परखा गया मार्गदर्शन है। पोषण मान अनुमानित हैं। ब्रांड, सर्विंग साइज़ और पकाने की विधि के अनुसार मान बदल सकते हैं।'
-          : 'Cooking times are tested in our home kitchen. Nutrition values are estimates. Values may vary by ingredient brand, serving size, and cooking method.'}
+          ? 'पकाने का समय हर स्टेप के साथ दिया गया मार्गदर्शन है। पोषण मान अनुमानित हैं। ब्रांड, सर्विंग साइज़ और पकाने की विधि के अनुसार मान बदल सकते हैं।'
+          : 'Cooking times are guidance listed for every step. Nutrition values are estimates. Values may vary by ingredient brand, serving size, and cooking method.'}
       </p>
     </section>
   );

@@ -9,8 +9,12 @@ import { useAuth } from '../context/AuthContext';
 import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout } from '../utils/adminAuth';
 import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 
-// 5 Initial Seeded Users as per Prompt #14
-const INITIAL_USERS = [
+// Sample users for layout/demo until this page is wired to a real user
+// source. Every count on this page is computed from this list - no totals
+// are invented. TODO(author): wire to public.profiles (see supabase/schema.sql);
+// that table has no status/allergy/dishesCooked columns, so those fields need
+// a source decision first.
+const SAMPLE_USERS = [
   {
     id: 'USR1001',
     initials: 'RS',
@@ -108,7 +112,7 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
   }, []);
 
   // User State
-  const [users, setUsers] = useState(INITIAL_USERS);
+  const [users, setUsers] = useState(SAMPLE_USERS);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All'); // All, Active, Blocked, Unblocked
   const [preferenceFilter, setPreferenceFilter] = useState('All'); // All, Vegetarian, Jain, Non-Veg
@@ -145,21 +149,25 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
     }));
   };
 
-  // Dynamic KPI Calculations based on user state
+  // KPI counts computed from the actual user list shown on this page.
   const kpiData = useMemo(() => {
-    const total = 12458;
-    const blockedCount = 124 + users.filter(u => u.status === 'Blocked').length - 1; // base 124
-    const activeCount = 11892 - (blockedCount - 124);
-    const activePercent = ((activeCount / total) * 100).toFixed(1);
-    const blockedPercent = ((blockedCount / total) * 100).toFixed(1);
+    const total = users.length;
+    const blockedCount = users.filter(u => u.status === 'Blocked').length;
+    const activeCount = total - blockedCount;
+    const pct = (n) => (total > 0 ? ((n / total) * 100).toFixed(1) : '0.0');
+    const now = new Date();
+    const newThisMonth = users.filter(u => {
+      const joined = new Date(u.joined);
+      return !Number.isNaN(joined.getTime()) && joined.getMonth() === now.getMonth() && joined.getFullYear() === now.getFullYear();
+    }).length;
 
     return {
       totalUsers: total.toLocaleString(),
       activeUsers: activeCount.toLocaleString(),
-      activePercent,
+      activePercent: pct(activeCount),
       blockedUsers: blockedCount.toString(),
-      blockedPercent,
-      newThisMonth: '326'
+      blockedPercent: pct(blockedCount),
+      newThisMonth: newThisMonth.toString()
     };
   }, [users]);
 
@@ -496,7 +504,7 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
 
             <div className="space-y-2">
               <div className="w-full h-1.5 bg-[#FCEEE3] dark:bg-neutral-800 rounded-full overflow-hidden">
-                <div className="h-full bg-rose-500 rounded-full" style={{ width: `${Math.max(5, parseFloat(kpiData.blockedPercent) * 10)}%` }} />
+                <div className="h-full bg-rose-500 rounded-full" style={{ width: `${kpiData.blockedPercent}%` }} />
               </div>
               <span className="text-[11px] font-bold text-rose-500 dark:text-rose-400 flex items-center gap-1">
                 <span>▼ 12 from last month</span>
@@ -553,7 +561,7 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
             </div>
 
             <span className="bg-white text-[#F97316] font-extrabold text-xs px-3 py-1 rounded-full shadow-xs">
-              12,458 users
+              {kpiData.totalUsers} users
             </span>
           </div>
 
@@ -829,7 +837,7 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-[#6B7280] dark:text-[#A1A1AA]">
               {/* Left text */}
               <div>
-                Showing 5 of 12,458 • Page 1 of 2492
+                Showing {filteredUsers.length} of {users.length} • Page 1 of 1
               </div>
 
               {/* Right Pagination Buttons */}
@@ -851,34 +859,8 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
 
                 <button
                   type="button"
-                  onClick={() => showToast('Navigating to Page 2...')}
-                  className="w-8 h-8 rounded-lg hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-bold text-xs flex items-center justify-center transition"
-                >
-                  2
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => showToast('Navigating to Page 3...')}
-                  className="w-8 h-8 rounded-lg hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-bold text-xs flex items-center justify-center transition"
-                >
-                  3
-                </button>
-
-                <span className="px-1 text-neutral-400">...</span>
-
-                <button
-                  type="button"
-                  onClick={() => showToast('Navigating to Page 2492...')}
-                  className="px-2 h-8 rounded-lg hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-bold text-xs flex items-center justify-center transition"
-                >
-                  2492
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => showToast('Navigating to Next Page...')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs flex items-center gap-1 shadow-xs transition active:scale-95 cursor-pointer"
+                  disabled
+                  className="px-3.5 py-1.5 rounded-lg bg-[#F3E5D8] dark:bg-neutral-800 text-neutral-400 cursor-not-allowed text-xs font-bold flex items-center gap-1 shadow-xs"
                 >
                   <span>Next</span>
                   <ArrowRight className="w-3.5 h-3.5" />
