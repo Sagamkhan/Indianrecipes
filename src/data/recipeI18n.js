@@ -826,10 +826,19 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
     };
   });
 
-  // Localized steps
+  // Localized steps: newer recipes store title_en/instruction_en/tip_en (+_hi);
+  // older recipes store plain title/instruction/tip/caution. Normalize to the
+  // plain fields every renderer reads, per language, with EN fallback.
   const localizedSteps = (recipe.steps || []).map(st => {
+    const pick = (hi, en, plain) => (isHi ? (hi || en || plain || '') : (en || plain || hi || ''));
     return {
       ...st,
+      title: pick(st.title_hi, st.title_en, st.title),
+      instruction: pick(st.instruction_hi, st.instruction_en, st.instruction),
+      tip: pick(st.tip_hi, st.tip_en, st.tip),
+      ...(st.caution || st.caution_en || st.caution_hi
+        ? { caution: pick(st.caution_hi, st.caution_en, st.caution) }
+        : {}),
       time_display: formatTimeDisplay(st.time_display, lang),
       heat_level: formatFlame(st.heat_level, lang)
     };
