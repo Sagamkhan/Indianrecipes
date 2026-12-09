@@ -8289,6 +8289,128 @@ const RAW_RECIPES = [
       }
     ]
   },
+  {
+    id: 'rec-induction-veg-pulao',
+    slug: 'induction-veg-pulao',
+    date_published: '2026-12-09',
+    date_modified: '2026-12-09',
+    title: 'Induction Veg Pulao: Fluffy Rice on an Induction Cooktop',
+    title_hi: 'इंडक्शन वेज पुलाव: इंडक्शन कुकटॉप पर खिला चावल',
+    title_ur: 'انڈکشن ویجیٹیبل پلاؤ',
+    description: 'Vegetable pulao cooked fully in a pan on an induction cooktop, without a pressure cooker or gas. The water ratio, lid steaming and bottom heat differ from the stovetop version, so stages are timed here for induction.',
+    description_hi: 'इंडक्शन कुकटॉप पर एक ही पैन में पूरी तरह पका वेज पुलाव, बिना प्रेशर कुकर या गैस के। पानी का अनुपात, ढक्कन की भाप और तल की गरमी चूल्हा संस्करण से अलग होती है, इसलिए चरण यहाँ इंडक्शन के लिए समयबद्ध हैं।',
+    cuisine_region: 'North Indian',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'Fiber-Rich', 'One-Pot Meal'],
+    category_label: 'Comfort & Family Feast',
+    difficulty: 'Easy',
+    prep_time_mins: 20,
+    cook_time_mins: 30,
+    cook_time_display: '30 min',
+    servings: 4,
+    featured_today: false,
+    festival_tags: ['Lunch', 'Kids Friendly', 'Comfort Food', 'Sunday Meal', 'Onam Special'],
+    image_url: '',
+    image_placeholder: true,
+    substitution_tip: 'Add fried paneer cubes or roasted cashews for a richer texture and protein boost.',
+    finishing_notes: {
+      best_served_with: 'Boondi Raita, mixed vegetable raita, roasted papad, and spicy mango pickle.',
+      storage_and_reheating: 'Refrigerate in an airtight container and reheat covered until hot through. Storage duration for this version has not been tested.'
+    },
+    ingredients: [
+      { name: 'Aged Basmati Rice', quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Mixed Vegetables (Carrot, Beans, Florets)', quantity: 1.5, unit: 'cups', category: 'Vegetables' },
+      { name: 'Sweet Green Peas (Matar)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Onion (Sliced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Shahi Jeera (Caraway Seeds)', quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon)', quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander', quantity: 0.25, unit: 'cup', category: 'Herbs' },
+      { name: 'Slit Green Chilies', quantity: 2, unit: 'piece', category: 'Vegetables' }
+    ],
+    steps: [
+      {
+        step_number: 1,
+        title: 'Rinse and Soak the Basmati',
+        title_hi: 'बासमती धोएँ और भिगोएँ',
+        time_display: '20 mins',
+        heat_level: 'No Heat',
+        timer_seconds: 1200,
+        instruction: 'Wash the aged basmati gently in cool water three times until the water runs almost clear. Soak in fresh water for 20 minutes, then drain completely.',
+        instruction_hi: 'पुरानी बासमती को ठंडे पानी में तीन बार धीरे धोएँ जब तक पानी लगभग साफ़ न बहने लगे। ताज़े पानी में 20 मिनट भिगोएँ, फिर पूरी तरह निकालें।'
+      },
+      {
+        step_number: 2,
+        title: 'Heat Pan and Temper Spices',
+        title_hi: 'पैन गरम करें और मसाले तड़काएँ',
+        time_display: '3 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 180,
+        instruction: 'Heat the desi ghee in a wide, heavy pan on medium heat (about setting 5-6 on most induction models). Add shahi jeera, whole spices and slit green chilies. Let them crackle and turn fragrant, about 40 seconds.',
+        instruction_hi: 'चौड़े, भारी पैन में मध्यम हीट (ज़्यादातर इंडक्शन मॉडल पर सेटिंग 5-6 के आसपास) पर देसी घी गरम करें। शाही जीरा, खड़े मसाले और चीरी हरी मिर्च डालें। लगभग 40 सेकंड चटकने और खुशबूदार होने दें।'
+      },
+      {
+        step_number: 3,
+        title: 'Sauté Onion and Vegetables',
+        title_hi: 'प्याज़ और सब्ज़ियाँ भूनें',
+        time_display: '4 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 240,
+        instruction: 'Add the sliced onion and cook until light golden. Stir in the mixed vegetables and peas and sauté for 2 minutes, keeping them crisp.',
+        instruction_hi: 'कटा प्याज़ डालें और हल्का सुनहरा होने तक पकाएँ। मिली-जुली सब्ज़ियाँ और मटर चलाएँ और कुरकुरी रखते हुए 2 मिनट भूनें।'
+      },
+      {
+        step_number: 4,
+        title: 'Coat the Rice in Ghee',
+        title_hi: 'चावल को घी में लपेटें',
+        time_display: '2 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 120,
+        instruction: 'Add the drained soaked rice. Sauté gently for 1-2 minutes so every grain is coated in spiced ghee. Stir softly from the sides.',
+        instruction_hi: 'निकाला भिगोया चावल डालें। 1-2 मिनट धीरे भूनें ताकि हर दाना मसालेदार घी से लिपट जाए। किनारों से नरमी से चलाएँ।'
+      },
+      {
+        step_number: 5,
+        title: 'Add Hot Water and Boil',
+        title_hi: 'गरम पानी डालें और उबालें',
+        time_display: '5 mins',
+        heat_level: 'High Flame',
+        timer_seconds: 300,
+        instruction: 'Pour in 3.5 cups boiling hot water and 1.5 tsp salt. Add mint, coriander and a squeeze of lemon juice. Bring to a rapid boil on high heat (about setting 8-9).',
+        instruction_hi: '3.5 कप खौलता पानी और 1.5 छोटा चम्मच नमक डालें। पुदीना, धनिया और नींबू का रस निचोड़ें। तेज़ हीट (सेटिंग 8-9 के आसपास) पर तेज़ उबाल लाएँ।'
+      },
+      {
+        step_number: 6,
+        title: 'Simmer Covered on Low',
+        title_hi: 'ढककर धीमी आंच पर उबालें',
+        time_display: '8 mins',
+        heat_level: 'Low Flame',
+        timer_seconds: 480,
+        instruction: 'Lower to low heat (about setting 3). Cover with the lid and simmer undisturbed for 8 minutes until the water is absorbed and small steam holes form on top.',
+        instruction_hi: 'हीट धीमी कर दें (सेटिंग 3 के आसपास)। ढक्कन लगाएँ और बिना छुए 8 मिनट उबालें जब तक पानी सोख न जाए और ऊपर छोटी भाप छेद न बन जाएँ।'
+      },
+      {
+        step_number: 7,
+        title: 'Dum on Lowest Heat',
+        title_hi: 'सबसे कम हीट पर दम दें',
+        time_display: '5 mins',
+        heat_level: 'Lowest Flame',
+        timer_seconds: 300,
+        instruction: 'Keep the lid closed and cook on the lowest setting for 5 minutes so residual steam finishes the grains.',
+        instruction_hi: 'ढक्कन बंद रखें और सबसे कम सेटिंग पर 5 मिनट पकाएँ ताकि बची भाप दानों को समाप्त करे।'
+      },
+      {
+        step_number: 8,
+        title: 'Rest, Fluff and Serve',
+        title_hi: 'आराम दें, फुलाएँ और परोसें',
+        time_display: '5 mins',
+        heat_level: 'Flame Off',
+        timer_seconds: 300,
+        instruction: 'Turn off the heat and rest covered for 5 minutes. Open the lid, fluff gently with a fork from the edges, and serve hot.',
+        instruction_hi: 'आंच बंद करें और ढका हुआ 5 मिनट आराम दें। ढक्कन खोलें, किनारों से कांटे से धीरे फुलाएँ, और गरम परोसें।'
+      }
+    ]
+  },
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

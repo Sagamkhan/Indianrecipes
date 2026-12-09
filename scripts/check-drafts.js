@@ -18,7 +18,6 @@ const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const dataSlugs = new Set(INITIAL_RECIPES.map((r) => r.slug));
 
 const DRAFT_SLUGS = [
-  'induction-veg-pulao',
   'induction-dal-tadka-pan',
   'malai-barfi',
 ];
