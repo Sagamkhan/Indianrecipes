@@ -1,53 +1,82 @@
-# Recovery inventory — unfinished / unpushed work
+# Recovery inventory — prior work (this run)
 
-**Date:** 2026-12-09 · **Base:** `origin/main` @ `00d3f46` (Merge PR #13)
-**Working branch:** `feature/zaayka-complete-fixes` (created from `origin/main` for this run)
-**Method (Part A1):** `git status`, `git diff`, `git diff --staged`, `git status --porcelain`,
-`git ls-files --others --exclude-standard`, `git stash list`, `git branch -vv`, `git branch -r`,
-`git fetch --all --prune`, `git log --branches --not --remotes --oneline`, `git worktree list`,
-scratch scan (`/tmp-*`, `scratch`, `draft`, `*.bak`, `*.orig`, `*~`).
+**Date:** 2026-12-09 · **Base:** `origin/main` @ `6a087e9` (Merge PR #17)
+**Working branch:** `feature/zaayka-full-implementation` (created from `origin/main`)
+**Method:** `git status`, `git diff`, `git diff --staged`, `git status --porcelain`,
+`git ls-files --others --exclude-standard`, `git stash list`, `git branch -vv`,
+`git fetch --all --prune`, `git branch -r`, `git log --branches --not --remotes --oneline`,
+`git worktree list`, scratch-folder scan (`/tmp-*`, `scratch`, `draft`, `*.bak`, `*.orig`).
+
+## Repository profile (Section 1 discovery)
+
+- **Framework/build:** React 18 + Vite 6 SPA (`package.json`), custom static prerender
+  (`scripts/prerender-seo.mjs`, `npm run build` = vite build + prerender). No lint script exists.
+- **Tests:** no test-runner framework; `npm test` chains custom Node check scripts in `scripts/`.
+- **Deployment:** Vercel (`vercel.json` rewrites/redirects/headers) with Netlify-compatible
+  `public/_redirects`; prerendered `dist/` is served statically.
+- **Recipe data:** `src/data/initialRecipes.js` (59 recipes on current main after PR #17 —
+  52 placeholder photos, 7 verified-correct local photos in `public/images/recipes/`).
+- **Routes:** `src/App.jsx` (path routing, EN default + `/hi` via `stripLangPrefix`).
+- **Metadata/SEO:** `src/utils/seoMetadata.js`, `scripts/generate-sitemap.js` →
+  `public/sitemap.xml` + `sitemap-pages.xml` + `sitemap-posts.xml`, `public/robots.txt`,
+  `public/ads.txt` (placeholder publisher line present), footer `src/components/Footer.jsx`,
+  homepage `src/pages/HomePage.jsx`, categories via `CategoryDetailPage` + prerender defs.
 
 ## Summary counts
 
 | Category | Count |
 |---|---|
-| Uncommitted changes (unstaged or staged) | 0 |
+| Uncommitted changes | 0 |
 | Stashes | 0 |
-| Unpushed commits (local branches not on any remote) | 0 |
+| Unpushed commits (`git log --branches --not --remotes`) | 0 |
 | Untracked non-ignored files | 0 |
-| Worktrees besides the main checkout | 0 |
-| Items to cherry-pick / apply onto the working branch | 0 (everything kept is already merged into base) |
-| Unknown items | 0 |
+| Extra worktrees | 0 |
+| Items to cherry-pick onto the working branch | 0 (all kept work is already merged into base) |
+| Unknown items | 1 (`feature/seo-ux-overhaul`, see row below — kept untouched on remote, not applied) |
+
+Local `main` was 6 commits behind `origin/main` at discovery (stale local ref only, working
+tree clean); the working branch is created directly from `origin/main`, so no work is lost.
 
 ## Inventory rows
 
 | Location | Type | Files touched | What it does | Status | Keep or discard |
 |---|---|---|---|---|---|
-| Working tree (`main` @ `00d3f46`) | uncommitted | — | `git status` clean; `git diff` and `git diff --staged` empty | Complete | n/a — nothing to carry |
+| Working tree @ `origin/main` `6a087e9` | uncommitted | — | Clean; status/diff/staged all empty | Complete | n/a |
 | Stashes | stash | — | `git stash list` empty | Complete | n/a |
-| `feature/unique-recipe-images` (local + `origin/`) | branch (merged, pushed) | 40 files (PR #1) | Tasks A–G: image dedupe/placeholders, single time source, unverified-rating removal, fabricated-content removal | Complete — merged via PR #1 | Keep on remote; already in base. Not deleted (ground rule 2) |
-| `feature/image-dedupe-audit` (local + `origin/`) | branch (merged, pushed) | 5 files (PR #2) | Report-only image-hash audit (`scripts/audit-images.mjs`, `reports/image-hashes.csv`) | Complete — merged via PR #2 | Keep on remote; already in base |
-| `feature/remove-seeded-ratings` (local + `origin/`) | branch (merged, pushed) | 3 files (PR #4) | Deletes seeded `rating`/`reviews_count` from recipe data + guard | Complete — merged via PR #4 | Keep on remote; already in base |
-| `feature/authorpage-claim-cleanup` (local + `origin/`) | branch (merged, pushed) | 7 files (PR #5) | Removes unverifiable 4-stage testing claims (Author/Legal/prerender, EN+HI) + guard | Complete — merged via PR #5 | Keep on remote; already in base |
-| `feature/admin-real-counts` (local + `origin/`) | branch (merged, pushed) | 3 files (PR #6) | Admin user counts computed from the real list; fabricated 12,458 totals removed | Complete — merged via PR #6 | Keep on remote; already in base |
-| `feature/dashboard-history-wiring` (local + `origin/`) | branch (merged, pushed) | 2 files (PR #7) | Dashboard calendar/activity wired to real localStorage history | Complete — merged via PR #7 | Keep on remote; already in base |
-| `feature/festival-tag-alignment` (local + `origin/`) | branch (merged, pushed) | 5 files (PR #8) | Festival tags aligned + homepage card replacements + `check-festival` guard | Complete — merged via PR #8 | Keep on remote; already in base |
-| `feature/festival-calendar-cards` (local + `origin/`) | branch (merged, pushed) | 3 files (PR #9) | Broken calendar card slugs (`mutton-biryani`, `seviyan-kheer`) resolved | Complete — merged via PR #9 | Keep on remote; already in base |
-| `feature/photo-briefs` (local + `origin/`) | branch (merged, pushed) | 5 files (PR #10) | Generated photo work list for 43 placeholder recipes + file-existence guard | Complete — merged via PR #10 | Keep on remote; already in base |
-| `feature/owner-actions-pack` (local + `origin/`) | branch (merged, pushed) | 2 files (PR #11) | Consolidated owner-blocked items with exact asks (`docs/owner-actions.md`) | Complete — merged via PR #11 | Keep on remote; already in base |
-| `feature/seo-essentials-port` (local + `origin/`) | branch (merged, pushed) | 13 files (PR #12) | Ports PR #3 essentials (check-meta/check-policy, homepage copy, jump bar, footer links) onto merged main | Complete — merged via PR #12 | Keep on remote; already in base |
-| `feature/lighthouse-env-note` (local + `origin/`) | branch (merged, pushed) | 2 files (PR #13) | Records verified Lighthouse attempt (cannot run in this aarch64/Android env) | Complete — merged via PR #13 | Keep on remote; already in base |
-| `feature/seo-ux-overhaul` (local + `origin/`) | branch (closed PR #3, not merged) | 39 files (PR #3, closed unmerged) | Earlier SEO/UX overhaul on a pre-trust-fix tree, incl. an extra `masoor-dal-tadka` recipe with a stock photo + seeded rating. Essentials were ported to main via PR #12; the branch itself was closed as superseded with an explanatory comment | Partial (superseded) | **Do not cherry-pick.** Branch kept on remote untouched (ground rule 2). Nothing from it is applied in this run |
-| `.env` (repo root) | untracked (ignored) | — | Local environment file (gitignored via `git check-ignore`). Values not read or copied | Unknown (intentionally not inspected) | Discard from final work — never committed (ground rule 5) |
-| `dist/` | untracked (ignored) | generated build output | Last local build artifacts (224 prerendered pages). Gitignored; 0 tracked files under `dist/` | Complete (generated) | Discard from final work — regenerated by `npm run build` |
-| `reports/audit-images-cache/` | untracked (ignored) | downloaded image cache | SHA-256 audit download cache (see `reports/image-audit.md` Reproduce). Gitignored; regenerated by `npm run audit:images` | Complete (generated cache) | Discard from final work — regenerable, not committed |
+| `feature/unique-recipe-images` | branch (merged #1, pushed) | 40 files | Tasks A–G foundation (images, times, ratings, fabricated content) | Complete | Already in base; branch kept on remote, untouched |
+| `feature/image-dedupe-audit` | branch (merged #2, pushed) | 5 files | Report-only image-hash audit | Complete | Already in base |
+| `feature/remove-seeded-ratings` | branch (merged #4, pushed) | 3 files | Seeded rating fields deleted + guard | Complete | Already in base |
+| `feature/authorpage-claim-cleanup` | branch (merged #5, pushed) | 7 files | 4-stage testing claims removed EN+HI | Complete | Already in base |
+| `feature/admin-real-counts` | branch (merged #6, pushed) | 3 files | Admin counters computed from real list | Complete | Already in base |
+| `feature/dashboard-history-wiring` | branch (merged #7, pushed) | 2 files | Dashboard history wired to localStorage | Complete | Already in base |
+| `feature/festival-tag-alignment` | branch (merged #8, pushed) | 5 files | Festival tags/cards aligned + guard | Complete | Already in base |
+| `feature/festival-calendar-cards` | branch (merged #9, pushed) | 3 files | Broken calendar card slugs resolved | Complete | Already in base |
+| `feature/photo-briefs` | branch (merged #10, pushed) | 5 files | Photo work list generator + docs | Complete | Already in base |
+| `feature/owner-actions-pack` | branch (merged #11, pushed) | 2 files | Owner-blocked items consolidated (`docs/owner-actions.md`) | Complete | Already in base |
+| `feature/seo-ux-overhaul` | branch (PR #3 closed unmerged, pushed) | 39 files | Pre-trust-fix SEO/UX branch incl. a stock-photo recipe with seeded rating. Essentials were ported to main via PR #12 and the PR was closed as superseded with explanation | Partial (superseded) | **Not applied.** Kept untouched on remote per ground rules; nothing cherry-picked from it in this run |
+| `feature/seo-essentials-port` | branch (merged #12, pushed) | 13 files | check-meta/check-policy, homepage copy, jump bar, footer links ported from PR #3 | Complete | Already in base |
+| `feature/lighthouse-env-note` | branch (merged #13, pushed) | 2 files | Verified Lighthouse cannot run in this aarch64/Android environment | Complete | Already in base |
+| `feature/zaayka-complete-fixes` | branch (merged #14, pushed) | 10 commits | Recovery run: content/titles/count/categories/home/policy/SEO/tests + pages fix | Complete | Already in base |
+| `feature/fix-old-category-redirects` | branch (merged #15, pushed) | 1 file | Retired-category 301s made unconditional (www host) | Complete | Already in base |
+| `feature/fix-gujiya-redirect` | branch (merged #16, pushed) | 2 files | Missing gujiya 301s in vercel.json + mirror check | Complete | Already in base |
+| `feature/fix-audit-kamiyan` | branch (merged #17, pushed) | 5 commits | Steps normalization bug, wrong-photo removal, alias retirement, Hindi steps (340/340), dist title scan | Complete | Already in base |
+| `.env` | untracked (ignored) | — | Local env file (gitignored). Values not read | Unknown (intentionally not inspected) | Discard from final work — never committed |
+| `dist/` | untracked (ignored) | generated | Build output (0 tracked files) | Complete (generated) | Discard — regenerated by build |
+| `reports/audit-images-cache/` | untracked (ignored) | download cache | Audit image download cache, regenerable via `npm run audit:images` | Complete (generated) | Discard — regenerable |
+| `author-inputs/`, `author-photos/`, `drafts/`, `photos/` | missing folders | — | Do not exist yet in the repo (verified by `ls`). Created by this run: input format README, draft pages, photo briefs | Partial (to create) | Create in this run (Sections 3, 4, 6) |
 
-## Recovery plan
+## Recovery plan for this run
 
-1. Nothing needs cherry-picking or stash application: every completed item above is already
-   merged into `origin/main`, which is the base of `feature/zaayka-complete-fixes`.
-2. `feature/seo-ux-overhaul` is **not** applied (see its row). No branch, stash, or commit from
-   before this run is deleted, rewritten, or force-pushed.
-3. Part B proceeds on `feature/zaayka-complete-fixes` starting from this inventory commit.
-   Each B-item is verified in code/data first, then fixed or marked
-   (Fixed / Already fixed / Not reproducible / Needs author input) with file:line evidence.
+1. Nothing to cherry-pick or apply from stashes: every completed item is already in base.
+2. `feature/seo-ux-overhaul` is **not** applied (see its row). No prior branch, stash, or commit
+   is deleted, rewritten, or force-pushed.
+3. Work proceeds on `feature/zaayka-full-implementation`:
+   - Section 2 defects re-verified on current main (most already fixed in PRs #1–#17).
+   - Section 3 draft pages created as **unrouted draft files** under `drafts/` because no
+     `author-inputs/<slug>.md` files exist yet — drafts are not linked, not in sitemap, and
+     carry `[VERIFY]`/`[AUTHOR_INPUT]` placeholders until the author supplies test data.
+   - Section 4 photo briefs generated for all 59 recipes in the data.
+   - Section 5: add draft check + ads-in-method check; wire the existing JSON-LD validator
+     into `npm test` if it passes.
+4. Conflicts encountered while applying kept work: none expected (no cherry-picks). Any conflict
+   found during implementation will be recorded here by amendment commit if it arises.
