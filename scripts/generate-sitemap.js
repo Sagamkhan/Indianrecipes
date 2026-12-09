@@ -23,7 +23,6 @@ const distDir = path.resolve(rootDir, 'dist');
 
 // Standardized Canonical Primary Domain (Matches Vercel Primary Domain https://www.zaayka.in)
 const BASE_URL = 'https://www.zaayka.in';
-const TODAY = new Date().toISOString().split('T')[0];
 
 // Guard: never emit a URL unless its prerendered 200 HTML page exists in dist/,
 // and never emit a known 301/alias path. This keeps Search Console free of
@@ -149,10 +148,8 @@ export async function generateSitemap() {
   // Active Recipe Category Hubs (Strictly the Valid Pre-rendered Categories in English & Hindi)
   const validCategories = [
     'biryani-rice-dishes-recipes',
-    'paneer-curries-recipes',
     'mithai-sweets-recipes',
     'dal-sabzi-recipes',
-    'street-food-snacks-recipes',
     'south-indian-recipes',
     'north-indian-recipes',
     'mughlai-recipes',
@@ -165,10 +162,8 @@ export async function generateSitemap() {
 
   const CATEGORY_LASTMODS = {
     'biryani-rice-dishes-recipes': '2026-11-26',
-    'paneer-curries-recipes': '2026-11-24',
     'mithai-sweets-recipes': '2026-11-25',
     'dal-sabzi-recipes': '2026-11-26',
-    'street-food-snacks-recipes': '2026-11-22',
     'south-indian-recipes': '2026-11-23',
     'north-indian-recipes': '2026-11-25',
     'mughlai-recipes': '2026-11-21',
@@ -207,7 +202,7 @@ export async function generateSitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => {
-  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>`;
+  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}`;
   if (u.alternates && Array.isArray(u.alternates)) {
     u.alternates.forEach(alt => {
       xmlEntry += `\n    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.href}"/>`;
@@ -239,7 +234,7 @@ ${urls.map(u => {
       { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
-    const recipeLastmod = recipe.date_modified || recipe.date_published || TODAY;
+    const recipeLastmod = recipe.date_modified || recipe.date_published || '';
 
     // English Recipe Entry
     postUrls.push({
@@ -265,15 +260,19 @@ ${urls.map(u => {
   // -------------------------------------------------------------------------
   // 3. GENERATE sitemap.xml (Sitemap Index)
   // -------------------------------------------------------------------------
+  // Index lastmods derive from content dates in each sitemap (never the build date).
+  const maxLastmod = (urls) => urls.reduce((max, u) => (u.lastmod && u.lastmod > max ? u.lastmod : max), '');
+  const pagesLastmod = maxLastmod(livePageUrls);
+  const postsLastmod = maxLastmod(livePostUrls);
   const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>${BASE_URL}/sitemap-pages.xml</loc>
-    <lastmod>${TODAY}</lastmod>
+    <loc>${BASE_URL}/sitemap-pages.xml</loc>${pagesLastmod ? `
+    <lastmod>${pagesLastmod}</lastmod>` : ''}
   </sitemap>
   <sitemap>
-    <loc>${BASE_URL}/sitemap-posts.xml</loc>
-    <lastmod>${TODAY}</lastmod>
+    <loc>${BASE_URL}/sitemap-posts.xml</loc>${postsLastmod ? `
+    <lastmod>${postsLastmod}</lastmod>` : ''}
   </sitemap>
 </sitemapindex>`;
 
