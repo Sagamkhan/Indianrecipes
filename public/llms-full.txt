@@ -5505,7 +5505,7 @@ A: Refrigerate in a sealed box for up to 2 days. Reheat by steaming for 3 to 4 m
 - **Prep Time**: 10 minutes | **Cook Time**: 25 minutes | **Total Time**: 35 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹119 for 4 servings (~₹30 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 247 kcal, 6g Protein, 34g Carbs, 10g Fat, 7g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Induction Aloo Matar Sabzi at Home takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹119 (~₹30 per person). Core ingredients include Potatoes (Aloo - Cut into medium wedges), Green Peas (Matar - Fresh or Frozen), Tomatoes (Tamatar - Finely Chopped), Onion (Pyaz - Finely Chopped).
@@ -5583,7 +5583,7 @@ A: Refrigerate in an airtight container and reheat gently, covered, until hot th
 - **Prep Time**: 20 minutes | **Cook Time**: 30 minutes | **Total Time**: 50 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹136 for 4 servings (~₹34 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 495 kcal, 9g Protein, 87g Carbs, 12g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Induction Veg Pulao: Fluffy Rice on an Induction Cooktop takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹136 (~₹34 per person). Core ingredients include Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced).
@@ -5660,7 +5660,7 @@ A: Refrigerate in an airtight container and reheat covered until hot through. St
 - **Prep Time**: 30 minutes | **Cook Time**: 35 minutes | **Total Time**: 65 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹198 for 4 servings (~₹50 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 249 kcal, 8g Protein, 27g Carbs, 13g Fat, 10g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Dal Tadka on Induction: Pan Method, No Cooker takes approximately 65 minutes to prepare (30 mins prep, 35 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹198 (~₹50 per person). Core ingredients include Split Pigeon Peas (Toor / Arhar Dal), Yellow Petite Lentils (Dhuli Moong Dal), Garlic Cloves (Lahsun - Sliced Thin), Onion (Pyaz - Finely Chopped).
@@ -5741,7 +5741,7 @@ A: Dal thickens as it cools, so reheat gently with a splash of hot water. Storag
 - **Prep Time**: 5 minutes | **Cook Time**: 40 minutes | **Total Time**: 45 minutes
 - **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹33 for 6 servings (~₹10 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 234 kcal, 6g Protein, 34g Carbs, 8g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Malai Barfi at Home: Soft, Milky, Simple takes approximately 45 minutes to prepare (5 mins prep, 40 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹33 (~₹10 per person). Core ingredients include Full Cream Milk, Sugar, Desi Ghee, Cardamom Powder (Elaichi).
@@ -5814,7 +5814,7 @@ A: Keep in an airtight container in the fridge and eat within 2-3 days. Bring to
 - **Prep Time**: 20 minutes | **Cook Time**: 20 minutes | **Total Time**: 40 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹112 for 4 servings (~₹28 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 362 kcal, 20g Protein, 60g Carbs, 6g Fat, 17g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Dahi Bhalla Recipe takes approximately 40 minutes to prepare (20 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹112 (~₹28 per person). Core ingredients include Split Urad Dal (Dhuli, White), Potatoes (Boiled, Crumbled), Ginger-Garlic Paste, Green Chilies (Finely Chopped).
@@ -5889,7 +5889,7 @@ A: Serve fresh. Bhallas in curd keep 1 day refrigerated in a covered bowl.
 - **Prep Time**: 25 minutes | **Cook Time**: 20 minutes | **Total Time**: 45 minutes
 - **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹1600 for 6 servings (~₹267 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 390 kcal, 5g Protein, 40g Carbs, 23g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Mathri Recipe takes approximately 45 minutes to prepare (25 mins prep, 20 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1600 (~₹267 per person). Core ingredients include Refined Flour (Maida), Fine Semolina (Sooji), Carom Seeds (Ajwain), Black Cumin (Kalonji).
@@ -5960,7 +5960,7 @@ A: Store mathri and feni separately in airtight jars at room temperature. Feni s
 - **Prep Time**: 15 minutes | **Cook Time**: 30 minutes | **Total Time**: 45 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹191 for 4 servings (~₹48 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 330 kcal, 8g Protein, 38g Carbs, 18g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Shahi Dum Aloo Recipe takes approximately 45 minutes to prepare (15 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹191 (~₹48 per person). Core ingredients include Baby Potatoes, Onions (Sliced), Tomatoes (Chopped), Ginger-Garlic Paste.
@@ -6037,7 +6037,7 @@ A: Refrigerate in an airtight container and reheat gently covered with a splash 
 - **Prep Time**: 40 minutes | **Cook Time**: 25 minutes | **Total Time**: 65 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹74 for 4 servings (~₹19 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 392 kcal, 11g Protein, 61g Carbs, 12g Fat, 1g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Kesari Phirni Recipe takes approximately 65 minutes to prepare (40 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹74 (~₹19 per person). Core ingredients include Short-Grain Rice, Full Cream Milk, Sugar, Saffron Strands.
@@ -6106,7 +6106,7 @@ A: Keep covered in the fridge and serve within 2 days. Do not freeze; the rice t
 - **Prep Time**: 15 minutes | **Cook Time**: 15 minutes | **Total Time**: 30 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹1572 for 4 servings (~₹393 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 403 kcal, 10g Protein, 44g Carbs, 22g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Aloo Pyaaz Pakora Recipe takes approximately 30 minutes to prepare (15 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1572 (~₹393 per person). Core ingredients include Potatoes (Thinly Sliced), Onions (Thinly Sliced), Gram Flour (Besan), Carom Seeds (Ajwain).
@@ -6172,7 +6172,7 @@ A: Best eaten fresh. Reheat briefly in a hot oven or tawa to bring back the crun
 - **Prep Time**: 30 minutes | **Cook Time**: 45 minutes | **Total Time**: 75 minutes
 - **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹781 for 6 servings (~₹130 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 815 kcal, 42g Protein, 85g Carbs, 33g Fat, 6g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Mutton Dum Biryani Recipe takes approximately 75 minutes to prepare (30 mins prep, 45 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹781 (~₹130 per person). Core ingredients include Mutton (Curry Cut, Bone-In), Basmati Rice (Aged, Long-Grain), Onions (Thinly Sliced, For Birista), Ginger-Garlic Paste.
@@ -6249,7 +6249,7 @@ A: Refrigerate in an airtight container and reheat covered with a splash of wate
 - **Prep Time**: 10 minutes | **Cook Time**: 25 minutes | **Total Time**: 35 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹181 for 4 servings (~₹45 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 549 kcal, 14g Protein, 88g Carbs, 17g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Sheer Khurma Recipe takes approximately 35 minutes to prepare (10 mins prep, 25 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹181 (~₹45 per person). Core ingredients include Thin Vermicelli (Seviyan, Roasted), Full Cream Milk, Sugar, Seedless Dates (Chopped).
@@ -6318,7 +6318,7 @@ A: Refrigerate in an airtight container and serve cold, or reheat gently until h
 - **Prep Time**: 15 minutes | **Cook Time**: 5 minutes | **Total Time**: 20 minutes
 - **Servings**: 6 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹100 for 6 servings (~₹17 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 314 kcal, 11g Protein, 32g Carbs, 17g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Kesari Thandai Recipe takes approximately 20 minutes to prepare (15 mins prep, 5 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹100 (~₹17 per person). Core ingredients include Full Cream Milk, Almonds (Soaked & Peeled), Cashews, Pistachios.
@@ -6388,7 +6388,7 @@ A: Keep refrigerated in a covered jug and stir before pouring. Best within 2 day
 - **Prep Time**: 20 minutes | **Cook Time**: 20 minutes | **Total Time**: 40 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹1604 for 4 servings (~₹401 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 528 kcal, 9g Protein, 54g Carbs, 33g Fat, 9g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Kuttu Puri Recipe takes approximately 40 minutes to prepare (20 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1604 (~₹401 per person). Core ingredients include Buckwheat Flour (Kuttu Atta), Potatoes (Cubed), Rock Salt (Sendha Namak), Ghee or Oil (For Tempering).
@@ -6458,7 +6458,7 @@ A: Puris are best eaten fresh. Aloo sabzi keeps 1 day refrigerated; reheat cover
 - **Prep Time**: 10 minutes | **Cook Time**: 20 minutes | **Total Time**: 30 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹100 for 4 servings (~₹25 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 493 kcal, 13g Protein, 72g Carbs, 18g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Seviyan Kheer Recipe takes approximately 30 minutes to prepare (10 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹100 (~₹25 per person). Core ingredients include Thin Vermicelli (Seviyan), Full Cream Milk, Sugar, Desi Ghee.
@@ -6525,7 +6525,7 @@ A: Refrigerate in a covered bowl for up to 2 days. Stir before serving; add a sp
 - **Prep Time**: 30 minutes | **Cook Time**: 15 minutes | **Total Time**: 45 minutes
 - **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
 - **Estimated Grocery Cost (India)**: ₹79 for 4 servings (~₹20 / serving)
-- **Nutrition Facts (Per Serving)**: 380 kcal, 14g Protein, 42g Carbs, 12g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+- **Nutrition Facts (Per Serving)**: 420 kcal, 4g Protein, 73g Carbs, 12g Fat, 3g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
 Ukadiche Modak Recipe takes approximately 45 minutes to prepare (30 mins prep, 15 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹79 (~₹20 per person). Core ingredients include Rice Flour, Water, Milk, Desi Ghee.

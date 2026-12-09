@@ -46,6 +46,11 @@ export default function OptimizedImage({
     sizes = priority
       ? '(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px'
       : '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 480px';
+  } else if (displaySrc && displaySrc.startsWith('/images/recipes/') && displaySrc.endsWith('.webp') && !displaySrc.includes('-card')) {
+    // Local verified photos ship a 400w card variant beside the 800w page file.
+    const cardSrc = displaySrc.replace(/\.webp$/, '-card.webp');
+    srcSet = `${cardSrc} 400w, ${displaySrc} 800w`;
+    sizes = priority ? '100vw' : '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px';
   }
 
   return (

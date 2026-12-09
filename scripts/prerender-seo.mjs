@@ -34,6 +34,7 @@ if (!fs.existsSync(templatePath)) {
 // Import project datasets and utilities
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { getPrepMins, getCookMins, getTotalMins, toIsoDuration } = await import('../src/utils/recipeTime.js');
+const { recipeImageAlt } = await import('../src/utils/dishThumbnail.js');
 const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { COST_METHODOLOGY } = await import('../src/data/costMethodology.js');
 const {
@@ -864,8 +865,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
 
   const h1 = escapeHtml(getPrerenderRecipeH1(recipe, lang));
-  const heroAlt = getRecipeImageAltOptions(recipe, lang)[0]
-    || (isHi ? `${recipe.title} की ताज़ी बनी तस्वीर` : `Freshly made ${recipe.title}`);
+  const heroAlt = recipe.image_placeholder
+    ? recipeImageAlt(recipe, lang)
+    : (getRecipeImageAltOptions(recipe, lang)[0]
+      || (isHi ? `${recipe.title} की ताज़ी बनी तस्वीर` : `Freshly made ${recipe.title}`));
 
   const ingredientsList = (recipe.ingredients || [])
     .map((ing) => {
@@ -963,7 +966,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   <article class="space-y-6">
     <figure class="rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FCEEE3] dark:bg-neutral-800">
       ${recipe.image_url
-        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" width="1200" height="750" loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
+        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" ${recipe.image_placeholder ? 'width="800" height="600"' : 'width="1200" height="750"'} loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
         : `<div class="w-full h-[280px] sm:h-[360px] flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-center p-6"><p class="text-sm font-bold text-[#9A3412]">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</p><p class="text-xs text-neutral-500 mt-1">${escapeHtml(heroAlt)}</p></div>`}
     </figure>
     <header class="space-y-3">
@@ -1336,7 +1339,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: enCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: enRecipe.image_url,
+    imageUrl: enRecipe.image_placeholder ? '' : enRecipe.image_url,
     ogType: 'article',
     schemaJson: enSchemas,
     publishedTime: enRecipe.date_published || '2024-01-15',
@@ -1381,7 +1384,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: hiCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: hiRecipe.image_url,
+    imageUrl: hiRecipe.image_placeholder ? '' : hiRecipe.image_url,
     ogType: 'article',
     schemaJson: hiSchemas,
     publishedTime: hiRecipe.date_published || '2024-01-15',
@@ -1896,7 +1899,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <div class="space-y-2">
             <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
               ${r.image_url
-                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(rTitle)}" class="w-full h-full object-cover" loading="lazy" />`
+                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(r.image_placeholder ? recipeImageAlt(r, isHi ? 'hi' : 'en') : rTitle)}" class="w-full h-full object-cover" loading="lazy" />`
                 : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-[11px] font-bold text-[#9A3412] p-3 text-center">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</div>`}
             </div>
             <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCEEE3] text-[#9A3412]">

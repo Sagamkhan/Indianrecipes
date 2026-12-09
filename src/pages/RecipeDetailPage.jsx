@@ -13,6 +13,7 @@ import { getRecipeFaqs } from '../utils/recipeSeoData';
 import { getLocalizedRecipe, getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeI18n';
 import { getRecipeSensoryGuide, getStepSensoryCue, formatDualMeasurement } from '../data/recipeSensoryData';
 import { getRecipeImageAltOptions } from '../data/recipeImageAlt';
+import { recipeImageAlt } from '../utils/dishThumbnail.js';
 import SEOHead from '../components/SEOHead';
 import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -318,7 +319,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         title={recipeMeta.title}
         description={recipeMeta.description}
         canonical={recipeMeta.canonical}
-        ogImage={recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE}
+        ogImage={recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipeMeta.ogImage || recipe.image_url || DEFAULT_RECIPE_IMAGE)}
         ogType="article"
         publishedTime={recipe.date_published || recipe.datePublished || null}
         modifiedTime={recipe.date_modified || recipe.date_published || recipe.datePublished || null}
@@ -496,7 +497,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
             <RecipeImage
               src={recipe.image_url}
-              alt={heroAlt}
+              alt={recipe.image_placeholder ? recipeImageAlt(recipe, currentLang) : heroAlt}
               priority={true}
               width={1200}
               height={750}
@@ -1538,7 +1539,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
           {/* Pinterest */}
           <a
-            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_url || DEFAULT_RECIPE_IMAGE)}&description=${encodeURIComponent(recipe.title)}`}
+            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.zaayka.in/recipe/${recipe.slug || recipe.id}`)}&media=${encodeURIComponent(recipe.image_placeholder ? DEFAULT_RECIPE_IMAGE : (recipe.image_url || DEFAULT_RECIPE_IMAGE))}&description=${encodeURIComponent(recipe.title)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
@@ -1760,7 +1761,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 >
                   <OptimizedImage
                     src={rel.image_url}
-                    alt={`${relTitle} dish`}
+                    alt={rel.image_placeholder ? recipeImageAlt(rel, currentLang) : `${relTitle} dish`}
                     aspectRatio="aspect-[16/10]"
                     className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
                   />

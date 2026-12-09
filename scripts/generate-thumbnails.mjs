@@ -19,6 +19,7 @@ const __filename = fileURLToPath(import.meta.url);
 const rootDir = path.resolve(path.dirname(__filename), '..');
 
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
+const { cleanDishName } = await import('../src/utils/dishThumbnail.js');
 
 const PALETTES = {
   orange: { name: 'Paneer & Mughlai', accent: '#F97316', bg: '#FFF7ED' },
@@ -84,16 +85,6 @@ const ICONS = {
   modak: '<path d="M0 -78 Q36 -34 36 8 Q36 44 0 58 Q-36 44 -36 8 Q-36 -34 0 -78 M-58 66 L58 66 M-40 34 Q0 52 40 34"/>',
   dipbowl: '<path d="M-78 6 L78 6 Q72 62 8 68 L-8 68 Q-72 62 -78 6 M-58 -8 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0 q14 -12 28 0"/>'
 };
-
-function cleanDishName(title) {
-  if (!title) return '';
-  let t = String(title).split('(')[0].trim();
-  t = t.split(':')[0].trim();
-  t = t.replace(/\s*Recipe\s*$/i, '').trim();
-  t = t.replace(/\s*रेसिपी\s*$/, '').trim();
-  t = t.replace(/\s+/g, ' ');
-  return t;
-}
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

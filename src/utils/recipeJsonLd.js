@@ -250,7 +250,7 @@ function buildVideo(recipe, images, title, description) {
     '@type': 'VideoObject',
     name: title,
     description: description || `Step-by-step video guide for ${title}`,
-    thumbnailUrl: images,
+    thumbnailUrl: images && images.length ? images : undefined,
     contentUrl: rawVideo,
     embedUrl: rawVideo.includes('youtube.com/watch') ? rawVideo.replace('watch?v=', 'embed/') : undefined,
     uploadDate: recipe.date_published || recipe.datePublished || undefined
@@ -296,7 +296,9 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
     (isHi ? recipe.description_hi : recipe.description_en) || recipe.description || ''
   );
 
-  const images = buildRecipeImageSet(recipe.image_url || recipe.image);
+  // Thumbnail-only recipes (no real photo) omit the schema image entirely:
+  // a text thumbnail must never be marked up as a dish photograph.
+  const images = recipe.image_placeholder ? [] : buildRecipeImageSet(recipe.image_url || recipe.image);
   const prepTime = getPrepMins(recipe);
   const cookTime = getCookMins(recipe);
   const totalTime = prepTime + cookTime;
@@ -331,7 +333,7 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
     name: title,
     headline: title,
     inLanguage: isHi ? 'hi-IN' : 'en-IN',
-    image: images,
+    image: images.length ? images : undefined,
     description: description || (isHi
       ? `${title} की प्रामाणिक भारतीय रेसिपी, सामग्री और स्टेप-बाय-स्टेप विधि।`
       : `Authentic ${title} recipe with ingredients and step-by-step instructions.`),
