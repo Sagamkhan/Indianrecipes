@@ -1197,9 +1197,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   </h3>
                   <ul className="space-y-2 text-xs pl-1">
                     <li><a href={isHi ? '/hi/category/biryani-rice-dishes-recipes' : '/category/biryani-rice-dishes-recipes'} className="hover:text-[#C2410C] block">🥘 {isHi ? 'शाही बिरयानी एवं पुलाव' : 'Biryani & Pulao'}</a></li>
-                    <li><a href={isHi ? '/hi/category/paneer-curries-recipes' : '/category/paneer-curries-recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
+                    <li><a href={isHi ? '/hi/category/paneer-recipes' : '/category/paneer-recipes'} className="hover:text-[#C2410C] block">🧀 {isHi ? 'ढाबा पनीर एवं शाकाहारी करी' : 'Paneer & Dhaba Curries'}</a></li>
                     <li><a href={isHi ? '/hi/category/mithai-sweets-recipes' : '/category/mithai-sweets-recipes'} className="hover:text-[#C2410C] block">🪔 {isHi ? 'त्योहारों की पारंपरिक मिठाइयाँ' : 'Festive Mithai & Sweets'}</a></li>
-                    <li><a href={isHi ? '/hi/category/street-food-snacks-recipes' : '/category/street-food-snacks-recipes'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>
+                    <li><a href={isHi ? '/hi/category/street-food-chaat' : '/category/street-food-chaat'} className="hover:text-[#C2410C] block">🥟 {isHi ? 'समोसा एवं चाट स्ट्रीट फूड' : 'Samosa & Indian Street Food'}</a></li>
                     <li><a href={isHi ? '/hi/category/south-indian-recipes' : '/category/south-indian-recipes'} className="hover:text-[#C2410C] block">🥥 {isHi ? 'दक्षिण भारतीय व्यंजन' : 'South Indian Classics'}</a></li>
                   </ul>
                 </div>

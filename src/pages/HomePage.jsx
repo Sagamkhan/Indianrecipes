@@ -1991,7 +1991,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 border-t border-[#F3E5D8] dark:border-neutral-800 pt-4">
             <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</strong> 7 December 2026</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
-            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? '57 प्रकाशित रेसिपीज़ (EN + HI)' : '57 published recipes (EN + HI)'}</span>
+            <span><strong className="text-neutral-800 dark:text-neutral-200">{currentLang === 'hi' ? 'हाल की रेसिपीज़:' : 'Recent recipes:'}</strong> {currentLang === 'hi' ? `${recipes.length} प्रकाशित रेसिपीज़ (EN + HI)` : `${recipes.length} published recipes (EN + HI)`}</span>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>
             <a href={currentLang === 'hi' ? '/hi/methodology' : '/methodology'} onClick={(e)=>{e.preventDefault(); onNavigate && onNavigate(currentLang==='hi'?'/hi/methodology':'/methodology');}} className="text-[#C2410C] font-semibold hover:underline">{currentLang === 'hi' ? 'कॉस्ट कार्यप्रणाली देखें' : 'View cost methodology'}</a>
             <span className="text-neutral-300 dark:text-neutral-700">•</span>

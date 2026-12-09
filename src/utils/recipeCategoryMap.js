@@ -82,6 +82,16 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     };
   }
 
+  // 5b. Non-Veg Curries topic cluster (biryani stays in branch 5 above)
+  const dietaryType = (typeof recipe === 'object' && recipe?.dietary_type) || '';
+  if (dietaryType === 'non_veg') {
+    return {
+      slug: 'non-veg-curries-recipes',
+      name: isHi ? 'नॉन-वेज करी एवं कबाब' : 'Non-Veg Curries',
+      url: isHi ? '/hi/category/non-veg-curries-recipes' : '/category/non-veg-curries-recipes'
+    };
+  }
+
   // 6. Mughlai Meat & Rich Curries topic cluster
   if (slug.includes('chicken') || slug.includes('mutton') || slug.includes('sheer-khurma')) {
     return {

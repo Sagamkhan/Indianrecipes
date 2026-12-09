@@ -178,10 +178,8 @@ const categoryList = [
   { slug: 'vrat-fasting-recipes', titleEn: 'Vrat & Fasting Recipes', titleHi: 'व्रत एवं फलाहारी रेसिपीज़ (सात्विक)', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') || r.category_label?.includes('Vrat') || r.cuisine_region?.includes('Satvik') || r.slug.includes('curd-rice') || r.slug.includes('sabudana') || r.slug.includes('bhandare') },
   { slug: 'dal-lentil-recipes', titleEn: 'Dal & Lentil Recipes', titleHi: 'दाल एवं तड़का रेसिपीज़ (घरेलू एवं ढाबा)', filter: r => r.slug.includes('dal') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('rajma') },
   { slug: 'street-food-chaat', titleEn: 'Street Food & Chaat', titleHi: 'स्ट्रीट फूड एवं चाट रेसिपीज़', filter: r => r.slug.includes('samosa') || r.slug.includes('maggi') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('uttapam') || r.slug.includes('cheela') || r.slug.includes('poha') || r.slug.includes('kachori') || r.slug.includes('chutney') },
-  { slug: 'paneer-curries-recipes', titleEn: 'Paneer Curries', titleHi: 'शाही पनीर करी', filter: r => r.slug.includes('paneer') || r.slug.includes('kofta') },
   { slug: 'mithai-sweets-recipes', titleEn: 'Traditional Indian Mithai & Sweets', titleHi: 'पारंपरिक भारतीय मिठाइयाँ', filter: r => r.slug.includes('ladoo') || r.slug.includes('katli') || r.slug.includes('gujiya') },
   { slug: 'dal-sabzi-recipes', titleEn: 'Homestyle Dal & Sabzi', titleHi: 'दाल एवं स्वादिष्ट सब्जी', filter: r => r.slug.includes('dal') || r.slug.includes('rajma') || r.slug.includes('chole') || r.slug.includes('mix-veg') || r.slug.includes('aloo') || r.slug.includes('bhindi') || r.slug.includes('baingan') || r.slug.includes('sabudana') },
-  { slug: 'street-food-snacks-recipes', titleEn: 'Street Food & Crispy Snacks', titleHi: 'स्ट्रीट फूड एवं कुरकुरे स्नैक्स', filter: r => r.slug.includes('samosa') || r.slug.includes('chole') || r.slug.includes('kachori') || r.slug.includes('tikki') || r.slug.includes('momos') || r.slug.includes('maggi') || r.slug.includes('chutney') },
   { slug: 'south-indian-recipes', titleEn: 'South Indian Delicacies', titleHi: 'दक्षिण भारतीय खास पकवान', filter: r => r.cuisine_region?.includes('South') || r.slug.includes('curd-rice') || r.slug.includes('uttapam') },
   { slug: 'north-indian-recipes', titleEn: 'North Indian Classics', titleHi: 'उत्तर भारतीय स्वादिष्ट व्यंजन', filter: r => r.cuisine_region?.includes('North') || r.slug.includes('butter-chicken') || r.slug.includes('chole') || r.slug.includes('paneer') || r.slug.includes('dal') || r.slug.includes('rajma') },
   { slug: 'mughlai-recipes', titleEn: 'Mughlai & Awadhi Feasts', titleHi: 'शाही मुगलई एवं अवधी दावत', filter: r => r.cuisine_region?.includes('Mughlai') || r.slug.includes('biryani') || r.slug.includes('chicken') || r.slug.includes('paneer-butter-masala') },
@@ -340,9 +338,15 @@ function buildHomepageRootHtml(lang = 'en') {
     },
     {
       id: 'paneer',
-      title: isHi ? 'पनीर रेसिपी और मुगलई करी' : 'Paneer Recipes & Mughlai Curries',
+      title: isHi ? 'शाही पनीर करी' : 'Paneer Curries',
       url: `${prefix}/category/paneer-recipes`,
-      slugs: ['butter-chicken', 'paneer-butter-masala', 'matar-paneer', 'palak-paneer', '10-minute-paneer-stuffed-besan-cheela', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'malai-kofta-curry']
+      slugs: ['paneer-butter-masala', 'matar-paneer', 'palak-paneer', '10-minute-paneer-stuffed-besan-cheela', 'bina-oven-tandoori-paneer-tikka-on-tawa', 'malai-kofta-curry']
+    },
+    {
+      id: 'non-veg',
+      title: isHi ? 'नॉन-वेज करी एवं कबाब' : 'Non-Veg Curries & Kebabs',
+      url: `${prefix}/category/non-veg-curries-recipes`,
+      slugs: ['butter-chicken', 'home-style-chicken-curry', 'anda-curry', 'mutton-curry', 'fish-curry', 'easy-fish-curry', 'kashmiri-mutton-rogan-josh']
     },
     {
       id: 'dal-sabzi',
@@ -371,12 +375,12 @@ function buildHomepageRootHtml(lang = 'en') {
     {
       id: 'fusion',
       title: isHi ? 'ग्लोबल एवं फ्यूज़न स्नैक्स' : 'Global & Fusion Snacks',
-      url: `${prefix}/category/street-food-snacks-recipes`,
+      url: `${prefix}/category/street-food-chaat`,
       slugs: ['chickpea-falafel-balls', 'edamame', 'masala-edamame', 'veg-manchurian']
     },
     {
       id: 'essentials',
-      title: isHi ? 'रसोई की ज़रूरी चीज़ें' : 'Kitchen Essentials & Spice Blends',
+      title: isHi ? 'उत्तर भारतीय स्वादिष्ट व्यंजन' : 'North Indian Classics',
       url: `${prefix}/category/north-indian-recipes`,
       slugs: ['homemade-garam-masala']
     }
