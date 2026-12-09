@@ -4,7 +4,7 @@ import {
   Flame, Search, Star, ChefHat, Users, Clock, Heart, 
   ArrowRight, Sparkles, Check, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Scale, 
   ShieldCheck, CheckCircle2, Calendar, Utensils, Award, 
-  Camera, FileText, Lock, Sliders, RotateCcw
+  Camera, FileText, Lock, Sliders, RotateCcw, Timer, Refrigerator, IndianRupee
 } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -939,6 +939,33 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   {currentLang === 'hi' ? `${recipes.length} रेसिपीज़` : `${recipes.length} Recipes`}
                 </span>
               </div>
+            </div>
+
+            {/* Feature cards: timers, cost calculator, fridge matcher (compact, linked) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              {[
+                { icon: Timer, path: '/recipes', enT: 'Live Step Timers', hiT: 'लाइव स्टेप टाइमर', enD: 'Step-by-step timers for bhunai and dum, so every stage finishes on time.', hiD: 'भुनाई और दम के लिए चरण-दर-चरण टाइमर, ताकि हर चरण समय पर पूरा हो।', enL: 'Browse recipes', hiL: 'रेसिपीज़ देखें' },
+                { icon: IndianRupee, path: '/methodology', enT: '₹ Cost Calculator', hiT: '₹ लागत कैलकुलेटर', enD: 'Estimated ₹ cost per serving that scales with your serving size.', hiD: 'प्रति सर्विंग अनुमानित ₹ लागत, जो आपकी सर्विंग के अनुसार बदलती है।', enL: 'How costs are calculated', hiL: 'लागत की विधि देखें' },
+                { icon: Refrigerator, path: '/pantry/recipes-by-ingredients', enT: "What's in My Fridge", hiT: 'मेरे फ्रिज में क्या है', enD: 'Select ingredients you already have and find matching recipes instantly.', hiD: 'घर में मौजूद सामग्री चुनें और तुरंत मिलती-जुलती रेसिपीज़ पाएँ।', enL: 'Find matching recipes', hiL: 'मिलती रेसिपीज़ खोजें' },
+              ].map((f) => {
+                const target = currentLang === 'hi' ? `/hi${f.path}` : f.path;
+                const Icon = f.icon;
+                return (
+                  <a
+                    key={f.path}
+                    href={target}
+                    onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                    className="rounded-xl bg-[#FCEEE3]/60 dark:bg-neutral-800/50 border border-[#F5DDD0] dark:border-neutral-700 p-3 space-y-1 hover:border-[#C2410C] hover:-translate-y-0.5 transition"
+                  >
+                    <span className="flex items-center gap-1.5 text-[#C2410C] dark:text-orange-300">
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="text-xs font-black">{currentLang === 'hi' ? f.hiT : f.enT}</span>
+                    </span>
+                    <span className="block text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">{currentLang === 'hi' ? f.hiD : f.enD}</span>
+                    <span className="block text-[11px] font-bold text-[#C2410C] dark:text-orange-300">{currentLang === 'hi' ? f.hiL : f.enL} →</span>
+                  </a>
+                );
+              })}
             </div>
 
             {/* Trending Hashtags Row: Jumps directly to that trending rank */}
