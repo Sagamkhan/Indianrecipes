@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/**
+ * Build-time check: every homepage festival card must agree with the festival
+ * pages and with the linked recipe's own tags.
+ *
+ * For each card in HomePage FESTIVAL_RECIPES (id / slug / category fixture):
+ *  - the slug must exist in the recipe data (a card must never link to a
+ *    "Recipe Not Found" page), and
+ *  - the recipe must actually appear on that festival's page
+ *    (getFestivalFilteredRecipes), and
+ *  - the recipe's festival_tags must name that festival (word match).
+ *
+ * Homepage shows the card under festival X; if X's page excludes the recipe,
+ * the site contradicts itself. (Task L)
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
+const { findFestivalBySlug, getFestivalFilteredRecipes } = await import('../src/data/festivals.js');
+
+const homeSrc = fs.readFileSync(path.join(rootDir, 'src/pages/HomePage.jsx'), 'utf8');
+const start = homeSrc.indexOf('const FESTIVAL_RECIPES');
+if (start === -1) {
+  console.error('FESTIVAL_FIXTURE_MISSING: FESTIVAL_RECIPES not found in src/pages/HomePage.jsx');
+  process.exit(1);
+}
+const end = homeSrc.indexOf('\n];', start);
+const block = homeSrc.slice(start, end === -1 ? start + 40000 : end);
+
+const cards = [...block.matchAll(/id:\s*'([a-z]+-\d+)',\s*\n\s*slug:\s*'([a-z0-9-]+)',[\s\S]*?category:\s*'([a-z-]+)'/g)]
+  .map((m) => ({ id: m[1], slug: m[2], category: m[3] }));
+
+const CATEGORY_WORD = {
+  eid: 'eid',
+  diwali: 'diwali',
+  holi: 'holi',
+  'ganesh-chaturthi': 'ganesh',
+  navratri: 'navratri',
+  onam: 'onam',
+  'pongal-makar-sankranti': 'pongal',
+};
+
+let failed = false;
+const bySlug = new Map(INITIAL_RECIPES.map((r) => [r.slug, r]));
+
+if (cards.length === 0) {
+  console.error('FESTIVAL_CARDS_NONE: no id/slug/category cards parsed from FESTIVAL_RECIPES');
+  failed = true;
+}
+
+for (const card of cards) {
+  const recipe = bySlug.get(card.slug);
+  if (!recipe) {
+    console.error(`FESTIVAL_CARD_BROKEN_SLUG: ${card.id} (${card.category}) links to missing slug "${card.slug}"`);
+    failed = true;
+    continue;
+  }
+  const festival = findFestivalBySlug(card.category);
+  const onFestivalPage = festival ? getFestivalFilteredRecipes(festival, [recipe]).length > 0 : false;
+  if (!onFestivalPage) {
+    console.error(`FESTIVAL_CARD_NOT_ON_PAGE: ${card.id} shows "${card.slug}" under ${card.category} on the homepage, but /festival/${card.category} excludes it`);
+    failed = true;
+  }
+  const word = CATEGORY_WORD[card.category] || card.category;
+  const hasTag = (recipe.festival_tags || []).some((t) => t.toLowerCase().includes(word));
+  if (!hasTag) {
+    console.error(`FESTIVAL_TAG_MISSING: ${card.id} "${card.slug}" festival_tags [${(recipe.festival_tags || []).join(', ')}] do not name "${word}"`);
+    failed = true;
+  }
+}
+
+if (failed) {
+  console.error('\ncheck-festival: FAILED');
+  process.exit(1);
+}
+console.log(`check-festival: OK (${cards.length} homepage festival cards agree with festival pages and recipe tags)`);
