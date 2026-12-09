@@ -1141,6 +1141,16 @@
       ],
       "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
       "permanent": true
+    },
+    {
+      "source": "/recipe/gujiya",
+      "destination": "/recipe/mawa-gujiya",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/gujiya",
+      "destination": "/hi/recipe/mawa-gujiya",
+      "permanent": true
     }
   ],
   "rewrites": [
