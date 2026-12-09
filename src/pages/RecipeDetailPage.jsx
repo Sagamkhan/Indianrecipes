@@ -1395,13 +1395,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           {/* Bottom Trust Line */}
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
             <span>{t('guideFooterText', '100% Original Kitchen Guide • Written by Zaayka Culinary Team')}</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('adsenseCertified', '✓ AdSense Certified')}</span>
           </div>
         </article>
       )}
-
-      {/* Policy-Compliant Below-Content AdSlot (Pre-allocated min-height, no CLS) */}
-      <AdSlot position="below-content" />
 
       {/* =========================================================================
           5. CHEF'S FINISHING NOTES CARD (Best Served With & Storage/Reheating)
