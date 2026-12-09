@@ -91,24 +91,32 @@ list in the appendix.
 Note: `hindi-seo-audit.md` tiers were computed against an older 77-slug
 inventory; the counts above are from the current 59-recipe data.
 
-## 4. Photo reviews backend — decision needed
+## 4. Photo reviews backend — code wired, owner must apply SQL + env vars
 
-- **Text reviews are already backend-backed:** `src/services/reviewService.js`
-  reads/writes the Supabase `reviews` table (created in
-  `supabase/rls-hardening.sql`), submissions start as `pending`, only
-  `approved` reviews render.
-- **Photo reviews are browser-local only:** `src/components/PhotoReviewSection.jsx`
-  stores them in `localStorage` (`zaayka_reviews_<recipeId>`), invisible to
-  every other visitor. A `review-photos` storage bucket is already defined
-  in `supabase/storage-policies.sql`.
+**Done in code:** `PhotoReviewSection` now submits to the backend when a
+real Supabase session exists — the photo is uploaded to the `review-photos`
+bucket (`<uid>/<uuid>.webp`, via `uploadReviewPhoto` in
+`src/services/reviewService.js`) and a `pending` row is inserted into the
+`reviews` table (with `photoUrl`). Approved photo reviews from other
+visitors load and render alongside your own. Without a session/config the
+section keeps today's browser-local behaviour. Text-review submission now
+maps to the table's real `userName` column.
 
-**Exact questions for the owner**
-1. Confirm the remote Supabase project has applied `supabase/schema.sql`,
-   `supabase/rls-hardening.sql` and `supabase/storage-policies.sql`
-   (the app falls back to a dummy key when `VITE_SUPABASE_URL` is unset,
-   so a "working" page today does not prove the tables exist).
-2. Wire photo reviews to the `reviews` table + `review-photos` bucket
-   (code change is small once confirmed), or keep them local-only?
+**Owner actions (one-time, in order):**
+1. In the Supabase dashboard → SQL Editor, run `supabase/schema.sql`, then
+   `supabase/rls-hardening.sql`, then `supabase/storage-policies.sql`
+   (creates the `reviews` table with RLS and the public `review-photos`
+   bucket; all steps are idempotent).
+2. Enable email auth (Authentication → Providers → Email) so visitors can
+   sign in — photo upload requires a signed-in user (anon uploads are
+   blocked by policy).
+3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the production
+   build environment (Vercel → Settings → Environment Variables) and
+   redeploy. Until then the live site stays in local-only mode, exactly as
+   before — no page breaks either way.
+4. Moderation: new submissions are `pending` and invisible to other
+   visitors. Approve by editing the row's `status` to `approved` in
+   Dashboard → Table Editor → `reviews` (or reject/delete the row).
 
 ## 5. Redirects that point at a different dish
 
