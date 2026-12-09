@@ -519,6 +519,16 @@ export const RECIPE_SEO_OVERRIDES = {
       title: 'इंडक्शन आलू मटर सब्जी रेसिपी | ज़ायका',
       description: 'इंडक्शन पर सूखी आलू मटर सब्जी बनाएं — रोज़ के मसाले, आसान विधि, बिना गैस चूल्हा।'
     }
+  },
+  'induction-veg-pulao': {
+    en: {
+      title: 'Induction Veg Pulao Recipe (Fluffy, No Cooker) | Zaayka',
+      description: 'Vegetable pulao cooked fully on an induction cooktop, without a pressure cooker. Water ratio, heat settings and stage timings from a home test.'
+    },
+    hi: {
+      title: 'इंडक्शन वेज पुलाव रेसिपी (खिला चावल, बिना कुकर) | ज़ायका',
+      description: 'इंडक्शन पर पूरी तरह पका वेज पुलाव, बिना प्रेशर कुकर। पानी का अनुपात, हीट सेटिंग और समय परीक्षण से।'
+    }
   }
 };
 
