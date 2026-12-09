@@ -5,9 +5,13 @@
  *
  * Scans reader-facing surfaces (pages except admin tooling, components,
  * translations, rendered data texts, prerendered static strings). Comment
- * lines are skipped. Internal non-rendered data fields in initialRecipes.js
- * (last_tested, photo_guidance) are author TODO markers by design and are
- * NOT scanned here; rendered fields (descriptions, tips, steps) are.
+ * lines are skipped.
+ *
+ * Kami #11 (internal data markers): shipped recipe data must contain NO
+ * author-TODO marker fields (photo_guidance / last_tested* / nutrition_note_*
+ * were removed from initialRecipes.js 2026-12-09). Pending owner facts are
+ * tracked in docs/owner-actions.md (§7/§8), never as markers in data files.
+ * The guard below scans the two data files wholesale (comments included).
  */
 import fs from 'fs';
 import path from 'path';
@@ -32,6 +36,19 @@ function isCommentLine(trimmed) {
     trimmed.startsWith('*') ||
     trimmed.startsWith('{/*')
   );
+}
+
+// Internal data markers must never ship in recipe data files (Kami #11).
+const DATA_MARKER_RE = /\[needs real information|\[लेखक से वास्तविक जानकारी/;
+for (const rel of ['src/data/initialRecipes.js', 'src/data/recipeArticles.js']) {
+  const full = path.join(rootDir, rel);
+  if (!fs.existsSync(full)) continue;
+  fs.readFileSync(full, 'utf8').split('\n').forEach((line, i) => {
+    if (DATA_MARKER_RE.test(line)) {
+      console.error(`INTERNAL_DATA_MARKER: ${rel}:${i + 1} contains an author-TODO marker in shipped data (track pending facts in docs/owner-actions.md instead)`);
+      failed = true;
+    }
+  });
 }
 
 function scanFile(relPath, { renderedDataFields = false } = {}) {
