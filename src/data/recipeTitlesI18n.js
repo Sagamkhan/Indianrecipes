@@ -56,7 +56,7 @@ export const SLUG_TO_EN_TITLE = {
   'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
   'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
   'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (7 Min)',
-  'bina-oven-tandoori-paneer-tikka-on-tawa': 'Bina Oven Tandoori Paneer Tikka on Tawa',
+  'bina-oven-tandoori-paneer-tikka-on-tawa': 'Tandoori Paneer Tikka on Tawa (No Oven)',
   'halwai-style-crispy-khasta-moong-dal-kachori': 'Halwai Style Khasta Moong Dal Kachori',
   'mumbai-street-style-tawa-pulao-leftover-rice': 'Mumbai Street Style Tawa Pulao',
   'delhi-style-crispy-aloo-tikki-chaat': 'Delhi Street Style Crispy Aloo Tikki Chaat',
