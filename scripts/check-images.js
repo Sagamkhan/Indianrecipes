@@ -51,9 +51,6 @@ const EXTERNAL_PHOTO_ALLOWLIST = new Set([
   'src/pages/AdminPage.jsx',            // admin-only preview thumbnails
   'src/context/AdminContext.jsx',       // admin-only seeded records
   'src/pages/AdminRecipeFormPage.jsx',  // admin form placeholder
-  'src/components/PhotoReviewSection.jsx', // seeded demo reviews (tracked TODO)
-  'src/components/CookingHistoryCard.jsx', // seeded demo history (tracked TODO)
-  'src/pages/DashboardPage.jsx',           // seeded demo activity (tracked TODO)
 ]);
 const EXTERNAL_PHOTO_RE = /https?:\/\/(?:images\.unsplash\.com\/photo-|thumb\.wikimedia\.org\/|live\.staticflickr\.com\/|[^'"\s]+\.(?:jpg|jpeg|png|webp)\?utm_source)/;
 

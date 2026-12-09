@@ -907,27 +907,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </div>
             </form>
 
-            {/* Animated Stats Row: Compact grid on mobile */}
+            {/* Stats Row: only facts we can compute from the recipe data */}
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
               <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
                   <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '58 Tested Recipes')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statChefs', '12+ Home Chefs')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent col-span-2 sm:col-span-1 hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statCooks', '1,200+ Home Cooks')}</span>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                  {currentLang === 'hi' ? `${recipes.length} रेसिपीज़` : `${recipes.length} Recipes`}
+                </span>
               </div>
             </div>
 
@@ -1745,15 +1733,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{t('trustBadgeVerified', '✓ Home-Kitchen Tested Recipes')}</span>
+            <span>{t('trustBadgeVerified', '✓ Made for Home Kitchens')}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
-            {t('trustSectionTitle', 'Why 1,200+ Indian Families Trust Zaayka')}
+            {t('trustSectionTitle', 'Why Indian Families Trust Zaayka')}
           </h2>
 
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-            {t('trustSectionSubtitle', 'Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.')}
+            {t('trustSectionSubtitle', 'Accurate measurements, family-friendly allergy tags, and clutter-free guidance built for home kitchens.')}
           </p>
         </div>
 

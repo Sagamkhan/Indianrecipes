@@ -38,6 +38,9 @@ const FORBIDDEN = [
   { re: /\bcooked_today\b/, label: 'rendered cooked_today claim' },
   { re: /(?:^|[^.\w])reviews\s*\|\|\s*\d/, label: 'fallback review count (reviews || N)' },
   { re: /rating\s*\|\|\s*\d/, label: 'fallback rating (rating || N)' },
+  // fabricated social-proof counters ("1,200+ Home Cooks", "10K+ users", ...)
+  { re: /\b\d[\d,.]*\s*[KkMm]?\+?\s*(?:Home Cooks|Home Chefs|Indian Families|Families Trust|families trust|users|cooks)\b/,
+    label: 'fabricated social-proof counter' },
 ];
 
 function walk(dir, out = []) {
@@ -62,6 +65,9 @@ for (const file of walk(srcDir)) {
     if (trimmed.startsWith('*') || trimmed.startsWith('//') || trimmed.startsWith('/*')) return;
     for (const { re, label } of FORBIDDEN) {
       if (re.test(line)) {
+        // Admin-only tooling shows seeded demo counters for layout purposes;
+        // they are never user-facing (tracked as a TODO in content/changes.csv).
+        if (label === 'fabricated social-proof counter' && rel.startsWith('src/pages/Admin')) continue;
         console.error(`UNVERIFIED_METRIC: ${rel}:${i + 1} uses ${label}: ${trimmed.slice(0, 110)}`);
         failed = true;
       }

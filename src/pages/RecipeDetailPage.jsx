@@ -723,7 +723,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 {t('whyThisWorksTitle', 'From Our Kitchen: Why This Recipe Works')}
               </h2>
               <p className="text-xs text-neutral-500">
-                {t('whyThisWorksSubtitle', 'Traditional home-kitchen testing, aroma cues & culinary technique')}
+                {t('whyThisWorksSubtitle', 'Traditional home-kitchen method, aroma cues & culinary technique')}
               </p>
             </div>
           </div>
@@ -1367,7 +1367,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
           {/* Bottom Trust Line */}
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
-            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team')}</span>
+            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written by Zaayka Culinary Team')}</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('adsenseCertified', '✓ AdSense Certified')}</span>
           </div>
         </article>
@@ -1591,7 +1591,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="flex-1 text-center sm:text-left space-y-1.5">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-              {t('testedByTeam', 'Tested & Written by Zaayka Kitchen Team')}
+              {t('testedByTeam', 'Written by Zaayka Kitchen Team')}
             </h2>
             <a
               href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
@@ -1643,7 +1643,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               }}
               className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>{t('editorialPolicyLink', 'Editorial Policy & Testing Standards')}</span>
+              <span>{t('editorialPolicyLink', 'Editorial Policy & Recipe Standards')}</span>
               <span>→</span>
             </a>
           </div>

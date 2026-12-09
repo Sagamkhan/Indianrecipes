@@ -8,57 +8,22 @@ import {
 import { playStepCompleteChime } from '../utils/audioKitchenLazy';
 import { compressImageToWebP } from '../utils/imageCompressor';
 
-// Default initial authentic Indian community reviews with real photos
-const DEFAULT_COMMUNITY_REVIEWS = [
-  {
-    id: 'rev-1',
-    userName: 'Priya Sharma',
-    city: 'Lucknow',
-    rating: 5,
-    date: '2 days ago',
-    outcomeTags: ['✅ Turned Out Perfect', '👨‍👩‍👧 Family Loved It', '⏱️ Quick & Easy'],
-    comment: 'Cooked this for our Sunday family dinner! The aroma of saffron and caramelized onions was incredible. The chicken was very juicy.',
-    kitchenTip: 'Tip: Add 1 tsp of kewra water right before sealing the lid for authentic Awadhi dum aroma!',
-    photoUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
-    helpfulCount: 24
-  },
-  {
-    id: 'rev-2',
-    userName: 'Rahul Malhotra',
-    city: 'Pune',
-    rating: 5,
-    date: '4 days ago',
-    outcomeTags: ['✅ Turned Out Perfect', '💰 Budget-Friendly'],
-    comment: 'The step-by-step timer in Cooking Mode is pure genius. I always used to overboil the rice, but pulling it at 70% made all the difference.',
-    kitchenTip: 'Tip: Use aged long-grain basmati soaked for at least 30 minutes.',
-    photoUrl: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
-    helpfulCount: 18
-  },
-  {
-    id: 'rev-3',
-    userName: 'Ananya Deshmukh',
-    city: 'Nagpur',
-    rating: 4,
-    date: '1 week ago',
-    outcomeTags: ['🌶️ Adjusted Spices', '👨‍👩‍👧 Family Loved It'],
-    comment: 'Loved the rich flavors! My kids prefer less spicy food, so I halved the green chillies and added an extra tablespoon of fresh cream. Everyone cleaned their plates.',
-    kitchenTip: '',
-    photoUrl: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
-    helpfulCount: 12
-  }
-];
 
 export default function PhotoReviewSection({ 
   recipeId = 'biryani', 
   recipeTitle = 'Hyderabadi Dum Biryani',
   autoOpenForm = false
 }) {
+  // Only the visitor's own, locally submitted reviews. No seeded/fake reviews.
   const [reviews, setReviews] = useState(() => {
     const saved = localStorage.getItem(`zaayka_reviews_${recipeId}`);
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return DEFAULT_COMMUNITY_REVIEWS; }
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
     }
-    return DEFAULT_COMMUNITY_REVIEWS;
+    return [];
   });
 
   // Form State
@@ -460,15 +425,19 @@ export default function PhotoReviewSection({
          ========================================================================= */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-base font-black text-[#1F2937] dark:text-white">
-            <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
-            <span>{averageRating}</span>
-            <span className="text-xs font-normal text-[#6B7280]">({reviews.length} reviews)</span>
-          </div>
-          <span className="text-neutral-300">•</span>
-          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full">
-            ✓ {reviews.length * 12}+ Home Cooks Made This
-          </span>
+          {reviews.length > 0 ? (
+            <>
+              <div className="flex items-center gap-1.5 text-base font-black text-[#1F2937] dark:text-white">
+                <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
+                <span>{averageRating}</span>
+                <span className="text-xs font-normal text-[#6B7280]">({reviews.length} reviews)</span>
+              </div>
+            </>
+          ) : (
+            <span className="text-xs font-bold text-[#6B7280] dark:text-neutral-400 bg-[#FDF8F2] dark:bg-neutral-800 px-2.5 py-1 rounded-full border border-[#F3E5D8] dark:border-neutral-700">
+              No reviews yet
+            </span>
+          )}
         </div>
 
         {/* Filter Pills */}
@@ -500,7 +469,9 @@ export default function PhotoReviewSection({
         {filteredReviews.length === 0 ? (
           <div className="p-8 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-center space-y-2">
             <Camera className="w-10 h-10 text-[#C2410C] dark:text-orange-400 mx-auto opacity-70" />
-            <p className="text-sm font-bold text-[#1F2937] dark:text-white">No reviews matching this filter</p>
+            <p className="text-sm font-bold text-[#1F2937] dark:text-white">
+              {reviews.length === 0 ? 'No photo reviews yet' : 'No reviews matching this filter'}
+            </p>
             <p className="text-xs text-neutral-600 dark:text-neutral-300">Be the first to share a photo of your cooked dish!</p>
           </div>
         ) : (
