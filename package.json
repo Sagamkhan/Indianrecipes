@@ -12,7 +12,9 @@
     "validate:guides": "node scripts/validate-recipe-guides.mjs",
     "check:images": "node scripts/check-images.js",
     "check:times": "node scripts/check-times.js",
-    "test": "node scripts/check-images.js && node scripts/check-times.js"
+    "check:ratings": "node scripts/check-ratings.js",
+    "validate:jsonld": "node scripts/validate-recipe-jsonld.mjs",
+    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

@@ -112,8 +112,6 @@ export const FESTIVAL_RECIPES = [
     festival_tag: 'Diwali',
     badge_type: 'normal',
     subtitle: 'Diwali Special • Sweet',
-    rating: '4.9',
-    reviews_count: 892,
     cook_time: '45 min',
     difficulty: 'Easy',
     cuisine_region: 'North Indian',
@@ -144,8 +142,6 @@ export const FESTIVAL_RECIPES = [
     badge_type: 'green',
     badge_text: 'Eid Special • Main Course',
     subtitle: 'Eid Special • Main Course',
-    rating: '4.8',
-    reviews_count: '1.2K',
     cook_time: '60 min',
     difficulty: 'Medium',
     cuisine_region: 'Awadhi & Mughlai',
@@ -176,8 +172,6 @@ export const FESTIVAL_RECIPES = [
     badge_type: 'pink',
     badge_text: 'Holi Special • Sweet',
     subtitle: 'Holi Special • Sweet',
-    rating: '4.7',
-    reviews_count: 756,
     cook_time: '25 min',
     difficulty: 'Easy',
     cuisine_region: 'Traditional Indian',
@@ -681,16 +675,6 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                     <p className="text-xs font-semibold text-[#EA580C] dark:text-orange-400">
                       {recipe.subtitle}
                     </p>
-
-                    {/* Yellow star rating with review count */}
-                    <div className="flex items-center justify-center gap-1.5 text-xs">
-                      <span className="flex items-center text-amber-500 font-bold">
-                        ★ {recipe.rating}
-                      </span>
-                      <span className="text-[#6B7280] dark:text-neutral-400 font-medium">
-                        ({recipe.reviews_count} {isHi ? 'रिव्यूज' : 'reviews'})
-                      </span>
-                    </div>
 
                     {/* Bottom metadata row (clock icon + cook time + difficulty + festival tag) */}
                     <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 flex items-center justify-between text-xs text-[#6B7280] dark:text-neutral-400 font-medium">

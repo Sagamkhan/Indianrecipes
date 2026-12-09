@@ -14,7 +14,8 @@
  *  - totalTime == prepTime + cookTime
  *  - recipeYield, recipeIngredient[], recipeInstructions[], nutrition
  *  - author is a Person (real E-E-A-T author, not a placeholder)
- *  - aggregateRating only present when real rating data exists
+ *  - aggregateRating only present when >= 5 approved real reviews are supplied
+ *    (never derived from seeded recipe.rating / recipe.reviews_count fields)
  *  - mainEntityOfPage @type WebPage @id canonical URL
  *  - @id canonical + "#recipe"
  *  - instruction text mirrors source steps (content parity)
@@ -42,7 +43,8 @@ function validateRecipe(recipe, locale) {
   const h1 = isHi
     ? (recipe.title.includes('रेसिपी') || recipe.title.includes('विधि') ? recipe.title : `${recipe.title} रेसिपी बनाने की विधि`)
     : recipe.title;
-  const schema = buildRecipeJsonLd(recipe, { lang: locale, servings: recipe.servings || 4, name: h1 });
+  const opts = { lang: locale, servings: recipe.servings || 4, name: h1 };
+  const schema = buildRecipeJsonLd(recipe, opts);
 
   if (!schema) { failures.push(`${label}: builder returned null`); return null; }
   if (schema['@context'] !== 'https://schema.org') failures.push(`${label}: missing @context`);
@@ -104,10 +106,20 @@ function validateRecipe(recipe, locale) {
   if (!schema.nutrition || typeof schema.nutrition.calories !== 'string') failures.push(`${label}: missing nutrition calories`);
 
   const rating = schema.aggregateRating;
-  const hasRealRating = Boolean(recipe.rating) && Number(recipe.reviews_count) > 0;
-  if (hasRealRating !== Boolean(rating)) failures.push(`${label}: aggregateRating presence mismatch with real data`);
+  // Policy: aggregateRating is emitted ONLY from >= 5 approved, real user
+  // reviews passed via opts.approvedReviews — never from the seeded
+  // recipe.rating / recipe.reviews_count data fields (see recipeJsonLd.js).
+  // This offline run passes no approved reviews, so the schema must be clean.
+  const approvedForRun = Array.isArray(opts.approvedReviews) ? opts.approvedReviews : [];
+  const hasApprovedReviews = approvedForRun.filter((r) => r && r.status === 'approved').length >= 5;
+  if (Boolean(rating) !== hasApprovedReviews) {
+    failures.push(`${label}: aggregateRating presence mismatch (must appear only with >=5 approved reviews)`);
+  }
   if (rating && (typeof rating.ratingValue !== 'number' || typeof rating.reviewCount !== 'number')) {
     failures.push(`${label}: aggregateRating numeric types invalid`);
+  }
+  if (rating && (recipe.rating || recipe.reviews_count)) {
+    failures.push(`${label}: aggregateRating must not be derived from seeded rating/reviews_count fields`);
   }
 
   return schema;

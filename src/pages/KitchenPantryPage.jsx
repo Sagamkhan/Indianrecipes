@@ -491,10 +491,6 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                           {/* Bottom Row: Rating + "View Recipe →" button */}
                           <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
                             <div className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-300 font-semibold">
-                              <span className="flex items-center text-amber-500 font-bold">
-                                {recipe.rating || 4.8} ★
-                              </span>
-                              <span className="text-neutral-300 dark:text-neutral-600">•</span>
                               <span className="text-neutral-500 dark:text-neutral-400 font-medium">
                                 {recipe.category_label || recipe.cuisine_region || 'Indian Classic'}
                               </span>

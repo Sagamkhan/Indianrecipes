@@ -220,7 +220,6 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
               year: dateObj.getFullYear(),
               meal_time: item.meal_time || 'Dinner',
               servings_cooked: item.servings_cooked || 4,
-              rating: item.rating || 5,
               cooking_time_mins: item.cooking_time_mins || 35,
               status: 'Completed',
               image_url: item.image_url || 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=300&auto=format&fit=crop&q=80'

@@ -57,9 +57,6 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 35,
     cook_time_mins: 45,
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 1840,
-    cooked_today: '1,840+ cooked today',
     trendBadge: '👑 National #1 Viral Dish',
     subtitle: 'Slow Cooked Spices',
     accentBadge: 'Dum Handi Special',
@@ -79,9 +76,6 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 15,
     cook_time_mins: 25,
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 1520,
-    cooked_today: '1,520+ cooked today',
     trendBadge: '🧈 Most Loved Veg Gravy',
     subtitle: 'Rich Cashew Makhani Gravy',
     accentBadge: 'Vegetarian Favorite',
@@ -101,9 +95,6 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 30,
     cook_time_mins: 60,
     difficulty: 'Hard',
-    rating: 4.9,
-    reviews: 1420,
-    cooked_today: '1,420+ cooked today',
     trendBadge: '✨ Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
     accentBadge: 'Heritage',
@@ -123,9 +114,6 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 20,
     cook_time_mins: 35,
     difficulty: 'Medium',
-    rating: 4.8,
-    reviews: 1680,
-    cooked_today: '1,680+ cooked today',
     trendBadge: '🍗 All-Time National Favorite',
     subtitle: 'Silky Velvet Makhani',
     accentBadge: 'Chef Signature',
@@ -158,8 +146,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 642,
     image_url: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80',
     description: 'Diamond cut delicate cashew fudge infused with cardamom and topped with traditional silver vark.',
     cuisine_region: 'North Indian',
@@ -186,8 +172,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 498,
     image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laddu_Sweet.JPG/960px-Laddu_Sweet.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
     description: 'Aromatic roasted gram flour spherical sweets flavored with green cardamom, roasted almonds, and desi ghee.',
     cuisine_region: 'North Indian',
@@ -216,8 +200,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '45 min',
     difficulty: 'Medium',
-    rating: 5.0,
-    reviews: 980,
     image_url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&auto=format&fit=crop&q=80',
     description: 'Slow-cooked layered basmati rice and marinated tender chicken sealed with dough and steamed on fragrant dum.',
     cuisine_region: 'Hyderabadi',
@@ -245,8 +227,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '40 min',
     cookTime: '60 min',
     difficulty: 'Hard',
-    rating: 4.9,
-    reviews: 615,
     image_url: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&auto=format&fit=crop&q=80',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.',
     cuisine_region: 'Kolkata',
@@ -276,8 +256,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 512,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Soft urad dal vadas soaked in whipped yogurt, topped with tangy imli chutney and roasted cumin.',
     cuisine_region: 'Delhi Street Food',
@@ -304,8 +282,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 440,
     image_url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gujhia.JPG/960px-Gujhia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
     description: 'Festive crescent-shaped dumplings with a flaky pastry shell stuffed with roasted khoya, grated coconut, and cardamom.',
     cuisine_region: 'North Indian',
@@ -334,8 +310,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 420,
     image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
     description: 'Perfect non-sticky tapioca pearls tossed with coarse roasted peanuts, boiled potatoes, green chillies, and sendha namak.',
     cuisine_region: 'Maharashtrian',
@@ -364,8 +338,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 310,
     image_url: 'https://images.unsplash.com/photo-1589119908995-c6837fa14d48?w=800&auto=format&fit=crop&q=80',
     description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
     cuisine_region: 'Punjabi',
@@ -392,8 +364,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 415,
     image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80',
     description: 'Golden baby potatoes simmered in a luscious curd and cashew gravy perfumed with roasted kasuri methi and whole spices.',
     cuisine_region: 'Punjabi',
@@ -420,8 +390,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '20 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 375,
     image_url: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80',
     description: 'Classic slow-cooked ground basmati rice pudding set in chilled earthenware shikoras, scented with saffron and rose water.',
     cuisine_region: 'Awadhi',
@@ -450,8 +418,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 840,
     image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
     cuisine_region: 'Punjabi',
@@ -478,8 +444,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 730,
     image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80',
     description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
@@ -506,8 +470,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '35 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 910,
     image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
     description: 'Dark, spice-rich chickpeas slow-cooked with tea leaf decoction and anardana, served alongside balloon-puffed crispy bhaturas.',
     cuisine_region: 'Punjabi',
@@ -536,8 +498,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    rating: 4.9,
-    reviews: 620,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
     cuisine_region: 'Punjabi',
@@ -564,8 +524,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.8,
-    reviews: 480,
     image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
     description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
     cuisine_region: 'North Indian',
@@ -592,8 +550,6 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    rating: 4.9,
-    reviews: 260,
     image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
     cuisine_region: 'South Indian',
@@ -829,8 +785,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       id: 'rec-butter-chicken',
       slug: 'butter-chicken',
       title: 'Butter Chicken',
-      rating: 4.8,
-      reviews_count: 324,
       cook_time_display: '35 min',
       difficulty: 'Medium',
       image_url: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop&q=80'
@@ -839,8 +793,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       id: 'rec-paneer-butter-masala',
       slug: 'paneer-butter-masala',
       title: 'Paneer Butter Masala',
-      rating: 4.9,
-      reviews_count: 512,
       cook_time_display: '25 min',
       difficulty: 'Easy',
       image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop&q=80'
@@ -849,8 +801,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       id: 'rec-veg-pulao',
       slug: 'veg-pulao',
       title: 'Veg Pulao',
-      rating: 4.5,
-      reviews_count: 198,
       cook_time_display: '30 min',
       difficulty: 'Easy',
       image_url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&auto=format&fit=crop&q=80'
@@ -859,8 +809,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       id: 'rec-crispy-samosa',
       slug: 'crispy-samosa',
       title: 'Crispy Samosa',
-      rating: 4.6,
-      reviews_count: 276,
       cook_time_display: '35 min',
       difficulty: 'Medium',
       image_url: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80'
@@ -1118,11 +1066,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500/80 text-white border border-orange-400/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
                           {currentLang === 'hi' ? (index === 0 ? '👑 देश का #1 वायरल व्यंजन' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : index === 3 ? '🍗 सर्वकालिक राष्ट्रीय पसंदीदा' : '🍨 शाही पर्व मिठाई') : recipe.trendBadge}
                         </span>
-                        <div className="flex items-center gap-1 text-[11px] font-black text-amber-300 shrink-0">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          <span>{recipe.rating}</span>
-                          <span className="text-white/60 font-normal">({recipe.reviews})</span>
-                        </div>
                       </div>
 
                       {/* Row 2: Recipe Title */}
@@ -1139,10 +1082,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <span className="text-white/70">•</span>
                         <span className="font-semibold text-amber-200/90">
                           {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[liveRecipe.cuisine_region] || liveRecipe.cuisine_region) : liveRecipe.cuisine_region}
-                        </span>
-                        <span className="text-white/70">•</span>
-                        <span className="text-emerald-300 font-bold">
-                          {currentLang === 'hi' ? `${recipe.reviews}+ लोगों ने आज बनाया` : recipe.cooked_today}
                         </span>
                       </div>
 
@@ -1663,11 +1602,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
                         {formatDifficulty(liveRecipe.difficulty || 'Easy', currentLang)}
                       </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-0.5 font-bold text-amber-500">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        <span>{rec.rating || 4.8}</span>
-                      </span>
                     </div>
 
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-2 leading-relaxed">
@@ -1785,15 +1719,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       {getCleanRecipeTitle(card, currentLang)}
                     </h3>
 
-                    <div className="flex items-center gap-1.5 mt-1 text-xs">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                      <span className="font-bold text-[#1F2937] dark:text-neutral-200">
-                        {card.rating || 4.8} ★
-                      </span>
-                      <span className="text-[11px] text-neutral-600 dark:text-neutral-300">
-                        ({card.reviews_count || 324} {currentLang === 'hi' ? 'रेटिंग्स' : 'reviews'})
-                      </span>
-                    </div>
                   </div>
 
                   <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
