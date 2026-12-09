@@ -1,0 +1,198 @@
+# Owner actions — everything that needs the site owner
+
+**Purpose:** every remaining item that cannot be completed from the repository
+alone — because it needs an account secret, real-world evidence (photos,
+test records), Search Console data, or an editorial decision. Each item says
+exactly what is needed and where it goes. Items already prepared in code are
+marked as such; nothing below is guessed.
+
+Last verified against the code: 2026-12-09.
+
+---
+
+## 1. AdSense — publisher line and real ad units
+
+**ads.txt:** `public/ads.txt` currently contains the placeholder line
+`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`.
+Replace `pub-XXXXXXXXXXXXXXXX` with the approved publisher ID from the
+AdSense account (format: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
+
+**Real ad units:** `src/components/AdSlot.jsx` currently renders a static
+partner placeholder box (label "Advertisement", route suppression for
+Cooking Mode / Login / Admin / 404, pre-allocated min-height). When the
+account is approved, wire real `<ins class="adsbygoogle">` units into that
+placeholder area and keep: the visible label, the route suppression, and the
+min-height (no CLS, no fixed positioning). PR #3 (`feature/seo-ux-overhaul`)
+adds `scripts/check-policy.js` + `compliance/adsense-checklist.md` guarding
+exactly these properties — merge that first or keep the rules by hand.
+
+**Exact questions for the owner**
+1. What is the approved `ca-pub-...` / `pub-...` ID for ads.txt?
+2. Has the AdSense application been approved yet?
+
+## 2. Lighthouse (mobile) — needs a browser
+
+No browser/Lighthouse exists in the build environment, so scores cannot be
+produced here. Run on a machine with Chrome, before/with the AdSense
+application:
+
+```bash
+npx lighthouse https://www.zaayka.in/ --preset=perf --output=html,json --output-path=./lighthouse-home
+npx lighthouse https://www.zaayka.in/recipe/hyderabadi-dum-biryani --preset=perf --output=html,json --output-path=./lighthouse-recipe
+npx lighthouse https://www.zaayka.in/category/paneer-recipes --preset=perf --output=html,json --output-path=./lighthouse-category
+```
+
+Record Performance / Accessibility / Best Practices / SEO for each here:
+
+| URL | Perf | A11y | Best Practices | SEO | Date |
+|---|---|---|---|---|---|
+| `/` | | | | | |
+| `/recipe/hyderabadi-dum-biryani` | | | | | |
+| `/category/paneer-recipes` | | | | | |
+
+## 3. Hindi completion — step translations + GSC top-10
+
+Current verified coverage (59 recipes): `title_hi` 59/59,
+`description_hi` 59/59, ingredient names bilingual 59/59, but **step-level
+Hindi exists for only 127 of 340 steps** (24 recipes fully translated). The
+other 35 recipes use English step text on their Hindi pages. Full missing
+list in the appendix.
+
+**Exact steps for the owner**
+1. Search Console → Performance → Pages → export the top 10 pages by
+   impressions; paste the list here:
+   `TOP10: (paste slugs/URLs)`
+2. Those 10 get step translations (`instruction_hi`, `title_hi`, `tip_hi`
+   per step, same shape as `veg-dum-biryani`) first; the remaining 25 follow.
+
+Note: `hindi-seo-audit.md` tiers were computed against an older 77-slug
+inventory; the counts above are from the current 59-recipe data.
+
+## 4. Photo reviews backend — decision needed
+
+- **Text reviews are already backend-backed:** `src/services/reviewService.js`
+  reads/writes the Supabase `reviews` table (created in
+  `supabase/rls-hardening.sql`), submissions start as `pending`, only
+  `approved` reviews render.
+- **Photo reviews are browser-local only:** `src/components/PhotoReviewSection.jsx`
+  stores them in `localStorage` (`zaayka_reviews_<recipeId>`), invisible to
+  every other visitor. A `review-photos` storage bucket is already defined
+  in `supabase/storage-policies.sql`.
+
+**Exact questions for the owner**
+1. Confirm the remote Supabase project has applied `supabase/schema.sql`,
+   `supabase/rls-hardening.sql` and `supabase/storage-policies.sql`
+   (the app falls back to a dummy key when `VITE_SUPABASE_URL` is unset,
+   so a "working" page today does not prove the tables exist).
+2. Wire photo reviews to the `reviews` table + `review-photos` bucket
+   (code change is small once confirmed), or keep them local-only?
+
+## 5. Redirects that point at a different dish
+
+From `public/_redirects` (each exists for EN and `/hi`):
+
+| Source URL | Current 301 target | Problem |
+|---|---|---|
+| `/recipe/sheer-khurma` | `/recipe/gulab-jamun` | different dish |
+| `/recipe/kesari-thandai` | `/recipe/gulab-jamun` | different dish |
+| `/recipe/kuttu-puri-aloo` | `/recipe/sabudana-khichdi-navratri-vrat` | different dish |
+
+Correct-match redirects needing no action: `/recipe/gujiya` and
+`/recipe/holi-gujiya` -> `/recipe/mawa-gujiya`.
+
+**Exact question per row:** provide the real recipe (then the 301 is
+retargeted to it), keep the current target, or remove the redirect
+(accepting a 404 for those URLs)?
+
+## 6. Advertised dishes that have no recipe page
+
+Homepage/calendar cards for these were relinked to existing recipes with
+corrected titles (Tasks A/C/L/M) so no card names a dish it does not open.
+Real pages would need author-supplied recipes (quantities, times and steps
+come from the author — they are never invented here):
+
+Dahi Bhalla · Mathri & Meethi Feni · Shahi Dum Aloo · Kesari Phirni ·
+Aloo Pyaaz Pakora · Mutton Dum Biryani · Sheer Khurma · Thandai ·
+Kuttu Puri · Seviyan Kheer · Ukadiche Modak (Ganesh Chaturthi reads
+modak-first in the festival list, but no modak recipe exists).
+
+**Exact question:** which of these should become real recipes, and can you
+supply the recipe text (or an existing authored draft) for each?
+
+## 7. Testing claims — evidence needed to restore them
+
+Task I removed the "4-stage kitchen testing / tested & approved" narrative
+because the repo contains no test records. To restore specific claims, supply:
+
+1. Per-recipe test dates and test-run counts (or a statement of which
+   recipes were actually cooked, when, and by whom).
+2. The stove/equipment actually used (models or types, honestly stated).
+3. Whether nutrition values were lab-tested or calculated from IFCT 2017
+   (the site currently says calculated estimates).
+
+With those facts, the claims can return — dated and specific, not generic.
+
+## 8. Author-page facts still marked `[needs real information from the author]`
+
+- Official social profile handles (currently a visible placeholder).
+- Professional culinary training / certifications, if any.
+- Years of hands-on cooking experience, if stated.
+- Reader-response time target (shown on AuthorPage contact block).
+- `hello@zaayka.in` vs any other desk inbox that is actually monitored.
+
+## 9. Decisions already prepared in code (just confirm or revert)
+
+- **Photos (Task N):** `docs/photo-briefs.md` is the exact 43-photo work
+  list; shoot real home-cooked dishes to those filenames.
+- **Admin users (Task J):** counts are real now; wiring to
+  `public.profiles` needs the missing columns decided
+  (status / allergy / dishes-cooked / last-login sources).
+- **Dashboard (Task K):** history is wired to localStorage; decide whether
+  `/dashboard` gets linked anywhere or removed (linked surface today is
+  `/history` -> ProfilePage).
+- **Festival tags/cards (Tasks L/M):** confirm the tag additions and the
+  five card replacements per recipe/card; each is a one-line revert.
+
+---
+
+## Appendix — recipes whose steps have no Hindi translation yet (35)
+
+Generated from `src/data/initialRecipes.js` (steps with `instruction_hi` / total):
+
+| Slug | HI steps |
+|---|---|
+| `hyderabadi-dum-biryani` | 0/7 |
+| `butter-chicken` | 0/7 |
+| `paneer-butter-masala` | 0/6 |
+| `veg-pulao` | 0/7 |
+| `crispy-samosa` | 0/7 |
+| `kaju-katli` | 0/6 |
+| `besan-ladoo` | 0/6 |
+| `mawa-gujiya` | 0/6 |
+| `curd-rice` | 0/6 |
+| `chole-bhature` | 0/6 |
+| `aloo-gobhi-matar` | 0/6 |
+| `matar-paneer` | 0/6 |
+| `palak-paneer` | 0/6 |
+| `bhindi-do-pyaza` | 0/6 |
+| `baingan-bharta` | 0/6 |
+| `mix-veg-sabzi` | 0/6 |
+| `10-minute-paneer-stuffed-besan-cheela` | 0/6 |
+| `bhandare-wali-aloo-tamatar-sabzi-cooker` | 0/6 |
+| `instant-suji-rava-uttapam-without-curd` | 0/6 |
+| `dhaba-style-yellow-dal-tadka-15-mins` | 0/6 |
+| `street-style-masala-maggi-roasted-peanuts` | 0/6 |
+| `bina-oven-tandoori-paneer-tikka-on-tawa` | 0/6 |
+| `halwai-style-crispy-khasta-moong-dal-kachori` | 0/6 |
+| `mumbai-street-style-tawa-pulao-leftover-rice` | 0/6 |
+| `delhi-style-crispy-aloo-tikki-chaat` | 0/6 |
+| `bina-maida-atta-veg-momos-in-kadhai` | 0/6 |
+| `sabudana-khichdi-navratri-vrat` | 0/6 |
+| `restaurant-style-dal-makhani-cooker` | 0/6 |
+| `dhaba-style-rajma-chawal-cooker` | 0/6 |
+| `restaurant-style-jeera-rice-fluffy` | 0/6 |
+| `indori-kanda-poha-10-min-breakfast` | 0/6 |
+| `royal-shahi-pulao` | 0/6 |
+| `tikka-dum-biryani` | 0/6 |
+| `imli-ki-chutney` | 0/5 |
+| `malai-kofta-curry` | 0/6 |
