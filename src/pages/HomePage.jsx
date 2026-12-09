@@ -837,34 +837,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {/* Left Column (Staggered Fade-Up Entrance Animation) */}
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 animate-fade-up">
             
-            {/* Animated Live Ticker Badge: India's 1st AI Cooking Platform */}
-            {(() => {
-              const currentTickers = currentLang === 'hi' ? HERO_TICKERS_HI : HERO_TICKERS;
-              const activeTicker = currentTickers[tickerIndex] || currentTickers[0];
-              return (
-                <div 
-                  onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
-                  title="Click to cycle features"
-                >
-                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
-                    {activeTicker.icon}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
-                    {activeTicker.badge}
-                  </span>
-                  <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
-                    {activeTicker.text}
-                  </span>
-                  <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
-                </div>
-              );
-            })()}
 
             {/* Main Headline & Accent Sub-headline (Syncs dynamically with Trending Recipe) */}
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-tight">
-                {t('heroHeadline', 'Authentic Indian Recipes & Step-by-Step Cooking Guide')}
+                {t('heroHeadline', 'Indian Recipes & Dishes | Paneer, Biryani, Dal & More | Zaayka')}
               </h1>
               <p 
                 onClick={() => onSelectRecipe(HERO_SLIDER_RECIPES[heroSlideIndex])}
@@ -880,6 +857,51 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 ? 'मिनट में टाइम किया, और परिवार के अनुसार सर्विंग में ढाला हुआ।'
                 : 'Timed to the minute, and scaled to your family.'}
             </p>
+
+            {/* Language switch (visible above the fold, per homepage audit) */}
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold" aria-label="Language">
+              {[{ code: 'EN', path: '/' }, { code: 'हिंदी', path: '/hi' }].map((l) => {
+                const active = (currentLang === 'hi' && l.path === '/hi') || (currentLang !== 'hi' && l.path === '/');
+                const target = l.path;
+                return (
+                  <a
+                    key={l.path}
+                    href={target}
+                    onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                    className={`px-2.5 py-1 rounded-full border transition ${active ? 'bg-[#C2410C] text-white border-[#C2410C]' : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C] hover:text-[#C2410C]'}`}
+                  >
+                    {l.code}
+                  </a>
+                );
+              })}
+            </div>
+            {/* Category hubs (above fold) */}
+            <div className="pt-2">
+              <p className="text-[11px] sm:text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">
+                {currentLang === 'hi' ? 'श्रेणी अनुसार देखें:' : 'Browse by category:'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { path: '/category/biryani-rice-dishes-recipes', en: 'Biryani & Rice', hi: 'बिरयानी और चावल' },
+                  { path: '/category/paneer-recipes', en: 'Paneer Curries', hi: 'पनीर करी' },
+                  { path: '/category/dal-sabzi-recipes', en: 'Dal & Sabzi', hi: 'दाल और सब्ज़ी' },
+                  { path: '/category/street-food-chaat', en: 'Street Food & Snacks', hi: 'स्ट्रीट फूड और स्नैक्स' },
+                  { path: '/category/mithai-sweets-recipes', en: 'Sweets & Desserts', hi: 'मिठाई और डेज़र्ट' },
+                ].map((item) => {
+                  const target = currentLang === 'hi' ? `/hi${item.path}` : item.path;
+                  return (
+                    <a
+                      key={item.path}
+                      href={target}
+                      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                      className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition"
+                    >
+                      {currentLang === 'hi' ? item.hi : item.en}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
             <form onSubmit={handleHeroSearchSubmit} className="pt-1 sm:pt-2 w-full max-w-full">
@@ -943,34 +965,30 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </div>
             </div>
 
-            {/* Category hubs (above fold) */}
-            <div className="pt-2">
-              <p className="text-[11px] sm:text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">
-                {currentLang === 'hi' ? 'श्रेणी अनुसार देखें:' : 'Browse by category:'}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { path: '/category/biryani-rice-dishes-recipes', en: 'Biryani & Rice', hi: 'बिरयानी और चावल' },
-                  { path: '/category/paneer-recipes', en: 'Paneer Curries', hi: 'पनीर करी' },
-                  { path: '/category/dal-sabzi-recipes', en: 'Dal & Sabzi', hi: 'दाल और सब्ज़ी' },
-                  { path: '/category/street-food-chaat', en: 'Street Food & Snacks', hi: 'स्ट्रीट फूड और स्नैक्स' },
-                  { path: '/category/mithai-sweets-recipes', en: 'Sweets & Desserts', hi: 'मिठाई और डेज़र्ट' },
-                ].map((item) => {
-                  const target = currentLang === 'hi' ? `/hi${item.path}` : item.path;
-                  return (
-                    <a
-                      key={item.path}
-                      href={target}
-                      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
-                      className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition"
-                    >
-                      {currentLang === 'hi' ? item.hi : item.en}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
 
+            {/* Animated Live Ticker Badge: India's 1st AI Cooking Platform */}
+            {(() => {
+              const currentTickers = currentLang === 'hi' ? HERO_TICKERS_HI : HERO_TICKERS;
+              const activeTicker = currentTickers[tickerIndex] || currentTickers[0];
+              return (
+                <div 
+                  onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
+                  title="Click to cycle features"
+                >
+                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
+                    {activeTicker.icon}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
+                    {activeTicker.badge}
+                  </span>
+                  <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
+                    {activeTicker.text}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
+                </div>
+              );
+            })()}
           </div>
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
