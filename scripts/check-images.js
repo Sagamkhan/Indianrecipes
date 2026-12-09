@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build-time check: no two recipe slugs share the same primary image path,
- * and every recipe has an image_url or is explicitly marked placeholder.
+ * every recipe has an image_url or is explicitly marked placeholder, and
+ * every local /images/recipes/* image_url points at a file in public/.
  * (Perceptual hash check is optional and not enforced here without native deps.)
  */
 import fs from 'fs';
@@ -28,6 +29,13 @@ for (const r of INITIAL_RECIPES) {
     continue;
   }
   if (placeholder) continue; // allowed to have no shared real image enforcement beyond presence
+
+  // A local image_url must point at a file that actually exists in public/,
+  // so a typo'd path can never silently render a broken image.
+  if (img.startsWith('/images/recipes/') && !fs.existsSync(path.join(rootDir, 'public', img))) {
+    console.error(`MISSING_LOCAL_IMAGE_FILE: recipe "${slug}" image_url ${img} has no file at public${img}`);
+    failed = true;
+  }
 
   if (!byImage.has(img)) byImage.set(img, []);
   byImage.get(img).push(slug);
