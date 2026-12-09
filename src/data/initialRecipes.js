@@ -8537,6 +8537,124 @@ const RAW_RECIPES = [
       }
     ]
   },
+  {
+    id: 'rec-malai-barfi',
+    slug: 'malai-barfi',
+    date_published: '2026-12-09',
+    date_modified: '2026-12-09',
+    title: 'Malai Barfi at Home: Soft, Milky, Simple',
+    title_hi: 'मलाई बर्फी घर पर: नरम, दूधिया, आसान',
+    title_ur: 'ملائی برفی گھر پر',
+    description: 'Soft milk-based barfi made at home by reducing full-cream milk with sugar, setting it in a tray and cutting it into pieces.',
+    description_hi: 'दूध और चीनी से घर पर बनी नरम मलाई बर्फी — दूध घटाकर ट्रे में जमाकर टुकड़े काटे जाते हैं।',
+    cuisine_region: 'North Indian',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Easy',
+    prep_time_mins: 5,
+    cook_time_mins: 40,
+    cook_time_display: '40 min',
+    servings: 6,
+    featured_today: false,
+    festival_tags: ['Festive Sweets', 'Diwali', 'Family Gathering'],
+    image_url: '',
+    image_placeholder: true,
+    substitution_tip: 'Full-cream milk gives the richest set. With toned milk, reduce it a little longer and expect a slightly firmer barfi.',
+    finishing_notes: {
+      best_served_with: 'Masala chai, or on its own after a meal.',
+      storage_and_reheating: 'Keep in an airtight container in the fridge and eat within 2-3 days. Bring to room temperature for 15 minutes before serving so the texture softens.'
+    },
+    ingredients: [
+      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Sugar', quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Desi Ghee', quantity: 2, unit: 'tsp', category: 'Dairy' },
+      { name: 'Cardamom Powder (Elaichi)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Slivered Pistachios (Optional Garnish)', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+    ],
+    steps: [
+      {
+        step_number: 1,
+        title: 'Heat the Milk',
+        title_hi: 'दूध गरम करें',
+        time_display: '5 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 300,
+        instruction: 'Pour the milk into a heavy pan and bring it to a boil on medium heat, stirring so it does not catch at the bottom.',
+        instruction_hi: 'दूध को भारी पैन में डालें और मध्यम आंच पर उबाल लाएँ, चलाते हुए ताकि तल पर न चिपके।'
+      },
+      {
+        step_number: 2,
+        title: 'Reduce the Milk',
+        title_hi: 'दूध घटाएँ',
+        time_display: '25 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 1500,
+        instruction: 'Simmer on medium heat for 25-30 minutes, stirring often and scraping the sides and bottom. The milk will thicken into a soft malai mass at about a quarter of its volume.',
+        instruction_hi: 'मध्यम आंच पर 25-30 मिनट उबालें, अक्सर चलाते हुए और किनारे व तल खुरचते हुए। दूध नरम मलाई द्रव्यमान में गाढ़ा होगा, लगभग मूल मात्रा का एक चौथाई।'
+      },
+      {
+        step_number: 3,
+        title: 'Add Sugar and Cardamom',
+        title_hi: 'चीनी और इलायची डालें',
+        time_display: '8 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 480,
+        instruction: 'Stir in the sugar and cardamom powder. The sugar will melt and thin the mixture at first. Keep cooking and stirring until it thickens again.',
+        instruction_hi: 'चीनी और इलायची पाउडर चलाएँ। चीनी पहले पिघलेगी और मिश्रण पतला होगा। पकाते और चलाते रहें जब तक वह फिर गाढ़ा न हो जाए।'
+      },
+      {
+        step_number: 4,
+        title: 'Cook Till It Leaves the Sides',
+        title_hi: 'पैन के किनारे छोड़ने तक पकाएँ',
+        time_display: '5 mins',
+        heat_level: 'Low Flame',
+        timer_seconds: 300,
+        instruction: 'Lower the heat and stir continuously until the mixture leaves the sides of the pan and forms one soft mass. For a check, drop a small spoonful on a plate, cool a minute, and roll it between your fingers — it should hold a soft ball without sticking.',
+        instruction_hi: 'आंच कम करें और लगातार चलाएँ जब तक मिश्रण पैन के किनारे न छोड़ दे और एक नरम द्रव्यमान न बन जाए। जाँच के लिए, छोटी चम्मच मात्रा प्लेट पर डालें, एक मिनट ठंडा करें, और उँगलियों के बीच रोल करें — वह बिना चिपके नरम गोला बनाए रखना चाहिए।'
+      },
+      {
+        step_number: 5,
+        title: 'Transfer to the Tray',
+        title_hi: 'ट्रे में डालें',
+        time_display: '2 mins',
+        heat_level: 'No Heat',
+        timer_seconds: 120,
+        instruction: 'Grease a plate or tray lightly with ghee. Scrape the hot mixture onto it and level the top with the back of a greased spatula or katori.',
+        instruction_hi: 'थाली या ट्रे पर हल्का घी लगाएँ। गरम मिश्रण उस पर खुरचकर डालें और घी लगी चम्मच या कटोरी के पिछले हिस्से से ऊपर समान करें।'
+      },
+      {
+        step_number: 6,
+        title: 'Garnish and Press',
+        title_hi: 'सजाएँ और दबाएँ',
+        time_display: '1 min',
+        heat_level: 'No Heat',
+        timer_seconds: 60,
+        instruction: 'Sprinkle the slivered pistachios over the top if using, and press them in lightly with the spatula so they stick.',
+        instruction_hi: 'उपयोग कर रहे हों तो ऊपर कटे पिस्ते छिड़कें, और चम्मच से हल्का दबाएँ ताकि चिपक जाएँ।'
+      },
+      {
+        step_number: 7,
+        title: 'Set the Barfi',
+        title_hi: 'बर्फी जमाएँ',
+        time_display: '1-2 hours',
+        heat_level: 'No Heat',
+        timer_seconds: 0,
+        instruction: 'Leave the tray undisturbed at room temperature for 1-2 hours until the barfi firms up. It should feel set at the edges and soft in the centre.',
+        instruction_hi: 'ट्रे को कमरे के तापमान पर 1-2 घंटे बिना छुए छोड़ें जब तक बर्फी जम न जाए। किनारों पर जमा हुआ और केंद्र में नरम लगना चाहिए।'
+      },
+      {
+        step_number: 8,
+        title: 'Cut and Serve',
+        title_hi: 'काटें और परोसें',
+        time_display: '2 mins',
+        heat_level: 'No Heat',
+        timer_seconds: 120,
+        instruction: 'Cut the barfi into squares or diamonds with a greased knife. Lift the pieces out gently and serve at room temperature.',
+        instruction_hi: 'बर्फी को घी लगी चाकू से चौकोर या हीरे आकार में काटें। टुकड़े धीरे निकालें और कमरे के तापमान पर परोसें।'
+      }
+    ]
+  },
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

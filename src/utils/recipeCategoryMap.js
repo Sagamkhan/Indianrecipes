@@ -73,6 +73,15 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     };
   }
 
+  // 4b. Mithai & Sweets topic cluster
+  if (slug.includes('barfi') || slug.includes('malai') || slug.includes('mysore') || slug.includes('jamun')) {
+    return {
+      slug: 'mithai-sweets-recipes',
+      name: isHi ? 'मिठाई और स्वीट्स' : 'Mithai & Sweets',
+      url: isHi ? '/hi/category/mithai-sweets-recipes' : '/category/mithai-sweets-recipes'
+    };
+  }
+
   // 5. Biryani & Rice Dishes topic cluster
   if (slug.includes('biryani') || slug.includes('pulao') || slug.includes('curd-rice') || slug.includes('jeera-rice') || slug.includes('rice')) {
     return {
