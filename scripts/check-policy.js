@@ -107,8 +107,8 @@ const adsTxt = read('public/ads.txt').trim();
 if (!adsTxt || /pub-XXXXXXXX/.test(adsTxt)) {
   todos.push('public/ads.txt still holds the placeholder line - owner must paste the approved AdSense publisher line (ca-pub-...) before ads go live.');
 }
-if (!/adsbygoogle/.test(read('src/components/AdSlot.jsx'))) {
-  todos.push('AdSlot renders a static partner placeholder, not a real <ins class="adsbygoogle"> unit - wire real ad units (and ads.txt) when the AdSense account is approved.');
+if (!/data-ad-slot/.test(read('src/components/AdSlot.jsx'))) {
+  todos.push('AdSlot has no wired <ins class="adsbygoogle"> unit (data-ad-slot) - real ad units go live only with a configured client ID + slot IDs (see docs/owner-actions.md).');
 }
 
 if (todos.length) {
