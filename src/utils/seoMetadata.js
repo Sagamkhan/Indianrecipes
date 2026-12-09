@@ -29,14 +29,14 @@ export function clampText(text, maxChars) {
  */
 export const HOMEPAGE_METADATA = {
   en: {
-    title: 'Zaayka: Indian Recipes with Live Timers & ₹ Cost',
-    description: 'Cook Indian recipes at home with live step timers, ₹ cost estimates, and clear steps. Start with paneer, biryani, dal, or chaat.',
+    title: 'Zaayka — Indian Recipes & Dishes | Paneer, Biryani, Dal',
+    description: 'Cook Indian food recipes—Dum Biryani, Chole Bhature, Dal Tadka & Paneer—with live step timers, ₹ cost calculator, and fridge ingredient matcher.',
     ogTitle: 'Zaayka — Authentic Indian Cuisine & Step-by-Step Recipes',
     ogDescription: 'Cook authentic Indian food recipes with live step timers, ₹ grocery cost calculator & smart fridge ingredient finder.',
   },
   hi: {
-    title: 'Zaayka: भारतीय रेसिपी, लाइव टाइमर व ₹ लागत',
-    description: 'घर पर भारतीय रेसिपी बनाएं लाइव स्टेप टाइमर और ₹ लागत के साथ। पनीर, बिरयानी, दाल या चाट से आज एक आसान डिश आज़माएँ।',
+    title: 'ज़ायका — भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य',
+    description: 'घर पर भारतीय रेसिपी बनाएं—दम बिरयानी, छोले भटूरे, दाल तड़का और पनीर—लाइव स्टेप टाइमर, ₹ लागत कैलकुलेटर और फ्रिज मैचर के साथ।',
     ogTitle: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
     ogDescription: 'ज़ायका पर पारंपरिक भारतीय व्यंजन बनाएं लाइव कुकिंग टाइमर, ₹ बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।',
   }
@@ -78,7 +78,7 @@ export const KNOWN_RECIPE_NAMES = {
 };
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
-const RECIPE_SEO_OVERRIDES = {
+export const RECIPE_SEO_OVERRIDES = {
   'masoor-dal-tadka': {
     en: {
       title: 'Masoor Dal Tadka with Ghee | Zaayka',
@@ -252,7 +252,7 @@ const RECIPE_SEO_OVERRIDES = {
   'besan-ladoo': {
     en: {
       title: "Besan Ladoo Recipe (Danedar, Diwali, 45m) | Zaayka",
-      description: "Roast coarse besan in pure desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life depends on storage conditions."
+      description: "Roast coarse besan in desi ghee for nutty Danedar Besan Ladoo in 45 minutes—with exact measurements and a ₹ cost estimate. Shelf life depends on storage conditions."
     },
     hi: {
       title: "दानेदार बेसन लड्डू रेसिपी (45 मिनट) | Zaayka",
@@ -322,7 +322,7 @@ const RECIPE_SEO_OVERRIDES = {
   'bhindi-do-pyaza': {
     en: {
       title: "Bhindi Do Pyaza Recipe (Dhaba Style, Non-Slimy) | Zaayka",
-      description: "Cook crisp, non-slimy Bhindi Do Pyaza in 35 minutes with double caramelised onions, amchur and a smart frying method—with an estimated ₹ cost per serving (see methodology)."
+      description: "Cook crisp, non-slimy Bhindi Do Pyaza in 35 minutes with double caramelised onions, amchur and a smart frying method—with an estimated ₹ cost per serving."
     },
     hi: {
       title: "ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा रेसिपी | Zaayka",

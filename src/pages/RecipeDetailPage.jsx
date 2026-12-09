@@ -294,7 +294,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   return (
     <article 
       dir={currentLang === 'ur' ? 'rtl' : 'ltr'}
-      className={`space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-hidden box-border ${currentLang === 'ur' ? 'text-right' : ''}`}
+      className={`space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-x-clip box-border ${currentLang === 'ur' ? 'text-right' : ''}`}
       itemScope 
       itemType="https://schema.org/Recipe"
     >
@@ -348,6 +348,33 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <span className="text-[#C2410C] dark:text-orange-400 font-semibold truncate max-w-[200px] sm:max-w-none">
           {recipe.title}
         </span>
+      </nav>
+
+      {/* Sticky section jump bar (SEO/UX overhaul): jump straight to a section */}
+      <nav
+        aria-label="Jump to section"
+        className="sticky top-14 sm:top-16 z-30 px-3 sm:px-0 py-2 mb-1 bg-[#FDF8F2]/95 dark:bg-[#161616]/95 backdrop-blur border-b border-[#F3E5D8] dark:border-[#2E2E2E] overflow-x-auto"
+      >
+        <div className="flex gap-2 min-w-max">
+          {[
+            { id: 'ingredients', en: 'Ingredients', hi: 'सामग्री' },
+            { id: 'nutrition', en: 'Nutrition & Cost', hi: 'पोषण व लागत' },
+            { id: 'method', en: 'Method', hi: 'विधि' },
+            { id: 'reviews', en: 'Reviews', hi: 'समीक्षाएँ' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                const el = document.getElementById(item.id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] sm:text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition whitespace-nowrap cursor-pointer"
+            >
+              {currentLang === 'hi' ? item.hi : item.en}
+            </button>
+          ))}
+        </div>
       </nav>
 
       {/* Subtle Translating Indicator Banner */}
@@ -735,7 +762,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 {t('whyThisWorksTitle', 'From Our Kitchen: Why This Recipe Works')}
               </h2>
               <p className="text-xs text-neutral-500">
-                {t('whyThisWorksSubtitle', 'Traditional home-kitchen testing, aroma cues & culinary technique')}
+                {t('whyThisWorksSubtitle', 'Traditional home-kitchen method, aroma cues & culinary technique')}
               </p>
             </div>
           </div>
@@ -918,7 +945,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           3. DETAILED & INTERACTIVE INGREDIENTS SECTION (With Auto-Scaler & Tips)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
+      <div id="ingredients" className="scroll-mt-28 bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
         
         {/* Header with Title & Servings Stepper */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
@@ -1023,7 +1050,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         </div>
 
         {/* Nutrition & Cost Estimate H2 */}
-        <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
+        <h2 id="nutrition" className="scroll-mt-28 text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-[#F97316]" />
           <span>Nutrition & Cost Estimate</span>
         </h2>
@@ -1113,7 +1140,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           4. ULTRA-DETAILED STEP-BY-STEP METHOD (5 to 8 Deep Steps with Tips & Cautions)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
+      <div id="method" className="scroll-mt-28 bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
         
         {/* Method Header with Progress Bar & Rasoi Mode Action */}
         <div className="space-y-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
@@ -1379,7 +1406,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
           {/* Bottom Trust Line */}
           <div className="pt-3 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-xs text-neutral-500 font-medium">
-            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written & Tested by Zaayka Culinary Team')}</span>
+            <span>{t('guideFooterText', '100% Original Kitchen Guide • Written by Zaayka Culinary Team')}</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('adsenseCertified', '✓ AdSense Certified')}</span>
           </div>
         </article>
@@ -1603,7 +1630,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="flex-1 text-center sm:text-left space-y-1.5">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white">
-              {t('testedByTeam', 'Tested & Written by Zaayka Kitchen Team')}
+              {t('testedByTeam', 'Written by Zaayka Kitchen Team')}
             </h2>
             <a
               href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
@@ -1655,7 +1682,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               }}
               className="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-[#F97316] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>{t('editorialPolicyLink', 'Editorial Policy & Testing Standards')}</span>
+              <span>{t('editorialPolicyLink', 'Editorial Policy & Recipe Standards')}</span>
               <span>→</span>
             </a>
           </div>
@@ -1665,12 +1692,14 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           7. AUTHENTIC REVIEWS (Moderated, no fake ratings)
          ========================================================================= */}
+      <div id="reviews" className="scroll-mt-28">
       <RecipeReviewSection
         recipeSlug={recipe.slug || recipe.id}
         locale={currentLang === 'hi' ? 'hi' : 'en'}
         recipeTitle={seoH1Title}
         onApprovedReviewsChange={setApprovedReviews}
       />
+      </div>
 
       {/* Social / Video (lazy, only real video IDs render; VideoObject schema only for real video URLs) */}
       <section className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-4">

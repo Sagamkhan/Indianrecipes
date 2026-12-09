@@ -209,7 +209,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
           </h1>
 
           <div className="inline-block px-3 py-1 rounded-full bg-black/25 backdrop-blur-md text-[11px] font-bold text-orange-200">
-            {isHi ? 'अंतिम अद्यतन: नवंबर 2026 • 100% रसोई द्वारा परीक्षित मानक' : 'Last Updated: November 2026 • Kitchen-Tested Indian Standards'}
+            {isHi ? 'अंतिम अद्यतन: नवंबर 2026 • भारतीय घरेलू रसोई मानक' : 'Last Updated: November 2026 • Indian Home-Kitchen Standards'}
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   {isHi ? 'ज़ायका की कहानी: हर घर में प्रामाणिक स्वाद और खुशबू' : 'The Zaayka Story: Preserving Authentic Flavors in Every Indian Home'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? 'घरेलू रसोई में परखी गई विधियाँ, सटीक माप और शून्य बर्बादी का संकल्प' : 'Domestic Kitchen-Tested Recipes, Standardized Measurements & Zero-Waste Cooking'}
+                  {isHi ? 'घरेलू रसोई के लिए विधियाँ, सटीक माप और शून्य बर्बादी का संकल्प' : 'Home-Kitchen Recipes, Standardized Measurements & Zero-Waste Cooking'}
                 </p>
               </div>
 
@@ -353,7 +353,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
                     <div className="p-4 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 space-y-1.5">
                       <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                        <Utensils className="w-4 h-4 text-[#C2410C]" /> Home-Kitchen Tested Recipes
+                        <Utensils className="w-4 h-4 text-[#C2410C]" /> Home-Kitchen Recipes
                       </span>
                       <p className="text-xs text-neutral-600 dark:text-neutral-400">
                         Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.
@@ -416,7 +416,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   {isHi ? 'संपादकीय एवं पाक परीक्षण नीति: शुद्धता और प्रामाणिकता की गारंटी' : 'Editorial & Kitchen Testing Policy: Our Standard of Culinary Integrity'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? '4-चरणीय परीक्षण प्रक्रिया, आंच का नियंत्रण, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : '4-Stage Testing Workflow, Flame Calibration, Nutrition Transparency & Human-Tested Recipes'}
+                  {isHi ? 'स्पष्ट विधि, सटीक माप, पोषण पारदर्शिता और शून्य कृत्रिमता नीति' : 'Clear Method, Accurate Measurements, Nutrition Transparency & Zero-Additive Policy'}
                 </p>
               </div>
 

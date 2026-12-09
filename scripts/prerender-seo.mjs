@@ -5,7 +5,7 @@
  * Runs automatically after 'vite build':
  * 1. Reads the compiled 'dist/index.html' containing production Vite JS/CSS assets.
  * 2. Injects rich, semantic, crawlable HTML into <div id="root"> of dist/index.html:
- *    - Single <h1>: "Authentic Indian Recipes & Smart Step-by-Step Cooking"
+ *    - Single <h1>: same string as the React hero headline (HOMEPAGE copy)
  *    - 500+ words of keyword-rich content
  *    - Real <a href="/recipe/..."> internal links for all recipes
  *    - FAQs and E-E-A-T footer links
@@ -195,6 +195,10 @@ function buildFooterHtml(isHi) {
   const aboutPath = isHi ? '/hi/about' : '/about';
   const methodologyPath = isHi ? '/hi/methodology' : '/methodology';
   const contactPath = isHi ? '/hi/contact-us' : '/contact-us';
+  const privacyPath = isHi ? '/hi/privacy' : '/privacy';
+  const cookiePath = isHi ? '/hi/cookie-policy' : '/cookie-policy';
+  const disclaimerPath = isHi ? '/hi/disclaimer' : '/disclaimer';
+  const termsPath = isHi ? '/hi/terms' : '/terms';
   const tagline = isHi ? 'लाइव रेसिपीज़। बिना अंदाज़।' : 'Live Recipes. Zero Guesswork.';
   const languageLabel = isHi ? 'English' : 'हिंदी (Hindi)';
 
@@ -210,6 +214,10 @@ function buildFooterHtml(isHi) {
       <a href="${aboutPath}" class="hover:underline">About</a>
       <a href="${methodologyPath}" class="hover:underline">${isHi ? 'कार्यप्रणाली' : 'Methodology'}</a>
       <a href="${contactPath}" class="hover:underline">Contact</a>
+      <a href="${privacyPath}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy'}</a>
+      <a href="${cookiePath}" class="hover:underline">${isHi ? 'कुकी नीति' : 'Cookies'}</a>
+      <a href="${disclaimerPath}" class="hover:underline">${isHi ? 'अस्वीकरण' : 'Disclaimer'}</a>
+      <a href="${termsPath}" class="hover:underline">${isHi ? 'नियम व शर्तें' : 'Terms'}</a>
     </nav>
     <p>© 2026 Zaayka. All rights reserved.</p>
     <p class="pt-1"><a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${languageLabel}</a></p>
@@ -443,15 +451,15 @@ function buildHomepageRootHtml(lang = 'en') {
   <!-- Hero Section with Single Heading -->
   <section class="text-center max-w-3xl mx-auto space-y-4">
     <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
-      ✨ ${isHi ? 'घरेलू रसोई में परखी प्रामाणिक भारतीय रेसिपीज़' : 'Home-Kitchen Tested Recipes'}
+      ✨ ${isHi ? 'घरेलू रसोई के लिए बनी भारतीय रेसिपीज़' : 'Recipes Built for Home Kitchens'}
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
-      ${isHi ? 'प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड' : 'Authentic Indian Recipes &amp; Smart Step-by-Step Cooking'}
+      ${isHi ? 'भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका' : 'Indian Recipes &amp; Dishes | Paneer, Biryani, Dal &amp; More | Zaayka'}
     </h1>
     <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
       ${isHi
-        ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
-        : 'Tested in real kitchens, timed to the minute, and scaled to your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is written for an ordinary home kitchen.'
+        ? 'स्टेप टाइमर के साथ, परिवार के अनुसार सर्विंग में ढला हुआ। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, हर चरण सादी घरेलू रसोई के लिए लिखा गया है।'
+        : 'Timed to the minute, scaled to your family, and written for an ordinary home kitchen. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, every step is spelled out before you start.'
       }
     </p>
     <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
@@ -584,8 +592,8 @@ function buildHomepageRootHtml(lang = 'en') {
   <section class="text-xs text-neutral-600 dark:text-neutral-300 border-t border-[#F3E5D8] pt-6 leading-relaxed">
     <p>
       <strong>${isHi ? 'ज़ायका (zaayka.in) के बारे में:' : 'About Zaayka (zaayka.in):'}</strong> ${isHi ? 'यह शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है। ' : 'This is an independent Indian home-cooking publication by Shahroz Khan, unaffiliated with zaykakatadka.com or similarly named food websites and channels. '}${isHi
-        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हमारी घरेलू रसोई में परखा गया है। पोषण मान अनुमान हैं।'
-        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are tested in our home kitchen. Nutrition values are estimates.'
+        ? 'ककराला, बदायूँ, उत्तर प्रदेश के शाहरोज खान द्वारा स्थापित, ज़ायका प्रामाणिक भारतीय पाक कला को संजोने के लिए समर्पित है। पकाने का समय हर स्टेप के साथ दिया गया है। पोषण मान अनुमान हैं।'
+        : 'Founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, Zaayka is dedicated to cataloging authentic Indian culinary heritage. Cooking times are listed for every step. Nutrition values are estimates.'
       }
     </p>
   </section>
@@ -664,6 +672,18 @@ const enHomeSchemas = {
 };
 
 let injectedHomepageHtml = baseHtml;
+// EN homepage title/description come from the single source (HOMEPAGE_METADATA);
+// without this the page kept the static index.html title forever.
+injectedHomepageHtml = applyHtmlMetadata(injectedHomepageHtml, {
+  lang: 'en',
+  title: HOMEPAGE_METADATA.en.title,
+  description: HOMEPAGE_METADATA.en.description,
+  canonicalUrl: `${BASE_URL}/`,
+  alternateEnUrl: `${BASE_URL}/`,
+  alternateHiUrl: `${BASE_URL}/hi`,
+  imageUrl: `${BASE_URL}/zaayka-logo.webp`,
+  schemaJson: enHomeSchemas
+});
 injectedHomepageHtml = injectedHomepageHtml.replace(
   /<link[^>]*rel="canonical"[^>]*href="[^"]*"[^>]*>/i,
   `<link rel="canonical" href="${BASE_URL}/" />`
@@ -1583,7 +1603,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <p>पीढ़ियों से हमारी भारतीय रसोइयों में खाना "अंदाज़" से बनता आया है। ज़ायका ने इसी खाई को पाटने का बीड़ा उठाया। हमारी हर रेसिपी किसी चमक-दमक वाले स्टूडियो में नहीं, बल्कि असली घरेलू गैस स्टोव, लोहे की कड़ाही, भारी तले वाले पतीले और साधारण मिक्सी वाले वातावरण में बनाई और परखी जाती है। हम ग्राम, मिलीलीटर और कटोरी के सटीक माप के साथ यह सुनिश्चित करते हैं कि आपकी पहली कोशिश भी लाजवाब बने।</p>
         <h3 class="text-base font-bold text-[#C2410C]">ज़ायका के चार मुख्य स्तंभ</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>घरेलू रसोई में परखी प्रामाणिक रेसिपीज़:</strong> हर व्यंजन को कम से कम तीन बार अलग-अलग आंच पर बनाकर देखा जाता है ताकि मसालों के भूनने और तेल छूटने का सही समय दर्ज हो सके।</li>
+          <li><strong>घरेलू रसोई की रेसिपीज़:</strong> हर व्यंजन में ग्राम, मिलीलीटर और कटोरी के माप स्पष्ट रूप से दिए जाते हैं ताकि अंदाज़े की ज़रूरत न रहे।</li>
           <li><strong>लाइव इंटरैक्टिव कुकिंग टाइमर:</strong> धीमी आंच पर भुनाई, प्याज को सुनहरा करने और दम लगाने के लिए हर स्टेप में समर्पित टाइमर दिए गए हैं।</li>
           <li><strong>अनुमानित किराना लागत कैलकुलेटर (₹):</strong> ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान। <a href="/hi/methodology" class="text-[#C2410C] font-semibold underline">कार्यप्रणाली देखें</a>।</li>
           <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
@@ -1605,7 +1625,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <p>For generations, Indian culinary wisdom has passed down through domestic kitchens through the unspoken art of <em>andaaza</em>. At Zaayka, we translate intuitive mastery into clear, reproducible culinary instructions without stripping away the dish’s soul. We conduct our recipe development inside standard domestic home kitchens—using everyday LPG gas stoves, traditional iron kadhais, heavy-bottomed handis, and conventional pressure cookers.</p>
         <h3 class="text-base font-bold text-[#C2410C]">The Four Cornerstones of Zaayka</h3>
         <ul class="list-disc list-inside space-y-2">
-          <li><strong>Home-Kitchen Tested Recipes:</strong> Every single dish undergoes multi-round kitchen trials with standardized gram, milliliter, and katori ratios to eliminate guesswork.</li>
+          <li><strong>Home-Kitchen Recipes:</strong> Every dish is written with standardized gram, milliliter and katori measurements to eliminate guesswork.</li>
           <li><strong>Built-in Live Cooking Timers:</strong> Step-by-step interactive acoustic countdown timers designed around critical spice blooming (bhunai) and dum stages.</li>
           <li><strong>Estimated Grocery Cost Calculator (₹):</strong> Per-serving estimates from Zaayka’s baseline grocery basket, scaled to the servings you select. <a href="/methodology" class="text-[#C2410C] font-semibold underline">See the methodology</a>.</li>
           <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>

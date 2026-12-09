@@ -1061,34 +1061,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {/* Left Column (Staggered Fade-Up Entrance Animation) */}
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 animate-fade-up">
             
-            {/* Animated Live Ticker Badge: India's 1st AI Cooking Platform */}
-            {(() => {
-              const currentTickers = currentLang === 'hi' ? HERO_TICKERS_HI : HERO_TICKERS;
-              const activeTicker = currentTickers[tickerIndex] || currentTickers[0];
-              return (
-                <div 
-                  onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
-                  title="Click to cycle features"
-                >
-                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
-                    {activeTicker.icon}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
-                    {activeTicker.badge}
-                  </span>
-                  <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
-                    {activeTicker.text}
-                  </span>
-                  <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
-                </div>
-              );
-            })()}
 
             {/* Main Headline & Accent Sub-headline (Syncs dynamically with Trending Recipe) */}
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-tight">
-                {t('heroHeadline', 'Authentic Indian Recipes & Step-by-Step Cooking Guide')}
+                {t('heroHeadline', 'Indian Recipes & Dishes | Paneer, Biryani, Dal & More | Zaayka')}
               </h1>
               <p 
                 onClick={() => onSelectRecipe(HERO_SLIDER_RECIPES[heroSlideIndex])}
@@ -1105,80 +1082,23 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 : 'Written for home kitchens, with step timers and servings adjusted for your family.'}
             </p>
 
-            {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
-            <form onSubmit={handleHeroSearchSubmit} className="pt-1 sm:pt-2 w-full max-w-full">
-              <div className="w-full max-w-full flex items-center bg-white dark:bg-[#140e0a] rounded-full p-1 sm:p-1.5 shadow-md border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden transition-all duration-300 focus-within:ring-2 focus-within:ring-[#C2410C] focus-within:shadow-warm">
-                <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 pl-2.5 sm:pl-3">
-                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 shrink-0" />
-                  <input
-                    type="text"
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder={t('searchPlaceholder', 'Search recipes, ingredients...')}
-                    className="min-w-0 flex-1 px-2 sm:px-3 text-xs sm:text-sm bg-transparent text-[#1F2937] dark:text-neutral-100 placeholder-neutral-500 outline-none font-medium"
-                  />
-                </div>
-                
-                {/* Search button shrink-0 */}
-                <button
-                  type="submit"
-                  className="group shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-bold shadow-warm hover:shadow-warm-lg flex items-center gap-1 sm:gap-1.5 transition-all duration-200 transform active:scale-95 hover-shine-sweep cursor-pointer whitespace-nowrap"
-                >
-                  <span className="sm:hidden">{t('searchBtn', 'Search')}</span>
-                  <span className="hidden sm:inline">{t('searchBtnText', 'Search Recipes')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 hidden sm:inline group-hover:translate-x-1.5 transition-transform duration-200" />
-                </button>
-              </div>
-            </form>
-
-            {/* Animated Stats Row: Compact grid on mobile */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statRecipes', '58 Tested Recipes')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <ChefHat className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statChefs', '12+ Home Chefs')}</span>
-              </div>
-
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent col-span-2 sm:col-span-1 hover:-translate-y-0.5 transition-transform">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
-                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2410C]" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">{t('statCooks', '1,200+ Home Cooks')}</span>
-              </div>
-            </div>
-
-            {/* Trending Hashtags Row: Jumps directly to that trending rank */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 text-xs">
-              <span className="text-neutral-600 dark:text-neutral-300 font-bold text-[11px] sm:text-xs flex items-center gap-1">
-                <Flame className="w-3 h-3 text-[#C2410C] fill-[#C2410C]" />
-                <span>{t('trendingLabel', 'Trending:')}</span>
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {HERO_SLIDER_RECIPES.map((tRec, idx) => (
-                  <button
-                    key={tRec.id}
-                    type="button"
-                    onClick={() => setHeroSlideIndex(idx)}
-                    className={`px-2.5 sm:px-3 py-1 rounded-full font-bold text-[11px] border transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-2xs ${
-                      heroSlideIndex === idx
-                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-transparent shadow-warm'
-                        : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
-                    }`}
+            {/* Language switch (visible above the fold, per homepage audit §4) */}
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold" aria-label="Language">
+              {[{ code: 'EN', path: '/' }, { code: 'हिंदी', path: '/hi' }].map((l) => {
+                const active = (currentLang === 'hi' && l.path === '/hi') || (currentLang !== 'hi' && l.path === '/');
+                const target = l.path;
+                return (
+                  <a
+                    key={l.path}
+                    href={target}
+                    onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                    className={`px-2.5 py-1 rounded-full border transition ${active ? 'bg-[#C2410C] text-white border-[#C2410C]' : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C] hover:text-[#C2410C]'}`}
                   >
-                    #{idx + 1} {getCleanRecipeTitle(tRec, currentLang)}
-                  </button>
-                ))}
-              </div>
+                    {l.code}
+                  </a>
+                );
+              })}
             </div>
-
             {/* Category hubs (above fold) */}
             <div className="pt-2">
               <p className="text-[11px] sm:text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">
@@ -1207,6 +1127,92 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </div>
             </div>
 
+            {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
+            <form onSubmit={handleHeroSearchSubmit} className="pt-1 sm:pt-2 w-full max-w-full">
+              <div className="w-full max-w-full flex items-center bg-white dark:bg-[#140e0a] rounded-full p-1 sm:p-1.5 shadow-md border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden transition-all duration-300 focus-within:ring-2 focus-within:ring-[#C2410C] focus-within:shadow-warm">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 pl-2.5 sm:pl-3">
+                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-500 shrink-0" />
+                  <input
+                    type="text"
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    placeholder={t('searchPlaceholder', 'Search recipes, ingredients...')}
+                    className="min-w-0 flex-1 px-2 sm:px-3 text-xs sm:text-sm bg-transparent text-[#1F2937] dark:text-neutral-100 placeholder-neutral-500 outline-none font-medium"
+                  />
+                </div>
+                
+                {/* Search button shrink-0 */}
+                <button
+                  type="submit"
+                  className="group shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-bold shadow-warm hover:shadow-warm-lg flex items-center gap-1 sm:gap-1.5 transition-all duration-200 transform active:scale-95 hover-shine-sweep cursor-pointer whitespace-nowrap"
+                >
+                  <span className="sm:hidden">{t('searchBtn', 'Search')}</span>
+                  <span className="hidden sm:inline">{t('searchBtnText', 'Search Recipes')}</span>
+                  <ArrowRight className="w-3.5 h-3.5 hidden sm:inline group-hover:translate-x-1.5 transition-transform duration-200" />
+                </button>
+              </div>
+            </form>
+
+            {/* Stats Row: only facts we can compute from the recipe data */}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
+              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/30 dark:bg-neutral-800/30 sm:bg-transparent hover:-translate-y-0.5 transition-transform">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#C2410C] shrink-0 shadow-2xs">
+                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400" />
+                </div>
+                <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                  {currentLang === 'hi' ? `${recipes.length} रेसिपीज़` : `${recipes.length} Recipes`}
+                </span>
+              </div>
+            </div>
+
+            {/* Trending Hashtags Row: Jumps directly to that trending rank */}
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 text-xs">
+              <span className="text-neutral-600 dark:text-neutral-300 font-bold text-[11px] sm:text-xs flex items-center gap-1">
+                <Flame className="w-3 h-3 text-[#C2410C] fill-[#C2410C]" />
+                <span>{t('trendingLabel', 'Trending:')}</span>
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {HERO_SLIDER_RECIPES.map((tRec, idx) => (
+                  <button
+                    key={tRec.id}
+                    type="button"
+                    onClick={() => setHeroSlideIndex(idx)}
+                    className={`px-2.5 sm:px-3 py-1 rounded-full font-bold text-[11px] border transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer shadow-2xs ${
+                      heroSlideIndex === idx
+                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-transparent shadow-warm'
+                        : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
+                    }`}
+                  >
+                    #{idx + 1} {getCleanRecipeTitle(tRec, currentLang)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+
+            {/* Animated Live Ticker Badge: India's 1st AI Cooking Platform */}
+            {(() => {
+              const currentTickers = currentLang === 'hi' ? HERO_TICKERS_HI : HERO_TICKERS;
+              const activeTicker = currentTickers[tickerIndex] || currentTickers[0];
+              return (
+                <div 
+                  onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#C2410C] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs hover:shadow-warm transition-all duration-300 animate-badge-shimmer cursor-pointer select-none"
+                  title="Click to cycle features"
+                >
+                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs animate-sparkle">
+                    {activeTicker.icon}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] dark:text-orange-300 text-[10px] font-extrabold uppercase tracking-wider border border-[#C2410C]/20 shrink-0">
+                    {activeTicker.badge}
+                  </span>
+                  <span key={tickerIndex} className="font-bold text-[#1F2937] dark:text-neutral-100 text-[11px] sm:text-xs truncate max-w-[210px] sm:max-w-xs animate-slide-drop">
+                    {activeTicker.text}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-sparkle shrink-0 hidden sm:inline" />
+                </div>
+              );
+            })()}
           </div>
 
           {/* Right Column: Perfect-Fit Premium Trending Recipe Showcase Carousel */}
@@ -1988,15 +1994,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{t('trustBadgeVerified', '✓ Home-Kitchen Tested Recipes')}</span>
+            <span>{t('trustBadgeVerified', '✓ Made for Home Kitchens')}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
-            {t('trustSectionTitle', 'Why 1,200+ Indian Families Trust Zaayka')}
+            {t('trustSectionTitle', 'Why Indian Families Trust Zaayka')}
           </h2>
 
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-            {t('trustSectionSubtitle', 'Every recipe is tested in real home kitchens with accurate measurements, family-safe allergy tags, and zero-clutter cooking.')}
+            {t('trustSectionSubtitle', 'Accurate measurements, family-friendly allergy tags, and clutter-free guidance built for home kitchens.')}
           </p>
         </div>
 
