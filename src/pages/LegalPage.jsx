@@ -773,14 +773,15 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>उपयोगकर्ता द्वारा स्वेच्छा से दी गई जानकारी:</strong> जब आप हमारे न्यूज़लेटर की सदस्यता लेते हैं या संपर्क फ़ॉर्म भरते हैं, तो आपका नाम और ईमेल पता सुरक्षित रूप से संग्रहीत होता है।</li>
                     <li><strong>ब्राउज़र लोकल स्टोरेज (Local Storage):</strong> आपकी डार्क मोड/लाइट मोड पसंद, बुकमार्क की गई पसंदीदा रेसिपीज़ और स्मार्ट फ्रिज में चुनी गई सब्जियां आपके अपने डिवाइस पर सुरक्षित रहती हैं। यह डेटा हमारे सर्वर पर नहीं भेजा जाता।</li>
                     <li><strong>अनाम सर्वर लॉग्स:</strong> आईपी एड्रेस, ब्राउज़र प्रकार, विज़िट किया गया समय और पेजों की लोड स्पीड—यह सब केवल वेबसाइट की तकनीकी सुरक्षा और प्रदर्शन को बेहतर बनाने के लिए देखा जाता है।</li>
+                    <li><strong>समग्र विश्लेषण:</strong> साइट अपने होमपेज से एक एनालिटिक्स ट्रैकर स्क्रिप्ट (Signal by Webotapp) लोड करती है ताकि समग्र उपयोग मापा जा सके। गूगल एनालिटिक्स (GA4) तभी लोड होता है जब साइट प्रशासक द्वारा माप आईडी कॉन्फ़िगर की गई हो।</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. गूगल ऐडसेंस एवं थर्ड-पार्टी कुकीज़ प्रकटीकरण</h3>
                   <p>
-                    ज़ायका अपने पाठकों के लिए उच्च गुणवत्ता वाली रेसिपीज़ को 100% निःशुल्क बनाए रखने के लिए <strong>गूगल ऐडसेंस (Google AdSense)</strong> विज्ञापनों का उपयोग करता है:
+                    ज़ायका वर्तमान में किसी विज्ञापन नेटवर्क के विज्ञापन नहीं दिखाता है। ऐडसेंस आवेदन लंबित रहते हुए साइट के विज्ञापन स्थानों पर लेबल वाले प्लेसहोल्डर बॉक्स दिखाए जाते हैं, और आज कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में गूगल ऐडसेंस सक्षम होने पर:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
-                    <li>गूगल एक थर्ड-पार्टी वेंडर के रूप में हमारी साइट पर कुकीज़ (जैसे DoubleClick DART कुकी) का उपयोग आपकी रुचियों के अनुसार प्रासंगिक विज्ञापन दिखाने के लिए करता है।</li>
+                    <li>गूगल एक थर्ड-पार्टी वेंडर के रूप में तब हमारी साइट पर कुकीज़ (जैसे DoubleClick DART कुकी) का उपयोग आपकी रुचियों के अनुसार प्रासंगिक विज्ञापन दिखाने के लिए कर सकता है।</li>
                     <li>आप कभी भी अपनी पसंद के अनुसार व्यक्तिगत विज्ञापनों को बंद कर सकते हैं। इसके लिए आप सीधे <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">गूगल ऐड सेटिंग्स <ExternalLink className="w-3 h-3" /></a> पर जा सकते हैं।</li>
                     <li>आप थर्ड-पार्टी कुकीज़ को बंद करने के लिए <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a> का उपयोग भी कर सकते हैं।</li>
                   </ul>
@@ -817,14 +818,15 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>Voluntarily Submitted Information:</strong> When you subscribe to our weekly recipe newsletter or submit a contact inquiry, we securely collect your name and email address.</li>
                     <li><strong>Local Client-Side Storage:</strong> To offer a fast, frictionless experience, your theme preference (Dark Mode vs. Light Mode), saved recipe bookmarks, and ingredient selections in the "What’s in My Fridge" finder remain stored strictly inside your local web browser's LocalStorage. This data is not uploaded to our remote databases.</li>
                     <li><strong>Technical Server Metrics:</strong> Standard anonymized logs including Internet Protocol (IP) addresses, browser variants, operating systems, and page response latency to maintain server stability and defend against DDoS attacks.</li>
+                    <li><strong>Aggregate Analytics:</strong> The site loads an analytics tracker script (Signal by Webotapp) from its homepage to measure aggregate usage. Google Analytics (GA4) is loaded only if a measurement ID has been configured by the site administrator.</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Google AdSense & Third-Party Advertising Disclosures</h3>
                   <p>
-                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka partners with <strong>Google AdSense</strong>:
+                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka does not currently serve advertisements from any ad network. Ad slots on the site show labelled placeholder boxes while the Google AdSense application is pending, and no Google advertising scripts are loaded today. If Google AdSense is enabled in future:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
-                    <li>Google, as a third-party vendor, uses cookies (including the DoubleClick DART cookie) to serve advertisements based on your prior visits to zaayka.in and other websites across the internet.</li>
+                    <li>Google, as a third-party vendor, may then use cookies (including the DoubleClick DART cookie) to serve advertisements based on your prior visits to zaayka.in and other websites across the internet.</li>
                     <li>You have the complete right to opt out of personalized interest-based advertising at any time by configuring your <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a>.</li>
                     <li>You may also opt out of third-party ad network tracking via <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a>.</li>
                   </ul>
@@ -972,7 +974,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बाहरी लिंक एवं विज्ञापन अस्वीकरण</h3>
                   <p>
-                    ज़ायका पर प्रदर्शित विज्ञापन गूगल ऐडसेंस द्वारा स्वचालित रूप से दिखाए जाते हैं। हम किसी भी थर्ड-पार्टी विज्ञापनदाता के उत्पादों की गुणवत्ता या दावों की पुष्टि नहीं करते हैं।
+                    ज़ायका वर्तमान में थर्ड-पार्टी विज्ञापन नहीं दिखाता है। भविष्य में गूगल ऐडसेंस सक्षम होने पर विज्ञापन स्वचालित रूप से दिखाए जाएँगे; हम किसी भी थर्ड-पार्टी विज्ञापनदाता के उत्पादों की गुणवत्ता या दावों की पुष्टि नहीं करते हैं।
                   </p>
                 </>
               ) : (
@@ -1001,7 +1003,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Third-Party Commercial Advertising Disclaimer</h3>
                   <p>
-                    Advertisements served via Google AdSense on Zaayka are dynamically populated by external algorithms. Zaayka and Shahroz Khan do not explicitly endorse or guarantee the claims, merchandise, or services advertised by third-party sponsors.
+                    Zaayka does not currently serve third-party advertisements. If Google AdSense advertisements are enabled in future, they will be dynamically populated by external algorithms, and Zaayka and Shahroz Khan do not explicitly endorse or guarantee the claims, merchandise, or services advertised by third-party sponsors.
                   </p>
                 </>
               )}
@@ -1118,7 +1120,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <strong>{isHi ? 'विश्लेषणात्मक कुकीज़:' : 'Performance Analytics:'}</strong> {isHi ? 'वेबसाइट की गति और लोकप्रिय रेसिपीज का अनाम विश्लेषण करने के लिए।' : 'Aggregates anonymous metrics on page load times and recipe popularity to improve platform performance.'}
                 </li>
                 <li>
-                  <strong>{isHi ? 'गूगल विज्ञापन कुकीज़:' : 'Google AdSense Advertising Cookies:'}</strong> {isHi ? 'गूगल द्वारा प्रासंगिक और उपयोगी विज्ञापन प्रदर्शित करने के लिए प्रयुक्त कुकीज।' : 'Used by Google to serve relevant ads based on prior browsing.'}
+                  <strong>{isHi ? 'गूगल विज्ञापन कुकीज़:' : 'Google AdSense Advertising Cookies:'}</strong> {isHi ? 'वर्तमान में उपयोग नहीं होतीं: आज ज़ायका पर कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में ऐडसेंस सक्षम होने पर गूगल प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ सेट कर सकता है।' : 'Not used at present: no Google advertising scripts are loaded on Zaayka today. If AdSense is enabled in future, Google may set cookies to serve relevant ads based on prior browsing.'}
                 </li>
               </ul>
             </div>
