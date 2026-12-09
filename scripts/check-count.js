@@ -56,6 +56,33 @@ const homeLines = fs.readFileSync(path.join(rootDir, 'src/pages/HomePage.jsx'), 
   .join('\n');
 scanText('src/pages/HomePage.jsx', homeLines);
 
+// Committed llms files must list every recipe in the data. They are generated
+// at build time (prerender syncs them into public/); a stale committed copy
+// once served 59 recipes while the data had 63. Regenerate with
+// `npm run build` and commit the regenerated files when this fails.
+const dataSlugs = new Set(INITIAL_RECIPES.map((r) => r.slug));
+for (const rel of ['public/llms.txt', 'public/llms-full.txt']) {
+  const full = path.join(rootDir, rel);
+  if (!fs.existsSync(full)) {
+    console.error(`LLMS_MISSING: ${rel} does not exist`);
+    failed = true;
+    continue;
+  }
+  const listed = new Set([...fs.readFileSync(full, 'utf8').matchAll(/\/recipe\/([a-z0-9-]+)/g)].map((m) => m[1]));
+  for (const r of INITIAL_RECIPES) {
+    if (!listed.has(r.slug)) {
+      console.error(`LLMS_STALE: ${rel} has no entry for recipe "${r.slug}" (run npm run build and commit the regenerated files)`);
+      failed = true;
+    }
+  }
+  for (const slug of listed) {
+    if (!dataSlugs.has(slug)) {
+      console.error(`LLMS_STALE_EXTRA: ${rel} lists unknown recipe "${slug}"`);
+      failed = true;
+    }
+  }
+}
+
 if (failed) {
   console.error('\ncheck-count: FAILED');
   process.exit(1);
