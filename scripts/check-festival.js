@@ -11,7 +11,8 @@
  *  - the recipe's festival_tags must name that festival (word match).
  *
  * Homepage shows the card under festival X; if X's page excludes the recipe,
- * the site contradicts itself. (Task L)
+ * the site contradicts itself. (Task L) The same slug-exists + on-page checks
+ * run for FestivalCalendarPage's own cards. (Task M)
  */
 import fs from 'fs';
 import path from 'path';
@@ -75,8 +76,42 @@ for (const card of cards) {
   }
 }
 
+// --- FestivalCalendarPage cards: slug must exist, recipe must be on the
+// festival page its fixture festival_tag claims. (Task M: fest-rec-2/3 linked
+// to slugs that have never existed, so only the in-app fixture fallback
+// "worked" while direct URLs 404ed.)
+const calendarSrc = fs.readFileSync(path.join(rootDir, 'src/pages/FestivalCalendarPage.jsx'), 'utf8');
+const calStart = calendarSrc.indexOf('export const FESTIVAL_RECIPES');
+if (calStart !== -1) {
+  const calEnd = calendarSrc.indexOf('\n];', calStart);
+  const calBlock = calendarSrc.slice(calStart, calEnd === -1 ? calStart + 20000 : calEnd);
+  const calCards = [...calBlock.matchAll(/id:\s*'([a-z-]+-\d+)',\s*\n\s*slug:\s*'([a-z0-9-]+)',[\s\S]*?festival_tag:\s*'([^']+)'/g)]
+    .map((m) => ({ id: m[1], slug: m[2], festivalTag: m[3] }));
+
+  if (calCards.length === 0) {
+    console.error('CALENDAR_CARDS_NONE: no id/slug/festival_tag cards parsed from FestivalCalendarPage FESTIVAL_RECIPES');
+    failed = true;
+  }
+
+  for (const card of calCards) {
+    const recipe = bySlug.get(card.slug);
+    if (!recipe) {
+      console.error(`CALENDAR_CARD_BROKEN_SLUG: ${card.id} (${card.festivalTag}) links to missing slug "${card.slug}"`);
+      failed = true;
+      continue;
+    }
+    const festivalSlug = card.festivalTag.toLowerCase();
+    const festival = findFestivalBySlug(festivalSlug);
+    const onFestivalPage = festival ? getFestivalFilteredRecipes(festival, [recipe]).length > 0 : false;
+    if (!onFestivalPage) {
+      console.error(`CALENDAR_CARD_NOT_ON_PAGE: ${card.id} shows "${card.slug}" under ${card.festivalTag}, but /festival/${festivalSlug} excludes it`);
+      failed = true;
+    }
+  }
+}
+
 if (failed) {
   console.error('\ncheck-festival: FAILED');
   process.exit(1);
 }
-console.log(`check-festival: OK (${cards.length} homepage festival cards agree with festival pages and recipe tags)`);
+console.log(`check-festival: OK (${cards.length} homepage festival cards + FestivalCalendarPage cards agree with festival pages and recipe tags)`);
