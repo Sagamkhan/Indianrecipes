@@ -113,6 +113,15 @@ for (const src of REQUIRED_RETIRED) {
 // --- vercel.json mirrors the category canonicalization ----------------------
 const vercel = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
 const vercelSources = new Set((vercel.redirects || []).map((r) => r.source));
+// Every path-only 301 in _redirects must also exist in vercel.json (production
+// is Vercel, which ignores _redirects) - no alias may live in only one file.
+for (const r of rules.filter(is301)) {
+  if (r.source.includes('://') || r.source.includes(':')) continue;
+  if (!vercelSources.has(r.source)) {
+    console.error(`VERCEL_REDIRECT_MISSING: ${r.source} is in public/_redirects but not in vercel.json`);
+    failed = true;
+  }
+}
 for (const src of REQUIRED_RETIRED.filter((x) => x.startsWith('/category/'))) {
   if (!vercelSources.has(src)) {
     console.error(`VERCEL_REDIRECT_MISSING: ${src} has no entry in vercel.json redirects`);
