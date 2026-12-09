@@ -529,6 +529,16 @@ export const RECIPE_SEO_OVERRIDES = {
       title: 'इंडक्शन वेज पुलाव रेसिपी (खिला चावल, बिना कुकर) | ज़ायका',
       description: 'इंडक्शन पर पूरी तरह पका वेज पुलाव, बिना प्रेशर कुकर। पानी का अनुपात, हीट सेटिंग और समय परीक्षण से।'
     }
+  },
+  'induction-dal-tadka-pan': {
+    en: {
+      title: 'Dal Tadka on Induction Recipe (Pan Method) | Zaayka',
+      description: 'Pan-method dal tadka on an induction cooktop, no pressure cooker. Water, heat settings and softening time inside.'
+    },
+    hi: {
+      title: 'इंडक्शन पर दाल तड़का रेसिपी (पैन विधि) | ज़ायका',
+      description: 'इंडक्शन पर पैन में बनी दाल तड़का, बिना प्रेशर कुकर। पानी, हीट सेटिंग और गलने का समय अंदर।'
+    }
   }
 };
 
