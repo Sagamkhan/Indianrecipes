@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import OptimizedImage from './OptimizedImage';
 import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 import { getRegionBadge } from '../utils/recipeLabels';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const { toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes() || {};
@@ -115,7 +116,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
         <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800">
           <span className="flex items-center gap-1 font-medium">
             <Clock className="w-3.5 h-3.5 text-zaayka-600" />
-            {recipe.prep_time_mins + recipe.cook_time_mins} {t('mins', 'mins')}
+            {getTotalMins(recipe)} {t('mins', 'mins')}
           </span>
           <span className="flex items-center gap-1 font-medium">
             <Users className="w-3.5 h-3.5 text-amber-500" />

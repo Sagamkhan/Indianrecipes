@@ -7,6 +7,7 @@ import {
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 export default function AuthorPage({ onNavigate, onSelectRecipe }) {
   const { currentLang } = useLanguage();
@@ -284,7 +285,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
                 </p>
               </div>
               <div className="px-4 py-2.5 bg-[#FAF5EE] dark:bg-neutral-800/40 border-t border-[#F3E5D8] dark:border-[#2E2E2E] flex items-center justify-between text-[11px] text-neutral-600 dark:text-neutral-400">
-                <span>⏱️ {recipe.prep_time_mins + recipe.cook_time_mins}m</span>
+                <span>⏱️ {getTotalMins(recipe)}m</span>
                 <span className="font-bold text-[#C2410C]">₹{recipe.cost_per_serving}/serving</span>
               </div>
             </div>

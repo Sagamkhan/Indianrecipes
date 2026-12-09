@@ -13,9 +13,11 @@
  */
 
 import { formatDualMeasurement } from '../data/recipeSensoryData.js';
+import { getPrepMins, getCookMins, toIsoDuration } from './recipeTime.js';
 
 export const SITE_URL = 'https://www.zaayka.in';
-const EN_SCHEMA = 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.';
+const EN_SCHEMA =
+ 'Zaayka (zaayka.in) is an independent Indian home-cooking publication by Shahroz Khan, with step-by-step recipes, cooking timers and ingredient cost guides. It is unaffiliated with zaykakatadka.com or other similarly named food websites or channels.';
 export const DEFAULT_RECIPE_IMAGE = `${SITE_URL}/zaayka-logo.webp`;
 export const RECIPE_AUTHOR = {
   '@type': 'Person',
@@ -295,8 +297,8 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
   );
 
   const images = buildRecipeImageSet(recipe.image_url || recipe.image);
-  const prepTime = Number(recipe.prep_time_mins) || 0;
-  const cookTime = Number(recipe.cook_time_mins) || 0;
+  const prepTime = getPrepMins(recipe);
+  const cookTime = getCookMins(recipe);
   const totalTime = prepTime + cookTime;
 
   // AggregateRating/Review: ONLY when >= 5 real approved reviews are provided.
@@ -337,9 +339,9 @@ export function buildRecipeJsonLd(recipe, locale = 'en', options = {}) {
     publisher: opts.organization || getZaaykaOrganization(),
     datePublished: recipe.date_published || recipe.datePublished || undefined,
     dateModified: recipe.date_modified || recipe.datePublished || recipe.date_published || undefined,
-    prepTime: prepTime ? `PT${prepTime}M` : undefined,
-    cookTime: cookTime ? `PT${cookTime}M` : undefined,
-    totalTime: totalTime ? `PT${totalTime}M` : undefined,
+    prepTime: toIsoDuration(prepTime),
+    cookTime: toIsoDuration(cookTime),
+    totalTime: toIsoDuration(totalTime),
     recipeYield: isHi ? `${servings} सर्विंग` : `${servings} servings`,
     recipeCategory: resolveCategory(recipe),
     recipeCuisine: cleanText(recipe.cuisine_region) || 'Indian',

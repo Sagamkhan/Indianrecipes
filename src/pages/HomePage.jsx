@@ -22,6 +22,7 @@ import {
   formatCookedToday, 
   getLocalizedFestivalLabel 
 } from '../utils/localizationFormatters';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 // Rock-solid Fallback Placeholder Image (Guarantees zero broken icons or collapsed cards)
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
@@ -48,7 +49,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'hyderabadi-dum-biryani',
     rank: '#1 Trending in India',
     rankNumber: '01',
-    title: 'Hyderabadi Shahi Dum Biryani',
+    title: 'Hyderabadi Chicken Dum Biryani',
     shortTitle: 'Shahi Dum Biryani',
     categoryLabel: '🔥 #1 Trending Dish',
     cuisine_region: 'Hyderabadi',
@@ -70,7 +71,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'paneer-butter-masala',
     rank: '#2 Trending in India',
     rankNumber: '02',
-    title: 'Restaurant Style Paneer Butter Masala',
+    title: 'Shahi Paneer Butter Masala',
     shortTitle: 'Paneer Butter Masala',
     categoryLabel: '🧈 #2 Trending Gravy',
     cuisine_region: 'North Indian',
@@ -92,8 +93,8 @@ const HERO_SLIDER_RECIPES = [
     slug: 'mutton-curry',
     rank: '#3 Trending in India',
     rankNumber: '03',
-    title: 'Kolkata Shahi Mutton Dum Biryani',
-    shortTitle: 'Kolkata Mutton Biryani',
+    title: 'Homestyle Mutton Curry (Slow-Simmered)',
+    shortTitle: 'Homestyle Mutton Curry',
     categoryLabel: '🍖 #3 Trending Feast',
     cuisine_region: 'Mughlai',
     cook_time_display: '60 min',
@@ -114,7 +115,7 @@ const HERO_SLIDER_RECIPES = [
     slug: 'butter-chicken',
     rank: '#4 Trending in India',
     rankNumber: '04',
-    title: 'Delhi Shahi Butter Chicken Makhani',
+    title: 'Butter Chicken (Murgh Makhani)',
     shortTitle: 'Butter Chicken',
     categoryLabel: '🍗 #4 Trending Classic',
     cuisine_region: 'Delhi',
@@ -179,7 +180,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'diwali-2',
     slug: 'besan-ladoo',
-    title: 'Ghee Roasted Besan Ladoo',
+    title: 'Besan Ladoo Recipe (Danedar, Diwali Special)',
     category: 'diwali',
     categoryLabel: 'Diwali Special',
     prepTime: '15 min',
@@ -238,7 +239,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'eid-2',
     slug: 'mutton-curry',
-    title: 'Kolkata Shahi Mutton Dum Biryani',
+    title: 'Homestyle Mutton Curry (Slow-Simmered)',
     category: 'eid',
     categoryLabel: 'Eid Special',
     prepTime: '40 min',
@@ -269,7 +270,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'holi-2',
     slug: 'delhi-style-crispy-aloo-tikki-chaat',
-    title: 'Delhi Dahi Bhalla Chaat',
+    title: 'Delhi Street-Style Crispy Aloo Tikki Chaat',
     category: 'holi',
     categoryLabel: 'Holi Special',
     prepTime: '30 min',
@@ -297,7 +298,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'holi-3',
     slug: 'mawa-gujiya',
-    title: 'Holi Khoya & Dry-Fruit Gujiya',
+    title: 'Crispy Mawa Gujiya (Karanji)',
     category: 'holi',
     categoryLabel: 'Holi Special',
     prepTime: '25 min',
@@ -357,7 +358,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'ganesh-1',
     slug: 'halwai-style-crispy-khasta-moong-dal-kachori',
-    title: 'Amritsari Mathri & Meethi Feni',
+    title: 'Halwai-Style Crispy Khasta Moong Dal Kachori',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '20 min',
@@ -385,7 +386,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'ganesh-2',
     slug: 'aloo-gobhi-matar',
-    title: 'Punjabi Shahi Dum Aloo',
+    title: 'Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
@@ -413,7 +414,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'ganesh-3',
     slug: 'mysore-pak',
-    title: 'Varanasi Kesari Phirni',
+    title: 'Mysore Pak (Soft Ghee Sweet, Home Method)',
     category: 'ganesh-chaturthi',
     categoryLabel: 'Ganesh Utsav',
     prepTime: '15 min',
@@ -443,7 +444,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'onam-1',
     slug: 'butter-chicken',
-    title: 'Butter Chicken Masala',
+    title: 'Butter Chicken (Murgh Makhani)',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '15 min',
@@ -499,7 +500,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'onam-3',
     slug: 'chole-bhature',
-    title: 'Amritsari Pindi Chole Bhature',
+    title: 'Authentic Amritsari Pindi Chole & Bhature',
     category: 'onam',
     categoryLabel: 'Onam Sadya',
     prepTime: '25 min',
@@ -529,7 +530,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-1',
     slug: 'crispy-samosa',
-    title: 'Halwai Style Crispy Samosa',
+    title: 'Halwai Style Samosa Recipe (Crispy, No Blisters)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '25 min',
@@ -557,7 +558,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-2',
     slug: 'punjabi-kadhi-pakora',
-    title: 'Crispy Aloo Pyaaz Pakora',
+    title: 'Punjabi Kadhi Pakora (Besan Curry with Fritters)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '15 min',
@@ -585,7 +586,7 @@ const FESTIVAL_RECIPES = [
   {
     id: 'pongal-3',
     slug: 'instant-suji-rava-uttapam-without-curd',
-    title: 'Mini Rainbow Veg Uttapam',
+    title: 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
     category: 'pongal-makar-sankranti',
     categoryLabel: 'Makar Sankranti & Pongal',
     prepTime: '10 min',
@@ -808,6 +809,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
     const fullRecipe = recipes.find(r => r.slug === rec.slug || r.id === rec.id) || rec;
     onSelectRecipe(fullRecipe);
   };
+
+  // Single source of truth: a homepage card fixture must never disagree with
+  // the live recipe it links to — title, time and difficulty come from data.
+  const resolveLiveRecipe = (card) =>
+    (recipes || []).find((r) => r.slug === card.slug) || card;
 
   // Filtered Festival Recipes
   const displayedFestivalRecipes = useMemo(() => {
@@ -1072,7 +1078,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 className="w-full h-full flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${heroSlideIndex * 100}%)` }}
               >
-                {HERO_SLIDER_RECIPES.map((recipe, index) => (
+                {HERO_SLIDER_RECIPES.map((recipe, index) => {
+                  const liveRecipe = resolveLiveRecipe(recipe);
+                  return (
                   <a 
                     key={recipe.id}
                     href={currentLang === 'hi' ? `/hi/recipe/${recipe.slug}` : `/recipe/${recipe.slug}`}
@@ -1119,18 +1127,18 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
                       {/* Row 2: Recipe Title */}
                       <h2 className="text-base sm:text-lg font-black leading-tight text-white group-hover:text-amber-200 transition-colors line-clamp-1 drop-shadow-md">
-                        {getCleanRecipeTitle(recipe, currentLang)}
+                        {getCleanRecipeTitle(liveRecipe, currentLang)}
                       </h2>
 
                       {/* Row 3: Meta details */}
                       <div className="flex items-center justify-between text-[11px] text-neutral-300 pt-0.5">
                         <span className="flex items-center gap-1 font-medium">
                           <Clock className="w-3 h-3 text-amber-300" />
-                          <span>{formatTimeDisplay((recipe.prep_time_mins && recipe.cook_time_mins) ? `${recipe.prep_time_mins + recipe.cook_time_mins} min` : recipe.cook_time_display, currentLang)}</span>
+                          <span>{formatTimeDisplay(`${getTotalMins(liveRecipe)} min`, currentLang)}</span>
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="font-semibold text-amber-200/90">
-                          {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[recipe.cuisine_region] || recipe.cuisine_region) : recipe.cuisine_region}
+                          {currentLang === 'hi' ? ({ 'Hyderabadi': 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', 'Mughlai': 'मुग़लई', 'Delhi': 'दिल्ली', 'Punjabi': 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[liveRecipe.cuisine_region] || liveRecipe.cuisine_region) : liveRecipe.cuisine_region}
                         </span>
                         <span className="text-white/70">•</span>
                         <span className="text-emerald-300 font-bold">
@@ -1148,7 +1156,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     </div>
 
                   </a>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Prev Navigation Arrow */}
@@ -1429,7 +1438,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                         <div className="flex items-center gap-3 text-[11px] text-neutral-600 dark:text-neutral-300 pt-1 border-t border-[#F3E5D8]/60 dark:border-[#2E2E2E]">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3 text-[#C2410C]" />
-                            {(r.prep_time_mins || 15) + (r.cook_time_mins || 25)} {currentLang === 'hi' ? 'मिनट' : 'mins'}
+                            {getTotalMins(r)} {currentLang === 'hi' ? 'मिनट' : 'mins'}
                           </span>
                           <span className="flex items-center gap-1">
                             <Users className="w-3 h-3 text-neutral-500" />
@@ -1586,6 +1595,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           {displayedFestivalRecipes.slice(0, festivalDisplayCount).map((rec) => {
             const isSaved = isRecipeSaved(rec.id);
             const isPopped = poppedHeartId === rec.id;
+            const liveRecipe = resolveLiveRecipe(rec);
 
             return (
               <a
@@ -1640,18 +1650,18 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div>
                     {/* Dish Name */}
                     <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
-                      {getCleanRecipeTitle(rec, currentLang)}
+                      {getCleanRecipeTitle(liveRecipe, currentLang)}
                     </h3>
 
                     {/* Metadata Row: Prep Time, Difficulty, Rating */}
                     <div className="flex items-center gap-2 mt-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                       <span className="flex items-center gap-1 font-medium">
                         <Clock className="w-3 h-3 text-[#C2410C]" />
-                        <span>{formatTimeDisplay(rec.prepTime || '20 min', currentLang)}</span>
+                        <span>{formatTimeDisplay(`${getTotalMins(liveRecipe)} min`, currentLang)}</span>
                       </span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
-                        {formatDifficulty(rec.difficulty || 'Easy', currentLang)}
+                        {formatDifficulty(liveRecipe.difficulty || 'Easy', currentLang)}
                       </span>
                       <span>•</span>
                       <span className="flex items-center gap-0.5 font-bold text-amber-500">
@@ -1661,7 +1671,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     </div>
 
                     <p className="text-[11px] text-neutral-600 dark:text-neutral-300 line-clamp-2 mt-2 leading-relaxed">
-                      {getCleanRecipeDescription(rec, currentLang)}
+                      {getCleanRecipeDescription(liveRecipe, currentLang)}
                     </p>
                   </div>
 
@@ -1789,7 +1799,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                   <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
-                      <span>{formatTimeDisplay((card.prep_time_mins && card.cook_time_mins) ? `${card.prep_time_mins + card.cook_time_mins} min` : (card.cook_time_display || '30 min'), currentLang)}</span>
+                      <span>{formatTimeDisplay(`${getTotalMins(card)} min`, currentLang)}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1F2937] dark:text-neutral-200">
                         {formatDifficulty(card.difficulty || 'Easy', currentLang)}

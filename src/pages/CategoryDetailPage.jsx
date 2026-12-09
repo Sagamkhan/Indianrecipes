@@ -7,6 +7,7 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { CATEGORY_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 const CAT_NAMES_HI = {
   'paneer': 'पनीर रेसिपीज़ (शाही एवं ढाबा स्टाइल)',
@@ -271,7 +272,7 @@ export default function CategoryDetailPage({
               <div className="text-xs font-bold text-[#C2410C] dark:text-orange-400 flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800">
                 <span>{isHi ? 'विधि देखें →' : 'View Recipe →'}</span>
                 <span className="text-neutral-600 dark:text-neutral-400 font-normal">
-                  {(rec.prep_time_mins || 15) + (rec.cook_time_mins || 30)} {isHi ? 'मिनट' : 'mins'}
+                  {getTotalMins(rec)} {isHi ? 'मिनट' : 'mins'}
                 </span>
               </div>
             </a>

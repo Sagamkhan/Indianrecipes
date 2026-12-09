@@ -35,6 +35,7 @@ import {
   formatCostPerServing, 
   cleanIngredientName 
 } from '../utils/localizationFormatters';
+import { getPrepMins, getCookMins, getTotalMins } from '../utils/recipeTime.js';
 
 // Code-split heavy interactive modal & review components for fast INP and high speed score
 const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
@@ -120,8 +121,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
     return def;
   };
 
-  const prepTimeMins = parseNum(recipe.prep_time_mins, 15);
-  const cookTimeMins = parseNum(recipe.cook_time_mins, 30);
+  const prepTimeMins = getPrepMins(recipe);
+  const cookTimeMins = getCookMins(recipe);
   const totalTimeMins = prepTimeMins + cookTimeMins;
   const passiveStepMins = Math.round((recipe.steps || [])
     .filter(step => /soak|marinat|rest|dum|chill|refrigerat|rise|ferment/i.test(`${step.title_en || ''} ${step.title_hi || ''} ${step.title || ''}`))
@@ -635,7 +636,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             {t('prepTime', 'Prep Time')}
           </span>
           <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
-            {recipe.prep_time_mins || 15} {t('mins', 'Mins')}
+            {prepTimeMins} {t('mins', 'Mins')}
           </span>
         </div>
 
@@ -646,7 +647,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             {t('cookTime', 'Cook Time')}
           </span>
           <span className="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white">
-            {recipe.cook_time_mins || 30} {t('mins', 'Mins')}
+            {cookTimeMins} {t('mins', 'Mins')}
           </span>
         </div>
 
@@ -1739,7 +1740,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-400 font-medium">
-                    <span>⏱️ {(rel.prep_time_mins || 15) + (rel.cook_time_mins || 30)} {t('mins', 'mins')}</span>
+                    <span>⏱️ {getTotalMins(rel)} {t('mins', 'mins')}</span>
                     <span className="text-[#F97316] font-bold">{t('cookNow', 'Cook Now →')}</span>
                   </div>
                 </a>
@@ -1848,7 +1849,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="flex flex-col min-w-0 pr-2">
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
             <Clock className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
-            <span>{(recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 25)} {t('mins', 'mins')}</span>
+            <span>{totalTimeMins} {t('mins', 'mins')}</span>
             <span>•</span>
             <span>{servings} {servings === 1 ? t('person', 'person') : t('people', 'people')}</span>
           </div>

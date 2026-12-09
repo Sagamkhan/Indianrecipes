@@ -17,6 +17,7 @@ import { ZaaykaEmblem } from '../components/ZaaykaLogo';
 import { slugify } from '../utils/slugify';
 import { compressImageToWebP } from '../utils/imageCompressor';
 import SEOHead from '../components/SEOHead';
+import { getPrepMins, getCookMins } from '../utils/recipeTime.js';
 
 // Pre-populated default Indian ingredients with price in INR (₹)
 const INITIAL_INGREDIENTS = [
@@ -163,8 +164,8 @@ export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, se
       setCuisineRegion(existingRecipe.cuisine_region || 'North Indian');
       setDifficulty(existingRecipe.difficulty || 'Medium');
       setServings(existingRecipe.servings || 4);
-      setPrepTime(`${existingRecipe.prep_time_mins || 20} mins`);
-      setCookTime(`${existingRecipe.cook_time_mins || 30} mins`);
+      setPrepTime(`${getPrepMins(existingRecipe)} mins`);
+      setCookTime(`${getCookMins(existingRecipe)} mins`);
       setStatus(existingRecipe.status || 'Published');
       setFeaturedToday(!!existingRecipe.featured_today);
       if (existingRecipe.image_url) setPhotoUrl(existingRecipe.image_url);

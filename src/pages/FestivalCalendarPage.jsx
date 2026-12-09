@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import SEOHead from '../components/SEOHead';
 import { INDIAN_FESTIVALS } from '../data/festivals';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
+import { getTotalMins } from '../utils/recipeTime.js';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVALS_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
@@ -619,13 +620,15 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
           <div className="space-y-4">
             {displayedRecipes.map((recipe) => {
               const isSaved = isRecipeSaved(recipe.id);
-              const recTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
+              // Single source: title/time/difficulty come from the linked recipe
+              // when it exists in recipe data (fixture only as a fallback).
+              const liveRecipe = recipes.find(r => r.slug === recipe.slug) || recipe;
+              const recTitle = getCleanRecipeTitle(liveRecipe, isHi ? 'hi' : 'en') || liveRecipe.title;
               return (
                 <div
                   key={recipe.id}
                   onClick={() => {
-                    const full = recipes.find(r => r.slug === recipe.slug || r.id === recipe.id) || recipe;
-                    if (onSelectRecipe) onSelectRecipe(full);
+                    if (onSelectRecipe) onSelectRecipe(liveRecipe);
                   }}
                   className="bg-white dark:bg-[#1C1510] rounded-[16px] border border-[#F3E5D8] dark:border-[#2E2219] shadow-warm overflow-hidden hover:shadow-warm-hover transition cursor-pointer group"
                 >
@@ -693,10 +696,10 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                     <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 flex items-center justify-between text-xs text-[#6B7280] dark:text-neutral-400 font-medium">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#F97316]" />
-                        {recipe.cook_time}
+                        {`${getTotalMins(liveRecipe)} min`}
                       </span>
                       <span>•</span>
-                      <span>{recipe.difficulty}</span>
+                      <span>{liveRecipe.difficulty}</span>
                       <span>•</span>
                       <span className="font-bold text-[#F97316] bg-[#FCEEE3] dark:bg-amber-950/40 px-2.5 py-0.5 rounded-full text-[10px]">
                         {recipe.festival_tag}

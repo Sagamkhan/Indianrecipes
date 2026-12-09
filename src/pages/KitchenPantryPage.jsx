@@ -13,6 +13,7 @@ import SEOHead from '../components/SEOHead';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { PANTRY_TOOL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateWebApplicationJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 const DEFAULT_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop&q=80';
 
@@ -76,7 +77,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
     return rawMatches.filter(item => {
       const r = item.recipe;
       if (activeChip === 'quick') {
-        const totalTime = (r.prep_time_mins || 15) + (r.cook_time_mins || 20);
+        const totalTime = getTotalMins(r);
         return totalTime <= 30;
       }
       if (activeChip === 'veg') {
@@ -429,7 +430,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                   matchedRecipes.map((item) => {
                     const recipe = item.recipe;
                     const recipeTitle = getCleanRecipeTitle(recipe, isHi ? 'hi' : 'en') || recipe.title;
-                    const totalTime = (recipe.prep_time_mins || 15) + (recipe.cook_time_mins || 20);
+                    const totalTime = getTotalMins(recipe);
 
                     return (
                       <div

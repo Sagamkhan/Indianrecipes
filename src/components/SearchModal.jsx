@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, X, Flame, Clock, ArrowRight } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
   const { recipes } = useRecipes();
@@ -84,7 +85,7 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
                       <span>•</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#C2410C] dark:text-orange-400" />
-                        {recipe.prep_time_mins + recipe.cook_time_mins} mins
+                        {getTotalMins(recipe)} mins
                       </span>
                     </span>
                   </div>

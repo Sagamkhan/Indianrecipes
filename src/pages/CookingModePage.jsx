@@ -23,6 +23,7 @@ import {
   playStepCompleteChime, 
   playCheckPopSound 
 } from '../utils/audioKitchenLazy';
+import { getCookMins } from '../utils/recipeTime.js';
 
 const confetti = (opts) => import('canvas-confetti').then((m) => m.default?.(opts)).catch(() => {});
 const recordCookedMeal = (payload) => import('../lib/supabase').then((m) => m.recordCookedMeal?.(payload)).catch(() => {});
@@ -514,7 +515,7 @@ export default function CookingModePage({
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-orange-100 font-medium mt-0.5">
-                {activeRecipe?.cuisine_region || 'Indian Classic'} • Serves {servings} • ~{activeRecipe?.cook_time_mins || 45} mins
+                {activeRecipe?.cuisine_region || 'Indian Classic'} • Serves {servings} • ~{getCookMins(activeRecipe)} mins
               </p>
             </div>
           </div>

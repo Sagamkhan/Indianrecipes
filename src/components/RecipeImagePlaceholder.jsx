@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 /**
  * Neutral placeholder card when no real recipe photo is available.
@@ -10,7 +11,7 @@ export default function RecipeImagePlaceholder({ recipe, className = '', aspectR
   const title = getRecipeTitle ? getRecipeTitle(recipe) : (recipe?.title || 'Recipe');
   const titleHi = recipe?.title_hi || '';
   const category = recipe?.category_label || recipe?.cuisine_region || '';
-  const mins = (recipe?.prep_time_mins || 0) + (recipe?.cook_time_mins || 0);
+  const mins = getTotalMins(recipe);
   const diff = recipe?.difficulty || '';
 
   return (

@@ -7,6 +7,7 @@ import {
   Sparkles, CheckCircle2, ShieldAlert
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 export default function FamilyPreferencesPage({ onSelectRecipe }) {
   const { 
@@ -163,7 +164,7 @@ export default function FamilyPreferencesPage({ onSelectRecipe }) {
                       {rec.title}
                     </h3>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
-                      {getRegionBadge(rec)} • {rec.prep_time_mins + rec.cook_time_mins} mins
+                      {getRegionBadge(rec)} • {getTotalMins(rec)} mins
                     </p>
                     <div className="flex items-center gap-2 mt-2">
                       <button

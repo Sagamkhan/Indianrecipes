@@ -8,6 +8,7 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
 import { RECIPES_HUB_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd, generateCollectionPageJsonLd } from '../utils/schemaGenerator';
+import { getTotalMins } from '../utils/recipeTime.js';
 
 const HUB_CATEGORY_LINKS = [
   { slug: 'biryani-rice-dishes-recipes', en: 'Biryani & Rice', hi: 'बिरयानी व पुलाव' },
@@ -110,7 +111,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
         {safeRecipes.map((rec) => {
           const title = getCleanRecipeTitle(rec, isHi ? 'hi' : 'en') || rec.title;
           const desc = getCleanRecipeDescription(rec, isHi ? 'hi' : 'en') || rec.description;
-          const totalTime = (rec.prep_time_mins || 15) + (rec.cook_time_mins || 30);
+          const totalTime = getTotalMins(rec);
           const recSlug = rec.slug || rec.id;
           const recHref = isHi ? `/hi/recipe/${recSlug}` : `/recipe/${recSlug}`;
 

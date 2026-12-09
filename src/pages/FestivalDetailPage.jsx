@@ -8,6 +8,7 @@ import { getFestivalMetadata } from '../utils/seoMetadata';
 import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVAL_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
+import { getCookMins } from '../utils/recipeTime.js';
 
 export default function FestivalDetailPage({
   currentRoute,
@@ -244,7 +245,7 @@ export default function FestivalDetailPage({
                       {isHi ? 'रेसिपी देखें →' : 'View Recipe →'}
                     </span>
                     <span className="text-neutral-500 dark:text-neutral-400 font-normal text-[11px]">
-                      ⏱️ {recipe.cook_time_mins || 30} {isHi ? 'मिनट' : 'mins'}
+                      ⏱️ {getCookMins(recipe)} {isHi ? 'मिनट' : 'mins'}
                     </span>
                   </div>
                 </article>
