@@ -877,8 +877,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             {/* Subtitle — unique value-prop copy (no longer repeats the About/Footer mission paragraph) */}
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-normal">
               {currentLang === 'hi'
-                ? 'असली घरों में परखा, मिनट में टाइम किया, और परिवार के लिए घटाया।'
-                : 'Tested in real kitchens, timed to the minute, and scaled to your family.'}
+                ? 'मिनट में टाइम किया, और परिवार के अनुसार सर्विंग में ढाला हुआ।'
+                : 'Timed to the minute, and scaled to your family.'}
             </p>
 
             {/* Interactive Search Bar (Fixed 100% Mobile Responsive, Never Overflows) */}
