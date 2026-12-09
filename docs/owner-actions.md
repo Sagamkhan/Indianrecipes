@@ -34,7 +34,16 @@ exactly these properties — merge that first or keep the rules by hand.
 
 No browser/Lighthouse exists in the build environment, so scores cannot be
 produced here. Run on a machine with Chrome, before/with the AdSense
-application:
+application.
+
+**Verified attempt (2026-12-09, this build environment):** the environment is
+aarch64 Android (Bionic, no glibc). Puppeteer's platform detection returns
+`undefined`, `npx` shims are permission-denied, and a directly downloaded
+Chrome-for-Testing `chrome-headless-shell` linux-arm64 binary
+(159.0.8154.59) cannot execute — `no such file or directory` because
+`/lib/ld-linux-aarch64.so.1` does not exist here. Lighthouse therefore
+cannot run in this environment at all; it must run on the owner's
+desktop/server (Linux/macOS/Windows) with Chrome.
 
 ```bash
 npx lighthouse https://www.zaayka.in/ --preset=perf --output=html,json --output-path=./lighthouse-home
