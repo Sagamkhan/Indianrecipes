@@ -104,7 +104,9 @@ export const FESTIVALS_DATA_2025_2026 = {
   }
 };
 
-// 3 Initial Festival Special Recipe Cards with full detail
+// Festival Special Recipe Cards. Every slug must exist in recipe data
+// (enforced by scripts/check-festival.js) - no card may link to a
+// missing recipe page.
 export const FESTIVAL_RECIPES = [
   {
     id: 'fest-rec-1',
@@ -137,8 +139,8 @@ export const FESTIVAL_RECIPES = [
   },
   {
     id: 'fest-rec-2',
-    slug: 'mutton-biryani',
-    title: 'Mutton Biryani',
+    slug: 'mutton-curry',
+    title: 'Homestyle Mutton Curry (Slow-Simmered)',
     festival_tag: 'Eid',
     badge_type: 'green',
     badge_text: 'Eid Special • Main Course',
@@ -165,36 +167,7 @@ export const FESTIVAL_RECIPES = [
       { step_number: 3, instruction: 'Layer meat and rice in handi, seal with dough, and slow dum cook for 35 minutes.', timer_seconds: 2100 }
     ]
   },
-  {
-    id: 'fest-rec-3',
-    slug: 'seviyan-kheer',
-    title: 'Seviyan / Kheer',
-    festival_tag: 'Holi',
-    badge_type: 'pink',
-    badge_text: 'Holi Special • Sweet',
-    subtitle: 'Holi Special • Sweet',
-    cook_time: '25 min',
-    difficulty: 'Easy',
-    cuisine_region: 'Traditional Indian',
-    image_url: '',
-    description: 'Silky, creamy dessert made by simmering roasted thin vermicelli in cardamom-infused full cream milk, crowned with saffron and toasted nuts.',
-    servings: 4,
-    prep_time_mins: 5,
-    cook_time_mins: 20,
-    ingredients: [
-      { name: 'Roasted Seviyan (Vermicelli)', quantity: 1, unit: 'cup' },
-      { name: 'Full Cream Milk', quantity: 1, unit: 'liter' },
-      { name: 'Sugar', quantity: 0.5, unit: 'cup' },
-      { name: 'Saffron Strands', quantity: 10, unit: 'threads' },
-      { name: 'Cardamom Powder', quantity: 0.5, unit: 'tsp' },
-      { name: 'Ghee & Slivered Pistachios', quantity: 2, unit: 'tbsp' }
-    ],
-    steps: [
-      { step_number: 1, instruction: 'Sauté seviyan in desi ghee for 2 minutes until aromatic and golden.', timer_seconds: 120 },
-      { step_number: 2, instruction: 'Bring milk to a gentle boil, add roasted seviyan, and simmer on low for 10 minutes.', timer_seconds: 600 },
-      { step_number: 3, instruction: 'Stir in sugar, saffron milk, and cardamom; garnish with toasted pistachios.', timer_seconds: 180 }
-    ]
-  }
+
 ];
 
 export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
@@ -658,13 +631,6 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                     {recipe.badge_type === 'green' && (
                       <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 inline-flex items-center gap-1 shadow-2xs">
                         {recipe.badge_text || (isHi ? 'ईद स्पेशल • मुख्य पकवान' : 'Eid Special • Main Course')}
-                      </span>
-                    )}
-
-                    {/* Badge for Seviyan / Kheer (soft pink/magenta pill title badge) */}
-                    {recipe.badge_type === 'pink' && (
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-pink-100 text-pink-800 dark:bg-pink-950/80 dark:text-pink-300 border border-pink-200 dark:border-pink-800/60 inline-flex items-center gap-1 shadow-2xs">
-                        {recipe.badge_text || (isHi ? 'होली स्पेशल • मिठाई' : 'Holi Special • Sweet')}
                       </span>
                     )}
 

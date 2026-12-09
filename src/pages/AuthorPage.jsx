@@ -18,8 +18,8 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
     ? 'शहरोज़ खान — संस्थापक एवं प्रधान पाक संपादक | Zaayka'
     : 'Shahroz Khan — Founder & Culinary Editor | Zaayka';
   const pageDesc = isHi
-    ? 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। जानिए हमारी 4-स्तरीय पाक परीक्षण विधि, IFCT 2017 आधारित पोषण अनुमान और घरेलू गैस-इंडक्शन तापमान मानक।'
-    : 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Discover our 4-stage kitchen testing workflow, IFCT 2017-based nutritional estimates, and stove heat calibration.';
+    ? 'ज़ायका के संस्थापक शहरोज़ खान का परिचय। यहाँ रेसिपीज़ सटीक माप, संवेदी पकने के संकेतों, गैस व इंडक्शन के लिए आंच मार्गदर्शन और IFCT 2017 आधारित पोषण अनुमानों के साथ लिखी जाती हैं।'
+    : 'Meet Shahroz Khan, Founder & Culinary Editor at Zaayka. Recipes are written with exact measurements, sensory doneness cues, heat guidance for gas and induction stoves, and IFCT 2017-based nutrition estimates.';
 
   // ProfilePage & Person Schema for Google E-E-A-T
   const authorSchema = {
@@ -38,11 +38,11 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         '@type': 'Place',
         name: 'Kakrala, Budaun, Uttar Pradesh, India'
       },
-      description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, domestic gas and induction flame calibration, and IFCT 2017-based nutrition estimates.',
+      description: 'Founder and Head Culinary Editor at Zaayka. Specializes in standardized Indian recipes, heat guidance for domestic gas and induction stoves, and IFCT 2017-based nutrition estimates.',
       knowsAbout: [
         'Authentic Indian Regional Cuisine',
         'Traditional Spice Blends (Masalas)',
-        'Domestic Gas & Induction Cooktop Calibration',
+        'Heat Guidance for Gas & Induction Cooktops',
         'Indian Food Composition Tables (IFCT 2017)',
         'Culinary Sensory Doneness Indicators'
       ],
@@ -50,7 +50,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
     }
   };
 
-  // Curated Signature Recipes authored & tested by Shahroz
+  // Curated Signature Recipes written by Shahroz
   const signatureSlugs = [
     'hyderabadi-dum-biryani',
     'butter-chicken',
@@ -143,14 +143,14 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
             <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Published Recipes</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">58 Recipes</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">{INITIAL_RECIPES.length} Recipes</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
             <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Nutrition Source</span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">IFCT 2017</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Flame Calibration</span>
+            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Heat Guidance</span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">LPG & Induction</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
@@ -160,19 +160,19 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         </div>
       </header>
 
-      {/* 4-Stage Kitchen Testing Workflow */}
+      {/* How Zaayka Writes Recipes */}
       <section className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] p-6 sm:p-8 shadow-warm space-y-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <ChefHat className="w-5 h-5 text-[#F97316]" />
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">
-              {isHi ? 'ज़ायका की 4-स्तरीय पाक परीक्षण विधि' : 'The Zaayka 4-Stage Kitchen Testing Standard'}
+              {isHi ? 'ज़ायका की रेसिपी लेखन विधि' : 'How Zaayka Writes Recipes'}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
             {isHi 
-              ? 'हर रेसिपी हमारे ककराला किचन लैब में 4 कड़े चरणों से गुजरती है ताकि किसी भी घर में पहली बार में सही परिणाम मिले।'
-              : 'Every single recipe published under Shahroz’s byline undergoes this rigorous 4-step testing workflow before going live.'}
+              ? 'शहरोज़ के नाम से प्रकाशित हर रेसिपी इन मानकों के साथ लिखी जाती है: सटीक माप, स्पष्ट आंच मार्गदर्शन, संवेदी पकने के संकेत और ईमानदार पोषण व लागत अनुमान।'
+              : 'Every recipe published under Shahroz’s byline is written to these standards before going live: exact measurements, clear heat guidance, sensory doneness cues, and honest nutrition and cost estimates.'}
           </p>
         </div>
 
@@ -182,13 +182,13 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">1</span>
               <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
-                {isHi ? 'पारंपरिक स्रोत एवं अनुपात सत्यापन' : 'Heritage Sourcing & Ingredient Ratio Locking'}
+                {isHi ? 'पारंपरिक स्रोत एवं सटीक माप' : 'Heritage Sourcing & Exact Measurements'}
               </h3>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               {isHi
-                ? 'व्यंजन की प्रामाणिक क्षेत्रीय पहचान के अनुसार खड़े मसालों, तेल/घी और मुख्य सब्जियों के सटीक ग्राम/चम्मच अनुपात तय किए जाते हैं।'
-                : 'Heirloom family recipes and regional traditions are translated into exact gram, milliliter, and domestic spoon measurements, locking in authentic flavor balances.'}
+                ? 'व्यंजन की प्रामाणिक क्षेत्रीय पहचान के अनुसार खड़े मसालों, तेल/घी और मुख्य सब्जियों के सटीक ग्राम/मिलीलीटर माप दिए जाते हैं।'
+                : 'Heirloom family recipes and regional traditions are written with exact gram, milliliter, and domestic spoon measurements, so flavour balances stay clear and repeatable.'}
             </p>
           </div>
 
@@ -197,13 +197,13 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#C2410C] text-white text-xs font-black flex items-center justify-center">2</span>
               <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">
-                {isHi ? 'गैस व इंडक्शन आंच अंशांकन (Calibration)' : 'Domestic Gas & Induction Flame Calibration'}
+                {isHi ? 'गैस व इंडक्शन के लिए आंच मार्गदर्शन' : 'Heat Guidance for Gas & Induction Stoves'}
               </h3>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               {isHi
-                ? 'रेसिपी को सामान्य घरेलू एलपीजी गैस चूल्हे (धीमी, मध्यम, तेज आंच) और 1200W-1800W इंडक्शन पर बार-बार पकाकर परखा जाता है।'
-                : 'Dishes are cooked across domestic 2-burner/3-burner LPG gas stoves and 1200W–1800W induction cooktops to verify thermal tolerance and cooking duration.'}
+                ? 'आंच के स्तर आम घरेलू रसोइयों के लिए बताए जाते हैं — एलपीजी बर्नर (धीमी, मध्यम, तेज) और सामान्य इंडक्शन (लगभग 1200W–1800W) — ताकि आप अपने चूल्हे पर आंच और पकने की गति समझ सकें।'
+                : 'Heat levels are described for ordinary home kitchens — domestic LPG burners (low, medium, high) and common induction cooktops (about 1200W–1800W) — so you can judge flame size and cooking pace on the stove you have.'}
             </p>
           </div>
 
@@ -248,7 +248,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
               <span>{isHi ? 'शहरोज़ खान द्वारा मानकीकृत प्रमुख व्यंजन' : 'Signature Recipes Standardized by Shahroz Khan'}</span>
             </h2>
             <p className="text-xs text-neutral-500">
-              {isHi ? 'घरेलू गैस चूल्हों पर शत-प्रतिशत परखे गए प्रामाणिक व्यंजन' : 'Tested and approved for home kitchens across India'}
+              {isHi ? 'भारतीय घरेलू रसोइयों के लिए लिखी गई रेसिपीज़' : 'Written for home kitchens across India'}
             </p>
           </div>
           <button
@@ -258,7 +258,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             }}
             className="text-xs font-bold text-[#F97316] hover:underline"
           >
-            {isHi ? 'सभी 26 रेसिपीज़ देखें →' : 'View All Recipes →'}
+            {isHi ? `सभी ${INITIAL_RECIPES.length} रेसिपीज़ देखें →` : 'View All Recipes →'}
           </button>
         </div>
 
