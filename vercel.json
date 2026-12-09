@@ -422,50 +422,6 @@
       "permanent": true
     },
     {
-      "source": "/recipe/kesari-thandai",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/kesari-thandai",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/sheer-khurma",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/sheer-khurma",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
       "source": "/hi/recipe/mutton-dum-biryani",
       "has": [
         {
@@ -979,26 +935,6 @@
       "permanent": true
     },
     {
-      "source": "/recipe/sheer-khurma",
-      "destination": "/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/sheer-khurma",
-      "destination": "/hi/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/kesari-thandai",
-      "destination": "/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/kesari-thandai",
-      "destination": "/hi/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
       "source": "/recipe/dahi-bhalla-chaat",
       "destination": "/recipe/delhi-style-crispy-aloo-tikki-chaat",
       "permanent": true
@@ -1025,16 +961,6 @@
     },
     {
       "source": "/hi/recipe/sabudana-khichdi",
-      "destination": "/hi/recipe/sabudana-khichdi-navratri-vrat",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/kuttu-puri-aloo",
-      "destination": "/recipe/sabudana-khichdi-navratri-vrat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/kuttu-puri-aloo",
       "destination": "/hi/recipe/sabudana-khichdi-navratri-vrat",
       "permanent": true
     },

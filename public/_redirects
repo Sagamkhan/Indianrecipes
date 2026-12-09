@@ -102,10 +102,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/recipe/egg-curry      /hi/recipe/anda-curry         301
 /recipe/mutton-dum-biryani /recipe/mutton-curry         301
 /hi/recipe/mutton-dum-biryani /hi/recipe/mutton-curry   301
-/recipe/sheer-khurma      /recipe/gulab-jamun           301
-/hi/recipe/sheer-khurma   /hi/recipe/gulab-jamun        301
-/recipe/kesari-thandai    /recipe/gulab-jamun           301
-/hi/recipe/kesari-thandai /hi/recipe/gulab-jamun        301
 /recipe/dahi-bhalla-chaat /recipe/delhi-style-crispy-aloo-tikki-chaat 301
 /hi/recipe/dahi-bhalla-chaat /hi/recipe/delhi-style-crispy-aloo-tikki-chaat 301
 /recipe/holi-gujiya       /recipe/mawa-gujiya           301
@@ -114,8 +110,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /hi/recipe/gujiya         /hi/recipe/mawa-gujiya        301
 /recipe/sabudana-khichdi  /recipe/sabudana-khichdi-navratri-vrat 301
 /hi/recipe/sabudana-khichdi /hi/recipe/sabudana-khichdi-navratri-vrat 301
-/recipe/kuttu-puri-aloo   /recipe/sabudana-khichdi-navratri-vrat 301
-/hi/recipe/kuttu-puri-aloo /hi/recipe/sabudana-khichdi-navratri-vrat 301
 /recipe/samak-rice-kheer  /recipe/gulab-jamun           301
 /hi/recipe/samak-rice-kheer /hi/recipe/gulab-jamun       301
 /recipe/mathri-meethi-feni /recipe/halwai-style-crispy-khasta-moong-dal-kachori 301

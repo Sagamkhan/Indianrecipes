@@ -74,7 +74,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   }
 
   // 4b. Mithai & Sweets topic cluster
-  if (slug.includes('barfi') || slug.includes('malai') || slug.includes('mysore') || slug.includes('jamun')) {
+  if (slug.includes('barfi') || slug.includes('malai') || slug.includes('mysore') || slug.includes('jamun') || slug.includes('mathri') || slug.includes('khurma') || slug.includes('thandai') || slug.includes('modak')) {
     return {
       slug: 'mithai-sweets-recipes',
       name: isHi ? 'मिठाई और स्वीट्स' : 'Mithai & Sweets',
