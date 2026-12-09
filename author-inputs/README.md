@@ -56,7 +56,7 @@ only after review — the slug is confirmed when the page is built).
 |---|---|---|
 | `induction-aloo-matar.md` | `induction-aloo-matar-sabzi` | Published — live at `/recipe/induction-aloo-matar-sabzi` (quantities adapted from the existing aloo-gobhi-matar recipe; author's own induction test numbers + photo still welcome) |
 | `induction-veg-pulao.md` | `induction-veg-pulao` | Published — live at `/recipe/induction-veg-pulao` (quantities adapted from the existing veg-pulao recipe; author's own induction test numbers + photo still welcome) |
-| `induction-dal-tadka.md` | `induction-dal-tadka-pan` | Missing — draft exists at `drafts/induction-dal-tadka-pan.md` |
+| `induction-dal-tadka.md` | `induction-dal-tadka-pan` | Published — live at `/recipe/induction-dal-tadka-pan` (quantities adapted from the existing cooker dal tadka recipe; author's own induction test numbers + photo still welcome) |
 | `malai-barfi.md` | `malai-barfi` | Missing — draft exists at `drafts/malai-barfi.md` |
 | `mithai-hub.md` | (hub text for `/category/mithai-sweets-recipes`) | Missing — draft proposal at `drafts/mithai-hub.md`; live hub is auto-generated |
 | `zaayka-special-paneer.md` | undecided (new page vs section) | Missing — decision note at `drafts/zaayka-special-paneer.md` |

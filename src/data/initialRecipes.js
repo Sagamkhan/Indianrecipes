@@ -8411,6 +8411,132 @@ const RAW_RECIPES = [
       }
     ]
   },
+  {
+    id: 'rec-induction-dal-tadka-pan',
+    slug: 'induction-dal-tadka-pan',
+    date_published: '2026-12-09',
+    date_modified: '2026-12-09',
+    title: 'Dal Tadka on Induction: Pan Method, No Cooker',
+    title_hi: 'इंडक्शन पर दाल तड़का: पैन विधि, बिना कुकर',
+    title_ur: 'انڈکشن پر دال تڑکا: پین طریقہ',
+    description: 'Yellow dal cooked soft in a pan on an induction cooktop, finished with a sizzling garlic tadka. No pressure cooker used. For the faster cooker method, see Dhaba Style Yellow Dal Tadka.',
+    description_hi: 'इंडक्शन कुकटॉप पर पैन में नरम पकी पीली दाल, ऊपर से उबलता लहसुन तड़का। बिना प्रेशर कुकर। तेज़ कुकर विधि के लिए ढाबा स्टाइल पीली दाल तड़का देखें।',
+    cuisine_region: 'Punjab',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'High Protein', 'Budget Friendly', 'Dhaba Special'],
+    category_label: 'Highway Dhaba Classics',
+    difficulty: 'Easy',
+    prep_time_mins: 30,
+    cook_time_mins: 35,
+    cook_time_display: '35 min',
+    servings: 4,
+    featured_today: false,
+    festival_tags: ['Dhaba Feast', 'Everyday Comfort', 'Hostel Special', 'Quick Dinner'],
+    image_url: '',
+    image_placeholder: true,
+    substitution_tip: 'To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil or fragrant peanut oil for the double tadka.',
+    finishing_notes: {
+      best_served_with: 'Steaming hot Jeera Rice, soft ghee-brushed phulkas, crisp fried papad, and spicy sliced red onions with green chilies.',
+      storage_and_reheating: 'Dal thickens as it cools, so reheat gently with a splash of hot water. Storage duration for this version has not been tested.'
+    },
+    ingredients: [
+      { name: 'Split Pigeon Peas (Toor / Arhar Dal)', quantity: 0.75, unit: 'cup', category: 'Grains' },
+      { name: 'Yellow Petite Lentils (Dhuli Moong Dal)', quantity: 0.25, unit: 'cup', category: 'Grains' },
+      { name: 'Garlic Cloves (Lahsun - Sliced Thin)', quantity: 8, unit: 'cloves', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger & Green Chilies (Slit)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Desi Cow Ghee', quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera) & Strong Hing', quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Dry Kashmiri Red Chilies', quantity: 2, unit: 'piece', category: 'Spices' },
+      { name: 'Turmeric & Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder & Kasuri Methi', quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Water (For cooking & adjusting)', quantity: 3, unit: 'cups', category: 'Beverages' },
+      { name: 'Fresh Lemon Juice & Coriander', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+    ],
+    steps: [
+      {
+        step_number: 1,
+        title: 'Rinse and Soak the Dal',
+        title_hi: 'दाल धोएँ और भिगोएँ',
+        time_display: '30 mins',
+        heat_level: 'No Heat',
+        timer_seconds: 1800,
+        instruction: 'Rinse the toor and moong dal together a few times in cool water. Soak in fresh water for 30 minutes so the grains soften evenly in the pan method.',
+        instruction_hi: 'तुअर और मूंग दाल को ठंडे पानी में कुछ बार एक साथ धोएँ। ताज़े पानी में 30 मिनट भिगोएँ ताकि दाने पैन विधि में समान रूप से नरम हों।'
+      },
+      {
+        step_number: 2,
+        title: 'Boil the Dal with Turmeric',
+        title_hi: 'हल्दी के साथ दाल उबालें',
+        time_display: '8 mins',
+        heat_level: 'High Flame',
+        timer_seconds: 480,
+        instruction: 'Drain the soaked dal into a heavy pan with 3 cups fresh water and turmeric. Bring to a rapid boil on high heat (about setting 8-9). Skim off foam if it rises.',
+        instruction_hi: 'भिगोई दाल को भारी पैन में 3 कप ताज़े पानी और हल्दी के साथ डालें। तेज़ हीट (सेटिंग 8-9 के आसपास) पर तेज़ उबाल लाएँ। झाग उठे तो हटा दें।'
+      },
+      {
+        step_number: 3,
+        title: 'Simmer Until Soft',
+        title_hi: 'नरम होने तक धीमी आंच पर उबालें',
+        time_display: '18 mins',
+        heat_level: 'Low Flame',
+        timer_seconds: 1080,
+        instruction: 'Lower to low heat (about setting 3). Cover partially and simmer for 18-22 minutes, stirring now and then, until the grains mash easily between your fingers.',
+        instruction_hi: 'हीट धीमी कर दें (सेटिंग 3 के आसपास)। आंशिक रूप से ढककर 18-22 मिनट उबालें, कभी-कभी चलाते हुए, जब तक दाने उँगलियों के बीच आसानी से न मसले जाएँ।'
+      },
+      {
+        step_number: 4,
+        title: 'Whisk to Creamy Consistency',
+        title_hi: 'क्रीमी स्थिरता तक फेंटें',
+        time_display: '1 min',
+        heat_level: 'Low Flame',
+        timer_seconds: 60,
+        instruction: 'Whisk the hot cooked dal with a wooden whisk (mathani) for 30 seconds until creamy yet retaining light lentil texture. Add salt and a splash of hot water if it looks thick.',
+        instruction_hi: 'गरम पकी दाल को 30 सेकंड लकड़ी के मंथन (मथनी) से फेंटें जब तक क्रीमी हो जाए पर हल्की दाल बनावट बनी रहे। नमक और गाढ़ी लगे तो गरम पानी की छींट डालें।'
+      },
+      {
+        step_number: 5,
+        title: 'Bhunao the Onion-Tomato Base',
+        title_hi: 'प्याज़-टमाटर आधार भूनें',
+        time_display: '6 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 360,
+        instruction: 'Heat 1.5 tbsp ghee in a kadai on medium heat. Crackle jeera and hing, add chopped onion and cook until light golden. Stir in ginger and chilies, then tomatoes, coriander powder and Kashmiri chili powder. Cook until tomatoes soften and ghee separates.',
+        instruction_hi: 'मध्यम हीट पर कड़ाही में 1.5 बड़े चम्मच घी गरम करें। जीरा और हींग चटकाएँ, कटा प्याज़ डालें और हल्का सुनहरा होने तक पकाएँ। अदरक और मिर्च चलाएँ, फिर टमाटर, धनिया पाउडर और कश्मीरी मिर्च पाउडर डालें। टमाटर नरम होने और घी अलग होने तक पकाएँ।'
+      },
+      {
+        step_number: 6,
+        title: 'Combine Dal and Masala',
+        title_hi: 'दाल और मसाला मिलाएँ',
+        time_display: '3 mins',
+        heat_level: 'Low Flame',
+        timer_seconds: 180,
+        instruction: 'Pour the whisked dal into the masala base. Simmer gently for 2-3 minutes so the flavours marry. Crush kasuri methi between your palms over the dal.',
+        instruction_hi: 'फेंटी दाल मसाला आधार में डालें। स्वाद एक होने के लिए 2-3 मिनट हल्के उबालें। कसूरी मेथी दाल पर हथेलियों के बीच कुचलें।'
+      },
+      {
+        step_number: 7,
+        title: 'Garlic Tadka',
+        title_hi: 'लहसुन तड़का',
+        time_display: '2 mins',
+        heat_level: 'Medium Flame',
+        timer_seconds: 120,
+        instruction: 'Heat the remaining 1.5 tbsp ghee in a small tadka pan on medium heat. Add sliced garlic and fry until golden-brown and crisp. Add whole dry red chilies. Turn off the heat, add Kashmiri chili powder and swirl gently.',
+        instruction_hi: 'छोटे तड़का पैन में मध्यम हीट पर बचा 1.5 बड़े चम्मच घी गरम करें। कटा लहसुन डालें और सुनहरा-भूरा कुरकुरा होने तक तलें। साबुत सूखी मिर्च डालें। आंच बंद करें, कश्मीरी मिर्च पाउडर डालें और धीरे घुमाएँ।'
+      },
+      {
+        step_number: 8,
+        title: 'Pour Tadka and Serve',
+        title_hi: 'तड़का डालें और परोसें',
+        time_display: '1 min',
+        heat_level: 'Low Flame',
+        timer_seconds: 60,
+        instruction: 'Immediately pour the sizzling tadka over the dal. Cover for 1 minute so the smoky ghee steam is trapped. Finish with lemon juice and fresh coriander, and serve hot.',
+        instruction_hi: 'उबलता तड़का तुरंत दाल पर डालें। धुएँदार घी भाप फँसाने के लिए 1 मिनट ढकें। नींबू का रस और ताज़ा धनिया से समाप्त करें, और गरम परोसें।'
+      }
+    ]
+  },
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
