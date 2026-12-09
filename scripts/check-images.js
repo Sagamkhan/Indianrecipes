@@ -68,6 +68,30 @@ for (const [hash, owners] of byHash.entries()) {
   }
 }
 
+// Every placeholder recipe must have a shoot brief in photos/briefs.md, so a
+// recipe added without a photo can never slip in unnoticed (recurrence guard
+// for the missing-photos deficiency). Regenerate briefs when recipes change.
+const briefsPath = path.join(rootDir, 'photos', 'briefs.md');
+const briefSlugs = new Set(
+  fs.existsSync(briefsPath)
+    ? [...fs.readFileSync(briefsPath, 'utf8').matchAll(/### `([a-z0-9-]+)`/g)].map((m) => m[1])
+    : []
+);
+let photoCount = 0;
+let placeholderCount = 0;
+for (const r of INITIAL_RECIPES) {
+  const img = (r.image_url || '').trim();
+  if (img.startsWith('/images/recipes/')) {
+    photoCount++;
+  } else {
+    placeholderCount++;
+    if (!briefSlugs.has(r.slug)) {
+      console.error(`PHOTO_BRIEF_MISSING: placeholder recipe "${r.slug}" has no brief in photos/briefs.md (regenerate briefs and commit them)`);
+      failed = true;
+    }
+  }
+}
+
 // --- No stock photo may be presented as a real dish photo -----------------
 // Hard-coded third-party photography (Unsplash/Wikimedia/etc.) is allowed only
 // in files that are explicitly exempted below (user avatars, admin tooling,
@@ -114,4 +138,4 @@ if (failed) {
   console.error('\ncheck-images: FAILED');
   process.exit(1);
 }
-console.log('check-images: OK');
+console.log(`check-images: OK (${photoCount} recipes with photos, ${placeholderCount} placeholders all briefed in photos/briefs.md)`);
