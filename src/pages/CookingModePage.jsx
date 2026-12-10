@@ -790,7 +790,8 @@ export default function CookingModePage({
                 {/* Right side: Rounded step-specific photograph */}
                 <div className="sm:col-span-5">
                   <RecipeImage
-                    src={currentStep.image_url}
+                    src={currentStep.image_url || activeRecipe?.image_url}
+                    slug={activeRecipe?.slug}
                     alt={currentStep.title}
                     className="w-full h-44 sm:h-48 object-cover rounded-2xl border border-neutral-200 dark:border-neutral-700 shadow-sm"
                   />

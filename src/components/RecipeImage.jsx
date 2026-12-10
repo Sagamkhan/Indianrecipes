@@ -1,23 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
-
-// Only recipes with a verified local photo file (image-restore Step 2).
-// Slugs whose wrong/duplicate photos were deleted in 048a98f are NOT listed:
-// they use labelled SVG thumbnails from /images/thumbnails/ instead.
-const LOCAL_WEBP_SLUGS = new Set([
-  'besan-ladoo',
-  'butter-chicken',
-  'crispy-samosa',
-  'hyderabadi-dum-biryani',
-  'mawa-gujiya',
-  'mix-veg-sabzi',
-  'paneer-butter-masala'
-]);
 
 /**
  * Reusable RecipeImage Component with Branded Zaayka Fallback
- * Automatically serves responsive AVIF/WebP via Unsplash CDN with cropped aspect ratios,
- * explicit dimensions (zero CLS), and local WebP/branded fallback.
+ * Automatically serves responsive AVIF/WebP or self-hosted WebP assets with cropped aspect ratios,
+ * explicit dimensions (zero CLS), and automatic local WebP recovery before showing placeholder.
  */
 export default function RecipeImage({
   src,
@@ -36,8 +23,17 @@ export default function RecipeImage({
   const [isLoaded, setIsLoaded] = useState(false);
   const [useLocalFallback, setUseLocalFallback] = useState(false);
 
-  // If no source or error, render branded soft-peach placeholder
-  if (!src || hasError) {
+  // Clear stale error/loading flags whenever recipe image prop updates
+  useEffect(() => {
+    setHasError(false);
+    setUseLocalFallback(false);
+    setIsLoaded(false);
+  }, [src, slug]);
+
+  const effectiveSrc = src || (slug ? `/images/recipes/${slug}.webp` : '');
+
+  // If no source or error even after local fallback, render branded soft-peach placeholder
+  if (!effectiveSrc || hasError) {
     return (
       <div 
         onClick={onClick}
@@ -63,15 +59,14 @@ export default function RecipeImage({
     );
   }
 
-  // Ensure modern format delivery (AVIF/WebP via auto=format) and responsive cropped sizing
-  let optimizedSrc = src;
+  // Ensure modern format delivery (WebP/AVIF) and responsive cropped sizing
+  let optimizedSrc = effectiveSrc;
   let srcSet = undefined;
   let sizes = undefined;
 
-  if (src && src.includes('images.unsplash.com')) {
-    const cleanUrl = src.split('?')[0];
+  if (effectiveSrc.includes('images.unsplash.com')) {
+    const cleanUrl = effectiveSrc.split('?')[0];
     if (priority) {
-      // Hero / LCP card: cropped 16:10 AVIF/WebP matching SSR preload & prerendered HTML
       optimizedSrc = `${cleanUrl}?w=750&h=469&auto=format&fit=crop&q=75`;
       srcSet = [
         `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=72 400w`,
@@ -82,7 +77,6 @@ export default function RecipeImage({
       ].join(', ');
       sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px';
     } else {
-      // Below-the-fold grid cards: compact mobile-first 400w/600w cropped AVIF/WebP
       optimizedSrc = `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70`;
       srcSet = [
         `${cleanUrl}?w=400&h=250&auto=format&fit=crop&q=70 400w`,
@@ -91,18 +85,17 @@ export default function RecipeImage({
       ].join(', ');
       sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px';
     }
-  } else if (!priority && src && src.startsWith('/images/recipes/') && src.endsWith('.webp')) {
-    // Local verified photos: 400w card variant beside the 800w page file.
-    const cardSrc = src.replace(/\.webp$/, '-card.webp');
-    srcSet = `${cardSrc} 400w, ${src} 800w`;
+  } else if (!priority && effectiveSrc.startsWith('/images/recipes/') && effectiveSrc.endsWith('.webp') && !effectiveSrc.includes('-card')) {
+    const cardSrc = effectiveSrc.replace(/\.webp$/, '-card.webp');
+    srcSet = `${cardSrc} 400w, ${effectiveSrc} 800w`;
     sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px';
   }
 
-  const hasLocalWebp = Boolean(slug && LOCAL_WEBP_SLUGS.has(slug));
-  const currentSrc = useLocalFallback && hasLocalWebp ? `/images/recipes/${slug}.webp` : optimizedSrc;
+  const localSlugWebp = slug ? `/images/recipes/${slug}.webp` : effectiveSrc;
+  const currentSrc = useLocalFallback ? localSlugWebp : optimizedSrc;
 
   const handleImageError = () => {
-    if (!useLocalFallback && hasLocalWebp) {
+    if (!useLocalFallback && (slug || srcSet)) {
       setUseLocalFallback(true);
     } else {
       setHasError(true);

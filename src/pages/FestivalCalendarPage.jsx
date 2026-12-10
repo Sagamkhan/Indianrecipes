@@ -148,7 +148,7 @@ export const FESTIVAL_RECIPES = [
     cook_time: '60 min',
     difficulty: 'Medium',
     cuisine_region: 'Awadhi & Mughlai',
-    image_url: '',
+    image_url: '/images/recipes/mutton-curry.webp',
     description: 'Home-style preparation of tender marinated mutton slow-cooked with basmati rice, rich saffron milk, fried onions, and whole spices.',
     servings: 5,
     prep_time_mins: 25,
@@ -603,9 +603,9 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   {/* Dish Hero Photo with floating white circular Heart icon */}
                   <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                     <RecipeImage
-                      src={recipe.image_url}
+                      src={liveRecipe?.image_url || recipe.image_url}
                       alt={recTitle}
-                      slug={recipe.slug}
+                      slug={liveRecipe?.slug || recipe.slug}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       containerClassName="w-full h-full"
                     />

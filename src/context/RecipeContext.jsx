@@ -3,21 +3,48 @@ import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 
 const RecipeContext = createContext();
 
+const RECIPE_SEED_VERSION = '2026-12-10-photos-v1';
+
+function mergeCanonicalFields(savedList, canonicalList) {
+  if (!Array.isArray(savedList) || !Array.isArray(canonicalList)) return canonicalList;
+  const bySlug = new Map(canonicalList.map(r => [r.slug, r]));
+  const byId = new Map(canonicalList.map(r => [r.id, r]));
+
+  const updatedSaved = savedList.map(item => {
+    const fresh = (item?.slug && bySlug.get(item.slug)) || (item?.id && byId.get(item.id));
+    if (!fresh) return item;
+    const staleImage = !item.image_url || item.image_url.includes('/images/thumbnails/') || item.image_url.includes('images.unsplash.com');
+    return {
+      ...item,
+      image_url: staleImage ? fresh.image_url : item.image_url,
+      og_image_url: fresh.og_image_url || item.og_image_url,
+      image_alt: fresh.image_alt || item.image_alt,
+      image_alt_hi: fresh.image_alt_hi || item.image_alt_hi,
+      image_placeholder: fresh.image_placeholder
+    };
+  });
+
+  // Ensure any newly added canonical recipes are included too
+  const existingKeys = new Set(updatedSaved.flatMap(r => [r.slug, r.id].filter(Boolean)));
+  const missingCanonical = canonicalList.filter(r => !existingKeys.has(r.slug) && !existingKeys.has(r.id));
+  return [...updatedSaved, ...missingCanonical];
+}
+
 export function RecipeProvider({ children }) {
-  // Summaries-first loading (Kami #10, mobile speed): list surfaces render
-  // from RECIPE_SUMMARIES (~35KB); the full data chunk (ingredients/steps)
-  // loads in the background via ensureRecipes() so the homepage doesn't pay
-  // the ~1MB recipe-data download/parse upfront. A previously saved FULL
-  // list (admin-added recipes) is still honoured instantly.
+  // Summaries-first loading (mobile speed): list surfaces render
+  // from RECIPE_SUMMARIES; full data loads in background via ensureRecipes().
+  // Always refresh built-in photo fields from canonical catalog so stale
+  // localStorage entries from older builds never leave blank thumbnails.
   const savedFullRef = useRef(undefined);
   if (savedFullRef.current === undefined) {
     savedFullRef.current = null;
     try {
+      const savedVersion = localStorage.getItem('zaayka_recipes_version');
       const saved = localStorage.getItem('zaayka_recipes_v3');
-      if (saved) {
+      if (saved && savedVersion === RECIPE_SEED_VERSION) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length >= RECIPE_SUMMARIES.length && parsed.some((r) => Array.isArray(r.ingredients))) {
-          savedFullRef.current = parsed;
+          savedFullRef.current = mergeCanonicalFields(parsed, RECIPE_SUMMARIES);
         }
       }
     } catch (e) {}
@@ -43,6 +70,7 @@ export function RecipeProvider({ children }) {
               merged = [...full, ...customUserRecipes];
             }
           }
+          localStorage.setItem('zaayka_recipes_version', RECIPE_SEED_VERSION);
         } catch (e) {}
         setRecipes(merged);
         setRecipesReady(true);

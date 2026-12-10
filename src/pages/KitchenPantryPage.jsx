@@ -439,6 +439,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                         {/* Left: Square rounded food photo with Zaayka branded fallback */}
                         <RecipeImage
                           src={recipe.image_url}
+                          slug={recipe.slug}
                           alt={recipeTitle}
                           className="w-full h-full object-cover"
                           containerClassName="w-full sm:w-28 sm:h-28 md:w-32 md:h-32 h-44 rounded-2xl shrink-0 border border-neutral-100 dark:border-neutral-700/60 shadow-xs"

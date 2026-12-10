@@ -46,12 +46,13 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       
       {/* Top Media & Tags */}
       <div className="relative aspect-4/3 overflow-hidden cursor-pointer" onClick={() => onSelectRecipe(recipe)}>
-        {!recipe.image_url ? (
+        {!recipe.image_url && !recipe.slug ? (
           <RecipeImagePlaceholder recipe={recipe} className="group-hover:scale-[1.02] transition-transform duration-700 ease-out" />
         ) : (
           <>
             <OptimizedImage
-              src={recipe.image_url}
+              src={recipe.image_url || `/images/recipes/${recipe.slug}.webp`}
+              fallbackSrc={recipe.slug ? `/images/recipes/${recipe.slug}.webp` : '/zaayka-logo.webp'}
               alt={recipeImageAlt(recipe, currentLang)}
               className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
               aspectRatio="aspect-4/3"

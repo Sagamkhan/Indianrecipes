@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 /**
  * Reusable OptimizedImage component for Zaayka (zaayka.in)
@@ -21,6 +21,11 @@ export default function OptimizedImage({
 }) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+    setIsLoaded(false);
+  }, [src]);
 
   // Fallback image url if source is missing or broken
   const displaySrc = hasError || !src ? fallbackSrc : src;

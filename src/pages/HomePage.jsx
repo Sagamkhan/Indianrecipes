@@ -97,7 +97,7 @@ const HERO_SLIDER_RECIPES = [
     trendBadge: '✨ Heritage Feast',
     subtitle: 'Fragrant Saffron & Meetha Ittar',
     accentBadge: 'Heritage',
-    image_url: '',
+    image_url: '/images/recipes/mutton-curry.webp',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.'
   },
   {
@@ -145,7 +145,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/kaju-katli.webp',
     description: 'Diamond cut delicate cashew fudge infused with cardamom and topped with traditional silver vark.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -226,7 +226,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '40 min',
     cookTime: '60 min',
     difficulty: 'Hard',
-    image_url: '',
+    image_url: '/images/recipes/mutton-curry.webp',
     description: 'Tender baby goat pieces cooked in aromatic spices with fragrant saffron basmati rice, golden potatoes, and meetha ittar.',
     cuisine_region: 'Kolkata',
     dietary_type: 'non_veg',
@@ -255,7 +255,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '30 min',
     cookTime: '20 min',
     difficulty: 'Medium',
-    image_url: '',
+    image_url: '/images/recipes/delhi-style-crispy-aloo-tikki-chaat.webp',
     description: 'Soft urad dal vadas soaked in whipped yogurt, topped with tangy imli chutney and roasted cumin.',
     cuisine_region: 'Delhi Street Food',
     dietary_type: 'veg',
@@ -309,7 +309,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/sabudana-khichdi-navratri-vrat.webp',
     description: 'Perfect non-sticky tapioca pearls tossed with coarse roasted peanuts, boiled potatoes, green chillies, and sendha namak.',
     cuisine_region: 'Maharashtrian',
     dietary_type: 'veg',
@@ -337,7 +337,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '20 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    image_url: '',
+    image_url: '/images/recipes/halwai-style-crispy-khasta-moong-dal-kachori.webp',
     description: 'Traditional festive prasad feast featuring flaky spiced ajwain mathris and saffron-soaked sweet vermicelli feni.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -363,7 +363,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/aloo-gobhi-matar.webp',
     description: 'Golden baby potatoes simmered in a luscious curd and cashew gravy perfumed with roasted kasuri methi and whole spices.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -389,7 +389,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '20 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/mysore-pak.webp',
     description: 'Classic slow-cooked ground basmati rice pudding set in chilled earthenware shikoras, scented with saffron and rose water.',
     cuisine_region: 'Awadhi',
     dietary_type: 'veg',
@@ -417,7 +417,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '30 min',
     difficulty: 'Medium',
-    image_url: '',
+    image_url: '/images/recipes/curd-rice.webp',
     description: 'Tender marinated chicken pieces simmered in a velvety smooth tomato, butter, and cashew gravy infused with kasuri methi.',
     cuisine_region: 'Punjabi',
     dietary_type: 'non_veg',
@@ -443,7 +443,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '25 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/veg-pulao.webp',
     description: 'Soft paneer cubes cooked in a tomato-butter gravy with aromatic spices.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -497,7 +497,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '25 min',
     cookTime: '25 min',
     difficulty: 'Medium',
-    image_url: '',
+    image_url: '/images/recipes/bhandare-wali-aloo-tamatar-sabzi-cooker.webp',
     description: 'Flaky pyramid crust filled with fragrant spiced potatoes, green peas, roasted cumin, and crushed coriander seeds.',
     cuisine_region: 'Punjabi',
     dietary_type: 'veg',
@@ -523,7 +523,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '15 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/royal-shahi-pulao.webp',
     description: 'Thinly sliced potatoes and onions coated in ajwain-spiced gram flour batter and fried extra crisp for festive winter evenings.',
     cuisine_region: 'North Indian',
     dietary_type: 'veg',
@@ -549,7 +549,7 @@ const FESTIVAL_RECIPES = [
     prepTime: '10 min',
     cookTime: '15 min',
     difficulty: 'Easy',
-    image_url: '',
+    image_url: '/images/recipes/instant-suji-rava-uttapam-without-curd.webp',
     description: 'Bite-sized fluffy fermented rice pancakes topped with colorful sweet corn, grated carrots, and mild cheese.',
     cuisine_region: 'South Indian',
     dietary_type: 'veg',
@@ -796,7 +796,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       title: 'Veg Pulao',
       cook_time_display: '30 min',
       difficulty: 'Easy',
-      image_url: ''
+      image_url: '/images/recipes/veg-pulao.webp'
     },
     recipes.find(r => r.slug === 'crispy-samosa') || {
       id: 'rec-crispy-samosa',
@@ -1567,9 +1567,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 {/* Uniform Card Image Container (Aspect 16/10, Never Collapses or Stretches) */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
-                    src={rec.image_url}
+                    src={liveRecipe.image_url || rec.image_url}
                     alt={rec.title}
-                    slug={rec.slug}
+                    slug={liveRecipe.slug || rec.slug}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     containerClassName="w-full h-full"
                   />
@@ -1707,6 +1707,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
                     src={card.image_url}
+                    slug={card.slug}
                     alt={card.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     containerClassName="w-full h-full"

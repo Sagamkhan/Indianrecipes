@@ -497,6 +497,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
             <RecipeImage
               src={recipe.image_url}
+              slug={recipe.slug}
               alt={recipe.image_placeholder ? recipeImageAlt(recipe, currentLang) : heroAlt}
               priority={true}
               width={1200}
@@ -1760,7 +1761,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm hover:shadow-warm-hover cursor-pointer transition p-3.5 flex flex-col justify-between group block text-left"
                 >
                   <OptimizedImage
-                    src={rel.image_url}
+                    src={rel.image_url || (rel.slug ? `/images/recipes/${rel.slug}.webp` : '')}
                     alt={rel.image_placeholder ? recipeImageAlt(rel, currentLang) : `${relTitle} dish`}
                     aspectRatio="aspect-[16/10]"
                     className="rounded-xl mb-2.5 group-hover:scale-105 transition-transform duration-300"
