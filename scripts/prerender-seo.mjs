@@ -2922,7 +2922,7 @@ try {
 }
 
 // Copy public sitemaps and robots.txt to dist if present
-const sitemapFiles = ['sitemap.xml', 'sitemap-pages.xml', 'sitemap-posts.xml'];
+const sitemapFiles = ['sitemap.xml', 'sitemap-recipes.xml', 'sitemap-categories.xml', 'sitemap-festivals.xml', 'sitemap-static.xml', 'sitemap-hindi.xml'];
 for (const sFile of sitemapFiles) {
   const pPath = path.resolve(rootDir, 'public', sFile);
   const dPath = path.resolve(distDir, sFile);

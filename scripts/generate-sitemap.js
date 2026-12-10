@@ -1,14 +1,16 @@
 /**
  * Dynamic XML Sitemap Generator for Zaayka (https://www.zaayka.in)
  * Run via: node scripts/generate-sitemap.js
- * 
- * Generates:
- * 1. public/sitemap.xml (Sitemap Index pointing to sitemap-pages.xml and sitemap-posts.xml)
- * 2. public/sitemap-pages.xml (All static, legal, tool, festival, and category pages)
- * 3. public/sitemap-posts.xml (All recipe posts with priority 0.9 and weekly changefreq)
- * 
- * Standardizes 100% on canonical https://www.zaayka.in.
- * Strictly excludes private/admin routes (/zaayka-control-786, /admin, /api) and 301-redirected aliases.
+ *
+ * Generates split sitemaps + index:
+ * - sitemap-recipes.xml (English recipe URLs)
+ * - sitemap-categories.xml (English category URLs)
+ * - sitemap-festivals.xml (English festival URLs)
+ * - sitemap-static.xml (English static/core pages)
+ * - sitemap-hindi.xml (all /hi/* URLs)
+ * - sitemap.xml (index)
+ *
+ * Standardizes on canonical https://www.zaayka.in, no query strings, only prerendered 200 pages.
  */
 
 import fs from 'fs';
@@ -21,12 +23,8 @@ const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.resolve(rootDir, 'public');
 const distDir = path.resolve(rootDir, 'dist');
 
-// Standardized Canonical Primary Domain (Matches Vercel Primary Domain https://www.zaayka.in)
 const BASE_URL = 'https://www.zaayka.in';
 
-// Guard: never emit a URL unless its prerendered 200 HTML page exists in dist/,
-// and never emit a known 301/alias path. This keeps Search Console free of
-// "Page with redirect" and "Not found (404)" entries from the sitemap itself.
 const REDIRECT_ONLY_PATHS = new Set([
   '/categories', '/hi/categories', '/sitemap', '/hi/sitemap', '/hi/hi',
   '/family-favorites', '/hi/family-favorites', '/fridge', '/hi/fridge',
@@ -51,8 +49,8 @@ function isLivePrerenderedUrl(url) {
 function onlyLiveUrls(urls) {
   const seen = new Set();
   return urls.filter(u => {
-    if (!u || !u.loc || !u.loc.startsWith(`${BASE_URL}/`)) return false;
-    if (u.loc.includes('?') || u.loc.includes('#') || u.loc.includes('//recipe/')) return false;
+    if (!u || !u.loc || !u.loc.startsWith(`${BASE_URL}/`) && u.loc !== BASE_URL + '/') return false;
+    if (u.loc.includes('?') || u.loc.includes('#')) return false;
     if (seen.has(u.loc)) return false;
     if (!isLivePrerenderedUrl(u.loc)) return false;
     seen.add(u.loc);
@@ -60,19 +58,48 @@ function onlyLiveUrls(urls) {
   });
 }
 
-export async function generateSitemap() {
-  console.log(`Generating dynamic XML sitemaps for Zaayka (Canonical: ${BASE_URL})...`);
+function renderUrlset(urls) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(u => {
+  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}`;
+  if (u.alternates && Array.isArray(u.alternates)) {
+    u.alternates.forEach(alt => {
+      xmlEntry += `\n    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.href}"/>`;
+    });
+  }
+  xmlEntry += `\n  </url>`;
+  return xmlEntry;
+}).join('\n')}
+</urlset>`;
+}
 
-  // Dynamically import recipes and festivals
+function writeSitemap(filename, urls) {
+  const live = onlyLiveUrls(urls);
+  const xml = renderUrlset(live);
+  const p = path.resolve(publicDir, filename);
+  fs.writeFileSync(p, xml, 'utf8');
+  console.log(`✓ ${filename} generated (${live.length} URLs): ${p}`);
+  return live;
+}
+
+export async function generateSitemap() {
+  console.log(`Generating split XML sitemaps for Zaayka (Canonical: ${BASE_URL})...`);
+
   const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
   const { INDIAN_FESTIVALS } = await import('../src/data/festivals.js');
 
-  // -------------------------------------------------------------------------
-  // 1. GENERATE sitemap-pages.xml (100% Verified Live HTTP 200 OK Pages)
-  // -------------------------------------------------------------------------
-  const pageUrls = [];
+  const recipesEn = [];
+  const recipesHi = []; // not used separately; all hi go to hindi sitemap
+  const categoriesEn = [];
+  const categoriesHi = [];
+  const festivalsEn = [];
+  const festivalsHi = [];
+  const staticEn = [];
+  const staticHi = [];
 
-  // Core Static Pages (English & Hindi Pairs — exact canonical URLs only)
+  // Core static pages
   const corePages = [
     { enPath: '', hiPath: '/hi', lastmod: '2026-11-27' },
     { enPath: '/recipes', hiPath: '/hi/recipes', lastmod: '2026-11-27' },
@@ -99,32 +126,16 @@ export async function generateSitemap() {
       { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
-
-    pageUrls.push({
-      loc: enUrl,
-      lastmod: p.lastmod,
-      alternates
-    });
-
-    pageUrls.push({
-      loc: hiUrl,
-      lastmod: p.lastmod,
-      alternates
-    });
+    staticEn.push({ loc: enUrl, lastmod: p.lastmod, alternates });
+    staticHi.push({ loc: hiUrl, lastmod: p.lastmod, alternates });
   });
 
   const FESTIVAL_LASTMODS = {
-    'diwali': '2026-11-25',
-    'eid': '2026-11-22',
-    'holi': '2026-11-20',
-    'navratri': '2026-11-26',
-    'navratri-durga-puja': '2026-11-26',
-    'ganesh-chaturthi': '2026-11-19',
-    'pongal-makar-sankranti': '2026-11-18',
-    'onam': '2026-11-17'
+    'diwali': '2026-11-25', 'eid': '2026-11-22', 'holi': '2026-11-20',
+    'navratri': '2026-11-26', 'navratri-durga-puja': '2026-11-26',
+    'ganesh-chaturthi': '2026-11-19', 'pongal-makar-sankranti': '2026-11-18', 'onam': '2026-11-17'
   };
 
-  // Active Festival Special Hubs (Verified 7 Festivals in English & Hindi)
   INDIAN_FESTIVALS.forEach(festival => {
     const slug = festival.slug || festival.id;
     const enUrl = `${BASE_URL}/festival/${slug}-special-recipes`;
@@ -135,44 +146,22 @@ export async function generateSitemap() {
       { lang: 'x-default', href: enUrl }
     ];
     const festivalLastmod = FESTIVAL_LASTMODS[slug] || '2026-11-22';
-    pageUrls.push({
-      loc: enUrl,
-      lastmod: festivalLastmod,
-      alternates
-    });
-    pageUrls.push({
-      loc: hiUrl,
-      lastmod: festivalLastmod,
-      alternates
-    });
+    festivalsEn.push({ loc: enUrl, lastmod: festivalLastmod, alternates });
+    festivalsHi.push({ loc: hiUrl, lastmod: festivalLastmod, alternates });
   });
 
-  // Active Recipe Category Hubs (Strictly the Valid Pre-rendered Categories in English & Hindi)
   const validCategories = [
-    'biryani-rice-dishes-recipes',
-    'mithai-sweets-recipes',
-    'dal-sabzi-recipes',
-    'south-indian-recipes',
-    'north-indian-recipes',
-    'mughlai-recipes',
-    'paneer-recipes',
-    'vrat-fasting-recipes',
-    'dal-lentil-recipes',
-    'street-food-chaat',
-    'non-veg-curries-recipes'
+    'biryani-rice-dishes-recipes', 'mithai-sweets-recipes', 'dal-sabzi-recipes',
+    'south-indian-recipes', 'north-indian-recipes', 'mughlai-recipes',
+    'paneer-recipes', 'vrat-fasting-recipes', 'dal-lentil-recipes',
+    'street-food-chaat', 'non-veg-curries-recipes'
   ];
-
   const CATEGORY_LASTMODS = {
-    'biryani-rice-dishes-recipes': '2026-11-26',
-    'mithai-sweets-recipes': '2026-11-25',
-    'dal-sabzi-recipes': '2026-11-26',
-    'south-indian-recipes': '2026-11-23',
-    'north-indian-recipes': '2026-11-25',
-    'mughlai-recipes': '2026-11-21',
-    'paneer-recipes': '2026-11-24',
-    'vrat-fasting-recipes': '2026-11-26',
-    'dal-lentil-recipes': '2026-11-26',
-    'street-food-chaat': '2026-11-22',
+    'biryani-rice-dishes-recipes': '2026-11-26', 'mithai-sweets-recipes': '2026-11-25',
+    'dal-sabzi-recipes': '2026-11-26', 'south-indian-recipes': '2026-11-23',
+    'north-indian-recipes': '2026-11-25', 'mughlai-recipes': '2026-11-21',
+    'paneer-recipes': '2026-11-24', 'vrat-fasting-recipes': '2026-11-26',
+    'dal-lentil-recipes': '2026-11-26', 'street-food-chaat': '2026-11-22',
     'non-veg-curries-recipes': '2026-12-07'
   };
 
@@ -184,48 +173,10 @@ export async function generateSitemap() {
       { lang: 'hi-IN', href: hiUrl },
       { lang: 'x-default', href: enUrl }
     ];
-
     const catLastmod = CATEGORY_LASTMODS[cat] || '2026-11-24';
-    pageUrls.push({
-      loc: enUrl,
-      lastmod: catLastmod,
-      alternates
-    });
-
-    pageUrls.push({
-      loc: hiUrl,
-      lastmod: catLastmod,
-      alternates
-    });
+    categoriesEn.push({ loc: enUrl, lastmod: catLastmod, alternates });
+    categoriesHi.push({ loc: hiUrl, lastmod: catLastmod, alternates });
   });
-
-  function renderUrlset(urls) {
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.map(u => {
-  let xmlEntry = `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}`;
-  if (u.alternates && Array.isArray(u.alternates)) {
-    u.alternates.forEach(alt => {
-      xmlEntry += `\n    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.href}"/>`;
-    });
-  }
-  xmlEntry += `\n  </url>`;
-  return xmlEntry;
-}).join('\n')}
-</urlset>`;
-  }
-
-  const livePageUrls = onlyLiveUrls(pageUrls);
-  const pagesXml = renderUrlset(livePageUrls);
-  const pagesXmlPath = path.resolve(publicDir, 'sitemap-pages.xml');
-  fs.writeFileSync(pagesXmlPath, pagesXml, 'utf8');
-  console.log(`✓ sitemap-pages.xml generated (${livePageUrls.length} URLs; ${pageUrls.length - livePageUrls.length} excluded): ${pagesXmlPath}`);
-
-  // -------------------------------------------------------------------------
-  // 2. GENERATE sitemap-posts.xml (Recipe Posts)
-  // -------------------------------------------------------------------------
-  const postUrls = [];
 
   INITIAL_RECIPES.forEach(recipe => {
     const slug = recipe.slug || recipe.id;
@@ -237,59 +188,58 @@ ${urls.map(u => {
       { lang: 'x-default', href: enUrl }
     ];
     const recipeLastmod = recipe.date_modified || recipe.date_published || '';
-
-    // English Recipe Entry
-    postUrls.push({
-      loc: enUrl,
-      lastmod: recipeLastmod,
-      alternates
-    });
-
-    // Hindi Recipe Entry
-    postUrls.push({
-      loc: hiUrl,
-      lastmod: recipeLastmod,
-      alternates
-    });
+    recipesEn.push({ loc: enUrl, lastmod: recipeLastmod, alternates });
   });
 
-  const livePostUrls = onlyLiveUrls(postUrls);
-  const postsXml = renderUrlset(livePostUrls);
-  const postsXmlPath = path.resolve(publicDir, 'sitemap-posts.xml');
-  fs.writeFileSync(postsXmlPath, postsXml, 'utf8');
-  console.log(`✓ sitemap-posts.xml generated (${livePostUrls.length} URLs; ${postUrls.length - livePostUrls.length} excluded): ${postsXmlPath}`);
+  // Write split sitemaps
+  const liveRecipes = writeSitemap('sitemap-recipes.xml', recipesEn);
+  const liveCategories = writeSitemap('sitemap-categories.xml', categoriesEn);
+  const liveFestivals = writeSitemap('sitemap-festivals.xml', festivalsEn);
+  const liveStatic = writeSitemap('sitemap-static.xml', staticEn);
 
-  // -------------------------------------------------------------------------
-  // 3. GENERATE sitemap.xml (Sitemap Index)
-  // -------------------------------------------------------------------------
-  // Index lastmods derive from content dates in each sitemap (never the build date).
+  // Hindi: combine all hi URLs
+  const hindiAll = [...staticHi, ...festivalsHi, ...categoriesHi];
+  // add hi recipes
+  INITIAL_RECIPES.forEach(recipe => {
+    const slug = recipe.slug || recipe.id;
+    const enUrl = `${BASE_URL}/recipe/${slug}`;
+    const hiUrl = `${BASE_URL}/hi/recipe/${slug}`;
+    const alternates = [
+      { lang: 'en-IN', href: enUrl },
+      { lang: 'hi-IN', href: hiUrl },
+      { lang: 'x-default', href: enUrl }
+    ];
+    const recipeLastmod = recipe.date_modified || recipe.date_published || '';
+    hindiAll.push({ loc: hiUrl, lastmod: recipeLastmod, alternates });
+  });
+  const liveHindi = writeSitemap('sitemap-hindi.xml', hindiAll);
+
+  // Index
   const maxLastmod = (urls) => urls.reduce((max, u) => (u.lastmod && u.lastmod > max ? u.lastmod : max), '');
-  const pagesLastmod = maxLastmod(livePageUrls);
-  const postsLastmod = maxLastmod(livePostUrls);
+  const files = [
+    { name: 'sitemap-recipes.xml', urls: liveRecipes },
+    { name: 'sitemap-categories.xml', urls: liveCategories },
+    { name: 'sitemap-festivals.xml', urls: liveFestivals },
+    { name: 'sitemap-static.xml', urls: liveStatic },
+    { name: 'sitemap-hindi.xml', urls: liveHindi },
+  ];
   const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-pages.xml</loc>${pagesLastmod ? `
-    <lastmod>${pagesLastmod}</lastmod>` : ''}
-  </sitemap>
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-posts.xml</loc>${postsLastmod ? `
-    <lastmod>${postsLastmod}</lastmod>` : ''}
-  </sitemap>
+${files.map(f => `  <sitemap>
+    <loc>${BASE_URL}/${f.name}</loc>${maxLastmod(f.urls) ? `\n    <lastmod>${maxLastmod(f.urls)}</lastmod>` : ''}
+  </sitemap>`).join('\n')}
 </sitemapindex>`;
+  const indexPath = path.resolve(publicDir, 'sitemap.xml');
+  fs.writeFileSync(indexPath, indexXml, 'utf8');
+  console.log(`✓ sitemap.xml (Index) generated: ${indexPath}`);
 
-  const indexXmlPath = path.resolve(publicDir, 'sitemap.xml');
-  fs.writeFileSync(indexXmlPath, indexXml, 'utf8');
-  console.log(`✓ sitemap.xml (Index) generated: ${indexXmlPath}`);
-
-  // -------------------------------------------------------------------------
-  // 4. SYNC TO dist/ IF dist/ EXISTS
-  // -------------------------------------------------------------------------
   if (fs.existsSync(distDir)) {
-    fs.copyFileSync(pagesXmlPath, path.resolve(distDir, 'sitemap-pages.xml'));
-    fs.copyFileSync(postsXmlPath, path.resolve(distDir, 'sitemap-posts.xml'));
-    fs.copyFileSync(indexXmlPath, path.resolve(distDir, 'sitemap.xml'));
-    console.log('✓ Synced sitemap.xml, sitemap-pages.xml, sitemap-posts.xml to dist/');
+    for (const f of [...files.map(x => x.name), 'sitemap.xml']) {
+      const src = path.resolve(publicDir, f);
+      const dst = path.resolve(distDir, f);
+      if (fs.existsSync(src)) fs.copyFileSync(src, dst);
+    }
+    console.log('✓ Synced all sitemaps to dist/');
   }
 }
 
