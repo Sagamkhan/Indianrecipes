@@ -283,6 +283,19 @@ function applyHtmlMetadata(html, {
     const absImageUrl = /^https?:\/\//i.test(imageUrl) ? imageUrl : `${BASE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
     res = res.replace(/<meta[^>]*property="og:image"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(absImageUrl)}" />`);
     res = res.replace(/<meta[^>]*name="twitter:image"[^>]*content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(absImageUrl)}" />`);
+    // SSR Hero LCP Image Preload for recipe/feature pages (accelerates LCP before JS hydrates on Slow 4G)
+    const preloadPath = absImageUrl.startsWith(BASE_URL)
+      ? (absImageUrl.slice(BASE_URL.length) || '/')
+      : absImageUrl;
+    if (preloadPath && preloadPath !== '/zaayka-logo.webp' && !res.includes('data-zaayka-preload="hero"')) {
+      const extMatch = preloadPath.match(/\.(webp|avif|png|jpe?g)(\?|$)/i);
+      const mimeMap = { webp: 'image/webp', avif: 'image/avif', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
+      const typeAttr = extMatch ? ` type="${mimeMap[extMatch[1].toLowerCase()]}"` : '';
+      res = res.replace(
+        /<\/head>/i,
+        `    <link rel="preload" as="image" href="${escapeHtml(preloadPath)}"${typeAttr} fetchpriority="high" data-zaayka-preload="hero" />\n  </head>`
+      );
+    }
   }
 
   if (ogType) {
