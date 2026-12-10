@@ -202,237 +202,6 @@
   ],
   "redirects": [
     {
-      "source": "/sitemap",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/sitemap",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/hi",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi",
-      "permanent": true
-    },
-    {
-      "source": "/hi/categories",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/categories",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/dmca",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/dmca",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/copyright",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/copyright",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/ad-disclosure",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/ad-disclosure",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/return-refund-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/return-refund-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/fssai-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/fssai-policy",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/category/gujarati",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/maharashtrian-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-chaat-recipes",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/dahi-bhalla-chaat",
-      "has": [
-        {
-          "type": "host",
-          "value": "zaayka.in"
-        }
-      ],
-      "destination": "https://www.zaayka.in/hi/recipe/delhi-style-crispy-aloo-tikki-chaat",
-      "permanent": true
-    },
-    {
       "source": "/:path*",
       "has": [
         {
@@ -441,41 +210,6 @@
         }
       ],
       "destination": "https://www.zaayka.in/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/fssai-policy",
-      "destination": "/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/fssai-policy",
-      "destination": "/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/return-refund-policy",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/return-refund-policy",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/dmca",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/dmca",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap",
-      "destination": "/sitemap.xml",
       "permanent": true
     },
     {
@@ -529,6 +263,71 @@
       "permanent": true
     },
     {
+      "source": "/fssai-policy",
+      "destination": "/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/fssai-policy",
+      "destination": "/hi/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/return-refund-policy",
+      "destination": "/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/return-refund-policy",
+      "destination": "/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/dmca",
+      "destination": "/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/dmca",
+      "destination": "/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/copyright",
+      "destination": "/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/copyright",
+      "destination": "/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/ad-disclosure",
+      "destination": "/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/ad-disclosure",
+      "destination": "/hi/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/hi/sitemap",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/hi/hi",
+      "destination": "/hi",
+      "permanent": true
+    },
+    {
       "source": "/all-recipes",
       "destination": "/recipes",
       "permanent": true
@@ -555,6 +354,16 @@
     },
     {
       "source": "/hi/categories",
+      "destination": "/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/gujarati",
+      "destination": "/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/gujarati",
       "destination": "/hi/recipes",
       "permanent": true
     },
@@ -619,6 +428,56 @@
       "permanent": true
     },
     {
+      "source": "/category/paneer-curries-recipes",
+      "destination": "/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer-curries-recipes",
+      "destination": "/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/paneer",
+      "destination": "/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer",
+      "destination": "/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/dal-lentil",
+      "destination": "/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/dal-lentil",
+      "destination": "/hi/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/non-veg-curries",
+      "destination": "/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/non-veg-curries",
+      "destination": "/hi/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/vrat-fasting",
+      "destination": "/category/vrat-fasting-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/vrat-fasting",
+      "destination": "/hi/category/vrat-fasting-recipes",
+      "permanent": true
+    },
+    {
       "source": "/category/mithai-sweets",
       "destination": "/category/mithai-sweets-recipes",
       "permanent": true
@@ -645,6 +504,26 @@
     },
     {
       "source": "/hi/category/street-food-snacks",
+      "destination": "/hi/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/category/street-food-snacks-recipes",
+      "destination": "/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/street-food-snacks-recipes",
+      "destination": "/hi/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/category/street-food-chaat-recipes",
+      "destination": "/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/street-food-chaat-recipes",
       "destination": "/hi/category/street-food-chaat",
       "permanent": true
     },
@@ -809,91 +688,6 @@
       "permanent": true
     },
     {
-      "source": "/fridge",
-      "destination": "/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/hi/fridge",
-      "destination": "/hi/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/pantry",
-      "destination": "/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/hi/pantry",
-      "destination": "/hi/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/sitemap",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/hi",
-      "destination": "/hi",
-      "permanent": true
-    },
-    {
-      "source": "/copyright",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/copyright",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/ad-disclosure",
-      "destination": "/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/ad-disclosure",
-      "destination": "/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/category/gujarati",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/gujarati",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/maharashtrian-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/maharashtrian-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/street-food-chaat-recipes",
-      "destination": "/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-chaat-recipes",
-      "destination": "/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
       "source": "/recipe/homestyle-chicken-curry",
       "destination": "/recipe/home-style-chicken-curry",
       "permanent": true
@@ -974,26 +768,6 @@
       "permanent": true
     },
     {
-      "source": "/category/paneer-curries-recipes",
-      "destination": "/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/paneer-curries-recipes",
-      "destination": "/hi/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/street-food-snacks-recipes",
-      "destination": "/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-snacks-recipes",
-      "destination": "/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
       "source": "/recipe/gujiya",
       "destination": "/recipe/mawa-gujiya",
       "permanent": true
@@ -1004,43 +778,23 @@
       "permanent": true
     },
     {
-      "source": "/category/paneer",
-      "destination": "/category/paneer-recipes",
+      "source": "/fridge",
+      "destination": "/pantry/recipes-by-ingredients",
       "permanent": true
     },
     {
-      "source": "/hi/category/paneer",
-      "destination": "/hi/category/paneer-recipes",
+      "source": "/hi/fridge",
+      "destination": "/hi/pantry/recipes-by-ingredients",
       "permanent": true
     },
     {
-      "source": "/category/dal-lentil",
-      "destination": "/category/dal-lentil-recipes",
+      "source": "/pantry",
+      "destination": "/pantry/recipes-by-ingredients",
       "permanent": true
     },
     {
-      "source": "/hi/category/dal-lentil",
-      "destination": "/hi/category/dal-lentil-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/non-veg-curries",
-      "destination": "/category/non-veg-curries-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/non-veg-curries",
-      "destination": "/hi/category/non-veg-curries-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/vrat-fasting",
-      "destination": "/category/vrat-fasting-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/vrat-fasting",
-      "destination": "/hi/category/vrat-fasting-recipes",
+      "source": "/hi/pantry",
+      "destination": "/hi/pantry/recipes-by-ingredients",
       "permanent": true
     },
     {
