@@ -45,10 +45,9 @@ Allow: /images/
 Allow: /*.js$
 Allow: /*.css$
 Disallow: /zaayka-control-786
+Disallow: /*?q=
 
 # Sitemaps & AI Knowledge Files
 Sitemap: https://www.zaayka.in/sitemap.xml
-Sitemap: https://www.zaayka.in/sitemap-pages.xml
-Sitemap: https://www.zaayka.in/sitemap-posts.xml
 LLMs-Txt: https://www.zaayka.in/llms.txt
 LLMs-Full-Txt: https://www.zaayka.in/llms-full.txt
