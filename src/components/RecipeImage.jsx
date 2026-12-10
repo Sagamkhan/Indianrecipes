@@ -1,23 +1,17 @@
 import React, { useState } from 'react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 
+// Only recipes with a verified local photo file (image-restore Step 2).
+// Slugs whose wrong/duplicate photos were deleted in 048a98f are NOT listed:
+// they use labelled SVG thumbnails from /images/thumbnails/ instead.
 const LOCAL_WEBP_SLUGS = new Set([
-  'aloo-gobhi-matar',
-  'baingan-bharta',
   'besan-ladoo',
-  'bhindi-do-pyaza',
   'butter-chicken',
-  'chole-bhature',
   'crispy-samosa',
-  'curd-rice',
   'hyderabadi-dum-biryani',
-  'kaju-katli',
-  'matar-paneer',
   'mawa-gujiya',
   'mix-veg-sabzi',
-  'palak-paneer',
-  'paneer-butter-masala',
-  'veg-pulao'
+  'paneer-butter-masala'
 ]);
 
 /**
@@ -97,6 +91,11 @@ export default function RecipeImage({
       ].join(', ');
       sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px';
     }
+  } else if (!priority && src && src.startsWith('/images/recipes/') && src.endsWith('.webp')) {
+    // Local verified photos: 400w card variant beside the 800w page file.
+    const cardSrc = src.replace(/\.webp$/, '-card.webp');
+    srcSet = `${cardSrc} 400w, ${src} 800w`;
+    sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px';
   }
 
   const hasLocalWebp = Boolean(slug && LOCAL_WEBP_SLUGS.has(slug));

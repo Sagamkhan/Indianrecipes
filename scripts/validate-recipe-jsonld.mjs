@@ -61,7 +61,9 @@ function validateRecipe(recipe, locale) {
   if (!schema.description || typeof schema.description !== 'string') failures.push(`${label}: missing description`);
 
   if (!Array.isArray(schema.image) || schema.image.length === 0) {
-    failures.push(`${label}: image array empty`);
+    if (!recipe.image_placeholder) failures.push(`${label}: image array empty`);
+  } else if (recipe.image_placeholder) {
+    failures.push(`${label}: thumbnail-only recipe must omit schema image`);
   } else {
     for (const img of schema.image) {
       if (typeof img !== 'string' || !/^https:\/\/.+\..+/.test(img)) failures.push(`${label}: non-absolute image ${JSON.stringify(img)}`);

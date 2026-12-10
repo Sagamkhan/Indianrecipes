@@ -25,7 +25,7 @@ const SUMMARY_FIELDS = [
   'cuisine_region', 'dietary_type', 'dietary_tags', 'category_label',
   'difficulty', 'prep_time_mins', 'cook_time_mins', 'cook_time_display',
   'servings', 'calories', 'protein_g', 'carbs_g', 'fat_g', 'fiber_g',
-  'featured_today', 'festival_tags', 'image_url', 'image_placeholder',
+  'featured_today', 'festival_tags', 'image_url', 'og_image_url', 'image_alt', 'image_alt_hi', 'image_placeholder',
   'substitution_tip'
 ];
 

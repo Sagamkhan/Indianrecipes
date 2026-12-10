@@ -831,7 +831,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li>You may also opt out of third-party ad network tracking via <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a>.</li>
                   </ul>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Absolute Zero-Data-Selling Guarantee</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Zero-Data-Selling Commitment</h3>
                   <p>
                     Zaayka maintains a zero-data-selling commitment: we do not sell, rent, monetize, or barter your email addresses, cooking habits, or personal contact records to third-party marketing brokers, data aggregators, or commercial advertisers.
                   </p>

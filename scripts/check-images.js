@@ -134,8 +134,74 @@ for (const dir of ['src']) {
   }
 }
 
+// --- Image-restore Step 5: exactly one labelled image per recipe ---------
+// Every recipe must carry exactly one image_url: a verified photo under
+// /images/recipes/<slug>.webp (with its -card variant) OR its own labelled
+// text thumbnail under /images/thumbnails/<slug>.svg. No recipe may be
+// imageless, and no thumbnail may be shared or unlabelled.
+let thumbnailCount = 0;
+const thumbHashes = new Map();
+for (const r of INITIAL_RECIPES) {
+  const slug = r.slug || r.id;
+  const img = (r.image_url || '').trim();
+  if (!img) {
+    console.error(`MISSING_IMAGE_URL: recipe "${slug}" has no image_url (photo or thumbnail required)`);
+    failed = true;
+    continue;
+  }
+  if (img.startsWith('/images/thumbnails/')) {
+    thumbnailCount++;
+    const expected = `/images/thumbnails/${slug}.svg`;
+    if (img !== expected) {
+      console.error(`THUMBNAIL_PATH_MISMATCH: recipe "${slug}" must use its own ${expected}, got ${img}`);
+      failed = true;
+    }
+    const abs = path.join(rootDir, 'public', img);
+    if (!fs.existsSync(abs)) {
+      console.error(`MISSING_THUMBNAIL_FILE: recipe "${slug}" image_url ${img} has no file at public${img}`);
+      failed = true;
+      continue;
+    }
+    const svg = fs.readFileSync(abs, 'utf8');
+    if (!/Photo coming soon|Thumbnail/.test(svg)) {
+      console.error(`THUMBNAIL_UNLABELLED: ${img} contains no "Photo coming soon"/"Thumbnail" label`);
+      failed = true;
+    }
+    const hash = crypto.createHash('sha256').update(svg).digest('hex');
+    if (thumbHashes.has(hash)) {
+      console.error(`DUPLICATE_THUMBNAIL: ${img} is byte-identical to ${thumbHashes.get(hash)}`);
+      failed = true;
+    }
+    thumbHashes.set(hash, img);
+  } else if (img.startsWith('/images/recipes/')) {
+    const cardImg = img.replace(/\.webp$/, '-card.webp');
+    if (!fs.existsSync(path.join(rootDir, 'public', cardImg))) {
+      console.error(`MISSING_CARD_VARIANT: recipe "${slug}" photo ${img} has no card variant ${cardImg}`);
+      failed = true;
+    }
+  }
+}
+
+// No reader-facing text may claim a thumbnail recipe was photographed/cooked
+// by the author. (User-submitted review text such as "Your photo review"
+// is unaffected: the patterns require an authorial "we/our" claim.)
+const PHOTO_CLAIM_RE = /\bour photo\b|\bwe cooked\b|photographed by us|\bour own photo\b|\bwe photographed\b/i;
+for (const dir of ['src/pages', 'src/components']) {
+  const abs = path.join(rootDir, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const file of walkSources(abs)) {
+    const rel = path.relative(rootDir, file).split(path.sep).join('/');
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (PHOTO_CLAIM_RE.test(line)) {
+        console.error(`PHOTO_CLAIM: ${rel}:${i + 1} claims author photography: ${line.trim().slice(0, 110)}`);
+        failed = true;
+      }
+    });
+  }
+}
+
 if (failed) {
   console.error('\ncheck-images: FAILED');
   process.exit(1);
 }
-console.log(`check-images: OK (${photoCount} recipes with photos, ${placeholderCount} placeholders all briefed in photos/briefs.md)`);
+console.log(`check-images: OK (${photoCount} recipes with photos, ${thumbnailCount} labelled thumbnails, ${placeholderCount} placeholders all briefed in photos/briefs.md)`);

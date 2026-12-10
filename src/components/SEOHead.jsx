@@ -113,8 +113,10 @@ export default function SEOHead({
         vp.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
       }
 
-      // 3. Robots Meta Tag (Server-rendered on SSG; client only restricts private admin panels)
-      const isNoIndex = noindex || 
+      // 3. Robots Meta Tag (Server-rendered on SSG; client only restricts private/admin/search-result variants)
+      const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search || '') : null;
+      const hasQueryQ = searchParams ? (searchParams.has('q') || searchParams.has('search')) : false;
+      const isNoIndex = noindex || hasQueryQ ||
         (typeof window !== 'undefined' && 
           (window.location.hash?.includes('zaayka-control-786') || 
            window.location.pathname?.includes('zaayka-control-786') ||

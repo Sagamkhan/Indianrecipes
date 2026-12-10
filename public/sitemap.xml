@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://www.zaayka.in/sitemap-pages.xml</loc>
+    <loc>https://www.zaayka.in/sitemap-recipes.xml</loc>
     <lastmod>2026-12-09</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.zaayka.in/sitemap-posts.xml</loc>
+    <loc>https://www.zaayka.in/sitemap-categories.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zaayka.in/sitemap-festivals.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zaayka.in/sitemap-static.xml</loc>
+    <lastmod>2026-12-09</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zaayka.in/sitemap-hindi.xml</loc>
     <lastmod>2026-12-09</lastmod>
   </sitemap>
 </sitemapindex>

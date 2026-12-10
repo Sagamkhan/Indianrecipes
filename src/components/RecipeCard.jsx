@@ -7,10 +7,11 @@ import OptimizedImage from './OptimizedImage';
 import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 import { getRegionBadge } from '../utils/recipeLabels';
 import { getTotalMins } from '../utils/recipeTime.js';
+import { recipeImageAlt } from '../utils/dishThumbnail.js';
 
 const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const { toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes() || {};
-  const { t, getRecipeTitle } = useLanguage() || { t: (k, d) => d || k, getRecipeTitle: (r) => r?.title || '' };
+  const { t, getRecipeTitle, currentLang } = useLanguage() || { t: (k, d) => d || k, getRecipeTitle: (r) => r?.title || '', currentLang: 'en' };
 
   if (!recipe) return null;
 
@@ -45,17 +46,19 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       
       {/* Top Media & Tags */}
       <div className="relative aspect-4/3 overflow-hidden cursor-pointer" onClick={() => onSelectRecipe(recipe)}>
-        {recipe.image_placeholder || !recipe.image_url ? (
+        {!recipe.image_url ? (
           <RecipeImagePlaceholder recipe={recipe} className="group-hover:scale-[1.02] transition-transform duration-700 ease-out" />
         ) : (
           <>
             <OptimizedImage
               src={recipe.image_url}
-              alt={`${recipe.title} dish`}
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+              alt={recipeImageAlt(recipe, currentLang)}
+              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
               aspectRatio="aspect-4/3"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+            {recipe.image_placeholder ? null : (
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+            )}
           </>
         )}
 

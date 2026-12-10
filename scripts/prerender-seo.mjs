@@ -34,6 +34,7 @@ if (!fs.existsSync(templatePath)) {
 // Import project datasets and utilities
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { getPrepMins, getCookMins, getTotalMins, toIsoDuration } = await import('../src/utils/recipeTime.js');
+const { recipeImageAlt } = await import('../src/utils/dishThumbnail.js');
 const { RECIPE_ARTICLES } = await import('../src/data/recipeArticles.js');
 const { COST_METHODOLOGY } = await import('../src/data/costMethodology.js');
 const {
@@ -279,8 +280,9 @@ function applyHtmlMetadata(html, {
   }
 
   if (imageUrl) {
-    res = res.replace(/<meta[^>]*property="og:image"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`);
-    res = res.replace(/<meta[^>]*name="twitter:image"[^>]*content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`);
+    const absImageUrl = /^https?:\/\//i.test(imageUrl) ? imageUrl : `${BASE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+    res = res.replace(/<meta[^>]*property="og:image"[^>]*content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(absImageUrl)}" />`);
+    res = res.replace(/<meta[^>]*name="twitter:image"[^>]*content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(absImageUrl)}" />`);
   }
 
   if (ogType) {
@@ -864,8 +866,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
     : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
 
   const h1 = escapeHtml(getPrerenderRecipeH1(recipe, lang));
-  const heroAlt = getRecipeImageAltOptions(recipe, lang)[0]
-    || (isHi ? `${recipe.title} की ताज़ी बनी तस्वीर` : `Freshly made ${recipe.title}`);
+  const heroAlt = recipe.image_placeholder
+    ? recipeImageAlt(recipe, lang)
+    : ((isHi ? recipe.image_alt_hi : recipe.image_alt) || getRecipeImageAltOptions(recipe, lang)[0]
+      || (isHi ? `${recipe.title} की तस्वीर` : `${recipe.title} dish photo`));
 
   const ingredientsList = (recipe.ingredients || [])
     .map((ing) => {
@@ -963,7 +967,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   <article class="space-y-6">
     <figure class="rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FCEEE3] dark:bg-neutral-800">
       ${recipe.image_url
-        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" width="1200" height="750" loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
+        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" ${recipe.image_placeholder ? 'width="800" height="600"' : 'width="1200" height="750"'} loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
         : `<div class="w-full h-[280px] sm:h-[360px] flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-center p-6"><p class="text-sm font-bold text-[#9A3412]">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</p><p class="text-xs text-neutral-500 mt-1">${escapeHtml(heroAlt)}</p></div>`}
     </figure>
     <header class="space-y-3">
@@ -1336,7 +1340,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: enCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: enRecipe.image_url,
+    imageUrl: enRecipe.image_placeholder ? '' : (enRecipe.og_image_url || enRecipe.image_url),
     ogType: 'article',
     schemaJson: enSchemas,
     publishedTime: enRecipe.date_published || '2024-01-15',
@@ -1381,7 +1385,7 @@ for (const rawRecipe of INITIAL_RECIPES) {
     canonicalUrl: hiCanonical,
     alternateEnUrl: `${BASE_URL}/recipe/${slug}`,
     alternateHiUrl: `${BASE_URL}/hi/recipe/${slug}`,
-    imageUrl: hiRecipe.image_url,
+    imageUrl: hiRecipe.image_placeholder ? '' : (hiRecipe.og_image_url || hiRecipe.image_url),
     ogType: 'article',
     schemaJson: hiSchemas,
     publishedTime: hiRecipe.date_published || '2024-01-15',
@@ -1498,7 +1502,7 @@ const hubPages = [
   {
     path: 'recipes',
     titleEn: 'All Indian Recipes — Biryani, Paneer, Dal & Sabzi | Zaayka',
-    descEn: 'Browse 57 kitchen-tested Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
+    descEn: 'Browse authentic Indian recipes—Hyderabadi Dum Biryani, Paneer, Dal Tadka & Chaat—with timers & ₹ cost.',
     titleHi: 'सभी भारतीय रेसिपीज़ — बिरयानी, पनीर व दाल | Zaayka',
     descHi: 'ज़ायका पर बिरयानी, पनीर, दाल तड़का व स्नैक्स की प्रामाणिक रेसिपीज़ लाइव कुकिंग टाइमर और ₹ लागत कैलकुलेटर सहित।'
   },
@@ -1896,7 +1900,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <div class="space-y-2">
             <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
               ${r.image_url
-                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(rTitle)}" class="w-full h-full object-cover" loading="lazy" />`
+                ? `<img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(r.image_placeholder ? recipeImageAlt(r, isHi ? 'hi' : 'en') : ((isHi ? r.image_alt_hi : r.image_alt) || rTitle))}" class="w-full h-full object-cover" loading="lazy" />`
                 : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-[11px] font-bold text-[#9A3412] p-3 text-center">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</div>`}
             </div>
             <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCEEE3] text-[#9A3412]">
@@ -2802,7 +2806,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
     <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
       ${isHi
         ? `ज़ायका के साथ बनाएं ${catTitle} की सर्वश्रेष्ठ और परखी हुई रेसिपीज़। हर डिश के लिए सामग्री का सटीक माप, खुशबूदार तड़के के राज और लाइव कुकिंग टाइमर।`
-        : `Explore authentic, kitchen-tested ${catTitle} recipes from traditional Indian kitchens. Discover balanced spice blends, traditional cooking techniques, and step-by-step guidance.`
+        : `Explore authentic ${catTitle} recipes from traditional Indian kitchens. Discover balanced spice blends, traditional cooking techniques, and step-by-step guidance.`
       }
     </p>
   </section>
@@ -2918,7 +2922,7 @@ try {
 }
 
 // Copy public sitemaps and robots.txt to dist if present
-const sitemapFiles = ['sitemap.xml', 'sitemap-pages.xml', 'sitemap-posts.xml'];
+const sitemapFiles = ['sitemap.xml', 'sitemap-recipes.xml', 'sitemap-categories.xml', 'sitemap-festivals.xml', 'sitemap-static.xml', 'sitemap-hindi.xml'];
 for (const sFile of sitemapFiles) {
   const pPath = path.resolve(rootDir, 'public', sFile);
   const dPath = path.resolve(distDir, sFile);
