@@ -65,7 +65,7 @@ export default function RecipeHelpfulGuides({ guide, lang = 'en' }) {
       {mistakes?.items?.length > 0 && (
         <section id="common-mistakes" aria-labelledby="common-mistakes-heading" className={sectionShell}>
           <h2 id="common-mistakes-heading" className={sectionTitle}>
-            <AlertTriangle className="w-5 h-5 text-[#F97316]" aria-hidden="true" />
+            <AlertTriangle className="w-5 h-5 text-[#C2410C]" aria-hidden="true" />
             {mistakes.heading || (isHi ? 'आम गलतियाँ' : 'Common Mistakes')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -98,7 +98,7 @@ export default function RecipeHelpfulGuides({ guide, lang = 'en' }) {
       {substitutions?.items?.length > 0 && (
         <section id="ingredient-substitutions" aria-labelledby="substitutions-heading" className={sectionShell}>
           <h2 id="substitutions-heading" className={sectionTitle}>
-            <RefreshCw className="w-5 h-5 text-[#F97316]" aria-hidden="true" />
+            <RefreshCw className="w-5 h-5 text-[#C2410C]" aria-hidden="true" />
             {substitutions.heading || (isHi ? 'सामग्री के विकल्प' : 'Ingredient Substitutions')}
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -125,7 +125,7 @@ export default function RecipeHelpfulGuides({ guide, lang = 'en' }) {
       {storage && (
         <section id="storage-reheating" aria-labelledby="storage-heading" className={sectionShell}>
           <h2 id="storage-heading" className={sectionTitle}>
-            <Snowflake className="w-5 h-5 text-[#F97316]" aria-hidden="true" />
+            <Snowflake className="w-5 h-5 text-[#C2410C]" aria-hidden="true" />
             {storage.heading || (isHi ? 'भंडारण और दोबारा गर्म करना' : 'Storage & Reheating')}
           </h2>
 
@@ -178,7 +178,7 @@ export default function RecipeHelpfulGuides({ guide, lang = 'en' }) {
       {serving?.items?.length > 0 && (
         <section id="serving-suggestions" aria-labelledby="serving-heading" className={sectionShell}>
           <h2 id="serving-heading" className={sectionTitle}>
-            <Utensils className="w-5 h-5 text-[#F97316]" aria-hidden="true" />
+            <Utensils className="w-5 h-5 text-[#C2410C]" aria-hidden="true" />
             {serving.heading || (isHi ? 'परोसने के सुझाव' : 'Serving Suggestions')}
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
