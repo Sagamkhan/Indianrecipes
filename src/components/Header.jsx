@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { 
   Flame, Search, Heart, Moon, Sun, Menu, X, 
   Utensils, Calendar, Refrigerator, BookOpen, Clock, Globe, Sparkles, Smartphone
@@ -40,7 +40,7 @@ export const FESTIVAL_MENU_ITEMS = [
   { id: 'onam', label: 'Onam Sadya', icon: '🍃', path: '/festival/onam-special-recipes' },
 ];
 
-export default function Header({ 
+const Header = React.memo(function Header({ 
   currentRoute, 
   navigate, 
   darkMode, 
@@ -53,16 +53,29 @@ export default function Header({
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
   const [activeFestival, setActiveFestival] = useState('all');
 
   const localizedPath = (path) => currentLang === 'hi' ? `/hi${path}` : path;
 
   useEffect(() => {
+    let rafId = null;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const next = window.scrollY > 10;
+        if (next !== scrolledRef.current) {
+          scrolledRef.current = next;
+          setScrolled(next);
+        }
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Sync active festival state from custom event or URL
@@ -297,7 +310,7 @@ export default function Header({
          ===================================================================== */}
       {mobileDrawerOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden flex justify-end animate-fade-in"
+          className="fixed inset-0 z-50 bg-black/60 lg:hidden flex justify-end animate-fade-in"
           onClick={() => setMobileDrawerOpen(false)}
         >
           <div 
@@ -486,5 +499,7 @@ export default function Header({
       )}
     </>
   );
-}
+});
+
+export default Header;
 

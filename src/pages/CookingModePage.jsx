@@ -157,8 +157,9 @@ export default function CookingModePage({
   // 5. Print Modal State (Mock / Preview for Prompt #7)
   const [printModalOpen, setPrintModalOpen] = useState(false);
 
-  // Screen Wake Lock API handling
+  // Screen Wake Lock API & Tab Visibility handling
   const wakeLockRef = useRef(null);
+  const [isPageVisible, setIsPageVisible] = useState(() => (typeof document !== 'undefined' ? !document.hidden : true));
 
   const requestWakeLock = async () => {
     if ('wakeLock' in navigator) {
@@ -193,6 +194,8 @@ export default function CookingModePage({
   useEffect(() => {
     requestWakeLock();
     const handleVisibilityChange = () => {
+      const visible = !document.hidden;
+      setIsPageVisible(visible);
       if (document.visibilityState === 'visible' && !wakeLockRef.current) {
         requestWakeLock();
       }
@@ -205,10 +208,10 @@ export default function CookingModePage({
     };
   }, []);
 
-  // Timer interval countdown with Web Audio API Synthesizer
+  // Timer interval countdown with Web Audio API Synthesizer (pauses automatically when hidden)
   useEffect(() => {
     let interval = null;
-    if (isTimerRunning && timerSeconds > 0) {
+    if (isTimerRunning && timerSeconds > 0 && isPageVisible) {
       interval = setInterval(() => {
         setTimerSeconds(prev => {
           const nextVal = prev - 1;
@@ -244,8 +247,10 @@ export default function CookingModePage({
       // Visual confetti celebration burst
       confetti({ particleCount: 60, spread: 75, origin: { y: 0.7 } });
     }
-    return () => clearInterval(interval);
-  }, [isTimerRunning, timerSeconds, masterMute, tickSoundEnabled]);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isTimerRunning, timerSeconds, masterMute, tickSoundEnabled, isPageVisible]);
 
   // Format digital countdown string mm:ss
   const formatDigitalTimer = (sec) => {

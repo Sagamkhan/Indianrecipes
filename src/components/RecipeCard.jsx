@@ -41,7 +41,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
       whileHover={{ y: -5 }}
-      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 bg-white/85 dark:bg-spice-darkCard/80 backdrop-blur-sm border border-white/60 dark:border-white/10 shadow-sm hover:shadow-warm-lg"
+      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 bg-white dark:bg-spice-darkCard border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-warm-lg"
     >
       
       {/* Top Media & Tags */}
@@ -65,7 +65,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
 
         {/* Region & Cuisine Tag */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-white tracking-wide shadow-xs">
+          <span className="px-2.5 py-1 rounded-full bg-black/75 text-[10px] font-bold text-white tracking-wide shadow-xs">
             {regionBadge}
           </span>
           {recipe.featured_today && (
@@ -82,10 +82,10 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
             e.stopPropagation();
             toggleSaveRecipe(recipe.id);
           }}
-          className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all duration-200 active:scale-90 cursor-pointer shadow-xs ${
+          className={`absolute top-3 right-3 p-2 rounded-full transition-colors duration-200 active:scale-90 cursor-pointer shadow-xs ${
             isSaved 
               ? 'bg-rose-500 text-white shadow-md' 
-              : 'bg-black/40 hover:bg-black/60 text-white hover:text-rose-400'
+              : 'bg-black/65 hover:bg-black/80 text-white hover:text-rose-400'
           }`}
           title={isSaved ? 'Remove from favorites' : 'Save to favorites'}
         >
@@ -101,7 +101,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
           </div>
           {/* Traditional Indian veg/non-veg indicator square */}
           <div 
-            className={`w-5 h-5 rounded-md border-2 bg-white/95 backdrop-blur-xs flex items-center justify-center shrink-0 shadow-xs ${diet.color}`}
+            className={`w-5 h-5 rounded-md border-2 bg-white flex items-center justify-center shrink-0 shadow-xs ${diet.color}`}
             title={diet.label}
           >
             <div className={`w-2.5 h-2.5 rounded-full ${diet.dot}`} />

@@ -63,7 +63,7 @@ export default function CategoriesPage({ onNavigate }) {
               transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.3), ease: 'easeOut' }}
               whileHover={{ y: -5 }}
               whileTap={{ scale: 0.97 }}
-              className="p-5 rounded-2xl bg-white/80 dark:bg-brand-darkCard/80 backdrop-blur-sm border border-white/50 dark:border-white/10 hover:border-[#C2410C]/60 shadow-sm hover:shadow-warm cursor-pointer transition text-center space-y-1 block"
+              className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-[#F3E5D8] dark:border-white/10 hover:border-[#C2410C]/60 shadow-sm hover:shadow-warm cursor-pointer transition-transform duration-200 text-center space-y-1 block"
             >
               <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
                 {idx + 1}

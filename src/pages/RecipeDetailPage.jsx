@@ -369,7 +369,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* Sticky section jump bar: Ingredients / Nutrition / Method / Reviews */}
       <nav
         aria-label="Jump to section"
-        className="sticky top-14 sm:top-16 z-30 px-3 sm:px-0 py-2 mb-1 bg-[#FDF8F2]/95 dark:bg-[#161616]/95 backdrop-blur border-b border-[#F3E5D8] dark:border-[#2E2E2E] overflow-x-auto"
+        className="sticky top-14 sm:top-16 z-30 px-3 sm:px-0 py-2 mb-1 bg-[#FDF8F2] dark:bg-[#161616] lg:bg-[#FDF8F2]/95 lg:dark:bg-[#161616]/95 lg:backdrop-blur border-b border-[#F3E5D8] dark:border-[#2E2E2E] overflow-x-auto"
       >
         <div className="flex gap-2 min-w-max">
           {[
@@ -514,7 +514,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               whileHover={{ x: -2 }}
               whileTap={{ scale: 0.92 }}
               transition={{ duration: 0.15 }}
-              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md lg:hidden cursor-pointer"
+              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/75 text-white flex items-center justify-center shadow-md lg:hidden cursor-pointer"
               title="Back"
               aria-label="Back to previous page"
             >
@@ -524,7 +524,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden touch-row">
               <button
                 onClick={handleShare}
-                className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
+                className="w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
                 title="Share Recipe"
                 aria-label="Share Recipe"
               >
@@ -536,8 +536,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   toggleSaveRecipe(recipe.id);
                   showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
                 }}
-                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
-                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/50 text-white'
+                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
+                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/75 text-white'
                 }`}
                 title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
                 aria-label="Favorite"
@@ -1884,7 +1884,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
          ========================================================================= */}
       <aside 
         aria-label="Start Cooking Action"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#161616]/95 backdrop-blur-xl border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-8px_25px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 lg:hidden"
       >
         <div className="flex flex-col min-w-0 pr-2">
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
