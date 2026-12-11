@@ -2,10 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  ascent-override: 105%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+  size-adjust: 109%;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, sans-serif !important;
   }
 
   html {
@@ -17,7 +26,7 @@
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, sans-serif !important;
   }
 
   body {
@@ -31,7 +40,7 @@
     line-height: 1.6;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, sans-serif !important;
   }
 
   p, li, dd {
@@ -56,7 +65,7 @@
 
   /* Form controls must be >= 16px to prevent automatic mobile browser zoom on focus */
   input, button, textarea, select {
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+    font-family: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, sans-serif !important;
     font-size: 16px !important;
   }
 }
@@ -381,4 +390,21 @@ footer,
 .below-the-fold-defer {
   content-visibility: auto;
   contain-intrinsic-size: 1px 600px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-floating,
+  .animate-pulse-subtle,
+  .animate-sparkle,
+  .animate-gentle-bounce,
+  .animate-steam,
+  .animate-gradient-flow,
+  .animate-badge-shimmer,
+  .animate-fade-up {
+    animation: none !important;
+    will-change: auto !important;
+  }
 }
