@@ -60,9 +60,9 @@ export default function OptimizedImage({
 
   return (
     <div className={`relative overflow-hidden bg-[#FDF8F2] dark:bg-stone-800 ${aspectRatio} ${className}`}>
-      {/* Warm skeleton placeholder while loading */}
-      {!isLoaded && !hasError && (
-        <div className="absolute inset-0 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 dark:from-stone-800 dark:via-stone-700 dark:to-stone-800 animate-pulse" />
+      {/* Warm skeleton placeholder while loading (only for non-LCP images) */}
+      {!priority && !isLoaded && !hasError && (
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 dark:from-stone-800 dark:via-stone-700 dark:to-stone-800" />
       )}
 
       <img
@@ -73,7 +73,7 @@ export default function OptimizedImage({
         width={width || (priority ? 750 : 480)}
         height={height || (priority ? 469 : 300)}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setIsLoaded(true)}
@@ -81,8 +81,8 @@ export default function OptimizedImage({
           setHasError(true);
           setIsLoaded(true);
         }}
-        className={`w-full h-full ${objectFit} transition-opacity duration-300 ${
-          isLoaded || priority ? 'opacity-100' : 'opacity-0'
+        className={`w-full h-full ${objectFit} ${
+          priority ? '' : `transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`
         }`}
         {...rest}
       />
