@@ -71,7 +71,7 @@ export default function Footer({ onNavigate }) {
   ];
 
   return (
-    <footer className="w-full max-w-full bg-[#FFF9F2] dark:bg-[#141210] border-t-2 border-orange-200/70 dark:border-neutral-800 pt-10 sm:pt-12 pb-8 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border below-fold-section">
+    <footer className="w-full max-w-full glass-surface border-t border-white/75 dark:border-white/10 pt-10 sm:pt-12 pb-8 px-4 sm:px-6 lg:px-8 font-sans text-neutral-700 dark:text-neutral-300 transition-colors overflow-hidden box-border below-fold-section">
       <div className="max-w-7xl mx-auto w-full space-y-8">
         {/* 1 & 2. Brand name + one short line tagline */}
         <div className="flex flex-col items-center gap-2 text-center">

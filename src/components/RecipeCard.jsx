@@ -7,6 +7,7 @@ import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 import { getRegionBadge } from '../utils/recipeLabels';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { recipeImageAlt } from '../utils/dishThumbnail.js';
+import { prefetchRouteForPath } from '../utils/prefetchRoutes';
 
 const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const { toggleSaveRecipe, isRecipeSaved, openCookingMode } = useRecipes() || {};
@@ -33,10 +34,13 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const diet = getDietaryBadge(recipe?.dietary_type || 'veg');
   const displayedTitle = getRecipeTitle(recipe);
   const regionBadge = getRegionBadge(recipe, displayedTitle, currentLang);
+  const prefetchRecipe = () => prefetchRouteForPath(`/recipe/${recipe.slug || recipe.id}`);
 
   return (
     <div
-      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-spice-darkCard border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-warm-lg"
+      onMouseEnter={prefetchRecipe}
+      onTouchStart={prefetchRecipe}
+      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 glass-card-interactive"
     >
       
       {/* Top Media & Tags */}
@@ -60,11 +64,11 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
 
         {/* Region & Cuisine Tag */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="px-2.5 py-1 rounded-full bg-black/75 text-[10px] font-bold text-white tracking-wide shadow-xs">
+          <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs border border-white/20 text-[10px] font-bold text-white tracking-wide shadow-xs">
             {regionBadge}
           </span>
           {recipe.featured_today && (
-            <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-[10px] font-black text-white flex items-center gap-1 shadow-xs animate-pulse">
+            <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 border border-white/25 text-[10px] font-black text-white flex items-center gap-1 shadow-xs animate-pulse">
               <Sparkles className="w-3 h-3 fill-white animate-sparkle" />
               {t('aajKiRecipe', "Today's")}
             </span>
@@ -77,10 +81,10 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
             e.stopPropagation();
             toggleSaveRecipe(recipe.id);
           }}
-          className={`absolute top-3 right-3 p-2 rounded-full transition-colors duration-200 active:scale-90 cursor-pointer shadow-xs ${
+          className={`absolute top-3 right-3 p-2 rounded-full transition-colors duration-200 active:scale-90 cursor-pointer shadow-xs border ${
             isSaved 
-              ? 'bg-rose-500 text-white shadow-md' 
-              : 'bg-black/65 hover:bg-black/80 text-white hover:text-rose-400'
+              ? 'bg-rose-500 text-white border-rose-300/50 shadow-md' 
+              : 'bg-black/50 backdrop-blur-xs hover:bg-black/75 border-white/25 text-white hover:text-rose-400'
           }`}
           title={isSaved ? 'Remove from favorites' : 'Save to favorites'}
         >
@@ -96,7 +100,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
           </div>
           {/* Traditional Indian veg/non-veg indicator square */}
           <div 
-            className={`w-5 h-5 rounded-md border-2 bg-white flex items-center justify-center shrink-0 shadow-xs ${diet.color}`}
+            className={`w-5 h-5 rounded-md border-2 bg-white/95 flex items-center justify-center shrink-0 shadow-xs ${diet.color}`}
             title={diet.label}
           >
             <div className={`w-2.5 h-2.5 rounded-full ${diet.dot}`} />
@@ -107,12 +111,12 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
       {/* Details Body */}
       <div className="p-4 flex flex-col justify-between flex-1">
         
-        <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed mb-3">
+        <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-2 leading-relaxed mb-3">
           {recipe.description}
         </p>
 
         {/* Metrics Row */}
-        <div className="flex items-center justify-between text-[11px] text-neutral-600 dark:text-neutral-300 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="flex items-center justify-between text-[11px] text-neutral-600 dark:text-neutral-300 pt-2 border-t border-orange-200/40 dark:border-white/10">
           <span className="flex items-center gap-1 font-medium">
             <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
             {getTotalMins(recipe)} {t('mins', 'mins')}
@@ -131,7 +135,7 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
           <button
             type="button"
             onClick={() => onSelectRecipe(recipe)}
-            className="py-2 px-3 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-orange-300 dark:hover:border-orange-500/50 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-transform duration-150 active:scale-95 text-center cursor-pointer"
+            className="py-2 px-3 rounded-xl glass-pill hover:border-orange-300 dark:hover:border-orange-500/50 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-transform duration-150 active:scale-95 text-center cursor-pointer"
           >
             {t('viewStepByStep', 'View Step-by-Step Recipe →')}
           </button>

@@ -323,7 +323,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
         <div className="lg:col-span-7 xl:col-span-7 space-y-6">
           
           {/* Main Pure White Rounded Card (16px radius) with subtle warm border and soft shadow */}
-          <div className="bg-white dark:bg-[#1C1510] rounded-[16px] border border-[#F3E5D8] dark:border-[#2E2219] shadow-warm p-5 sm:p-6 space-y-5">
+          <div className="glass-surface rounded-2xl p-5 sm:p-6 space-y-5">
             
             {/* Calendar Header: Calendar icon next to bold title */}
             <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3">
@@ -598,7 +598,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                   onClick={() => {
                     if (onSelectRecipe) onSelectRecipe(liveRecipe);
                   }}
-                  className="bg-white dark:bg-[#1C1510] rounded-[16px] border border-[#F3E5D8] dark:border-[#2E2219] shadow-warm overflow-hidden hover:shadow-warm-hover transition cursor-pointer group"
+                  className="glass-card-interactive rounded-2xl overflow-hidden cursor-pointer group"
                 >
                   {/* Dish Hero Photo with floating white circular Heart icon */}
                   <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
@@ -685,7 +685,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           3. DEDICATED FESTIVAL SPECIAL RECIPE HUBS DIRECTORY
       ========================================================================= */}
-      <section className="bg-white dark:bg-[#1C1510] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2219] p-6 space-y-4 shadow-warm">
+      <section className="glass-surface rounded-2xl p-6 space-y-4">
         <div className="border-b border-[#F3E5D8] dark:border-[#2E2219] pb-3 flex items-center justify-between">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">

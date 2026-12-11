@@ -2,6 +2,7 @@ import React from 'react';
 import { Utensils, BookOpen, Refrigerator, Heart, Search, Sparkles } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
+import { prefetchRouteForPath } from '../utils/prefetchRoutes';
 
 export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }) {
   const { savedRecipeIds = [] } = useRecipes() || {};
@@ -51,7 +52,7 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
   return (
     <nav 
       aria-label="Mobile Android App Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 lg:hidden h-16 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] transition-all select-none"
+      className="fixed bottom-0 inset-x-0 z-40 lg:hidden h-16 glass-bar border-t flex items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] transition-all select-none"
     >
       <div className="flex items-center justify-around w-full max-w-md mx-auto h-full">
         {tabs.map((tab) => {
@@ -62,6 +63,8 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
             <button
               key={tab.id}
               type="button"
+              onTouchStart={() => tab.path && prefetchRouteForPath(tab.path)}
+              onPointerEnter={() => tab.path && prefetchRouteForPath(tab.path)}
               onClick={() => {
                 if (tab.isAction) {
                   tab.onClick && tab.onClick();
@@ -75,9 +78,9 @@ export default function MobileBottomNav({ currentRoute, navigate, onOpenSearch }
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
               }`}
             >
-              {/* Active Tab Background Pill */}
+              {/* Active Tab Frosted Pill */}
               <div className={`relative flex items-center justify-center w-11 h-8 rounded-xl transition-colors duration-150 ${
-                active ? 'bg-orange-100/90 dark:bg-orange-950/60' : 'bg-transparent'
+                active ? 'bg-orange-500/15 dark:bg-orange-400/15 border border-orange-400/30 shadow-2xs' : 'bg-transparent'
               }`}>
                 <Icon className={`w-6 h-6 transition-transform duration-150 ${
                   active ? 'scale-105 stroke-[2.4] text-[#C2410C] dark:text-orange-400' : 'stroke-[1.9]'

@@ -10,6 +10,7 @@ import { getCleanRecipeTitle } from '../data/recipeTitlesI18n';
 import { formatTimeDisplay } from '../utils/localizationFormatters';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { getRegionBadge } from '../utils/recipeLabels';
+import GlassyInteractiveStudio from '../components/GlassyInteractiveStudio';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
@@ -127,7 +128,7 @@ const HeroLiveTicker = React.memo(function HeroLiveTicker({ currentLang }) {
   return (
     <div
       onClick={() => setTickerIndex((prev) => (prev + 1) % currentTickers.length)}
-      className="inline-flex h-9 min-h-[36px] max-w-full items-center gap-2 px-3 py-1.5 sm:px-4 rounded-full bg-gradient-to-r from-[#FFF2E5] via-[#FCEEE3] to-[#FFF7EE] dark:from-amber-950/50 dark:via-neutral-900 dark:to-amber-950/30 text-[#9A3412] dark:text-orange-300 border border-orange-200/90 dark:border-amber-900/60 text-xs font-black tracking-wide shadow-xs cursor-pointer select-none overflow-hidden"
+      className="inline-flex h-9 min-h-[36px] max-w-full items-center gap-2 px-3 py-1.5 sm:px-4 rounded-full glass-pill text-[#9A3412] dark:text-orange-300 text-xs font-black tracking-wide cursor-pointer select-none overflow-hidden hover:border-orange-300/70 transition"
       title="Click to cycle features"
     >
       <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#C2410C] text-white text-[11px] font-black shrink-0 shadow-xs">
@@ -146,7 +147,7 @@ const HeroLiveTicker = React.memo(function HeroLiveTicker({ currentLang }) {
 
 export default function HomePage({ onSelectRecipe, onNavigate }) {
   const { t, currentLang = 'en' } = useLanguage() || { t: (k, d) => d || k, currentLang: 'en' };
-  const { recipes = [] } = useRecipes() || {};
+  const { recipes = [], openCookingMode } = useRecipes() || {};
 
   const [searchInput, setSearchInput] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -302,8 +303,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         schema={homepageSchemas}
       />
 
-      {/* SECTION 1: SPLIT HERO BANNER */}
-      <section ref={heroSectionRef} className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm p-4 sm:p-8 lg:p-10 w-full max-w-full box-border">
+      {/* SECTION 1: GLASSY SPLIT HERO BANNER */}
+      <section ref={heroSectionRef} className="relative rounded-2xl sm:rounded-3xl overflow-hidden glass-surface p-4 sm:p-8 lg:p-10 w-full max-w-full box-border">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
 
           {/* Left Column (Static layout to keep above-the-fold CLS at 0) */}
@@ -336,7 +337,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     key={l.path}
                     href={target}
                     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
-                    className={`px-2.5 py-1 rounded-full border transition ${active ? 'bg-[#C2410C] text-white border-[#C2410C]' : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C] hover:text-[#C2410C]'}`}
+                    className={`px-3 py-1 rounded-full border transition ${active ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-orange-300/40 shadow-warm' : 'glass-pill text-neutral-700 dark:text-neutral-200 hover:border-[#C2410C] hover:text-[#C2410C]'}`}
                   >
                     {l.code}
                   </a>
@@ -363,7 +364,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       key={item.path}
                       href={target}
                       onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
-                      className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-[#F3E5D8] dark:border-neutral-700 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 hover:border-[#C2410C] hover:text-[#C2410C] transition"
+                      className="px-3 py-1.5 rounded-full glass-pill text-[11px] font-semibold text-neutral-700 dark:text-neutral-200 hover:border-[#C2410C] hover:text-[#C2410C] transition"
                     >
                       {currentLang === 'hi' ? item.hi : item.en}
                     </a>
@@ -372,11 +373,11 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               </div>
             </div>
 
-            {/* Interactive Search Bar */}
+            {/* Interactive Glass Search Bar */}
             <form onSubmit={handleHeroSearchSubmit} className="pt-1 sm:pt-2 w-full max-w-full">
-              <div className="w-full max-w-full flex items-center bg-white dark:bg-[#140e0a] rounded-full p-1 sm:p-1.5 shadow-md border border-[#F3E5D8] dark:border-[#2E2E2E] overflow-hidden focus-within:ring-2 focus-within:ring-[#C2410C]">
+              <div className="w-full max-w-full flex items-center glass-pill rounded-full p-1 sm:p-1.5 shadow-md overflow-hidden focus-within:ring-2 focus-within:ring-[#C2410C]/60">
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 pl-2.5 sm:pl-3">
-                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-600 dark:text-neutral-400 shrink-0" />
+                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-600 dark:text-neutral-300 shrink-0" />
                   <input
                     type="text"
                     value={searchInput}
@@ -398,9 +399,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
             {/* Stats Row */}
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-2 text-[#1F2937] dark:text-neutral-200">
-              <div className="flex items-center gap-2 p-1.5 sm:p-0 rounded-xl bg-[#FCEEE3]/40 dark:bg-neutral-800/30 sm:bg-transparent">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FCEEE3] dark:bg-[#2E2E2E] flex items-center justify-center text-[#9A3412] shrink-0 shadow-2xs">
-                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-600 text-amber-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-pill">
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-500/15 dark:bg-amber-400/15 flex items-center justify-center text-[#9A3412] shrink-0">
+                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-500 text-amber-500" />
                 </div>
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
                   {currentLang === 'hi' ? `${recipes.length} रेसिपीज़` : `${recipes.length} Recipes`}
@@ -409,7 +410,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             </div>
 
             {/* Feature Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
               {[
                 { icon: Timer, path: '/recipes', enT: 'Live Step Timers', hiT: 'लाइव स्टेप टाइमर', enD: 'Step-by-step timers for bhunai and dum, so every stage finishes on time.', hiD: 'भुनाई और दम के लिए चरण-दर-चरण टाइमर, ताकि हर चरण समय पर पूरा हो।', enL: 'Browse recipes', hiL: 'रेसिपीज़ देखें' },
                 { icon: IndianRupee, path: '/methodology', enT: '₹ Cost Calculator', hiT: '₹ लागत कैलकुलेटर', enD: 'Estimated ₹ cost per serving that scales with your serving size.', hiD: 'प्रति सर्विंग अनुमानित ₹ लागत, जो आपकी सर्विंग के अनुसार बदलती है।', enL: 'How costs are calculated', hiL: 'लागत की विधि देखें' },
@@ -422,7 +423,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     key={f.path}
                     href={target}
                     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
-                    className="rounded-xl bg-[#FCEEE3]/70 dark:bg-neutral-800/50 border border-[#F5DDD0] dark:border-neutral-700 p-3 space-y-1 hover:border-[#C2410C] transition"
+                    className="rounded-2xl glass-card-interactive p-3.5 space-y-1 hover:-translate-y-0.5 block"
                   >
                     <span className="flex items-center gap-1.5 text-[#9A3412] dark:text-orange-300">
                       <Icon className="w-4 h-4 shrink-0" />
@@ -447,10 +448,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     key={tRec.id}
                     type="button"
                     onClick={() => { setSlidesReady(true); setHeroSlideIndex(idx); }}
-                    className={`px-2.5 sm:px-3 py-1 rounded-full font-bold text-[11px] border transition-colors duration-200 cursor-pointer shadow-2xs ${
+                    className={`px-2.5 sm:px-3 py-1 rounded-full font-bold text-[11px] border transition-colors duration-200 cursor-pointer ${
                       heroSlideIndex === idx
-                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-transparent shadow-warm'
-                        : 'bg-[#FCEEE3] dark:bg-[#2E2E2E] hover:bg-[#C2410C] hover:text-white text-[#9A3412] dark:text-orange-300 border-[#F5DDD0] dark:border-neutral-700'
+                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-orange-300/40 shadow-warm'
+                        : 'glass-pill hover:border-[#C2410C] text-[#9A3412] dark:text-orange-300'
                     }`}
                   >
                     #{idx + 1} {getCleanRecipeTitle(tRec, currentLang)}
@@ -464,10 +465,10 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
           {/* Right Column: Hero Showcase Carousel */}
           <div className="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
-            <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#C2410C] to-[#9A3412] rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-90 hidden sm:block shadow-warm-lg pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#EA580C]/85 to-[#9A3412]/85 rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-85 hidden sm:block shadow-warm-lg pointer-events-none" />
 
             <div
-              className="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 dark:border-[#2E2E2E] cursor-pointer group select-none bg-[#1F2937]"
+              className="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/85 dark:border-white/15 cursor-pointer group select-none bg-[#1F2937]"
               onMouseEnter={() => setIsSliderPaused(true)}
               onMouseLeave={() => setIsSliderPaused(false)}
               onTouchStart={handleTouchStart}
@@ -506,21 +507,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       ) : (
                         <div className="w-full h-full bg-[#2B1D16]" />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/30 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/25 pointer-events-none" />
 
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-20">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1.5 rounded-full bg-gradient-to-r from-[#B91C1C] via-[#C2410C] to-[#9A3412] text-white shadow-lg border border-white/20">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1.5 rounded-full bg-gradient-to-r from-[#B91C1C]/90 via-[#C2410C]/90 to-[#9A3412]/90 backdrop-blur-xs text-white shadow-lg border border-white/25">
                           <Flame className="w-3.5 h-3.5 fill-white text-white" />
                           <span>{currentLang === 'hi' ? `#${index + 1} भारत में ट्रेंडिंग` : recipe.rank}</span>
                         </span>
-                        <span className="text-[11px] font-black px-2.5 py-1 rounded-full bg-black/75 text-amber-200 border border-amber-400/40 shadow-xs">
+                        <span className="text-[11px] font-black px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs text-amber-200 border border-white/25 shadow-xs">
                           {recipe.rankNumber} / 04
                         </span>
                       </div>
 
-                      <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/80 border border-white/20 rounded-2xl p-3 sm:p-4 text-white space-y-2 shadow-2xl">
+                      <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/55 backdrop-blur-md border border-white/25 rounded-2xl p-3 sm:p-4 text-white space-y-2 shadow-2xl">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C] text-white border border-orange-300/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
+                          <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C]/90 text-white border border-orange-300/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
                             {currentLang === 'hi'
                               ? (index === 0 ? '👑 देश का #1 वायरल व्यंजन' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : '🍗 सर्वकालिक राष्ट्रीय पसंदीदा')
                               : recipe.trendBadge}
@@ -542,7 +543,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           </span>
                         </div>
 
-                        <span className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white text-xs sm:text-sm font-black shadow-warm flex items-center justify-center gap-1.5">
+                        <span className="w-full py-2 sm:py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] border border-orange-300/30 text-white text-xs sm:text-sm font-black shadow-warm flex items-center justify-center gap-1.5">
                           <span>{t('cookTrendingRecipe', 'Cook This Trending Recipe')}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </span>
@@ -555,7 +556,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); prevHeroSlide(); }}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center border border-white/25 shadow-md cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-xs hover:bg-black/75 text-white flex items-center justify-center border border-white/25 shadow-md cursor-pointer transition"
                 title="Previous Recipe"
                 aria-label="Previous Slide"
               >
@@ -565,7 +566,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); nextHeroSlide(); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center border border-white/25 shadow-md cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-xs hover:bg-black/75 text-white flex items-center justify-center border border-white/25 shadow-md cursor-pointer transition"
                 title="Next Recipe"
                 aria-label="Next Slide"
               >
@@ -586,6 +587,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* SECTION 1.5: INTERACTIVE MOOD, SURPRISE ROULETTE & GLASS AURA STUDIO (Modular & Removable) */}
+      <GlassyInteractiveStudio
+        recipes={recipes}
+        currentLang={currentLang}
+        onSelectRecipe={onSelectRecipe}
+        onNavigate={onNavigate}
+        onOpenCookingMode={openCookingMode}
+      />
 
       {/* BELOW-THE-FOLD CODE-SPLIT SECTIONS (Fridge Matcher, Festival Menu, Favorites, Discovery, Trust, About) */}
       <Suspense fallback={<div className="min-h-[1200px] w-full" aria-hidden="true" />}>

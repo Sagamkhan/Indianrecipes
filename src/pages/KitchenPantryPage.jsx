@@ -148,7 +148,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             LEFT COLUMN — 23 INDIAN VEGETABLES & STAPLES CARD
         ========================================================================= */}
         <div className="lg:col-span-5 xl:col-span-5">
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-[20px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md shadow-orange-950/5 overflow-hidden transition-all duration-200">
+          <div className="glass-surface rounded-[20px] overflow-hidden transition-all duration-200">
             
             {/* Card Header: Solid orange bar with fridge icon and {X}/23 Selected badge */}
             <div className="w-full bg-[#C2410C] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
@@ -344,7 +344,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             RIGHT COLUMN — FILTERED RECIPES CARD
         ========================================================================= */}
         <div className="lg:col-span-7 xl:col-span-7">
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-[20px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md shadow-orange-950/5 overflow-hidden transition-all duration-200">
+          <div className="glass-surface rounded-[20px] overflow-hidden transition-all duration-200">
             
             {/* Card Header: Solid orange bar with chef-hat icon and "{X} recipes found" badge */}
             <div className="w-full bg-[#C2410C] text-white px-5 sm:px-6 py-4 flex items-center justify-between">
@@ -434,7 +434,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                     return (
                       <div
                         key={recipe.id || recipe.slug}
-                        className="bg-white dark:bg-neutral-800 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 hover:border-orange-200 dark:hover:border-neutral-700 p-3 sm:p-4 shadow-xs hover:shadow-warm transition flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4"
+                        className="glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4"
                       >
                         {/* Left: Square rounded food photo with Zaayka branded fallback */}
                         <RecipeImage
@@ -521,8 +521,8 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
       </div>
 
       {/* How It Works Section (Step-by-Step Fact Guide) */}
-      <section className="bg-white dark:bg-[#1E1E1E] border border-[#F2E8DC] dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-        <div className="border-b border-[#F2E8DC] dark:border-neutral-800 pb-3">
+      <section className="glass-surface rounded-3xl p-6 sm:p-8 space-y-6">
+        <div className="border-b border-orange-200/45 dark:border-white/10 pb-3">
           <h2 className="text-lg sm:text-xl font-black text-neutral-900 dark:text-white">
             {isHi ? "स्मार्ट फ्रिज व पैंट्री फाइंडर कैसे काम करता है?" : "How Zaayka's Indian Fridge & Pantry Matcher Works"}
           </h2>
@@ -531,7 +531,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-neutral-600 dark:text-neutral-300">
-          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+          <div className="space-y-2 p-4 rounded-2xl glass-card-interactive">
             <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">1</div>
             <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "1. फ्रिज व पैंट्री सामग्री चुनें" : "1. Select Fridge & Pantry Items"}</h3>
             <p className="leading-relaxed">
@@ -540,7 +540,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 : "Check off 2 or more vegetables, dairy items, or pantry staples currently in your refrigerator (such as potatoes, onions, tomatoes, spinach, or paneer)."}
             </p>
           </div>
-          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+          <div className="space-y-2 p-4 rounded-2xl glass-card-interactive">
             <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">2</div>
             <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "2. स्मार्ट भारतीय रेसिपी मैचिंग" : "2. Instant Recipe Compatibility"}</h3>
             <p className="leading-relaxed">
@@ -549,7 +549,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
                 : "Our culinary engine scores authentic Indian dishes against your selection, prioritizing meals you can prepare immediately without extra grocery runs."}
             </p>
           </div>
-          <div className="space-y-2 p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#251A14] border border-[#F3E5D8] dark:border-[#3E281C]">
+          <div className="space-y-2 p-4 rounded-2xl glass-card-interactive">
             <div className="w-8 h-8 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-black text-sm">3</div>
             <h3 className="font-bold text-sm text-[#1F2937] dark:text-white">{isHi ? "3. लाइव टाइमर के साथ पकाएं" : "3. Cook with Step Timers"}</h3>
             <p className="leading-relaxed">
@@ -562,7 +562,7 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
       </section>
 
       {/* Popular Indian Fridge Ingredient Combinations (Semantic Crawlable Internal Links) */}
-      <section className="bg-white dark:bg-[#1E1E1E] border border-[#F2E8DC] dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+      <section className="glass-surface rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="border-b border-[#F2E8DC] dark:border-neutral-800 pb-3">
           <h2 className="text-lg sm:text-xl font-black text-neutral-900 dark:text-white">
             {isHi ? "लोकप्रिय भारतीय फ्रिज सामग्री संयोजन (Popular Fridge Combos)" : "Popular Indian Fridge Ingredient Combinations"}

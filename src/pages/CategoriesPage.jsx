@@ -56,7 +56,7 @@ export default function CategoriesPage({ onNavigate }) {
                   onNavigate(targetUrl);
                 }
               }}
-              className="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-[#F3E5D8] dark:border-white/10 hover:border-[#C2410C]/60 shadow-sm hover:shadow-warm hover:-translate-y-1 active:scale-95 cursor-pointer transition-transform duration-200 text-center space-y-1 block"
+              className="p-5 rounded-2xl glass-card-interactive hover:-translate-y-1 active:scale-95 cursor-pointer text-center space-y-1 block"
             >
               <div className="w-10 h-10 rounded-full bg-[#FCEEE3] text-[#9A3412] flex items-center justify-center mx-auto mb-2 font-black text-sm">
                 {idx + 1}

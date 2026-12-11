@@ -99,7 +99,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   onNavigate(href);
                 }
               }}
-              className="px-3 py-1 rounded-full text-[11px] font-bold border bg-white dark:bg-[#1E1E1E] text-neutral-700 dark:text-neutral-300 border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-[#C2410C] hover:text-[#C2410C] transition"
+              className="px-3 py-1 rounded-full text-[11px] font-bold glass-pill text-neutral-700 dark:text-neutral-200 hover:border-[#C2410C] hover:text-[#C2410C] transition"
             >
               {isHi ? cat.hi : cat.en}
             </a>
@@ -126,7 +126,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   onSelectRecipe(rec);
                 }
               }}
-              className="bg-white dark:bg-brand-darkCard rounded-2xl overflow-hidden border border-brand-border dark:border-brand-darkBorder shadow-warm hover:shadow-warm-hover cursor-pointer transition p-4 flex flex-col justify-between group"
+              className="glass-card-interactive rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 p-4 flex flex-col justify-between group"
             >
               <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl mb-3 bg-[#FCEEE3] dark:bg-neutral-800">
                 <RecipeImage
