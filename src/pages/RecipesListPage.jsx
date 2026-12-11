@@ -2,7 +2,7 @@ import React from 'react';
 import { getRegionBadge } from '../utils/recipeLabels';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
-import { INITIAL_RECIPES } from '../data/initialRecipes';
+import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
 import ListingSeoSection from '../components/ListingSeoSection';
 import TrendingDiscoverySection from '../components/TrendingDiscoverySection';
@@ -24,7 +24,7 @@ const HUB_CATEGORY_LINKS = [
 export default function RecipesListPage({ recipes = [], onSelectRecipe, onNavigate }) {
   const { currentLang } = useLanguage();
   const isHi = currentLang === 'hi';
-  const safeRecipes = (Array.isArray(recipes) && recipes.length > 0) ? recipes : INITIAL_RECIPES;
+  const safeRecipes = (Array.isArray(recipes) && recipes.length > 0) ? recipes : RECIPE_SUMMARIES;
   const seoData = isHi ? RECIPES_HUB_SEO.hi : RECIPES_HUB_SEO.en;
 
   const pageTitle = isHi
@@ -55,7 +55,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
         schema={[collectionSchema, generateFaqPageJsonLd(seoData.faqs, currentLang)].filter(Boolean)}
       />
 
-      <nav aria-label="Breadcrumbs" className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5 font-medium">
+      <nav aria-label="Breadcrumbs" className="text-xs text-neutral-600 dark:text-neutral-300 flex items-center gap-1.5 font-medium">
         <a
           href={isHi ? '/hi' : '/'}
           onClick={(e) => {
@@ -109,7 +109,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
 
       <h2 className="sr-only">{isHi ? 'प्रामाणिक भारतीय व्यंजनों की सूची' : 'Catalog of Authentic Indian Dishes'}</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-        {safeRecipes.map((rec) => {
+        {safeRecipes.map((rec, idx) => {
           const title = getCleanRecipeTitle(rec, isHi ? 'hi' : 'en') || rec.title;
           const desc = getCleanRecipeDescription(rec, isHi ? 'hi' : 'en') || rec.description;
           const totalTime = getTotalMins(rec);
@@ -133,8 +133,9 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   src={rec.image_url}
                   alt={`${title} dish`}
                   slug={rec.slug}
-                  width={480}
-                  height={300}
+                  priority={idx === 0}
+                  width={400}
+                  height={250}
                   sizes="(max-width: 768px) 92vw, (max-width: 1280px) 32vw, 300px"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   containerClassName="w-full h-full"

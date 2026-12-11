@@ -25,10 +25,13 @@ const rootDir = path.resolve(__dirname, '..');
 const { INITIAL_RECIPES } = await import('../src/data/initialRecipes.js');
 const { findFestivalBySlug, getFestivalFilteredRecipes } = await import('../src/data/festivals.js');
 
-const homeSrc = fs.readFileSync(path.join(rootDir, 'src/pages/HomePage.jsx'), 'utf8');
+const lowerPath = path.join(rootDir, 'src/components/HomeLowerSections.jsx');
+const homePath = path.join(rootDir, 'src/pages/HomePage.jsx');
+const lowerSrc = fs.existsSync(lowerPath) ? fs.readFileSync(lowerPath, 'utf8') : '';
+const homeSrc = lowerSrc.includes('const FESTIVAL_RECIPES') ? lowerSrc : fs.readFileSync(homePath, 'utf8');
 const start = homeSrc.indexOf('const FESTIVAL_RECIPES');
 if (start === -1) {
-  console.error('FESTIVAL_FIXTURE_MISSING: FESTIVAL_RECIPES not found in src/pages/HomePage.jsx');
+  console.error('FESTIVAL_FIXTURE_MISSING: FESTIVAL_RECIPES not found in HomeLowerSections.jsx or HomePage.jsx');
   process.exit(1);
 }
 const end = homeSrc.indexOf('\n];', start);
