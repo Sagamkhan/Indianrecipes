@@ -18,6 +18,7 @@ import { getRecipeMetadata } from '../utils/seoMetadata';
 import { generateRecipeJsonLd, generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
 import { getRecipeCategoryInfo, getRelatedRecipes } from '../utils/recipeCategoryMap';
+import { getRegionBadge } from '../utils/recipeLabels';
 import AdSlot from '../components/AdSlot';
 import RecipeImage from '../components/RecipeImage';
 import NutritionTable from '../components/NutritionTable';
@@ -1763,7 +1764,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   />
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
-                      {rel.cuisine_region}
+                      {getRegionBadge(rel, relTitle, currentLang)}
                     </span>
                     <h3 className="text-xs font-bold text-[#1F2937] dark:text-white line-clamp-1 mt-0.5 group-hover:text-[#F97316] transition">
                       {relTitle}

@@ -122,7 +122,7 @@ export const RECIPE_SEO_OVERRIDES = {
   },
   'pav-bhaji': {
     en: {
-      title: 'Mumbai Pav Bhaji with Butter Pav | Zaayka',
+      title: 'Mumbai Street Style Pav Bhaji | Zaayka',
       description: 'Try pav bhaji the Mumbai way. This mumbai street style pav bhaji recipe at home with butter gives a thick, glossy bhaji and golden pav—start cooking now.'
     },
     hi: {
@@ -152,7 +152,7 @@ export const RECIPE_SEO_OVERRIDES = {
   },
   'crispy-masala-dosa': {
     en: {
-      title: 'Crispy Masala Dosa with Potato Masala | Zaayka',
+      title: 'Crispy Masala Dosa with Aloo Stuffing | Zaayka',
       description: 'Make crispy masala dosa at home with soft spiced potato. This crispy masala dosa recipe at home with potato filling uses a hot tawa—start cooking today.'
     },
     hi: {
@@ -552,21 +552,21 @@ export const RECIPE_SEO_OVERRIDES = {
   },
   'dahi-bhalla': {
     en: {
-      title: 'Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) | Zaayka',
+      title: 'Dahi Bhalla Recipe (Soft & Tangy) | Zaayka',
       description: 'Soft soaked urad bhallas in sweetened dahi with roasted jeera, chili and coriander. A cool chaat for warm days and festivals.'
     },
     hi: {
-      title: 'दही भल्ला रेसिपी (नरम भल्ले, मीठा दही) | ज़ायका',
+      title: 'दही भल्ला रेसिपी (नरम भल्ले, खट्टी-मीठी चटनी) | ज़ायका',
       description: 'मीठे फेंटे दही में भीगे नरम उड़द भल्ले, ऊपर भुना जीरा, मिर्च और धनिया। गर्म दिनों की ठंडी चाट।'
     }
   },
   'mathri-meethi-feni': {
     en: {
-      title: 'Mathri Recipe (Khasta Mathri & Meethi Feni) | Zaayka',
+      title: 'Khasta Mathri & Meethi Feni Recipe | Zaayka',
       description: 'Flaky ajwain mathris with sweet fennel feni strands. Dry make-ahead Diwali snacks that store well in airtight jars.'
     },
     hi: {
-      title: 'मठरी रेसिपी (खस्ता मठरी और मीठी फेणी) | ज़ायका',
+      title: 'खस्ता मठरी और मीठी फेणी रेसिपी | ज़ायका',
       description: 'परतदार अजवाइन मठरियाँ साथ में मीठी सौंफ फेणी। दिवाली के सूखे, पहले से बनाए स्नैक्स जो बंद डिब्बे में अच्छे रहते हैं।'
     }
   },
@@ -576,7 +576,7 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Baby potatoes shallow-fried, then dum-cooked in a rich tomato-cashew gravy with whole spices and kasuri methi.'
     },
     hi: {
-      title: 'शाही दम आलू रेसिपी (शाही ग्रेवी आलू) | ज़ायका',
+      title: 'शाही दम आलू रेसिपी (काजू-दही ग्रेवी) | ज़ायका',
       description: 'हल्के तले बच्चे आलू समृद्ध टमाटर-काजू ग्रेवी में धीमी दम पर पके, खड़े मसालों और कसूरी मेथी के साथ।'
     }
   },
@@ -596,7 +596,7 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Thin potato and onion slices in spiced besan batter, fried crisp and golden. A monsoon evening snack with chai.'
     },
     hi: {
-      title: 'आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे प्याज़ पकोड़े) | ज़ायका',
+      title: 'आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे पकौड़े) | ज़ायका',
       description: 'मसालेदार बेसन घोल में पतले आलू और प्याज़ स्लाइस, सुनहरे कुरकुरे तले। चाय के साथ मानसून शाम का स्नैक।'
     }
   },
@@ -632,7 +632,7 @@ export const RECIPE_SEO_OVERRIDES = {
   },
   'kuttu-puri-aloo': {
     en: {
-      title: 'Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri) | Zaayka',
+      title: 'Kuttu Puri & Vrat Aloo Recipe | Zaayka',
       description: 'Crisp buckwheat puris with sendha-namak aloo sabzi — the Navratri vrat plate, made fresh at home.'
     },
     hi: {
@@ -646,17 +646,17 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Vermicelli simmered in sweetened milk with cardamom and nuts — a simple festive kheer served warm or chilled.'
     },
     hi: {
-      title: 'सेवइयाँ खीर रेसिपी (सेवइयाँ पुडिंग) | ज़ायका',
+      title: 'सेवइयाँ खीर रेसिपी (केसर व मेवा वर्मीसेली) | ज़ायका',
       description: 'मीठे दूध में उबली सेवइयाँ, इलायची और मेवों के साथ — गरम या ठंडी परोसी जाने वाली आसान त्योहार खीर।'
     }
   },
   'ukadiche-modak': {
     en: {
-      title: 'Ukadiche Modak Recipe (Steamed Rice Flour Modak) | Zaayka',
+      title: 'Ukadiche Modak Recipe (Rice Flour Dumplings) | Zaayka',
       description: 'Steamed rice-flour modaks filled with coconut and jaggery, made for Ganesh Chaturthi and served warm with ghee.'
     },
     hi: {
-      title: 'उकड़ीचे मोदक रेसिपी (भापे चावल आटा मोदक) | ज़ायका',
+      title: 'उकड़ीचे मोदक रेसिपी (चावल आटे व नारियल से पके) | ज़ायका',
       description: 'नारियल-गुड़ भरावन वाले चावल आटे के भापे मोदक, गणेश चतुर्थी के लिए बनाए जाते हैं, घी के साथ गरम परोसें।'
     }
   }

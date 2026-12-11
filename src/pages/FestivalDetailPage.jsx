@@ -9,6 +9,7 @@ import ListingSeoSection from '../components/ListingSeoSection';
 import { FESTIVAL_DETAIL_SEO } from '../data/listingSeoContent';
 import { generateFaqPageJsonLd } from '../utils/schemaGenerator';
 import { getCookMins } from '../utils/recipeTime.js';
+import { getRegionBadge } from '../utils/recipeLabels';
 import RecipeImage from '../components/RecipeImage';
 
 export default function FestivalDetailPage({
@@ -226,7 +227,7 @@ export default function FestivalDetailPage({
 
                     <div>
                       <span className="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#FCEEE3] text-[#9A3412] mb-1.5">
-                        {recipe.cuisine_region || (isHi ? 'भारतीय पारंपरिक' : 'Indian Festive')}
+                        {getRegionBadge(recipe, recipeTitle, currentLang)}
                       </span>
                       <h3 className="font-extrabold text-sm text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition">
                         {recipeTitle}

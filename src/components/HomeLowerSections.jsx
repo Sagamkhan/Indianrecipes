@@ -17,6 +17,7 @@ import {
   getLocalizedFestivalLabel
 } from '../utils/localizationFormatters';
 import { getTotalMins } from '../utils/recipeTime.js';
+import { getRegionBadge } from '../utils/recipeLabels';
 
 const FESTIVAL_CATEGORIES = [
   { id: 'all', label: 'All Specials', icon: '✨', path: '/festivals' },
@@ -550,7 +551,7 @@ export default function HomeLowerSections({
 
                           <div className="absolute bottom-2 left-2.5">
                             <span className="px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-bold">
-                              {currentLang === 'hi' ? 'पारंपरिक भारतीय' : (r.cuisine_region || 'Indian Classic')}
+                              {getRegionBadge(r, getCleanRecipeTitle(r, currentLang), currentLang)}
                             </span>
                           </div>
                         </div>
