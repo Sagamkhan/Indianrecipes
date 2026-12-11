@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, X, Flame, Clock, ArrowRight } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
 import { getTotalMins } from '../utils/recipeTime.js';
+import { getRegionBadge } from '../utils/recipeLabels';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 
 export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
@@ -93,7 +94,7 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
                       {recipe.title}
                     </div>
                     <span className="text-[11px] text-neutral-600 dark:text-neutral-400 flex items-center gap-2 mt-0.5">
-                      <span>{recipe.cuisine_region}</span>
+                      <span>{getRegionBadge(recipe, recipe.title)}</span>
                       <span>•</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#C2410C] dark:text-orange-400" />

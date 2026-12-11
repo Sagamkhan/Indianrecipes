@@ -1942,7 +1942,7 @@ function buildHubRootHtml(hub, lang = 'en') {
                 : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-[11px] font-bold text-[#9A3412] p-3 text-center">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</div>`}
             </div>
             <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCEEE3] text-[#9A3412]">
-              ${escapeHtml(r.cuisine_region || 'Indian Classic')}
+              ${escapeHtml(getRegionBadge(r, rTitle, isHi ? 'hi' : 'en'))}
             </span>
             <h3 class="font-extrabold text-base text-[#1F2937] dark:text-white line-clamp-1">
               <a href="${recipeUrl}" class="hover:text-[#C2410C] transition">${escapeHtml(rTitle)}</a>
@@ -2371,7 +2371,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
   const recipesHtml = matchingRecipes.map(r => `
     <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
       <div>
-        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian Festive')}</span>
+        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(getRegionBadge(r, isHi && r.title_hi ? r.title_hi : r.title, isHi ? 'hi' : 'en'))}</span>
         <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="hover:text-[#C2410C] transition">
             ${escapeHtml(isHi && r.title_hi ? r.title_hi : r.title)}
@@ -2791,7 +2791,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
     return `
     <article class="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
       <div>
-        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(r.cuisine_region || 'Indian Classic')}</span>
+        <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(getRegionBadge(r, recTitle, lang))}</span>
         <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(r.slug)}" class="hover:text-[#C2410C] transition">
             ${escapeHtml(recTitle)}

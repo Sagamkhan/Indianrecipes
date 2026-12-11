@@ -9,6 +9,7 @@ import { generateWebSiteJsonLd, generateOrganizationJsonLd, generateItemListJson
 import { getCleanRecipeTitle } from '../data/recipeTitlesI18n';
 import { formatTimeDisplay } from '../utils/localizationFormatters';
 import { getTotalMins } from '../utils/recipeTime.js';
+import { getRegionBadge } from '../utils/recipeLabels';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
@@ -537,9 +538,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           </span>
                           <span className="text-white/80">•</span>
                           <span className="font-semibold text-amber-200">
-                            {currentLang === 'hi'
-                              ? ({ Hyderabadi: 'हैदराबादी', 'North Indian': 'उत्तर भारतीय', Mughlai: 'मुग़लई', Delhi: 'दिल्ली', Punjabi: 'पंजाबी', 'South Indian': 'दक्षिण भारतीय' }[liveRecipe.cuisine_region] || liveRecipe.cuisine_region)
-                              : liveRecipe.cuisine_region}
+                            {getRegionBadge(liveRecipe, getCleanRecipeTitle(liveRecipe, currentLang), currentLang)}
                           </span>
                         </div>
 

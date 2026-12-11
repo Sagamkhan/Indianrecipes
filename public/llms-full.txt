@@ -25,7 +25,7 @@
 17. [10-Minute Paneer-Stuffed Besan Cheela](#recipe-10-minute-paneer-stuffed-besan-cheela) — North Indian (Quick Breakfast & Tiffin)
 18. [Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker](#recipe-bhandare-wali-aloo-tamatar-sabzi-cooker) — North Indian (Temple & Bhandara Feast)
 19. [Rava Uttapam Recipe Without Curd (Instant Batter)](#recipe-instant-suji-rava-uttapam-without-curd) — South Indian (Instant South Indian Breakfast)
-20. [Dhaba Dal Tadka Recipe in Cooker (Double Tadka)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjab (Highway Dhaba Classics)
+20. [Dhaba Dal Tadka Recipe in Cooker (Dual Tempering)](#recipe-dhaba-style-yellow-dal-tadka-15-mins) — Punjab (Highway Dhaba Classics)
 21. [Masala Maggi Recipe Street Style (7 Min)](#recipe-street-style-masala-maggi-roasted-peanuts) — Indian Street Food (Street Food & Late Night Cravings)
 22. [Tandoori Paneer Tikka on Tawa (No Oven)](#recipe-bina-oven-tandoori-paneer-tikka-on-tawa) — North Indian (Tandoori Starters & Snacks)
 23. [Halwai-Style Crispy Khasta Moong Dal Kachori](#recipe-halwai-style-crispy-khasta-moong-dal-kachori) — Rajasthani (Halwai Street Snacks)
@@ -47,12 +47,12 @@
 39. [Crispy Chickpea Falafel Balls](#recipe-chickpea-falafel-balls) — Middle Eastern (Snack & Street Food)
 40. [Garlic Chili Edamame (Steamed Snack)](#recipe-edamame) — East Asian Inspired (Healthy Snacks)
 41. [Bharwa-Style Karela Sabzi (Less Bitter)](#recipe-karela-sabzi) — North Indian (Sabzi & Curries)
-42. [Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
+42. [Karela Fry (Crispy Bitter Gourd, Home Style)](#recipe-karela-fry) — North Indian (Sabzi & Curries)
 43. [Masala Edamame (Spiced Soybeans, Indian Style)](#recipe-masala-edamame) — Indo-Fusion (Healthy Snacks)
 44. [Mumbai Vada Pav with Dry Garlic Chutney](#recipe-mumbai-vada-pav) — Mumbai Street Food (Street Food & Chaat)
-45. [Mumbai Street Style Pav Bhaji with Butter-Toasted Pav](#recipe-pav-bhaji) — Mumbai Street Food (Street Food & Chaat)
+45. [Mumbai Street Style Pav Bhaji with Toasted Buns](#recipe-pav-bhaji) — Mumbai Street Food (Street Food & Chaat)
 46. [Home-Style Chicken Curry (Onion Tomato Base)](#recipe-home-style-chicken-curry) — North Indian (Chicken Curry)
-47. [Anda Curry (Indian Egg Curry, Home Style)](#recipe-anda-curry) — North Indian (Egg Curry)
+47. [Anda Curry (Home Style Egg Dish)](#recipe-anda-curry) — North Indian (Egg Curry)
 48. [Homestyle Mutton Curry (Slow-Simmered)](#recipe-mutton-curry) — North Indian (Mutton Curry)
 49. [Homestyle Fish Curry (Onion-Tomato Gravy)](#recipe-fish-curry) — North Indian (Fish Curry)
 50. [Mysore Pak (Soft Ghee Sweet, Home Method)](#recipe-mysore-pak) — South Indian (Festive Sweets)
@@ -63,23 +63,23 @@
 55. [Easy Fish Curry (Coconut or Tomato Base, Home Style)](#recipe-easy-fish-curry) — Coastal Indian (Fish Curry)
 56. [Chicken Biryani (Lucknowi Style, Dum Cooked)](#recipe-lucknowi-chicken-biryani) — Awadhi (Biryani)
 57. [Punjabi Kadhi Pakora (Besan Curry with Fritters)](#recipe-punjabi-kadhi-pakora) — Punjab (Kadhi)
-58. [Crispy Masala Dosa with Spiced Potato Masala](#recipe-crispy-masala-dosa) — South Indian (Dosa & Breakfast)
+58. [Crispy Masala Dosa with Spiced Aloo Stuffing](#recipe-crispy-masala-dosa) — South Indian (Dosa & Breakfast)
 59. [Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)](#recipe-gujarati-khaman-dhokla) — Gujarati (Gujarati Snacks & Breakfast)
 60. [Induction Aloo Matar Sabzi at Home (Dry, No Gas)](#recipe-induction-aloo-matar-sabzi) — Punjab (Homestyle Veg Classic)
-61. [Induction Veg Pulao: Fluffy Rice on an Induction Cooktop](#recipe-induction-veg-pulao) — North Indian (Comfort & Family Feast)
+61. [Induction Veg Pulao: Fluffy One-Pot Rice](#recipe-induction-veg-pulao) — North Indian (Comfort & Family Feast)
 62. [Dal Tadka on Induction: Pan Method, No Cooker](#recipe-induction-dal-tadka-pan) — Punjab (Highway Dhaba Classics)
 63. [Malai Barfi at Home: Soft, Milky, Simple](#recipe-malai-barfi) — North Indian (Festive Sweets)
-64. [Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi)](#recipe-dahi-bhalla) — North Indian (Chaat & Street Food)
-65. [Mathri Recipe (Khasta Mathri & Meethi Feni)](#recipe-mathri-meethi-feni) — North Indian (Festive Sweets)
+64. [Dahi Bhalla Recipe (Soft & Tangy)](#recipe-dahi-bhalla) — North Indian (Chaat & Street Food)
+65. [Khasta Mathri & Meethi Feni Recipe](#recipe-mathri-meethi-feni) — North Indian (Festive Sweets)
 66. [Shahi Dum Aloo Recipe (Royal Gravy Potatoes)](#recipe-shahi-dum-aloo) — North Indian (Classic Veg Gravy)
 67. [Kesari Phirni Recipe (Saffron Rice Pudding)](#recipe-kesari-phirni) — North Indian (Festive Sweets)
 68. [Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters)](#recipe-aloo-pyaaz-pakora) — North Indian (Chaat & Street Food)
 69. [Mutton Dum Biryani Recipe (Hyderabadi Style)](#recipe-mutton-dum-biryani) — Hyderabadi (Biryani & Rice Dishes)
 70. [Sheer Khurma Recipe (Vermicelli Milk Dessert)](#recipe-sheer-khurma) — Hyderabadi (Festive Sweets)
 71. [Kesari Thandai Recipe (Almond Saffron Drink)](#recipe-kesari-thandai) — North Indian (Festive Sweets)
-72. [Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri)](#recipe-kuttu-puri-aloo) — North Indian (Vrat & Fasting Special)
+72. [Kuttu Puri Recipe (With Vrat Aloo)](#recipe-kuttu-puri-aloo) — North Indian (Vrat & Fasting Special)
 73. [Seviyan Kheer Recipe (Vermicelli Pudding)](#recipe-seviyan-kheer) — North Indian (Festive Sweets)
-74. [Ukadiche Modak Recipe (Steamed Rice Flour Modak)](#recipe-ukadiche-modak) — Maharashtrian (Festive Sweets)
+74. [Ukadiche Modak Recipe (Rice Flour Dumplings)](#recipe-ukadiche-modak) — Maharashtrian (Festive Sweets)
 
 ---
 
@@ -2062,7 +2062,7 @@ A: Whisk fine semolina (sooji) with warm water and 1 tablespoon of fresh lemon j
 ---
 
 <a id="recipe-dhaba-style-yellow-dal-tadka-15-mins"></a>
-## 20. Dhaba Dal Tadka Recipe in Cooker (Double Tadka)
+## 20. Dhaba Dal Tadka Recipe in Cooker (Dual Tempering)
 - **Canonical URL**: https://www.zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins
 - **Hindi Title**: 15-मिनट ढाबा स्टाइल पीली दाल तड़का
 - **Cuisine Region**: Punjab
@@ -2150,16 +2150,16 @@ Whisking the pressure-cooked dal with a traditional wooden mathani or wire whisk
 Present the dal in a warm serving bowl, letting the ruby-red garlic ghee float majestically over the golden lentils. Garnish with chopped fresh coriander leaves and an extra pinch of roasted kasuri methi. Serve piping hot with cumin-scented jeera rice, soft whole-wheat phulkas, crispy roasted urad dal papad, and sliced raw onions soaked in lemon juice. Yellow dal keeps wonderfully in an airtight glass container in the refrigerator for up to three days. Because lentils naturally thicken as they cool, loosen with half a cup of boiling water when reheating over low heat, and finish with a fresh dot of ghee.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Dhaba Dal Tadka Recipe in Cooker (Double Tadka) and how do the built-in step timers work?**
-A: Dhaba Dal Tadka Recipe in Cooker (Double Tadka) requires a total of 15 minutes (3 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Dhaba Dal Tadka Recipe in Cooker (Dual Tempering) and how do the built-in step timers work?**
+A: Dhaba Dal Tadka Recipe in Cooker (Dual Tempering) requires a total of 15 minutes (3 minutes of active prep and 12 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as pressure cooking, spice blooming (bhunai), and tadka tempering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Dhaba Dal Tadka Recipe in Cooker (Double Tadka) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Dhaba Dal Tadka Recipe in Cooker (Dual Tempering) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Sizzling desi ghee, crushed garlic cloves, whole red chilies & smoky cumin seeds; (2) Visual cue: Bright sunshine-yellow toor dal crowned with a dramatic crimson chili-garlic oil swirl; and (3) Doneness test: Lentils break down completely without hard centers; the tadka hisses loudly when poured. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Dhaba Dal Tadka Recipe in Cooker (Double Tadka)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Dhaba Dal Tadka Recipe in Cooker (Dual Tempering)?**
 A: Core ingredients for 4 servings feature Split Pigeon Peas (Toor / Arhar Dal), Yellow Petite Lentils (Dhuli Moong Dal), Garlic Cloves (Lahsun - Sliced Thin), Onion (Pyaz - Finely Chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: To make it 100% vegan, substitute pure desi ghee with cold-pressed mustard oil or fragrant peanut oil for the double tadka.
 
-**Q: How do I store leftover Dhaba Dal Tadka Recipe in Cooker (Double Tadka) and what is the best reheating method?**
+**Q: How do I store leftover Dhaba Dal Tadka Recipe in Cooker (Dual Tempering) and what is the best reheating method?**
 A: Yellow dal thickens significantly as it cools due to released lentil starches. Keeps refrigerated for 3 days. Reheat on low flame with 1/2 cup boiling water, then give a mini fresh ghee tadka for instant freshness.
 
 **Q: What makes restaurant-style Double Tadka Yellow Dal Tadka taste richer than plain boiled dal?**
@@ -3530,7 +3530,7 @@ A: Yes. Use any heavy-bottomed pot with a tight lid. Place it on a flat tawa ove
 <a id="recipe-imli-ki-chutney"></a>
 ## 34. Imli Ki Chutney (Sweet & Tangy Tamarind Saunth)
 - **Canonical URL**: https://www.zaayka.in/recipe/imli-ki-chutney
-- **Hindi Title**: इमली की चटनी (खट्टी-मीठी सोंठ चटनी)
+- **Hindi Title**: इमली की चटनी (खट्टी-मीठी सोंठ)
 - **Cuisine Region**: North Indian
 - **Category**: Chutney & Condiment
 - **Dietary Type**: Vegetarian
@@ -4162,7 +4162,7 @@ A: Refrigerator: 2 days. Reheat in a pan on low heat with a few drops of oil to 
 ---
 
 <a id="recipe-karela-fry"></a>
-## 42. Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)
+## 42. Karela Fry (Crispy Bitter Gourd, Home Style)
 - **Canonical URL**: https://www.zaayka.in/recipe/karela-fry
 - **Hindi Title**: करेला फ्राई (कम कड़वाहट, घर की विधि)
 - **Cuisine Region**: North Indian
@@ -4213,16 +4213,16 @@ If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly be
 - **Storage & Reheating**: Refrigerate in a sealed box for up to 2 days. Reheat in a pan on low heat with a few drops of oil; microwaving softens the edges.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) and how do the built-in step timers work?**
-A: Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) requires a total of 40 minutes (30 minutes of active prep and 10 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Karela Fry (Crispy Bitter Gourd, Home Style) and how do the built-in step timers work?**
+A: Karela Fry (Crispy Bitter Gourd, Home Style) requires a total of 40 minutes (30 minutes of active prep and 10 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Karela Fry (Crispy Bitter Gourd, Home Style) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Karela Fry (Crispy Bitter Gourd, Home Style)?**
 A: Core ingredients for 4 servings feature Karela (bitter gourd), medium (2 katori, 300 g), Salt for salting karela (1.5 tsp, 7 g), Oil (2 tbsp, 30 ml), Cumin seeds (1 tsp, 4 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If the karela still tastes sharp, salt for up to 30 minutes and rinse quickly before squeezing. A tiny pinch of jaggery can soften the edge, but do not make it sweet. Lemon juice added at the end gives brightness without extra water if you skip amchur.
 
-**Q: How do I store leftover Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style) and what is the best reheating method?**
+**Q: How do I store leftover Karela Fry (Crispy Bitter Gourd, Home Style) and what is the best reheating method?**
 A: Refrigerate in a sealed box for up to 2 days. Reheat in a pan on low heat with a few drops of oil; microwaving softens the edges.
 
 ---
@@ -4382,9 +4382,9 @@ A: Boiled potato filling and both chutneys keep 2 days in the refrigerator. Batt
 ---
 
 <a id="recipe-pav-bhaji"></a>
-## 45. Mumbai Street Style Pav Bhaji with Butter-Toasted Pav
+## 45. Mumbai Street Style Pav Bhaji with Toasted Buns
 - **Canonical URL**: https://www.zaayka.in/recipe/pav-bhaji
-- **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव के साथ)
+- **Hindi Title**: मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन टोस्ट के साथ)
 - **Cuisine Region**: Mumbai Street Food
 - **Category**: Street Food & Chaat
 - **Dietary Type**: Vegetarian
@@ -4395,7 +4395,7 @@ A: Boiled potato filling and both chutneys keep 2 days in the refrigerator. Batt
 - **Nutrition Facts (Per Serving)**: 410 kcal, 9g Protein, 55g Carbs, 17g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Mumbai Street Style Pav Bhaji with Butter-Toasted Pav takes approximately 65 minutes to prepare (25 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹9496 (~₹2374 per person). Core ingredients include , , , .
+Mumbai Street Style Pav Bhaji with Toasted Buns takes approximately 65 minutes to prepare (25 mins prep, 40 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹9496 (~₹2374 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
 Pav bhaji works because the vegetables are cooked soft and then mashed until they almost disappear into the masala. That mash is what makes the bhaji thick instead of watery. In this mumbai street style pav bhaji recipe at home with butter, the onion and tomato are cooked down first, the spices bloom in oil, and a final spoon of butter gives the surface a soft sheen. Soft pav, crisp at the edges from the tawa, chopped onion and lemon finish the plate.
@@ -4457,16 +4457,16 @@ This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Us
 - **Storage & Reheating**: Bhaji keeps 2 days in the refrigerator in a sealed container. Reheat in a pan with a spoon of water, mashing lightly as it warms. Toast pav fresh each time; microwaved pav loses its crisp edge.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Mumbai Street Style Pav Bhaji with Butter-Toasted Pav and how do the built-in step timers work?**
-A: Mumbai Street Style Pav Bhaji with Butter-Toasted Pav requires a total of 65 minutes (25 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Mumbai Street Style Pav Bhaji with Toasted Buns and how do the built-in step timers work?**
+A: Mumbai Street Style Pav Bhaji with Toasted Buns requires a total of 65 minutes (25 minutes of active prep and 40 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Mumbai Street Style Pav Bhaji with Butter-Toasted Pav is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Mumbai Street Style Pav Bhaji with Toasted Buns is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Street Style Pav Bhaji with Butter-Toasted Pav?**
+**Q: What are the key ingredient measurements and recommended substitutions for Mumbai Street Style Pav Bhaji with Toasted Buns?**
 A: Core ingredients for 4 servings feature Potatoes, cubed (2 katori, 400 g), Cauliflower florets (1 katori, 200 g), Green peas (1/2 katori, 100 g), Carrot, chopped (1/2 katori, 100 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: This is a mashed vegetable bhaji, not a dry tossed rice dish like tawa pulao. Use whatever vegetables you have: potato and cauliflower are the base, while carrots, peas and capsicum can change freely. If pav bhaji masala is not at hand, mix 1 tsp coriander powder, 1/2 tsp cumin powder, a pinch of amchur and a little extra chilli. Skip butter for a lighter version, though the finish will be less glossy.
 
-**Q: How do I store leftover Mumbai Street Style Pav Bhaji with Butter-Toasted Pav and what is the best reheating method?**
+**Q: How do I store leftover Mumbai Street Style Pav Bhaji with Toasted Buns and what is the best reheating method?**
 A: Bhaji keeps 2 days in the refrigerator in a sealed container. Reheat in a pan with a spoon of water, mashing lightly as it warms. Toast pav fresh each time; microwaved pav loses its crisp edge.
 
 ---
@@ -4539,9 +4539,9 @@ A: Refrigerate the curry for up to 3 days in an airtight container. Reheat on lo
 ---
 
 <a id="recipe-anda-curry"></a>
-## 47. Anda Curry (Indian Egg Curry, Home Style)
+## 47. Anda Curry (Home Style Egg Dish)
 - **Canonical URL**: https://www.zaayka.in/recipe/anda-curry
-- **Hindi Title**: अंडा करी (भारतीय घर जैसी अंडा करी)
+- **Hindi Title**: घर जैसी भारतीय अंडा करी
 - **Cuisine Region**: North Indian
 - **Category**: Egg Curry
 - **Dietary Type**: Non-Vegetarian
@@ -4599,16 +4599,16 @@ If you prefer a smoother gravy, blend the cooked onion and tomato before adding 
 - **Storage & Reheating**: Keep in an airtight container in the refrigerator for up to 2 days. Reheat on low heat with a splash of water and avoid a hard boil so the eggs stay tender.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Anda Curry (Indian Egg Curry, Home Style) and how do the built-in step timers work?**
-A: Anda Curry (Indian Egg Curry, Home Style) requires a total of 35 minutes (10 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Anda Curry (Home Style Egg Dish) and how do the built-in step timers work?**
+A: Anda Curry (Home Style Egg Dish) requires a total of 35 minutes (10 minutes of active prep and 25 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Anda Curry (Indian Egg Curry, Home Style) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Anda Curry (Home Style Egg Dish) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Anda Curry (Indian Egg Curry, Home Style)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Anda Curry (Home Style Egg Dish)?**
 A: Core ingredients for 4 servings feature Eggs, Onion, finely chopped, Tomato, finely chopped, Ginger-garlic paste. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: If you prefer a smoother gravy, blend the cooked onion and tomato before adding water. A little cashew paste can stand in for cream, but it is not needed for an everyday home version.
 
-**Q: How do I store leftover Anda Curry (Indian Egg Curry, Home Style) and what is the best reheating method?**
+**Q: How do I store leftover Anda Curry (Home Style Egg Dish) and what is the best reheating method?**
 A: Keep in an airtight container in the refrigerator for up to 2 days. Reheat on low heat with a splash of water and avoid a hard boil so the eggs stay tender.
 
 ---
@@ -4831,7 +4831,7 @@ A: Store pak pieces in an airtight container for up to 5 days. Bring to room tem
 <a id="recipe-homemade-garam-masala"></a>
 ## 51. Homemade Garam Masala (Whole Spice Blend)
 - **Canonical URL**: https://www.zaayka.in/recipe/homemade-garam-masala
-- **Hindi Title**: घर का गरम मसाला (साबुत मसाला मिश्रण)
+- **Hindi Title**: घर का गरम मसाला (साबुत खुशबूदार मिश्रण)
 - **Cuisine Region**: Indian
 - **Category**: Spices & Masalas
 - **Dietary Type**: Vegetarian
@@ -5263,7 +5263,7 @@ A: Refrigerate in an airtight container for up to 2 days. Reheat covered on low 
 <a id="recipe-punjabi-kadhi-pakora"></a>
 ## 57. Punjabi Kadhi Pakora (Besan Curry with Fritters)
 - **Canonical URL**: https://www.zaayka.in/recipe/punjabi-kadhi-pakora
-- **Hindi Title**: पंजाबी कढ़ी पकौड़े (बेसन करी और पकौड़े)
+- **Hindi Title**: पंजाबी कढ़ी पकौड़े (बेसन दही ग्रेवी)
 - **Cuisine Region**: Punjab
 - **Category**: Kadhi
 - **Dietary Type**: Vegetarian
@@ -5336,7 +5336,7 @@ A: Refrigerate in an airtight container for up to 2 days. Reheat on low heat wit
 ---
 
 <a id="recipe-crispy-masala-dosa"></a>
-## 58. Crispy Masala Dosa with Spiced Potato Masala
+## 58. Crispy Masala Dosa with Spiced Aloo Stuffing
 - **Canonical URL**: https://www.zaayka.in/recipe/crispy-masala-dosa
 - **Hindi Title**: कुरकुरा मसाला दोसा (मसालेदार आलू भरावन के साथ)
 - **Cuisine Region**: South Indian
@@ -5349,7 +5349,7 @@ A: Refrigerate in an airtight container for up to 2 days. Reheat on low heat wit
 - **Nutrition Facts (Per Serving)**: 280 kcal, 7g Protein, 45g Carbs, 8g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Crispy Masala Dosa with Spiced Potato Masala takes approximately 55 minutes to prepare (25 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹2339 (~₹585 per person). Core ingredients include , , , .
+Crispy Masala Dosa with Spiced Aloo Stuffing takes approximately 55 minutes to prepare (25 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹2339 (~₹585 per person). Core ingredients include , , , .
 
 ### Overview & Sensory Description
 Most home kitchens can turn out a good masala dosa without any special equipment. The batter needs to pour thin and the tawa has to be hot enough that the first spoonful sizzles before you spread it. This crispy masala dosa recipe at home with potato filling walks through both: a rice-urad batter that ferments slowly, and a potato masala kept soft with mustard, curry leaves and onion. The edges turn lace-thin and golden while the filling stays gentle, not watery.
@@ -5405,16 +5405,16 @@ The batter ratio here is about 3 parts rice to 1 part urad dal by weight, with a
 - **Storage & Reheating**: Fermented batter keeps 2 days in the refrigerator. Potato masala keeps 2 days chilled; reheat it in a pan with a spoon of water. Cooked dosas are best eaten right away; warm leftovers on a hot tawa for 30 seconds per side, never under a closed lid.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Crispy Masala Dosa with Spiced Potato Masala and how do the built-in step timers work?**
-A: Crispy Masala Dosa with Spiced Potato Masala requires a total of 55 minutes (25 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Crispy Masala Dosa with Spiced Aloo Stuffing and how do the built-in step timers work?**
+A: Crispy Masala Dosa with Spiced Aloo Stuffing requires a total of 55 minutes (25 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Crispy Masala Dosa with Spiced Potato Masala is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Crispy Masala Dosa with Spiced Aloo Stuffing is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Crispy Masala Dosa with Spiced Potato Masala?**
+**Q: What are the key ingredient measurements and recommended substitutions for Crispy Masala Dosa with Spiced Aloo Stuffing?**
 A: Core ingredients for 4 servings feature Rice (1 katori, 200 g), Urad dal (1/4 katori, 60 g), Chana dal (1 tbsp, 20 g), Fenugreek seeds (1/2 tsp, 2 g). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: The batter ratio here is about 3 parts rice to 1 part urad dal by weight, with a spoonful of chana dal for body. If you cannot soak for four hours, grind very fine and give fermentation another two hours; the dosa will spread, though the lace may be less even. For a quicker filling, use boiled potatoes mashed coarse with the same tempering.
 
-**Q: How do I store leftover Crispy Masala Dosa with Spiced Potato Masala and what is the best reheating method?**
+**Q: How do I store leftover Crispy Masala Dosa with Spiced Aloo Stuffing and what is the best reheating method?**
 A: Fermented batter keeps 2 days in the refrigerator. Potato masala keeps 2 days chilled; reheat it in a pan with a spoon of water. Cooked dosas are best eaten right away; warm leftovers on a hot tawa for 30 seconds per side, never under a closed lid.
 
 ---
@@ -5573,9 +5573,9 @@ A: Refrigerate in an airtight container and reheat gently, covered, until hot th
 ---
 
 <a id="recipe-induction-veg-pulao"></a>
-## 61. Induction Veg Pulao: Fluffy Rice on an Induction Cooktop
+## 61. Induction Veg Pulao: Fluffy One-Pot Rice
 - **Canonical URL**: https://www.zaayka.in/recipe/induction-veg-pulao
-- **Hindi Title**: इंडक्शन वेज पुलाव: इंडक्शन कुकटॉप पर खिला चावल
+- **Hindi Title**: इंडक्शन वेज पुलाव: कुकटॉप पर खिला चावल
 - **Cuisine Region**: North Indian
 - **Category**: Comfort & Family Feast
 - **Dietary Type**: Vegetarian
@@ -5586,7 +5586,7 @@ A: Refrigerate in an airtight container and reheat gently, covered, until hot th
 - **Nutrition Facts (Per Serving)**: 495 kcal, 9g Protein, 87g Carbs, 12g Fat, 8g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Induction Veg Pulao: Fluffy Rice on an Induction Cooktop takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹136 (~₹34 per person). Core ingredients include Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced).
+Induction Veg Pulao: Fluffy One-Pot Rice takes approximately 50 minutes to prepare (20 mins prep, 30 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹136 (~₹34 per person). Core ingredients include Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced).
 
 ### Overview & Sensory Description
 Vegetable pulao cooked fully in a pan on an induction cooktop, without a pressure cooker or gas. The water ratio, lid steaming and bottom heat differ from the stovetop version, so stages are timed here for induction.
@@ -5635,16 +5635,16 @@ Add fried paneer cubes or roasted cashews for a richer texture and protein boost
 - **Storage & Reheating**: Refrigerate in an airtight container and reheat covered until hot through. Storage duration for this version has not been tested.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Induction Veg Pulao: Fluffy Rice on an Induction Cooktop and how do the built-in step timers work?**
-A: Induction Veg Pulao: Fluffy Rice on an Induction Cooktop requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Induction Veg Pulao: Fluffy One-Pot Rice and how do the built-in step timers work?**
+A: Induction Veg Pulao: Fluffy One-Pot Rice requires a total of 50 minutes (20 minutes of active prep and 30 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as ghee blooming, rice toasting, and covered simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Induction Veg Pulao: Fluffy Rice on an Induction Cooktop is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Induction Veg Pulao: Fluffy One-Pot Rice is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Induction Veg Pulao: Fluffy Rice on an Induction Cooktop?**
+**Q: What are the key ingredient measurements and recommended substitutions for Induction Veg Pulao: Fluffy One-Pot Rice?**
 A: Core ingredients for 4 servings feature Aged Basmati Rice, Mixed Vegetables (Carrot, Beans, Florets), Sweet Green Peas (Matar), Onion (Sliced). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Add fried paneer cubes or roasted cashews for a richer texture and protein boost.
 
-**Q: How do I store leftover Induction Veg Pulao: Fluffy Rice on an Induction Cooktop and what is the best reheating method?**
+**Q: How do I store leftover Induction Veg Pulao: Fluffy One-Pot Rice and what is the best reheating method?**
 A: Refrigerate in an airtight container and reheat covered until hot through. Storage duration for this version has not been tested.
 
 ---
@@ -5804,9 +5804,9 @@ A: Keep in an airtight container in the fridge and eat within 2-3 days. Bring to
 ---
 
 <a id="recipe-dahi-bhalla"></a>
-## 64. Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi)
+## 64. Dahi Bhalla Recipe (Soft & Tangy)
 - **Canonical URL**: https://www.zaayka.in/recipe/dahi-bhalla
-- **Hindi Title**: दही भल्ला रेसिपी (नरम भल्ले, मीठा दही)
+- **Hindi Title**: दही भल्ला रेसिपी (नरम भल्ले, खट्टी-मीठी चटनी)
 - **Cuisine Region**: North Indian
 - **Category**: Chaat & Street Food
 - **Dietary Type**: Vegetarian
@@ -5864,24 +5864,24 @@ Moong dal bhallas hold shape better for beginners; soak and grind moong the same
 - **Storage & Reheating**: Serve fresh. Bhallas in curd keep 1 day refrigerated in a covered bowl.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) and how do the built-in step timers work?**
-A: Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) requires a total of 40 minutes (20 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Dahi Bhalla Recipe (Soft & Tangy) and how do the built-in step timers work?**
+A: Dahi Bhalla Recipe (Soft & Tangy) requires a total of 40 minutes (20 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Dahi Bhalla Recipe (Soft & Tangy) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Dahi Bhalla Recipe (Soft & Tangy)?**
 A: Core ingredients for 4 servings feature Split Urad Dal (Dhuli, White), Potatoes (Boiled, Crumbled), Ginger-Garlic Paste, Green Chilies (Finely Chopped). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Moong dal bhallas hold shape better for beginners; soak and grind moong the same way and fry in smaller batches.
 
-**Q: How do I store leftover Dahi Bhalla Recipe (Soft Bhalle, Sweet Dahi) and what is the best reheating method?**
+**Q: How do I store leftover Dahi Bhalla Recipe (Soft & Tangy) and what is the best reheating method?**
 A: Serve fresh. Bhallas in curd keep 1 day refrigerated in a covered bowl.
 
 ---
 
 <a id="recipe-mathri-meethi-feni"></a>
-## 65. Mathri Recipe (Khasta Mathri & Meethi Feni)
+## 65. Khasta Mathri & Meethi Feni Recipe
 - **Canonical URL**: https://www.zaayka.in/recipe/mathri-meethi-feni
-- **Hindi Title**: मठरी रेसिपी (खस्ता मठरी और मीठी फेणी)
+- **Hindi Title**: खस्ता मठरी और मीठी फेणी रेसिपी
 - **Cuisine Region**: North Indian
 - **Category**: Festive Sweets
 - **Dietary Type**: Vegetarian
@@ -5892,7 +5892,7 @@ A: Serve fresh. Bhallas in curd keep 1 day refrigerated in a covered bowl.
 - **Nutrition Facts (Per Serving)**: 390 kcal, 5g Protein, 40g Carbs, 23g Fat, 2g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
 
 ### Quick Factual Summary
-Mathri Recipe takes approximately 45 minutes to prepare (25 mins prep, 20 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1600 (~₹267 per person). Core ingredients include Refined Flour (Maida), Fine Semolina (Sooji), Carom Seeds (Ajwain), Black Cumin (Kalonji).
+Khasta Mathri & Meethi Feni Recipe takes approximately 45 minutes to prepare (25 mins prep, 20 mins cooking) and serves 6 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹1600 (~₹267 per person). Core ingredients include Refined Flour (Maida), Fine Semolina (Sooji), Carom Seeds (Ajwain), Black Cumin (Kalonji).
 
 ### Overview & Sensory Description
 Flaky ajwain mathris with a small batch of sweet fennel feni strands. Dry, make-ahead snacks for Diwali gifting and chai time.
@@ -5952,7 +5952,7 @@ A: Store mathri and feni separately in airtight jars at room temperature. Feni s
 <a id="recipe-shahi-dum-aloo"></a>
 ## 66. Shahi Dum Aloo Recipe (Royal Gravy Potatoes)
 - **Canonical URL**: https://www.zaayka.in/recipe/shahi-dum-aloo
-- **Hindi Title**: शाही दम आलू रेसिपी (शाही ग्रेवी आलू)
+- **Hindi Title**: शाही दम आलू रेसिपी (काजू-दही ग्रेवी)
 - **Cuisine Region**: North Indian
 - **Category**: Classic Veg Gravy
 - **Dietary Type**: Vegetarian
@@ -6098,7 +6098,7 @@ A: Keep covered in the fridge and serve within 2 days. Do not freeze; the rice t
 <a id="recipe-aloo-pyaaz-pakora"></a>
 ## 68. Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters)
 - **Canonical URL**: https://www.zaayka.in/recipe/aloo-pyaaz-pakora
-- **Hindi Title**: आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे प्याज़ पकोड़े)
+- **Hindi Title**: आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे पकौड़े)
 - **Cuisine Region**: North Indian
 - **Category**: Chaat & Street Food
 - **Dietary Type**: Vegetarian
@@ -6378,7 +6378,7 @@ A: Keep refrigerated in a covered jug and stir before pouring. Best within 2 day
 ---
 
 <a id="recipe-kuttu-puri-aloo"></a>
-## 72. Kuttu Puri Recipe (Vrat Aloo with Buckwheat Puri)
+## 72. Kuttu Puri Recipe (With Vrat Aloo)
 - **Canonical URL**: https://www.zaayka.in/recipe/kuttu-puri-aloo
 - **Hindi Title**: कुट्टू पूरी रेसिपी (व्रत आलू सब्ज़ी के साथ)
 - **Cuisine Region**: North Indian
@@ -6450,7 +6450,7 @@ A: Puris are best eaten fresh. Aloo sabzi keeps 1 day refrigerated; reheat cover
 <a id="recipe-seviyan-kheer"></a>
 ## 73. Seviyan Kheer Recipe (Vermicelli Pudding)
 - **Canonical URL**: https://www.zaayka.in/recipe/seviyan-kheer
-- **Hindi Title**: सेवइयाँ खीर रेसिपी (सेवइयाँ पुडिंग)
+- **Hindi Title**: सेवइयाँ खीर रेसिपी (केसर व मेवा वर्मीसेली)
 - **Cuisine Region**: North Indian
 - **Category**: Festive Sweets
 - **Dietary Type**: Vegetarian
@@ -6515,9 +6515,9 @@ A: Refrigerate in a covered bowl for up to 2 days. Stir before serving; add a sp
 ---
 
 <a id="recipe-ukadiche-modak"></a>
-## 74. Ukadiche Modak Recipe (Steamed Rice Flour Modak)
+## 74. Ukadiche Modak Recipe (Rice Flour Dumplings)
 - **Canonical URL**: https://www.zaayka.in/recipe/ukadiche-modak
-- **Hindi Title**: उकड़ीचे मोदक रेसिपी (भापे चावल आटा मोदक)
+- **Hindi Title**: उकड़ीचे मोदक रेसिपी (चावल आटे व नारियल से पके)
 - **Cuisine Region**: Maharashtrian
 - **Category**: Festive Sweets
 - **Dietary Type**: Vegetarian
@@ -6570,16 +6570,16 @@ Modak moulds make shaping easier. By hand, keep the dough covered with a damp cl
 - **Storage & Reheating**: Best fresh. Reheat in a steamer for 2-3 minutes until hot through; do not microwave in a sealed box.
 
 ### Frequently Asked Questions (Kitchen FAQs)
-**Q: How long does it take to make Ukadiche Modak Recipe (Steamed Rice Flour Modak) and how do the built-in step timers work?**
-A: Ukadiche Modak Recipe (Steamed Rice Flour Modak) requires a total of 45 minutes (30 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+**Q: How long does it take to make Ukadiche Modak Recipe (Rice Flour Dumplings) and how do the built-in step timers work?**
+A: Ukadiche Modak Recipe (Rice Flour Dumplings) requires a total of 45 minutes (30 minutes of active prep and 15 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
 
-**Q: What are the key sensory cues and visual signs to know when Ukadiche Modak Recipe (Steamed Rice Flour Modak) is perfectly cooked?**
+**Q: What are the key sensory cues and visual signs to know when Ukadiche Modak Recipe (Rice Flour Dumplings) is perfectly cooked?**
 A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
 
-**Q: What are the key ingredient measurements and recommended substitutions for Ukadiche Modak Recipe (Steamed Rice Flour Modak)?**
+**Q: What are the key ingredient measurements and recommended substitutions for Ukadiche Modak Recipe (Rice Flour Dumplings)?**
 A: Core ingredients for 4 servings feature Rice Flour, Water, Milk, Desi Ghee. All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: Modak moulds make shaping easier. By hand, keep the dough covered with a damp cloth while you work so it does not dry and crack.
 
-**Q: How do I store leftover Ukadiche Modak Recipe (Steamed Rice Flour Modak) and what is the best reheating method?**
+**Q: How do I store leftover Ukadiche Modak Recipe (Rice Flour Dumplings) and what is the best reheating method?**
 A: Best fresh. Reheat in a steamer for 2-3 minutes until hot through; do not microwave in a sealed box.
 
 ---

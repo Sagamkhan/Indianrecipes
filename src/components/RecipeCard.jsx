@@ -31,7 +31,8 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   };
 
   const diet = getDietaryBadge(recipe?.dietary_type || 'veg');
-  const regionBadge = getRegionBadge(recipe);
+  const displayedTitle = getRecipeTitle(recipe);
+  const regionBadge = getRegionBadge(recipe, displayedTitle, currentLang);
 
   return (
     <div

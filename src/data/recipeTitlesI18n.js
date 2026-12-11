@@ -15,12 +15,12 @@ export function hasLatin(str) {
 export const SLUG_TO_EN_TITLE = {
   'gujarati-khaman-dhokla': 'Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)',
   'gulab-jamun': 'Soft Gulab Jamun from Milk Powder (Home Method)',
-  'karela-fry': 'Karela Fry (Bitter Gourd Stir-Fry, Less Bitter Home Style)',
+  'karela-fry': 'Karela Fry (Crispy Bitter Gourd, Home Style)',
   'veg-fried-rice': 'Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)',
-  'pav-bhaji': 'Mumbai Street Style Pav Bhaji with Butter-Toasted Pav',
+  'pav-bhaji': 'Mumbai Street Style Pav Bhaji with Toasted Buns',
   'mumbai-vada-pav': 'Mumbai Vada Pav with Dry Garlic Chutney',
   'veg-dum-biryani': 'Simple Vegetable Dum Biryani at Home',
-  'crispy-masala-dosa': 'Crispy Masala Dosa with Spiced Potato Masala',
+  'crispy-masala-dosa': 'Crispy Masala Dosa with Spiced Aloo Stuffing',
   'hyderabadi-dum-biryani': 'Hyderabadi Chicken Dum Biryani',
   'butter-chicken': 'Restaurant Style Butter Chicken',
   'paneer-butter-masala': 'Shahi Paneer Butter Masala',
@@ -54,7 +54,7 @@ export const SLUG_TO_EN_TITLE = {
   '10-minute-paneer-stuffed-besan-cheela': '10-Minute Paneer-Stuffed Besan Cheela',
   'bhandare-wali-aloo-tamatar-sabzi-cooker': 'Bhandare Wali Aloo Tamatar Sabzi',
   'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
-  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Double Tadka)',
+  'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Dual Tempering)',
   'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (7 Min)',
   'bina-oven-tandoori-paneer-tikka-on-tawa': 'Tandoori Paneer Tikka on Tawa (No Oven)',
   'halwai-style-crispy-khasta-moong-dal-kachori': 'Halwai Style Khasta Moong Dal Kachori',
@@ -77,7 +77,7 @@ export const SLUG_TO_HI_TITLE = {
   'gulab-jamun': 'मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका)',
   'karela-fry': 'करेला फ्राई (कम कड़वाहट, घर की विधि)',
   'veg-fried-rice': 'इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)',
-  'pav-bhaji': 'मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव)',
+  'pav-bhaji': 'मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन टोस्ट के साथ)',
   'mumbai-vada-pav': 'मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ)',
   'veg-dum-biryani': 'सरल वेजिटेबल दम बिरयानी (घर की विधि)',
   'crispy-masala-dosa': 'कुरकुरा मसाला दोसा (आलू भरावन के साथ)',
@@ -128,7 +128,7 @@ export const SLUG_TO_HI_TITLE = {
   'indori-kanda-poha-10-min-breakfast': 'इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता)',
   'royal-shahi-pulao': 'शाही वेज पुलाव (नवाबी केसरिया चावल)',
   'tikka-dum-biryani': 'पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)',
-  'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ चटनी)',
+  'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ)',
   'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)'
 };
 

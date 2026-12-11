@@ -8,6 +8,7 @@ import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 import { getTotalMins } from '../utils/recipeTime.js';
+import { getRegionBadge } from '../utils/recipeLabels';
 
 export default function AuthorPage({ onNavigate, onSelectRecipe }) {
   const { currentLang } = useLanguage();
@@ -275,7 +276,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
             >
               <div className="p-4 space-y-2">
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FCEEE3] text-[#C2410C] dark:bg-orange-950/60 dark:text-orange-300">
-                  {recipe.cuisine_region || 'Authentic Indian'}
+                  {getRegionBadge(recipe, isHi && recipe.title_hi ? recipe.title_hi : recipe.title, currentLang)}
                 </span>
                 <h3 className="font-bold text-sm text-[#1F2937] dark:text-white group-hover:text-[#F97316] transition line-clamp-2">
                   {isHi && recipe.title_hi ? recipe.title_hi : recipe.title}

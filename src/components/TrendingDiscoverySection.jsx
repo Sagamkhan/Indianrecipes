@@ -45,7 +45,7 @@ const TRENDING_DISCOVERY_ITEMS = [
     id: 'dhaba-style-yellow-dal-tadka-15-mins',
     tab: 'dhaba',
     path: '/recipe/dhaba-style-yellow-dal-tadka-15-mins',
-    enTitle: 'Dhaba Yellow Dal Tadka (Double Tadka)',
+    enTitle: 'Dhaba Yellow Dal Tadka (Dual Tempering)',
     hiTitle: 'ढाबा स्टाइल पीली दाल तड़का (15 मिनट)',
     enTag: 'Quick Cooker',
     hiTag: '15-मिनट कुकर',
