@@ -133,6 +133,9 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
                   src={rec.image_url}
                   alt={`${title} dish`}
                   slug={rec.slug}
+                  width={480}
+                  height={300}
+                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 32vw, 300px"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   containerClassName="w-full h-full"
                 />

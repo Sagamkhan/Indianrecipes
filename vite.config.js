@@ -70,11 +70,14 @@ export default defineConfig({
             if (id.includes('lucide-react')) {
               return 'vendor-lucide';
             }
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router') || id.includes('scheduler')) {
               return 'vendor-react';
             }
             if (id.includes('@supabase')) {
               return 'vendor-supabase';
+            }
+            if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils') || id.includes('hey-listen')) {
+              return 'vendor-admin-motion';
             }
             return 'vendor-libs';
           }

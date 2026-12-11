@@ -8,10 +8,18 @@ const getSupabaseConfig = () => {
   const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || 'https://demo-zaayka.supabase.co';
   const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy';
 
+  const isConfigured =
+    Boolean(supabaseUrl) &&
+    Boolean(supabaseAnonKey) &&
+    /^https:\/\//i.test(supabaseUrl) &&
+    !supabaseUrl.includes('demo-zaayka') &&
+    !supabaseUrl.includes('your-project-id') &&
+    !supabaseAnonKey.includes('.dummy');
+
   return { 
     supabaseUrl, 
     supabaseAnonKey, 
-    isConfigured: Boolean(customUrl || import.meta.env.VITE_SUPABASE_URL) 
+    isConfigured
   };
 };
 
@@ -19,9 +27,23 @@ export const { supabaseUrl, supabaseAnonKey, isConfigured } = getSupabaseConfig(
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-  }
+    persistSession: isConfigured,
+    autoRefreshToken: isConfigured,
+    detectSessionInUrl: isConfigured,
+  },
+  ...(isConfigured
+    ? {}
+    : {
+        global: {
+          fetch: () =>
+            Promise.resolve(
+              new Response('[]', {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' },
+              })
+            ),
+        },
+      }),
 });
 
 // Relational Tables Schema Definitions

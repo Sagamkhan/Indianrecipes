@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { supabaseUrl, updateSupabaseCredentials, isConfigured } from '../lib/supabase';
@@ -75,15 +74,13 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
                   <span className="text-xs font-bold text-neutral-500">
                     Switch Account / New OTP
                   </span>
-                  <motion.button
+                  <button
+                    type="button"
                     onClick={() => setShowOtpCardManually(false)}
-                    whileHover={{ x: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className="text-xs text-[#F97316] font-bold hover:underline"
+                    className="text-xs text-[#F97316] font-bold hover:underline active:scale-95 transition-transform cursor-pointer"
                   >
                     Back to Profile
-                  </motion.button>
+                  </button>
                 </div>
               )}
               {/* Pure white 16px rounded Email OTP Card */}

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { 
   Camera, Star, Upload, Check, ThumbsUp, X, Sparkles, 
   Heart, Image as ImageIcon, MessageSquare, ChevronRight,
@@ -470,7 +469,7 @@ export default function PhotoReviewSection({
           "COOKED BY OUR COMMUNITY" PHOTO STRIP (Horizontal Scroller)
          ========================================================================= */}
       {reviewsWithPhotos.length > 0 && (
-        <motion.div className="space-y-3">
+        <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
               <Camera className="w-4 h-4 text-[#F97316]" />
@@ -480,26 +479,22 @@ export default function PhotoReviewSection({
           </div>
 
           <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
-            {reviewsWithPhotos.map((rev, idx) => (
-              <motion.div
+            {reviewsWithPhotos.map((rev) => (
+              <div
                 key={rev.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
-                whileHover={{ scale: 1.05 }}
-                className="snap-start shrink-0 relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-neutral-800 shadow-sm cursor-pointer group"
+                className="snap-start shrink-0 relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-neutral-800 shadow-sm cursor-pointer group hover:scale-105 transition-transform duration-200"
               >
-                <img src={rev.photoUrl} alt={rev.userName} className="w-full h-full object-cover" />
+                <img src={rev.photoUrl} alt={rev.userName} loading="lazy" decoding="async" width={144} height={144} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-2 text-white">
                   <span className="text-[10px] font-bold line-clamp-1">{rev.userName}</span>
                   <div className="flex items-center text-amber-400 text-[9px]">
                     {'★'.repeat(rev.rating)}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* =========================================================================

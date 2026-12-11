@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, Clock, Users, Flame, Heart, Share2, ChefHat, 
   CheckCircle2, Circle, Sparkles, Printer, ShieldCheck, 
@@ -369,7 +368,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* Sticky section jump bar: Ingredients / Nutrition / Method / Reviews */}
       <nav
         aria-label="Jump to section"
-        className="sticky top-14 sm:top-16 z-30 px-3 sm:px-0 py-2 mb-1 bg-[#FDF8F2]/95 dark:bg-[#161616]/95 backdrop-blur border-b border-[#F3E5D8] dark:border-[#2E2E2E] overflow-x-auto"
+        className="sticky top-14 sm:top-16 z-30 px-3 sm:px-0 py-2 mb-1 bg-[#FDF8F2] dark:bg-[#161616] lg:bg-[#FDF8F2]/95 lg:dark:bg-[#161616]/95 lg:backdrop-blur border-b border-[#F3E5D8] dark:border-[#2E2E2E] overflow-x-auto"
       >
         <div className="flex gap-2 min-w-max">
           {[
@@ -430,17 +429,15 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       <div className="hidden lg:flex items-center justify-between gap-3 bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs">
         
         {/* Left Side: Crisp, Tappable ← Back Pill Button */}
-        <motion.button
+        <button
+          type="button"
           onClick={handleSmartBack}
-          whileHover={{ x: -3, scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.15 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer"
           title="Return to previous page"
         >
           <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
           <span>{t('back', 'Back')}</span>
-        </motion.button>
+        </button>
 
         {/* Right Side Quick Actions: Favorite (Heart), Share, Print / PDF Card */}
         <div className="flex items-center gap-2">
@@ -509,22 +506,20 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 via-black/20 to-transparent lg:hidden pointer-events-none" />
 
             {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style with >=48px touch targets) */}
-            <motion.button
+            <button
+              type="button"
               onClick={handleSmartBack}
-              whileHover={{ x: -2 }}
-              whileTap={{ scale: 0.92 }}
-              transition={{ duration: 0.15 }}
-              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md lg:hidden cursor-pointer"
+              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer lg:hidden"
               title="Back"
               aria-label="Back to previous page"
             >
               <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
-            </motion.button>
+            </button>
 
             <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden touch-row">
               <button
                 onClick={handleShare}
-                className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
+                className="w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
                 title="Share Recipe"
                 aria-label="Share Recipe"
               >
@@ -536,8 +531,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   toggleSaveRecipe(recipe.id);
                   showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
                 }}
-                className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
-                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/50 text-white'
+                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
+                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/75 text-white'
                 }`}
                 title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
                 aria-label="Favorite"
@@ -1851,16 +1846,14 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
       {/* Clean Bottom Return Link */}
       <div className="text-center pt-4">
-        <motion.button
+        <button
+          type="button"
           onClick={handleSmartBack}
-          whileHover={{ x: -2 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.15 }}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline min-h-[48px] px-4"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] hover:underline min-h-[48px] px-4 transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{t('backToRecipes', 'Back to Recipes & Collections')}</span>
-        </motion.button>
+        </button>
       </div>
 
       {/* Print Preview Modal */}
@@ -1884,7 +1877,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
          ========================================================================= */}
       <aside 
         aria-label="Start Cooking Action"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#161616]/95 backdrop-blur-xl border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-8px_25px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 lg:hidden"
       >
         <div className="flex flex-col min-w-0 pr-2">
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">

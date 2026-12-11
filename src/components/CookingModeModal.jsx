@@ -33,7 +33,17 @@ export default function CookingModeModal({ recipe, onClose }) {
   const [masterMute, setMasterMute] = useState(false);
   const [isAlarmRinging, setIsAlarmRinging] = useState(false);
   const [celebrationModalOpen, setCelebrationModalOpen] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(() => (typeof document !== 'undefined' ? !document.hidden : true));
   const wakeLockRef = useRef(null);
+
+  useEffect(() => {
+    const onVis = () => setIsPageVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      stopTimerCompleteAlarm();
+    };
+  }, []);
 
   // Reset timer on step change
   useEffect(() => {
@@ -43,10 +53,10 @@ export default function CookingModeModal({ recipe, onClose }) {
     setIsTimerRunning(false);
   }, [currentStepIndex, currentStep]);
 
-  // Timer interval countdown with Web Audio API Synthesizer
+  // Timer interval countdown with Web Audio API Synthesizer (pauses automatically when hidden)
   useEffect(() => {
     let interval = null;
-    if (isTimerRunning && timeLeft > 0) {
+    if (isTimerRunning && timeLeft > 0 && isPageVisible) {
       interval = setInterval(() => {
         setTimeLeft(prev => {
           const nextVal = prev - 1;
@@ -73,8 +83,10 @@ export default function CookingModeModal({ recipe, onClose }) {
       }
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.8 } });
     }
-    return () => clearInterval(interval);
-  }, [isTimerRunning, timeLeft, masterMute, tickSoundEnabled]);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isTimerRunning, timeLeft, masterMute, tickSoundEnabled, isPageVisible]);
 
   // Screen Wake Lock API
   useEffect(() => {

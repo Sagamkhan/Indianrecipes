@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { 
   Utensils, Moon, Sun, Printer, Clock, Minus, Plus, 
   Mic, MicOff, Volume2, VolumeX, CheckCircle2, Circle, 
@@ -157,8 +156,9 @@ export default function CookingModePage({
   // 5. Print Modal State (Mock / Preview for Prompt #7)
   const [printModalOpen, setPrintModalOpen] = useState(false);
 
-  // Screen Wake Lock API handling
+  // Screen Wake Lock API & Tab Visibility handling
   const wakeLockRef = useRef(null);
+  const [isPageVisible, setIsPageVisible] = useState(() => (typeof document !== 'undefined' ? !document.hidden : true));
 
   const requestWakeLock = async () => {
     if ('wakeLock' in navigator) {
@@ -193,6 +193,8 @@ export default function CookingModePage({
   useEffect(() => {
     requestWakeLock();
     const handleVisibilityChange = () => {
+      const visible = !document.hidden;
+      setIsPageVisible(visible);
       if (document.visibilityState === 'visible' && !wakeLockRef.current) {
         requestWakeLock();
       }
@@ -205,10 +207,10 @@ export default function CookingModePage({
     };
   }, []);
 
-  // Timer interval countdown with Web Audio API Synthesizer
+  // Timer interval countdown with Web Audio API Synthesizer (pauses automatically when hidden)
   useEffect(() => {
     let interval = null;
-    if (isTimerRunning && timerSeconds > 0) {
+    if (isTimerRunning && timerSeconds > 0 && isPageVisible) {
       interval = setInterval(() => {
         setTimerSeconds(prev => {
           const nextVal = prev - 1;
@@ -244,8 +246,10 @@ export default function CookingModePage({
       // Visual confetti celebration burst
       confetti({ particleCount: 60, spread: 75, origin: { y: 0.7 } });
     }
-    return () => clearInterval(interval);
-  }, [isTimerRunning, timerSeconds, masterMute, tickSoundEnabled]);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isTimerRunning, timerSeconds, masterMute, tickSoundEnabled, isPageVisible]);
 
   // Format digital countdown string mm:ss
   const formatDigitalTimer = (sec) => {
@@ -496,7 +500,8 @@ export default function CookingModePage({
           
           {/* Left Side: Crisp, Tappable ← Back Pill Button & Recipe Title */}
           <div className="flex items-center gap-3.5">
-            <motion.button
+            <button
+              type="button"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.history.length > 1) {
                   window.history.back();
@@ -506,15 +511,12 @@ export default function CookingModePage({
                   window.location.hash = `/recipe/${activeRecipe.slug || activeRecipe.id}`;
                 }
               }}
-              whileHover={{ x: -3, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.15 }}
-              className="inline-flex items-center gap-1.5 bg-white text-[#F97316] hover:bg-[#FCEEE3] border border-[#F3E5D8] hover:border-orange-400 font-bold rounded-full px-4 py-2 text-xs shadow-xs transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 bg-white text-[#F97316] hover:bg-[#FCEEE3] border border-[#F3E5D8] hover:border-orange-400 font-bold rounded-full px-4 py-2 text-xs shadow-xs transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer shrink-0"
               title="Return to previous page"
             >
               <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
               <span>Back</span>
-            </motion.button>
+            </button>
 
             <div>
               <div className="flex items-center gap-2">
