@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { 
   Flame, Search, Star, ChefHat, Users, Clock, Heart, 
   ArrowRight, Sparkles, Check, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Scale, 
@@ -1501,13 +1500,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
       {/* =========================================================================
           SECTION 3: INTERACTIVE "FESTIVAL & SPECIAL DAY MENU" (Direct to Proper Recipe)
       ========================================================================= */}
-      <motion.section
+      <section
         id="festival-section"
         className="space-y-6 scroll-mt-28 below-fold-section"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
       >
         
         {/* Header Row: Title, Subtitle & Direct Calendar Link */}
@@ -1698,7 +1693,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </div>
         )}
 
-      </motion.section>
+      </section>
 
       {/* =========================================================================
           SECTION 4: "FESTIVAL CALENDAR • FAMILY FAVORITES" RECIPE GRID

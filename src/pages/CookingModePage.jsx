@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { 
   Utensils, Moon, Sun, Printer, Clock, Minus, Plus, 
   Mic, MicOff, Volume2, VolumeX, CheckCircle2, Circle, 
@@ -501,7 +500,8 @@ export default function CookingModePage({
           
           {/* Left Side: Crisp, Tappable ← Back Pill Button & Recipe Title */}
           <div className="flex items-center gap-3.5">
-            <motion.button
+            <button
+              type="button"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.history.length > 1) {
                   window.history.back();
@@ -511,15 +511,12 @@ export default function CookingModePage({
                   window.location.hash = `/recipe/${activeRecipe.slug || activeRecipe.id}`;
                 }
               }}
-              whileHover={{ x: -3, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.15 }}
-              className="inline-flex items-center gap-1.5 bg-white text-[#F97316] hover:bg-[#FCEEE3] border border-[#F3E5D8] hover:border-orange-400 font-bold rounded-full px-4 py-2 text-xs shadow-xs transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 bg-white text-[#F97316] hover:bg-[#FCEEE3] border border-[#F3E5D8] hover:border-orange-400 font-bold rounded-full px-4 py-2 text-xs shadow-xs transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer shrink-0"
               title="Return to previous page"
             >
               <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
               <span>Back</span>
-            </motion.button>
+            </button>
 
             <div>
               <div className="flex items-center gap-2">

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Clock, Users, Heart, ChefHat, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import OptimizedImage from './OptimizedImage';
@@ -35,13 +34,8 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
   const regionBadge = getRegionBadge(recipe);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      whileHover={{ y: -5 }}
-      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 bg-white dark:bg-spice-darkCard border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-warm-lg"
+    <div
+      className="group rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-spice-darkCard border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-warm-lg"
     >
       
       {/* Top Media & Tags */}
@@ -133,28 +127,26 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
 
         {/* Action Buttons */}
         <div className="grid grid-cols-2 gap-2 mt-3.5">
-          <motion.button
+          <button
+            type="button"
             onClick={() => onSelectRecipe(recipe)}
-            whileTap={{ scale: 0.96 }}
-            transition={{ duration: 0.1 }}
-            className="py-2 px-3 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-orange-300 dark:hover:border-orange-500/50 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-all duration-200 text-center cursor-pointer"
+            className="py-2 px-3 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-orange-300 dark:hover:border-orange-500/50 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-transform duration-150 active:scale-95 text-center cursor-pointer"
           >
             {t('viewStepByStep', 'View Step-by-Step Recipe →')}
-          </motion.button>
-          <motion.button
+          </button>
+          <button
+            type="button"
             onClick={() => openCookingMode(recipe)}
-            whileTap={{ scale: 0.96 }}
-            transition={{ duration: 0.1 }}
-            className="py-2 px-3 rounded-xl bg-gradient-to-r from-zaayka-600 to-orange-500 hover:from-zaayka-700 hover:to-orange-600 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-warm hover:shadow-warm-lg hover-shine-sweep cursor-pointer"
+            className="py-2 px-3 rounded-xl bg-gradient-to-r from-zaayka-600 to-orange-500 hover:from-zaayka-700 hover:to-orange-600 text-white text-xs font-bold transition-transform duration-150 active:scale-95 flex items-center justify-center gap-1.5 shadow-warm hover:shadow-warm-lg hover-shine-sweep cursor-pointer"
           >
             <ChefHat className="w-3.5 h-3.5" />
             <span>Cook Mode</span>
-          </motion.button>
+          </button>
         </div>
 
       </div>
 
-    </motion.div>
+    </div>
   );
 });
 

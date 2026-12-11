@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import EmailOtpLoginCard from '../components/EmailOtpLoginCard';
 import { 
@@ -31,16 +30,14 @@ export default function LoginPage({ onNavigate }) {
       
       {/* Top Back navigation */}
       <div className="mb-6 flex items-center justify-between">
-        <motion.button
+        <button
+          type="button"
           onClick={handleNavigateHome}
-          whileHover={{ x: -3 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.15 }}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-zaayka-600 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-zaayka-600 transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
-        </motion.button>
+        </button>
 
         <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />

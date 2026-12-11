@@ -76,6 +76,9 @@ export default defineConfig({
             if (id.includes('@supabase')) {
               return 'vendor-supabase';
             }
+            if (id.includes('framer-motion')) {
+              return 'vendor-admin-motion';
+            }
             return 'vendor-libs';
           }
           if (id.includes('src/data/recipeSummaries')) {
