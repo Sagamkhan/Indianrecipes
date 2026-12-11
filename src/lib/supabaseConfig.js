@@ -12,7 +12,9 @@ export function getSupabaseConfig() {
   const isConfigured =
     Boolean(supabaseUrl) &&
     Boolean(supabaseAnonKey) &&
+    /^https:\/\//i.test(supabaseUrl) &&
     !supabaseUrl.includes('demo-zaayka') &&
+    !supabaseUrl.includes('your-project-id') &&
     !supabaseAnonKey.includes('.dummy');
 
   return { supabaseUrl, supabaseAnonKey, isConfigured };
