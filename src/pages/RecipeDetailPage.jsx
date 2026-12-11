@@ -572,11 +572,28 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   {recipe.dietary_type === 'veg' ? t('vegetarian', 'Vegetarian') : t('nonVegetarian', 'Non-Vegetarian')}
                 </span>
 
-                {(recipe.dietary_tags || []).slice(0, 2).map((tag, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
-                    {tag}
-                  </span>
-                ))}
+                {(recipe.dietary_tags || []).filter(tag => {
+                  if (recipe.dietary_type === 'veg' && (tag === 'Vegetarian' || tag === 'शाकाहारी')) return false;
+                  if (recipe.dietary_type === 'nonveg' && (tag === 'Non-Vegetarian' || tag === 'मांसाहारी')) return false;
+                  return true;
+                }).slice(0, 2).map((tag, idx) => {
+                  const tagMap = {
+                    'Vegetarian': t('vegetarian', 'Vegetarian'),
+                    'Non-Vegetarian': t('nonVegetarian', 'Non-Vegetarian'),
+                    'Vegan': t('vegan', 'Vegan'),
+                    'Gluten-Free': t('glutenFree', 'Gluten-Free'),
+                    'High Fiber': t('highFiber', 'High Fiber'),
+                    'Dairy Free': t('dairyFree', 'Dairy Free'),
+                    'High Protein': t('highProtein', 'High Protein'),
+                    'Family Feast': t('familyFeast', 'Family Feast'),
+                  };
+                  const displayTag = tagMap[tag] || tag;
+                  return (
+                    <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
+                      {displayTag}
+                    </span>
+                  );
+                })}
               </div>
 
               {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO: 20-65 chars) */}
@@ -607,14 +624,18 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 <span className="inline-flex items-center gap-1">
                   <span>{currentLang === 'hi' ? 'प्रकाशित:' : 'Published:'}</span>
                   <time dateTime={recipe.date_published || '2026-11-20'}>
-                    {recipe.date_published || '2026-11-20'}
+                    {currentLang === 'hi' && recipe.date_published
+                      ? new Date(recipe.date_published + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                      : (recipe.date_published || '2026-11-20')}
                   </time>
                 </span>
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">
                   <span>{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last Updated:'}</span>
                   <time dateTime={recipe.date_modified || '2026-11-20'}>
-                    {recipe.date_modified || '2026-11-20'}
+                    {currentLang === 'hi' && recipe.date_modified
+                      ? new Date(recipe.date_modified + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                      : (recipe.date_modified || '2026-11-20')}
                   </time>
                 </span>
               </div>
@@ -832,19 +853,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs text-center">
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'तैयारी' : 'Prep Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {prepTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {prepTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'पकाना' : 'Cook Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 {cookTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 {cookTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ {totalTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ {totalTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'सर्विंग्स' : 'Servings'}</span>
-            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ {servings}P</span>
+            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ {servings}{currentLang === 'hi' ? ' लोग' : 'P'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कठिनाई' : 'Difficulty'}</span>
@@ -861,21 +882,21 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👃</span>
-              <span>{currentLang === 'hi' ? 'सुगंध संकेत (Aroma)' : 'Key Aroma Profile'}</span>
+              <span>{currentLang === 'hi' ? 'सुगंध संकेत' : 'Key Aroma Profile'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.aroma}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>🥣</span>
-              <span>{currentLang === 'hi' ? 'बनावट संकेत (Texture)' : 'Texture & Consistency'}</span>
+              <span>{currentLang === 'hi' ? 'बनावट संकेत' : 'Texture & Consistency'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.texture}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👁️</span>
-              <span>{currentLang === 'hi' ? 'दृश्य संकेत (Visual)' : 'Visual Doneness Milestone'}</span>
+              <span>{currentLang === 'hi' ? 'दृश्य संकेत' : 'Visual Doneness Milestone'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.visual}</p>
           </div>
@@ -1647,7 +1668,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <p className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
             <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</span>{' '}
             <time dateTime={recipe.date_modified || recipe.date_published || '2026-11-20'}>
-              {new Date(recipe.date_modified || recipe.date_published || '2026-11-20').toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+              {new Date((recipe.date_modified || recipe.date_published || '2026-11-20') + 'T00:00:00').toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: currentLang === 'hi' ? 'long' : 'short', year: 'numeric' })}
             </time>
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4">

@@ -184,6 +184,12 @@ export const TRANSLATIONS = {
     auspiciousOn: "Auspicious on:",
     vegetarian: "Vegetarian",
     nonVegetarian: "Non-Vegetarian",
+    vegan: "Vegan",
+    glutenFree: "Gluten-Free",
+    highFiber: "High Fiber",
+    dairyFree: "Dairy Free",
+    highProtein: "High Protein",
+    familyFeast: "Family Feast",
 
     // Extended Homepage Keys
     heroHeadline: "Indian Recipes & Dishes | Paneer, Biryani, Dal & More | Zaayka",
@@ -495,6 +501,12 @@ export const TRANSLATIONS = {
     auspiciousOn: "विशेष अवसर:",
     vegetarian: "शाकाहारी",
     nonVegetarian: "मांसाहारी",
+    vegan: "वीगन",
+    glutenFree: "ग्लूटन-मुक्त",
+    highFiber: "उच्च फाइबर",
+    dairyFree: "डेयरी-मुक्त",
+    highProtein: "उच्च प्रोटीन",
+    familyFeast: "पारिवारिक दावत",
 
     // Extended Homepage Keys
     heroHeadline: "भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका",
