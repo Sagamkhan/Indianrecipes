@@ -371,8 +371,8 @@ export default function HomeLowerSections({
   return (
     <>
       {/* SECTION 2: WHAT'S IN MY FRIDGE */}
-      <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-5 sm:space-y-6 w-full max-w-full box-border below-fold-section">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
+      <section className="glass-surface rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-5 sm:space-y-6 w-full max-w-full box-border below-fold-section">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-orange-200/45 dark:border-white/10 pb-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#9A3412] dark:text-orange-300 text-[11px] font-bold mb-1 shadow-sm border border-[#F5DDD0] dark:border-white/10">
               <Sparkles className="w-3.5 h-3.5 text-[#9A3412]" />
@@ -512,7 +512,7 @@ export default function HomeLowerSections({
                         e.preventDefault();
                         onSelectRecipe(r);
                       }}
-                      className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-warm-lg transition-transform duration-300 hover:-translate-y-1 flex flex-col justify-between group block cursor-pointer"
+                      className="glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 flex flex-col justify-between group block cursor-pointer"
                     >
                       <div>
                         <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
@@ -669,10 +669,10 @@ export default function HomeLowerSections({
                   setFestivalDisplayCount(8);
                   window.dispatchEvent(new CustomEvent('zaayka:filter-festival', { detail: { categoryId: cat.id } }));
                 }}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-2xs ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
                   isActive
-                    ? 'bg-[#C2410C] text-white shadow-warm'
-                    : 'bg-white dark:bg-[#1E1E1E] text-neutral-800 dark:text-neutral-200 border border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-[#C2410C]'
+                    ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white shadow-warm'
+                    : 'glass-pill text-neutral-800 dark:text-neutral-200 hover:border-[#C2410C]'
                 }`}
               >
                 <span>{cat.icon}</span>
@@ -685,7 +685,7 @@ export default function HomeLowerSections({
         {(() => {
           const currentCat = FESTIVAL_CATEGORIES.find((c) => c.id === activeCategory) || FESTIVAL_CATEGORIES[0];
           return (
-            <div className="flex items-center justify-between bg-white dark:bg-[#1E1E1E] px-4 py-2.5 rounded-2xl border border-[#F3E5D8] dark:border-white/10 text-xs shadow-sm">
+            <div className="flex items-center justify-between glass-surface px-4 py-2.5 rounded-2xl text-xs">
               <div className="flex items-center gap-2 font-bold text-[#1F2937] dark:text-neutral-200">
                 <span className="text-base">{currentCat.icon}</span>
                 <span>{getLocalizedFestivalLabel(currentCat.id, currentCat.label, currentLang)}</span>
@@ -723,7 +723,7 @@ export default function HomeLowerSections({
                   e.preventDefault();
                   handleCookThisRecipe(rec);
                 }}
-                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-transform duration-300 cursor-pointer flex flex-col justify-between block"
+                className="group glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 cursor-pointer flex flex-col justify-between block"
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
@@ -793,7 +793,7 @@ export default function HomeLowerSections({
             <button
               type="button"
               onClick={() => setFestivalDisplayCount((prev) => prev + 8)}
-              className="px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1E1E] hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-100 hover:text-[#9A3412] dark:hover:text-orange-400 font-bold text-xs sm:text-sm border border-neutral-300 dark:border-neutral-700 shadow-xs transition-colors duration-200 flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-full glass-pill hover:border-[#C2410C]/45 text-neutral-800 dark:text-neutral-100 hover:text-[#9A3412] dark:hover:text-orange-400 font-bold text-xs sm:text-sm transition-colors duration-200 flex items-center gap-2 cursor-pointer"
             >
               <span>{currentLang === 'hi' ? `और त्योहार रेसिपीज़ देखें (${displayedFestivalRecipes.length - festivalDisplayCount} शेष)` : `Show More Festival Recipes (${displayedFestivalRecipes.length - festivalDisplayCount} remaining)`}</span>
               <ChevronDown className="w-4 h-4" />
@@ -804,7 +804,7 @@ export default function HomeLowerSections({
 
       {/* SECTION 4: FAMILY FAVORITES */}
       <section className="space-y-6 below-fold-section">
-        <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
+        <div className="flex items-center justify-between border-b border-orange-200/45 dark:border-white/10 pb-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white tracking-tight">
               {t('familyFavoritesTitle', 'Festival Calendar • Family Favorites')}
@@ -842,7 +842,7 @@ export default function HomeLowerSections({
                   e.preventDefault();
                   onSelectRecipe(card);
                 }}
-                className="group bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-transform duration-300 cursor-pointer flex flex-col justify-between"
+                className="group glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
@@ -860,10 +860,10 @@ export default function HomeLowerSections({
                       e.preventDefault();
                       handleHeartClick(e, card.id);
                     }}
-                    className={`absolute top-3 left-3 z-10 p-2 rounded-full transition-colors duration-200 cursor-pointer ${
+                    className={`absolute top-3 left-3 z-10 p-2 rounded-full transition-colors duration-200 cursor-pointer border ${
                       isSaved
-                        ? 'bg-[#C2410C] text-white shadow-md'
-                        : 'bg-black/60 hover:bg-black/80 text-white'
+                        ? 'bg-[#C2410C] text-white border-orange-300/40 shadow-md'
+                        : 'bg-black/50 backdrop-blur-xs border-white/25 hover:bg-black/75 text-white'
                     } ${isPopped ? 'animate-heart-pop' : ''}`}
                     title={isSaved ? 'Saved to Favorites' : 'Save to Favorites'}
                     aria-label="Save to Favorites"
@@ -879,7 +879,7 @@ export default function HomeLowerSections({
                     </h3>
                   </div>
 
-                  <div className="pt-3 border-t border-[#F3E5D8]/70 dark:border-neutral-800 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
+                  <div className="pt-3 border-t border-orange-200/40 dark:border-white/10 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
                       <span>{formatTimeDisplay(`${getTotalMins(card)} min`, currentLang)}</span>
@@ -907,7 +907,7 @@ export default function HomeLowerSections({
       <TrendingDiscoverySection onNavigate={onNavigate} className="below-fold-section" />
 
       {/* SECTION 5: TRUST & CREDIBILITY */}
-      <section id="trust-section" className="bg-white dark:bg-[#1E1E1E] rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm space-y-6 sm:space-y-8 w-full max-w-full box-border below-fold-section">
+      <section id="trust-section" className="glass-surface rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8 w-full max-w-full box-border below-fold-section">
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold shadow-2xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
@@ -1082,7 +1082,7 @@ export default function HomeLowerSections({
 
       {/* SECTION 6: WHAT ZAAYKA OFFERS */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 below-fold-section">
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm p-6 sm:p-8 space-y-5">
+        <div className="glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
           <div className="space-y-2">
             <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-white">
               {currentLang === 'hi' ? 'ज़ायका क्या है?' : 'What Zaayka Offers'}

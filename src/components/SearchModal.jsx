@@ -23,15 +23,15 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
 
   return (
     <div 
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4 animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-2xl bg-white dark:bg-brand-darkCard rounded-2xl shadow-2xl border border-brand-border dark:border-brand-darkBorder overflow-hidden"
+        className="w-full max-w-2xl glass-modal rounded-3xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Header Input */}
-        <div className="flex items-center gap-3 p-4 border-b border-brand-border dark:border-brand-darkBorder">
+        <div className="flex items-center gap-3 p-4 border-b border-orange-200/45 dark:border-white/10">
           <Search className="w-5 h-5 text-zaayka-600 shrink-0" />
           <input
             type="text"

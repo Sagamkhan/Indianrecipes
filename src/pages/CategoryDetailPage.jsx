@@ -228,8 +228,8 @@ export default function CategoryDetailPage({
               }}
               className={`px-3 py-1 rounded-full text-[11px] font-bold border transition ${
                 isActive
-                  ? 'bg-[#C2410C] text-white border-[#C2410C]'
-                  : 'bg-white dark:bg-[#1E1E1E] text-neutral-700 dark:text-neutral-300 border-[#F3E5D8] dark:border-[#2E2E2E] hover:border-[#C2410C] hover:text-[#C2410C]'
+                  ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border-orange-300/40 shadow-warm'
+                  : 'glass-pill text-neutral-700 dark:text-neutral-200 hover:border-[#C2410C] hover:text-[#C2410C]'
               }`}
             >
               {isHi ? link.hi : link.en}
@@ -253,7 +253,7 @@ export default function CategoryDetailPage({
                   onSelectRecipe(rec);
                 }
               }}
-              className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] p-4 cursor-pointer hover:-translate-y-1 hover:shadow-lg transition space-y-3 block"
+              className="glass-card-interactive rounded-2xl overflow-hidden p-4 cursor-pointer hover:-translate-y-1 space-y-3 block"
             >
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
                 <RecipeImage

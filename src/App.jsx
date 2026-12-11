@@ -10,6 +10,7 @@ import SEOHead from './components/SEOHead';
 import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from './utils/routes';
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
+import { prefetchRouteForPath, warmCoreChunksOnIdle } from './utils/prefetchRoutes';
 import { ShoppingBag } from 'lucide-react';
 
 import lazyWithRetry from './utils/lazyWithRetry';
@@ -51,12 +52,12 @@ const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'));
 const ChangelogPage = lazyWithRetry(() => import('./pages/ChangelogPage'));
 const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
 
-// Lightweight & sleek warm loader for Suspense fallback
+// Lightweight frosted glass skeleton loader for instant-feeling route transitions
 function LightweightLoader() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[35vh] py-12 space-y-3">
-      <div className="w-8 h-8 border-3 border-orange-200 border-t-[#F97316] rounded-full animate-spin" />
-      <span className="text-xs font-semibold text-neutral-500 tracking-wide">Loading Zaayka...</span>
+    <div className="glass-surface rounded-3xl p-6 sm:p-8 min-h-[32vh] flex flex-col items-center justify-center space-y-3 animate-pulse">
+      <div className="w-9 h-9 rounded-full border-[3px] border-orange-200/80 dark:border-orange-900/50 border-t-[#C2410C] animate-spin" />
+      <span className="text-xs font-bold text-[#9A3412] dark:text-orange-300 tracking-wide">Opening Zaayka...</span>
     </div>
   );
 }
@@ -173,6 +174,29 @@ function AppContent() {
     return () => {
       window.removeEventListener('hashchange', handleLocationChange);
       window.removeEventListener('popstate', handleLocationChange);
+    };
+  }, []);
+
+  // Warm highest-traffic route chunks on browser idle for zero-lag clicks
+  useEffect(() => {
+    return warmCoreChunksOnIdle();
+  }, []);
+
+  // Prefetch secondary route chunks on link hover/touch before click completes
+  useEffect(() => {
+    const handleLinkIntent = (e) => {
+      const anchor = e.target?.closest?.('a');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (href && (href.startsWith('/') || href.startsWith('#/'))) {
+        prefetchRouteForPath(href);
+      }
+    };
+    document.addEventListener('pointerover', handleLinkIntent, { passive: true });
+    document.addEventListener('touchstart', handleLinkIntent, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', handleLinkIntent);
+      document.removeEventListener('touchstart', handleLinkIntent);
     };
   }, []);
 
@@ -530,7 +554,7 @@ function AppContent() {
   const isAdminRoute = coreRoute.startsWith(ADMIN_BASE_ROUTE) || coreRoute.startsWith('/admin');
 
   return (
-    <div className={`min-h-screen flex flex-col w-full max-w-full overflow-x-hidden ${isAdminRoute ? '' : 'bg-brand-bg dark:bg-brand-darkBg text-brand-charcoal dark:text-neutral-100'} transition-colors font-sans`}>
+    <div className={`min-h-screen flex flex-col w-full max-w-full overflow-x-hidden ${isAdminRoute ? '' : 'text-brand-charcoal dark:text-neutral-100'} transition-colors font-sans`}>
       {/* Protect Hidden Admin Portal globally from indexing */}
       {isAdminRoute && <SEOHead title="Zaayka Control Portal" noindex={true} />}
       

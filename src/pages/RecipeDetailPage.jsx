@@ -427,13 +427,13 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           1. PROMINENT TOP BACK BUTTON ACTION BAR (Desktop Only — Mobile uses Floating Image Buttons)
       ========================================================================= */}
-      <div className="hidden lg:flex items-center justify-between gap-3 bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs">
+      <div className="hidden lg:flex items-center justify-between gap-3 glass-bar p-2.5 sm:p-3 rounded-2xl border">
         
         {/* Left Side: Crisp, Tappable ← Back Pill Button */}
         <button
           type="button"
           onClick={handleSmartBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-pill hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] transition-transform duration-150 hover:-translate-x-0.5 active:scale-95 cursor-pointer"
           title="Return to previous page"
         >
           <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
@@ -445,7 +445,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           {/* Share Button */}
           <button
             onClick={handleShare}
-            className="p-2 sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="p-2 sm:px-3 sm:py-2 rounded-full glass-pill hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
             title="Share Recipe"
           >
             <Share2 className="w-4 h-4" />
@@ -455,7 +455,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           {/* Print / PDF Card Button */}
           <button
             onClick={() => setPrintModalOpen(true)}
-            className="p-2 sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="p-2 sm:px-3 sm:py-2 rounded-full glass-pill hover:border-[#F97316] text-neutral-700 dark:text-neutral-300 hover:text-[#F97316] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
             title="Print or Download PDF Recipe Card"
           >
             <Printer className="w-4 h-4" />
@@ -471,7 +471,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             className={`p-2 sm:px-3.5 sm:py-2 rounded-full border transition flex items-center gap-1.5 cursor-pointer shadow-xs ${
               isSaved
                 ? 'bg-rose-500 text-white border-rose-500 shadow-rose-200 dark:shadow-none'
-                : 'bg-white dark:bg-[#2A2A2A] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-neutral-700 dark:text-neutral-300 hover:text-rose-500 border-[#F3E5D8] dark:border-[#383838]'
+                : 'glass-pill hover:border-rose-300 text-neutral-700 dark:text-neutral-300 hover:text-rose-500'
             }`}
             title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
           >
@@ -486,7 +486,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           2. COMPLETE RECIPE HERO & QUICK-SPECS OVERVIEW (Edge-to-Edge on Mobile)
       ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] sm:rounded-3xl overflow-hidden border-0 sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm">
+      <div className="glass-surface sm:rounded-3xl overflow-hidden">
         
         {/* Split Grid for Hero: Image on Top/Left, Info on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
@@ -669,7 +669,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 px-3 sm:px-0">
         
         {/* Box 1: Prep Time */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+        <div className="p-4 rounded-2xl glass-card-interactive text-center space-y-1">
           <Clock className="w-5 h-5 text-[#F97316] mx-auto" />
           <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
             {t('prepTime', 'Prep Time')}
@@ -680,7 +680,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         </div>
 
         {/* Box 2: Cook Time */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+        <div className="p-4 rounded-2xl glass-card-interactive text-center space-y-1">
           <Flame className="w-5 h-5 text-amber-500 mx-auto" />
           <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
             {t('cookTime', 'Cook Time')}
@@ -691,7 +691,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         </div>
 
         {/* Box 3: Difficulty */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+        <div className="p-4 rounded-2xl glass-card-interactive text-center space-y-1">
           <ChefHat className="w-5 h-5 text-emerald-500 mx-auto" />
           <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
             {t('difficulty', 'Difficulty')}
@@ -702,7 +702,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         </div>
 
         {/* Box 4: Servings */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-xs text-center space-y-1">
+        <div className="p-4 rounded-2xl glass-card-interactive text-center space-y-1">
           <Users className="w-5 h-5 text-[#F97316] mx-auto" />
           <span className="text-[10px] text-neutral-400 uppercase font-black tracking-wider block">
             {t('servings', 'Servings')}
@@ -715,7 +715,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       </div>
 
       {/* Time breakdown: active work separated from passive soak/rest/dum timers */}
-      <div className="mx-3 sm:mx-0 mt-3 rounded-2xl bg-[#FFF8F3] dark:bg-neutral-900/50 border border-[#F3E5D8] dark:border-neutral-800 p-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
+      <div className="mx-3 sm:mx-0 mt-3 rounded-2xl glass-surface p-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
         <p className="font-black text-[#C2410C] dark:text-orange-400 text-sm">
           {currentLang === 'hi' ? 'समय का स्पष्ट विवरण' : 'Time breakdown'}
         </p>
@@ -751,8 +751,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           FROM OUR KITCHEN: WHY THIS RECIPE WORKS & CULINARY INSIGHTS
       ========================================================================= */}
-      <section className="bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-5">
-        <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-4">
+      <section className="glass-surface p-4 sm:p-6 lg:p-8 sm:rounded-3xl space-y-5">
+        <div className="flex items-center justify-between border-b border-orange-200/45 dark:border-white/10 pb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/40 text-[#F97316] flex items-center justify-center font-bold">
               <ChefHat className="w-5 h-5" />
@@ -894,17 +894,17 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       ========================================================================= */}
       <section 
         id="quick-dish-facts" 
-        className="quick-dish-summary bg-gradient-to-br from-[#FFF9F2] to-[#FFF3E8] dark:from-[#1E1A17] dark:to-[#261E18] p-4 sm:p-6 sm:rounded-3xl border-y sm:border border-orange-200/80 dark:border-orange-950/60 shadow-none sm:shadow-warm space-y-4"
+        className="quick-dish-summary glass-surface p-4 sm:p-6 sm:rounded-3xl space-y-4"
         aria-label={currentLang === 'hi' ? 'त्वरित रेसिपी सारांश' : 'Quick Dish Summary'}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-orange-200/60 dark:border-neutral-800 pb-3">
+        <div className="flex items-center justify-between gap-3 border-b border-orange-200/50 dark:border-white/10 pb-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#F97316] shrink-0" />
             <h2 className="text-base sm:text-lg font-black text-[#1F2937] dark:text-white">
               {currentLang === 'hi' ? 'त्वरित रेसिपी सारांश • मुख्य तथ्य' : 'Quick Recipe Summary • Key Facts'}
             </h2>
           </div>
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100/90 dark:bg-orange-950/60 text-[#C2410C] dark:text-orange-400 uppercase tracking-wider">
             {currentLang === 'hi' ? 'मुख्य रेसिपी तथ्य' : 'Quick Recipe Facts'}
           </span>
         </div>
@@ -923,19 +923,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
         {/* Quick Metric Snapshot Pills */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+          <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
             <span className="font-black text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {totalTimeMins} mins</span>
           </div>
-          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+          <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल खर्च' : 'Estimated Cost'}</span>
             <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.totalCost} ({servings}P)</span>
           </div>
-          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+          <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'प्रति व्यक्ति' : 'Per Serving'}</span>
             <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.costPerPerson} / person</span>
           </div>
-          <div className="bg-white/90 dark:bg-[#181310] p-2.5 rounded-xl border border-orange-200/50 dark:border-neutral-800 text-center">
+          <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कठिनाई' : 'Difficulty'}</span>
             <span className="font-black text-neutral-800 dark:text-neutral-200 text-sm">📊 {recipe.difficulty || 'Medium'}</span>
           </div>
@@ -945,10 +945,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           3. DETAILED & INTERACTIVE INGREDIENTS SECTION (With Auto-Scaler & Tips)
       ========================================================================= */}
-      <div id="ingredients" className="scroll-mt-28 bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
+      <div id="ingredients" className="scroll-mt-28 glass-surface p-4 sm:p-6 lg:p-8 sm:rounded-3xl space-y-6">
         
         {/* Header with Title & Servings Stepper */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-orange-200/45 dark:border-white/10 pb-5">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#F97316]" />
@@ -1140,10 +1140,10 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
       {/* =========================================================================
           4. ULTRA-DETAILED STEP-BY-STEP METHOD (5 to 8 Deep Steps with Tips & Cautions)
       ========================================================================= */}
-      <div id="method" className="scroll-mt-28 bg-white dark:bg-[#1E1E1E] p-4 sm:p-6 lg:p-8 sm:rounded-3xl border-y sm:border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-none sm:shadow-warm space-y-6">
+      <div id="method" className="scroll-mt-28 glass-surface p-4 sm:p-6 lg:p-8 sm:rounded-3xl space-y-6">
         
         {/* Method Header with Progress Bar & Rasoi Mode Action */}
-        <div className="space-y-3 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-5">
+        <div className="space-y-3 border-b border-orange-200/45 dark:border-white/10 pb-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">

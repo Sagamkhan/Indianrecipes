@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { getLocalizedFestivalLabel } from '../utils/localizationFormatters';
 import { stripLangPrefix, addLangPrefix } from '../utils/routes';
+import { prefetchRouteForPath } from '../utils/prefetchRoutes';
 
 const LanguageSelectorModal = lazy(() => import('./LanguageSelectorModal'));
 
@@ -112,7 +113,7 @@ const Header = React.memo(function Header({
           Row 2: 3D Festival & Special Day Menu Bar
          ===================================================================== */}
       <header 
-        className={`sticky top-0 z-40 bg-[#FDF8F2]/98 dark:bg-[#161616]/98 border-b border-[#F3E5D8] dark:border-[#2E2E2E] transition-all duration-300 safe-area-top w-full max-w-full overflow-hidden ${
+        className={`sticky top-0 z-40 glass-bar border-b transition-all duration-300 safe-area-top w-full max-w-full overflow-hidden ${
           scrolled ? 'shadow-md dark:shadow-neutral-950/40' : 'shadow-none'
         }`}
       >
@@ -141,28 +142,30 @@ const Header = React.memo(function Header({
                 return (
                   <button
                     key={link.id}
+                    onMouseEnter={() => prefetchRouteForPath(link.path)}
+                    onTouchStart={() => prefetchRouteForPath(link.path)}
                     onClick={() => navigate(link.path)}
-                    className={`relative px-3.5 py-2 whitespace-nowrap transition-colors duration-150 rounded-lg group cursor-pointer ${
+                    className={`relative px-3.5 py-2 whitespace-nowrap transition-colors duration-150 rounded-xl group cursor-pointer ${
                       isActive 
-                        ? 'text-[#C2410C] dark:text-white font-bold' 
-                        : 'text-neutral-700 dark:text-[#A1A1AA] hover:text-[#C2410C] dark:hover:text-[#FB923C]'
+                        ? 'text-[#C2410C] dark:text-white font-bold bg-orange-500/10 dark:bg-white/10' 
+                        : 'text-neutral-700 dark:text-[#A1A1AA] hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:bg-white/50 dark:hover:bg-white/5'
                     }`}
                   >
                     <span>{label}</span>
                     {/* Animated Sliding Orange Underline */}
                     {isActive ? (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-[#C2410C] rounded-full transition-all duration-300" />
+                      <span className="absolute bottom-0.5 left-3 right-3 h-[2.5px] bg-[#C2410C] rounded-full transition-all duration-300" />
                     ) : (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2.5px] bg-transparent group-hover:bg-[#C2410C]/40 rounded-full transition-all duration-200" />
+                      <span className="absolute bottom-0.5 left-3 right-3 h-[2.5px] bg-transparent group-hover:bg-[#C2410C]/40 rounded-full transition-all duration-200" />
                     )}
                   </button>
                 );
               })}
               <details className="relative group">
-                <summary className="cursor-pointer list-none px-3.5 py-2 whitespace-nowrap rounded-lg hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors duration-150">
+                <summary className="cursor-pointer list-none px-3.5 py-2 whitespace-nowrap rounded-xl hover:bg-white/50 dark:hover:bg-white/5 hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors duration-150">
                   {currentLang === 'hi' ? 'श्रेणियाँ ▾' : 'Categories ▾'}
                 </summary>
-                <div className="absolute left-0 top-full z-30 mt-1 w-56 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] p-2 shadow-lg grid gap-1">
+                <div className="absolute left-0 top-full z-30 mt-1.5 w-56 rounded-2xl glass-modal p-2 grid gap-1">
                   {CATEGORY_NAV_ITEMS.map((cat) => {
                     const catPath = localizedPath(cat.path);
                     return (
@@ -170,7 +173,7 @@ const Header = React.memo(function Header({
                         key={cat.id}
                         href={catPath}
                         onClick={(e) => { e.preventDefault(); navigate(catPath); }}
-                        className="block px-2 py-1.5 rounded-lg text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-[#FCEEE3] dark:hover:bg-neutral-800 hover:text-[#C2410C]"
+                        className="block px-2.5 py-1.5 rounded-xl text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-[#FCEEE3]/80 dark:hover:bg-white/10 hover:text-[#C2410C] transition"
                       >
                         {currentLang === 'hi' ? cat.labelHi : cat.labelEn}
                       </a>
@@ -186,7 +189,8 @@ const Header = React.memo(function Header({
               {/* Quick Search Icon Button (Desktop/Tablet — Mobile uses dedicated Bottom Nav Search) */}
               <button
                 onClick={onOpenSearch}
-                className="hidden md:flex w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
+                onMouseEnter={() => prefetchRouteForPath('/recipes')}
+                className="hidden md:flex w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full glass-pill hover:border-[#C2410C]/45 text-neutral-700 dark:text-neutral-200 items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
                 title="Search Recipes & Spices"
                 aria-label="Search"
               >
@@ -198,7 +202,7 @@ const Header = React.memo(function Header({
                 href={currentLang === 'hi' ? (stripLangPrefix(currentRoute || '/') || '/') : addLangPrefix(stripLangPrefix(currentRoute || '/') || '/', 'hi')}
                 hrefLang={currentLang === 'hi' ? 'en' : 'hi'}
                 data-lang-switch={currentLang === 'hi' ? 'en' : 'hi'}
-                className="h-8 sm:h-[38px] px-2.5 sm:px-3 rounded-full bg-[#FCEEE3] dark:bg-orange-950/40 hover:bg-[#F9DEC9] dark:hover:bg-orange-900/50 text-[#C2410C] dark:text-orange-300 border border-[#F3E5D8] dark:border-orange-800/40 flex items-center gap-1 text-xs font-extrabold whitespace-nowrap transition-all duration-200"
+                className="h-8 sm:h-[38px] px-2.5 sm:px-3 rounded-full bg-[#FCEEE3]/85 dark:bg-orange-950/45 hover:bg-[#F9DEC9] dark:hover:bg-orange-900/50 text-[#C2410C] dark:text-orange-300 border border-white/80 dark:border-orange-800/40 flex items-center gap-1 text-xs font-extrabold whitespace-nowrap transition-all duration-200 shadow-2xs"
                 title={currentLang === 'hi' ? 'Switch to English' : 'हिंदी में पढ़ें (Zaayka Hindi)'}
               >
                 <span>{currentLang === 'hi' ? 'EN' : 'हिंदी'}</span>
@@ -207,7 +211,7 @@ const Header = React.memo(function Header({
               {/* Dynamic Smart Language Selector Button */}
               <button
                 onClick={() => setLanguageModalOpen(true)}
-                className="h-8 sm:h-[38px] px-2 sm:px-3 rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] hover:border-orange-300 dark:hover:border-orange-500/50 text-neutral-800 dark:text-neutral-100 flex items-center gap-1 sm:gap-1.5 transition-all duration-200 cursor-pointer border border-[#F3E5D8] dark:border-[#2E2E2E] bg-white/90 dark:bg-neutral-800/90 shadow-2xs hover:shadow-xs hover:scale-102 active:scale-98"
+                className="h-8 sm:h-[38px] px-2 sm:px-3 rounded-full glass-pill hover:border-orange-300 dark:hover:border-orange-500/50 text-neutral-800 dark:text-neutral-100 flex items-center gap-1 sm:gap-1.5 transition-all duration-200 cursor-pointer hover:scale-102 active:scale-98"
                 title={`Change Language (Current: ${languageObj.name})`}
                 aria-label="Change Language"
               >
@@ -220,7 +224,8 @@ const Header = React.memo(function Header({
               {/* Favorites Heart Icon (hidden on mobile, visible on tablet & desktop) */}
               <button
                 onClick={() => navigate('/family-favorites')}
-                className="hidden sm:flex relative w-[38px] h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-200 items-center justify-center transition-colors cursor-pointer"
+                onMouseEnter={() => prefetchRouteForPath('/family-favorites')}
+                className="hidden sm:flex relative w-[38px] h-[38px] rounded-full glass-pill hover:border-[#C2410C]/45 text-neutral-700 dark:text-neutral-200 items-center justify-center transition-colors cursor-pointer"
                 title="Favorites"
                 aria-label="Favorites"
               >
@@ -235,7 +240,7 @@ const Header = React.memo(function Header({
               {/* Dark Mode Toggle Icon (hidden on mobile, visible on tablet & desktop) */}
               <button
                 onClick={() => setDarkMode(!darkMode)}
-                className="hidden sm:flex w-[38px] h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] items-center justify-center transition-colors cursor-pointer"
+                className="hidden sm:flex w-[38px] h-[38px] rounded-full glass-pill hover:border-[#C2410C]/45 items-center justify-center transition-colors cursor-pointer"
                 title="Toggle Dark Mode"
                 aria-label="Dark Mode"
               >
@@ -249,7 +254,8 @@ const Header = React.memo(function Header({
               {/* Circular Orange User Avatar (hidden on mobile, visible on tablet & desktop) */}
               <button
                 onClick={() => navigate('/history')}
-                className="hidden sm:flex w-[38px] h-[38px] rounded-full bg-[#C2410C] text-white font-black text-xs sm:text-sm items-center justify-center shadow-xs hover:ring-2 hover:ring-orange-400 transition cursor-pointer select-none"
+                onMouseEnter={() => prefetchRouteForPath('/history')}
+                className="hidden sm:flex w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#EA580C] to-[#C2410C] text-white font-black text-xs sm:text-sm items-center justify-center shadow-warm hover:ring-2 hover:ring-orange-400 transition cursor-pointer select-none"
                 title="User Account"
               >
                 {user?.avatar_initial || 'A'}
@@ -258,7 +264,7 @@ const Header = React.memo(function Header({
               {/* Mobile: Clean hamburger menu icon */}
               <button
                 onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
-                className="lg:hidden w-9 h-9 sm:w-[38px] sm:h-[38px] rounded-full hover:bg-[#FCEEE3] dark:hover:bg-[#2E2E2E] text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition cursor-pointer"
+                className="lg:hidden w-9 h-9 sm:w-[38px] sm:h-[38px] rounded-full glass-pill text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition cursor-pointer"
                 aria-label="Open Navigation Menu"
               >
                 {mobileDrawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -270,10 +276,10 @@ const Header = React.memo(function Header({
         </div>
 
         {/* =====================================================================
-            ROW 2 — 3D Festival & Special Day Menu Bar (Only on Homepage)
+            ROW 2 — Glassy Festival & Special Day Menu Bar (Only on Homepage)
            ===================================================================== */}
         {(!currentRoute || currentRoute === '/' || currentRoute === '') && (
-          <div className="w-full max-w-full border-t border-[#F3E5D8] dark:border-[#262626] bg-[#FFF8F1]/95 dark:bg-[#1A1A1A]/95 py-2 px-3 sm:px-6 shadow-2xs overflow-hidden">
+          <div className="w-full max-w-full border-t border-white/60 dark:border-white/10 bg-white/45 dark:bg-black/25 py-2 px-3 sm:px-6 overflow-hidden">
             <div className="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none scrollbar-hide py-1 flex-nowrap">
               <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300 shrink-0 mr-1 select-none">
                 <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
@@ -289,10 +295,10 @@ const Header = React.memo(function Header({
                       e.preventDefault();
                       handleFestivalClick(item.id);
                     }}
-                    className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-colors duration-200 cursor-pointer select-none ${
+                    className={`group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer select-none ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border border-[#9A3412] border-b-[3px] border-b-[#7C2D12] shadow-warm'
-                        : 'bg-gradient-to-b from-white to-[#FFF5EC] dark:from-neutral-800 dark:to-neutral-900 text-neutral-800 dark:text-neutral-200 border border-orange-200/90 dark:border-neutral-700 border-b-[3px] border-b-orange-300 dark:border-b-neutral-600 shadow-xs hover:from-orange-50 hover:to-orange-100 hover:text-[#9A3412]'
+                        ? 'bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-white border border-orange-300/40 shadow-warm'
+                        : 'glass-pill text-neutral-800 dark:text-neutral-200 hover:border-[#C2410C]/45 hover:text-[#9A3412] dark:hover:text-orange-300'
                     }`}
                   >
                     <span className="text-sm transition-transform duration-200 group-hover:scale-125 inline-block">{item.icon}</span>
@@ -306,20 +312,20 @@ const Header = React.memo(function Header({
       </header>
 
       {/* =====================================================================
-          Smooth Slide-over Navigation Drawer (Mobile)
+          Smooth Frosted Glass Slide-over Navigation Drawer (Mobile)
          ===================================================================== */}
       {mobileDrawerOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-black/60 lg:hidden flex justify-end animate-fade-in"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden flex justify-end animate-fade-in"
           onClick={() => setMobileDrawerOpen(false)}
         >
           <div 
-            className="w-4/5 max-w-sm h-full bg-[#FDF8F2] dark:bg-[#161616] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto animate-fade-up"
+            className="w-4/5 max-w-sm h-full glass-modal rounded-none rounded-l-3xl p-6 flex flex-col justify-between overflow-y-auto animate-fade-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
               {/* Drawer Header: Official Zaayka Logo next to close (X) button */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E]">
+              <div className="flex items-center justify-between pb-4 border-b border-orange-200/50 dark:border-white/10">
                 <div 
                   onClick={() => { navigate('/'); setMobileDrawerOpen(false); }}
                   className="notranslate flex items-center gap-2.5 cursor-pointer select-none hover:scale-105 transition-transform"
@@ -329,7 +335,7 @@ const Header = React.memo(function Header({
                 </div>
                 <button
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-1.5 rounded-lg text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                  className="p-1.5 rounded-xl glass-pill text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
