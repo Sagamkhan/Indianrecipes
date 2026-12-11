@@ -245,7 +245,7 @@ export default function PhotoReviewSection({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#C2410C] dark:text-orange-300 text-xs font-bold mb-2 shadow-2xs">
-            <Camera className="w-3.5 h-3.5 text-[#F97316]" />
+            <Camera className="w-3.5 h-3.5 text-[#C2410C]" />
             <span>Real-Time Home Cook Photos</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] dark:text-white tracking-tight">
@@ -259,7 +259,7 @@ export default function PhotoReviewSection({
         {/* CTA: "+ Add Your Photo & Review" Button */}
         <button
           onClick={() => setShowForm(!showForm)}
-          className="group px-5 py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center justify-center gap-2 transition cursor-pointer self-start sm:self-auto hover-shine-sweep active:scale-95"
+          className="group px-5 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center justify-center gap-2 transition cursor-pointer self-start sm:self-auto hover-shine-sweep active:scale-95"
         >
           <Camera className="w-4 h-4" />
           <span>{showForm ? 'Close Review Form' : '+ I Made This! (Add Photo)'}</span>
@@ -283,10 +283,10 @@ export default function PhotoReviewSection({
           REAL-TIME PHOTO REVIEW SUBMISSION FORM (Expands smoothly)
          ========================================================================= */}
       {showForm && (
-        <form onSubmit={handlePostReview} className="p-6 sm:p-8 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border-2 border-dashed border-[#F97316]/40 space-y-5 animate-fade-down">
+        <form onSubmit={handlePostReview} className="p-6 sm:p-8 rounded-2xl bg-[#FDF8F2] dark:bg-neutral-900 border-2 border-dashed border-[#C2410C]/40 space-y-5 animate-fade-down">
           <div className="flex items-center justify-between border-b border-[#F3E5D8] dark:border-neutral-800 pb-3">
             <h3 className="text-base font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F97316]" />
+              <Sparkles className="w-4 h-4 text-[#C2410C]" />
               <span>Share Your Cooking Result</span>
             </h3>
             <span className="text-xs text-[#6B7280]">Real home cooks only • No fake reviews</span>
@@ -299,7 +299,7 @@ export default function PhotoReviewSection({
             </label>
 
             {photoPreview ? (
-              <div className="relative w-full max-w-sm aspect-[16/10] rounded-2xl overflow-hidden border-2 border-[#F97316] shadow-md group">
+              <div className="relative w-full max-w-sm aspect-[16/10] rounded-2xl overflow-hidden border-2 border-[#C2410C] shadow-md group">
                 <img src={photoPreview} alt="Your cooked dish preview" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-3">
                   <button
@@ -321,9 +321,9 @@ export default function PhotoReviewSection({
             ) : (
               <div 
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full p-6 sm:p-8 rounded-2xl border-2 border-dashed border-[#F3E5D8] dark:border-neutral-700 hover:border-[#F97316] bg-white dark:bg-[#1E1E1E] flex flex-col items-center justify-center gap-2 text-center cursor-pointer transition group"
+                className="w-full p-6 sm:p-8 rounded-2xl border-2 border-dashed border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C] bg-white dark:bg-[#1E1E1E] flex flex-col items-center justify-center gap-2 text-center cursor-pointer transition group"
               >
-                <div className="w-12 h-12 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 text-[#F97316] flex items-center justify-center group-hover:scale-110 transition shadow-xs">
+                <div className="w-12 h-12 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 text-[#C2410C] flex items-center justify-center group-hover:scale-110 transition shadow-xs">
                   <Camera className="w-6 h-6 stroke-[2]" />
                 </div>
                 <div>
@@ -350,7 +350,7 @@ export default function PhotoReviewSection({
           {/* 2. Interactive 5-Star Rating Selector */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-[#1F2937] dark:text-neutral-200">
-              ⭐ Your Rating: <span className="text-[#F97316] font-bold">{getRatingLabel(hoverRating || rating)}</span>
+              ⭐ Your Rating: <span className="text-[#C2410C] font-bold">{getRatingLabel(hoverRating || rating)}</span>
             </label>
             <div className="flex items-center gap-1 text-neutral-300 dark:text-neutral-700">
               {[1, 2, 3, 4, 5].map((star) => (
@@ -390,8 +390,8 @@ export default function PhotoReviewSection({
                     onClick={() => toggleTag(tag)}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer border ${
                       isSelected
-                        ? 'bg-[#F97316] text-white border-[#F97316] shadow-2xs'
-                        : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#F97316]'
+                        ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-2xs'
+                        : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C]'
                     }`}
                   >
                     {tag}
@@ -413,7 +413,7 @@ export default function PhotoReviewSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Priya Sharma"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#C2410C]"
               />
             </div>
             <div>
@@ -425,7 +425,7 @@ export default function PhotoReviewSection({
                 value={kitchenTip}
                 onChange={(e) => setKitchenTip(e.target.value)}
                 placeholder="e.g., I added a pinch of toasted kasuri methi!"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#C2410C]"
               />
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function PhotoReviewSection({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="How was the taste? Was the cooking mode timer helpful? Did your family like it?"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#C2410C]"
             />
           </div>
 
@@ -456,7 +456,7 @@ export default function PhotoReviewSection({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center gap-2 transition cursor-pointer hover-shine-sweep active:scale-95"
+              className="px-6 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs font-bold shadow-warm hover:shadow-warm-hover flex items-center gap-2 transition cursor-pointer hover-shine-sweep active:scale-95"
             >
               <Upload className="w-4 h-4" />
               <span>{isSubmitting ? 'Posting Review...' : 'Post Photo Review →'}</span>
@@ -472,7 +472,7 @@ export default function PhotoReviewSection({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#1F2937] dark:text-white flex items-center gap-2">
-              <Camera className="w-4 h-4 text-[#F97316]" />
+              <Camera className="w-4 h-4 text-[#C2410C]" />
               <span>Cooked by Our Community ({reviewsWithPhotos.length} Photos)</span>
             </h3>
             <span className="text-[11px] text-[#6B7280]">Tap any photo to view full size</span>
@@ -529,8 +529,8 @@ export default function PhotoReviewSection({
               onClick={() => setActiveFilter(f.id)}
               className={`px-3 py-1.5 rounded-full border transition cursor-pointer text-xs ${
                 activeFilter === f.id
-                  ? 'bg-[#F97316] text-white border-[#F97316] shadow-2xs font-bold'
-                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#F97316]'
+                  ? 'bg-[#C2410C] text-white border-[#C2410C] shadow-2xs font-bold'
+                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-[#F3E5D8] dark:border-neutral-700 hover:border-[#C2410C]'
               }`}
             >
               {f.label}
@@ -635,7 +635,7 @@ export default function PhotoReviewSection({
                   onClick={() => handleHelpfulClick(rev.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition cursor-pointer ${
                     helpfulVoted[rev.id]
-                      ? 'bg-orange-100 text-[#F97316] font-bold dark:bg-orange-950/60'
+                      ? 'bg-orange-100 text-[#C2410C] font-bold dark:bg-orange-950/60'
                       : 'hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500'
                   }`}
                 >

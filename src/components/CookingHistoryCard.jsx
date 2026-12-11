@@ -134,8 +134,8 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
   return (
     <div className={`bg-white dark:bg-[#1E1E1E] rounded-[16px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md shadow-orange-950/5 overflow-hidden transition-all duration-200 ${className}`}>
       
-      {/* 1. Top Header Bar: Solid vibrant orange (#F97316) */}
-      <div className="w-full bg-[#F97316] text-white px-6 py-4 flex items-center justify-between">
+      {/* 1. Top Header Bar: Solid vibrant orange (#C2410C) */}
+      <div className="w-full bg-[#C2410C] text-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center backdrop-blur-xs">
             <CalendarIcon className="w-4 h-4 text-white stroke-[2.5]" />
@@ -181,7 +181,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
               {currentMonthIndex !== 9 || currentYear !== 2024 ? (
                 <button
                   onClick={handleResetToOctober2024}
-                  className="text-[10px] text-[#F97316] font-bold hover:underline"
+                  className="text-[10px] text-[#C2410C] font-bold hover:underline"
                 >
                   Back to October 2024
                 </button>
@@ -239,7 +239,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
                   onClick={() => handleDayClick(cell.day)}
                   className={`min-h-[50px] sm:min-h-[58px] flex flex-col items-center justify-start rounded-xl p-0.5 cursor-pointer transition select-none ${
                     isSelected 
-                      ? 'ring-2 ring-[#F97316] bg-orange-100/60 dark:bg-orange-950/40' 
+                      ? 'ring-2 ring-[#C2410C] bg-orange-100/60 dark:bg-orange-950/40' 
                       : hasCooked 
                       ? 'hover:bg-orange-50/80 dark:hover:bg-neutral-700/50' 
                       : 'hover:bg-neutral-100/60 dark:hover:bg-neutral-700/30'
@@ -248,7 +248,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
                 >
                   {/* Date number badge */}
                   {hasCooked ? (
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#F97316] text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#C2410C] text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs">
                       {cell.day}
                     </div>
                   ) : (
@@ -272,11 +272,11 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
           {selectedDayFilter !== null && (
             <div className="pt-2 flex items-center justify-between border-t border-[#E8DCCF] dark:border-neutral-700 text-xs">
               <span className="text-neutral-700 dark:text-neutral-200 font-medium">
-                Filtered by: <strong className="text-[#F97316] font-bold">{selectedDayFilter} {MONTH_NAMES[currentMonthIndex]}</strong> ({displayedActivities.length} dish)
+                Filtered by: <strong className="text-[#C2410C] font-bold">{selectedDayFilter} {MONTH_NAMES[currentMonthIndex]}</strong> ({displayedActivities.length} dish)
               </span>
               <button
                 onClick={() => setSelectedDayFilter(null)}
-                className="text-xs text-[#F97316] font-bold hover:underline"
+                className="text-xs text-[#C2410C] font-bold hover:underline"
               >
                 Clear Filter ✕
               </button>
@@ -291,7 +291,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
           {/* Section Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-[#FCEEE3] dark:bg-neutral-800 flex items-center justify-center text-[#F97316]">
+              <div className="w-6 h-6 rounded-md bg-[#FCEEE3] dark:bg-neutral-800 flex items-center justify-center text-[#C2410C]">
                 <FileText className="w-3.5 h-3.5" />
               </div>
               <h3 className="text-sm font-extrabold text-neutral-900 dark:text-white tracking-tight">
@@ -318,7 +318,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
                     <button
                       type="button"
                       onClick={() => setSelectedDayFilter(null)}
-                      className="px-3.5 py-1.5 rounded-full bg-[#F97316] hover:bg-orange-600 text-white font-bold text-[11px] transition shadow-xs cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#C2410C] hover:bg-orange-600 text-white font-bold text-[11px] transition shadow-xs cursor-pointer"
                     >
                       Show All Month Dishes
                     </button>
@@ -382,7 +382,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
         <div className="rounded-xl p-3.5 sm:p-4 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/30 flex items-center justify-between gap-3">
           
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#F97316]/10 dark:bg-amber-900/50 flex items-center justify-center shrink-0 text-[#F97316]">
+            <div className="w-8 h-8 rounded-lg bg-[#C2410C]/10 dark:bg-amber-900/50 flex items-center justify-center shrink-0 text-[#C2410C]">
               <BarChart3 className="w-4 h-4 stroke-[2.5]" />
             </div>
             <div>
@@ -401,7 +401,7 @@ export default function CookingHistoryCard({ className = '', onSelectRecipe }) {
               setShowFullHistory(prev => !prev);
               setSelectedDayFilter(null);
             }}
-            className="text-xs sm:text-sm font-bold text-[#F97316] hover:underline cursor-pointer flex items-center gap-1 shrink-0 transition"
+            className="text-xs sm:text-sm font-bold text-[#C2410C] hover:underline cursor-pointer flex items-center gap-1 shrink-0 transition"
           >
             <span>{showFullHistory ? 'Show top 4 ↑' : 'View full history →'}</span>
           </button>

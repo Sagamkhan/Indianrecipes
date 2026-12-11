@@ -534,10 +534,12 @@ function AppContent() {
       {/* Protect Hidden Admin Portal globally from indexing */}
       {isAdminRoute && <SEOHead title="Zaayka Control Portal" noindex={true} />}
       
-      {/* 100% Guaranteed Global DOM Auto-Translator (Powered by Gemini API) */}
-      <Suspense fallback={null}>
-        <GlobalTranslator />
-      </Suspense>
+      {/* Dynamic DOM Auto-Translator (loaded only for non-English views) */}
+      {currentLang !== 'en' && (
+        <Suspense fallback={null}>
+          <GlobalTranslator />
+        </Suspense>
+      )}
 
       {/* Top Navigation Bar */}
       {!isAdminRoute && (

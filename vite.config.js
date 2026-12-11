@@ -57,27 +57,49 @@ export default defineConfig({
     strictPort: true,
     cors: true,
   },
+  esbuild: {
+    legalComments: 'none',
+    minifyIdentifiers: true,
+    minifySyntax: true,
+    minifyWhitespace: true,
+  },
   build: {
     target: 'es2020',
     cssCodeSplit: true,
     cssMinify: true,
     minify: 'esbuild',
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          (d) =>
+            !d.includes('vendor-admin') &&
+            !d.includes('vendor-supabase') &&
+            !d.includes('recipe-data')
+        ),
+    },
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('lucide-react')) {
+            if (id.includes('/framer-motion/') || id.includes('/motion-dom/') || id.includes('/motion-utils/')) {
+              return 'vendor-admin-motion';
+            }
+            if (id.includes('/lucide-react/')) {
               return 'vendor-lucide';
             }
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router') || id.includes('scheduler')) {
+            if (
+              id.includes('/node_modules/react/') ||
+              id.includes('/node_modules/react-dom/') ||
+              id.includes('/node_modules/react-router/') ||
+              id.includes('/node_modules/react-router-dom/') ||
+              id.includes('/node_modules/scheduler/') ||
+              id.includes('/node_modules/@remix-run/')
+            ) {
               return 'vendor-react';
             }
-            if (id.includes('@supabase')) {
+            if (id.includes('/@supabase/')) {
               return 'vendor-supabase';
-            }
-            if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils') || id.includes('hey-listen')) {
-              return 'vendor-admin-motion';
             }
             return 'vendor-libs';
           }

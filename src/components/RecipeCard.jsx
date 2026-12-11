@@ -111,13 +111,13 @@ const RecipeCard = React.memo(function RecipeCard({ recipe, onSelectRecipe }) {
         </p>
 
         {/* Metrics Row */}
-        <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="flex items-center justify-between text-[11px] text-neutral-600 dark:text-neutral-300 pt-2 border-t border-neutral-100 dark:border-neutral-800">
           <span className="flex items-center gap-1 font-medium">
-            <Clock className="w-3.5 h-3.5 text-zaayka-600" />
+            <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
             {getTotalMins(recipe)} {t('mins', 'mins')}
           </span>
           <span className="flex items-center gap-1 font-medium">
-            <Users className="w-3.5 h-3.5 text-amber-500" />
+            <Users className="w-3.5 h-3.5 text-amber-700" />
             {recipe.servings} {t('servings', 'servings')}
           </span>
           <span className="font-semibold text-zaayka-700 dark:text-zaayka-400">

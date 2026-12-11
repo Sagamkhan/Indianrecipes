@@ -442,59 +442,78 @@ function buildHomepageRootHtml(lang = 'en') {
   });
 
   return `
-<header class="bg-white dark:bg-[#1E1E1E] border-b border-[#F3E5D8] py-4 px-4 sm:px-8">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400 font-black text-2xl tracking-tight">Zaayka</a>
-    <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 text-xs font-bold text-neutral-700 dark:text-neutral-200">
-      <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400">${isHi ? 'होम' : 'Home'}</a>
-      <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'All Recipes'}</a>
-      <details class="relative group">
-        <summary class="cursor-pointer list-none hover:text-[#C2410C] py-1">${isHi ? 'श्रेणियाँ ▾' : 'Categories ▾'}</summary>
-        <div class="absolute left-0 top-full z-20 mt-1 w-56 rounded-xl border border-[#F3E5D8] bg-white dark:bg-[#1E1E1E] p-2 shadow-lg grid gap-1">
-          <a href="${prefix}/category/paneer-recipes" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'पनीर' : 'Paneer'}</a>
-          <a href="${prefix}/category/biryani-rice-dishes-recipes" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'बिरयानी और पुलाव' : 'Biryani & Pulao'}</a>
-          <a href="${prefix}/category/dal-sabzi-recipes" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'दाल और सब्ज़ी' : 'Dal & Sabzi'}</a>
-          <a href="${prefix}/category/street-food-chaat" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'स्ट्रीट फूड और स्नैक्स' : 'Street Food & Snacks'}</a>
-          <a href="${prefix}/category/mithai-sweets-recipes" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'मिठाई और व्रत' : 'Mithai & Vrat'}</a>
-          <a href="${prefix}/category/non-veg-curries-recipes" class="block px-2 py-1.5 rounded hover:bg-[#FCEEE3] dark:hover:bg-neutral-800">${isHi ? 'नॉन-वेज' : 'Non-Veg'}</a>
-        </div>
-      </details>
-      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'स्मार्ट फ्रिज' : 'Fridge Finder'}</a>
-      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
-      <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About Us'}</a>
-      <a href="${isHi ? '/' : '/hi'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'English' : 'हिंदी'}</a>
-    </nav>
+<header class="sticky top-0 z-40 bg-[#FDF8F2] dark:bg-[#161616] border-b border-[#F3E5D8] dark:border-[#2E2E2E] w-full max-w-full overflow-hidden">
+  <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+      <a href="${isHi ? '/hi' : '/'}" class="flex items-center gap-2 text-[#C2410C] dark:text-orange-400 font-black text-xl sm:text-2xl tracking-tight shrink-0">
+        <img src="/zaayka-logo.webp" alt="Zaayka" width="40" height="40" class="h-8 w-8 sm:h-10 sm:w-10 object-contain shrink-0" />
+        <span>Zaayka</span>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-4 text-xs font-semibold text-neutral-700 dark:text-neutral-200">
+        <a href="${isHi ? '/hi' : '/'}" class="text-[#C2410C] dark:text-orange-400 font-bold">${isHi ? 'होम' : 'Home'}</a>
+        <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="hover:text-[#C2410C]">${isHi ? 'सभी रेसिपीज़' : 'Recipes'}</a>
+        <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="hover:text-[#C2410C]">${isHi ? 'मेरा फ्रिज' : 'My Fridge'}</a>
+        <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="hover:text-[#C2410C]">${isHi ? 'त्योहार' : 'Festivals'}</a>
+        <a href="${isHi ? '/hi/about' : '/about'}" class="hover:text-[#C2410C]">${isHi ? 'हमारे बारे में' : 'About'}</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="${isHi ? '/' : '/hi'}" class="h-8 sm:h-[38px] px-3 rounded-full bg-[#FCEEE3] text-[#9A3412] border border-[#F3E5D8] flex items-center text-xs font-extrabold">${isHi ? 'EN' : 'हिंदी'}</a>
+      </div>
+    </div>
+  </div>
+  <div class="w-full max-w-full border-t border-[#F3E5D8] bg-[#FFF8F1] py-2 px-3 sm:px-6 overflow-hidden">
+    <div class="w-full max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-1 flex-nowrap text-xs font-extrabold">
+      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C2410C] text-white">✨ ${isHi ? 'सभी खास' : 'All Specials'}</a>
+      <a href="${isHi ? '/hi/festival/diwali-special-recipes' : '/festival/diwali-special-recipes'}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-800 border border-orange-200">🪔 ${isHi ? 'दिवाली' : 'Diwali'}</a>
+      <a href="${isHi ? '/hi/festival/eid-special-recipes' : '/festival/eid-special-recipes'}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-800 border border-orange-200">🌙 ${isHi ? 'ईद स्पेशल' : 'Eid Special'}</a>
+      <a href="${isHi ? '/hi/festival/holi-special-recipes' : '/festival/holi-special-recipes'}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-800 border border-orange-200">🎨 ${isHi ? 'होली' : 'Holi'}</a>
+    </div>
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-  <!-- Hero Section with Single Heading -->
-  <section class="text-center max-w-3xl mx-auto space-y-4">
-    <span class="inline-block px-3 py-1 rounded-full bg-[#FCEEE3] text-[#9A3412] text-xs font-bold tracking-wide">
-      ✨ ${isHi ? 'घरेलू रसोई के लिए बनी भारतीय रेसिपीज़' : 'Recipes Built for Home Kitchens'}
-    </span>
-    <h1 class="text-3xl sm:text-5xl font-black text-[#1F2937] dark:text-white tracking-tight leading-tight">
-      ${isHi ? 'भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका' : 'Indian Recipes &amp; Dishes | Paneer, Biryani, Dal &amp; More | Zaayka'}
-    </h1>
-    <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-      ${isHi
-        ? 'हर चरण में स्टेप टाइमर का पालन करें, और सर्विंग अपने परिवार के अनुसार बदलें। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, सामग्री, समय और संकेत हर रेसिपी में पहले से स्पष्ट दिए जाते हैं।'
-        : 'Follow step timers at every stage, and adjust servings for your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, each recipe spells out ingredients, timings and cues before you start.'
-      }
-    </p>
-    <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto">
-      ${isHi ? HI : EN}
-    </p>
-    <div class="flex flex-wrap justify-center gap-3 pt-2">
-      <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-5 py-2.5 rounded-lg bg-[#C2410C] text-white font-bold text-xs hover:bg-[#9A3412] transition shadow-sm">
-        ${isHi ? `सभी रेसिपीज़ देखें (${INITIAL_RECIPES.length})` : `Explore All Recipes (${INITIAL_RECIPES.length})`}
-      </a>
-      <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
-        ${isHi ? 'स्मार्ट फ्रिज इंग्रेडिएंट मैच' : 'Smart Fridge Ingredient Matcher'}
-      </a>
-      <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] text-neutral-800 dark:text-neutral-200 font-bold text-xs hover:border-[#C2410C] transition">
-        ${isHi ? 'त्योहार कैलेंडर' : 'Festival Calendar'}
-      </a>
+<main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 space-y-8 sm:space-y-12">
+  <!-- Split Hero Matching Live Layout & Early LCP Image Paint -->
+  <section class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] shadow-warm p-4 sm:p-8 lg:p-10 w-full max-w-full box-border">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-3.5 sm:space-y-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-tight">
+            ${isHi ? 'भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य | ज़ायका' : 'Indian Recipes &amp; Dishes | Paneer, Biryani, Dal &amp; More | Zaayka'}
+          </h1>
+          <p class="text-lg sm:text-2xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight">
+            ${isHi ? 'शाही दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}
+          </p>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl">
+          ${isHi
+            ? 'हर चरण में स्टेप टाइमर का पालन करें, और सर्विंग अपने परिवार के अनुसार बदलें। चाहे आप पनीर रेसिपी, दम बिरयानी या कुकर दाल ढूंढ रहे हों, सामग्री, समय और संकेत हर रेसिपी में पहले से स्पष्ट दिए जाते हैं।'
+            : 'Follow step timers at every stage, and adjust servings for your family. Whether you want a paneer recipe, a weekend dum biryani recipe or a quick cooker dal, each recipe spells out ingredients, timings and cues before you start.'}
+        </p>
+        <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
+          ${isHi ? HI : EN}
+        </p>
+        <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+          <a href="${isHi ? '/hi/recipes' : '/recipes'}" class="px-4 py-2 rounded-full bg-[#C2410C] text-white hover:bg-[#9A3412] transition">
+            ${isHi ? `सभी रेसिपीज़ देखें (${INITIAL_RECIPES.length})` : `Explore All Recipes (${INITIAL_RECIPES.length})`}
+          </a>
+          <a href="${isHi ? '/hi/pantry/recipes-by-ingredients' : '/pantry/recipes-by-ingredients'}" class="px-4 py-2 rounded-full bg-white border border-[#F3E5D8] text-neutral-800 hover:border-[#C2410C] transition">
+            ${isHi ? 'स्मार्ट फ्रिज मैचर' : 'Smart Fridge Matcher'}
+          </a>
+          <a href="${isHi ? '/hi/festivals' : '/festivals'}" class="px-4 py-2 rounded-full bg-white border border-[#F3E5D8] text-neutral-800 hover:border-[#C2410C] transition">
+            ${isHi ? 'त्योहार कैलेंडर' : 'Festival Calendar'}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
+        <a href="${isHi ? '/hi/recipe/hyderabadi-dum-biryani' : '/recipe/hyderabadi-dum-biryani'}" class="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 bg-[#1F2937] block">
+          <img src="/images/recipes/hyderabadi-dum-biryani-card.webp" srcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" width="400" height="500" fetchpriority="high" loading="eager" decoding="sync" alt="${isHi ? 'हैदराबादी चिकन दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}" class="w-full h-full object-cover" />
+          <div class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/80 border border-white/20 rounded-2xl p-3 sm:p-4 text-white space-y-2">
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C] text-white">${isHi ? '👑 देश का #1 वायरल व्यंजन' : '👑 National #1 Viral Dish'}</span>
+            <h2 class="text-base sm:text-lg font-black leading-tight text-white">${isHi ? 'शाही हैदराबादी दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}</h2>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -980,8 +999,14 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
   <article class="space-y-6">
     <figure class="rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FCEEE3] dark:bg-neutral-800">
       ${recipe.image_url
-        ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(heroAlt)}" ${recipe.image_placeholder ? 'width="800" height="600"' : 'width="1200" height="750"'} loading="eager" fetchpriority="high" class="w-full h-auto max-h-[460px] object-cover" />`
-        : `<div class="w-full h-[280px] sm:h-[360px] flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-center p-6"><p class="text-sm font-bold text-[#9A3412]">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</p><p class="text-xs text-neutral-500 mt-1">${escapeHtml(heroAlt)}</p></div>`}
+        ? (() => {
+            const u = escapeHtml(recipe.image_url);
+            const hasCard = recipe.image_url.startsWith('/images/recipes/') && recipe.image_url.endsWith('.webp') && !recipe.image_url.includes('-card');
+            const cardUrl = hasCard ? escapeHtml(recipe.image_url.replace(/\.webp$/, '-card.webp')) : '';
+            const srcsetAttr = hasCard ? ` srcset="${cardUrl} 400w, ${u} 800w" sizes="(max-width: 640px) 92vw, 750px"` : '';
+            return `<img src="${hasCard ? cardUrl : u}"${srcsetAttr} alt="${escapeHtml(heroAlt)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-auto max-h-[460px] object-cover" />`;
+          })()
+        : `<div class="w-full h-[280px] sm:h-[360px] flex flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-center p-6"><p class="text-sm font-bold text-[#9A3412]">${isHi ? 'फ़ोटो जल्द आ रही है' : 'Photo coming soon'}</p><p class="text-xs text-neutral-600 mt-1">${escapeHtml(heroAlt)}</p></div>`}
     </figure>
     <header class="space-y-3">
       <a href="${catInfo.url}" class="inline-block px-2.5 py-1 rounded text-xs font-bold bg-[#FCEEE3] text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition">
@@ -2998,6 +3023,8 @@ try {
 // exist with HTTP 200). Removes stale generic en/hi tags inherited from the
 // static shell and points og:url at the exact canonical URL.
 // ---------------------------------------------------------------------------
+const CRITICAL_ABOVE_FOLD_CSS = '<style id="zaayka-critical-css">header{position:sticky;top:0;z-index:40;background:#FDF8F2;border-bottom:1px solid #F3E5D8}.max-w-7xl{max-width:80rem;margin-left:auto;margin-right:auto}.max-w-5xl{max-width:64rem;margin-left:auto;margin-right:auto}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.gap-2{gap:.5rem}.gap-6{gap:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.flex-wrap{flex-wrap:wrap}.shrink-0{flex-shrink:0}.w-full{width:100%}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.h-full{height:100%}.h-14{height:3.5rem}.h-8{height:2rem}.w-8{width:2rem}.aspect-\\[4\\/5\\]{aspect-ratio:4/5}.aspect-\\[16\\/10\\]{aspect-ratio:16/10}.rounded-full{border-radius:9999px}.rounded-2xl{border-radius:16px}.rounded-3xl{border-radius:24px}.p-4{padding:1rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pt-2{padding-top:.5rem}.space-y-1>*+*{margin-top:.25rem}.space-y-3\\.5>*+*{margin-top:.875rem}.space-y-8>*+*{margin-top:2rem}.bg-white{background-color:#fff}.bg-\\[\\#FDF8F2\\]{background-color:#FDF8F2}.bg-\\[\\#FFF8F1\\]{background-color:#FFF8F1}.bg-\\[\\#FCEEE3\\]{background-color:#FCEEE3}.bg-\\[\\#C2410C\\]{background-color:#C2410C}.bg-\\[\\#1F2937\\]{background-color:#1F2937}.text-white{color:#fff}.text-\\[\\#1F2937\\]{color:#1F2937}.text-\\[\\#C2410C\\]{color:#C2410C}.text-\\[\\#9A3412\\]{color:#9A3412}.text-neutral-600{color:#525252}.text-neutral-800{color:#262626}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\\[\\#F3E5D8\\]{border-color:#F3E5D8}.text-xs{font-size:.75rem;line-height:1rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.leading-tight{line-height:1.25}.object-cover{object-fit:cover}.object-contain{object-fit:contain}.overflow-hidden{overflow:hidden}.relative{position:relative}.absolute{position:absolute}.block{display:block}.hidden{display:none}.box-border{box-sizing:border-box}@media(min-width:640px){.sm\\:h-16{height:4rem}.sm\\:h-10{height:2.5rem}.sm\\:w-10{width:2.5rem}.sm\\:p-8{padding:2rem}.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\\:aspect-\\[4\\/4\\.5\\]{aspect-ratio:4/4.5}.sm\\:max-w-lg{max-width:32rem}}@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\\:col-span-7{grid-column:span 7/span 7}.lg\\:col-span-5{grid-column:span 5/span 5}.lg\\:gap-12{gap:3rem}.lg\\:p-10{padding:2.5rem}.lg\\:px-8{padding-left:2rem;padding-right:2rem}.lg\\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.lg\\:text-5xl{font-size:3rem;line-height:1}.lg\\:aspect-\\[4\\/5\\]{aspect-ratio:4/5}}</style>';
+
 function normalizePrerenderedHeadTags() {
   const toHtmlFiles = (dir) => {
     const out = [];
@@ -3044,7 +3071,41 @@ function normalizePrerenderedHeadTags() {
       .replace(/<meta[^>]*property="og:url"[^>]*>/i, `<meta property="og:url" content="${selfUrl}" />`)
       .replace(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]*"[^>]*>\s*/gi, '');
 
-    const alternates = [];
+    // Defer compiled bundle CSS cleanly with inline critical shell CSS to eliminate render-blocking CSS (~120ms savings)
+    next = next.replace(
+      /<link\s+rel="stylesheet"\s+crossorigin\s+href="(\/assets\/[^"]+\.css)"\s*>/i,
+      `${CRITICAL_ABOVE_FOLD_CSS}\n    <link rel="preload" as="style" crossorigin href="$1" />\n    <link rel="stylesheet" crossorigin href="$1" media="print" onload="this.media='all'" />\n    <noscript><link rel="stylesheet" crossorigin href="$1" /></noscript>`
+    );
+
+    // Minify inline JSON-LD scripts cleanly without altering data
+    next = next.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (m, jsonBody) => {
+      try {
+        return `<script type="application/ld+json">${JSON.stringify(JSON.parse(jsonBody))}</script>`;
+      } catch (_) {
+        return m;
+      }
+    });
+
+    // Inject per-route LCP image preload in <head>
+    const lcpPreloads = [];
+    if (enPath === '/') {
+      lcpPreloads.push(
+        `<link rel="preload" as="image" href="/images/recipes/hyderabadi-dum-biryani-card.webp" imagesrcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" fetchpriority="high" />`
+      );
+    } else if (enPath.startsWith('/recipe/')) {
+      const rSlug = enPath.replace('/recipe/', '').split('/')[0];
+      const cardAbs = path.resolve(rootDir, 'public', 'images', 'recipes', `${rSlug}-card.webp`);
+      const fullAbs = path.resolve(rootDir, 'public', 'images', 'recipes', `${rSlug}.webp`);
+      if (fs.existsSync(cardAbs) && fs.existsSync(fullAbs)) {
+        lcpPreloads.push(
+          `<link rel="preload" as="image" href="/images/recipes/${rSlug}-card.webp" imagesrcset="/images/recipes/${rSlug}-card.webp 400w, /images/recipes/${rSlug}.webp 800w" imagesizes="(max-width: 640px) 92vw, 750px" fetchpriority="high" />`
+        );
+      } else if (fs.existsSync(fullAbs)) {
+        lcpPreloads.push(`<link rel="preload" as="image" href="/images/recipes/${rSlug}.webp" fetchpriority="high" />`);
+      }
+    }
+
+    const alternates = [...lcpPreloads];
     if (enExists && hiExists) {
       alternates.push(`<link rel="alternate" hreflang="en-IN" href="${enUrl}" />`);
       alternates.push(`<link rel="alternate" hreflang="hi-IN" href="${hiUrl}" />`);
@@ -3057,7 +3118,21 @@ function normalizePrerenderedHeadTags() {
       normalized++;
     }
   }
-  console.log(`✓ Normalized canonical + hreflang head tags on ${normalized} prerendered pages`);
+  console.log(`✓ Normalized canonical, critical CSS, LCP preloads + hreflang tags on ${normalized} prerendered pages`);
+
+  // Minify dist/sw.js safely to eliminate unminified JS audit warnings
+  const distSwPath = path.resolve(distDir, 'sw.js');
+  if (fs.existsSync(distSwPath)) {
+    const swSrc = fs.readFileSync(distSwPath, 'utf8');
+    const swMin = swSrc
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*\/\/.*$/gm, '')
+      .replace(/^\s+/gm, '')
+      .replace(/\n{2,}/g, '\n')
+      .trim();
+    fs.writeFileSync(distSwPath, swMin, 'utf8');
+    console.log(`✓ Minified dist/sw.js (${swSrc.length} -> ${swMin.length} bytes)`);
+  }
 }
 
 normalizePrerenderedHeadTags();

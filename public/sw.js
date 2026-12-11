@@ -3,7 +3,7 @@
  * Supports PWA install, cache busting, offline access to previously visited pages, and safe routing.
  */
 
-const CACHE_NAME = 'zaayka-pwa-v6';
+const CACHE_NAME = 'zaayka-pwa-v7';
 
 const CORE_SHELL_ASSETS = [
   '/',

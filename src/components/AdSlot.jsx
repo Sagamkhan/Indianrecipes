@@ -56,20 +56,28 @@ export default function AdSlot({
 
   useEffect(() => {
     if (isRestrictedRoute || !cfg.enabled || !showRealAd) return;
-    const scriptId = 'adsbygoogle-init';
-    if (!document.getElementById(scriptId)) {
-      const s = document.createElement('script');
-      s.id = scriptId;
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`;
-      document.head.appendChild(s);
+    const initAd = () => {
+      const scriptId = 'adsbygoogle-init';
+      if (!document.getElementById(scriptId)) {
+        const s = document.createElement('script');
+        s.id = scriptId;
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`;
+        document.head.appendChild(s);
+      }
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {
+        // Ad blocker or script not ready yet; the labelled box stays put.
+      }
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(initAd, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
     }
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {
-      // Ad blocker or script not ready yet; the labelled box stays put.
-    }
+    const t = setTimeout(initAd, 1200);
+    return () => clearTimeout(t);
   }, [showRealAd, clientId, slotId, isRestrictedRoute, cfg.enabled]);
 
   if (isRestrictedRoute) return null;

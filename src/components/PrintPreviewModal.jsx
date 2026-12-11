@@ -265,8 +265,8 @@ export default function PrintPreviewModal({
         onClick={(e) => e.stopPropagation()}
       >
         
-        {/* 2. Modal Header Bar: Full-width solid vibrant orange (#F97316) with Zaayka Emblem */}
-        <div className="w-full bg-[#F97316] text-white px-5 sm:px-6 py-3.5 flex items-center justify-between shadow-xs">
+        {/* 2. Modal Header Bar: Full-width solid vibrant orange (#C2410C) with Zaayka Emblem */}
+        <div className="w-full bg-[#C2410C] text-white px-5 sm:px-6 py-3.5 flex items-center justify-between shadow-xs">
           <div className="flex items-center gap-2.5">
             <ZaaykaEmblem className="h-8 w-auto object-contain" />
             <div>
@@ -296,7 +296,7 @@ export default function PrintPreviewModal({
           <div className="flex items-center justify-between pb-3 border-b border-[#F3E5D8] dark:border-neutral-800">
             <div className="flex items-center gap-2">
               <ZaaykaEmblem className="h-6 w-auto object-contain" />
-              <span className="text-xs font-black text-[#F97316] font-sans tracking-tight">
+              <span className="text-xs font-black text-[#C2410C] font-sans tracking-tight">
                 Zaayka • zaayka.in
               </span>
             </div>
@@ -310,7 +310,7 @@ export default function PrintPreviewModal({
             
             {/* Top Summary Pill: Soft-peach rounded badge */}
             <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#7C2D12] dark:text-amber-200 text-xs font-bold shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#F97316]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
               <span>Cooking Mode | Biryani | Serves {servings} | Approx 45 Minutes</span>
             </div>
 
@@ -372,7 +372,7 @@ export default function PrintPreviewModal({
             {/* Right Column — Step-by-Step Method */}
             <div className="sm:col-span-7 space-y-3">
               <h3 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                <FileText className="w-4 h-4 text-[#F97316]" />
+                <FileText className="w-4 h-4 text-[#C2410C]" />
                 <span>Step-by-Step Method</span>
               </h3>
 
@@ -381,13 +381,13 @@ export default function PrintPreviewModal({
                 {/* Step 1 */}
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#F97316] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                       1.
                     </span>
                     <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
                       <span>Saute Onions & Spices</span>
                       <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#F97316]" />
+                        <Clock className="w-3 h-3 text-[#C2410C]" />
                         8-10 mins
                       </span>
                     </h4>
@@ -400,13 +400,13 @@ export default function PrintPreviewModal({
                 {/* Step 2 */}
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#F97316] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                       2.
                     </span>
                     <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
                       <span>Boil Rice 70%</span>
                       <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#F97316]" />
+                        <Clock className="w-3 h-3 text-[#C2410C]" />
                         12 mins
                       </span>
                     </h4>
@@ -419,13 +419,13 @@ export default function PrintPreviewModal({
                 {/* Step 3 */}
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#F97316] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                       3.
                     </span>
                     <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
                       <span>Layering & Dum</span>
                       <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#F97316]" />
+                        <Clock className="w-3 h-3 text-[#C2410C]" />
                         15 mins
                       </span>
                     </h4>
@@ -443,7 +443,7 @@ export default function PrintPreviewModal({
 
           {/* 5. Bottom Tip Bar */}
           <div className="rounded-xl p-3 bg-[#FCEEE3] dark:bg-amber-950/30 border border-[#F5DDD0] dark:border-amber-900/40 flex items-center gap-2.5 text-xs text-[#7C2D12] dark:text-amber-200 font-semibold">
-            <div className="w-5 h-5 rounded-md bg-[#F97316]/15 flex items-center justify-center shrink-0 text-[#EA580C]">
+            <div className="w-5 h-5 rounded-md bg-[#C2410C]/15 flex items-center justify-center shrink-0 text-[#EA580C]">
               <Lightbulb className="w-3.5 h-3.5" />
             </div>
             <p>
@@ -457,7 +457,7 @@ export default function PrintPreviewModal({
             {/* Print Button */}
             <button
               onClick={handlePrint}
-              className="flex-1 w-full py-3 px-4 rounded-xl bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+              className="flex-1 w-full py-3 px-4 rounded-xl bg-[#C2410C] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
             >
               <Printer className="w-4 h-4 stroke-[2.5]" />
               <span>Print</span>
@@ -466,7 +466,7 @@ export default function PrintPreviewModal({
             {/* Download PDF Button */}
             <button
               onClick={handleDownloadPdf}
-              className="flex-1 w-full py-3 px-4 rounded-xl bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+              className="flex-1 w-full py-3 px-4 rounded-xl bg-[#C2410C] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4 stroke-[2.5]" />
               <span>Download PDF</span>

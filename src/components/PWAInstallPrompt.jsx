@@ -66,10 +66,7 @@ export default function PWAInstallPrompt() {
     window.addEventListener('zaayka:trigger-install', handleManualTrigger);
     window.__triggerZaaykaPWAInstall = handleManualTrigger;
 
-    // 6. Direct Display upon Visiting Website (Appears within 600ms so user can test directly)
-    // Clear any old 24h dismissal block so the user can test and check it immediately
-    localStorage.removeItem('zaayka_pwa_dismissed_at');
-
+    // 6. Defer prompt display outside the LCP/TTI critical window
     const timer = setTimeout(() => {
       const alreadyInstalled = localStorage.getItem('zaayka_pwa_installed') === 'true';
       const sessionDismissed = sessionStorage.getItem('zaayka_pwa_session_dismissed') === 'true';
@@ -77,7 +74,7 @@ export default function PWAInstallPrompt() {
       if (!alreadyInstalled && !sessionDismissed && !isStandalone) {
         setIsVisible(true);
       }
-    }, 600);
+    }, 4500);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -129,8 +126,8 @@ export default function PWAInstallPrompt() {
           1. SUCCESS INSTALLATION TOAST NOTIFICATION
       ========================================================================= */}
       {showToast && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-emerald-600 text-white shadow-2xl flex items-center gap-2.5 text-xs font-bold animate-bounce border-2 border-emerald-400">
-          <Check className="w-5 h-5 shrink-0 bg-white text-emerald-600 rounded-full p-0.5" />
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-emerald-700 text-white shadow-2xl flex items-center gap-2.5 text-xs font-bold border-2 border-emerald-400">
+          <Check className="w-5 h-5 shrink-0 bg-white text-emerald-700 rounded-full p-0.5" />
           <span>✓ Zaayka Android App Successfully Installed!</span>
         </div>
       )}
@@ -141,16 +138,15 @@ export default function PWAInstallPrompt() {
       {isVisible && (
         <aside 
           aria-label="Download Zaayka Android App"
-          className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-6 sm:max-w-sm z-50 animate-fade-up"
+          className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-6 sm:max-w-sm z-50"
         >
-          <div className="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 sm:p-5 shadow-[0_12px_36px_rgba(249,115,22,0.22)] border-2 border-orange-300 dark:border-orange-500/50 backdrop-blur-md relative overflow-hidden transition-all duration-300 ring-4 ring-orange-500/10">
+          <div className="bg-white dark:bg-[#1C1C1E] rounded-3xl p-4 sm:p-5 shadow-lg border-2 border-orange-300 dark:border-orange-500/50 relative overflow-hidden">
             {/* Top decorative gradient line */}
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#F97316] via-amber-400 to-[#EA580C]" />
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#9A3412]" />
 
             {/* Notification Header Pill */}
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-orange-100 dark:border-neutral-800">
-              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#9A3412] dark:text-orange-300">
                 <Bell className="w-3.5 h-3.5 text-[#C2410C]" />
                 <span>Zaayka Android App Notification</span>
               </div>
@@ -159,7 +155,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="p-1 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+                className="p-1 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
                 aria-label="Dismiss app download notification"
                 title="Close"
               >
@@ -170,7 +166,7 @@ export default function PWAInstallPrompt() {
             {/* Main Content: Logo + Text */}
             <div className="flex items-start gap-3.5">
               {/* Zaayka App 3D Logo Icon */}
-              <div className="relative w-13 h-13 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FCEEE3] dark:bg-neutral-800 border border-orange-200 dark:border-neutral-700 shadow-md flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+              <div className="relative w-[52px] h-[52px] rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FCEEE3] dark:bg-neutral-800 border border-orange-200 dark:border-neutral-700 shadow-md flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 <img 
                   src="/icons/icon-192.png" 
                   alt="Zaayka App Icon" 
@@ -178,7 +174,7 @@ export default function PWAInstallPrompt() {
                   height="52"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain"
+                  className="w-[40px] h-[40px] object-contain"
                   onError={(e) => {
                     e.currentTarget.src = '/zaayka-logo.webp';
                   }}
@@ -219,7 +215,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#9A3412] hover:from-[#EA580C] hover:to-[#7C2D12] text-white text-xs font-black shadow-warm hover:shadow-warm-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 animate-pulse"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs font-black shadow-warm transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>Download / Install Now</span>
@@ -228,7 +224,7 @@ export default function PWAInstallPrompt() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="py-2.5 px-3 rounded-xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition cursor-pointer"
+                className="py-2.5 px-3 rounded-xl text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-bold transition cursor-pointer"
               >
                 Later
               </button>

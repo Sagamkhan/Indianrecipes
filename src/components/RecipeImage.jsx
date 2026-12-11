@@ -85,10 +85,12 @@ export default function RecipeImage({
       ].join(', ');
       sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 380px';
     }
-  } else if (!priority && effectiveSrc.startsWith('/images/recipes/') && effectiveSrc.endsWith('.webp') && !effectiveSrc.includes('-card')) {
+  } else if (effectiveSrc.startsWith('/images/recipes/') && effectiveSrc.endsWith('.webp') && !effectiveSrc.includes('-card')) {
     const cardSrc = effectiveSrc.replace(/\.webp$/, '-card.webp');
     srcSet = `${cardSrc} 400w, ${effectiveSrc} 800w`;
-    sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px';
+    sizes = priority
+      ? '(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px'
+      : '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px';
   }
 
   const localSlugWebp = slug ? `/images/recipes/${slug}.webp` : effectiveSrc;
@@ -109,15 +111,15 @@ export default function RecipeImage({
         srcSet={useLocalFallback ? undefined : srcSet}
         sizes={useLocalFallback ? undefined : sizes}
         alt={alt}
-        width={width || (priority ? 750 : 400)}
-        height={height || (priority ? 469 : 250)}
+        width={width || (priority ? 480 : 400)}
+        height={height || (priority ? 600 : 250)}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setIsLoaded(true)}
         onError={handleImageError}
-        className={`${className} transition-opacity duration-300 ${isLoaded || priority ? 'opacity-100' : 'opacity-80'}`}
+        className={`${className} ${priority ? '' : `transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-80'}`}`}
       />
     </div>
   );

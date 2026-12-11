@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
-import { INITIAL_RECIPES } from '../data/initialRecipes';
+import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 import { getTotalMins } from '../utils/recipeTime.js';
 
 export default function AuthorPage({ onNavigate, onSelectRecipe }) {
@@ -61,7 +61,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
     'besan-ladoo',
     'matar-paneer'
   ];
-  const signatureRecipes = INITIAL_RECIPES.filter(r => signatureSlugs.includes(r.slug));
+  const signatureRecipes = RECIPE_SUMMARIES.filter(r => signatureSlugs.includes(r.slug));
 
   return (
     <div className="max-w-5xl mx-auto space-y-8 pb-12">
@@ -142,19 +142,19 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         {/* Quick Highlights Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Published Recipes</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">{INITIAL_RECIPES.length} Recipes</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Published Recipes</span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">{RECIPE_SUMMARIES.length} Recipes</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Nutrition Source</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Nutrition Source</span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">IFCT 2017</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Heat Guidance</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Heat Guidance</span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">LPG & Induction</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider block">Independence</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Independence</span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">100% Unbiased</span>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
       <section className="bg-white dark:bg-[#1E1E1E] rounded-3xl border border-[#F3E5D8] dark:border-[#2E2E2E] p-6 sm:p-8 shadow-warm space-y-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <ChefHat className="w-5 h-5 text-[#F97316]" />
+            <ChefHat className="w-5 h-5 text-[#C2410C] dark:text-orange-400" />
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white">
               {isHi ? 'ज़ायका की रेसिपी लेखन विधि' : 'How Zaayka Writes Recipes'}
             </h2>
@@ -244,10 +244,10 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#1F2937] dark:text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#F97316]" />
+              <Sparkles className="w-5 h-5 text-[#C2410C] dark:text-orange-400" />
               <span>{isHi ? 'शहरोज़ खान द्वारा मानकीकृत प्रमुख व्यंजन' : 'Signature Recipes Standardized by Shahroz Khan'}</span>
             </h2>
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300">
               {isHi ? 'भारतीय घरेलू रसोइयों के लिए लिखी गई रेसिपीज़' : 'Written for home kitchens across India'}
             </p>
           </div>
@@ -256,9 +256,9 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
               if (onNavigate) onNavigate(isHi ? '/hi/recipes' : '/recipes');
               else window.location.hash = isHi ? '/hi/recipes' : '/recipes';
             }}
-            className="text-xs font-bold text-[#F97316] hover:underline"
+            className="text-xs font-bold text-[#C2410C] dark:text-orange-400 hover:underline cursor-pointer"
           >
-            {isHi ? `सभी ${INITIAL_RECIPES.length} रेसिपीज़ देखें →` : 'View All Recipes →'}
+            {isHi ? `सभी ${RECIPE_SUMMARIES.length} रेसिपीज़ देखें →` : 'View All Recipes →'}
           </button>
         </div>
 

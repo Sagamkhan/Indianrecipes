@@ -80,9 +80,7 @@ export function RecipeProvider({ children }) {
     return fullLoadPromiseRef.current;
   }, []);
 
-  useEffect(() => {
-    if (!recipesReady) ensureRecipes().catch(() => {});
-  }, [recipesReady, ensureRecipes]);
+  // Full recipe details load on-demand via ensureRecipes() when opening recipe details, cooking mode, search, or pantry matching.
 
   const [savedRecipeIds, setSavedRecipeIds] = useState(() => {
     const saved = localStorage.getItem('zaayka_saved_ids');
