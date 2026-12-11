@@ -11,6 +11,7 @@ import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth'
 import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from './utils/routes';
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { prefetchRouteForPath, warmCoreChunksOnIdle } from './utils/prefetchRoutes';
+import { applyGlassAura, loadGlassAura } from './utils/glassThemeAura';
 import { ShoppingBag } from 'lucide-react';
 
 import lazyWithRetry from './utils/lazyWithRetry';
@@ -177,8 +178,9 @@ function AppContent() {
     };
   }, []);
 
-  // Warm highest-traffic route chunks on browser idle for zero-lag clicks
+  // Apply saved Glass Aura & warm highest-traffic route chunks on browser idle
   useEffect(() => {
+    applyGlassAura(loadGlassAura());
     return warmCoreChunksOnIdle();
   }, []);
 

@@ -10,6 +10,7 @@ import { getCleanRecipeTitle } from '../data/recipeTitlesI18n';
 import { formatTimeDisplay } from '../utils/localizationFormatters';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { getRegionBadge } from '../utils/recipeLabels';
+import GlassyInteractiveStudio from '../components/GlassyInteractiveStudio';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
@@ -146,7 +147,7 @@ const HeroLiveTicker = React.memo(function HeroLiveTicker({ currentLang }) {
 
 export default function HomePage({ onSelectRecipe, onNavigate }) {
   const { t, currentLang = 'en' } = useLanguage() || { t: (k, d) => d || k, currentLang: 'en' };
-  const { recipes = [] } = useRecipes() || {};
+  const { recipes = [], openCookingMode } = useRecipes() || {};
 
   const [searchInput, setSearchInput] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -586,6 +587,15 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* SECTION 1.5: INTERACTIVE MOOD, SURPRISE ROULETTE & GLASS AURA STUDIO (Modular & Removable) */}
+      <GlassyInteractiveStudio
+        recipes={recipes}
+        currentLang={currentLang}
+        onSelectRecipe={onSelectRecipe}
+        onNavigate={onNavigate}
+        onOpenCookingMode={openCookingMode}
+      />
 
       {/* BELOW-THE-FOLD CODE-SPLIT SECTIONS (Fridge Matcher, Festival Menu, Favorites, Discovery, Trust, About) */}
       <Suspense fallback={<div className="min-h-[1200px] w-full" aria-hidden="true" />}>
