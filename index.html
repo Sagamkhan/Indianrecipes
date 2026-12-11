@@ -44,28 +44,27 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Zaayka" />
 
-    <!-- DNS Prefetch for optional external media & Preload Brand Logo for Instant Paint -->
+    <!-- DNS Prefetch for optional external media -->
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
-    <link rel="preload" as="image" href="/zaayka-logo.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Google Fonts: Preload + Asynchronous Zero Render-Blocking Loading (400;500;600;700) -->
+    <!-- Google Fonts: Preload + Asynchronous Zero Render-Blocking Loading (400;600;700) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       />
     </noscript>
 
@@ -150,11 +149,11 @@
       ]
     </script>
 
-    <!-- WeBotApp Signal Analytics & Behavioral Tag -->
-    <script defer src="https://signal.webotapp.com/tracker.js" data-site-id="zaayka.in"></script>
+    <!-- WeBotApp Signal Analytics & Behavioral Tag (Deferred Post-Load) -->
   </head>
-  <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#F97316] selection:text-white overflow-x-hidden">
+  <body class="bg-[#FDF8F2] text-neutral-900 dark:bg-[#121212] dark:text-neutral-100 transition-colors duration-200 antialiased selection:bg-[#C2410C] selection:text-white overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>window.addEventListener('load',function(){var f=function(){var s=document.createElement('script');s.src='https://signal.webotapp.com/tracker.js';s.setAttribute('data-site-id','zaayka.in');s.async=true;document.head.appendChild(s)};'requestIdleCallback'in window?requestIdleCallback(f,{timeout:3500}):setTimeout(f,1800)});</script>
   </body>
 </html>
