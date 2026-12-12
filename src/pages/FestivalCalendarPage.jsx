@@ -648,7 +648,7 @@ export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
                     <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 flex items-center justify-between text-xs text-[#6B7280] dark:text-neutral-400 font-medium">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#F97316]" />
-                        {`${getTotalMins(liveRecipe)} min`}
+                        {`${getTotalMins(liveRecipe)} ${isHi ? 'मिनट' : 'min'}`}
                       </span>
                       <span>•</span>
                       <span>{liveRecipe.difficulty}</span>

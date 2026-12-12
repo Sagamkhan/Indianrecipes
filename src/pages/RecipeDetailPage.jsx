@@ -832,19 +832,19 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs text-center">
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'तैयारी' : 'Prep Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {prepTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {prepTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'पकाना' : 'Cook Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 {cookTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 {cookTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
-            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ {totalTimeMins}m</span>
+            <span className="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ {totalTimeMins}{currentLang === 'hi' ? ' मिनट' : 'm'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'सर्विंग्स' : 'Servings'}</span>
-            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ {servings}P</span>
+            <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ {servings}{currentLang === 'hi' ? ' लोग' : 'P'}</span>
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'कठिनाई' : 'Difficulty'}</span>
@@ -925,11 +925,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
           <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल समय' : 'Total Time'}</span>
-            <span className="font-black text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {totalTimeMins} mins</span>
+            <span className="font-black text-[#C2410C] dark:text-orange-400 text-sm">⏱️ {totalTimeMins}{currentLang === 'hi' ? ' मिनट' : ' mins'}</span>
           </div>
           <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'कुल खर्च' : 'Estimated Cost'}</span>
-            <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.totalCost} ({servings}P)</span>
+            <span className="font-black text-emerald-600 dark:text-emerald-400 text-sm">₹{recipeCost.totalCost} ({servings}{currentLang === 'hi' ? ' लोग' : 'P'})</span>
           </div>
           <div className="glass-pill p-2.5 rounded-xl text-center">
             <span className="text-[10px] uppercase font-bold text-neutral-500 block">{currentLang === 'hi' ? 'प्रति व्यक्ति' : 'Per Serving'}</span>
