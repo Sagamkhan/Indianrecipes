@@ -407,7 +407,7 @@ export const TRANSLATIONS = {
     person: "व्यक्ति",
     scale: "मात्रा बदलें",
     startCookingMode: "इंटरएक्टिव रसोई मोड शुरू करें (टाइमर + आवाज़)",
-    ingredientsTitle: "सामग्री (Ingredients)",
+    ingredientsTitle: "सामग्री",
     ingredientsSubtitle: "लोगों की संख्या बदलने पर सामग्री की मात्रा अपने आप बदल जाएगी!",
     substitutionTip: "वैकल्पिक सामग्री सुझाव",
     costEstimatorTitle: "₹ राशन लागत कैलकुलेटर",

@@ -1080,7 +1080,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         </div>
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'स्टेप टाइमर' : 'Step Timers'}</span>
-          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">🔔 ${timedStepsCount} Steps</span>
+          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">🔔 ${timedStepsCount} ${isHi ? 'चरण' : 'Steps'}</span>
         </div>
       </div>
 
@@ -1089,21 +1089,21 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
         <div class="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
           <span class="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
             <span>👃</span>
-            <span>${isHi ? 'सुगंध संकेत (Aroma)' : 'Key Aroma Profile'}</span>
+            <span>${isHi ? 'सुगंध का संकेत' : 'Key Aroma Profile'}</span>
           </span>
           <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(sensory.aroma)}</p>
         </div>
         <div class="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
           <span class="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
             <span>🥣</span>
-            <span>${isHi ? 'बनावट संकेत (Texture)' : 'Texture & Consistency'}</span>
+            <span>${isHi ? 'बनावट का संकेत' : 'Texture & Consistency'}</span>
           </span>
           <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(sensory.texture)}</p>
         </div>
         <div class="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
           <span class="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
             <span>👁️</span>
-            <span>${isHi ? 'दृश्य संकेत (Visual)' : 'Visual Doneness Milestone'}</span>
+            <span>${isHi ? 'रंग-रूप का संकेत' : 'Visual Doneness Milestone'}</span>
           </span>
           <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">${escapeHtml(sensory.visual)}</p>
         </div>
@@ -1162,7 +1162,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <!-- Ingredients Column -->
       <section class="lg:col-span-1 bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] rounded-2xl p-5 sm:p-6 space-y-4">
         <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 border-b border-[#F3E5D8] pb-2">
-          ${isHi ? 'सामग्री (Ingredients)' : 'Ingredients (Samagri)'}
+          ${isHi ? 'सामग्री' : 'Ingredients (Samagri)'}
         </h2>
         <ul class="text-xs space-y-1">
           ${ingredientsList}

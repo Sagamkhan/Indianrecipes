@@ -852,7 +852,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           </div>
           <div className="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
             <span className="text-[10px] text-neutral-500 block uppercase font-bold">{currentLang === 'hi' ? 'स्टेप टाइमर' : 'Step Timers'}</span>
-            <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm">🔔 {timedStepsCount} Steps</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm">🔔 {timedStepsCount} {currentLang === 'hi' ? 'चरण' : 'Steps'}</span>
           </div>
         </div>
 
@@ -861,21 +861,21 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👃</span>
-              <span>{currentLang === 'hi' ? 'सुगंध संकेत' : 'Key Aroma Profile'}</span>
+              <span>{currentLang === 'hi' ? 'सुगंध का संकेत' : 'Key Aroma Profile'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.aroma}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>🥣</span>
-              <span>{currentLang === 'hi' ? 'बनावट संकेत' : 'Texture & Consistency'}</span>
+              <span>{currentLang === 'hi' ? 'बनावट का संकेत' : 'Texture & Consistency'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.texture}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👁️</span>
-              <span>{currentLang === 'hi' ? 'रंग-रूप संकेत' : 'Visual Doneness Milestone'}</span>
+              <span>{currentLang === 'hi' ? 'रंग-रूप का संकेत' : 'Visual Doneness Milestone'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.visual}</p>
           </div>
