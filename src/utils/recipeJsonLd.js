@@ -147,7 +147,7 @@ function resolveDiet(recipe) {
     : [];
   const diets = [];
 
-  if (recipe.dietary_type === 'veg' || tags.includes('vegetarian')) {
+  if (recipe.dietary_type === 'veg' || recipe.dietary_type === 'vegetarian' || tags.includes('vegetarian')) {
     diets.push('https://schema.org/VegetarianDiet');
   }
   if (tags.includes('vegan')) {

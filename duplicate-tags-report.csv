@@ -1,0 +1,168 @@
+page_url,recipe_name,tag,count,file_path,line_numbers
+https://zaayka.in/recipe/hyderabadi-dum-biryani,Hyderabadi Chicken Dum Biryani,Non-Veg,2,src/data/initialRecipes.js,15;16
+https://zaayka.in/hi/recipe/hyderabadi-dum-biryani,शाही दम बिरयानी,Non-Veg,2,src/data/initialRecipes.js,15;16
+https://zaayka.in/recipe/butter-chicken,Butter Chicken (Murgh Makhani),Non-Veg,2,src/data/initialRecipes.js,161;162
+https://zaayka.in/hi/recipe/butter-chicken,बटर चिकन (मुर्ग मखनी),Non-Veg,2,src/data/initialRecipes.js,161;162
+https://zaayka.in/recipe/paneer-butter-masala,Shahi Paneer Butter Masala,Vegetarian,2,src/data/initialRecipes.js,306;307
+https://zaayka.in/hi/recipe/paneer-butter-masala,शाही पनीर बटर मसाला,शाकाहारी,2,src/data/initialRecipes.js,306;307
+https://zaayka.in/recipe/veg-pulao,"Veg Pulao Recipe (Ghee Basmati, 50 Min)",Vegetarian,2,src/data/initialRecipes.js,437;438
+https://zaayka.in/hi/recipe/veg-pulao,वेजीटेबल पुलाव,शाकाहारी,2,src/data/initialRecipes.js,437;438
+https://zaayka.in/recipe/crispy-samosa,"Halwai Style Samosa Recipe (Crispy, No Blisters)",Vegetarian,2,src/data/initialRecipes.js,585;586
+https://zaayka.in/hi/recipe/crispy-samosa,हलवाई स्टाइल क्रिस्पी समोसा,शाकाहारी,2,src/data/initialRecipes.js,585;586
+https://zaayka.in/recipe/kaju-katli,Silver Leaf Kaju Katli (Cashew Diamond Fudge),Vegetarian,2,src/data/initialRecipes.js,730;731
+https://zaayka.in/hi/recipe/kaju-katli,काजू कतली,शाकाहारी,2,src/data/initialRecipes.js,730;731
+https://zaayka.in/recipe/besan-ladoo,"Besan Ladoo Recipe (Danedar, Diwali Special)",Vegetarian,2,src/data/initialRecipes.js,861;862
+https://zaayka.in/hi/recipe/besan-ladoo,दानेदार बेसन लड्डू,शाकाहारी,2,src/data/initialRecipes.js,861;862
+https://zaayka.in/recipe/mawa-gujiya,Crispy Mawa Gujiya (Karanji),Vegetarian,2,src/data/initialRecipes.js,988;989
+https://zaayka.in/hi/recipe/mawa-gujiya,मावा गुजिया,शाकाहारी,2,src/data/initialRecipes.js,988;989
+https://zaayka.in/recipe/mawa-gujiya,Crispy Mawa Gujiya (Karanji),Holi Special,2,src/data/initialRecipes.js,989;1002
+https://zaayka.in/hi/recipe/mawa-gujiya,मावा गुजिया,Holi Special,2,src/data/initialRecipes.js,989;1002
+https://zaayka.in/recipe/curd-rice,"Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)",Vegetarian,2,src/data/initialRecipes.js,1118;1119
+https://zaayka.in/hi/recipe/curd-rice,दही चावल (थायिर सादम),शाकाहारी,2,src/data/initialRecipes.js,1118;1119
+https://zaayka.in/recipe/chole-bhature,Authentic Amritsari Pindi Chole & Bhature,Vegetarian,2,src/data/initialRecipes.js,1254;1255
+https://zaayka.in/hi/recipe/chole-bhature,अमृतसरी पिंडी छोले,शाकाहारी,2,src/data/initialRecipes.js,1254;1255
+https://zaayka.in/recipe/aloo-gobhi-matar,"Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)",Vegetarian,2,src/data/initialRecipes.js,1389;1390
+https://zaayka.in/hi/recipe/aloo-gobhi-matar,ढाबा स्टाइल आलू गोभी मटर,शाकाहारी,3,src/data/initialRecipes.js,1389;1390
+https://zaayka.in/recipe/matar-paneer,Shahi Matar Paneer Recipe (Restaurant Style),Vegetarian,2,src/data/initialRecipes.js,1524;1525
+https://zaayka.in/hi/recipe/matar-paneer,शाही मटर पनीर,शाकाहारी,2,src/data/initialRecipes.js,1524;1525
+https://zaayka.in/recipe/palak-paneer,Lehsuni Palak Paneer (Garlic Spinach Cottage Cheese),Vegetarian,2,src/data/initialRecipes.js,1659;1660
+https://zaayka.in/hi/recipe/palak-paneer,लहसुनी पालक पनीर,शाकाहारी,2,src/data/initialRecipes.js,1659;1660
+https://zaayka.in/recipe/bhindi-do-pyaza,"Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)",Vegetarian,2,src/data/initialRecipes.js,1794;1795
+https://zaayka.in/hi/recipe/bhindi-do-pyaza,चटपटी भिंडी दो प्याज़ा,शाकाहारी,3,src/data/initialRecipes.js,1794;1795
+https://zaayka.in/recipe/baingan-bharta,Dhaba Style Baingan Bharta (Smoky Direct Flame),Vegetarian,2,src/data/initialRecipes.js,1929;1930
+https://zaayka.in/hi/recipe/baingan-bharta,ढाबा स्टाइल बैंगन का भर्ता,शाकाहारी,3,src/data/initialRecipes.js,1929;1930
+https://zaayka.in/recipe/mix-veg-sabzi,Mix Veg Recipe Restaurant Style (Shahi Makhani),Vegetarian,2,src/data/initialRecipes.js,2064;2065
+https://zaayka.in/hi/recipe/mix-veg-sabzi,शाही मिक्स वेज सब्ज़ी,शाकाहारी,2,src/data/initialRecipes.js,2064;2065
+https://zaayka.in/recipe/10-minute-paneer-stuffed-besan-cheela,10-Minute Paneer-Stuffed Besan Cheela,Vegetarian,2,src/data/initialRecipes.js,2197;2198
+https://zaayka.in/hi/recipe/10-minute-paneer-stuffed-besan-cheela,10-मिनट पनीर स्टफ्ड बेसन चीला,शाकाहारी,2,src/data/initialRecipes.js,2197;2198
+https://zaayka.in/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker,Bhandare Wali Aloo Tamatar Sabzi in Pressure Cooker,Vegetarian,2,src/data/initialRecipes.js,2333;2334
+https://zaayka.in/hi/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker,कुकर में हलवाई जैसी भंडारे वाली आलू टमाटर सब्ज़ी,शाकाहारी,2,src/data/initialRecipes.js,2333;2334
+https://zaayka.in/recipe/instant-suji-rava-uttapam-without-curd,Rava Uttapam Recipe Without Curd (Instant Batter),Vegetarian,2,src/data/initialRecipes.js,2472;2473
+https://zaayka.in/hi/recipe/instant-suji-rava-uttapam-without-curd,बिना दही और बिना फर्मेंटेशन के झटपट सूजी उत्तपम,शाकाहारी,3,src/data/initialRecipes.js,2472;2473
+https://zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins,Dhaba Dal Tadka Recipe in Cooker (Dual Tempering),Vegetarian,2,src/data/initialRecipes.js,2608;2609
+https://zaayka.in/hi/recipe/dhaba-style-yellow-dal-tadka-15-mins,15-मिनट ढाबा स्टाइल पीली दाल तड़का,शाकाहारी,2,src/data/initialRecipes.js,2608;2609
+https://zaayka.in/recipe/street-style-masala-maggi-roasted-peanuts,Masala Maggi Recipe Street Style (7 Min),Vegetarian,2,src/data/initialRecipes.js,2746;2747
+https://zaayka.in/hi/recipe/street-style-masala-maggi-roasted-peanuts,स्ट्रीट स्टाइल मसाला मैगी भुनी मूंगफली और सब्जियों के साथ,शाकाहारी,2,src/data/initialRecipes.js,2746;2747
+https://zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,Tandoori Paneer Tikka on Tawa (No Oven),Vegetarian,2,src/data/initialRecipes.js,2884;2885
+https://zaayka.in/hi/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,तवे पर बिना ओवन तंदूरी पनीर टिक्का,शाकाहारी,2,src/data/initialRecipes.js,2884;2885
+https://zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,Tandoori Paneer Tikka on Tawa (No Oven),Party Starter,2,src/data/initialRecipes.js,2885;2898
+https://zaayka.in/hi/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,तवे पर बिना ओवन तंदूरी पनीर टिक्का,Party Starter,2,src/data/initialRecipes.js,2885;2898
+https://zaayka.in/recipe/halwai-style-crispy-khasta-moong-dal-kachori,Halwai-Style Crispy Khasta Moong Dal Kachori,Vegetarian,2,src/data/initialRecipes.js,3022;3023
+https://zaayka.in/hi/recipe/halwai-style-crispy-khasta-moong-dal-kachori,हलवाई जैसी खस्ता मूंग दाल कचौरी,शाकाहारी,2,src/data/initialRecipes.js,3022;3023
+https://zaayka.in/recipe/mumbai-street-style-tawa-pulao-leftover-rice,Mumbai Street-Style Tawa Pulao with Leftover Rice,Vegetarian,2,src/data/initialRecipes.js,3160;3161
+https://zaayka.in/hi/recipe/mumbai-street-style-tawa-pulao-leftover-rice,बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव,शाकाहारी,2,src/data/initialRecipes.js,3160;3161
+https://zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat,Delhi Street-Style Crispy Aloo Tikki Chaat,Vegetarian,2,src/data/initialRecipes.js,3297;3298
+https://zaayka.in/hi/recipe/delhi-style-crispy-aloo-tikki-chaat,दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट,शाकाहारी,2,src/data/initialRecipes.js,3297;3298
+https://zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai,Whole Wheat (Atta) Veg Momos in Kadhai (No Maida),Vegetarian,2,src/data/initialRecipes.js,3433;3434
+https://zaayka.in/hi/recipe/bina-maida-atta-veg-momos-in-kadhai,कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़,शाकाहारी,3,src/data/initialRecipes.js,3433;3434
+https://zaayka.in/recipe/sabudana-khichdi-navratri-vrat,Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special),Vegetarian,2,src/data/initialRecipes.js,3570;3571
+https://zaayka.in/hi/recipe/sabudana-khichdi-navratri-vrat,खिली-खिली साबूदाना खिचड़ी (नवरात्रि व्रत स्पेशल),शाकाहारी,2,src/data/initialRecipes.js,3570;3571
+https://zaayka.in/recipe/restaurant-style-dal-makhani-cooker,Creamy Dal Makhani Recipe in Cooker (Restaurant Style),Vegetarian,2,src/data/initialRecipes.js,3706;3707
+https://zaayka.in/hi/recipe/restaurant-style-dal-makhani-cooker,क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल),शाकाहारी,2,src/data/initialRecipes.js,3706;3707
+https://zaayka.in/recipe/dhaba-style-rajma-chawal-cooker,Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker,Vegetarian,2,src/data/initialRecipes.js,3843;3844
+https://zaayka.in/hi/recipe/dhaba-style-rajma-chawal-cooker,ढाबा स्टाइल पंजाबी राजमा चावल कुकर में,शाकाहारी,2,src/data/initialRecipes.js,3843;3844
+https://zaayka.in/recipe/dhaba-style-rajma-chawal-cooker,Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker,Comfort Food,2,src/data/initialRecipes.js,3844;3857
+https://zaayka.in/hi/recipe/dhaba-style-rajma-chawal-cooker,ढाबा स्टाइल पंजाबी राजमा चावल कुकर में,Comfort Food,2,src/data/initialRecipes.js,3844;3857
+https://zaayka.in/recipe/restaurant-style-jeera-rice-fluffy,Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati),Vegetarian,2,src/data/initialRecipes.js,3984;3985
+https://zaayka.in/hi/recipe/restaurant-style-jeera-rice-fluffy,रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल),शाकाहारी,2,src/data/initialRecipes.js,3984;3985
+https://zaayka.in/recipe/indori-kanda-poha-10-min-breakfast,Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast),Vegetarian,2,src/data/initialRecipes.js,4120;4121
+https://zaayka.in/hi/recipe/indori-kanda-poha-10-min-breakfast,इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता),शाकाहारी,2,src/data/initialRecipes.js,4120;4121
+https://zaayka.in/recipe/royal-shahi-pulao,Shahi Pulao (Nawabi Saffron Rice),Vegetarian,2,src/data/initialRecipes.js,4260;4261
+https://zaayka.in/hi/recipe/royal-shahi-pulao,शाही रॉयल पुलाव (नवाबी केसरिया चावल),शाकाहारी,2,src/data/initialRecipes.js,4260;4261
+https://zaayka.in/recipe/royal-shahi-pulao,Shahi Pulao (Nawabi Saffron Rice),Festive Meal,2,src/data/initialRecipes.js,4261;4274
+https://zaayka.in/hi/recipe/royal-shahi-pulao,शाही रॉयल पुलाव (नवाबी केसरिया चावल),Festive Meal,2,src/data/initialRecipes.js,4261;4274
+https://zaayka.in/recipe/tikka-dum-biryani,Paneer Tikka Dum Biryani (Smoky Layered Rice),Vegetarian,2,src/data/initialRecipes.js,4398;4399
+https://zaayka.in/hi/recipe/tikka-dum-biryani,पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस),शाकाहारी,2,src/data/initialRecipes.js,4398;4399
+https://zaayka.in/recipe/tikka-dum-biryani,Paneer Tikka Dum Biryani (Smoky Layered Rice),Restaurant Style,2,src/data/initialRecipes.js,4399;4412
+https://zaayka.in/hi/recipe/tikka-dum-biryani,पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस),Restaurant Style,2,src/data/initialRecipes.js,4399;4412
+https://zaayka.in/hi/recipe/imli-ki-chutney,इमली की चटनी (खट्टी-मीठी सोंठ),शाकाहारी,2,src/data/initialRecipes.js,4538;4539
+https://zaayka.in/recipe/malai-kofta-curry,Malai Kofta Curry (Restaurant Style),Vegetarian,2,src/data/initialRecipes.js,4658;4659
+https://zaayka.in/hi/recipe/malai-kofta-curry,मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल),शाकाहारी,2,src/data/initialRecipes.js,4658;4659
+https://zaayka.in/recipe/malai-kofta-curry,Malai Kofta Curry (Restaurant Style),Restaurant Style,2,src/data/initialRecipes.js,4659;4672
+https://zaayka.in/hi/recipe/malai-kofta-curry,मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल),Restaurant Style,2,src/data/initialRecipes.js,4659;4672
+https://zaayka.in/recipe/veg-dum-biryani,Simple Vegetable Dum Biryani at Home,Vegetarian,2,src/data/initialRecipes.js,4795;4796
+https://zaayka.in/hi/recipe/veg-dum-biryani,सरल वेजिटेबल दम बिरयानी (घर की विधि),शाकाहारी,2,src/data/initialRecipes.js,4795;4796
+https://zaayka.in/recipe/veg-dum-biryani,Simple Vegetable Dum Biryani at Home,Family Meal,2,src/data/initialRecipes.js,4796;4810
+https://zaayka.in/hi/recipe/veg-dum-biryani,सरल वेजिटेबल दम बिरयानी (घर की विधि),Family Meal,2,src/data/initialRecipes.js,4796;4810
+https://zaayka.in/recipe/veg-fried-rice,"Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)",Vegetarian,2,src/data/initialRecipes.js,4971;4972
+https://zaayka.in/hi/recipe/veg-fried-rice,"इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)",शाकाहारी,2,src/data/initialRecipes.js,4971;4972
+https://zaayka.in/recipe/gulab-jamun,Soft Gulab Jamun from Milk Powder (Home Method),Vegetarian,2,src/data/initialRecipes.js,5109;5110
+https://zaayka.in/hi/recipe/gulab-jamun,मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका),शाकाहारी,2,src/data/initialRecipes.js,5109;5110
+https://zaayka.in/recipe/chickpea-falafel-balls,Crispy Chickpea Falafel Balls,Vegetarian,2,src/data/initialRecipes.js,5255;5256
+https://zaayka.in/hi/recipe/chickpea-falafel-balls,क्रिस्पी चना फलाफेल बॉल्स,शाकाहारी,3,src/data/initialRecipes.js,5255;5256
+https://zaayka.in/recipe/edamame,Garlic Chili Edamame (Steamed Snack),Vegetarian,2,src/data/initialRecipes.js,5454;5455
+https://zaayka.in/hi/recipe/edamame,लहसुन मिर्च एडेमे (स्टीम्ड स्नैक),शाकाहारी,3,src/data/initialRecipes.js,5454;5455
+https://zaayka.in/recipe/karela-sabzi,Bharwa-Style Karela Sabzi (Less Bitter),Vegetarian,2,src/data/initialRecipes.js,5537;5538
+https://zaayka.in/hi/recipe/karela-sabzi,भरवां स्टाइल करेले की सब्जी (कम कड़वी),शाकाहारी,3,src/data/initialRecipes.js,5537;5538
+https://zaayka.in/recipe/karela-fry,"Karela Fry (Crispy Bitter Gourd, Home Style)",Vegetarian,2,src/data/initialRecipes.js,5626;5627
+https://zaayka.in/hi/recipe/karela-fry,"करेला फ्राई (कम कड़वाहट, घर की विधि)",शाकाहारी,3,src/data/initialRecipes.js,5626;5627
+https://zaayka.in/recipe/masala-edamame,"Masala Edamame (Spiced Soybeans, Indian Style)",Vegetarian,2,src/data/initialRecipes.js,5761;5762
+https://zaayka.in/hi/recipe/masala-edamame,मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन),शाकाहारी,3,src/data/initialRecipes.js,5761;5762
+https://zaayka.in/recipe/mumbai-vada-pav,Mumbai Vada Pav with Dry Garlic Chutney,Vegetarian,2,src/data/initialRecipes.js,5879;5880
+https://zaayka.in/hi/recipe/mumbai-vada-pav,मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ),शाकाहारी,2,src/data/initialRecipes.js,5879;5880
+https://zaayka.in/recipe/mumbai-vada-pav,Mumbai Vada Pav with Dry Garlic Chutney,Evening Snack,2,src/data/initialRecipes.js,5880;5894
+https://zaayka.in/hi/recipe/mumbai-vada-pav,मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ),Evening Snack,2,src/data/initialRecipes.js,5880;5894
+https://zaayka.in/recipe/pav-bhaji,Mumbai Street Style Pav Bhaji with Toasted Buns,Vegetarian,2,src/data/initialRecipes.js,6073;6074
+https://zaayka.in/hi/recipe/pav-bhaji,मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन टोस्ट के साथ),शाकाहारी,2,src/data/initialRecipes.js,6073;6074
+https://zaayka.in/recipe/home-style-chicken-curry,Home-Style Chicken Curry (Onion Tomato Base),Non-Veg,2,src/data/initialRecipes.js,6265;6266
+https://zaayka.in/hi/recipe/home-style-chicken-curry,घर जैसा चिकन करी (प्याज-टमाटर बेस),Non-Veg,2,src/data/initialRecipes.js,6265;6266
+https://zaayka.in/recipe/anda-curry,Anda Curry (Home Style Egg Dish),Non-Veg,2,src/data/initialRecipes.js,6390;6391
+https://zaayka.in/hi/recipe/anda-curry,घर जैसी भारतीय अंडा करी,Non-Veg,2,src/data/initialRecipes.js,6390;6391
+https://zaayka.in/recipe/mutton-curry,Homestyle Mutton Curry (Slow-Simmered),Non-Veg,2,src/data/initialRecipes.js,6547;6548
+https://zaayka.in/hi/recipe/mutton-curry,घर जैसा मटन करी (धीमी आंच पर पकी),Non-Veg,2,src/data/initialRecipes.js,6547;6548
+https://zaayka.in/recipe/fish-curry,Homestyle Fish Curry (Onion-Tomato Gravy),Non-Veg,2,src/data/initialRecipes.js,6643;6644
+https://zaayka.in/hi/recipe/fish-curry,घर जैसा फिश करी (प्याज-टमाटर ग्रेवी),Non-Veg,2,src/data/initialRecipes.js,6643;6644
+https://zaayka.in/recipe/mysore-pak,"Mysore Pak (Soft Ghee Sweet, Home Method)",Vegetarian,2,src/data/initialRecipes.js,6734;6735
+https://zaayka.in/hi/recipe/mysore-pak,"मेसुरे पाख (नरम घी मीठा, घर का तरीका)",शाकाहारी,2,src/data/initialRecipes.js,6734;6735
+https://zaayka.in/recipe/homemade-garam-masala,Homemade Garam Masala (Whole Spice Blend),Vegetarian,2,src/data/initialRecipes.js,6866;6867
+https://zaayka.in/hi/recipe/homemade-garam-masala,घर का गरम मसाला (साबुत खुशबूदार मिश्रण),शाकाहारी,3,src/data/initialRecipes.js,6866;6867
+https://zaayka.in/recipe/veg-manchurian,Veg Manchurian (Dry and Gravy Versions),Vegetarian,2,src/data/initialRecipes.js,6975;6976
+https://zaayka.in/hi/recipe/veg-manchurian,वेज मंचूरियन (सूखा और ग्रेवी दोनों विधाएँ),शाकाहारी,2,src/data/initialRecipes.js,6975;6976
+https://zaayka.in/recipe/eggless-ice-cream-cake,"Eggless Ice Cream Cake (No Oven Needed, Home Version)",Vegetarian,2,src/data/initialRecipes.js,7112;7113
+https://zaayka.in/hi/recipe/eggless-ice-cream-cake,"एगलेस आइसक्रीम केक (ओवन नहीं, घर का तरीका)",शाकाहारी,2,src/data/initialRecipes.js,7112;7113
+https://zaayka.in/recipe/kashmiri-mutton-rogan-josh,Kashmiri Mutton Rogan Josh (Home Method),Non-Veg,2,src/data/initialRecipes.js,7248;7249
+https://zaayka.in/hi/recipe/kashmiri-mutton-rogan-josh,काश्मीरी मटन रोगन जोश (घर की विधि),Non-Veg,2,src/data/initialRecipes.js,7248;7249
+https://zaayka.in/recipe/easy-fish-curry,"Easy Fish Curry (Coconut or Tomato Base, Home Style)",Non-Veg,2,src/data/initialRecipes.js,7409;7410
+https://zaayka.in/hi/recipe/easy-fish-curry,"आसान मछली करी (नारियल या टमाटर बेस, घर जैसी)",Non-Veg,2,src/data/initialRecipes.js,7409;7410
+https://zaayka.in/recipe/lucknowi-chicken-biryani,"Chicken Biryani (Lucknowi Style, Dum Cooked)",Non-Veg,2,src/data/initialRecipes.js,7555;7556
+https://zaayka.in/hi/recipe/lucknowi-chicken-biryani,"चिकन बिरयानी (लखनऊई शैली, दम से पकी)",Non-Veg,2,src/data/initialRecipes.js,7555;7556
+https://zaayka.in/recipe/punjabi-kadhi-pakora,Punjabi Kadhi Pakora (Besan Curry with Fritters),Vegetarian,2,src/data/initialRecipes.js,7728;7729
+https://zaayka.in/hi/recipe/punjabi-kadhi-pakora,पंजाबी कढ़ी पकौड़े (बेसन दही ग्रेवी),शाकाहारी,2,src/data/initialRecipes.js,7728;7729
+https://zaayka.in/recipe/punjabi-kadhi-pakora,Punjabi Kadhi Pakora (Besan Curry with Fritters),Comfort Food,2,src/data/initialRecipes.js,7729;7743
+https://zaayka.in/hi/recipe/punjabi-kadhi-pakora,पंजाबी कढ़ी पकौड़े (बेसन दही ग्रेवी),Comfort Food,2,src/data/initialRecipes.js,7729;7743
+https://zaayka.in/recipe/crispy-masala-dosa,Crispy Masala Dosa with Spiced Aloo Stuffing,Vegetarian,2,src/data/initialRecipes.js,7876;7877
+https://zaayka.in/hi/recipe/crispy-masala-dosa,कुरकुरा मसाला दोसा (मसालेदार आलू भरावन के साथ),शाकाहारी,2,src/data/initialRecipes.js,7876;7877
+https://zaayka.in/recipe/crispy-masala-dosa,Crispy Masala Dosa with Spiced Aloo Stuffing,Breakfast,2,src/data/initialRecipes.js,7877;7891
+https://zaayka.in/hi/recipe/crispy-masala-dosa,कुरकुरा मसाला दोसा (मसालेदार आलू भरावन के साथ),Breakfast,2,src/data/initialRecipes.js,7877;7891
+https://zaayka.in/recipe/gujarati-khaman-dhokla,Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack),Vegetarian,2,src/data/initialRecipes.js,8061;8062
+https://zaayka.in/hi/recipe/gujarati-khaman-dhokla,नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक),शाकाहारी,2,src/data/initialRecipes.js,8061;8062
+https://zaayka.in/recipe/induction-aloo-matar-sabzi,"Induction Aloo Matar Sabzi at Home (Dry, No Gas)",Vegetarian,2,src/data/initialRecipes.js,8216;8217
+https://zaayka.in/hi/recipe/induction-aloo-matar-sabzi,"इंडक्शन आलू मटर सब्जी घर पर (सूखी, बिना गैस)",शाकाहारी,3,src/data/initialRecipes.js,8216;8217
+https://zaayka.in/recipe/induction-veg-pulao,Induction Veg Pulao: Fluffy One-Pot Rice,Vegetarian,2,src/data/initialRecipes.js,8347;8348
+https://zaayka.in/hi/recipe/induction-veg-pulao,इंडक्शन वेज पुलाव: कुकटॉप पर खिला चावल,शाकाहारी,2,src/data/initialRecipes.js,8347;8348
+https://zaayka.in/recipe/induction-dal-tadka-pan,"Dal Tadka on Induction: Pan Method, No Cooker",Vegetarian,2,src/data/initialRecipes.js,8477;8478
+https://zaayka.in/hi/recipe/induction-dal-tadka-pan,"इंडक्शन पर दाल तड़का: पैन विधि, बिना कुकर",शाकाहारी,2,src/data/initialRecipes.js,8477;8478
+https://zaayka.in/recipe/malai-barfi,"Malai Barfi at Home: Soft, Milky, Simple",Vegetarian,2,src/data/initialRecipes.js,8611;8612
+https://zaayka.in/hi/recipe/malai-barfi,"मलाई बर्फी घर पर: नरम, दूधिया, आसान",शाकाहारी,2,src/data/initialRecipes.js,8611;8612
+https://zaayka.in/recipe/dahi-bhalla,Dahi Bhalla Recipe (Soft & Tangy),Vegetarian,2,src/data/initialRecipes.js,8737;8738
+https://zaayka.in/hi/recipe/dahi-bhalla,"दही भल्ला रेसिपी (नरम भल्ले, खट्टी-मीठी चटनी)",शाकाहारी,2,src/data/initialRecipes.js,8737;8738
+https://zaayka.in/recipe/mathri-meethi-feni,Khasta Mathri & Meethi Feni Recipe,Vegetarian,2,src/data/initialRecipes.js,8851;8852
+https://zaayka.in/hi/recipe/mathri-meethi-feni,खस्ता मठरी और मीठी फेणी रेसिपी,शाकाहारी,2,src/data/initialRecipes.js,8851;8852
+https://zaayka.in/recipe/shahi-dum-aloo,Shahi Dum Aloo Recipe (Royal Gravy Potatoes),Vegetarian,2,src/data/initialRecipes.js,8961;8962
+https://zaayka.in/hi/recipe/shahi-dum-aloo,शाही दम आलू रेसिपी (काजू-दही ग्रेवी),शाकाहारी,2,src/data/initialRecipes.js,8961;8962
+https://zaayka.in/recipe/kesari-phirni,Kesari Phirni Recipe (Saffron Rice Pudding),Vegetarian,2,src/data/initialRecipes.js,9077;9078
+https://zaayka.in/hi/recipe/kesari-phirni,केसरी फिरनी रेसिपी (केसर चावल पुडिंग),शाकाहारी,2,src/data/initialRecipes.js,9077;9078
+https://zaayka.in/recipe/aloo-pyaaz-pakora,Aloo Pyaaz Pakora Recipe (Crisp Onion Fritters),Vegetarian,2,src/data/initialRecipes.js,9185;9186
+https://zaayka.in/hi/recipe/aloo-pyaaz-pakora,आलू प्याज़ पकोड़ा रेसिपी (कुरकुरे पकौड़े),शाकाहारी,2,src/data/initialRecipes.js,9185;9186
+https://zaayka.in/recipe/mutton-dum-biryani,Mutton Dum Biryani Recipe (Hyderabadi Style),Non-Veg,2,src/data/initialRecipes.js,9276;9277
+https://zaayka.in/hi/recipe/mutton-dum-biryani,मटन दम बिरयानी रेसिपी (हैदराबादी स्टाइल),Non-Veg,2,src/data/initialRecipes.js,9276;9277
+https://zaayka.in/recipe/sheer-khurma,Sheer Khurma Recipe (Vermicelli Milk Dessert),Vegetarian,2,src/data/initialRecipes.js,9392;9393
+https://zaayka.in/hi/recipe/sheer-khurma,शीर खुरमा रेसिपी (सेवइयाँ दूध मिठाई),शाकाहारी,2,src/data/initialRecipes.js,9392;9393
+https://zaayka.in/recipe/kesari-thandai,Kesari Thandai Recipe (Almond Saffron Drink),Vegetarian,2,src/data/initialRecipes.js,9493;9494
+https://zaayka.in/hi/recipe/kesari-thandai,केसरी ठंडई रेसिपी (बादाम केसर पेय),शाकाहारी,2,src/data/initialRecipes.js,9493;9494
+https://zaayka.in/recipe/kuttu-puri-aloo,Kuttu Puri Recipe (With Vrat Aloo),Vegetarian,2,src/data/initialRecipes.js,9595;9596
+https://zaayka.in/hi/recipe/kuttu-puri-aloo,कुट्टू पूरी रेसिपी (व्रत आलू सब्ज़ी के साथ),शाकाहारी,3,src/data/initialRecipes.js,9595;9596
+https://zaayka.in/recipe/seviyan-kheer,Seviyan Kheer Recipe (Vermicelli Pudding),Vegetarian,2,src/data/initialRecipes.js,9697;9698
+https://zaayka.in/hi/recipe/seviyan-kheer,सेवइयाँ खीर रेसिपी (केसर व मेवा वर्मीसेली),शाकाहारी,2,src/data/initialRecipes.js,9697;9698
+https://zaayka.in/recipe/ukadiche-modak,Ukadiche Modak Recipe (Rice Flour Dumplings),Vegetarian,2,src/data/initialRecipes.js,9796;9797
+https://zaayka.in/hi/recipe/ukadiche-modak,उकड़ीचे मोदक रेसिपी (चावल आटे व नारियल से पके),शाकाहारी,2,src/data/initialRecipes.js,9796;9797
