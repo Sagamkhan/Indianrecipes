@@ -55,7 +55,7 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
         schema={[collectionSchema, generateFaqPageJsonLd(seoData.faqs, currentLang)].filter(Boolean)}
       />
 
-      <nav aria-label="Breadcrumbs" className="text-xs text-neutral-600 dark:text-neutral-300 flex items-center gap-1.5 font-medium">
+      <nav aria-label="Breadcrumbs" className="text-xs text-neutral-600 dark:text-neutral-300 flex flex-wrap items-center gap-1.5 font-medium">
         <a
           href={isHi ? '/hi' : '/'}
           onClick={(e) => {
