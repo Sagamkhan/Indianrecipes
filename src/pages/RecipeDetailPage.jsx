@@ -861,21 +861,21 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👃</span>
-              <span>{currentLang === 'hi' ? 'सुगंध संकेत (Aroma)' : 'Key Aroma Profile'}</span>
+              <span>{currentLang === 'hi' ? 'सुगंध संकेत' : 'Key Aroma Profile'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.aroma}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>🥣</span>
-              <span>{currentLang === 'hi' ? 'बनावट संकेत (Texture)' : 'Texture & Consistency'}</span>
+              <span>{currentLang === 'hi' ? 'बनावट संकेत' : 'Texture & Consistency'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.texture}</p>
           </div>
           <div className="p-3 rounded-xl bg-[#FAF5EE] dark:bg-neutral-800/40 border border-[#F3E5D8] dark:border-[#2E2219] space-y-1">
             <span className="font-bold text-[#C2410C] dark:text-orange-400 flex items-center gap-1.5">
               <span>👁️</span>
-              <span>{currentLang === 'hi' ? 'दृश्य संकेत (Visual)' : 'Visual Doneness Milestone'}</span>
+              <span>{currentLang === 'hi' ? 'रंग-रूप संकेत' : 'Visual Doneness Milestone'}</span>
             </span>
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">{sensory.visual}</p>
           </div>
