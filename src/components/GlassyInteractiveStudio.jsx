@@ -30,7 +30,7 @@ const MOODS = [
     icon: Zap,
     emoji: '⚡',
     en: 'Quick (≤25m)',
-    hi: 'झटपट (≤25 मि)',
+    hi: 'झटपट (25 मिनट के अंदर)',
     taglineEn: 'Fast home recipes when you want hot food fast',
     taglineHi: 'कम समय में तैयार होने वाले स्वादिष्ट घरेलू व्यंजन',
     match: (r) => getTotalMins(r) > 0 && getTotalMins(r) <= 28,
