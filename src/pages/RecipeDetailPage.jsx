@@ -563,20 +563,41 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                   {categoryInfo.name}
                 </a>
 
-                <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
-                  recipe.dietary_type === 'veg'
-                    ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200'
-                    : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200'
-                }`}>
-                  <span className={`w-2 h-2 rounded-full ${recipe.dietary_type === 'veg' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  {recipe.dietary_type === 'veg' ? t('vegetarian', 'Vegetarian') : t('nonVegetarian', 'Non-Vegetarian')}
-                </span>
+                {(() => {
+                  const isVeg = recipe.dietary_type === 'veg' || recipe.dietary_type === 'vegetarian';
+                  const primaryLabel = isVeg ? t('vegetarian', 'Vegetarian') : t('nonVegetarian', 'Non-Vegetarian');
+                  const seenTags = new Set([
+                    String(primaryLabel).trim().toLowerCase(),
+                    isVeg ? 'vegetarian' : 'non-veg',
+                    isVeg ? 'शाकाहारी' : 'मांसाहारी',
+                    'non-vegetarian'
+                  ]);
+                  const uniqueDietaryTags = (recipe.dietary_tags || []).filter((tag) => {
+                    const norm = String(tag).trim().toLowerCase();
+                    if (!norm || seenTags.has(norm)) return false;
+                    seenTags.add(norm);
+                    return true;
+                  }).slice(0, 2);
 
-                {(recipe.dietary_tags || []).slice(0, 2).map((tag, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
-                    {tag}
-                  </span>
-                ))}
+                  return (
+                    <>
+                      <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
+                        isVeg
+                          ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200'
+                          : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200'
+                      }`}>
+                        <span className={`w-2 h-2 rounded-full ${isVeg ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                        {primaryLabel}
+                      </span>
+
+                      {uniqueDietaryTags.map((tag, idx) => (
+                        <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
+                          {tag}
+                        </span>
+                      ))}
+                    </>
+                  );
+                })()}
               </div>
 
               {/* Primary Recipe Title (Strictly Single H1 for Google First-Page SEO: 20-65 chars) */}

@@ -20,7 +20,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Hyderabad",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Halal",
    "Nut-Free Option"
@@ -59,7 +58,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free",
    "Halal"
@@ -97,7 +95,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Rich Protein",
    "Kids Favorite"
@@ -136,7 +133,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Fiber-Rich",
    "One-Pot Meal"
@@ -180,7 +176,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option",
    "Street Food Legend",
    "Snack Favorite"
@@ -219,7 +214,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Traditional Sweet",
    "Festive Gift"
@@ -262,7 +256,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Traditional Mithai",
    "Diwali Classic"
@@ -301,7 +294,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Awadhi & UP Festive Tradition",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Traditional Sweets",
    "Holi Special",
    "Diwali Classic"
@@ -319,7 +311,6 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 1,
   "featured_today": false,
   "festival_tags": [
-   "Holi Special",
    "Diwali",
    "Festive Mithai"
   ],
@@ -339,7 +330,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "South Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Traditional Homestyle",
    "Cooling & Light"
@@ -383,7 +373,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Vegan Option",
    "Street Food Legend"
@@ -425,7 +414,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "High Fiber"
@@ -468,7 +456,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "High Protein",
    "Family Feast"
@@ -510,7 +497,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Wholesome Greens",
    "High Protein"
@@ -552,7 +538,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "Quick Sabzi"
@@ -594,7 +579,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "Smoky Rustic"
@@ -636,7 +620,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Wholesome Veg",
    "Party Special"
@@ -675,7 +658,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Gluten-Free",
    "Under 15 Mins",
@@ -718,7 +700,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option",
    "Satvik",
    "No Onion Garlic",
@@ -764,7 +745,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "South Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "No Curd",
    "Instant Breakfast",
@@ -810,7 +790,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "High Protein",
    "15-Minute",
@@ -855,7 +834,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indian Street Food",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Budget Friendly",
    "Student Favorite",
    "Under 10 Mins",
@@ -899,7 +877,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Gluten-Free",
    "No Oven",
@@ -919,7 +896,6 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 2,
   "featured_today": false,
   "festival_tags": [
-   "Party Starter",
    "Weekend Special",
    "Diwali Feast",
    "Barbecue Comfort"
@@ -944,7 +920,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Rajasthani",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option",
    "Street Food",
    "Festive Snack",
@@ -989,7 +964,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Street Food",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Zero-Waste",
    "Under 15 Mins",
@@ -1033,7 +1007,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Street Food",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free Option",
    "Street Food",
    "Chaat Special",
@@ -1077,7 +1050,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indo-Chinese",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "No Maida",
    "Whole Wheat",
@@ -1122,7 +1094,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Maharashtrian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vrat / Fasting",
    "Gluten-Free",
    "No Onion No Garlic",
@@ -1166,7 +1137,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Gluten-Free",
    "North Indian Classic"
@@ -1209,7 +1179,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Gluten-Free",
    "Comfort Food"
@@ -1229,7 +1198,6 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Sunday Special",
    "Family Dinner",
-   "Comfort Food",
    "Daily Rasoi"
   ],
   "image_url": "/images/recipes/dhaba-style-rajma-chawal-cooker.webp",
@@ -1252,7 +1220,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Quick Side Dish",
    "Quick & Easy"
@@ -1295,7 +1262,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indore",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Light Breakfast",
    "Dairy-Free",
    "Quick & Easy",
@@ -1339,7 +1305,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Mughlai",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Festive",
    "Mildly Sweet",
    "Gluten-Free",
@@ -1359,7 +1324,6 @@ export const RECIPE_SUMMARIES = [
   "featured_today": true,
   "festival_tags": [
    "Eid Special",
-   "Festive Meal",
    "Wedding Menu",
    "Diwali",
    "Pongal Special"
@@ -1384,7 +1348,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Hyderabad",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "High Protein",
    "Festive",
    "Smoky",
@@ -1405,8 +1368,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Sunday Feast",
    "Party Menu",
-   "Eid Special",
-   "Restaurant Style"
+   "Eid Special"
   ],
   "image_url": "/images/recipes/tikka-dum-biryani.webp",
   "og_image_url": "/images/recipes/tikka-dum-biryani-og.webp",
@@ -1472,7 +1434,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Mughlai",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Festive",
    "Creamy",
    "Restaurant Style",
@@ -1493,8 +1454,7 @@ export const RECIPE_SUMMARIES = [
   "festival_tags": [
    "Wedding Menu",
    "Diwali",
-   "Party Menu",
-   "Restaurant Style"
+   "Party Menu"
   ],
   "image_url": "/images/recipes/malai-kofta-curry.webp",
   "og_image_url": "/images/recipes/malai-kofta-curry-og.webp",
@@ -1515,7 +1475,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Home Kitchen",
   "dietary_type": "vegetarian",
   "dietary_tags": [
-   "Vegetarian",
    "Nut-Free Option",
    "Family Meal"
   ],
@@ -1532,8 +1491,7 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 7,
   "featured_today": false,
   "festival_tags": [
-   "Weekend Cooking",
-   "Family Meal"
+   "Weekend Cooking"
   ],
   "image_url": "/images/recipes/veg-dum-biryani.webp",
   "og_image_url": "/images/recipes/veg-dum-biryani-og.webp",
@@ -1554,7 +1512,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indo-Chinese",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option"
   ],
   "category_label": "Indo-Chinese Favourites",
@@ -1590,9 +1547,7 @@ export const RECIPE_SUMMARIES = [
   "description_hi": "मिल्क पाउडर से गुलाब जामुन की शुरुआत आटे से होती है, सिरप से नहीं। मिल्क पाउडर, थोड़ा मैदा और घी को बस तब तक मिलाएँ जब तक बंध जाए, फिर दूध एक-एक चम्मच डालें ताकि आटा नरम रहे और सूखा न लगे। ज़्यादा गूंथने से गोले सख्त हो जाते हैं, इसलिए जैसे ही बंधे रुक जाएँ। इस घर की विधि में गोले धीमी आंच पर तले जाते हैं ताकि बाहर गहरा भूरा होने से पहले अंदर पक जाए, फिर गर्म सिरप में रखकर फूले हुए होते हैं। हल्के हाथ और धैर्य सबसे ज़रूरी हैं।",
   "cuisine_region": "Indian Sweets",
   "dietary_type": "veg",
-  "dietary_tags": [
-   "Vegetarian"
-  ],
+  "dietary_tags": [],
   "category_label": "Desserts",
   "difficulty": "Medium",
   "prep_time_mins": 20,
@@ -1629,7 +1584,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Middle Eastern",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Dairy-Free"
   ],
@@ -1667,7 +1621,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "East Asian Inspired",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free Option",
    "High Protein"
@@ -1704,7 +1657,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "Diabetic-Friendly Option"
@@ -1741,7 +1693,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "Diabetic-Friendly Option"
@@ -1780,7 +1731,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indo-Fusion",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free Option",
    "High Protein"
@@ -1819,7 +1769,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Mumbai Street Food",
   "dietary_type": "vegetarian",
   "dietary_tags": [
-   "Vegetarian",
    "Street Food",
    "Evening Snack"
   ],
@@ -1836,7 +1785,6 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 4,
   "featured_today": false,
   "festival_tags": [
-   "Evening Snack",
    "Weekend Cook"
   ],
   "image_url": "/images/recipes/mumbai-vada-pav.webp",
@@ -1858,7 +1806,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Mumbai Street Food",
   "dietary_type": "vegetarian",
   "dietary_tags": [
-   "Vegetarian",
    "Street Food",
    "Family Meal"
   ],
@@ -1897,7 +1844,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -1936,7 +1882,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -1975,7 +1920,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein"
   ],
   "category_label": "Mutton Curry",
@@ -2013,7 +1957,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -2050,9 +1993,7 @@ export const RECIPE_SUMMARIES = [
   "description_hi": "यह मेसुरे पाख बेसन और चीनी से बनी नरम मीठी है, जिसे घी के साथ फ्राइ करके बनाया जाता है। मुख्य तकनीक है बेसन और सिरप का सही अंतिम मिश्रण तय करना, और फिर हल्के हाथ से घी छिटकर मिलाना, ताकि पाख नरम और खुशबूदार बने, गाढ़ा या तेल वाला नहीं।",
   "cuisine_region": "South Indian",
   "dietary_type": "veg",
-  "dietary_tags": [
-   "Vegetarian"
-  ],
+  "dietary_tags": [],
   "category_label": "Festive Sweets",
   "difficulty": "Medium",
   "prep_time_mins": 15,
@@ -2090,7 +2031,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free",
    "Diabetic-Friendly Option"
@@ -2131,7 +2071,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Indo-Chinese",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option"
   ],
   "category_label": "Indo-Chinese Favourites",
@@ -2168,7 +2107,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Desserts",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option",
    "No Oven"
   ],
@@ -2207,7 +2145,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Kashmir",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -2246,7 +2183,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Coastal Indian",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -2285,7 +2221,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Awadhi",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "High Protein",
    "Gluten-Free Option"
   ],
@@ -2324,7 +2259,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "vegetarian",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free Option",
    "Comfort Food"
   ],
@@ -2341,7 +2275,6 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 4,
   "featured_today": false,
   "festival_tags": [
-   "Comfort Food",
    "Lunch"
   ],
   "image_url": "/images/recipes/punjabi-kadhi-pakora.webp",
@@ -2363,7 +2296,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "South Indian",
   "dietary_type": "vegetarian",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free Option",
    "Breakfast"
   ],
@@ -2380,7 +2312,6 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 4,
   "featured_today": false,
   "festival_tags": [
-   "Breakfast",
    "Weekend Cook"
   ],
   "image_url": "/images/recipes/crispy-masala-dosa.webp",
@@ -2402,7 +2333,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Gujarati",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan Option",
    "Gluten-Free",
    "Steamed"
@@ -2443,7 +2373,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free"
   ],
@@ -2484,7 +2413,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "Fiber-Rich",
    "One-Pot Meal"
@@ -2528,7 +2456,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Punjab",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free",
    "High Protein",
    "Budget Friendly",
@@ -2572,7 +2499,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Festive Sweets",
@@ -2612,7 +2538,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Chaat & Street Food",
@@ -2650,9 +2575,7 @@ export const RECIPE_SUMMARIES = [
   "description_hi": "अजवाइन वाली परतदार मठरियाँ साथ में मीठी सौंफ फेणी की छोटी मात्रा। दिवाली उपहार और चाय समय के लिए सूखे, पहले से बनाए स्नैक्स।",
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
-  "dietary_tags": [
-   "Vegetarian"
-  ],
+  "dietary_tags": [],
   "category_label": "Festive Sweets",
   "difficulty": "Medium",
   "prep_time_mins": 25,
@@ -2689,7 +2612,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Classic Veg Gravy",
@@ -2728,7 +2650,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Festive Sweets",
@@ -2767,7 +2688,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Chaat & Street Food",
@@ -2806,7 +2726,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Hyderabadi",
   "dietary_type": "non_veg",
   "dietary_tags": [
-   "Non-Veg",
    "Gluten-Free",
    "High Protein"
   ],
@@ -2846,9 +2765,7 @@ export const RECIPE_SUMMARIES = [
   "description_hi": "धीमी आंच पर पकी सेवइयाँ दूध में, खजूर, मेवों और इलायची के साथ — त्योहार ईद की मिठाई, गरम या ठंडी परोसें।",
   "cuisine_region": "Hyderabadi",
   "dietary_type": "veg",
-  "dietary_tags": [
-   "Vegetarian"
-  ],
+  "dietary_tags": [],
   "category_label": "Festive Sweets",
   "difficulty": "Easy",
   "prep_time_mins": 10,
@@ -2885,7 +2802,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Festive Sweets",
@@ -2924,7 +2840,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Vegan",
    "Gluten-Free"
   ],
@@ -2963,9 +2878,7 @@ export const RECIPE_SUMMARIES = [
   "description_hi": "मीठे दूध में उबली सेवइयाँ, इलायची और मेवों के साथ — गरम या ठंडी परोसी जाने वाली आसान त्योहार खीर।",
   "cuisine_region": "North Indian",
   "dietary_type": "veg",
-  "dietary_tags": [
-   "Vegetarian"
-  ],
+  "dietary_tags": [],
   "category_label": "Festive Sweets",
   "difficulty": "Easy",
   "prep_time_mins": 10,
@@ -3002,7 +2915,6 @@ export const RECIPE_SUMMARIES = [
   "cuisine_region": "Maharashtrian",
   "dietary_type": "veg",
   "dietary_tags": [
-   "Vegetarian",
    "Gluten-Free"
   ],
   "category_label": "Festive Sweets",

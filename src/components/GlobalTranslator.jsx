@@ -44,6 +44,7 @@ function getPreseededDictionary(targetLang) {
 
   // Common UI words fallback
   if (targetLang === 'hi') {
+    dict['Vegan'] = 'वीगन';
     dict['All Specials'] = 'सभी खास';
     dict['Today\'s Recipe'] = 'आज की खास रेसिपी';
     dict['Trending:'] = 'लोकप्रिय:';
