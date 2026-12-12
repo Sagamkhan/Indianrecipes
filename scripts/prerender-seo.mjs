@@ -1035,10 +1035,10 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       </p>
 
       <div class="flex flex-wrap gap-2 text-xs font-medium pt-2">
-        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">⏱️ <strong>${isHi ? 'तैयारी' : 'Prep'}:</strong> ${prep}m</span>
-        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍳 <strong>${isHi ? 'पकाना' : 'Cook'}:</strong> ${cook}m</span>
-        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">⌛ <strong>${isHi ? 'कुल समय' : 'Total'}:</strong> ${total}m</span>
-        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍽️ <strong>${isHi ? 'सर्विंग्स' : 'Yield'}:</strong> ${servings}</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">⏱️ <strong>${isHi ? 'तैयारी' : 'Prep'}:</strong> ${prep}${isHi ? ' मिनट' : 'm'}</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍳 <strong>${isHi ? 'पकाना' : 'Cook'}:</strong> ${cook}${isHi ? ' मिनट' : 'm'}</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">⌛ <strong>${isHi ? 'कुल समय' : 'Total'}:</strong> ${total}${isHi ? ' मिनट' : 'm'}</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🍽️ <strong>${isHi ? 'सर्विंग्स' : 'Yield'}:</strong> ${servings}${isHi ? ' लोग' : ''}</span>
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">🔥 <strong>${isHi ? 'कैलोरी' : 'Calories'}:</strong> ${recipe.calories} kcal</span>
         <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8]">📊 <strong>${isHi ? 'कठिनाई' : 'Difficulty'}:</strong> ${escapeHtml(recipe.difficulty || 'Medium')}</span>
       </div>
@@ -1060,19 +1060,19 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs text-center">
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'तैयारी' : 'Prep Time'}</span>
-          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ ${prep}m</span>
+          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ ${prep}${isHi ? ' मिनट' : 'm'}</span>
         </div>
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'पकाना' : 'Cook Time'}</span>
-          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 ${cook}m</span>
+          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">🍳 ${cook}${isHi ? ' मिनट' : 'm'}</span>
         </div>
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कुल समय' : 'Total Time'}</span>
-          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ ${total}m</span>
+          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⌛ ${total}${isHi ? ' मिनट' : 'm'}</span>
         </div>
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'सर्विंग्स' : 'Servings'}</span>
-          <span class="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ ${servings}P</span>
+          <span class="font-bold text-neutral-800 dark:text-neutral-200 text-sm">🍽️ ${servings}${isHi ? ' लोग' : 'P'}</span>
         </div>
         <div class="bg-[#FFFDF9] dark:bg-[#251A14] p-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#3E281C]">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कठिनाई' : 'Difficulty'}</span>
@@ -1137,11 +1137,11 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
         <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कुल समय' : 'Total Time'}</span>
-          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ ${total}m</span>
+          <span class="font-bold text-[#C2410C] dark:text-orange-400 text-sm">⏱️ ${total}${isHi ? ' मिनट' : 'm'}</span>
         </div>
         <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'कुल खर्च' : 'Estimated Cost'}</span>
-          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">₹${cost.totalCost} (${servings}P)</span>
+          <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">₹${cost.totalCost} (${servings}${isHi ? ' लोग' : 'P'})</span>
         </div>
         <div class="bg-white dark:bg-[#1E1E1E] p-2.5 rounded-xl border border-[#F3E5D8] text-center">
           <span class="text-[10px] text-neutral-500 block uppercase font-bold">${isHi ? 'प्रति व्यक्ति' : 'Per Serving'}</span>
@@ -2381,7 +2381,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
           ${escapeHtml(isHi && RECIPE_HI_DESCRIPTIONS[r.slug] ? RECIPE_HI_DESCRIPTIONS[r.slug] : r.description)}
         </p>
         <div class="flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
-          <span>⏱️ ${escapeHtml(`${getCookMins(r)} min`)}</span>
+          <span>⏱️ ${escapeHtml(`${getCookMins(r)} ${isHi ? 'मिनट' : 'min'}`)}</span>
           <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
           <span>📊 ${escapeHtml(r.difficulty || 'Easy')}</span>
         </div>
@@ -2594,7 +2594,7 @@ function buildPantryRootHtml(lang = 'en') {
         ${s.dishes.map(d => `
         <a href="${isHi ? '/hi' : ''}/recipe/${escapeHtml(d.slug)}" class="p-3 rounded-xl border border-neutral-100 dark:border-neutral-800 hover:border-[#C2410C] hover:bg-[#FFFDF9] dark:hover:bg-neutral-800 transition block group">
           <div class="font-bold text-xs text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C]">${escapeHtml(d.title)}</div>
-          <div class="text-[11px] text-neutral-500 pt-0.5">⏱️ ${d.time} • ${isHi ? 'पूरी विधि देखें →' : 'View Recipe →'}</div>
+          <div class="text-[11px] text-neutral-500 pt-0.5">⏱️ ${isHi ? d.time.replace(/m$/, ' मिनट') : d.time} • ${isHi ? 'पूरी विधि देखें →' : 'View Recipe →'}</div>
         </a>
         `).join('')}
       </div>

@@ -386,7 +386,7 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Puffy, flaky Halwai Style Khasta Moong Dal Kachori in 45 mins! Low-heat frying secret, 7-day crispness & aloo-imli pairing.'
     },
     hi: {
-      title: 'हलवाई जैसी कचौड़ी बनाने की विधि (खस्ता, 45m) | Zaayka',
+      title: 'हलवाई जैसी कचौड़ी बनाने की विधि (खस्ता, 45 मिनट) | Zaayka',
       description: 'बिना फटे फूली हलवाई जैसी खस्ता मूंग दाल कचौरी / कचौड़ी बनाने की विधि—सही मोयन, धीमी आंच और इमली चटनी पेयरिंग सहित।'
     }
   },

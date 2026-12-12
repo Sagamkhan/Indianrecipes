@@ -581,11 +581,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/aloo-gobhi-matar' : '/recipe/aloo-gobhi-matar'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'आलू गोभी मटर' : 'Aloo Gobhi Matar'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '25 मिनट' : '25m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker' : '/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'भंडारे वाली आलू टमाटर सब्जी' : 'Bhandare Wali Aloo Tamatar'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 20m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '20 मिनट' : '20m'} →</span>
               </a>
             </div>
           </div>
@@ -599,11 +599,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/paneer-butter-masala' : '/recipe/paneer-butter-masala'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही पनीर बटर मसाला' : 'Paneer Butter Masala'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 40m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '40 मिनट' : '40m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/bina-oven-tandoori-paneer-tikka-on-tawa' : '/recipe/bina-oven-tandoori-paneer-tikka-on-tawa'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'तवा तंदूरी पनीर टिक्का' : 'Tandoori Paneer Tikka (Tawa)'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '25 मिनट' : '25m'} →</span>
               </a>
             </div>
           </div>
@@ -617,11 +617,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/10-minute-paneer-stuffed-besan-cheela' : '/recipe/10-minute-paneer-stuffed-besan-cheela'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'पनीर स्टफ्ड बेसन चीला' : 'Paneer Stuffed Besan Cheela'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 15m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '15 मिनट' : '15m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/besan-ladoo' : '/recipe/besan-ladoo'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'दानेदार बेसन लड्डू' : 'Ghee Roasted Besan Ladoo'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '30 मिनट' : '30m'} →</span>
               </a>
             </div>
           </div>
@@ -635,11 +635,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/mumbai-street-style-tawa-pulao-leftover-rice' : '/recipe/mumbai-street-style-tawa-pulao-leftover-rice'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'मुंबई स्ट्रीट स्टाइल तवा पुलाव' : 'Mumbai Street Tawa Pulao'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 20m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '20 मिनट' : '20m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/veg-pulao' : '/recipe/veg-pulao'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'शाही वेज पुलाव' : 'Vegetable Pulao'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '30 मिनट' : '30m'} →</span>
               </a>
             </div>
           </div>
@@ -653,11 +653,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/delhi-style-crispy-aloo-tikki-chaat' : '/recipe/delhi-style-crispy-aloo-tikki-chaat'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'दिल्ली स्टाइल कुरकुरी आलू टिक्की' : 'Delhi Style Aloo Tikki Chaat'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 25m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '25 मिनट' : '25m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/crispy-samosa' : '/recipe/crispy-samosa'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'कुरकुरा पंजाबी समोसा' : 'Crispy Punjabi Samosa'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 35m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '35 मिनट' : '35m'} →</span>
               </a>
             </div>
           </div>
@@ -671,11 +671,11 @@ export default function KitchenPantryPage({ onSelectRecipe }) {
             <div className="space-y-2">
               <a href={isHi ? '/hi/recipe/palak-paneer' : '/recipe/palak-paneer'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'लहसुनी पालक पनीर' : 'Restaurant Style Palak Paneer'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 30m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '30 मिनट' : '30m'} →</span>
               </a>
               <a href={isHi ? '/hi/recipe/dhaba-style-yellow-dal-tadka-15-mins' : '/recipe/dhaba-style-yellow-dal-tadka-15-mins'} className="p-2.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800 bg-white dark:bg-[#1E1E1E] hover:border-[#C2410C] transition flex items-center justify-between group">
                 <span className="font-bold text-xs group-hover:text-[#C2410C] text-neutral-800 dark:text-neutral-200">{isHi ? 'ढाबा स्टाइल पीली दाल तड़का' : 'Dhaba Style Dal Tadka'}</span>
-                <span className="text-[11px] text-neutral-500">⏱️ 15m →</span>
+                <span className="text-[11px] text-neutral-500">⏱️ {isHi ? '15 मिनट' : '15m'} →</span>
               </a>
             </div>
           </div>
