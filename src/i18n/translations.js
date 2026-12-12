@@ -343,7 +343,7 @@ export const TRANSLATIONS = {
     navFamily: "परिवार की पसंद",
     navRecipes: "व्यंजन सूची",
     navHistory: "इतिहास",
-    searchPlaceholder: "व्यंजन, मसाले, या राज्य खोजें (बिरयानी, पनीर, डोसा...)",
+    searchPlaceholder: "व्यंजन, मसाले या राज्य खोजें",
     searchBtn: "खोजें",
     trending: "लोकप्रिय",
     featuredHandi: "विशेष हांडी",

@@ -361,7 +361,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           {categoryInfo.name}
         </a>
         <span>›</span>
-        <span className="text-[#C2410C] dark:text-orange-400 font-semibold truncate max-w-[200px] sm:max-w-none">
+        <span className="text-[#C2410C] dark:text-orange-400 font-semibold break-words sm:break-normal">
           {recipe.title}
         </span>
       </nav>
@@ -1887,8 +1887,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             <span>•</span>
             <span>{servings} {servings === 1 ? t('person', 'person') : t('people', 'people')}</span>
           </div>
-          <span className="text-sm font-extrabold text-[#1F2937] dark:text-white truncate">
-            {recipe.title}
+          <span className="text-sm font-extrabold text-[#1F2937] dark:text-white leading-tight line-clamp-2">
+            {currentLang === 'hi' ? (recipe.title_hi || recipe.title) : recipe.title}
           </span>
         </div>
 
