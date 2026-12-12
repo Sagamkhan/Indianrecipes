@@ -1,0 +1,149 @@
+recipe_name,page_url,prep_time,cook_time,total_time,title_time,badge_time,description_time,slug_time,steps_sum_time,mismatch_flag,path_decision
+Hyderabadi Chicken Dum Biryani,https://zaayka.in/recipe/hyderabadi-dum-biryani,35 min,45 min,80 min,80m,80 min,80 minutes,none,90 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+शाही हैदराबादी दम बिरयानी,https://zaayka.in/hi/recipe/hyderabadi-dum-biryani,35 min,45 min,80 min,80 मिनट,80 मिनट,80 मिनट,none,90 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+Restaurant Style Butter Chicken,https://zaayka.in/recipe/butter-chicken,20 min,35 min,55 min,none,55 min,55 minutes,none,70 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+बटर चिकन मुर्ग मखनी,https://zaayka.in/hi/recipe/butter-chicken,20 min,35 min,55 min,none,55 मिनट,55 मिनट,none,70 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+Shahi Paneer Butter Masala,https://zaayka.in/recipe/paneer-butter-masala,15 min,25 min,40 min,40m,40 min,40 minutes,none,46 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+शाही पनीर बटर मसाला,https://zaayka.in/hi/recipe/paneer-butter-masala,15 min,25 min,40 min,40 मिनट,40 मिनट,40 मिनट,none,46 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+"Veg Pulao Recipe (Ghee Basmati, 50 Min)",https://zaayka.in/recipe/veg-pulao,20 min,30 min,50 min,50 Min; 50m,50 min,50 minutes,none,51 min,OK,NONE
+वेजीटेबल पुलाव रेसिपी (देसी घी बासमती),https://zaayka.in/hi/recipe/veg-pulao,20 min,30 min,50 min,50 मिनट,50 मिनट,50 मिनट,none,51 min,OK,NONE
+"Halwai Style Samosa Recipe (Crispy, No Blisters)",https://zaayka.in/recipe/crispy-samosa,25 min,35 min,60 min,60 Min,60 min,60 minutes,none,82 min,STEP_SUM_DIFF_22M,PATH B (Owner Review)
+हलवाई स्टाइल क्रिस्पी समोसा बनाने की विधि,https://zaayka.in/hi/recipe/crispy-samosa,25 min,35 min,60 min,60 मिनट,60 मिनट,60 मिनट,none,82 min,STEP_SUM_DIFF_22M,PATH B (Owner Review)
+Halwai Style Kaju Katli,https://zaayka.in/recipe/kaju-katli,15 min,15 min,30 min,30 Min,30 min,30 minutes,none,29 min,OK,NONE
+हलवाई स्टाइल काजू कतली,https://zaayka.in/hi/recipe/kaju-katli,15 min,15 min,30 min,30 मिनट,30 मिनट,30 मिनट,none,29 min,OK,NONE
+"Besan Ladoo Recipe (Danedar, Diwali Special)",https://zaayka.in/recipe/besan-ladoo,15 min,30 min,45 min,45m,45 min,45 minutes,none,50 min,OK,NONE
+दानेदार बेसन के लड्डू बनाने की विधि,https://zaayka.in/hi/recipe/besan-ladoo,15 min,30 min,45 min,45 मिनट,45 मिनट,45 मिनट,none,50 min,OK,NONE
+Crispy Mawa Gujiya,https://zaayka.in/recipe/mawa-gujiya,30 min,25 min,55 min,55m,55 min,55 minutes,none,58 min,OK,NONE
+शाही मावा गुजिया,https://zaayka.in/hi/recipe/mawa-gujiya,30 min,25 min,55 min,55 मिनट,55 मिनट,55 मिनट,none,58 min,OK,NONE
+"Curd Rice Recipe (Thayir Sadam, Lunchbox Ready)",https://zaayka.in/recipe/curd-rice,10 min,15 min,25 min,25 Min,25 min,25 minutes,none,28 min,OK,NONE
+दही चावल (थायिर सादम) रेसिपी,https://zaayka.in/hi/recipe/curd-rice,10 min,15 min,25 min,none,25 मिनट,25 मिनट,none,28 min,OK,NONE
+Amritsari Pindi Chole Bhature,https://zaayka.in/recipe/chole-bhature,20 min,40 min,60 min,60 Min,60 min,60 minutes,none,61 min,OK,NONE
+अमृतसरी पिंडी छोले भटूरे रेसिपी,https://zaayka.in/hi/recipe/chole-bhature,20 min,40 min,60 min,60 मिनट,60 मिनट,60 मिनट,none,61 min,OK,NONE
+"Dhaba Style Aloo Gobhi Matar (Dry Sabzi, 35 Min)",https://zaayka.in/recipe/aloo-gobhi-matar,10 min,25 min,35 min,35 Min; 35m,35 min,35 minutes,none,35 min,OK,NONE
+ढाबा स्टाइल आलू गोभी मटर की सूखी सब्जी,https://zaayka.in/hi/recipe/aloo-gobhi-matar,10 min,25 min,35 min,none,35 मिनट,35 मिनट,none,35 min,OK,NONE
+Shahi Matar Paneer Recipe (Restaurant Style),https://zaayka.in/recipe/matar-paneer,15 min,25 min,40 min,40m,40 min,40 minutes,none,32 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+शाही मटर पनीर ग्रेवी रेसिपी,https://zaayka.in/hi/recipe/matar-paneer,15 min,25 min,40 min,none,40 मिनट,40 मिनट,none,32 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+Lehsuni Palak Paneer,https://zaayka.in/recipe/palak-paneer,15 min,20 min,35 min,35m,35 min,35 minutes,none,23 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+लहसुनी पालक पनीर रेसिपी,https://zaayka.in/hi/recipe/palak-paneer,15 min,20 min,35 min,none,35 मिनट,35 मिनट,none,23 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+"Bhindi Do Pyaza Recipe (Non-Slimy, 35 Min)",https://zaayka.in/recipe/bhindi-do-pyaza,15 min,20 min,35 min,35 Min,35 min,35 minutes,none,25 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+ढाबा स्टाइल चटपटी भिंडी दो प्याज़ा,https://zaayka.in/hi/recipe/bhindi-do-pyaza,15 min,20 min,35 min,none,35 मिनट,35 मिनट,none,25 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+Dhaba Style Baingan Bharta (Smoky Direct Flame),https://zaayka.in/recipe/baingan-bharta,15 min,25 min,40 min,40m,40 min,40 minutes,none,37 min,OK,NONE
+ढाबा स्टाइल स्मोकी बैंगन का भर्ता,https://zaayka.in/hi/recipe/baingan-bharta,15 min,25 min,40 min,none,40 मिनट,40 मिनट,none,37 min,OK,NONE
+Mix Veg Recipe Restaurant Style (Shahi Makhani),https://zaayka.in/recipe/mix-veg-sabzi,20 min,25 min,45 min,none,45 min,45 mins,none,27 min,STEP_SUM_DIFF_18M,PATH B (Owner Review)
+रेस्टोरेंट स्टाइल मिक्स वेज सब्जी रेसिपी,https://zaayka.in/hi/recipe/mix-veg-sabzi,20 min,25 min,45 min,45 मिनट,45 मिनट,45 मिनट,none,27 min,STEP_SUM_DIFF_18M,PATH B (Owner Review)
+10-Minute Paneer-Stuffed Besan Cheela,https://zaayka.in/recipe/10-minute-paneer-stuffed-besan-cheela,5 min,5 min,10 min,none,10 min,none,10-minute,9 min,OK,NONE
+10-मिनट पनीर स्टफ्ड बेसन चीला,https://zaayka.in/hi/recipe/10-minute-paneer-stuffed-besan-cheela,5 min,5 min,10 min,none,10 मिनट,10 मिनट,10-minute,9 min,OK,NONE
+Bhandare Wali Aloo Tamatar Sabzi,https://zaayka.in/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker,5 min,15 min,20 min,20m,20 min,20 mins,none,18 min,OK,NONE
+भंडारे वाली आलू टमाटर की सब्जी (कुकर विधि),https://zaayka.in/hi/recipe/bhandare-wali-aloo-tamatar-sabzi-cooker,5 min,15 min,20 min,none,20 मिनट,20 मिनट,none,18 min,OK,NONE
+Rava Uttapam Recipe Without Curd (15 Min),https://zaayka.in/recipe/instant-suji-rava-uttapam-without-curd,5 min,10 min,15 min,15 Min; 15m,15 min,15 mins,none,15 min,TITLE_TIME_MISMATCH (was 5 Min Batter),PATH A (Title updated to 15 Min)
+बिना दही झटपट सूजी रवा उत्तपम रेसिपी,https://zaayka.in/hi/recipe/instant-suji-rava-uttapam-without-curd,5 min,10 min,15 min,15 मिनट,15 मिनट,15 मिनट; 5 मिनट,none,15 min,META_NOTE_5MIN_BATTER (15 min main time),PATH A (Card matches 15 मिनट; 5-min batter in meta is prep step)
+Dhaba Dal Tadka Recipe in Cooker (Dual Tempering),https://zaayka.in/recipe/dhaba-style-yellow-dal-tadka-15-mins,3 min,12 min,15 min,15 Mins,15 min,15 mins,15-mins,16 min,OK,NONE
+15-मिनट ढाबा स्टाइल पीली दाल तड़का रेसिपी,https://zaayka.in/hi/recipe/dhaba-style-yellow-dal-tadka-15-mins,3 min,12 min,15 min,none,15 मिनट,15 मिनट,15-mins,16 min,OK,NONE
+Masala Maggi Recipe Street Style (7 Min),https://zaayka.in/recipe/street-style-masala-maggi-roasted-peanuts,2 min,5 min,7 min,7 Min,7 min,7 minutes,none,8 min,OK,NONE
+स्ट्रीट स्टाइल मसाला मैगी (मूंगफली और सब्जियाँ),https://zaayka.in/hi/recipe/street-style-masala-maggi-roasted-peanuts,2 min,5 min,7 min,7 मिनट,7 मिनट,7 मिनट,none,8 min,OK,NONE
+Tandoori Paneer Tikka on Tawa (No Oven),https://zaayka.in/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,15 min,10 min,25 min,25m,25 min,25 mins,none,22 min,OK,NONE
+तवे पर बिना ओवन तंदूरी पनीर टिक्का,https://zaayka.in/hi/recipe/bina-oven-tandoori-paneer-tikka-on-tawa,15 min,10 min,25 min,none,25 मिनट,25 मिनट,none,22 min,OK,NONE
+Halwai Style Khasta Moong Dal Kachori,https://zaayka.in/recipe/halwai-style-crispy-khasta-moong-dal-kachori,25 min,20 min,45 min,45m,45 min,45 mins,none,35 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+हलवाई जैसी खस्ता मूंग दाल कचौरी बनाने की विधि,https://zaayka.in/hi/recipe/halwai-style-crispy-khasta-moong-dal-kachori,25 min,20 min,45 min,45m,45 मिनट,none,none,35 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+Mumbai Street Style Tawa Pulao,https://zaayka.in/recipe/mumbai-street-style-tawa-pulao-leftover-rice,8 min,7 min,15 min,15 Min,15 min,15 mins,none,10 min,OK,NONE
+बचे हुए चावल से मुंबई स्ट्रीट स्टाइल तवा पुलाव,https://zaayka.in/hi/recipe/mumbai-street-style-tawa-pulao-leftover-rice,8 min,7 min,15 min,15 मिनट,15 मिनट,15 मिनट,none,10 min,OK,NONE
+Delhi Street Style Crispy Aloo Tikki Chaat,https://zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat,15 min,15 min,30 min,30m,30 min,30 mins,none,23 min,STEP_SUM_DIFF_7M,PATH B (Owner Review)
+दिल्ली स्टाइल कुरकुरी आलू टिक्की चाट,https://zaayka.in/hi/recipe/delhi-style-crispy-aloo-tikki-chaat,15 min,15 min,30 min,none,30 मिनट,30 मिनट,none,23 min,STEP_SUM_DIFF_7M,PATH B (Owner Review)
+Whole Wheat Atta Veg Momos in Kadhai,https://zaayka.in/recipe/bina-maida-atta-veg-momos-in-kadhai,20 min,12 min,32 min,32m,32 min,32 minutes,none,28 min,OK,NONE
+कढ़ाई में बिना मैदा गेहूं के आटे के वेज मोमोज़,https://zaayka.in/hi/recipe/bina-maida-atta-veg-momos-in-kadhai,20 min,12 min,32 min,none,32 मिनट,32 मिनट,none,28 min,OK,NONE
+Non-Sticky Sabudana Khichdi Recipe (Navratri Vrat Special),https://zaayka.in/recipe/sabudana-khichdi-navratri-vrat,10 min,12 min,22 min,22m,22 min,22 minutes,none,254.5 min,STEP_SUM_DIFF_232.5M,PATH B (Owner Review)
+खिली-खिली साबूदाना खिचड़ी (नवरात्रि व्रत स्पेशल),https://zaayka.in/hi/recipe/sabudana-khichdi-navratri-vrat,10 min,12 min,22 min,none,22 मिनट,22 मिनट,none,254.5 min,STEP_SUM_DIFF_232.5M,PATH B (Owner Review)
+Creamy Dal Makhani Recipe in Cooker (Restaurant Style),https://zaayka.in/recipe/restaurant-style-dal-makhani-cooker,15 min,40 min,55 min,55 Min,55 min,55 minutes,none,540 min,STEP_SUM_DIFF_485M,PATH B (Owner Review)
+क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल),https://zaayka.in/hi/recipe/restaurant-style-dal-makhani-cooker,15 min,40 min,55 min,none,55 मिनट,55 मिनट,none,540 min,STEP_SUM_DIFF_485M,PATH B (Owner Review)
+Dhaba-Style Punjabi Rajma Chawal Recipe in Pressure Cooker,https://zaayka.in/recipe/dhaba-style-rajma-chawal-cooker,15 min,30 min,45 min,45m,45 min,45 minutes,none,523 min,STEP_SUM_DIFF_478M,PATH B (Owner Review)
+ढाबा स्टाइल पंजाबी राजमा चावल कुकर में,https://zaayka.in/hi/recipe/dhaba-style-rajma-chawal-cooker,15 min,30 min,45 min,none,45 मिनट,45 मिनट,none,523 min,STEP_SUM_DIFF_478M,PATH B (Owner Review)
+Restaurant-Style Jeera Rice Recipe (Fluffy Non-Sticky Basmati),https://zaayka.in/recipe/restaurant-style-jeera-rice-fluffy,20 min,25 min,45 min,45m,45 min,45 minutes,none,42 min,OK,NONE
+रेस्टोरेंट स्टाइल जीरा राइस (खिले-खिले बासमती चावल),https://zaayka.in/hi/recipe/restaurant-style-jeera-rice-fluffy,20 min,25 min,45 min,none,45 मिनट,45 मिनट,none,42 min,OK,NONE
+Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast),https://zaayka.in/recipe/indori-kanda-poha-10-min-breakfast,5 min,10 min,15 min,none,15 min,15 minutes,10-min,14 min,DESC_AND_SLUG_MISMATCH (was ten-minute; slug 10-min),PATH A (Desc fixed to 15-minute / 15 मिनट; URL 10-min unchanged)
+इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता),https://zaayka.in/hi/recipe/indori-kanda-poha-10-min-breakfast,5 min,10 min,15 min,15 मिनट,15 मिनट,2 मिनट; 15 मिनट,10-min,14 min,DESC_AND_SLUG_MISMATCH (was ten-minute; slug 10-min),PATH A (Desc fixed to 15-minute / 15 मिनट; URL 10-min unchanged)
+Shahi Vegetable Pulao (Nawabi Saffron Rice),https://zaayka.in/recipe/royal-shahi-pulao,20 min,30 min,50 min,50m,50 min,50 minutes,none,55 min,OK,NONE
+शाही वेज पुलाव (नवाबी केसरिया चावल),https://zaayka.in/hi/recipe/royal-shahi-pulao,20 min,30 min,50 min,none,50 मिनट,50 मिनट,none,55 min,OK,NONE
+Paneer Tikka Dum Biryani Recipe (Smoky & Layered),https://zaayka.in/recipe/tikka-dum-biryani,30 min,40 min,70 min,70m,70 min,70 minutes,none,73 min,OK,NONE
+पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस),https://zaayka.in/hi/recipe/tikka-dum-biryani,30 min,40 min,70 min,70 मिनट,70 मिनट,70 मिनट,none,73 min,OK,NONE
+Imli Ki Chutney Recipe (Sweet & Tangy Saunth),https://zaayka.in/recipe/imli-ki-chutney,15 min,30 min,45 min,none,45 min,45 minutes,none,44 min,OK,NONE
+इमली की चटनी (खट्टी-मीठी सोंठ),https://zaayka.in/hi/recipe/imli-ki-chutney,15 min,30 min,45 min,none,45 मिनट,45 मिनट,none,44 min,OK,NONE
+Malai Kofta Curry Recipe (Restaurant Style),https://zaayka.in/recipe/malai-kofta-curry,30 min,35 min,65 min,none,65 min,65 minutes,none,49 min,STEP_SUM_DIFF_16M,PATH B (Owner Review)
+मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल),https://zaayka.in/hi/recipe/malai-kofta-curry,30 min,35 min,65 min,none,65 मिनट,65 मिनट,none,49 min,STEP_SUM_DIFF_16M,PATH B (Owner Review)
+Simple Vegetable Dum Biryani at Home,https://zaayka.in/recipe/veg-dum-biryani,25 min,50 min,75 min,none,75 min,none,none,97 min,STEP_SUM_DIFF_22M,PATH B (Owner Review)
+सरल वेजिटेबल दम बिरयानी (घर की विधि),https://zaayka.in/hi/recipe/veg-dum-biryani,25 min,50 min,75 min,none,75 मिनट,none,none,97 min,STEP_SUM_DIFF_22M,PATH B (Owner Review)
+"Indo-Chinese Veg Fried Rice (Non-Sticky, High-Heat Home Style)",https://zaayka.in/recipe/veg-fried-rice,25 min,7 min,32 min,none,32 min,none,none,32 min,OK,NONE
+"इंडो-चाइनीज़ वेज फ्राइड राइस (नॉन-स्टिकी, घर की विधि)",https://zaayka.in/hi/recipe/veg-fried-rice,25 min,7 min,32 min,none,32 मिनट,none,none,32 min,OK,NONE
+Soft Gulab Jamun from Milk Powder (Home Method),https://zaayka.in/recipe/gulab-jamun,20 min,25 min,45 min,none,45 min,none,none,57 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+मिल्क पाउडर से बनी नरम गुलाब जामुन (घर का तरीका),https://zaayka.in/hi/recipe/gulab-jamun,20 min,25 min,45 min,none,45 मिनट,none,none,57 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+Crispy Chickpea Falafel Balls,https://zaayka.in/recipe/chickpea-falafel-balls,25 min,25 min,50 min,50 Mins,50 min,50 mins,none,799 min,STEP_SUM_DIFF_749M,PATH B (Owner Review)
+क्रिस्पी चना फलाफेल बॉल्स,https://zaayka.in/hi/recipe/chickpea-falafel-balls,25 min,25 min,50 min,50 मिनट,50 मिनट,50 मिनट,none,799 min,STEP_SUM_DIFF_749M,PATH B (Owner Review)
+Garlic Chili Edamame (Steamed Snack),https://zaayka.in/recipe/edamame,5 min,10 min,15 min,15 Mins,15 min,15 mins,none,9 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+लहसुन मिर्च एडेमे (स्टीम्ड स्नैक),https://zaayka.in/hi/recipe/edamame,5 min,10 min,15 min,15 मिनट,15 मिनट,15 मिनट,none,9 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+Bharwa-Style Karela Sabzi (Less Bitter),https://zaayka.in/recipe/karela-sabzi,20 min,25 min,45 min,45 Mins,45 min,45 mins,none,44.5 min,OK,NONE
+भरवां स्टाइल करेले की सब्जी (कम कड़वी),https://zaayka.in/hi/recipe/karela-sabzi,20 min,25 min,45 min,45 मिनट,45 मिनट,45 मिनट,none,44.5 min,OK,NONE
+"Karela Fry (Crispy Bitter Gourd, Home Style)",https://zaayka.in/recipe/karela-fry,30 min,10 min,40 min,none,40 min,none,none,40 min,OK,NONE
+"करेला फ्राई (कम कड़वाहट, घर की विधि)",https://zaayka.in/hi/recipe/karela-fry,30 min,10 min,40 min,none,40 मिनट,none,none,40 min,OK,NONE
+"Masala Edamame (Spiced Soybeans, Indian Style)",https://zaayka.in/recipe/masala-edamame,5 min,10 min,15 min,15 Mins,15 min,15 mins,none,7 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन),https://zaayka.in/hi/recipe/masala-edamame,5 min,10 min,15 min,15 मिनट,15 मिनट,15 मिनट,none,7 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+Mumbai Vada Pav with Dry Garlic Chutney,https://zaayka.in/recipe/mumbai-vada-pav,25 min,35 min,60 min,none,60 min,none,none,66 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+मुंबई वड़ा पाव (सूखी लहसुन चटनी के साथ),https://zaayka.in/hi/recipe/mumbai-vada-pav,25 min,35 min,60 min,none,60 मिनट,none,none,66 min,STEP_SUM_DIFF_6M,PATH B (Owner Review)
+Mumbai Street Style Pav Bhaji with Toasted Buns,https://zaayka.in/recipe/pav-bhaji,25 min,40 min,65 min,none,65 min,none,none,64 min,OK,NONE
+मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन टोस्ट के साथ),https://zaayka.in/hi/recipe/pav-bhaji,25 min,40 min,65 min,none,65 मिनट,none,none,64 min,OK,NONE
+Home-Style Chicken Curry (Onion Tomato Base),https://zaayka.in/recipe/home-style-chicken-curry,15 min,30 min,45 min,45 Mins,45 min,45 mins,none,40 min,OK,NONE
+घर जैसा चिकन करी (प्याज-टमाटर बेस),https://zaayka.in/hi/recipe/home-style-chicken-curry,15 min,30 min,45 min,45 मिनट,45 मिनट,45 मिनट,none,40 min,OK,NONE
+Anda Curry (Home Style Egg Dish),https://zaayka.in/recipe/anda-curry,10 min,25 min,35 min,35 Mins,35 min,35 mins,none,35 min,OK,NONE
+घर जैसी भारतीय अंडा करी,https://zaayka.in/hi/recipe/anda-curry,10 min,25 min,35 min,35 मिनट,35 मिनट,35 मिनट,none,35 min,OK,NONE
+Homestyle Mutton Curry (Slow-Simmered),https://zaayka.in/recipe/mutton-curry,20 min,60 min,80 min,80 Mins,80 min,80 mins,none,101 min,STEP_SUM_DIFF_21M,PATH B (Owner Review)
+घर जैसा मटन करी (धीमी आंच पर पकी),https://zaayka.in/hi/recipe/mutton-curry,20 min,60 min,80 min,80 मिनट,80 मिनट,80 मिनट,none,101 min,STEP_SUM_DIFF_21M,PATH B (Owner Review)
+Homestyle Fish Curry (Onion-Tomato Gravy),https://zaayka.in/recipe/fish-curry,15 min,20 min,35 min,35 Mins,35 min,35 mins,none,32 min,OK,NONE
+घर जैसा फिश करी (प्याज-टमाटर ग्रेवी),https://zaayka.in/hi/recipe/fish-curry,15 min,20 min,35 min,35 मिनट,35 मिनट,35 मिनट,none,32 min,OK,NONE
+"Mysore Pak (Soft Ghee Sweet, Home Method)",https://zaayka.in/recipe/mysore-pak,15 min,25 min,40 min,40 Mins,40 min,40 mins,none,25 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+"मेसुरे पाख (नरम घी मीठा, घर का तरीका)",https://zaayka.in/hi/recipe/mysore-pak,15 min,25 min,40 min,40 मिनट,40 मिनट,40 मिनट,none,25 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+Homemade Garam Masala (Whole Spice Blend),https://zaayka.in/recipe/homemade-garam-masala,5 min,8 min,13 min,13 Mins,13 min,13 mins,none,10 min,OK,NONE
+घर का गरम मसाला (साबुत खुशबूदार मिश्रण),https://zaayka.in/hi/recipe/homemade-garam-masala,5 min,8 min,13 min,13 मिनट,13 मिनट,13 मिनट,none,10 min,OK,NONE
+Veg Manchurian (Dry and Gravy Versions),https://zaayka.in/recipe/veg-manchurian,20 min,15 min,35 min,35 Mins,35 min,35 mins,none,23 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+वेज मंचूरियन (सूखा और ग्रेवी दोनों विधाएँ),https://zaayka.in/hi/recipe/veg-manchurian,20 min,15 min,35 min,35 मिनट,35 मिनट,35 मिनट,none,23 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+"Eggless Ice Cream Cake (No Oven Needed, Home Version)",https://zaayka.in/recipe/eggless-ice-cream-cake,20 min,10 min,30 min,30 Mins,30 min,30 mins,none,81 min,STEP_SUM_DIFF_51M,PATH B (Owner Review)
+"एगलेस आइसक्रीम केक (ओवन नहीं, घर का तरीका)",https://zaayka.in/hi/recipe/eggless-ice-cream-cake,20 min,10 min,30 min,30 मिनट,30 मिनट,30 मिनट,none,81 min,STEP_SUM_DIFF_51M,PATH B (Owner Review)
+Kashmiri Mutton Rogan Josh (Home Method),https://zaayka.in/recipe/kashmiri-mutton-rogan-josh,20 min,80 min,100 min,100 Mins,100 min,100 mins,none,99 min,OK,NONE
+काश्मीरी मटन रोगन जोश (घर की विधि),https://zaayka.in/hi/recipe/kashmiri-mutton-rogan-josh,20 min,80 min,100 min,100 मिनट,100 मिनट,100 मिनट,none,99 min,OK,NONE
+"Easy Fish Curry (Coconut or Tomato Base, Home Style)",https://zaayka.in/recipe/easy-fish-curry,15 min,25 min,40 min,40 Mins,40 min,40 mins,none,28 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+"आसान मछली करी (नारियल या टमाटर बेस, घर जैसी)",https://zaayka.in/hi/recipe/easy-fish-curry,15 min,25 min,40 min,40 मिनट,40 मिनट,40 मिनट,none,28 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+"Chicken Biryani (Lucknowi Style, Dum Cooked)",https://zaayka.in/recipe/lucknowi-chicken-biryani,30 min,50 min,80 min,none,80 min,80 mins,none,92 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+"चिकन बिरयानी (लखनऊई शैली, दम से पकी)",https://zaayka.in/hi/recipe/lucknowi-chicken-biryani,30 min,50 min,80 min,80 मिनट,80 मिनट,80 मिनट,none,92 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+Punjabi Kadhi Pakora (Besan Curry with Fritters),https://zaayka.in/recipe/punjabi-kadhi-pakora,20 min,40 min,60 min,60 Mins,60 min,60 mins,none,48 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+पंजाबी कढ़ी पकौड़े (बेसन दही ग्रेवी),https://zaayka.in/hi/recipe/punjabi-kadhi-pakora,20 min,40 min,60 min,60 मिनट,60 मिनट,60 मिनट,none,48 min,STEP_SUM_DIFF_12M,PATH B (Owner Review)
+Crispy Masala Dosa with Spiced Aloo Stuffing,https://zaayka.in/recipe/crispy-masala-dosa,25 min,30 min,55 min,none,55 min,none,none,781 min,STEP_SUM_DIFF_726M,PATH B (Owner Review)
+कुरकुरा मसाला दोसा (आलू भरावन के साथ),https://zaayka.in/hi/recipe/crispy-masala-dosa,25 min,30 min,55 min,none,55 मिनट,none,none,781 min,STEP_SUM_DIFF_726M,PATH B (Owner Review)
+Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack),https://zaayka.in/recipe/gujarati-khaman-dhokla,15 min,20 min,35 min,none,35 min,none,none,40 min,OK,NONE
+नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक),https://zaayka.in/hi/recipe/gujarati-khaman-dhokla,15 min,20 min,35 min,none,35 मिनट,none,none,40 min,OK,NONE
+"Induction Aloo Matar Sabzi at Home (Dry, No Gas)",https://zaayka.in/recipe/induction-aloo-matar-sabzi,10 min,25 min,35 min,none,35 min,none,none,31 min,OK,NONE
+"इंडक्शन आलू मटर सब्जी घर पर (सूखी, बिना गैस)",https://zaayka.in/hi/recipe/induction-aloo-matar-sabzi,10 min,25 min,35 min,none,35 मिनट,none,none,31 min,OK,NONE
+Induction Veg Pulao: Fluffy One-Pot Rice,https://zaayka.in/recipe/induction-veg-pulao,20 min,30 min,50 min,none,50 min,none,none,52 min,OK,NONE
+इंडक्शन वेज पुलाव: कुकटॉप पर खिला चावल,https://zaayka.in/hi/recipe/induction-veg-pulao,20 min,30 min,50 min,none,50 मिनट,none,none,52 min,OK,NONE
+"Dal Tadka on Induction: Pan Method, No Cooker",https://zaayka.in/recipe/induction-dal-tadka-pan,30 min,35 min,65 min,none,65 min,none,none,69 min,OK,NONE
+"इंडक्शन पर दाल तड़का: पैन विधि, बिना कुकर",https://zaayka.in/hi/recipe/induction-dal-tadka-pan,30 min,35 min,65 min,none,65 मिनट,none,none,69 min,OK,NONE
+"Malai Barfi at Home: Soft, Milky, Simple",https://zaayka.in/recipe/malai-barfi,5 min,40 min,45 min,none,45 min,none,none,48 min,OK,NONE
+"मलाई बर्फी घर पर: नरम, दूधिया, आसान",https://zaayka.in/hi/recipe/malai-barfi,5 min,40 min,45 min,none,45 मिनट,none,none,48 min,OK,NONE
+Dahi Bhalla Recipe (Soft & Tangy),https://zaayka.in/recipe/dahi-bhalla,20 min,20 min,40 min,none,40 min,none,none,35 min,OK,NONE
+"दही भल्ला रेसिपी (नरम भल्ले, खट्टी-मीठी चटनी)",https://zaayka.in/hi/recipe/dahi-bhalla,20 min,20 min,40 min,none,40 मिनट,none,none,35 min,OK,NONE
+Amritsari Mathri & Meethi Feni,https://zaayka.in/recipe/mathri-meethi-feni,25 min,20 min,45 min,none,45 min,none,none,30 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+अमृतसरी मठरी और मीठी फेनी,https://zaayka.in/hi/recipe/mathri-meethi-feni,25 min,20 min,45 min,none,45 मिनट,none,none,30 min,STEP_SUM_DIFF_15M,PATH B (Owner Review)
+Shahi Dum Aloo Recipe (Royal Gravy Potatoes),https://zaayka.in/recipe/shahi-dum-aloo,15 min,30 min,45 min,none,45 min,none,none,43 min,OK,NONE
+शाही दम आलू रेसिपी (काजू-दही ग्रेवी),https://zaayka.in/hi/recipe/shahi-dum-aloo,15 min,30 min,45 min,none,45 मिनट,none,none,43 min,OK,NONE
+Varanasi Kesari Phirni,https://zaayka.in/recipe/kesari-phirni,40 min,25 min,65 min,none,65 min,none,none,32 min,STEP_SUM_DIFF_33M,PATH B (Owner Review)
+बनारसी केसरी फिरनी,https://zaayka.in/hi/recipe/kesari-phirni,40 min,25 min,65 min,none,65 मिनट,none,none,32 min,STEP_SUM_DIFF_33M,PATH B (Owner Review)
+Crispy Aloo Pyaaz Pakora,https://zaayka.in/recipe/aloo-pyaaz-pakora,15 min,15 min,30 min,none,30 min,none,none,28 min,OK,NONE
+कुरकुरे आलू प्याज पकौड़े,https://zaayka.in/hi/recipe/aloo-pyaaz-pakora,15 min,15 min,30 min,none,30 मिनट,none,none,28 min,OK,NONE
+Kolkata Shahi Mutton Dum Biryani,https://zaayka.in/recipe/mutton-dum-biryani,30 min,45 min,75 min,none,75 min,none,none,67 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+कोलकाता शाही मटन दम बिरयानी,https://zaayka.in/hi/recipe/mutton-dum-biryani,30 min,45 min,75 min,none,75 मिनट,none,none,67 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+Shahi Kesari Sheer Khurma,https://zaayka.in/recipe/sheer-khurma,10 min,25 min,35 min,none,35 min,none,none,27 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+शाही केसरी शीर खुरमा,https://zaayka.in/hi/recipe/sheer-khurma,10 min,25 min,35 min,none,35 मिनट,none,none,27 min,STEP_SUM_DIFF_8M,PATH B (Owner Review)
+Kesari Badaam Thandai,https://zaayka.in/recipe/kesari-thandai,15 min,5 min,20 min,none,20 min,none,none,10 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+केसरी बादाम ठंडाई,https://zaayka.in/hi/recipe/kesari-thandai,15 min,5 min,20 min,none,20 मिनट,none,none,10 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+Kuttu Puri & Vrat Wale Aloo,https://zaayka.in/recipe/kuttu-puri-aloo,20 min,20 min,40 min,none,40 min,none,none,30 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+कुट्टू की पूरी और व्रत वाले आलू,https://zaayka.in/hi/recipe/kuttu-puri-aloo,20 min,20 min,40 min,none,40 मिनट,none,none,30 min,STEP_SUM_DIFF_10M,PATH B (Owner Review)
+Seviyan Kheer Recipe (Vermicelli Pudding),https://zaayka.in/recipe/seviyan-kheer,10 min,20 min,30 min,none,30 min,none,none,27 min,OK,NONE
+सेवइयाँ खीर रेसिपी (केसर व मेवा वर्मीसेली),https://zaayka.in/hi/recipe/seviyan-kheer,10 min,20 min,30 min,none,30 मिनट,none,none,27 min,OK,NONE
+Ukadiche Modak Recipe (Rice Flour Dumplings),https://zaayka.in/recipe/ukadiche-modak,30 min,15 min,45 min,none,45 min,none,none,45 min,OK,NONE
+उकड़ीचे मोदक रेसिपी (चावल आटे व नारियल से पके),https://zaayka.in/hi/recipe/ukadiche-modak,30 min,15 min,45 min,none,45 मिनट,none,none,45 min,OK,NONE
