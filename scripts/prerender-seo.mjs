@@ -509,7 +509,6 @@ function buildHomepageRootHtml(lang = 'en') {
         <a href="${isHi ? '/hi/recipe/hyderabadi-dum-biryani' : '/recipe/hyderabadi-dum-biryani'}" class="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 bg-[#1F2937] block">
           <img src="/images/recipes/hyderabadi-dum-biryani-card.webp" srcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" width="400" height="500" fetchpriority="high" loading="eager" decoding="sync" alt="${isHi ? 'हैदराबादी चिकन दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}" class="w-full h-full object-cover" />
           <div class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/80 border border-white/20 rounded-2xl p-3 sm:p-4 text-white space-y-2">
-            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C] text-white">${isHi ? '👑 देश का #1 वायरल व्यंजन' : '👑 National #1 Viral Dish'}</span>
             <h2 class="text-base sm:text-lg font-black leading-tight text-white">${isHi ? 'शाही हैदराबादी दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}</h2>
           </div>
         </a>
