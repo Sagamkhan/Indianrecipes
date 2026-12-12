@@ -8,6 +8,7 @@ import {
 import { useRecipes } from '../context/RecipeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { INDIAN_VEGETABLES, matchRecipesByVegetables } from '../data/fridgeVegetables';
+import { RECIPE_COUNT } from '../data/initialRecipes';
 import RecipeImage from './RecipeImage';
 import TrendingDiscoverySection from './TrendingDiscoverySection';
 import { getCleanRecipeTitle, getCleanRecipeDescription } from '../data/recipeTitlesI18n';
@@ -932,7 +933,7 @@ export default function HomeLowerSections({
               {currentLang === 'hi' ? 'शेफ और गृहणियों द्वारा परखी हुई' : 'Chef & Home-Cook Verified'}
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {currentLang === 'hi' ? '57 प्रामाणिक रेसिपीज़, घरेलू रसोई के लिए चरण-दर-चरण निर्देशों के साथ।' : '57 authentic recipes with step-by-step instructions for home kitchens.'}
+              {currentLang === 'hi' ? `${RECIPE_COUNT} प्रामाणिक रेसिपीज़, घरेलू रसोई के लिए चरण-दर-चरण निर्देशों के साथ।` : `${RECIPE_COUNT} authentic recipes with step-by-step instructions for home kitchens.`}
             </p>
           </div>
 
