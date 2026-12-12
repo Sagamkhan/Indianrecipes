@@ -361,7 +361,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           {categoryInfo.name}
         </a>
         <span>›</span>
-        <span className="text-[#C2410C] dark:text-orange-400 font-semibold break-words sm:break-normal">
+        <span className="text-[#C2410C] dark:text-orange-400 font-semibold break-words min-w-0">
           {recipe.title}
         </span>
       </nav>
@@ -1878,16 +1878,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
          ========================================================================= */}
       <aside 
         aria-label="Start Cooking Action"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#161616] border-t border-orange-100 dark:border-neutral-800 px-3 sm:px-4 py-2.5 sm:py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-2.5 sm:gap-3 lg:hidden"
       >
-        <div className="flex flex-col min-w-0 pr-2">
-          <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold">
+        <div className="flex-1 flex flex-col min-w-0 pr-1">
+          <div className="flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold whitespace-nowrap">
             <Clock className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
             <span>{totalTimeMins} {t('mins', 'mins')}</span>
             <span>•</span>
             <span>{servings} {servings === 1 ? t('person', 'person') : t('people', 'people')}</span>
           </div>
-          <span className="text-sm font-extrabold text-[#1F2937] dark:text-white leading-tight line-clamp-2">
+          <span className="text-sm font-extrabold text-[#1F2937] dark:text-white leading-snug line-clamp-2 break-words">
             {currentLang === 'hi' ? (recipe.title_hi || recipe.title) : recipe.title}
           </span>
         </div>
@@ -1902,11 +1902,11 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
               window.location.hash = `/cooking-mode/${recipe.slug || recipe.id}`;
             }
           }}
-          className="h-12 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-2 shrink-0 active:scale-95 transition-transform cursor-pointer"
+          className="h-11 sm:h-12 px-3.5 sm:px-6 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs sm:text-sm font-black shadow-warm hover:shadow-warm-hover flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap active:scale-95 transition-transform cursor-pointer"
         >
-          <ChefHat className="w-4 h-4 text-white" />
+          <ChefHat className="w-4 h-4 text-white shrink-0" />
           <span>{t('startCooking', 'Start Cooking')}</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 shrink-0" />
         </button>
       </aside>
 

@@ -92,7 +92,7 @@ export default function FestivalDetailPage({
 
       {/* Navigation & Breadcrumb Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-b border-[#F3E5D8] dark:border-[#2E2219] pb-4">
-        <nav aria-label="Breadcrumb" className="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1.5 font-medium">
+        <nav aria-label="Breadcrumb" className="text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-1.5 font-medium">
           <button onClick={() => onNavigate && onNavigate(isHi ? '/hi' : '/')} className="hover:underline hover:text-[#C2410C]">
             {isHi ? 'होम' : 'Home'}
           </button>

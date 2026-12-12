@@ -894,8 +894,8 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
 
   const catInfo = getRecipeCategoryInfo(recipe, lang);
   const breadcrumbs = isHi
-    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`
-    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold">${escapeHtml(recipe.title)}</span>`;
+    ? `<a href="/hi">होम</a> › <a href="/hi/recipes">रेसिपीज़</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold break-words min-w-0">${escapeHtml(recipe.title)}</span>`
+    : `<a href="/">Home</a> › <a href="/recipes">Recipes</a> › <a href="${catInfo.url}">${escapeHtml(catInfo.name)}</a> › <span class="text-[#C2410C] dark:text-orange-400 font-semibold break-words min-w-0">${escapeHtml(recipe.title)}</span>`;
 
   const h1 = escapeHtml(getPrerenderRecipeH1(recipe, lang));
   const heroAlt = recipe.image_placeholder
@@ -992,7 +992,7 @@ function buildRecipeRootHtml(recipe, lang = 'en') {
 </header>
 
 <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-1">
     ${breadcrumbs}
   </nav>
 
@@ -2414,7 +2414,7 @@ function buildFestivalRootHtml(festival, matchingRecipes, lang = 'en') {
   </div>
 </header>
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-1">
     ${breadcrumbs}
   </nav>
 
@@ -2616,7 +2616,7 @@ function buildPantryRootHtml(lang = 'en') {
   </div>
 </header>
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-1">
     ${breadcrumbs}
   </nav>
 
@@ -2830,7 +2830,7 @@ function buildCategoryRootHtml(catSlug, matchingRecipes, lang = 'en') {
   </div>
 </header>
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+  <nav aria-label="Breadcrumbs" class="text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-1">
     ${breadcrumbs}
   </nav>
 
