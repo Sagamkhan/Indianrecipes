@@ -2939,5 +2939,41 @@ export const RECIPE_SUMMARIES = [
   "image_alt_hi": "केले के पत्ते पर घी की धार के साथ सफेद उकड़ीचे मोदक",
   "image_placeholder": false,
   "substitution_tip": "Modak moulds make shaping easier. By hand, keep the dough covered with a damp cloth while you work so it does not dry and crack."
+ },
+ {
+  "id": "rec-masoor-dal-tadka",
+  "slug": "masoor-dal-tadka",
+  "date_published": "2026-12-07",
+  "date_modified": "2026-12-13",
+  "title": "Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering",
+  "title_hi": "घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)",
+  "description": "Masoor dal cooks fast, which is handy on a busy day, but it turns pasty if you walk away for too long. Rinse the red lentils until the water runs mostly clear, then simmer them with just enough water so they soften while still holding a little shape. This homestyle red lentil masoor dal tadka recipe with ghee tempering finishes with hot ghee, cumin and garlic poured over the bowl so the aroma hits right before eating. It is a simple dal for rice or roti, not the long-simmered dhaba yellow dal or the rich dal makhani.",
+  "description_hi": "मसूर दाल जल्दी पकती है, जो व्यस्त दिन में काम आती है, पर ज़्यादा देर उबलने पर लसलसी हो जाती है। लाल मसूर को तब तक धोएँ जब तक पानी लगभग साफ़ न दिखे, फिर उतने ही पानी में पकाएँ कि दाल नरम हो पर थोड़ी बनावट बनी रहे। इस घर के स्टाइल मसूर दाल तड़के में अंत में गरम घी, जीरा और लहसुन डालकर खुशबू तुरंत आती है। यह चावल या रोटी के साथ रोज़ की दाल है, लंबी पकी ढाबा पीली दाल या रिच दाल मखनी नहीं।",
+  "cuisine_region": "North Indian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "High Protein",
+   "Everyday Meal"
+  ],
+  "category_label": "Dal & Everyday Mains",
+  "difficulty": "Easy",
+  "prep_time_mins": 10,
+  "cook_time_mins": 25,
+  "cook_time_display": "25 min",
+  "servings": 4,
+  "calories": 190,
+  "protein_g": 10,
+  "carbs_g": 24,
+  "fat_g": 6,
+  "fiber_g": 5,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/masoor-dal-tadka.webp",
+  "substitution_tip": "If you do not have ghee, use a neutral oil for cooking but add a small spoon of ghee at the end if possible for aroma. Split masoor cooks faster than whole masoor; if using whole, increase simmer time and water. Skip onion or tomato for a simpler jain-style version and rely on garlic, cumin and dried red chili."
  }
 ];

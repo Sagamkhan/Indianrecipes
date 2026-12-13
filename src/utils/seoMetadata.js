@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'masoor-dal-tadka': {
+    en: {
+      title: 'Masoor Dal Tadka with Ghee | Zaayka',
+      description: 'Make masoor dal tadka at home. This homestyle red lentil masoor dal tadka recipe with ghee tempering uses simple spices for a warm, everyday dal—start now.'
+    },
+    hi: {
+      title: 'मसूर दाल तड़का रेसिपी | Zaayka',
+      description: 'घर पर मसूर दाल तड़का बनाएं घी के तड़के के साथ। नरम दाल, हल्के मसाले और लहसुन-जीरे की खुशबू—रोटी या चावल के साथ आज ही बनाएं।'
+    }
+  },
   'gujarati-khaman-dhokla': {
     en: {
       title: 'Khaman Dhokla Recipe (Soft, Spongy) | Zaayka',

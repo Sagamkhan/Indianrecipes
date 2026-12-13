@@ -1,9 +1,10 @@
 # Photo briefs — one per recipe (author own photos only)
 
-**Status (2026-12-13):** 7 recipes have a real photo; the other 67 show an AI-generated
-placeholder dish image at `public/images/recipes/<slug>.webp` (the older "Photo coming
+**Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
+placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`
+shows a designed "Photo coming soon" card (no photo exists yet — the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
-These briefs remain the shoot list for replacing each AI placeholder with a real photo —
+These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
 **Rule for every brief:** shoot the actual home-cooked dish only. No stock photos, no AI images,
 no garnish that is not in the recipe.
@@ -16,7 +17,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 74 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image (no real photo exists yet in history or author-photos/).
+**Coverage:** 75 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 1 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -818,6 +819,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Creamy Dal Makhani Recipe in Cooker (Restaurant Style) served in a steel thali on steel plate
 - **Alt text (HI):** क्रीमी दाल मखनी कुकर में (रेस्टोरेंट स्टाइल) — स्टील प्लेट पर स्टील थाली में परोसी हुई
+
+### `masoor-dal-tadka` — Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/masoor-dal-tadka.webp`
+- **Vessel:** steel katori
+- **Surface:** rustic wooden board
+- **Camera angle:** three-quarter (45°)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** steel spoon; small bowl of steamed rice (rice is served with this dal)
+- **Colour palette:** red-orange dal with green coriander and golden ghee sheen
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Homestyle Masoor Dal Tadka with ghee tempering served in a steel katori on a rustic wooden board
+- **Alt text (HI):** घर जैसा मसूर दाल तड़का — लकड़ी के बोर्ड पर स्टील कटोरी में परोसा हुआ
 
 ## One-Pot Meals
 
