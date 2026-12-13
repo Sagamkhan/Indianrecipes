@@ -3186,5 +3186,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/gujarati-methi-thepla.webp",
   "substitution_tip": "No fresh methi? Use 2 tbsp dried kasuri methi soaked in warm water 10 minutes, squeezed dry. No curd? Knead with water and 1 tsp extra oil — texture will be slightly firmer. For a no-garlic version, skip ginger and green chilli. Whole wheat can be half maida for a softer bite, though theplas keep best with all atta."
+ },
+ {
+  "id": "rec-maharashtrian-kesar-shrikhand",
+  "slug": "maharashtrian-kesar-shrikhand",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Maharashtrian Kesar Shrikhand with Hung Curd",
+  "title_hi": "महाराष्ट्रीयन केसर श्रीखंड (टंगे दही के साथ)",
+  "description": "Maharashtrian kesar shrikhand is the festive dessert of thick hung curd whipped smooth with sugar, saffron milk and cardamom, chilled and garnished with nuts. This home version hangs 1 kg curd until the whey drains away, then whisks it with powdered sugar so the texture turns silky without any cream. A few strands of saffron steeped in warm milk give the signature pale-gold colour and aroma. Serve very cold, on its own or with hot puris.",
+  "description_hi": "महाराष्ट्रीयन केसर श्रीखंड टंगे गाढ़े दही को चीनी, केसर दूध और इलायची के साथ चिकना फेंटकर, ठंडा करके मेवों से सजाया हुआ त्योहारी मीठा है। घर की इस विधि में 1 किलो दही का पानी निकालकर टांगा जाता है, फिर पिसी चीनी के साथ फेंटा जाता है ताकि बिना क्रीम के रेशमी बनावट आए। गरम दूध में भिगोए केसर के धागे सुनहरा रंग और खुशबू देते हैं। बहुत ठंडा, अकेला या गरम पूरियों के साथ परोसें।",
+  "cuisine_region": "Maharashtrian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "Everyday Meal"
+  ],
+  "category_label": "Festive Sweets",
+  "difficulty": "Easy",
+  "prep_time_mins": 15,
+  "cook_time_mins": 5,
+  "cook_time_display": "5 min",
+  "servings": 4,
+  "calories": 210,
+  "protein_g": 6,
+  "carbs_g": 32,
+  "fat_g": 7,
+  "fiber_g": 1,
+  "featured_today": false,
+  "festival_tags": [
+   "Celebration",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/maharashtrian-kesar-shrikhand.webp",
+  "substitution_tip": "No saffron? Use 1/4 tsp turmeric tinted warm milk for colour, though flavour will differ. No powdered sugar? Grind regular sugar fine, or use 3/4 katori icing sugar at the same weight. Greek yogurt can replace hung curd directly, about 500 g — whisk loosely as it is already thick."
  }
 ];
