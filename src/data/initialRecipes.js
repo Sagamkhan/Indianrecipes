@@ -10585,6 +10585,146 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-homestyle-rava-upma',
+    slug: 'homestyle-rava-upma',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Homestyle Rava Upma with Vegetables',
+    title_hi: 'घर जैसा रवा उपमा (सब्ज़ियों के साथ)',
+    cuisine_region: 'South Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Quick Breakfast & Snack',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 30,
+    servings: 4,
+    calories: 240,
+    protein_g: 5,
+    carbs_g: 38,
+    fat_g: 7,
+    fiber_g: 4,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/homestyle-rava-upma.webp',
+    description: 'Homestyle rava upma is the comforting semolina breakfast of South India: dry-roasted rava cooked in boiling water with onion, vegetables and a mustard tempering until soft and fluffy. This home version sautes onion, carrot, peas and tomato in the tempering before the rava goes in, so every spoonful carries flavour. It stays soft and moist when rested covered for a few minutes — never dry or lumpy when the rava is rained in slowly with stirring. Serve hot with coconut chutney, pickle or a squeeze of lemon.',
+    description_hi: 'घर जैसा रवा उपमा दक्षिण भारत का आरामदायक सूजी नाश्ता है: भुनी सूजी को उबलते पानी में प्याज, सब्ज़ियों और राई तड़के के साथ पकाकर नरम फूला हुआ बनाया जाता है। घर की इस विधि में प्याज, गाजर, मटर और टमाटर तड़के में भूनकर फिर सूजी डाली जाती है, ताकि हर चम्मच में स्वाद रहे। कुछ मिनट ढककर रखने से यह नरम और गीला रहता है — सूजी धीरे-धीरे चलाते हुए डालें तो कभी सूखा या गुठलीदार नहीं होता। नारियल चटनी, अचार या नींबू के साथ गरम परोसें।',
+    substitution_tip: 'No fine rava? Use coarse semolina the same way and add 2 minutes more resting. For a wheat version, use broken wheat dalia and increase water by half a katori. Skip the tomato for a paler, classic white upma. Curd on the side tempers the green chilli heat well.',
+    finishing_notes: {
+      best_served_with: 'Coconut chutney, a wedge of lemon and pickle on the side. A small bowl of curd also works well.',
+      storage_and_reheating: 'Upma is best fresh, but keeps 1 day refrigerated in a sealed box. Reheat covered on low heat with a splash of hot water until steaming — it firms up as it cools.'
+    },
+    ingredients: [
+      { name_en: 'Fine semolina, rava (1 katori, 160 g)', name_hi: 'बारीक सूजी (1 कटोरी, 160 ग्राम)', quantity: 160, unit: 'g', cost_name: 'semolina', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Water (2.5 katori, 500 ml)', name_hi: 'पानी (2.5 कटोरी, 500 मिली)', quantity: 500, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Salt (1 tsp, 6 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), स्वाद अनुसार', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil (1.5 tbsp, 22 ml), for roasting and tempering', name_hi: 'तेल (1.5 बड़े चम्मच, 22 मिली), भूनने और तड़के के लिए', quantity: 22, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Mustard seeds (1 tsp, 4 g)', name_hi: 'राई (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'mustard seeds', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds (1 tsp, 4 g)', name_hi: 'जीरा (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dried red chillies (2 pieces, 4 g)', name_hi: 'सूखी लाल मिर्च (2 पीस, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'red chilli', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Curry leaves (8-10 leaves, 2 g)', name_hi: 'करी पत्ता (8-10 पत्ते, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'curry leaves', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Asafoetida, hing (1 pinch, 0.5 g)', name_hi: 'हींग (1 चुटकी, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'asafoetida', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Green chillies, finely chopped (2 pieces, 10 g)', name_hi: 'हरी मिर्च, बारीक कटी (2 पीस, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger, grated (1 tsp, 5 g)', name_hi: 'अदरक, कद्दूकस किया (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Onion, sliced (1 medium, 75 g)', name_hi: 'प्याज, कटा (1 मध्यम, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Carrot, finely chopped (1/2 katori, 60 g)', name_hi: 'गाजर, बारीक कटी (1/2 कटोरी, 60 ग्राम)', quantity: 60, unit: 'g', cost_name: 'carrot', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green peas (1/4 katori, 40 g)', name_hi: 'हरे मटर (1/4 कटोरी, 40 ग्राम)', quantity: 40, unit: 'g', cost_name: 'peas', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped (1 small, 75 g)', name_hi: 'टमाटर, कटा (1 छोटा, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Fresh grated coconut (2 tbsp, 15 g), optional', name_hi: 'ताज़ा कद्दूकस किया नारियल (2 बड़े चम्मच, 15 ग्राम), चाहें तो', quantity: 15, unit: 'g', cost_name: 'coconut', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Lemon juice (1 tbsp, 15 ml)', name_hi: 'नींबू रस (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'lemon juice', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Coriander leaves, chopped (1 tbsp, 4 g)', name_hi: 'हरा धनिया, कटा (1 बड़ा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹60–₹120. Semolina and vegetables make up most of the cost; tempering oil and spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹120। मुख्य खर्च सूजी और सब्ज़ियों का है; तड़के का तेल और मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Dry-roast the rava till nutty',
+        title_hi: 'सूजी खुशबू आने तक भूनें',
+        time_display: '5 mins roasting',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'Heat a broad pan on medium heat. Dry-roast 160 g rava, stirring often, for 4 to 5 minutes until it turns light golden and smells nutty. Tip onto a plate and keep aside — roasted rava stays fluffy and lump-free.',
+        instruction_hi: 'चौड़ा पैन मध्यम आंच पर गरम करें। 160 ग्राम सूजी चलाते हुए 4-5 मिनट भूनें जब तक हल्की सुनहरी होकर खुशबू न आए। प्लेट में निकालकर अलग रखें — भुनी सूजी फूली और बिना गुठली रहती है।',
+        tip_en: 'Do not skip roasting: raw rava in hot water clumps into a hard mass.',
+        tip_hi: 'भूनना न छोड़ें: कच्ची सूजी गरम पानी में सख्त गुठली बनाती है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Temper and soften the vegetables',
+        title_hi: 'तड़का लगाकर सब्ज़ियाँ नरम करें',
+        time_display: '5 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'Heat 22 ml oil in the same pan. Add mustard seeds and cumin; when they splutter add dried red chillies, curry leaves and asafoetida. Stir in onion, green chillies and ginger, then carrot, peas and tomato. Saute 3 to 4 minutes until the onion softens and vegetables are just tender.',
+        instruction_hi: 'उसी पैन में 22 मिली तेल गरम करें। राई और जीरा डालकर चटकाएँ, फिर सूखी लाल मिर्च, करी पत्ता और हींग डालें। प्याज, हरी मिर्च और अदरक मिलाएँ, फिर गाजर, मटर और टमाटर डालें। प्याज नरम होने तक 3-4 मिनट भूनें।',
+        tip_en: 'Vegetables should be just tender, not mushy — they finish cooking with the rava.',
+        tip_hi: 'सब्ज़ियाँ बस नरम हों, लुगदी नहीं — वह सूजी के साथ पककर तैयार होती हैं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Rain in the rava and cook fluffy',
+        title_hi: 'सूजी बरसाते हुए डालकर फुलाएँ',
+        time_display: '10 mins cooking',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Pour in 500 ml water and salt; bring to a boil. Lower heat, then rain the roasted rava in slowly with the other hand stirring constantly so no lumps form. Cover and cook on the lowest heat for 5 minutes, then rest covered off the heat for 5 minutes. Fluff with a fork before serving.',
+        instruction_hi: '500 मिली पानी और नमक डालकर उबाल लें। आंच धीमी करके भुनी सूजी दूसरी हाथ से लगातार चलाते हुए धीरे-धीरे बरसाएँ ताकि गुठली न बने। ढककर सबसे धीमी आंच पर 5 मिनट पकाएँ, फिर आंच बंद करके 5 मिनट ढका रखें। परोसने से पहले कांटे से फुलाएँ।',
+        tip_en: 'Raining the rava in while stirring is the whole secret — dumping it in makes a hard lump.',
+        tip_hi: 'चलाते हुए सूजी बरसाना ही सारा रहस्य है — एक साथ डालने से सख्त गुठली बनती है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Finish with lemon and coconut',
+        title_hi: 'नींबू और नारियल लगाएँ',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Stir in lemon juice, grated coconut if using, and coriander leaves. The upma should look soft, moist and fluffy with separate grains, not sticky. Serve hot at once with coconut chutney or pickle.',
+        instruction_hi: 'नींबू रस, चाहें तो नारियल और धनिया मिलाएँ। उपमा नरम, गीला और फूला दिखना चाहिए, चिपचिपा नहीं। नारियल चटनी या अचार के साथ तुरंत गरम परोसें।',
+        tip_en: 'If it looks dry after resting, fluff in a spoon of hot water and rest 2 minutes more.',
+        tip_hi: 'रखने के बाद सूखा लगे तो एक चम्मच गरम पानी मिलाकर फुलाएँ और 2 मिनट और रखें।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Upma is lumpy', cause_en: 'Rava dumped into water without stirring', fix_en: 'Break lumps with a fork, sprinkle a little hot water, cover and rest 5 minutes; the grains will separate.' },
+      { problem_en: 'Upma turned dry and hard', cause_en: 'Too little water, or rested uncovered', fix_en: 'Fluff in 2 to 3 tbsp hot water, cover and rest 5 minutes; next time measure water precisely and rest covered.' },
+      { problem_en: 'Upma tastes raw', cause_en: 'Rava not roasted, or cooked too briefly', fix_en: 'Roast rava until nutty before use, and always rest covered 5 minutes after cooking.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Fine rava', item_hi: 'बारीक सूजी', substitute_en: 'Coarse semolina, rest 2 minutes longer', substitute_hi: 'मोटी सूजी, 2 मिनट ज़्यादा रखें', taste_impact_en: 'Slightly chewier grains, still fluffy', taste_impact_hi: 'दाने थोड़े चबाने वाले, फिर भी फूले' },
+      { item_en: 'Green peas', item_hi: 'हरे मटर', substitute_en: 'Extra carrot and beans', substitute_hi: 'ज़्यादा गाजर और बीन्स', taste_impact_en: 'More sweetness, less pop', taste_impact_hi: 'मिठास ज़्यादा, फटन कम' },
+      { item_en: 'Oil tempering', item_hi: 'तेल तड़का', substitute_en: 'Ghee tempering, same quantity', substitute_hi: 'घी तड़का, समान मात्रा', taste_impact_en: 'Rounder, richer aroma', taste_impact_hi: 'खुशबू भरपूर और गहरी' }
+    ],
+    storage_reheating: {
+      fridge_days: 1,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 1 day. Reheat covered on low heat with a splash of hot water until steaming, then fluff with a fork.',
+      reheating_instructions_hi: 'बंद डिब्बे में 1 दिन तक फ्रिज में रखें। थोड़ा गरम पानी डालकर ढककर धीमी आंच पर भाप आने तक गर्म करें, फिर कांटे से फुलाएँ।'
+    },
+    serving_suggestions_en: 'Serve hot with coconut chutney, pickle or a squeeze of lemon. A small bowl of curd on the side also works well.',
+    serving_suggestions_hi: 'नारियल चटनी, अचार या नींबू निचोड़कर गरम परोसें। साथ में छोटी कटोरी दही भी चलती है।',
+    faqs_en: [
+      'Why is roasting the rava important? Roasted rava absorbs water evenly and stays fluffy with separate grains. Unroasted rava clumps into a hard, sticky mass in hot water.',
+      'How do I keep upma soft and fluffy? Rain the rava in slowly while stirring, cook covered on low heat, and rest 5 minutes covered before fluffing. Add a spoon of hot water if it looks dry.',
+      'Can I use broken wheat (dalia) instead? Yes. Use the same method with half a katori more water and a few extra minutes of cooking; the upma will be chewier and nuttier.',
+      'What goes with upma? Coconut chutney is classic. Pickle, a squeeze of lemon, or curd on the side all work well.',
+      'How long does upma keep? Best eaten fresh. It keeps 1 day refrigerated; reheat covered with a splash of hot water and fluff before serving.'
+    ],
+    faqs_hi: [
+      'सूजी भूनना क्यों ज़रूरी है? भुनी सूजी पानी समान सोखती है और दाने अलग-अलग फूले रहते हैं। कच्ची सूजी गरम पानी में सख्त चिपचिपी गुठली बनाती है।',
+      'उपमा नरम और फूला कैसे रखें? सूजी चलाते हुए धीरे-धीरे बरसाएँ, धीमी आंच पर ढककर पकाएँ, और फुलाने से पहले 5 मिनट ढककर रखें। सूखा लगे तो एक चम्मच गरम पानी मिलाएँ।',
+      'क्या दलिया (टूटा गेहूं) इस्तेमाल कर सकते हैं? हां। वही विधि लें, आधा कटोरी ज़्यादा पानी और कुछ मिनट ज़्यादा पकाएँ; उपमा चबाने वाला और पौष्टिक बनेगा।',
+      'उपमा के साथ क्या चलता है? नारियल चटनी क्लासिक है। अचार, नींबू या साथ में दही भी अच्छा चलता है।',
+      'उपमा कितने दिन चलता है? ताज़ा सबसे अच्छा। फ्रिज में 1 दिन चलता है; थोड़ा गरम पानी डालकर ढककर गर्म करें और परोसने से पहले फुलाएँ।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

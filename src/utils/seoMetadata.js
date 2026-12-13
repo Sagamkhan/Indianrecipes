@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'homestyle-rava-upma': {
+    en: {
+      title: 'Homestyle Rava Upma Recipe | Zaayka',
+      description: 'Make soft, fluffy homestyle rava upma with roasted semolina, mixed vegetables and a mustard tempering. Serve hot with coconut chutney or pickle!'
+    },
+    hi: {
+      title: 'घर जैसा रवा उपमा रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ नरम फूला हुआ रवा उपमा — भुनी सूजी, मिली सब्ज़ियों और राई तड़के के साथ। नारियल चटनी या अचार के साथ गरम परोसें!'
+    }
+  },
   'homestyle-pepper-rasam': {
     en: {
       title: 'Homestyle Tomato Pepper Rasam | Zaayka',
