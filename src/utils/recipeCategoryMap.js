@@ -46,6 +46,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('pakora') ||
     slug.includes('kathi-roll') ||
     slug.includes('poha') ||
+    slug.includes('paratha') ||
     slug.includes('chutney')
   ) {
     return {
@@ -156,6 +157,7 @@ const SIBLING_CLUSTER_MAP = {
   'restaurant-style-jeera-rice-fluffy': ['restaurant-style-dal-makhani-cooker', 'dhaba-style-rajma-chawal-cooker', 'dhaba-style-yellow-dal-tadka-15-mins', 'veg-pulao'],
   'mumbai-street-style-tawa-pulao-leftover-rice': ['veg-pulao', 'delhi-style-crispy-aloo-tikki-chaat', 'street-style-masala-maggi-roasted-peanuts', 'instant-suji-rava-uttapam-without-curd'],
   'homestyle-vegetable-sambar': ['crispy-masala-dosa', 'instant-suji-rava-uttapam-without-curd', 'curd-rice', 'masoor-dal-tadka'],
+  'punjabi-aloo-paratha': ['bhandare-wali-aloo-tamatar-sabzi-cooker', '10-minute-paneer-stuffed-besan-cheela', 'indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 

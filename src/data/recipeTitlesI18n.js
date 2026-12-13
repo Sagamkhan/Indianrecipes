@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'punjabi-aloo-paratha': 'Punjabi Aloo Paratha with Spiced Potato Filling',
   'homestyle-vegetable-sambar': 'Homestyle Vegetable Sambar with Toor Dal & Tamarind',
   'masoor-dal-tadka': 'Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering',
   'gujarati-khaman-dhokla': 'Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack)',
@@ -75,6 +76,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'punjabi-aloo-paratha': 'पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ)',
   'homestyle-vegetable-sambar': 'घर जैसा सब्ज़ी सांबर (तूर दाल और इमली के साथ)',
   'masoor-dal-tadka': 'घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)',
   'gujarati-khaman-dhokla': 'नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक)',
@@ -137,6 +139,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'punjabi-aloo-paratha': 'गेहूं के आटे की नरम लोई में उबले मसालेदार आलू भरकर बेलकर तवे पर घी से सुनहरा सेंका जाता है। दही, मक्खन या अचार के साथ रोज़ का नाश्ता।',
   'homestyle-vegetable-sambar': 'तूर दाल को नरम पकाकर इमली के पानी में सहजन, कद्दू, गाजर व आलू उबाले जाते हैं, सांबर पाउडर मिलता है और ऊपर सरसों का तड़का पड़ता है। चावल, इडली या डोसे के साथ रोज़ का खाना।',
   'masoor-dal-tadka': 'धुली मसूर दाल को नरम पकाकर प्याज-टमाटर के साथ मसाला मिलाया जाता है और ऊपर घी, जीरा व लहसुन का गरम तड़का डाला जाता है। चावल या रोटी के साथ रोज़ का आसान खाना।',
   'gujarati-khaman-dhokla': 'छना बेसन, धीरे मिला पानी, समय पर फ्रूट साल्ट और स्टीम से बना स्पंजी खमन ढोकला। गर्म सरसों-करी पत्ते के तड़के से नम और स्वादिष्ट—नाश्ते या चाय के साथ।',

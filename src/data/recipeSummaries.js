@@ -3011,5 +3011,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/homestyle-vegetable-sambar.webp",
   "substitution_tip": "No drumstick? Skip it or use extra carrot and pumpkin. No tamarind? A spoon of lemon juice stirred in at the end gives tang, but the flavour will be lighter. Toor dal can be swapped with masoor dal for a faster, thinner sambar. For a no-onion version, skip the onion and tomato and add a little extra jaggery."
+ },
+ {
+  "id": "rec-punjabi-aloo-paratha",
+  "slug": "punjabi-aloo-paratha",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Punjabi Aloo Paratha with Spiced Potato Filling",
+  "title_hi": "पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ)",
+  "description": "Punjabi aloo paratha is the classic stuffed flatbread of Punjab: soft whole wheat dough rolled around a spiced mashed-potato filling, then roasted on a tawa with ghee until golden spots appear. This home-style version keeps the filling simple — boiled potato, onion, green chilli, ginger and coriander with basic dry spices — so the paratha stays soft inside and crisp at the edges. It is a filling breakfast or tiffin on its own, best served hot with curd, a knob of butter and pickle.",
+  "description_hi": "पंजाबी आलू पराठा पंजाब की क्लासिक भरी हुई रोटी है: नरम गेहूं के आटे में मसालेदार मसले आलू की भरावन भरकर बेला जाता है, फिर तवे पर घी से सुनहरे धब्बे आने तक सेंका जाता है। घर की इस विधि में भरावन सरल रखी गई है — उबला आलू, प्याज, हरी मिर्च, अदरक और धनिया के साथ मूल मसाले — ताकि पराठा अंदर नरम और किनारों पर कुरकुरा रहे। यह अपने आप में पेट भरने वाला नाश्ता या टिफिन है, दही, मक्खन की टिकिया और अचार के साथ गरम सबसे अच्छा लगता है।",
+  "cuisine_region": "Punjabi Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Breads & Parathas",
+  "difficulty": "Easy",
+  "prep_time_mins": 25,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 340,
+  "protein_g": 8,
+  "carbs_g": 52,
+  "fat_g": 12,
+  "fiber_g": 6,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/punjabi-aloo-paratha.webp",
+  "substitution_tip": "No ghee? Roast with oil or butter instead. No whole wheat atta? Use refined flour dough the same way, though the texture will be softer and less nutty. Boiled sweet potato can replace potato for a lighter filling. If the dough tears while rolling, the balls need a longer rest — cover and rest 10 minutes more."
  }
 ];
