@@ -113,7 +113,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   // 7. Homestyle Sabzi topic cluster
   return {
     slug: 'dal-sabzi-recipes',
-    name: isHi ? 'सब्जी एवं दाल' : 'Homestyle Sabzi',
+    name: isHi ? 'सब्ज़ी और दाल' : 'Homestyle Sabzi',
     url: isHi ? '/hi/category/dal-sabzi-recipes' : '/category/dal-sabzi-recipes'
   };
 }

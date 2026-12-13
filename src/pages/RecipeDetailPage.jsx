@@ -579,6 +579,16 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                     return true;
                   }).slice(0, 2);
 
+                  const tagMap = {
+                    'Vegetarian': t('vegetarian', 'Vegetarian'),
+                    'Non-Vegetarian': t('nonVegetarian', 'Non-Vegetarian'),
+                    'Vegan': t('vegan', 'Vegan'),
+                    'Gluten-Free': t('glutenFree', 'Gluten-Free'),
+                    'High Fiber': t('highFiber', 'High Fiber'),
+                    'Dairy Free': t('dairyFree', 'Dairy Free'),
+                    'High Protein': t('highProtein', 'High Protein'),
+                    'Family Feast': t('familyFeast', 'Family Feast'),
+                  };
                   return (
                     <>
                       <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
@@ -592,7 +602,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
                       {uniqueDietaryTags.map((tag, idx) => (
                         <span key={idx} className="px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
-                          {tag}
+                          {tagMap[tag] || tag}
                         </span>
                       ))}
                     </>
@@ -628,14 +638,18 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                 <span className="inline-flex items-center gap-1">
                   <span>{currentLang === 'hi' ? 'प्रकाशित:' : 'Published:'}</span>
                   <time dateTime={recipe.date_published || '2026-11-20'}>
-                    {recipe.date_published || '2026-11-20'}
+                    {currentLang === 'hi' && recipe.date_published
+                      ? new Date(recipe.date_published + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                      : (recipe.date_published || '2026-11-20')}
                   </time>
                 </span>
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">
                   <span>{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last Updated:'}</span>
                   <time dateTime={recipe.date_modified || '2026-11-20'}>
-                    {recipe.date_modified || '2026-11-20'}
+                    {currentLang === 'hi' && recipe.date_modified
+                      ? new Date(recipe.date_modified + 'T00:00:00').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                      : (recipe.date_modified || '2026-11-20')}
                   </time>
                 </span>
               </div>
@@ -1668,7 +1682,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           <p className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
             <span className="font-semibold">{currentLang === 'hi' ? 'अंतिम अपडेट:' : 'Last updated:'}</span>{' '}
             <time dateTime={recipe.date_modified || recipe.date_published || '2026-11-20'}>
-              {new Date(recipe.date_modified || recipe.date_published || '2026-11-20').toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+              {new Date((recipe.date_modified || recipe.date_published || '2026-11-20') + 'T00:00:00').toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: currentLang === 'hi' ? 'long' : 'short', year: 'numeric' })}
             </time>
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-4">
