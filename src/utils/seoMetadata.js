@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'maharashtrian-kesar-shrikhand': {
+    en: {
+      title: 'Maharashtrian Kesar Shrikhand Recipe | Zaayka',
+      description: 'Make creamy Maharashtrian kesar shrikhand at home with hung curd, saffron milk, cardamom and nuts. Chill well and serve cold with hot puris or as dessert!'
+    },
+    hi: {
+      title: 'महाराष्ट्रीयन केसर श्रीखंड रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ मलाईदार महाराष्ट्रीयन केसर श्रीखंड — टंगा दही, केसर दूध, इलायची और मेवों के साथ। खूब ठंडा करके गरम पूरी या मीठे में परोसें!'
+    }
+  },
   'gujarati-methi-thepla': {
     en: {
       title: 'Gujarati Methi Thepla Recipe | Zaayka',

@@ -10861,6 +10861,137 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-maharashtrian-kesar-shrikhand',
+    slug: 'maharashtrian-kesar-shrikhand',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Maharashtrian Kesar Shrikhand with Hung Curd',
+    title_hi: 'महाराष्ट्रीयन केसर श्रीखंड (टंगे दही के साथ)',
+    cuisine_region: 'Maharashtrian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'Everyday Meal'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Easy',
+    prep_time_mins: 15,
+    cook_time_mins: 5,
+    cook_time_display: '5 min',
+    total_time_mins: 20,
+    servings: 4,
+    calories: 210,
+    protein_g: 6,
+    carbs_g: 32,
+    fat_g: 7,
+    fiber_g: 1,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weeknight Dinner'],
+    image_url: '/images/recipes/maharashtrian-kesar-shrikhand.webp',
+    description: 'Maharashtrian kesar shrikhand is the festive dessert of thick hung curd whipped smooth with sugar, saffron milk and cardamom, chilled and garnished with nuts. This home version hangs 1 kg curd until the whey drains away, then whisks it with powdered sugar so the texture turns silky without any cream. A few strands of saffron steeped in warm milk give the signature pale-gold colour and aroma. Serve very cold, on its own or with hot puris.',
+    description_hi: 'महाराष्ट्रीयन केसर श्रीखंड टंगे गाढ़े दही को चीनी, केसर दूध और इलायची के साथ चिकना फेंटकर, ठंडा करके मेवों से सजाया हुआ त्योहारी मीठा है। घर की इस विधि में 1 किलो दही का पानी निकालकर टांगा जाता है, फिर पिसी चीनी के साथ फेंटा जाता है ताकि बिना क्रीम के रेशमी बनावट आए। गरम दूध में भिगोए केसर के धागे सुनहरा रंग और खुशबू देते हैं। बहुत ठंडा, अकेला या गरम पूरियों के साथ परोसें।',
+    substitution_tip: 'No saffron? Use 1/4 tsp turmeric tinted warm milk for colour, though flavour will differ. No powdered sugar? Grind regular sugar fine, or use 3/4 katori icing sugar at the same weight. Greek yogurt can replace hung curd directly, about 500 g — whisk loosely as it is already thick.',
+    finishing_notes: {
+      best_served_with: 'Chilled in small bowls, on its own as a dessert, or with hot fluffy puris. A few extra saffron strands and nuts on top make it festive.',
+      storage_and_reheating: 'Keeps 2 days refrigerated in a sealed box. Do not freeze — hung curd turns grainy after thawing. Stir once gently before serving cold.'
+    },
+    ingredients: [
+      { name_en: 'Curd (1 kg, 1000 g), for hanging', name_hi: 'दही (1 किलो, 1000 ग्राम), टांगने के लिए', quantity: 1000, unit: 'g', cost_name: 'curd', cost_unit: 'g', category: 'Dairy' },
+      { name_en: 'Powdered sugar (3/4 katori, 120 g)', name_hi: 'पिसी चीनी (3/4 कटोरी, 120 ग्राम)', quantity: 120, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Saffron strands, kesar (1/4 tsp, about 0.3 g)', name_hi: 'केसर धागे (1/4 छोटा चम्मच, लगभग 0.3 ग्राम)', quantity: 0.3, unit: 'g', cost_name: 'saffron', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Warm milk, for soaking saffron (2 tbsp, 30 ml)', name_hi: 'गरम दूध, केसर भिगोने के लिए (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'milk', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Cardamom powder (1/2 tsp, 2 g)', name_hi: 'इलायची पाउडर (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Nutmeg, grated (1 pinch, 0.25 g), optional', name_hi: 'जायफल, कद्दूकस (1 चुटकी, 0.25 ग्राम), चाहें तो', quantity: 0.25, unit: 'g', cost_name: 'nutmeg', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Almonds, sliced (2 tbsp, 15 g), for garnish', name_hi: 'बादाम, कटे (2 बड़े चम्मच, 15 ग्राम), सजावट के लिए', quantity: 15, unit: 'g', cost_name: 'almonds', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Pistachios, sliced (1 tbsp, 8 g), for garnish', name_hi: 'पिस्ता, कटा (1 बड़ा चम्मच, 8 ग्राम), सजावट के लिए', quantity: 8, unit: 'g', cost_name: 'pistachios', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Charoli (chironji) seeds (1 tbsp, 10 g), optional, for garnish', name_hi: 'चारोली (1 बड़ा चम्मच, 10 ग्राम), चाहें तो, सजावट के लिए', quantity: 10, unit: 'g', cost_name: 'charoli', cost_unit: 'g', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹150–₹260. Curd and saffron make up most of the cost; sugar and nuts are smaller amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹150–₹260। मुख्य खर्च दही और केसर का है; चीनी और मेवे कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Hang the curd till thick',
+        title_hi: 'दही टांगकर गाढ़ा करें',
+        time_display: '4-6 hrs hanging',
+        heat_level: 'No heat',
+        timer_seconds: 14400,
+        instruction_en: 'Line a bowl with muslin cloth and place it over a deep vessel. Pour in 1 kg curd, gather the cloth corners and tie. Hang undisturbed 4 to 6 hours (or overnight in the refrigerator) until the whey drains out and about 500 g thick hung curd remains.',
+        instruction_hi: 'कटोरे में मलमल का कपड़ा बिछाकर गहरे बर्तन पर रखें। 1 किलो दही डालकर कपड़े के किनारे समेटकर बांधें। बिना छेड़े 4-6 घंटे टांगें (या फ्रिज में रात भर) जब तक पानी निकलकर लगभग 500 ग्राम गाढ़ा टंगा दही रहे।',
+        tip_en: 'Full-fat curd gives the creamiest result; thin runny curd needs the full 6 hours and still stays softer.',
+        tip_hi: 'फुल-फैट दही सबसे मलाईदार फल देता है; पतला दही पूरे 6 घंटे मांगता है और फिर भी नरम रहता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Steep saffron and whisk smooth',
+        title_hi: 'केसर भिगोएँ और चिकना फेंटें',
+        time_display: '10 mins whisking',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Steep saffron strands in 30 ml warm milk for 10 minutes until deep golden. In a wide bowl, whisk the hung curd with powdered sugar until completely smooth and glossy — no lumps should remain. Stir in the saffron milk, cardamom and nutmeg.',
+        instruction_hi: 'केसर धागे 30 मिली गरम दूध में 10 मिनट भिगोएँ जब तक गहरा सुनहरा न हो जाए। चौड़े बर्तन में टंगा दही पिसी चीनी के साथ बिल्कुल चिकना और चमकदार फेंटें — कोई गुठली न रहे। केसर दूध, इलायची और जायफल मिलाएँ।',
+        tip_en: 'Whisk hung curd and sugar well before adding liquids so no grainy lumps survive.',
+        tip_hi: 'तरल डालने से पहले दही-चीनी अच्छी तरह फेंटें ताकि कोई गुठली न बचे।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Chill till set and cold',
+        title_hi: 'ठंडा करके जमाएँ',
+        time_display: '30 mins chilling',
+        heat_level: 'No heat',
+        timer_seconds: 1800,
+        instruction_en: 'Cover and refrigerate for at least 1 hour, ideally 2 hours, until very cold and spoonable. Taste: it should be sweet, gently tangy and aromatic. Adjust sugar a spoon at a time if needed.',
+        instruction_hi: 'ढककर कम से कम 1 घंटा, बेहतर 2 घंटे फ्रिज में रखें जब तक बहुत ठंडा और चम्मच से उठने लायक न हो जाए। चखें: मीठा, हल्का खट्टा और खुशबूदार होना चाहिए। ज़रूरत हो तो चम्मच-भर चीनी और मिलाएँ।',
+        tip_en: 'Shrikhand is served icy cold — a rushed chill makes it taste flat and curd-like.',
+        tip_hi: 'श्रीखंड बर्फ़-सा ठंडा परोसा जाता है — जल्दी ठंडा करने से स्वाद फीका और दही-जैसा लगता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Garnish and serve cold',
+        title_hi: 'सजाएँ और ठंडा परोसें',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Spoon into small bowls, level the tops and sprinkle sliced almonds, pistachios, charoli if using, and a few reserved saffron strands. Serve immediately, very cold.',
+        instruction_hi: 'छोटे कटोरों में डालकर ऊपर समतल करें और कटे बादाम, पिस्ता, चाहें तो चारोली और कुछ बचे केसर धागे छिड़कें। तुरंत बहुत ठंडा परोसें।',
+        tip_en: 'Garnish just before serving so nuts stay crisp against the soft shrikhand.',
+        tip_hi: 'सजावट ठीक परोसने से पहले करें ताकि मेवे नरम श्रीखंड के सामने कुरकुरे रहें।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Shrikhand is runny', cause_en: 'Curd not hung long enough, or thin curd used', fix_en: 'Hang longer next time, or whisk in 2 tbsp milk powder now to firm it; chill well before serving.' },
+      { problem_en: 'Shrikhand is grainy', cause_en: 'Sugar not powdered, or curd whisked with liquid too early', fix_en: 'Whisk hung curd and sugar smooth first; next time use powdered sugar and add saffron milk last.' },
+      { problem_en: 'Too tangy or too sweet', cause_en: 'Unbalanced sugar to curd tang', fix_en: 'Add sugar a spoon at a time if tangy, or a spoon of fresh hung curd if too sweet; chill and re-taste.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Saffron', item_hi: 'केसर', substitute_en: '1/4 tsp turmeric in warm milk for colour', substitute_hi: 'रंग के लिए गरम दूध में 1/4 छोटा चम्मच हल्दी', taste_impact_en: 'Golden colour but no saffron aroma', taste_impact_hi: 'सुनहरा रंग मिलेगा पर केसर खुशबू नहीं' },
+      { item_en: 'Hung curd', item_hi: 'टंगा दही', substitute_en: 'Greek yogurt (500 g), whisked loosely', substitute_hi: 'ग्रीक योगर्ट (500 ग्राम), हल्का फेंटकर', taste_impact_en: 'Nearly identical texture, ready instantly', taste_impact_hi: 'बनावट लगभग वही, तुरंत तैयार' },
+      { item_en: 'Powdered sugar', item_hi: 'पिसी चीनी', substitute_en: 'Finely ground regular sugar, same weight', substitute_hi: 'बारीक पिसी साधारण चीनी, समान मात्रा', taste_impact_en: 'Same sweetness, may need extra whisking', taste_impact_hi: 'मिठास वही, थोड़ा ज़्यादा फेंटना पड़ सकता है' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 2 days. Do not freeze — hung curd turns grainy after thawing. Stir gently once and serve cold straight from the fridge.',
+      reheating_instructions_hi: 'बंद डिब्बे में 2 दिन तक फ्रिज में रखें। फ्रीज़ न करें — पिघलने पर टंगा दही गुठलीदार हो जाता है। एक बार हल्के चलाकर सीधे फ्रिज से ठंडा परोसें।'
+    },
+    serving_suggestions_en: 'Serve very cold in small bowls, on its own as a festive dessert, or with hot fluffy puris.',
+    serving_suggestions_hi: 'छोटे कटोरों में बहुत ठंडा परोसें, त्योहारी मीठे के रूप में अकेला, या गरम फूली पूरियों के साथ।',
+    faqs_en: [
+      'How long does curd need to hang? Four to six hours at room temperature, or overnight in the refrigerator, until about half the weight remains as thick hung curd.',
+      'Can I use Greek yogurt instead? Yes — 500 g Greek yogurt replaces the hung curd directly. Whisk it loosely with sugar and proceed; skip the hanging step.',
+      'Why is my shrikhand grainy? Sugar was not powdered fine, or liquids were added before the curd-sugar mix turned smooth. Whisk curd and sugar fully first, then add saffron milk.',
+      'Can I make it without saffron? Yes. Use a turmeric tint for colour, or plain cardamom shrikhand — still delicious, just less festive in aroma.',
+      'How long does shrikhand keep? Two days refrigerated in a sealed box. Do not freeze, as thawed hung curd turns grainy. Serve cold straight from the fridge.'
+    ],
+    faqs_hi: [
+      'दही कितनी देर टांगना चाहिए? कमरे के तापमान पर 4-6 घंटे, या फ्रिज में रात भर, जब तक वजन लगभग आधा होकर गाढ़ा टंगा दही न रहे।',
+      'क्या ग्रीक योगर्ट इस्तेमाल कर सकते हैं? हां — 500 ग्राम ग्रीक योगर्ट सीधे टंगे दही की जगह चलता है। चीनी के साथ हल्का फेंटकर आगे बढ़ें; टांगने का चरण छोड़ें।',
+      'मेरा श्रीखंड गुठलीदार क्यों है? चीनी बारीक नहीं पिसी थी, या दही-चीनी चिकने होने से पहले तरल मिला दिया गया। पहले दही-चीनी पूरी तरह फेंटें, फिर केसर दूध डालें।',
+      'क्या बिना केसर बना सकते हैं? हां। रंग के लिए हल्दी की झलक लें, या सादा इलायची श्रीखंड बनाएँ — फिर भी स्वादिष्ट, बस खुशबू कम त्योहारी होगी।',
+      'श्रीखंड कितने दिन चलता है? बंद डिब्बे में फ्रिज में 2 दिन। फ्रीज़ न करें, पिघला टंगा दही गुठलीदार हो जाता है। सीधे फ्रिज से ठंडा परोसें।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

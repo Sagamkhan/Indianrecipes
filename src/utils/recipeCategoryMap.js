@@ -67,6 +67,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('gujiya') || 
     slug.includes('kheer') || 
     slug.includes('phirni') ||
+    slug.includes('shrikhand') ||
     slug.includes('sabudana') ||
     slug.includes('kuttu') ||
     slug.includes('samak')
@@ -166,6 +167,7 @@ const SIBLING_CLUSTER_MAP = {
   'homestyle-pepper-rasam': ['homestyle-vegetable-sambar', 'curd-rice', 'masoor-dal-tadka', 'instant-suji-rava-uttapam-without-curd'],
   'homestyle-rava-upma': ['indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd', '10-minute-paneer-stuffed-besan-cheela', 'punjabi-aloo-paratha'],
   'gujarati-methi-thepla': ['gujarati-khaman-dhokla', 'indori-kanda-poha-10-min-breakfast', 'punjabi-aloo-paratha', 'halwai-style-crispy-khasta-moong-dal-kachori'],
+  'maharashtrian-kesar-shrikhand': ['kesari-phirni', 'gulab-jamun', 'malai-barfi', 'kesari-thandai'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 
