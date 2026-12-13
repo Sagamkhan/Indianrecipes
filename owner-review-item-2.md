@@ -1,7 +1,20 @@
-# Owner Review Item 2 — NEEDS OWNER INPUT
+# Owner Review Item 2 — RESOLVED (owner delegated: "complete item 3")
 
 - **Page URL:** https://www.zaayka.in/hi/recipe/aloo-gobhi-matar (`slug: aloo-gobhi-matar`)
-- **Status:** NEEDS OWNER INPUT (no source code, recipe data, or URL files were modified)
+- **Status:** RESOLVED — **Decision: shared tip made time-neutral (both HI and EN). Applied in `src/data/recipeI18n.js`.**
+
+## Decision & Rationale (resolved 2026-12-13)
+- **Answer to the question:** No — the fixed "8-10 minutes" was NOT correct for this dry sabzi. The recipe's own Step 6 says **2 minutes** covered rest (`src/data/initialRecipes.js:1504`), so the shared tip contradicted the recipe it appeared on. The tomato part of the prompt-quoted text was an OCR artifact (does not exist in the code).
+- **Fix (wording only, no invented facts):** removed the fixed time from the shared generic tip so it no longer conflicts with any recipe's own step; the advice (don't open the lid immediately; resting settles the aroma) is unchanged.
+
+### Change table (applied)
+| Field | Before | After |
+|---|---|---|
+| HI `RECIPE_HI_MISTAKES[2].desc` | `…गैस बंद करने के बाद 8-10 मिनट तक ढककर रखने से मसालों की खुशबू…` | `…गैस बंद करने के बाद थोड़ी देर ढककर रखने से मसालों की खुशबू…` |
+| EN `kitchenMistakes[2].desc` | `Resist lifting the lid or serving the second heat turns off. Giving the dish 8–10 minutes to rest…` (also garbled) | `Do not lift the lid or serve the moment the heat turns off. Letting the dish rest covered for a few minutes…` |
+
+- Titles, recipe steps, ingredients, quantities, URLs, and JSON-LD fields: **unchanged**.
+- This is a generic-tips block (rendered via `RecipeDetailPage.jsx:820`, not part of recipe steps or JSON-LD); the change affects the shared tip on all recipe pages equally.
 
 ## 1. File Path and Line Numbers Found
 - **Shared Hindi Kitchen Mistakes (`RECIPE_HI_MISTAKES[2]`):** `src/data/recipeI18n.js`, lines `127–128` (assigned to every recipe in `getLocalizedRecipe` at `line 859`, and rendered by `src/pages/RecipeDetailPage.jsx` at `line 799` under *3 Critical Kitchen Mistakes to Avoid* — NOT in cooking Step 3).

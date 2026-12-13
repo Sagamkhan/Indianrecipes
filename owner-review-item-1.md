@@ -1,7 +1,13 @@
-# Owner Review Item 1 — NEEDS OWNER INPUT
+# Owner Review Item 1 — RESOLVED (owner delegated: "complete item 3")
 
 - **Page URL:** https://www.zaayka.in/hi/recipe/aloo-gobhi-matar (slug: `aloo-gobhi-matar`)
-- **Status:** NEEDS OWNER INPUT (no source code, recipe, or URL files were modified)
+- **Status:** RESOLVED — **Decision: Leave `src/data/recipeI18n.js:124` as is (option 1). No code change.**
+
+## Decision & Rationale (resolved 2026-12-13)
+1. The stored Hindi text is already correct, grammatical Hindi — the quoted garbled text was a screenshot OCR misreading (0 matches in repo).
+2. The tip lives in the shared generic block "3 Critical Kitchen Mistakes to Avoid" (general kitchen wisdom, identical scope in English — not a recipe-specific instruction).
+3. Per-recipe hiding was rejected because "dairy-free" classification is unreliable for this data: `aloo-gobhi-matar` itself lists "Mustard Oil or Desi Ghee" (ghee = dairy), and hiding tips per recipe risks wrong show/hide behavior across 74 recipes.
+4. No cooking instruction, ingredient, step, URL, or JSON-LD field was changed for this item.
 
 ## 1. Search Result for Prompt-Quoted Garbled Text
 Searching the repository (`src/`, `public/`, `dist/`) and checking the live page (`https://www.zaayka.in/hi/recipe/aloo-gobhi-matar`) for `"क्राम गम पन"`, `"फमा से साधा"`, and `"आंका जाता"` returned **0 matches**.
