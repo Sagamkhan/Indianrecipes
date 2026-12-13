@@ -3291,5 +3291,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/homestyle-jalebi.webp",
   "substitution_tip": "In a hurry? Whisk batter with 1/2 tsp eno fruit salt instead of fermenting — jalebis will be lighter but less tangy. Fry in ghee for the classic shop flavour, or neutral oil for a lighter bite. Syrup can be rose-flavoured with 1 tsp rose water instead of saffron."
+ },
+ {
+  "id": "rec-maharashtrian-puran-poli",
+  "slug": "maharashtrian-puran-poli",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Maharashtrian Puran Poli with Chana Dal & Jaggery",
+  "title_hi": "महाराष्ट्रीयन पूरण पोली (चना दाल और गुड़)",
+  "description": "Maharashtrian puran poli is the festive sweet flatbread of Maharashtra: soft whole wheat dough stuffed with a smooth puran of cooked chana dal and jaggery, rolled thin and roasted with ghee until golden. This home version cooks the puran thick and halwa-like with melted ghee, cardamom and nutmeg, then seals equal portions of filling inside an oil-rested soft dough. Serve warm with a spoon of ghee poured over — the first bite should be soft, sweet and aromatic.",
+  "description_hi": "महाराष्ट्रीयन पूरण पोली महाराष्ट्र की त्योहारी मीठी रोटी है: नरम गेहूं के आटे में पकी चना दाल और गुड़ का चिकना पूरण भरकर पतला बेला जाता है और घी से सुनहरा सेंका जाता है। घर की इस विधि में पूरण पिघले घी, इलायची और जायफल के साथ गाढ़ा हलवा-जैसा पकाया जाता है, फिर तेल में रखे नरम आटे के अंदर बराबर हिस्से बंद किए जाते हैं। ऊपर एक चम्मच घी डालकर गरम परोसें — पहला कौर नरम, मीठा और खुशबूदार होना चाहिए।",
+  "cuisine_region": "Maharashtrian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Festive Sweets",
+  "difficulty": "Medium",
+  "prep_time_mins": 30,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 380,
+  "protein_g": 10,
+  "carbs_g": 62,
+  "fat_g": 11,
+  "fiber_g": 6,
+  "featured_today": false,
+  "festival_tags": [
+   "Celebration",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/maharashtrian-puran-poli.webp",
+  "substitution_tip": "No chana dal? Toor dal puran works too, softer and quicker to cook. Sugar can replace half the jaggery for a lighter colour. For a no-ghee version, roast with oil. The reserved dal cooking water makes katachi amti — a thin spicy soup, a traditional partner to puran poli."
  }
 ];
