@@ -813,4 +813,11 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/bengali-rasgulla"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/bengali-rasgulla"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/hi/recipe/homestyle-jalebi</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/homestyle-jalebi"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/homestyle-jalebi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/homestyle-jalebi"/>
+  </url>
 </urlset>

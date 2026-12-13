@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'homestyle-jalebi': {
+    en: {
+      title: 'Homestyle Crispy Jalebi Recipe | Zaayka',
+      description: 'Make crisp, juicy homestyle jalebi at home with fermented maida batter spirals fried golden and soaked in saffron syrup. Serve warm with rabri or as is!'
+    },
+    hi: {
+      title: 'घर जैसी कुरकुरी जलेबी रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ कुरकुरी रसीली जलेबी — खमीर उठे मैदा घोल की कुंडलियाँ तलकर केसर चाशनी में डूबी। गरम रबड़ी के साथ या यूँ ही परोसें!'
+    }
+  },
   'bengali-rasgulla': {
     en: {
       title: 'Bengali Rasgulla Recipe | Zaayka',

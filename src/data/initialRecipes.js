@@ -11120,6 +11120,140 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-homestyle-jalebi',
+    slug: 'homestyle-jalebi',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Homestyle Crispy Jalebi in Saffron Syrup',
+    title_hi: 'घर जैसी कुरकुरी जलेबी (केसर चाशनी में)',
+    cuisine_region: 'North Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Everyday Meal', 'Kid Friendly'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 45,
+    servings: 4,
+    calories: 330,
+    protein_g: 3,
+    carbs_g: 56,
+    fat_g: 11,
+    fiber_g: 1,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weeknight Dinner'],
+    image_url: '/images/recipes/homestyle-jalebi.webp',
+    description: 'Homestyle crispy jalebi is the coil of joy of Indian sweet shops: fermented maida batter piped in spirals into hot oil, fried crisp and golden, then soaked briefly in warm saffron syrup. This home version ferments the batter with curd overnight for real tang and lift, fries in medium-hot ghee or oil, and soaks only a minute or two so the crust stays crisp while the inside turns juicy. Serve warm, plain or with rabri.',
+    description_hi: 'घर जैसी कुरकुरी जलेबी भारतीय हलवाई की दुकानों की खुशी की कुंडली है: खमीर उठा मैदा घोल गरम तेल में कुंडलियों के रूप में पाइप किया जाता है, कुरकुरा सुनहरा तला जाता है, फिर गरम केसर चाशनी में थोड़ा डुबोया जाता है। घर की इस विधि में घोल दही के साथ रात भर खमीर उठाया जाता है, मध्यम-गरम घी या तेल में तला जाता है, और सिर्फ़ एक-दो मिनट डुबोया जाता है ताकि परत कुरकुरी रहे और अंदर रसीला हो जाए। रबड़ी के साथ या यूँ ही गरम परोसें।',
+    substitution_tip: 'In a hurry? Whisk batter with 1/2 tsp eno fruit salt instead of fermenting — jalebis will be lighter but less tangy. Fry in ghee for the classic shop flavour, or neutral oil for a lighter bite. Syrup can be rose-flavoured with 1 tsp rose water instead of saffron.',
+    finishing_notes: {
+      best_served_with: 'Warm and fresh, plain or with chilled rabri. Do not refrigerate — jalebi is at its crisp best within the hour.',
+      storage_and_reheating: 'Best eaten within 1 hour. Leftovers keep crisp 1 day at room temperature in an airtight box (not refrigerated). Re-crisp 3 to 4 minutes in a warm oven; do not microwave.'
+    },
+    ingredients: [
+      { name_en: 'Refined flour, maida (1 katori, 120 g)', name_hi: 'मैदा (1 कटोरी, 120 ग्राम)', quantity: 120, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Curd (1/2 katori, 120 g)', name_hi: 'दही (1/2 कटोरी, 120 ग्राम)', quantity: 120, unit: 'g', cost_name: 'curd', cost_unit: 'g', category: 'Dairy' },
+      { name_en: 'Water for batter (1/4 katori, 60 ml)', name_hi: 'घोल के लिए पानी (1/4 कटोरी, 60 मिली)', quantity: 60, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Baking soda (1 pinch, 0.3 g)', name_hi: 'बेकिंग सोडा (1 चुटकी, 0.3 ग्राम)', quantity: 0.3, unit: 'g', cost_name: 'baking soda', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Ghee or oil, for deep frying (1.5 katori, 300 ml)', name_hi: 'घी या तेल, गहरी तलाई के लिए (1.5 कटोरी, 300 मिली)', quantity: 300, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Sugar, for syrup (1.5 katori, 300 g)', name_hi: 'चीनी, चाशनी के लिए (1.5 कटोरी, 300 ग्राम)', quantity: 300, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Water, for syrup (1 katori, 250 ml)', name_hi: 'पानी, चाशनी के लिए (1 कटोरी, 250 मिली)', quantity: 250, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Saffron strands, kesar (about 0.3 g)', name_hi: 'केसर धागे (लगभग 0.3 ग्राम)', quantity: 0.3, unit: 'g', cost_name: 'saffron', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Warm water, for soaking saffron (2 tbsp, 30 ml)', name_hi: 'गरम पानी, केसर भिगोने के लिए (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Cardamom powder (1/2 tsp, 2 g)', name_hi: 'इलायची पाउडर (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Lemon juice (1 tsp, 5 ml), for syrup', name_hi: 'नींबू रस (1 छोटा चम्मच, 5 मिली), चाशनी के लिए', quantity: 5, unit: 'ml', cost_name: 'lemon juice', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Pistachios, sliced (1 tbsp, 8 g), optional garnish', name_hi: 'पिस्ता, कटा (1 बड़ा चम्मच, 8 ग्राम), चाहें तो सजावट', quantity: 8, unit: 'g', cost_name: 'pistachios', cost_unit: 'g', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (about 16 jalebis) in India as of December 2026: about ₹90–₹170. Flour, sugar and frying ghee or oil make up most of the cost; saffron is a small pinch. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (लगभग 16 जलेबियाँ) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹170। मुख्य खर्च मैदा, चीनी और तलने के घी या तेल का है; केसर एक छोटी चुटकी है। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Whisk batter and ferment overnight',
+        title_hi: 'घोल फेंटकर खमीर उठाएँ',
+        time_display: '8-12 hrs fermenting',
+        heat_level: 'No heat',
+        timer_seconds: 28800,
+        instruction_en: 'Whisk maida, curd, water and baking soda into a smooth, thick batter that falls in a slow ribbon — no lumps. Cover and ferment 8 to 12 hours at room temperature until tiny bubbles appear on top and it smells pleasantly tangy. Stir gently once before use.',
+        instruction_hi: 'मैदा, दही, पानी और बेकिंग सोडा गुठलीरहित गाढ़ा चिकना घोल फेंटें जो धीमी धार में गिरे। ढककर कमरे के तापमान पर 8-12 घंटे खमीर उठाएँ जब तक ऊपर छोटे बुलबुले न दिखें और हल्की खट्टी खुशबू न आए। इस्तेमाल से पहले एक बार हल्के चलाएँ।',
+        tip_en: 'Warm kitchen corners ferment faster; in winter, keep the bowl near the stove or wrap in a towel.',
+        tip_hi: 'गरम रसोई कोने में खमीर जल्दी उठता है; सर्दी में कटोरा चूल्हे के पास रखें या तौलिए में लपेटें।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Make warm saffron syrup',
+        title_hi: 'गरम केसर चाशनी बनाएँ',
+        time_display: '10 mins syrup',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Boil sugar and 250 ml water until syrup just reaches one-thread consistency between finger and thumb. Steep saffron in warm water, then stir it in with cardamom and lemon juice. Keep syrup warm on the lowest heat while frying.',
+        instruction_hi: 'चीनी और 250 मिली पानी उबालें जब तक चाशनी उँगली-अंगूठे के बीच बस एक-तार न हो जाए। केसर गरम पानी में भिगोकर इलायची और नींबू रस के साथ मिलाएँ। तलते समय चाशनी सबसे धीमी आंच पर गरम रखें।',
+        tip_en: 'Syrup must be warm, not boiling — hot syrup melts the crisp crust on contact.',
+        tip_hi: 'चाशनी गरम होनी चाहिए, उबलती नहीं — उबलती चाशनी कुरकुरी परत पिघला देती है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Pipe spirals and fry crisp',
+        title_hi: 'कुंडलियाँ बनाकर कुरकुरी तलें',
+        time_display: '15 mins frying',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Fill a piping cone (or a clean squeeze bottle) with batter. Heat frying ghee or oil to medium-hot — a drop of batter should rise in about 8 seconds. Squeeze batter in tight spirals directly into the oil, fry 1 to 2 minutes per side until deep golden and crisp, then lift out and drain briefly.',
+        instruction_hi: 'पाइपिंग कोन (या साफ़ निचोड़ बोतल) में घोल भरें। तलने का घी या तेल मध्यम-गरम करें — घोल की बूंद लगभग 8 सेकंड में ऊपर आनी चाहिए। सीधे तेल में कसी कुंडलियाँ निचोड़ें, दोनों ओर 1-2 मिनट गहरा सुनहरा कुरकुरा तलें, फिर निकालकर थोड़ा निकालें।',
+        tip_en: 'Keep spirals tight and even and do not crowd the pan — crowded jalebis fry pale and greasy.',
+        tip_hi: 'कुंडलियाँ कसी और समान रखें और कड़ाही न भरें — भीड़ में जलेबियाँ फीकी और तैलीय तलती हैं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Soak briefly and serve warm',
+        title_hi: 'थोड़ा डुबोकर गरम परोसें',
+        time_display: '5 mins soaking',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Slide hot jalebis into the warm syrup for just 1 to 2 minutes, turning once, then lift out and drain on a rack. Sprinkle pistachios if using. Serve warm within the hour for maximum crispness.',
+        instruction_hi: 'गरम जलेबियाँ गरम चाशनी में सिर्फ़ 1-2 मिनट खसकाएँ, एक बार पलटें, फिर निकालकर रैक पर निकालें। चाहें तो पिस्ता छिड़कें। अधिकतम कुरकुरेपन के लिए घंटे भर के अंदर गरम परोसें।',
+        tip_en: 'One to two minutes is the magic window — longer soaking turns jalebi limp and heavy.',
+        tip_hi: 'एक-दो मिनट ही जादुई समय है — ज़्यादा डुबोने से जलेबी ढीली और भारी हो जाती है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Jalebis turn soggy and limp', cause_en: 'Soaked too long, or syrup too hot or too thin', fix_en: 'Soak only 1 to 2 minutes in warm (not boiling) one-thread syrup, and drain well on a rack.' },
+      { problem_en: 'Jalebis stay pale and greasy', cause_en: 'Oil too cool, or pan crowded', fix_en: 'Heat oil until a batter drop rises in about 8 seconds and fry in small uncrowded batches.' },
+      { problem_en: 'Jalebis are hard instead of crisp', cause_en: 'Batter too stiff, or fried too long on high heat', fix_en: 'Thin batter to a slow ribbon with a spoon of water, and fry medium-hot just until deep golden.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Fermented batter', item_hi: 'खमीर उठा घोल', substitute_en: 'Fresh batter with 1/2 tsp eno fruit salt whisked in just before frying', substitute_hi: 'ताज़ा घोल में तलने से ठीक पहले 1/2 छोटा चम्मच ईनो मिलाकर', taste_impact_en: 'Lighter and quicker, but less tangy depth', taste_impact_hi: 'हल्का और जल्दी, पर खटास गहराई कम' },
+      { item_en: 'Ghee for frying', item_hi: 'तलने का घी', substitute_en: 'Neutral oil, same quantity', substitute_hi: 'सादा तेल, समान मात्रा', taste_impact_en: 'Lighter flavour, equally crisp', taste_impact_hi: 'स्वाद हल्का, कुरकुरापन बराबर' },
+      { item_en: 'Saffron syrup', item_hi: 'केसर चाशनी', substitute_en: 'Rose water (1 tsp) in plain syrup instead of saffron', substitute_hi: 'केसर की जगह सादी चाशनी में गुलाब जल (1 छोटा चम्मच)', taste_impact_en: 'Floral note instead of saffron aroma', taste_impact_hi: 'केसर खुशबू की जगह फूलों वाली खुशबू' }
+    ],
+    storage_reheating: {
+      fridge_days: 0,
+      freezer_months: 0,
+      reheating_instructions_en: 'Jalebi is best within 1 hour. Leftovers keep crisp 1 day at room temperature in an airtight box — never refrigerate. Re-crisp 3 to 4 minutes in a warm oven; do not microwave.',
+      reheating_instructions_hi: 'जलेबी 1 घंटे के अंदर सबसे अच्छी है। बची जलेबियाँ बंद डिब्बे में कमरे के तापमान पर 1 दिन कुरकुरी रहती हैं — फ्रिज में न रखें। गरम ओवन में 3-4 मिनट फिर कुरकुरी करें; माइक्रोवेव न करें।'
+    },
+    serving_suggestions_en: 'Serve warm and fresh, plain or with chilled rabri. Eat within the hour for the crispest bite.',
+    serving_suggestions_hi: 'रबड़ी के साथ या गरम और ताज़ा परोसें। सबसे कुरकुरे कौर के लिए घंटे भर के अंदर खाएँ।',
+    faqs_en: [
+      'Why ferment the batter? Fermentation with curd gives jalebi its signature light tang and airy interior. Unfermented batter with eno works in a hurry but tastes flatter.',
+      'How do I test syrup consistency? Press a drop of warm syrup between thumb and forefinger and pull apart slowly — it should form a single sticky thread before breaking.',
+      'How hot should the oil be? Medium-hot: a drop of batter should rise to the surface in about 8 seconds. Cooler oil makes greasy pale jalebis; hotter burns them outside while raw inside.',
+      'Why do my jalebis go limp? Usually over-soaking or boiling-hot syrup. Soak only 1 to 2 minutes in warm syrup and drain on a rack, not paper.',
+      'Can jalebi be made ahead? Batter can ferment a day ahead (refrigerate after fermenting, bring to room temperature before piping), but fried jalebis are best within the hour.'
+    ],
+    faqs_hi: [
+      'घोल खमीर क्यों उठाएँ? दही के साथ खमीर जलेबी को उसकी खास हल्की खटास और हवा-भरा अंदर देता है। ईनो वाला बिना खमीर घोल जल्दी में चलता है पर स्वाद फीका होता है।',
+      'चाशनी की सांद्रता कैसे जाँचें? गरम चाशनी की एक बूंद अंगूठे-तर्जनी के बीच दबाकर धीरे खींचें — टूटने से पहले एक चिपचिपा धागा बनना चाहिए।',
+      'तेल कितना गरम होना चाहिए? मध्यम-गरम: घोल की बूंद लगभग 8 सेकंड में सतह पर आनी चाहिए। ठंडा तेल तैलीय फीकी जलेबियाँ बनाता है; ज़्यादा गरम बाहर जलाकर अंदर कच्चा रखता है।',
+      'मेरी जलेबियाँ ढीली क्यों पड़ती हैं? आमतौर पर ज़्यादा डुबोना या उबलती चाशनी। गरम चाशनी में सिर्फ़ 1-2 मिनट डुबोएँ और कागज़ पर नहीं, रैक पर निकालें।',
+      'क्या जलेबी पहले बना सकते हैं? घोल एक दिन पहले खमीर उठाकर (फिर फ्रिज में रखकर, पाइप करने से पहले कमरे के तापमान पर लाकर) तैयार कर सकते हैं, पर तली जलेबियाँ घंटे भर के अंदर सबसे अच्छी हैं।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

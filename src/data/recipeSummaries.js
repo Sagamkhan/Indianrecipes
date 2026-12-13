@@ -3256,5 +3256,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/bengali-rasgulla.webp",
   "substitution_tip": "No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown."
+ },
+ {
+  "id": "rec-homestyle-jalebi",
+  "slug": "homestyle-jalebi",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Homestyle Crispy Jalebi in Saffron Syrup",
+  "title_hi": "घर जैसी कुरकुरी जलेबी (केसर चाशनी में)",
+  "description": "Homestyle crispy jalebi is the coil of joy of Indian sweet shops: fermented maida batter piped in spirals into hot oil, fried crisp and golden, then soaked briefly in warm saffron syrup. This home version ferments the batter with curd overnight for real tang and lift, fries in medium-hot ghee or oil, and soaks only a minute or two so the crust stays crisp while the inside turns juicy. Serve warm, plain or with rabri.",
+  "description_hi": "घर जैसी कुरकुरी जलेबी भारतीय हलवाई की दुकानों की खुशी की कुंडली है: खमीर उठा मैदा घोल गरम तेल में कुंडलियों के रूप में पाइप किया जाता है, कुरकुरा सुनहरा तला जाता है, फिर गरम केसर चाशनी में थोड़ा डुबोया जाता है। घर की इस विधि में घोल दही के साथ रात भर खमीर उठाया जाता है, मध्यम-गरम घी या तेल में तला जाता है, और सिर्फ़ एक-दो मिनट डुबोया जाता है ताकि परत कुरकुरी रहे और अंदर रसीला हो जाए। रबड़ी के साथ या यूँ ही गरम परोसें।",
+  "cuisine_region": "North Indian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Everyday Meal",
+   "Kid Friendly"
+  ],
+  "category_label": "Festive Sweets",
+  "difficulty": "Medium",
+  "prep_time_mins": 20,
+  "cook_time_mins": 25,
+  "cook_time_display": "25 min",
+  "servings": 4,
+  "calories": 330,
+  "protein_g": 3,
+  "carbs_g": 56,
+  "fat_g": 11,
+  "fiber_g": 1,
+  "featured_today": false,
+  "festival_tags": [
+   "Celebration",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/homestyle-jalebi.webp",
+  "substitution_tip": "In a hurry? Whisk batter with 1/2 tsp eno fruit salt instead of fermenting — jalebis will be lighter but less tangy. Fry in ghee for the classic shop flavour, or neutral oil for a lighter bite. Syrup can be rose-flavoured with 1 tsp rose water instead of saffron."
  }
 ];
