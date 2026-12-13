@@ -53,7 +53,7 @@ export const SLUG_TO_EN_TITLE = {
   'mix-veg-sabzi': 'Mix Veg Recipe Restaurant Style (Shahi Makhani)',
   '10-minute-paneer-stuffed-besan-cheela': '10-Minute Paneer-Stuffed Besan Cheela',
   'bhandare-wali-aloo-tamatar-sabzi-cooker': 'Bhandare Wali Aloo Tamatar Sabzi',
-  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (5 Min Batter)',
+  'instant-suji-rava-uttapam-without-curd': 'Rava Uttapam Recipe Without Curd (15 Min)',
   'dhaba-style-yellow-dal-tadka-15-mins': 'Dhaba Dal Tadka Recipe in Cooker (Dual Tempering)',
   'street-style-masala-maggi-roasted-peanuts': 'Masala Maggi Recipe Street Style (7 Min)',
   'bina-oven-tandoori-paneer-tikka-on-tawa': 'Tandoori Paneer Tikka on Tawa (No Oven)',
