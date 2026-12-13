@@ -11387,6 +11387,147 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-mumbai-style-sev-puri',
+    slug: 'mumbai-style-sev-puri',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Mumbai Style Sev Puri with Papdi & Chutneys',
+    title_hi: 'मुंबई स्टाइल सेव पूरी (पापड़ी और चटनी के साथ)',
+    cuisine_region: 'Mumbai Street Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Street Food & Chaat',
+    difficulty: 'Medium',
+    prep_time_mins: 20,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 40,
+    servings: 4,
+    calories: 310,
+    protein_g: 6,
+    carbs_g: 42,
+    fat_g: 13,
+    fiber_g: 5,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/mumbai-style-sev-puri.webp',
+    description: 'Mumbai style sev puri is the crunch-loaded chaat of Mumbai streets: flat crisp papdi topped with spiced mashed potato, onion and tomato, drizzled with green and tamarind chutneys and finished with a snowfall of sev. This home version makes the papdis from scratch — a stiff atta-maida dough rested, rolled thin, pricked and fried flat and crisp. The green chutney is blended fresh and the tamarind chutney recipe on this site works perfectly here. Assemble only at serving time, or the papdi turns soggy.',
+    description_hi: 'मुंबई स्टाइल सेव पूरी मुंबई की गलियों की कुरकुरेपन से भरी चाट है: चपटी कुरकुरी पापड़ी पर मसालेदार मसला आलू, प्याज और टमाटर रखा जाता है, हरी और इमली चटनी डाली जाती है और ऊपर सेव की बर्फ़ गिरती है। घर की इस विधि में पापड़ियाँ शुरू से बनती हैं — सख्त आटा-मैदा आटा रखकर, पतला बेलकर, कांटे से छेदकर, चपटा कुरकुरा तला जाता है। हरी चटनी ताज़ी पीसी जाती है और इस साइट की इमली चटनी रेसिपी यहाँ बिल्कुल चलती है। जोड़ना सिर्फ़ परोसते समय करें, वरना पापड़ी नरम पड़ जाती है।',
+    substitution_tip: 'No sev at home? Top with crushed roasted moong or a handful of fine bhujia instead. Store-bought flat papdi works in a pinch — warm 2 minutes in a low oven to re-crisp. For a sprouted-moong base, swap half the potato for sprouts. Keep chutneys thick so papdi stays crisp longer.',
+    finishing_notes: {
+      best_served_with: 'Immediately, on a shared plate at the centre, with extra sev and chutneys beside for refills. Sweet tamarind chutney is essential.',
+      storage_and_reheating: 'Papdis keep 1 week airtight at room temperature and re-crisp in a warm oven. Filled sev puri cannot be stored — assemble only at serving time. Green chutney keeps 2 days refrigerated.'
+    },
+    ingredients: [
+      { name_en: 'Whole wheat flour, atta (1 katori, 120 g)', name_hi: 'गेहूं का आटा (1 कटोरी, 120 ग्राम)', quantity: 120, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Refined flour, maida (1/4 katori, 30 g)', name_hi: 'मैदा (1/4 कटोरी, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Salt (1 tsp, 6 g), divided between papdi, chutney and filling', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), पापड़ी, चटनी और भरावन में बाँटकर', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for dough (1 tbsp, 15 ml)', name_hi: 'आटे के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Water for dough (1/3 katori, 80 ml)', name_hi: 'आटे के लिए पानी (1/3 कटोरी, 80 मिली)', quantity: 80, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Oil for frying papdi (1 katori, 200 ml)', name_hi: 'पापड़ी तलने के लिए तेल (1 कटोरी, 200 मिली)', quantity: 200, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Potato, boiled and peeled (2 medium, 200 g)', name_hi: 'आलू, उबले और छीले (2 मध्यम, 200 ग्राम)', quantity: 200, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Chaat masala (1 tsp, 4 g)', name_hi: 'चाट मसाला (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'chaat masala', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Roasted cumin powder (1/2 tsp, 2 g)', name_hi: 'भुना जीरा पाउडर (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cumin powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Red chilli powder (1/4 tsp, 0.5 g)', name_hi: 'लाल मिर्च पाउडर (1/4 छोटा चम्मच, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'red chilli powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Onion, finely chopped (1 small, 50 g)', name_hi: 'प्याज, बारीक कटा (1 छोटा, 50 ग्राम)', quantity: 50, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, deseeded and chopped (1 small, 75 g)', name_hi: 'टमाटर, बीज निकाला कटा (1 छोटा, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Fresh coriander leaves, chopped (2 tbsp, 8 g), divided for chutney and topping', name_hi: 'हरा धनिया, कटा (2 बड़े चम्मच, 8 ग्राम), चटनी और ऊपर बाँटकर', quantity: 8, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Fresh mint leaves (10 g)', name_hi: 'पुदीना पत्ते (10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'mint', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Green chilli (1 piece, 5 g)', name_hi: 'हरी मिर्च (1 पीस, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Lemon juice (1 tbsp, 15 ml)', name_hi: 'नींबू रस (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'lemon juice', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Tamarind chutney, to serve (4 tbsp, 60 g)', name_hi: 'इमली चटनी, परोसने के लिए (4 बड़े चम्मच, 60 ग्राम)', quantity: 60, unit: 'g', cost_name: 'tamarind chutney', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Sev, fine (1/2 katori, 40 g), for topping', name_hi: 'बारीक सेव (1/2 कटोरी, 40 ग्राम), ऊपर के लिए', quantity: 40, unit: 'g', cost_name: 'sev', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Water, for green chutney (2 tbsp, 30 ml)', name_hi: 'पानी, हरी चटनी के लिए (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (about 24 sev puris) in India as of December 2026: about ₹90–₹170. Flour, frying oil, sev and lemon make up most of the cost; vegetables and chutney spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (लगभग 24 सेव पूरियाँ) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹170। मुख्य खर्च आटा, तलने का तेल, सेव और नींबू का है; सब्ज़ियाँ और चटनी मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Knead stiff dough, roll and fry flat papdi',
+        title_hi: 'सख्त आटा गूंथकर चपटी पापड़ी तलें',
+        time_display: '20 mins resting',
+        heat_level: 'Medium flame',
+        timer_seconds: 1200,
+        instruction_en: 'Knead atta, maida, half the salt and oil with water into a stiff dough, stiffer than roti dough. Rest covered 20 minutes. Roll thin, cut 6 cm rounds, prick each with a fork, and fry in medium-hot oil pressing gently so they stay flat and crisp, not puffed. Drain on paper.',
+        instruction_hi: 'आटा, मैदा, आधा नमक और तेल पानी के साथ सख्त आटा गूंथें — रोटी के आटे से सख्त। ढककर 20 मिनट रखें। पतला बेलकर 6 सेमी गोले काटें, हर एक को कांटे से छेदें, और मध्यम-गरम तेल में हल्के दबाकर चपटा कुरकुरा तलें, फूलने न दें। कागज़ पर निकालें।',
+        tip_en: 'Stiff dough plus fork-pricking is what keeps papdi flat; soft dough puffs like puri.',
+        tip_hi: 'सख्त आटा और कांटे के छेद ही पापड़ी चपटी रखते हैं; नरम आटा पूरी की तरह फूलता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Blend the fresh green chutney',
+        title_hi: 'ताज़ी हरी चटनी पीसें',
+        time_display: '5 mins blending',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Blend mint, half the coriander, green chilli, lemon juice, a pinch of salt and 30 ml water until smooth and thick — chutney should ribbon off the spoon, not run like water. Keep aside; it darkens after 30 minutes, so blend close to serving if you can.',
+        instruction_hi: 'पुदीना, आधा धनिया, हरी मिर्च, नींबू रस, चुटकी नमक और 30 मिली पानी चिकना और गाढ़ा पीसें — चटनी चम्मच से धार बनाकर गिरे, पानी-सी न बहे। अलग रखें; 30 मिनट बाद रंग गहरा होता है, हो सके तो परोसने के पास पीसें।',
+        tip_en: 'Thick chutney keeps papdi crisp; thin watery chutney softens it in seconds.',
+        tip_hi: 'गाढ़ी चटनी पापड़ी कुरकुरी रखती है; पतली पानी-सी चटनी सेकंडों में नरम कर देती है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Season the potato filling',
+        title_hi: 'आलू भरावन में मसाला मिलाएँ',
+        time_display: '5 mins mixing',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Mash boiled potatoes coarse with a fork. Mix in chaat masala, roasted cumin, red chilli powder and remaining salt. Taste — it should be tangy-spiced, as it balances the sweet tamarind chutney.',
+        instruction_hi: 'उबले आलू कांटे से मोटा मसलें। चाट मसाला, भुना जीरा, लाल मिर्च पाउडर और बचा नमक मिलाएँ। चखें — मीठी इमली चटनी को संतुलन के लिए यह खट्टा-तीखा होना चाहिए।',
+        tip_en: 'Coarse mash, not paste — small lumps give sev puri its bite against the crisp papdi.',
+        tip_hi: 'मोटा मसलें, पेस्ट नहीं — छोटे टुकड़े कुरकुरी पापड़ी के सामने सेव पूरी को कौर देते हैं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Assemble and shower with sev',
+        title_hi: 'जोड़कर ऊपर सेव डालें',
+        time_display: '5 mins assembling',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'On each papdi place a spoon of potato, a few onion and tomato pieces, a drizzle each of green and tamarind chutneys, then shower with sev and coriander. Serve at once on a shared plate — assemble in small batches so every bite stays crisp.',
+        instruction_hi: 'हर पापड़ी पर एक चम्मच आलू, कुछ प्याज-टमाटर टुकड़े, हरी और इमली चटनी की बूंदें डालें, फिर ऊपर सेव और धनिया बरसाएँ। साझा प्लेट में तुरंत परोसें — छोटी-छोटी खेप जोड़ें ताकि हर कौर कुरकुरा रहे।',
+        tip_en: 'Sev goes on last, just before eating — it is the crunch crown of sev puri.',
+        tip_hi: 'सेव सबसे आख़िर में, खाने से ठीक पहले डालें — वही सेव पूरी का कुरकुरा ताज है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Papdi puffs up like puri', cause_en: 'Dough too soft, or rounds not pricked', fix_en: 'Knead stiffer dough, rest 20 minutes, prick every round with a fork, and press gently while frying.' },
+      { problem_en: 'Papdi turns soggy quickly', cause_en: 'Chutneys too thin, or assembled too early', fix_en: 'Keep chutneys thick, assemble only at serving time in small batches, and add sev last.' },
+      { problem_en: 'Papdi breaks while frying', cause_en: 'Rolled too thin at edges, or oil too hot', fix_en: 'Roll to even thickness, fry medium-hot, and turn once gently with a slotted spoon.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Homemade papdi', item_hi: 'घर की पापड़ी', substitute_en: 'Store-bought flat papdi, warmed 2 minutes in a low oven', substitute_hi: 'बाज़ार की चपटी पापड़ी, धीमी आंच के ओवन में 2 मिनट गरम करें', taste_impact_en: 'Quicker, slightly uneven crispness', taste_impact_hi: 'जल्दी, कुरकुरापन थोड़ा असमान' },
+      { item_en: 'Fine sev', item_hi: 'बारीक सेव', substitute_en: 'Fine bhujia or roasted crushed moong', substitute_hi: 'बारीक भुजिया या भुना कुचला मूंग', taste_impact_en: 'Similar crunch, saltier finish', taste_impact_hi: 'कुरकुरापन समान, अंत ज़्यादा नमकीन' },
+      { item_en: 'Potato filling', item_hi: 'आलू भरावन', substitute_en: 'Half potato, half sprouted moong', substitute_hi: 'आधा आलू, आधा अंकुरित मूंग', taste_impact_en: 'Lighter, crunchier and fresher bite', taste_impact_hi: 'हल्का, कुरकुरा और ताज़ा कौर' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Unassembled papdi keeps 1 week airtight at room temperature; re-crisp 2 minutes in a warm oven. Green chutney keeps 2 days refrigerated. Filled sev puri cannot be stored — assemble only at serving time.',
+      reheating_instructions_hi: 'बिना जोड़ी पापड़ी बंद डिब्बे में कमरे के तापमान पर 1 सप्ताह चलती है; गरम ओवन में 2 मिनट फिर कुरकुरी करें। हरी चटनी फ्रिज में 2 दिन चलती है। भरी सेव पूरी रखी नहीं जा सकती — जोड़ना सिर्फ़ परोसते समय करें।'
+    },
+    serving_suggestions_en: 'Serve immediately on a shared plate with extra sev and both chutneys beside for refills.',
+    serving_suggestions_hi: 'साझा प्लेट में तुरंत परोसें, साथ में अतिरिक्त सेव और दोनों चटनियाँ रखकर भरते रहें।',
+    faqs_en: [
+      'Why must the papdi dough be stiff? Stiff dough with fork-pricking fries flat and crisp. Soft dough traps steam and puffs up like a puri.',
+      'Can I make papdi ahead? Yes — fried papdi keeps 1 week airtight at room temperature. Re-crisp 2 minutes in a warm oven before assembling.',
+      'Why does sev puri go soggy? Thin chutneys and early assembly. Keep chutneys thick, assemble in small batches at serving time, and add sev last.',
+      'Which chutneys are essential? Both: green mint-coriander for freshness and tamarind for sweet tang. The tamarind chutney recipe on this site works perfectly here.',
+      'How many sev puris per serving? About 6 small papdis per person as a snack; as a full chaat plate, plan 8 to 10 per person.'
+    ],
+    faqs_hi: [
+      'पापड़ी का आटा सख्त क्यों होना चाहिए? कांटे के छेदों के साथ सख्त आटा चपटा कुरकुरा तलता है। नरम आटा भाप फँसाकर पूरी की तरह फूलता है।',
+      'क्या पापड़ी पहले बना सकते हैं? हां — तली पापड़ी बंद डिब्बे में कमरे के तापमान पर 1 सप्ताह चलती है। जोड़ने से पहले गरम ओवन में 2 मिनट फिर कुरकुरी करें।',
+      'सेव पूरी नरम क्यों पड़ती है? पतली चटनियाँ और जल्दी जोड़ना। चटनियाँ गाढ़ी रखें, परोसते समय छोटी खेप जोड़ें, और सेव सबसे आख़िर में डालें।',
+      'कौन-सी चटनियाँ ज़रूरी हैं? दोनों: ताज़गी के लिए हरी पुदीना-धनिया और मीठी खटास के लिए इमली। इस साइट की इमली चटनी रेसिपी यहाँ बिल्कुल चलती है।',
+      'प्रति सर्विंग कितनी सेव पूरियाँ? नाश्ते के रूप में प्रति व्यक्ति लगभग 6 छोटी पापड़ियाँ; पूरी चाट प्लेट के रूप में 8-10 प्रति व्यक्ति रखें।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

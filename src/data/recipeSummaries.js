@@ -3326,5 +3326,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/maharashtrian-puran-poli.webp",
   "substitution_tip": "No chana dal? Toor dal puran works too, softer and quicker to cook. Sugar can replace half the jaggery for a lighter colour. For a no-ghee version, roast with oil. The reserved dal cooking water makes katachi amti — a thin spicy soup, a traditional partner to puran poli."
+ },
+ {
+  "id": "rec-mumbai-style-sev-puri",
+  "slug": "mumbai-style-sev-puri",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Mumbai Style Sev Puri with Papdi & Chutneys",
+  "title_hi": "मुंबई स्टाइल सेव पूरी (पापड़ी और चटनी के साथ)",
+  "description": "Mumbai style sev puri is the crunch-loaded chaat of Mumbai streets: flat crisp papdi topped with spiced mashed potato, onion and tomato, drizzled with green and tamarind chutneys and finished with a snowfall of sev. This home version makes the papdis from scratch — a stiff atta-maida dough rested, rolled thin, pricked and fried flat and crisp. The green chutney is blended fresh and the tamarind chutney recipe on this site works perfectly here. Assemble only at serving time, or the papdi turns soggy.",
+  "description_hi": "मुंबई स्टाइल सेव पूरी मुंबई की गलियों की कुरकुरेपन से भरी चाट है: चपटी कुरकुरी पापड़ी पर मसालेदार मसला आलू, प्याज और टमाटर रखा जाता है, हरी और इमली चटनी डाली जाती है और ऊपर सेव की बर्फ़ गिरती है। घर की इस विधि में पापड़ियाँ शुरू से बनती हैं — सख्त आटा-मैदा आटा रखकर, पतला बेलकर, कांटे से छेदकर, चपटा कुरकुरा तला जाता है। हरी चटनी ताज़ी पीसी जाती है और इस साइट की इमली चटनी रेसिपी यहाँ बिल्कुल चलती है। जोड़ना सिर्फ़ परोसते समय करें, वरना पापड़ी नरम पड़ जाती है।",
+  "cuisine_region": "Mumbai Street Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Street Food & Chaat",
+  "difficulty": "Medium",
+  "prep_time_mins": 20,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 310,
+  "protein_g": 6,
+  "carbs_g": 42,
+  "fat_g": 13,
+  "fiber_g": 5,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/mumbai-style-sev-puri.webp",
+  "substitution_tip": "No sev at home? Top with crushed roasted moong or a handful of fine bhujia instead. Store-bought flat papdi works in a pinch — warm 2 minutes in a low oven to re-crisp. For a sprouted-moong base, swap half the potato for sprouts. Keep chutneys thick so papdi stays crisp longer."
  }
 ];
