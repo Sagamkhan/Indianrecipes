@@ -3361,5 +3361,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/mumbai-style-sev-puri.webp",
   "substitution_tip": "No sev at home? Top with crushed roasted moong or a handful of fine bhujia instead. Store-bought flat papdi works in a pinch — warm 2 minutes in a low oven to re-crisp. For a sprouted-moong base, swap half the potato for sprouts. Keep chutneys thick so papdi stays crisp longer."
+ },
+ {
+  "id": "rec-kerala-style-payasam",
+  "slug": "kerala-style-payasam",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Kerala Style Payasam with Rice & Jaggery",
+  "title_hi": "केरल स्टाइल पायसम (चावल और गुड़ के साथ)",
+  "description": "Kerala style payasam is the creamy temple dessert of Kerala: rice simmered soft in milk until the grains melt into the base, sweetened with melted jaggery and enriched with coconut milk, then crowned with cashews, raisins and coconut bits fried in ghee. This home version cooks the rice separately first so it turns perfectly mushy, melts and strains the jaggery for silkiness, and adds coconut milk at the end without boiling. Serve warm — payasam thickens as it cools, so keep it a little loose in the pot.",
+  "description_hi": "केरल स्टाइल पायसम केरल का मलाईदार मंदिर मीठा है: चावल को दूध में नरम उबालकर जब तक दाने आधार में घुल न जाएँ, गुड़ से मीठा किया जाता है, नारियल दूध से समृद्ध किया जाता है, और ऊपर घी में तले काजू, किशमिश और नारियल टुकड़ों का ताज पहनाया जाता है। घर की इस विधि में चावल पहले अलग पकाया जाता है ताकि पूरी तरह नरम हो, गुड़ पिघलाकर छाना जाता है ताकि रेशमी बने, और नारियल दूध अंत में बिना उबाले मिलाया जाता है। गरम परोसें — ठंडा होने पर पायसम गाढ़ा होता है, इसलिए बर्तन में थोड़ा पतला रखें।",
+  "cuisine_region": "Kerala Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "Everyday Meal"
+  ],
+  "category_label": "Festive Sweets",
+  "difficulty": "Medium",
+  "prep_time_mins": 10,
+  "cook_time_mins": 30,
+  "cook_time_display": "30 min",
+  "servings": 4,
+  "calories": 290,
+  "protein_g": 6,
+  "carbs_g": 42,
+  "fat_g": 11,
+  "fiber_g": 1,
+  "featured_today": false,
+  "festival_tags": [
+   "Celebration",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/kerala-style-payasam.webp",
+  "substitution_tip": "No parboiled rice? Short-grain or basmati rice works — cook until very soft. Sugar can replace half the jaggery for a paler payasam. No coconut milk? Use only cow milk and add 1 tbsp extra ghee at the end. For a thinner drinking consistency, add 1/4 katori more hot milk before serving."
  }
 ];

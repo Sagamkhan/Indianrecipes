@@ -72,6 +72,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('rasgulla') ||
     slug.includes('jalebi') ||
     slug.includes('puran-poli') ||
+    slug.includes('payasam') ||
     slug.includes('sabudana') ||
     slug.includes('kuttu') ||
     slug.includes('samak')
@@ -176,6 +177,7 @@ const SIBLING_CLUSTER_MAP = {
   'homestyle-jalebi': ['bengali-rasgulla', 'gulab-jamun', 'maharashtrian-kesar-shrikhand', 'malai-barfi'],
   'maharashtrian-puran-poli': ['maharashtrian-kesar-shrikhand', 'gujarati-methi-thepla', 'punjabi-aloo-paratha', 'ukadiche-modak'],
   'mumbai-style-sev-puri': ['delhi-style-pani-puri', 'delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa', 'dahi-bhalla'],
+  'kerala-style-payasam': ['seviyan-kheer', 'kesari-phirni', 'sheer-khurma', 'bengali-rasgulla'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 

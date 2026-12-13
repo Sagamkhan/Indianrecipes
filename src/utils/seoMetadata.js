@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'kerala-style-payasam': {
+    en: {
+      title: 'Kerala Style Payasam Recipe | Zaayka',
+      description: 'Make creamy Kerala-style payasam at home with rice simmered in milk, jaggery and coconut milk, garnished with ghee-fried cashews and raisins. Serve warm!'
+    },
+    hi: {
+      title: 'केरल स्टाइल पायसम रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ मलाईदार केरल स्टाइल पायसम — दूध में उबला चावल, गुड़ और नारियल दूध के साथ, ऊपर घी में तले काजू-किशमिश। गरम परोसें!'
+    }
+  },
   'mumbai-style-sev-puri': {
     en: {
       title: 'Mumbai Style Sev Puri Recipe | Zaayka',

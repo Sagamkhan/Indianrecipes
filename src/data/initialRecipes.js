@@ -11528,6 +11528,138 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-kerala-style-payasam',
+    slug: 'kerala-style-payasam',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Kerala Style Payasam with Rice & Jaggery',
+    title_hi: 'केरल स्टाइल पायसम (चावल और गुड़ के साथ)',
+    cuisine_region: 'Kerala Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'Everyday Meal'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Medium',
+    prep_time_mins: 10,
+    cook_time_mins: 30,
+    cook_time_display: '30 min',
+    total_time_mins: 40,
+    servings: 4,
+    calories: 290,
+    protein_g: 6,
+    carbs_g: 42,
+    fat_g: 11,
+    fiber_g: 1,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weeknight Dinner'],
+    image_url: '/images/recipes/kerala-style-payasam.webp',
+    description: 'Kerala style payasam is the creamy temple dessert of Kerala: rice simmered soft in milk until the grains melt into the base, sweetened with melted jaggery and enriched with coconut milk, then crowned with cashews, raisins and coconut bits fried in ghee. This home version cooks the rice separately first so it turns perfectly mushy, melts and strains the jaggery for silkiness, and adds coconut milk at the end without boiling. Serve warm — payasam thickens as it cools, so keep it a little loose in the pot.',
+    description_hi: 'केरल स्टाइल पायसम केरल का मलाईदार मंदिर मीठा है: चावल को दूध में नरम उबालकर जब तक दाने आधार में घुल न जाएँ, गुड़ से मीठा किया जाता है, नारियल दूध से समृद्ध किया जाता है, और ऊपर घी में तले काजू, किशमिश और नारियल टुकड़ों का ताज पहनाया जाता है। घर की इस विधि में चावल पहले अलग पकाया जाता है ताकि पूरी तरह नरम हो, गुड़ पिघलाकर छाना जाता है ताकि रेशमी बने, और नारियल दूध अंत में बिना उबाले मिलाया जाता है। गरम परोसें — ठंडा होने पर पायसम गाढ़ा होता है, इसलिए बर्तन में थोड़ा पतला रखें।',
+    substitution_tip: 'No parboiled rice? Short-grain or basmati rice works — cook until very soft. Sugar can replace half the jaggery for a paler payasam. No coconut milk? Use only cow milk and add 1 tbsp extra ghee at the end. For a thinner drinking consistency, add 1/4 katori more hot milk before serving.',
+    finishing_notes: {
+      best_served_with: 'Warm, in small bowls, as a festival dessert. It also pairs beautifully at the end of a sadhya-style meal.',
+      storage_and_reheating: 'Keeps 2 days refrigerated in a sealed box; it will thicken considerably. Reheat on low heat loosening with hot milk until steaming — do not boil after coconut milk goes in.'
+    },
+    ingredients: [
+      { name_en: 'Parboiled or short-grain rice, washed (1/4 katori, 50 g)', name_hi: 'उबाल चावल या छोटा दाना चावल, धोया (1/4 कटोरी, 50 ग्राम)', quantity: 50, unit: 'g', cost_name: 'rice', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Water, for cooking rice (1 katori, 250 ml)', name_hi: 'पानी, चावल पकाने के लिए (1 कटोरी, 250 मिली)', quantity: 250, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Milk (3 katori, 750 ml)', name_hi: 'दूध (3 कटोरी, 750 मिली)', quantity: 750, unit: 'ml', cost_name: 'milk', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Jaggery, grated (3/4 katori, 150 g)', name_hi: 'गुड़, कद्दूकस किया (3/4 कटोरी, 150 ग्राम)', quantity: 150, unit: 'g', cost_name: 'jaggery', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Coconut milk (1 katori, 250 ml)', name_hi: 'नारियल दूध (1 कटोरी, 250 मिली)', quantity: 250, unit: 'ml', cost_name: 'coconut milk', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Ghee (2 tbsp, 30 ml)', name_hi: 'घी (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Cashews, broken (10 pieces, about 15 g)', name_hi: 'काजू, टूटे (10 टुकड़े, लगभग 15 ग्राम)', quantity: 15, unit: 'g', cost_name: 'cashews', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Raisins (10 pieces, about 15 g)', name_hi: 'किशमिश (10 टुकड़े, लगभग 15 ग्राम)', quantity: 15, unit: 'g', cost_name: 'raisins', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Coconut bits, thengakothu (2 tbsp, 15 g), optional', name_hi: 'नारियल टुकड़े (2 बड़े चम्मच, 15 ग्राम), चाहें तो', quantity: 15, unit: 'g', cost_name: 'coconut', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Cardamom powder (1/2 tsp, 2 g)', name_hi: 'इलायची पाउडर (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹140–₹240. Milk, coconut milk and jaggery make up most of the cost; rice and garnish nuts are smaller amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹140–₹240। मुख्य खर्च दूध, नारियल दूध और गुड़ का है; चावल और सजावट के मेवे कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Cook rice soft and mushy',
+        title_hi: 'चावल नरम लुगदी पकाएँ',
+        time_display: '20 mins cooking',
+        heat_level: 'Medium flame',
+        timer_seconds: 1200,
+        instruction_en: 'Pressure cook washed rice with 250 ml water for 2 whistles, or simmer covered 20 to 25 minutes until completely soft and mushy with extra water absorbed. Mash lightly with a ladle so no firm grains remain.',
+        instruction_hi: 'धुले चावल 250 मिली पानी के साथ 2 सीटी प्रेशर कुक करें, या ढककर 20-25 मिनट उबालें जब तक पूरी तरह नरम लुगदी न हो जाए और अतिरिक्त पानी सोख न ले। कोई सख्त दाना न रहे, हल्के मसलें।',
+        tip_en: 'Rice must be softer than table rice — payasam grains should melt into the milk, not stand separate.',
+        tip_hi: 'चावल खाने वाले चावल से नरम होना चाहिए — पायसम के दाने दूध में घुलने चाहिए, अलग न दिखें।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Simmer rice in milk till creamy',
+        title_hi: 'चावल दूध में मलाईदार उबालें',
+        time_display: '15 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Add the 750 ml milk to the cooked rice. Simmer on medium-low, stirring often and scraping the base, for 12 to 15 minutes until creamy and slightly thickened. Stirring prevents the milk solids from catching on the bottom.',
+        instruction_hi: 'पके चावल में 750 मिली दूध डालें। मध्यम-धीमी आंच पर बार-बार चलाते हुए और तला खुरचते हुए 12-15 मिनट उबालें जब तक मलाईदार और थोड़ा गाढ़ा न हो जाए। चलाने से दूध के ठोस तले में नहीं चिपकते।',
+        tip_en: 'Keep the flame gentle — thick milk at the bottom scorches in seconds and turns the whole payasam smoky.',
+        tip_hi: 'आंच धीमी रखें — तले का गाढ़ा दूध सेकंडों में जलकर पूरा पायसम धुआँदार कर देता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Sweeten with jaggery and coconut milk',
+        title_hi: 'गुड़ और नारियल दूध से मीठा करें',
+        time_display: '5 mins finishing',
+        heat_level: 'Low flame',
+        timer_seconds: 300,
+        instruction_en: 'Melt grated jaggery with 2 tbsp water, strain into the pot, and stir well. Add coconut milk and cardamom; simmer 2 to 3 minutes only — do not boil hard after coconut milk goes in, or it may split. The payasam should pour like thin custard; it thickens on cooling.',
+        instruction_hi: 'कद्दूकस गुड़ 2 बड़े चम्मच पानी में पिघलाकर छानकर बर्तन में डालें, अच्छी तरह चलाएँ। नारियल दूध और इलायची डालें; सिर्फ़ 2-3 मिनट उबालें — नारियल दूध के बाद तेज़ न उबालें वरना फट सकता है। पायसम पतले कस्टर्ड-सा बहना चाहिए; ठंडा होने पर गाढ़ा होगा।',
+        tip_en: 'Straining melted jaggery removes grit and gives payasam its silky body.',
+        tip_hi: 'पिघला गुड़ छानने से कचरा निकलता है और पायसम को रेशमी शरीर मिलता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Fry garnish in ghee and pour over',
+        title_hi: 'घी में मेवे तलकर डालें',
+        time_display: '3 mins frying',
+        heat_level: 'Medium flame',
+        timer_seconds: 180,
+        instruction_en: 'Heat ghee in a small pan. Fry cashews until golden, add coconut bits if using and raisins until they swell, then pour everything with the ghee over the payasam. Rest 2 minutes and serve warm.',
+        instruction_hi: 'छोटे पैन में घी गरम करें। काजू सुनहरे तलें, चाहें तो नारियल टुकड़े और किशमिश फूलने तक डालें, फिर सब घी के साथ पायसम पर डालें। 2 मिनट रखें और गरम परोसें।',
+        tip_en: 'Add raisins last — they swell and sweeten in seconds in hot ghee, and burn just as fast.',
+        tip_hi: 'किशमिश सबसे आख़िर में डालें — गरम घी में सेकंडों में फूलती हैं, और उतनी ही तेज़ जलती भी हैं।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Payasam is too thick', cause_en: 'Cooked down too long, or cooled before serving', fix_en: 'Loosen with hot milk a little at a time; payasam always thickens on cooling, so serve it slightly thin.' },
+      { problem_en: 'Coconut milk splits or turns grainy', cause_en: 'Boiled hard after adding coconut milk', fix_en: 'Keep only a gentle simmer after coconut milk goes in; if split, whisk in a spoon of cold milk and stop heating.' },
+      { problem_en: 'Payasam tastes smoky or burnt', cause_en: 'Milk solids caught and scorched at the bottom', fix_en: 'Stir and scrape the base often while simmering; next time use a heavy-bottomed pot on low heat.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Parboiled rice', item_hi: 'उबाल चावल', substitute_en: 'Short-grain or basmati rice (50 g), cooked very soft', substitute_hi: 'छोटा दाना या बासमती चावल (50 ग्राम), बहुत नरम पकाएँ', taste_impact_en: 'Softer, creamier body', taste_impact_hi: 'शरीर नरम और मलाईदार' },
+      { item_en: 'Jaggery', item_hi: 'गुड़', substitute_en: 'Half sugar, half jaggery (same total weight)', substitute_hi: 'आधी चीनी, आधा गुड़ (कुल समान वजन)', taste_impact_en: 'Paler colour, cleaner sweetness', taste_impact_hi: 'रंग हल्का, मिठास साफ़' },
+      { item_en: 'Coconut milk', item_hi: 'नारियल दूध', substitute_en: 'Extra cow milk (250 ml) plus 1 tbsp ghee', substitute_hi: 'अतिरिक्त गाय दूध (250 मिली) और 1 बड़ा चम्मच घी', taste_impact_en: 'Richer dairy flavour, no coconut note', taste_impact_hi: 'दूध का स्वाद गहरा, नारियल खुशबू नहीं' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed box for up to 2 days; payasam thickens a lot when cold. Reheat on low heat loosening with hot milk until steaming — do not boil after coconut milk.',
+      reheating_instructions_hi: 'बंद डिब्बे में 2 दिन तक फ्रिज में रखें; ठंडा होने पर पायसम बहुत गाढ़ा होता है। गरम दूध मिलाकर धीमी आंच पर भाप आने तक गर्म करें — नारियल दूध के बाद उबालें नहीं।'
+    },
+    serving_suggestions_en: 'Serve warm in small bowls as a festive dessert, with extra ghee-fried cashews on top if you like.',
+    serving_suggestions_hi: 'छोटी कटोरियों में त्योहारी मीठे के रूप में गरम परोसें, चाहें तो ऊपर अतिरिक्त घी-तले काजू रखें।',
+    faqs_en: [
+      'Why cook the rice separately first? Cooking rice in water first makes every grain melt-soft, so it blends seamlessly into the milk instead of staying firm and separate.',
+      'Why is the jaggery strained? Melting and straining jaggery removes grit and sand that would spoil the silky texture of payasam.',
+      'Why not boil after adding coconut milk? Coconut milk splits when boiled hard, turning grainy. A gentle 2 to 3 minute simmer is enough to marry the flavours.',
+      'How thick should payasam be? Like thin custard in the pot — it thickens noticeably as it cools. Loosen with hot milk if it sets too firm.',
+      'How long does payasam keep? Two days refrigerated in a sealed box. Reheat gently with hot milk; do not boil after coconut milk goes in.'
+    ],
+    faqs_hi: [
+      'चावल पहले अलग क्यों पकाएँ? चावल पहले पानी में पकाने से हर दाना घुलने-नरम होकर दूध में बिना अलग दिखे मिलता है।',
+      'गुड़ छाना क्यों जाता है? गुड़ पिघलाकर छानने से कचरा और रेत निकलती है जो पायसम की रेशमी बनावट बिगाड़ती।',
+      'नारियल दूध के बाद उबाल क्यों न करें? नारियल दूध तेज़ उबालने पर फटकर गुठलीदार हो जाता है। हल्की 2-3 मिनट उबाल स्वाद मिलाने के लिए काफ़ी है।',
+      'पायसम कितना गाढ़ा होना चाहिए? बर्तन में पतले कस्टर्ड-सा — ठंडा होने पर काफ़ी गाढ़ा होता है। ज़्यादा गाढ़ा जमे तो गरम दूध से पतला करें।',
+      'पायसम कितने दिन चलता है? बंद डिब्बे में फ्रिज में 2 दिन। गरम दूध के साथ धीरे गर्म करें; नारियल दूध के बाद उबालें नहीं।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

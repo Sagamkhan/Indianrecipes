@@ -5,8 +5,9 @@ placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka
 `homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
 `homestyle-pepper-rasam`, `homestyle-rava-upma`, `gujarati-methi-thepla`,
 `maharashtrian-kesar-shrikhand`, `bengali-rasgulla`, `homestyle-jalebi`,
-`maharashtrian-puran-poli` and `mumbai-style-sev-puri` show designed "Photo
-coming soon" cards (no photo exists yet for any of them — the older "Photo coming
+`maharashtrian-puran-poli`, `mumbai-style-sev-puri` and `kerala-style-payasam`
+show designed "Photo coming soon" cards (no photo exists yet for any of them —
+the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -21,7 +22,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 86 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 12 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 87 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 13 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -555,6 +556,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Maharashtrian Puran Poli with chana dal and jaggery filling served in a steel thali on a light kitchen counter
 - **Alt text (HI):** महाराष्ट्रीयन पूरण पोली (चना दाल और गुड़ के साथ) — हल्के रसोई काउंटर पर स्टील थाली में परोसी हुई
+
+### `kerala-style-payasam` — Kerala Style Payasam with Rice & Jaggery
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/kerala-style-payasam.webp`
+- **Vessel:** brass bowl
+- **Surface:** woven mat
+- **Camera angle:** three-quarter (45°)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** small bowl of ghee-fried cashews and raisins (garnish is in the recipe)
+- **Colour palette:** creamy beige with golden cashews and dark raisins
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Kerala Style Payasam with rice and jaggery served in a brass bowl on a woven mat
+- **Alt text (HI):** केरल स्टाइल पायसम (चावल और गुड़ के साथ) — बुनी चटाई पर पीतल कटोरे में परोसा हुआ
 
 ## Fish Curry
 
