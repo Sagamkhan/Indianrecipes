@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'homestyle-vegetable-sambar': {
+    en: {
+      title: 'Homestyle Vegetable Sambar Recipe | Zaayka',
+      description: 'Make homestyle vegetable sambar at home with toor dal, mixed vegetables and tangy tamarind, finished with a hot mustard tempering—serve with rice or idli.'
+    },
+    hi: {
+      title: 'घर जैसा सब्ज़ी सांबर रेसिपी | Zaayka',
+      description: 'घर पर बनाएं घर जैसा सब्ज़ी सांबर — नरम तूर दाल, मिली सब्ज़ियाँ और खट्टी इमली का रस, ऊपर सरसों और कढ़ी पत्ते का गरम तड़का। चावल या इडली के साथ गरम परोसें!'
+    }
+  },
   'masoor-dal-tadka': {
     en: {
       title: 'Masoor Dal Tadka with Ghee | Zaayka',

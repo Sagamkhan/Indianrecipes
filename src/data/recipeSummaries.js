@@ -2975,5 +2975,41 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/masoor-dal-tadka.webp",
   "substitution_tip": "If you do not have ghee, use a neutral oil for cooking but add a small spoon of ghee at the end if possible for aroma. Split masoor cooks faster than whole masoor; if using whole, increase simmer time and water. Skip onion or tomato for a simpler jain-style version and rely on garlic, cumin and dried red chili."
+ },
+ {
+  "id": "rec-homestyle-vegetable-sambar",
+  "slug": "homestyle-vegetable-sambar",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Homestyle Vegetable Sambar with Toor Dal & Tamarind",
+  "title_hi": "घर जैसा सब्ज़ी सांबर (तूर दाल और इमली के साथ)",
+  "description": "Homestyle vegetable sambar is the everyday lentil stew of Tamil Nadu: soft toor dal cooked down with mixed vegetables in tangy tamarind water, spiced with sambar powder and finished with a hot mustard tempering. This home-style version simmers drumstick, pumpkin, carrot and potato right in the dal, so the vegetables turn soft in the same pot and the broth takes on their flavour. It is thinner than a North Indian dal tadka and made to be poured over rice or served beside idli and dosa.",
+  "description_hi": "घर जैसा सब्ज़ी सांबर तमिलनाडु की रोज़ वाली दाल-स्टू है: नरम तूर दाल को खट्टी इमली के पानी में मिली हुई सब्ज़ियों के साथ पकाया जाता है, सांबर पाउडर मिलाया जाता है और ऊपर सरसों का गरम तड़का पड़ता है। घर की इस विधि में सहजन, कद्दू, गाजर और आलू दाल में ही उबलते हैं, इसलिए सब्ज़ियाँ उसी एक बर्तन में नरम हो जाती हैं और शोरबे में उनका स्वाद आ जाता है। यह उत्तर भारतीय दाल तड़के से पतली होती है और चावल पर डालने या इडली-डोसे के साथ परोसने के लिए बनी है।",
+  "cuisine_region": "South Indian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Dal & Everyday Mains",
+  "difficulty": "Medium",
+  "prep_time_mins": 15,
+  "cook_time_mins": 35,
+  "cook_time_display": "35 min",
+  "servings": 4,
+  "calories": 210,
+  "protein_g": 9,
+  "carbs_g": 32,
+  "fat_g": 5,
+  "fiber_g": 7,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/homestyle-vegetable-sambar.webp",
+  "substitution_tip": "No drumstick? Skip it or use extra carrot and pumpkin. No tamarind? A spoon of lemon juice stirred in at the end gives tang, but the flavour will be lighter. Toor dal can be swapped with masoor dal for a faster, thinner sambar. For a no-onion version, skip the onion and tomato and add a little extra jaggery."
  }
 ];

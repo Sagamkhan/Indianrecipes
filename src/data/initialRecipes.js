@@ -10027,6 +10027,149 @@ const RAW_RECIPES = [
     ],
   },
 
+  {
+    id: 'rec-homestyle-vegetable-sambar',
+    slug: 'homestyle-vegetable-sambar',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Homestyle Vegetable Sambar with Toor Dal & Tamarind',
+    title_hi: 'घर जैसा सब्ज़ी सांबर (तूर दाल और इमली के साथ)',
+    cuisine_region: 'South Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Dal & Everyday Mains',
+    difficulty: 'Medium',
+    prep_time_mins: 15,
+    cook_time_mins: 35,
+    cook_time_display: '35 min',
+    total_time_mins: 50,
+    servings: 4,
+    calories: 210,
+    protein_g: 9,
+    carbs_g: 32,
+    fat_g: 5,
+    fiber_g: 7,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/homestyle-vegetable-sambar.webp',
+    description: 'Homestyle vegetable sambar is the everyday lentil stew of Tamil Nadu: soft toor dal cooked down with mixed vegetables in tangy tamarind water, spiced with sambar powder and finished with a hot mustard tempering. This home-style version simmers drumstick, pumpkin, carrot and potato right in the dal, so the vegetables turn soft in the same pot and the broth takes on their flavour. It is thinner than a North Indian dal tadka and made to be poured over rice or served beside idli and dosa.',
+    description_hi: 'घर जैसा सब्ज़ी सांबर तमिलनाडु की रोज़ वाली दाल-स्टू है: नरम तूर दाल को खट्टी इमली के पानी में मिली हुई सब्ज़ियों के साथ पकाया जाता है, सांबर पाउडर मिलाया जाता है और ऊपर सरसों का गरम तड़का पड़ता है। घर की इस विधि में सहजन, कद्दू, गाजर और आलू दाल में ही उबलते हैं, इसलिए सब्ज़ियाँ उसी एक बर्तन में नरम हो जाती हैं और शोरबे में उनका स्वाद आ जाता है। यह उत्तर भारतीय दाल तड़के से पतली होती है और चावल पर डालने या इडली-डोसे के साथ परोसने के लिए बनी है।',
+    substitution_tip: 'No drumstick? Skip it or use extra carrot and pumpkin. No tamarind? A spoon of lemon juice stirred in at the end gives tang, but the flavour will be lighter. Toor dal can be swapped with masoor dal for a faster, thinner sambar. For a no-onion version, skip the onion and tomato and add a little extra jaggery.',
+    finishing_notes: {
+      best_served_with: 'Hot steamed rice, idli, dosa or pongal. A small drizzle of ghee or sesame oil over the rice bowl is common at home.',
+      storage_and_reheating: 'Sambar thickens as it cools and toor dal turns pasty overnight. Refrigerate for up to 3 days in a sealed box, or freeze for up to 1 month. Reheat on low heat with a splash of hot water, stirring gently, until it loosens back to a pouring consistency.'
+    },
+    ingredients: [
+      { name_en: 'Toor dal, split pigeon peas, rinsed (3/4 katori, 150 g)', name_hi: 'तूर दाल, धुली हुई (3/4 कटोरी, 150 ग्राम)', quantity: 150, unit: 'g', cost_name: 'toor dal', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Water for cooking dal (3 katori, 750 ml), plus more if needed', name_hi: 'दाल पकाने के लिए पानी (3 कटोरी, 750 मिली), जरूरत हो तो और', quantity: 750, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Turmeric powder (1/2 tsp, 1 g)', name_hi: 'हल्दी पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Salt (1 tsp, 5 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 5 ग्राम), स्वाद अनुसार', quantity: 5, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Tamarind (lemon-size ball, 25 g), soaked in 1 katori warm water', name_hi: 'इमली (नींबू बराबर गोला, 25 ग्राम), 1 कटोरी गुनगुने पानी में भिगोएँ', quantity: 25, unit: 'g', cost_name: 'tamarind', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Sambar powder (2 tbsp, 12 g)', name_hi: 'सांबर पाउडर (2 बड़े चम्मच, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'sambar powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Drumstick, cut into 5 cm pieces (2 sticks, about 100 g)', name_hi: 'सहजन, 5 सेमी टुकड़ों में कटी (2 डंडियाँ, लगभग 100 ग्राम)', quantity: 100, unit: 'g', cost_name: 'drumstick', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Pumpkin, cubed (3/4 katori, 100 g)', name_hi: 'कद्दू, चौकोर कटा (3/4 कटोरी, 100 ग्राम)', quantity: 100, unit: 'g', cost_name: 'pumpkin', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Carrot, cut into sticks (1 medium, 60 g)', name_hi: 'गाजर, लंबाई में कटी (1 मध्यम, 60 ग्राम)', quantity: 60, unit: 'g', cost_name: 'carrot', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Potato, cubed (1 medium, 100 g)', name_hi: 'आलू, चौकोर कटा (1 मध्यम, 100 ग्राम)', quantity: 100, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Onion, sliced (1 medium, 75 g)', name_hi: 'प्याज, पतली कटी (1 मध्यम, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped (1 large, 100 g)', name_hi: 'टमाटर, कटा (1 बड़ा, 100 ग्राम)', quantity: 100, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green chilli, slit (1 piece, 5 g)', name_hi: 'हरी मिर्च, चीरा लगा (1 पीस, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Oil for tempering (1 tbsp, 15 ml)', name_hi: 'तड़के के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Mustard seeds (1 tsp, 4 g)', name_hi: 'राई (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'mustard seeds', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds (1 tsp, 4 g)', name_hi: 'जीरा (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dried red chillies (2 pieces, 4 g)', name_hi: 'सूखी लाल मिर्च (2 पीस, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'red chilli', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Curry leaves (8-10 leaves, 2 g)', name_hi: 'करी पत्ता (8-10 पत्ते, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'curry leaves', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Asafoetida, hing (1 pinch, 0.5 g)', name_hi: 'हींग (1 चुटकी, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'asafoetida', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Jaggery, grated (1 tsp, 5 g), optional', name_hi: 'गुड़, कद्दूकस किया (1 छोटा चम्मच, 5 ग्राम), चाहें तो', quantity: 5, unit: 'g', cost_name: 'jaggery', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Coriander leaves, chopped (1 tbsp, 4 g)', name_hi: 'हरा धनिया, कटा (1 बड़ा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹90–₹180. Toor dal, mixed vegetables and tamarind make up most of the cost; tempering oil and spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹180। मुख्य खर्च तूर दाल, मिली सब्ज़ियों और इमली का है; तड़के का तेल और मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Cook the toor dal soft',
+        title_hi: 'तूर दाल नरम पकाएँ',
+        time_display: '20 mins cooking',
+        heat_level: 'Medium flame',
+        timer_seconds: 1200,
+        instruction_en: 'Rinse 150 g toor dal two or three times. Pressure cook with 750 ml water and turmeric for 3 whistles on medium heat, or simmer covered for 25 to 30 minutes, until the grains mash completely smooth with no firm pieces left. Open the cooker, mash lightly with a spoon so the dal turns creamy, and keep it aside.',
+        instruction_hi: '150 ग्राम तूर दाल को दो-तीन बार धोएँ। 750 मिली पानी और हल्दी के साथ मध्यम आंच पर 3 सीटी लगाएँ, या ढक्कन लगाकर 25-30 मिनट उबालें, जब तक दाल बिल्कुल नरम होकर कहीं कच्ची न रहे। कुकर खोलकर चम्मच से हल्का मसलें ताकि दाल क्रीमी हो जाए, और अलग रखें।',
+        tip_en: 'Toor dal needs more water than masoor and must be fully soft; undercooked grains make the sambar gritty.',
+        tip_hi: 'तूर दाल को मसूर से ज़्यादा पानी चाहिए और पूरी नरम होनी ज़रूरी है; कच्चे दाने सांबर को खुरदुरा बनाएँगे।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Soak tamarind and simmer the vegetables',
+        title_hi: 'इमली भिगोएँ और सब्ज़ियाँ उबालें',
+        time_display: '15 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Soak 25 g tamarind in 250 ml warm water for 10 minutes, squeeze well and strain the pulp water into the dal pot. Add drumstick, pumpkin, carrot, potato, onion, tomato, green chilli, sambar powder and salt. Simmer uncovered for 12 to 15 minutes until the vegetables are soft and the raw tamarind smell is gone. Add hot water a little at a time if it thickens too much; the finished sambar should pour like a thin stew.',
+        instruction_hi: '25 ग्राम इमली 250 मिली गुनगुने पानी में 10 मिनट भिगोएँ, अच्छी तरह मसलकर छानकर उसका रस दाल के बर्तन में डालें। सहजन, कद्दू, गाजर, आलू, प्याज, टमाटर, हरी मिर्च, सांबर पाउडर और नमक मिलाएँ। बिना ढक्कन 12-15 मिनट उबालें जब तक सब्ज़ियाँ नरम हो जाएँ और कच्ची इमली की महक चली जाए। ज़्यादा गाढ़ा हो तो थोड़ा-थोड़ा गरम पानी मिलाएँ; तैयार सांबर पतली स्टू की तरह बहना चाहिए।',
+        tip_en: 'Add hot water only as needed — the dal will keep thickening while it simmers.',
+        tip_hi: 'गरम पानी ज़रूरत भर ही डालें — उबलते समय दाल और गाढ़ी होती रहेगी।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Make the mustard tempering',
+        title_hi: 'राई का तड़का लगाएँ',
+        time_display: '3 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 180,
+        instruction_en: 'Heat 15 ml oil in a small pan on medium heat. Add mustard seeds and let them splutter, then add cumin, dried red chillies, curry leaves and asafoetida. Fry for a few seconds until fragrant, pour the hot tempering over the sambar at once, and cover the pot for a minute so the aroma stays in.',
+        instruction_hi: 'छोटे पैन में मध्यम आंच पर 15 मिली तेल गरम करें। राई डालकर चटकाएँ, फिर जीरा, सूखी लाल मिर्च, करी पत्ता और हींग डालें। खुशबू आने तक कुछ सेकंड भूनकर गरम तड़का तुरंत सांबर पर डालें और एक मिनट के लिए बर्तन ढक दें ताकि खुशबू अंदर रहे।',
+        tip_en: 'Mustard must splutter fully before the other spices go in; that crackle is what flavours the tempering.',
+        tip_hi: 'दूसरे मसालों से पहले राई पूरी तरह चटकनी चाहिए; वही चटक तड़के में स्वाद लाती है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Rest, season and serve',
+        title_hi: 'ठहराएँ, स्वाद देखें और परोसें',
+        time_display: '2 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 120,
+        instruction_en: 'Stir in the jaggery and coriander leaves. Simmer on low heat for 2 minutes, taste for salt and tang, and adjust if needed. The sambar should be thin and flavourful, the vegetables soft but still holding their shape. Serve hot over steamed rice, or beside idli and dosa.',
+        instruction_hi: 'गुड़ और धनिया मिलाएँ। धीमी आंच पर 2 मिनट उबालें, नमक और खटास चखकर ज़रूरत हो तो ठीक करें। सांबर पतला और स्वादिष्ट होना चाहिए, सब्ज़ियाँ नरम पर अपनी बनावट बनाए रखें। गरम चावल पर डालकर, या इडली-डोसे के साथ गरम परोसें।',
+        tip_en: 'If the dal thickens after standing, loosen it with a splash of hot water before serving again.',
+        tip_hi: 'बैठने के बाद दाल गाढ़ी हो जाए तो दोबारा परोसने से पहले थोड़ा गर्म पानी मिलाएँ।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Sambar smells raw', cause_en: 'Tamarind water not simmered long enough', fix_en: 'Boil for 3 to 4 minutes after adding the tamarind water until the raw smell goes and a light sheen appears on top.' },
+      { problem_en: 'Sambar too thick or pasty', cause_en: 'Toor dal overcooked or water boiled away', fix_en: 'Add hot water a little at a time and simmer 2 minutes to loosen. Next time, mash the dal lightly and stop before it turns gluey.' },
+      { problem_en: 'Sambar too thin and mild', cause_en: 'Too much water, or too little sambar powder', fix_en: 'Simmer 5 to 8 minutes more to reduce, then adjust salt and add a pinch more sambar powder.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Drumstick', item_hi: 'सहजन', substitute_en: 'Extra carrot and pumpkin', substitute_hi: 'ज़्यादा गाजर और कद्दू', taste_impact_en: 'Lighter flavour, less distinctive sambar character', taste_impact_hi: 'स्वाद हल्का, सांबर की पहचान कम' },
+      { item_en: 'Tamarind', item_hi: 'इमली', substitute_en: '1 tbsp lemon juice, added at the end', substitute_hi: '1 बड़ा चम्मच नींबू रस, अंत में मिलाएँ', taste_impact_en: 'Tangy but thinner flavour with no depth', taste_impact_hi: 'खटास आएगी पर गहराई कम होगी' },
+      { item_en: 'Toor dal', item_hi: 'तूर दाल', substitute_en: 'Masoor dal (150 g), cook 12 to 15 minutes', substitute_hi: 'मसूर दाल (150 ग्राम), 12-15 मिनट पकाएँ', taste_impact_en: 'Cooks faster and turns out thinner', taste_impact_hi: 'जल्दी पकेगी और सांबर पतला बनेगा' }
+    ],
+    storage_reheating: {
+      fridge_days: 3,
+      freezer_months: 1,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 3 days, or freeze for up to 1 month. Toor dal thickens when cold, so reheat on low heat with a splash of hot water, stirring gently, until it pours again.',
+      reheating_instructions_hi: 'बंद डिब्बे में 3 दिन तक फ्रिज में रखें, या 1 महीने तक फ्रीज़ करें। तूर दाल ठंडी होने पर गाढ़ी हो जाती है, इसलिए धीमी आंच पर थोड़ा गर्म पानी मिलाकर धीरे चलाते हुए गर्म करें जब तक फिर बहने लगे।'
+    },
+    serving_suggestions_en: 'Serve hot with steamed rice, idli, dosa or pongal, with a drizzle of ghee or sesame oil if you like.',
+    serving_suggestions_hi: 'गरम चावल, इडली, डोसे या पोंगल के साथ परोसें, चाहें तो ऊपर घी या तिल का तेल डालें।',
+    faqs_en: [
+      'How do I know the toor dal is cooked enough? The grains should mash completely smooth with no firm pieces left; undercooked dal makes the sambar gritty.',
+      'Can I cook sambar without a pressure cooker? Yes. Simmer the rinsed dal in a covered pot for 25 to 30 minutes until fully soft, then continue with the vegetables as written.',
+      'Why does my sambar smell raw? The tamarind water was probably not simmered long enough. Boil 3 to 4 minutes more until the raw smell goes.',
+      'Can I skip the onion and tomato? Yes. For a no-onion version, skip both and add a little extra jaggery; the sambar will taste simpler and milder.',
+      'How do I fix sambar that thickened in the fridge? Warm it on low heat, adding hot water a little at a time and stirring gently, until it pours like a thin stew again.'
+    ],
+    faqs_hi: [
+      'तूर दाल पूरी तरह पकी कैसे पहचानें? दाने चम्मच से बिल्कुल चिकने मसल जाएँ और कहीं सख्त टुकड़ा न रहे; कच्ची दाल सांबर को खुरदुरा बनाती है।',
+      'क्या बिना प्रेशर कुकर सांबर बना सकते हैं? हां। धुली दाल को ढक्कन लगाकर 25-30 मिनट उबालें जब तक पूरी नरम हो जाए, फिर सब्ज़ियाँ वैसे ही डालें जैसे लिखा है।',
+      'मेरे सांबर में कच्ची महक क्यों आती है? शायद इमली का पानी पर्याप्त न उबला हो। 3-4 मिनट और उबालें जब तक कच्ची महक चली जाए।',
+      'क्या प्याज और टमाटर छोड़ सकते हैं? हां। बिना प्याज वाली विधि में दोनों छोड़कर थोड़ा ज़्यादा गुड़ मिलाएँ; सांबर का स्वाद सरल और हल्का होगा।',
+      'फ्रिज में गाढ़ा हुआ सांबर कैसे ठीक करें? धीमी आंच पर गर्म करें, थोड़ा-थोड़ा गरम पानी मिलाते हुए धीरे चलाएँ, जब तक फिर पतली स्टू की तरह बहने लगे।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
