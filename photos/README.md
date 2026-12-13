@@ -1,10 +1,10 @@
 # Replacing AI placeholder photos with real photos
 
-**Inventory (2026-12-13):** 83 recipes — **7 real photos**, **67 AI-generated placeholders**,
-**9 designed placeholder cards** (`masoor-dal-tadka`, `homestyle-vegetable-sambar`,
+**Inventory (2026-12-13):** 84 recipes — **7 real photos**, **67 AI-generated placeholders**,
+**10 designed placeholder cards** (`masoor-dal-tadka`, `homestyle-vegetable-sambar`,
 `punjabi-aloo-paratha`, `delhi-style-pani-puri`, `homestyle-pepper-rasam`,
 `homestyle-rava-upma`, `gujarati-methi-thepla`, `maharashtrian-kesar-shrikhand`,
-`bengali-rasgulla`; no photo exists yet for any of them).
+`bengali-rasgulla`, `homestyle-jalebi`; no photo exists yet for any of them).
 
 - **Real photos (keep):** `besan-ladoo`, `butter-chicken`, `crispy-samosa`,
   `hyderabadi-dum-biryani`, `mawa-gujiya`, `mix-veg-sabzi`, `paneer-butter-masala`
@@ -13,8 +13,8 @@
 - **Designed placeholder cards (replace):** `masoor-dal-tadka`,
   `homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
   `homestyle-pepper-rasam`, `homestyle-rava-upma`, `gujarati-methi-thepla`,
-  `maharashtrian-kesar-shrikhand` and `bengali-rasgulla` show generated
-  "Photo coming soon" cards instead
+  `maharashtrian-kesar-shrikhand`, `bengali-rasgulla` and `homestyle-jalebi`
+  show generated "Photo coming soon" cards instead
   of a dish photo — their shoot briefs are also in [`briefs.md`](briefs.md); once
   a real photo is dropped in, the intake overwrites the card like any other
   placeholder.

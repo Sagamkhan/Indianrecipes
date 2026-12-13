@@ -4,8 +4,9 @@
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
 `homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
 `homestyle-pepper-rasam`, `homestyle-rava-upma`, `gujarati-methi-thepla`,
-`maharashtrian-kesar-shrikhand` and `bengali-rasgulla` show designed "Photo
-coming soon" cards (no photo exists yet for any of them — the older "Photo coming
+`maharashtrian-kesar-shrikhand`, `bengali-rasgulla` and `homestyle-jalebi` show
+designed "Photo coming soon" cards (no photo exists yet for any of them — the
+older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -20,7 +21,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 83 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 9 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 84 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 10 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -524,6 +525,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Bengali Rasgulla in cardamom syrup served in a brass bowl on a brass tray
 - **Alt text (HI):** बंगाली रसगुल्ला (इलायची चाशनी में) — पीतल ट्रे पर पीतल कटोरे में परोसा हुआ
+
+### `homestyle-jalebi` — Homestyle Crispy Jalebi in Saffron Syrup
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/homestyle-jalebi.webp`
+- **Vessel:** steel plate
+- **Surface:** banana leaf
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** pistachio slivers (garnish is in the recipe)
+- **Colour palette:** deep orange-gold spirals with a syrup sheen
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Homestyle Crispy Jalebi in saffron syrup served on a steel plate over a banana leaf
+- **Alt text (HI):** घर जैसी कुरकुरी जलेबी (केसर चाशनी में) — केले के पत्ते पर स्टील प्लेट में परोसी हुई
 
 ## Fish Curry
 

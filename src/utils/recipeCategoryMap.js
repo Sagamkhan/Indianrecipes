@@ -69,6 +69,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('phirni') ||
     slug.includes('shrikhand') ||
     slug.includes('rasgulla') ||
+    slug.includes('jalebi') ||
     slug.includes('sabudana') ||
     slug.includes('kuttu') ||
     slug.includes('samak')
@@ -170,6 +171,7 @@ const SIBLING_CLUSTER_MAP = {
   'gujarati-methi-thepla': ['gujarati-khaman-dhokla', 'indori-kanda-poha-10-min-breakfast', 'punjabi-aloo-paratha', 'halwai-style-crispy-khasta-moong-dal-kachori'],
   'maharashtrian-kesar-shrikhand': ['kesari-phirni', 'gulab-jamun', 'malai-barfi', 'kesari-thandai'],
   'bengali-rasgulla': ['gulab-jamun', 'maharashtrian-kesar-shrikhand', 'malai-barfi', 'kesari-phirni'],
+  'homestyle-jalebi': ['bengali-rasgulla', 'gulab-jamun', 'maharashtrian-kesar-shrikhand', 'malai-barfi'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 
