@@ -101,9 +101,25 @@ export function estimateIngredientCost(ingredient, servingsMultiplier = 1) {
   // `name` has been localized. Always price the canonical key so Hindi and
   // regional pages match the English estimate.
   const name = (ingredient.cost_name || ingredient.name || '').toLowerCase();
-  const qty = (ingredient.quantity || 1) * servingsMultiplier;
+  let qty = (ingredient.quantity || 1) * servingsMultiplier;
   // Units can be localized for display; use the canonical unit for pricing.
-  const unit = (ingredient.cost_unit || ingredient.unit || '').toLowerCase();
+  let unit = (ingredient.cost_unit || ingredient.unit || '').toLowerCase();
+
+  // Water is not a priced grocery item. It must never inflate an estimate:
+  // the old fallback priced unknown units as qty*6, so 750 ml of dal water
+  // alone showed ₹4,500 on the recipe page.
+  if (/^water\b/.test(name)) return 0;
+
+  // PRICE_MAP expresses liquid rates per tbsp (15 ml = 1 tbsp) and per cup
+  // (~4.23 cups per litre). Without this conversion, oil/ghee/milk measured
+  // in ml or litre were priced as raw quantities (22 ml ghee -> ₹264).
+  if (unit === 'ml' || unit === 'millilitre' || unit === 'milliliter') {
+    qty = qty / 15;
+    unit = 'tbsp';
+  } else if (unit === 'litre' || unit === 'liter' || unit === 'litres' || unit === 'liters') {
+    qty = qty * 4.23;
+    unit = 'cup';
+  }
 
   // Find matching entry from PRICE_MAP
   for (const [key, config] of Object.entries(PRICE_MAP)) {
@@ -125,6 +141,10 @@ export function estimateIngredientCost(ingredient, servingsMultiplier = 1) {
       if (unit.includes('tbsp')) {
         if (config.perUnit === 'tbsp') {
           return Math.max(4, Math.round(qty * config.baseRate));
+        }
+        if (config.perUnit === 'cup') {
+          // 1 cup ≈ 16.9 tbsp — price the equivalent cup fraction.
+          return Math.max(5, Math.round((qty / 16.9) * config.baseRate));
         }
         return Math.max(4, Math.round(qty * 6));
       }
