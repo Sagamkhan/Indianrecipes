@@ -51,7 +51,8 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('pani-puri') ||
     slug.includes('upma') ||
     slug.includes('thepla') ||
-    slug.includes('chutney')
+    slug.includes('chutney') ||
+    slug.includes('sev-puri')
   ) {
     return {
       slug: 'street-food-chaat',
@@ -174,6 +175,7 @@ const SIBLING_CLUSTER_MAP = {
   'bengali-rasgulla': ['gulab-jamun', 'maharashtrian-kesar-shrikhand', 'malai-barfi', 'kesari-phirni'],
   'homestyle-jalebi': ['bengali-rasgulla', 'gulab-jamun', 'maharashtrian-kesar-shrikhand', 'malai-barfi'],
   'maharashtrian-puran-poli': ['maharashtrian-kesar-shrikhand', 'gujarati-methi-thepla', 'punjabi-aloo-paratha', 'ukadiche-modak'],
+  'mumbai-style-sev-puri': ['delhi-style-pani-puri', 'delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa', 'dahi-bhalla'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 

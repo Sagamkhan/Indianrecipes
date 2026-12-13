@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'mumbai-style-sev-puri': 'Mumbai Style Sev Puri with Papdi & Chutneys',
   'maharashtrian-puran-poli': 'Maharashtrian Puran Poli with Chana Dal & Jaggery',
   'homestyle-jalebi': 'Homestyle Crispy Jalebi in Saffron Syrup',
   'bengali-rasgulla': 'Bengali Rasgulla with Chenna in Cardamom Syrup',
@@ -84,6 +85,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'mumbai-style-sev-puri': 'मुंबई स्टाइल सेव पूरी (पापड़ी और चटनी के साथ)',
   'maharashtrian-puran-poli': 'महाराष्ट्रीयन पूरण पोली (चना दाल और गुड़)',
   'homestyle-jalebi': 'घर जैसी कुरकुरी जलेबी (केसर चाशनी में)',
   'bengali-rasgulla': 'बंगाली रसगुल्ला (इलायची चाशनी में छेना)',
@@ -155,6 +157,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'mumbai-style-sev-puri': 'चपटी कुरकुरी पापड़ी पर मसालेदार आलू, प्याज-टमाटर, हरी व इमली चटनी डालकर ऊपर सेव बरसाया जाता है। तुरंत परोसें, पापड़ी कुरकुरी रहेगी।',
   'maharashtrian-puran-poli': 'चना दाल-गुड़ का मीठा पूरण नरम गेहूं आटे में भरकर पतला बेलकर घी से सेंका जाता है। गरम घी डालकर परोसें।',
   'homestyle-jalebi': 'मैदा-दही का खमीर उठा घोल कुंडलियों में तलकर केसर चाशनी में डुबोया जाता है। कुरकुरी रसीली जलेबी गरम रबड़ी के साथ परोसें।',
   'bengali-rasgulla': 'फुल-क्रीम दूध फाड़कर छेना चिकना गूंथकर गोले बनाए जाते हैं और हल्की इलायची चाशनी में स्पंजी उबाले जाते हैं। खूब ठंडा करके चाशनी में परोसें।',

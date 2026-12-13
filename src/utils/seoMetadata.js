@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'mumbai-style-sev-puri': {
+    en: {
+      title: 'Mumbai Style Sev Puri Recipe | Zaayka',
+      description: 'Make crunchy Mumbai sev puri at home with flat papdi, spiced potato, onion-tomato, green and tamarind chutneys topped with sev. Serve immediately!'
+    },
+    hi: {
+      title: 'मुंबई स्टाइल सेव पूरी रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ कुरकुरी मुंबई सेव पूरी — चपटी पापड़ी पर मसालेदार आलू, प्याज-टमाटर, हरी व इमली चटनी और ऊपर सेव। तुरंत परोसें!'
+    }
+  },
   'maharashtrian-puran-poli': {
     en: {
       title: 'Maharashtrian Puran Poli Recipe | Zaayka',

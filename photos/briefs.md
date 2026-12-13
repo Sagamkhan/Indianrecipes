@@ -4,9 +4,9 @@
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
 `homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
 `homestyle-pepper-rasam`, `homestyle-rava-upma`, `gujarati-methi-thepla`,
-`maharashtrian-kesar-shrikhand`, `bengali-rasgulla`, `homestyle-jalebi` and
-`maharashtrian-puran-poli` show designed "Photo coming soon" cards (no photo
-exists yet for any of them — the older "Photo coming
+`maharashtrian-kesar-shrikhand`, `bengali-rasgulla`, `homestyle-jalebi`,
+`maharashtrian-puran-poli` and `mumbai-style-sev-puri` show designed "Photo
+coming soon" cards (no photo exists yet for any of them — the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -21,7 +21,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 85 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 11 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 86 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 12 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -1290,6 +1290,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Delhi Style Pani Puri with semolina puris and mint pani served in a steel thali on dark slate
 - **Alt text (HI):** दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ) — गहरे स्लेट पर स्टील थाली में परोसी हुई
+
+### `mumbai-style-sev-puri` — Mumbai Style Sev Puri with Papdi & Chutneys
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/mumbai-style-sev-puri.webp`
+- **Vessel:** steel plate
+- **Surface:** banana leaf
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** small bowls of green and tamarind chutneys (both served with the dish)
+- **Colour palette:** golden papdi with green and brown chutney drizzle and yellow sev
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Mumbai Style Sev Puri with papdi and chutneys served on a steel plate over a banana leaf
+- **Alt text (HI):** मुंबई स्टाइल सेव पूरी (पापड़ी और चटनी के साथ) — केले के पत्ते पर स्टील प्लेट में परोसी हुई
 
 ## Street Food & Late Night Cravings
 
