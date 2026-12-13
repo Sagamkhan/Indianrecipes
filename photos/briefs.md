@@ -3,8 +3,9 @@
 **Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
 `homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
-`homestyle-pepper-rasam` and `homestyle-rava-upma` show designed "Photo coming
-soon" cards (no photo exists yet for any of them — the older "Photo coming
+`homestyle-pepper-rasam`, `homestyle-rava-upma` and `gujarati-methi-thepla` show
+designed "Photo coming soon" cards (no photo exists yet for any of them — the
+older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -19,7 +20,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 80 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 6 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 81 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 7 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -542,6 +543,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Soft & Spongy Gujarati Khaman Dhokla (Steamed Besan Snack) served in a steel thali on dark slate
 - **Alt text (HI):** नरम और स्पंजी गुजराती खमन ढोकला (स्टीम्ड बेसन स्नैक) — गहरा स्लेट पर स्टील थाली में परोसी हुई
+
+### `gujarati-methi-thepla` — Gujarati Methi Thepla with Fenugreek Leaves
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/gujarati-methi-thepla.webp`
+- **Vessel:** steel plate
+- **Surface:** banana leaf
+- **Camera angle:** three-quarter (45°)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** small bowl of curd; pickle portion (only if served)
+- **Colour palette:** golden-brown flatbread with green methi flecks
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Gujarati Methi Thepla with fenugreek leaves served on a steel plate over a banana leaf
+- **Alt text (HI):** गुजराती मेथी थेपला (मेथी के पत्तों के साथ) — केले के पत्ते पर स्टील प्लेट में परोसा हुआ
 
 ## Halwai Street Snacks
 

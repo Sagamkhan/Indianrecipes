@@ -10725,6 +10725,142 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-gujarati-methi-thepla',
+    slug: 'gujarati-methi-thepla',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Gujarati Methi Thepla with Fenugreek Leaves',
+    title_hi: 'गुजराती मेथी थेपला (मेथी के पत्तों के साथ)',
+    cuisine_region: 'Gujarati Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Gujarati Snacks & Breakfast',
+    difficulty: 'Easy',
+    prep_time_mins: 20,
+    cook_time_mins: 15,
+    cook_time_display: '15 min',
+    total_time_mins: 35,
+    servings: 4,
+    calories: 260,
+    protein_g: 7,
+    carbs_g: 40,
+    fat_g: 8,
+    fiber_g: 6,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/gujarati-methi-thepla.webp',
+    description: 'Gujarati methi thepla is the beloved thin fenugreek flatbread of Gujarat: fresh methi leaves kneaded right into whole wheat dough with curd, spices and sesame, rolled paper-thin and roasted with a little oil until soft with brown spots. This home version keeps the dough soft with curd so the theplas stay pliable for days — the reason they are the classic travel and tiffin food of Gujarat. Serve warm with curd, pickle or a dollop of butter tea-time style.',
+    description_hi: 'गुजराती मेथी थेपला गुजरात की प्यारी पतली मेथी रोटी है: ताज़े मेथी पत्ते गेहूं के आटे में दही, मसालों और तिल के साथ गूंथे जाते हैं, कागज़-सा पतला बेलकर थोड़े तेल से नरम भूरे धब्बों तक सेंका जाता है। घर की इस विधि में दही से आटा नरम रखा जाता है ताकि थेपले दिनों तक मुलायम रहें — यही कारण है कि ये गुजरात का क्लासिक सफ़र और टिफिन खाना हैं। दही, अचार या चाय के साथ गरम परोसें।',
+    substitution_tip: 'No fresh methi? Use 2 tbsp dried kasuri methi soaked in warm water 10 minutes, squeezed dry. No curd? Knead with water and 1 tsp extra oil — texture will be slightly firmer. For a no-garlic version, skip ginger and green chilli. Whole wheat can be half maida for a softer bite, though theplas keep best with all atta.',
+    finishing_notes: {
+      best_served_with: 'Warm with curd, mango pickle or garlic chutney. A cup of masala chai makes it a complete snack-breakfast.',
+      storage_and_reheating: 'Theplas are famous for keeping: stack cooled theplas in an airtight box for up to 4 days at room temperature, or freeze 1 month between butter paper sheets. Reheat briefly on a dry tawa.'
+    },
+    ingredients: [
+      { name_en: 'Whole wheat flour, atta (2 katori, 240 g)', name_hi: 'गेहूं का आटा (2 कटोरी, 240 ग्राम)', quantity: 240, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Fresh fenugreek leaves, methi, chopped (1 katori, 80 g)', name_hi: 'ताज़े मेथी पत्ते, कटे (1 कटोरी, 80 ग्राम)', quantity: 80, unit: 'g', cost_name: 'fenugreek', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Curd (2 tbsp, 30 g)', name_hi: 'दही (2 बड़े चम्मच, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'curd', cost_unit: 'g', category: 'Dairy' },
+      { name_en: 'Water, as needed for kneading (up to 1/4 katori, 60 ml)', name_hi: 'पानी, गूंथने के लिए ज़रूरत अनुसार (1/4 कटोरी तक, 60 मिली)', quantity: 60, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Salt (1 tsp, 6 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), स्वाद अनुसार', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Turmeric powder (1/4 tsp, 0.5 g)', name_hi: 'हल्दी पाउडर (1/4 छोटा चम्मच, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Red chilli powder (1/2 tsp, 1 g)', name_hi: 'लाल मिर्च पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'red chilli powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Carom seeds, ajwain (1/2 tsp, 1.5 g)', name_hi: 'अजवाइन (1/2 छोटा चम्मच, 1.5 ग्राम)', quantity: 1.5, unit: 'g', cost_name: 'ajwain', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds (1/2 tsp, 2 g)', name_hi: 'जीरा (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Sesame seeds, til (1 tbsp, 9 g)', name_hi: 'तिल (1 बड़ा चम्मच, 9 ग्राम)', quantity: 9, unit: 'g', cost_name: 'sesame seeds', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Green chilli, finely chopped (1 piece, 5 g), optional', name_hi: 'हरी मिर्च, बारीक कटी (1 पीस, 5 ग्राम), चाहें तो', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger, grated (1 tsp, 5 g), optional', name_hi: 'अदरक, कद्दूकस किया (1 छोटा चम्मच, 5 ग्राम), चाहें तो', quantity: 5, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil (3 tbsp, 45 ml), divided between dough and roasting', name_hi: 'तेल (3 बड़े चम्मच, 45 मिली), आटे और सेंकने में बाँटकर', quantity: 45, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Dry flour for rolling (1/4 katori, 30 g)', name_hi: 'बेलने के लिए सूखा आटा (1/4 कटोरी, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (about 10 theplas) in India as of December 2026: about ₹60–₹120. Whole wheat flour and fresh methi make up most of the cost; oil and spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (लगभग 10 थेपले) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹120। मुख्य खर्च गेहूं के आटे और ताज़ी मेथी का है; तेल और मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Wash methi and knead the dough',
+        title_hi: 'मेथी धोकर आटा गूंथें',
+        time_display: '30 mins resting',
+        heat_level: 'No heat',
+        timer_seconds: 1800,
+        instruction_en: 'Wash 80 g methi leaves, chop finely and squeeze out excess water in a cloth. Mix atta with salt, turmeric, red chilli powder, ajwain, cumin, sesame, green chilli, ginger and half the oil. Add methi and curd; knead with water as needed into a soft, smooth dough. Cover and rest 30 minutes.',
+        instruction_hi: '80 ग्राम मेथी धोकर बारीक काटें और कपड़े में निचोड़कर अतिरिक्त पानी निकालें। आटे में नमक, हल्दी, लाल मिर्च पाउडर, अजवाइन, जीरा, तिल, हरी मिर्च, अदरक और आधा तेल मिलाएँ। मेथी और दही डालकर ज़रूरत अनुसार पानी से नरम चिकना आटा गूंथें। ढककर 30 मिनट रखें।',
+        tip_en: 'Squeezing the methi dry first stops the dough from turning sticky and slack.',
+        tip_hi: 'मेथी पहले निचोड़ने से आटा चिपचिपा और ढीला नहीं होता।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Roll paper-thin theplas',
+        title_hi: 'कागज़-से पतले थेपले बेलें',
+        time_display: '10 mins rolling',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Divide dough into 10 balls. Dust one ball with dry flour and roll into a thin disc, 18 to 20 cm across — nearly as thin as you can roll without tearing. Roll the rest the same way, dusting as needed.',
+        instruction_hi: 'आटे की 10 लोइयाँ बनाएँ। एक लोई पर सूखा आटा लगाकर 18-20 सेमी पतला गोल बेलें — फटे बिना जितना पतला हो सके। बाकी भी इसी तरह बेलें, ज़रूरत अनुसार आटा लगाकर।',
+        tip_en: 'Thin rolling is the trademark of thepla; thick ones roast unevenly and dry out fast.',
+        tip_hi: 'पतला बेलना थेपले की पहचान है; मोटे असमान सिकते हैं और जल्दी सूखते हैं।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Roast with oil till spotted',
+        title_hi: 'तेल लगाकर धब्बों तक सेंकें',
+        time_display: '10 mins roasting',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Heat a tawa on medium heat. Lay a thepla on it; cook 20 to 30 seconds until small bubbles appear, flip, and drizzle 1/2 tsp oil around the edges. Roast 30 to 40 seconds more until light brown spots appear, press gently with a muslin cloth, flip once more briefly. Stack wrapped in a cloth.',
+        instruction_hi: 'तवा मध्यम आंच पर गरम करें। थेपला डालें; छोटे बुलबुले आने तक 20-30 सेकंड पकाएँ, पलटकर किनारों पर 1/2 छोटा चम्मच तेल डालें। हल्के भूरे धब्बे आने तक 30-40 सेकंड और सेंकें, कपड़े से हल्के दबाएँ, एक बार फिर पलटें। कपड़े में लपेटकर रखें।',
+        tip_en: 'Soft, spotty theplas come from medium heat and a short roast — do not char them crisp like papad.',
+        tip_hi: 'नरम धब्बेदार थेपले मध्यम आंच और कम सेंकने से बनते हैं — पापड़ की तरह कुरकुरा न करें।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Rest stacked and serve',
+        title_hi: 'रखकर परोसें',
+        time_display: '2 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 120,
+        instruction_en: 'Keep the stacked theplas wrapped 2 minutes so steam softens them. Serve warm with curd, pickle or garlic chutney. Cooled theplas keep well for days in an airtight box.',
+        instruction_hi: 'भाप से नरम होने के लिए लिपटे थेपले 2 मिनट रखें। दही, अचार या लहसुन चटनी के साथ गरम परोसें। ठंडे थेपले बंद डिब्बे में दिनों तक चलते हैं।',
+        tip_en: 'Stacking while warm is what keeps theplas soft; spreading them out to cool makes edges stiff.',
+        tip_hi: 'गरम रहते ढेर लगाने से थेपले नरम रहते हैं; फैलाकर ठंडा करने से किनारे सख्त हो जाते हैं।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Dough is sticky and tears', cause_en: 'Methi not squeezed dry, or too much water', fix_en: 'Knead in a spoon of dry atta at a time, rest 10 minutes more, and squeeze methi well next time.' },
+      { problem_en: 'Theplas turn hard and dry', cause_en: 'Rolled too thick or roasted too long on high heat', fix_en: 'Roll thinner, roast on medium heat only until spotted, and stack wrapped while warm.' },
+      { problem_en: 'Theplas taste too bitter', cause_en: 'Too much methi stem, or old leaves', fix_en: 'Use leaves with tender stems only, wash well, and balance the next batch with a pinch more salt and curd.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Fresh methi', item_hi: 'ताज़ी मेथी', substitute_en: 'Kasuri methi (2 tbsp), soaked 10 minutes and squeezed dry', substitute_hi: 'कसूरी मेथी (2 बड़े चम्मच), 10 मिनट भिगोकर निचोड़ें', taste_impact_en: 'Slightly less fresh, more concentrated aroma', taste_impact_hi: 'ताज़गी थोड़ी कम, खुशबू ज़्यादा गहरी' },
+      { item_en: 'Curd', item_hi: 'दही', substitute_en: 'Water and 1 tsp extra oil in the dough', substitute_hi: 'आटे में पानी और 1 छोटा चम्मच अतिरिक्त तेल', taste_impact_en: 'Firmer theplas, keeps slightly shorter', taste_impact_hi: 'थेपले सख्त, थोड़े कम दिन चलेंगे' },
+      { item_en: 'Oil for roasting', item_hi: 'सेंकने का तेल', substitute_en: 'Ghee, same quantity', substitute_hi: 'घी, समान मात्रा', taste_impact_en: 'Richer aroma, softer crumb', taste_impact_hi: 'खुशबू गहरी, नरमाहट ज़्यादा' }
+    ],
+    storage_reheating: {
+      fridge_days: 4,
+      freezer_months: 1,
+      reheating_instructions_en: 'Stack cooled theplas in an airtight box at room temperature up to 4 days, or freeze up to 1 month between butter paper sheets. Reheat briefly on a dry tawa until warm and pliable.',
+      reheating_instructions_hi: 'ठंडे थेपले बंद डिब्बे में कमरे के तापमान पर 4 दिन तक, या बटर पेपर की तहों के बीच 1 महीने तक फ्रीज़ करें। गरम और मुलायम होने तक सूखे तवे पर थोड़ा गर्म करें।'
+    },
+    serving_suggestions_en: 'Serve warm with curd, mango pickle or garlic chutney. A cup of masala chai completes the classic snack-breakfast.',
+    serving_suggestions_hi: 'दही, आम के अचार या लहसुन चटनी के साथ गरम परोसें। एक कप मसाला चाय के साथ यह क्लासिक नाश्ता पूरा होता है।',
+    faqs_en: [
+      'Why squeeze the methi before kneading? Fresh methi releases a lot of water. Squeezing it dry keeps the dough firm enough to roll thin without tearing or sticking.',
+      'Can I use kasuri methi instead of fresh leaves? Yes — soak 2 tbsp dried kasuri methi 10 minutes, squeeze dry and use as here. The flavour is slightly deeper and less fresh.',
+      'How thin should theplas be rolled? About 18 to 20 cm across and nearly translucent-thin. Thin theplas roast evenly and stay soft; thick ones dry out and turn hard.',
+      'How long do methi theplas keep? Thanks to the fenugreek and curd dough, they keep 4 days at room temperature in an airtight box and freeze well for a month.',
+      'Can I make the dough ahead? Yes. Knead, cover and refrigerate up to 1 day; bring to room temperature for 20 minutes before rolling.'
+    ],
+    faqs_hi: [
+      'गूंथने से पहले मेथी निचोड़ना क्यों ज़रूरी है? ताज़ी मेथी बहुत पानी छोड़ती है। निचोड़ने से आटा बिना फटे या चिपके पतला बेलने लायक सख्त रहता है।',
+      'क्या ताज़े पत्तों की जगह कसूरी मेथी इस्तेमाल कर सकते हैं? हां — 2 बड़े चम्मच सूखी कसूरी मेथी 10 मिनट भिगोकर निचोड़कर वैसे ही डालें। स्वाद थोड़ा गहरा और कम ताज़ा होगा।',
+      'थेपले कितने पतले बेलने चाहिए? लगभग 18-20 सेमी चौड़े और लगभग पारदर्शी-पतले। पतले थेपले समान सिकते हैं और नरम रहते हैं; मोटे सूखकर सख्त हो जाते हैं।',
+      'मेथी थेपले कितने दिन चलते हैं? मेथी और दही वाले आटे के कारण ये बंद डिब्बे में कमरे के तापमान पर 4 दिन चलते हैं और 1 महीने तक फ्रीज़ होते हैं।',
+      'क्या आटा पहले बना सकते हैं? हां। गूंथकर ढककर 1 दिन तक फ्रिज में रखें; बेलने से 20 मिनट पहले कमरे के तापमान पर लाएँ।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
