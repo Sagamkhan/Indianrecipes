@@ -88,6 +88,7 @@
 80. [Homestyle Rava Upma with Vegetables](#recipe-homestyle-rava-upma) — South Indian Home Style (Quick Breakfast & Snack)
 81. [Gujarati Methi Thepla with Fenugreek Leaves](#recipe-gujarati-methi-thepla) — Gujarati Home Style (Gujarati Snacks & Breakfast)
 82. [Maharashtrian Kesar Shrikhand with Hung Curd](#recipe-maharashtrian-kesar-shrikhand) — Maharashtrian Home Style (Festive Sweets)
+83. [Bengali Rasgulla with Chenna in Cardamom Syrup](#recipe-bengali-rasgulla) — Bengali Home Style (Festive Sweets)
 
 ---
 
@@ -7163,5 +7164,67 @@ A: Core ingredients for 4 servings feature Curd (1 kg, 1000 g), for hanging, Pow
 
 **Q: How do I store leftover Maharashtrian Kesar Shrikhand with Hung Curd and what is the best reheating method?**
 A: Keeps 2 days refrigerated in a sealed box. Do not freeze — hung curd turns grainy after thawing. Stir once gently before serving cold.
+
+---
+
+<a id="recipe-bengali-rasgulla"></a>
+## 83. Bengali Rasgulla with Chenna in Cardamom Syrup
+- **Canonical URL**: https://www.zaayka.in/recipe/bengali-rasgulla
+- **Hindi Title**: बंगाली रसगुल्ला (इलायची चाशनी में छेना)
+- **Cuisine Region**: Bengali Home Style
+- **Category**: Festive Sweets
+- **Dietary Type**: Vegetarian
+- **Difficulty**: Medium
+- **Prep Time**: 30 minutes | **Cook Time**: 20 minutes | **Total Time**: 50 minutes
+- **Servings**: 4 People (Scales dynamically from 1 to 20 servings on Zaayka)
+- **Estimated Grocery Cost (India)**: ₹138 for 4 servings (~₹35 / serving)
+- **Nutrition Facts (Per Serving)**: 210 kcal, 9g Protein, 38g Carbs, 4g Fat, 4g Fiber (estimated values calculated from listed ingredients on an IFCT 2017 basis)
+
+### Quick Factual Summary
+Bengali Rasgulla with Chenna in Cardamom Syrup takes approximately 50 minutes to prepare (30 mins prep, 20 mins cooking) and serves 4 people. Based on Zaayka’s baseline Indian grocery rates, the estimated total ingredient cost is approximately ₹138 (~₹35 per person). Core ingredients include , , , .
+
+### Overview & Sensory Description
+Bengali rasgulla is the feather-soft chenna ball of eastern India: fresh curdled-milk chenna kneaded smooth, rolled into balls and simmered in light cardamom syrup until they double in size and turn spongy. This home version uses full-cream milk curdled with lemon juice, chenna hung just until moist, and a thin one-string syrup so the balls stay light. Chill them well in their syrup and serve cold — the squeeze test should spring back, never crack.
+
+### Ingredients List (for 4 Servings)
+- 1000 ml undefined [Dairy]
+- 45 ml undefined [Pantry]
+- 300 g undefined [Pantry]
+- 750 ml undefined [Pantry]
+- 3 g undefined [Spices]
+- 8 g undefined [Pantry]
+
+### Step-by-Step Cooking Instructions
+#### Step 1: undefined (10 mins curdling) [Heat: Medium flame]
+
+
+#### Step 2: undefined (10 mins kneading) [Heat: No heat]
+
+
+#### Step 3: undefined (15 mins simmering) [Heat: Medium flame]
+
+
+#### Step 4: undefined (2 hrs cooling) [Heat: Low flame]
+
+
+### Smart Ingredient Substitutions
+No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown.
+
+### Serving Suggestions & Leftover Storage
+- **Best Served With**: Very cold, in their syrup, as a festive dessert on its own. A few pistachio slivers on top are optional.
+- **Storage & Reheating**: Keeps 4 days refrigerated in its syrup in a sealed box. Do not freeze. Serve cold straight from the syrup; warm rasgulla turns dense and heavy.
+
+### Frequently Asked Questions (Kitchen FAQs)
+**Q: How long does it take to make Bengali Rasgulla with Chenna in Cardamom Syrup and how do the built-in step timers work?**
+A: Bengali Rasgulla with Chenna in Cardamom Syrup requires a total of 50 minutes (30 minutes of active prep and 20 minutes of gentle cooking) for 4 servings. Zaayka provides dedicated interactive countdown timers on critical stages—such as spice blooming (bhunai), sautéing aromatics, and gentle simmering—so you never overcook or scorch delicate aromatics.
+
+**Q: What are the key sensory cues and visual signs to know when Bengali Rasgulla with Chenna in Cardamom Syrup is perfectly cooked?**
+A: Look for three key sensory milestones: (1) Aroma: Fragrant roasted spices, blooming whole aromatics & warm desi ghee; (2) Visual cue: Rich, appetizing colors with glistening ghee or oil separation; and (3) Doneness test: Spices are fully bloomed without raw notes; textures are tender and cohesive. When these cues appear, your dish has achieved full flavor harmony and is ready to serve.
+
+**Q: What are the key ingredient measurements and recommended substitutions for Bengali Rasgulla with Chenna in Cardamom Syrup?**
+A: Core ingredients for 4 servings feature Full-cream milk (4 katori, 1000 ml), Lemon juice, for curdling (3 tbsp, 45 ml), diluted, Sugar, for syrup (1.5 katori, 300 g), Water, for syrup (3 katori, 750 ml). All ingredient quantities are measured in dual standards (metric grams/milliliters and domestic cups/spoons). Chef Substitution Tip: No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown.
+
+**Q: How do I store leftover Bengali Rasgulla with Chenna in Cardamom Syrup and what is the best reheating method?**
+A: Keeps 4 days refrigerated in its syrup in a sealed box. Do not freeze. Serve cold straight from the syrup; warm rasgulla turns dense and heavy.
 
 ---
