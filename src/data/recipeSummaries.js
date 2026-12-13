@@ -295,7 +295,6 @@ export const RECIPE_SUMMARIES = [
   "dietary_type": "veg",
   "dietary_tags": [
    "Traditional Sweets",
-   "Holi Special",
    "Diwali Classic"
   ],
   "category_label": "Holi & Diwali Festive Sweets",
@@ -311,6 +310,7 @@ export const RECIPE_SUMMARIES = [
   "fiber_g": 1,
   "featured_today": false,
   "festival_tags": [
+   "Holi Special",
    "Diwali",
    "Festive Mithai"
   ],
