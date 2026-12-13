@@ -2,9 +2,9 @@
 
 **Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
-`homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri` and
-`homestyle-pepper-rasam` show designed "Photo coming soon" cards (no photo exists
-yet for any of them — the older "Photo coming
+`homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri`,
+`homestyle-pepper-rasam` and `homestyle-rava-upma` show designed "Photo coming
+soon" cards (no photo exists yet for any of them — the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -19,7 +19,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 79 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 5 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 80 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 6 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -919,6 +919,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Punjabi Aloo Paratha with spiced potato filling served on a steel plate over dark slate
 - **Alt text (HI):** पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ) — गहरे स्लेट पर स्टील प्लेट में परोसा हुआ
+
+### `homestyle-rava-upma` — Homestyle Rava Upma with Vegetables
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/homestyle-rava-upma.webp`
+- **Vessel:** steel bowl
+- **Surface:** white marble counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** steel spoon; small bowl of coconut chutney (chutney is served with this upma)
+- **Colour palette:** pale golden rava with green peas and coriander flecks
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Homestyle Rava Upma with vegetables served in a steel bowl on a white marble counter
+- **Alt text (HI):** घर जैसा रवा उपमा (सब्ज़ियों के साथ) — सफ़ेद संगमरमर काउंटर पर स्टील कटोरे में परोसा हुआ
 
 ## Quick Breakfast & Tiffin
 

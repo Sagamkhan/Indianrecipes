@@ -554,4 +554,11 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/homestyle-pepper-rasam"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/homestyle-pepper-rasam"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/homestyle-rava-upma</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/homestyle-rava-upma"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/homestyle-rava-upma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/homestyle-rava-upma"/>
+  </url>
 </urlset>

@@ -3116,5 +3116,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/homestyle-pepper-rasam.webp",
   "substitution_tip": "No tamarind? Skip it when tomatoes are very ripe and tangy, and add a squeeze of lemon at the end. No fresh tomatoes? Use tomato puree from 4 tomatoes, simmered the same way. For a paruppu rasam, stir in 2 tbsp cooked toor dal water at step 2. Skip the green chilli if you prefer the pepper heat alone."
+ },
+ {
+  "id": "rec-homestyle-rava-upma",
+  "slug": "homestyle-rava-upma",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Homestyle Rava Upma with Vegetables",
+  "title_hi": "घर जैसा रवा उपमा (सब्ज़ियों के साथ)",
+  "description": "Homestyle rava upma is the comforting semolina breakfast of South India: dry-roasted rava cooked in boiling water with onion, vegetables and a mustard tempering until soft and fluffy. This home version sautes onion, carrot, peas and tomato in the tempering before the rava goes in, so every spoonful carries flavour. It stays soft and moist when rested covered for a few minutes — never dry or lumpy when the rava is rained in slowly with stirring. Serve hot with coconut chutney, pickle or a squeeze of lemon.",
+  "description_hi": "घर जैसा रवा उपमा दक्षिण भारत का आरामदायक सूजी नाश्ता है: भुनी सूजी को उबलते पानी में प्याज, सब्ज़ियों और राई तड़के के साथ पकाकर नरम फूला हुआ बनाया जाता है। घर की इस विधि में प्याज, गाजर, मटर और टमाटर तड़के में भूनकर फिर सूजी डाली जाती है, ताकि हर चम्मच में स्वाद रहे। कुछ मिनट ढककर रखने से यह नरम और गीला रहता है — सूजी धीरे-धीरे चलाते हुए डालें तो कभी सूखा या गुठलीदार नहीं होता। नारियल चटनी, अचार या नींबू के साथ गरम परोसें।",
+  "cuisine_region": "South Indian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Quick Breakfast & Snack",
+  "difficulty": "Easy",
+  "prep_time_mins": 10,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 240,
+  "protein_g": 5,
+  "carbs_g": 38,
+  "fat_g": 7,
+  "fiber_g": 4,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/homestyle-rava-upma.webp",
+  "substitution_tip": "No fine rava? Use coarse semolina the same way and add 2 minutes more resting. For a wheat version, use broken wheat dalia and increase water by half a katori. Skip the tomato for a paler, classic white upma. Curd on the side tempers the green chilli heat well."
  }
 ];
