@@ -2,8 +2,9 @@
 
 **Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
-`homestyle-vegetable-sambar` and `punjabi-aloo-paratha` show designed "Photo coming
-soon" cards (no photo exists yet for any of them — the older "Photo coming
+`homestyle-vegetable-sambar`, `punjabi-aloo-paratha` and `delhi-style-pani-puri`
+show designed "Photo coming soon" cards (no photo exists yet for any of them — the
+older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -18,7 +19,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 77 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 3 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 78 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 4 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -1167,6 +1168,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Mumbai Street Style Pav Bhaji with Butter-Toasted Pav served in a banana leaf on polished wood table
 - **Alt text (HI):** मुंबई स्ट्रीट स्टाइल पाव भाजी (मक्खन से सेंके पाव के साथ) — पॉलिश लकड़ी मेज़ पर केले का पत्ता में परोसी हुई
+
+### `delhi-style-pani-puri` — Delhi Style Pani Puri with Semolina Puris & Mint Pani
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/delhi-style-pani-puri.webp`
+- **Vessel:** steel thali
+- **Surface:** dark slate
+- **Camera angle:** three-quarter (45°)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** small bowl of pani; small bowl of tamarind chutney (both served with the dish)
+- **Colour palette:** golden puris, green pani, brown chutney
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Delhi Style Pani Puri with semolina puris and mint pani served in a steel thali on dark slate
+- **Alt text (HI):** दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ) — गहरे स्लेट पर स्टील थाली में परोसी हुई
 
 ## Street Food & Late Night Cravings
 
