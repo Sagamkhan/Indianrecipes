@@ -17,6 +17,7 @@
     "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js && node scripts/check-content.js && node scripts/check-count.js && node scripts/check-redirects.js && node scripts/check-redirect-chains.mjs && node scripts/check-drafts.js && node scripts/validate-recipe-jsonld.mjs",
     "audit:images": "node scripts/audit-images.mjs",
     "photo-briefs": "node scripts/generate-photo-briefs.mjs",
+    "photos:intake": "node scripts/intake-photos.mjs",
     "check:meta": "node scripts/check-meta.js",
     "check:policy": "node scripts/check-policy.js",
     "check:content": "node scripts/check-content.js",
@@ -34,9 +35,11 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@img/sharp-wasm32": "^0.35.6",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "vite": "^6.1.0"
   },
