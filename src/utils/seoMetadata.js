@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'punjabi-aloo-paratha': {
+    en: {
+      title: 'Punjabi Aloo Paratha Recipe | Zaayka',
+      description: 'Make soft Punjabi aloo paratha at home with spiced potato filling in whole wheat dough, roasted on a tawa with ghee. Serve hot with curd and butter!'
+    },
+    hi: {
+      title: 'पंजाबी आलू पराठा रेसिपी | Zaayka',
+      description: 'घर पर बनाएं नरम पंजाबी आलू पराठा — गेहूं के आटे में मसालेदार आलू भरकर तवे पर घी से सेंका हुआ। दही और मक्खन के साथ गरम परोसें!'
+    }
+  },
   'homestyle-vegetable-sambar': {
     en: {
       title: 'Homestyle Vegetable Sambar Recipe | Zaayka',

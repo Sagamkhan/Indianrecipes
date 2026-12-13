@@ -10170,6 +10170,143 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-punjabi-aloo-paratha',
+    slug: 'punjabi-aloo-paratha',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Punjabi Aloo Paratha with Spiced Potato Filling',
+    title_hi: 'पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ)',
+    cuisine_region: 'Punjabi Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Breads & Parathas',
+    difficulty: 'Easy',
+    prep_time_mins: 25,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 45,
+    servings: 4,
+    calories: 340,
+    protein_g: 8,
+    carbs_g: 52,
+    fat_g: 12,
+    fiber_g: 6,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/punjabi-aloo-paratha.webp',
+    description: 'Punjabi aloo paratha is the classic stuffed flatbread of Punjab: soft whole wheat dough rolled around a spiced mashed-potato filling, then roasted on a tawa with ghee until golden spots appear. This home-style version keeps the filling simple — boiled potato, onion, green chilli, ginger and coriander with basic dry spices — so the paratha stays soft inside and crisp at the edges. It is a filling breakfast or tiffin on its own, best served hot with curd, a knob of butter and pickle.',
+    description_hi: 'पंजाबी आलू पराठा पंजाब की क्लासिक भरी हुई रोटी है: नरम गेहूं के आटे में मसालेदार मसले आलू की भरावन भरकर बेला जाता है, फिर तवे पर घी से सुनहरे धब्बे आने तक सेंका जाता है। घर की इस विधि में भरावन सरल रखी गई है — उबला आलू, प्याज, हरी मिर्च, अदरक और धनिया के साथ मूल मसाले — ताकि पराठा अंदर नरम और किनारों पर कुरकुरा रहे। यह अपने आप में पेट भरने वाला नाश्ता या टिफिन है, दही, मक्खन की टिकिया और अचार के साथ गरम सबसे अच्छा लगता है।',
+    substitution_tip: 'No ghee? Roast with oil or butter instead. No whole wheat atta? Use refined flour dough the same way, though the texture will be softer and less nutty. Boiled sweet potato can replace potato for a lighter filling. If the dough tears while rolling, the balls need a longer rest — cover and rest 10 minutes more.',
+    finishing_notes: {
+      best_served_with: 'Hot curd, white butter or a butter cube on top, and mango or mixed pickle on the side. A small bowl of dal or a sabzi also works for a full meal.',
+      storage_and_reheating: 'Parathas are best eaten fresh off the tawa. Cooked ones keep for up to 1 day at room temperature in a cloth-lined box, or 2 days refrigerated. Reheat on a dry tawa until crisp again; do not microwave, as they turn leathery.'
+    },
+    ingredients: [
+      { name_en: 'Whole wheat flour, atta (2 katori, 240 g)', name_hi: 'गेहूं का आटा (2 कटोरी, 240 ग्राम)', quantity: 240, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Water for kneading dough (3/4 katori, 150 ml)', name_hi: 'आटा गूंथने के लिए पानी (3/4 कटोरी, 150 मिली)', quantity: 150, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Salt (1 tsp, 6 g), divided between dough and filling', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), आटे और भरावन में बाँटकर', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for the dough (1 tsp, 5 ml)', name_hi: 'आटे के लिए तेल (1 छोटा चम्मच, 5 मिली)', quantity: 5, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Potato, boiled and peeled (4 medium, about 400 g)', name_hi: 'आलू, उबले और छीले (4 मध्यम, लगभग 400 ग्राम)', quantity: 400, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Onion, finely chopped (1 small, 50 g)', name_hi: 'प्याज, बारीक कटा (1 छोटा, 50 ग्राम)', quantity: 50, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green chillies, finely chopped (2 pieces, 10 g)', name_hi: 'हरी मिर्च, बारीक कटी (2 पीस, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger, grated (1 tsp, 5 g)', name_hi: 'अदरक, कद्दूकस किया (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Coriander leaves, chopped (2 tbsp, 8 g)', name_hi: 'हरा धनिया, कटा (2 बड़े चम्मच, 8 ग्राम)', quantity: 8, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Red chilli powder (1/2 tsp, 1 g)', name_hi: 'लाल मिर्च पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'red chilli powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Garam masala (1/2 tsp, 2 g)', name_hi: 'गरम मसाला (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'garam masala', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dry mango powder, amchur (1/2 tsp, 2 g), optional', name_hi: 'अमचूर (1/2 छोटा चम्मच, 2 ग्राम), चाहें तो', quantity: 2, unit: 'g', cost_name: 'amchur', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds, lightly crushed (1/2 tsp, 2 g)', name_hi: 'जीरा, हल्का कुटा (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dry flour for rolling (1/4 katori, 30 g)', name_hi: 'बेलने के लिए सूखा आटा (1/4 कटोरी, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Ghee for roasting (2 tbsp, 30 ml), plus more as needed', name_hi: 'सेंकने के लिए घी (2 बड़े चम्मच, 30 मिली), जरूरत अनुसार और', quantity: 30, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (8 parathas) in India as of December 2026: about ₹90–₹190. Whole wheat flour and ghee make up most of the cost; potatoes and spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (8 पराठे) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹190। मुख्य खर्च गेहूं के आटे और घी का है; आलू और मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Knead the dough and rest it',
+        title_hi: 'आटा गूंथकर रखें',
+        time_display: '10 mins kneading',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Mix 240 g atta with half the salt and 5 ml oil in a wide bowl. Add water a little at a time and knead for 6 to 8 minutes into a smooth, soft dough — it should feel like soft playdough, not stiff. Cover with a damp cloth and rest for 20 minutes.',
+        instruction_hi: 'चौड़े बर्तन में 240 ग्राम आटे में आधा नमक और 5 मिली तेल मिलाएँ। पानी थोड़ा-थोड़ा डालकर 6-8 मिनट नरम चिकना आटा गूंथें — आटा मुलायम लोई जैसा होना चाहिए, सख्त नहीं। गीले कपड़े से ढककर 20 मिनट रखें।',
+        tip_en: 'Softer dough rolls easier and does not tear around the filling; if it feels stiff, knead in a teaspoon of water at a time.',
+        tip_hi: 'नरम आटा आसानी से बेलता है और भरावन के आसपास फटता नहीं; सख्त लगे तो एक-एक चम्मच पानी गूंथकर मिलाएँ।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Boil potatoes and make the filling',
+        title_hi: 'आलू उबालकर भरावन बनाएँ',
+        time_display: '10 mins mixing',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Boil 4 potatoes until a knife slips in easily, peel and mash them coarsely with a fork — keep small lumps for texture. Mix in onion, green chillies, ginger, coriander, red chilli powder, garam masala, amchur, crushed cumin and the remaining salt. Taste and adjust salt and chilli before stuffing.',
+        instruction_hi: '4 आलू नरम होने तक उबालें, छीलकर कांटे से मोटा मसलें — बनावट के लिए छोटे टुकड़े रहने दें। प्याज, हरी मिर्च, अदरक, धनिया, लाल मिर्च पाउडर, गरम मसाला, अमचूर, कुटा जीरा और बचा नमक मिलाएँ। भरने से पहले नमक-मिर्च चखकर ठीक करें।',
+        tip_en: 'Mash the potatoes while still warm so the spices mix through evenly; cold mashed potato turns lumpy.',
+        tip_hi: 'आलू गरम रहते मसलें ताकि मसाले समान मिलें; ठंडा मसला आलू गुठलीदार हो जाता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Stuff and roll the parathas',
+        title_hi: 'भरकर बेलें',
+        time_display: '15 mins rolling',
+        heat_level: 'No heat',
+        timer_seconds: 900,
+        instruction_en: 'Divide the dough into 8 equal balls and the filling into 8 portions. Flatten a ball, place a filling portion in the centre, gather the edges up and pinch to seal, then flatten gently. Dust with dry flour and roll into a 18 to 20 cm disc, turning once, without pressing hard so the filling does not break through.',
+        instruction_hi: 'आटा 8 बराबर लोइयाँ और भरावन 8 हिस्सों में बाँटें। एक लोई दबाकर चपटी करें, बीच में भरावन रखें, किनारे ऊपर लाकर बंद करें और हल्के से दबाएँ। सूखा आटा लगाकर 18-20 सेमी का गोल बेलें, एक बार पलटकर, ज़ोर लगाए बिना ताकि भरावन बाहर न आए।',
+        tip_en: 'If a corner tears, pinch it closed with a dab of water and dust flour over the spot before rolling further.',
+        tip_hi: 'कोई किनारा फट जाए तो पानी की बूंद से बंद करके उस जगह आटा लगाकर आगे बेलें।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Roast on the tawa with ghee',
+        title_hi: 'तवे पर घी से सेंकें',
+        time_display: '20 mins roasting',
+        heat_level: 'Medium flame',
+        timer_seconds: 1200,
+        instruction_en: 'Heat a tawa on medium heat. Lay a rolled paratha on it; when small bubbles appear, flip and drizzle about 1 tsp ghee around the edges. Cook 1 to 2 minutes until golden spots appear on the underside, flip again, press the edges lightly with a spatula and roast until both sides are golden and crisp. Stack wrapped in a cloth and roast the rest the same way. Serve hot.',
+        instruction_hi: 'तवा मध्यम आंच पर गरम करें। बेला पराठा डालें; छोटे बुलबुले दिखें तो पलटकर किनारों पर लगभग 1 छोटा चम्मच घी डालें। नीचे सुनहरे धब्बे आने तक 1-2 मिनट पकाएँ, फिर पलटकर किनारे हल्के दबाते हुए दोनों ओर सुनहरा कुरकुरा सेंकें। कपड़े में लपेटकर रखें और बाकी पराठे इसी तरह सेंकें। गरम परोसें।',
+        tip_en: 'Medium heat is key — high heat browns the surface before the inside cooks through and turns the outside hard.',
+        tip_hi: 'मध्यम आंच ज़रूरी है — तेज़ आंच अंदर पकने से पहले ऊपर से भूरा करके बाहर सख्त कर देती है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Paratha tears while rolling', cause_en: 'Dough too stiff or filling too wet', fix_en: 'Rest the dough balls 10 minutes more, and squeeze extra water out of the potato mixture before stuffing.' },
+      { problem_en: 'Paratha comes out hard', cause_en: 'Tawa too hot, or dough rolled too thin', fix_en: 'Roast on medium heat and roll to 18 to 20 cm thickness; softer dough also keeps it tender.' },
+      { problem_en: 'Filling spills out on the tawa', cause_en: 'Seam not sealed, or rolled with too much pressure', fix_en: 'Pinch the seam firmly closed, flatten gently, and roll with light, even strokes from centre outward.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Neutral oil or butter', substitute_hi: 'सादा तेल या मक्खन', taste_impact_en: 'Lighter flavour but still crisp', taste_impact_hi: 'स्वाद हल्का पर कुरकुरा फिर भी बनेगा' },
+      { item_en: 'Whole wheat atta', item_hi: 'गेहूं का आटा', substitute_en: 'Refined flour (maida) dough', substitute_hi: 'मैदे का आटा', taste_impact_en: 'Softer and paler parathas, less nutty flavour', taste_impact_hi: 'नरम और हल्के रंग के पराठे, स्वाद कम गहरा' },
+      { item_en: 'Potato', item_hi: 'आलू', substitute_en: 'Boiled sweet potato, same quantity', substitute_hi: 'उबला शकरकंद, समान मात्रा', taste_impact_en: 'Naturally sweeter, softer filling', taste_impact_hi: 'नैसर्गिक मिठास, भरावन नरम' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate cooked parathas in a sealed box for up to 2 days. Reheat on a dry tawa on low heat until crisp again.',
+      reheating_instructions_hi: 'पके पराठे बंद डिब्बे में 2 दिन तक फ्रिज में रखें। सूखे तवे पर धीमी आंच पर फिर कुरकुरे होने तक गर्म करें।'
+    },
+    serving_suggestions_en: 'Serve hot with curd, a cube of butter on top and pickle on the side. Also good with a bowl of dal for a full meal.',
+    serving_suggestions_hi: 'दही, ऊपर मक्खन की टिकिया और साथ में अचार के साथ गरम परोसें। पूरे खाने के लिए एक कटोरी दाल भी साथ चलेगी।',
+    faqs_en: [
+      'How do I stop the paratha from tearing while rolling? Use softer dough, rest it well, seal the filling firmly, and roll gently from the centre outward with light pressure.',
+      'Can I make the dough and filling ahead? Yes. Knead the dough, cover and refrigerate up to 1 day; bring to room temperature before rolling. The filling also keeps 1 day refrigerated.',
+      'Why is my paratha hard instead of soft? Usually the tawa was too hot or the dough was stiff. Rest the dough longer, roll slightly thicker, and roast on medium heat.',
+      'Can I use refined flour instead of atta? Yes, maida dough works the same way, but the parathas will be paler and softer with less nutty flavour.',
+      'How long do cooked parathas keep? Eat them fresh for the best texture. Room temperature 1 day in a cloth-lined box, or refrigerated up to 2 days and reheated on a dry tawa.'
+    ],
+    faqs_hi: [
+      'बेलते समय पराठा फटने से कैसे रोकें? नरम आटा लें, अच्छी तरह रखें, भरावन मज़बूती से बंद करें, और बीच से बाहर की ओर हल्के दबाव से बेलें।',
+      'क्या आटा और भरावन पहले बना सकते हैं? हां। आटा गूंथकर ढककर 1 दिन तक फ्रिज में रखें; बेलने से पहले कमरे के तापमान पर लाएँ। भरावन भी 1 दिन फ्रिज में चलती है।',
+      'मेरा पराठा नरम की जगह सख्त क्यों होता है? आमतौर पर तवा ज़्यादा गरम होता है या आटा सख्त रहता है। आटा ज़्यादा रखें, थोड़ा मोटा बेलें, और मध्यम आंच पर सेंकें।',
+      'क्या आटे की जगह मैदा इस्तेमाल कर सकते हैं? हां, मैदे का आटा भी वैसे ही चलता है, पर पराठे हल्के रंग के नरम बनेंगे और स्वाद कम गहरा होगा।',
+      'पके पराठे कितने दिन चलते हैं? बेहतरीन बनावट के लिए ताज़े खाएँ। कमरे के तापमान पर कपड़े वाले डिब्बे में 1 दिन, या फ्रिज में 2 दिन तक रखकर सूखे तवे पर गर्म करें।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

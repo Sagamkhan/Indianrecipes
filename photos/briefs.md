@@ -1,9 +1,9 @@
 # Photo briefs — one per recipe (author own photos only)
 
 **Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
-placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`
-and `homestyle-vegetable-sambar` show designed "Photo coming soon" cards (no photo
-exists yet for either — the older "Photo coming
+placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
+`homestyle-vegetable-sambar` and `punjabi-aloo-paratha` show designed "Photo coming
+soon" cards (no photo exists yet for any of them — the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -18,7 +18,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 76 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 2 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 77 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 3 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -903,6 +903,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Indori & Mumbai Style Kanda Poha (15-Minute Soft Breakfast) served in a steel thali on banana leaf
 - **Alt text (HI):** इंदौरी व मुंबई स्टाइल कांदा पोहा (15 मिनट में सॉफ्ट नाश्ता) — केले का पत्ता पर स्टील थाली में परोसी हुई
+
+### `punjabi-aloo-paratha` — Punjabi Aloo Paratha with Spiced Potato Filling
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/punjabi-aloo-paratha.webp`
+- **Vessel:** steel plate
+- **Surface:** dark slate
+- **Camera angle:** three-quarter (45°)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** small bowl of curd; pickle portion (only if served)
+- **Colour palette:** golden-brown paratha with a butter sheen
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Punjabi Aloo Paratha with spiced potato filling served on a steel plate over dark slate
+- **Alt text (HI):** पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ) — गहरे स्लेट पर स्टील प्लेट में परोसा हुआ
 
 ## Quick Breakfast & Tiffin
 
