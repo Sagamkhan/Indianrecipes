@@ -9,6 +9,7 @@
  */
 
 import { buildRecipeJsonLd, getZaaykaOrganization } from './recipeJsonLd.js';
+import { RECIPE_COUNT } from '../data/initialRecipes.js';
 
 const BASE_URL = 'https://www.zaayka.in';
 const DEFAULT_IMAGE = `${BASE_URL}/zaayka-logo.webp`;
@@ -92,8 +93,8 @@ export function generateWebSiteJsonLd(lang = 'en') {
     alternateName: isHi ? ['Zaayka', 'ज़ायका रेसिपीज'] : ['Zaayka Recipes', 'Zaayka PWA', 'ज़ायका'],
     url: isHi ? `${BASE_URL}/hi` : `${BASE_URL}/`,
     description: isHi 
-      ? '57 भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।'
-      : 'Authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.',
+      ? `${RECIPE_COUNT} भारतीय रेसिपी खोजें लाइव कुकिंग टाइमर, बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।`
+      : `${RECIPE_COUNT} authentic Indian recipes with live cooking timers, cost calculator & smart fridge finder.`,
     inLanguage: isHi ? 'hi' : 'en',
     potentialAction: {
       '@type': 'SearchAction',

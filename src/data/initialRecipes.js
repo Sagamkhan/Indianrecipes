@@ -9901,6 +9901,8 @@ export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
   detailedArticle: rec.detailedArticle || RECIPE_ARTICLES[rec.slug] || RECIPE_ARTICLES[rec.id] || null
 }));
 
+export const RECIPE_COUNT = RAW_RECIPES.length;
+
 export const PANTRY_INGREDIENTS = [
   { name: 'Onion (Pyaz)', category: 'Vegetables' },
   { name: 'Tomatoes', category: 'Vegetables' },
