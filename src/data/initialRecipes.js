@@ -9891,6 +9891,142 @@ const RAW_RECIPES = [
       }
     ]
   },
+  {
+    id: 'rec-masoor-dal-tadka',
+    slug: 'masoor-dal-tadka',
+    date_published: '2026-12-07',
+    date_modified: '2026-12-13',
+    title: 'Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering',
+    title_hi: 'घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)',
+    cuisine_region: 'North Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'High Protein', 'Everyday Meal'],
+    category_label: 'Dal & Everyday Mains',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 35,
+    servings: 4,
+    calories: 190,
+    protein_g: 10,
+    carbs_g: 24,
+    fat_g: 6,
+    fiber_g: 5,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/masoor-dal-tadka.webp',
+    description: 'Masoor dal cooks fast, which is handy on a busy day, but it turns pasty if you walk away for too long. Rinse the red lentils until the water runs mostly clear, then simmer them with just enough water so they soften while still holding a little shape. This homestyle red lentil masoor dal tadka recipe with ghee tempering finishes with hot ghee, cumin and garlic poured over the bowl so the aroma hits right before eating. It is a simple dal for rice or roti, not the long-simmered dhaba yellow dal or the rich dal makhani.',
+    description_hi: 'मसूर दाल जल्दी पकती है, जो व्यस्त दिन में काम आती है, पर ज़्यादा देर उबलने पर लसलसी हो जाती है। लाल मसूर को तब तक धोएँ जब तक पानी लगभग साफ़ न दिखे, फिर उतने ही पानी में पकाएँ कि दाल नरम हो पर थोड़ी बनावट बनी रहे। इस घर के स्टाइल मसूर दाल तड़के में अंत में गरम घी, जीरा और लहसुन डालकर खुशबू तुरंत आती है। यह चावल या रोटी के साथ रोज़ की दाल है, लंबी पकी ढाबा पीली दाल या रिच दाल मखनी नहीं।',
+    substitution_tip: 'If you do not have ghee, use a neutral oil for cooking but add a small spoon of ghee at the end if possible for aroma. Split masoor cooks faster than whole masoor; if using whole, increase simmer time and water. Skip onion or tomato for a simpler jain-style version and rely on garlic, cumin and dried red chili.',
+    finishing_notes: {
+      best_served_with: 'Steamed rice, jeera rice or roti. A squeeze of lemon and sliced onion on the side is common at home.',
+      storage_and_reheating: 'Masoor dal thickens as it cools. Refrigerate for up to 2 days in a sealed box. Reheat on low heat with a splash of hot water, stirring gently, until it loosens to your preferred consistency.'
+    },
+    ingredients: [
+      { name_en: 'Masoor dal, split red lentils, rinsed (3/4 katori, 150 g)', name_hi: 'मसूर दाल, धुली (3/4 कटोरी, 150 ग्राम)', quantity: 150, unit: 'g', cost_name: 'masoor dal', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Water for cooking dal (3 katori, 750 ml), plus more if needed', name_hi: 'दाल पकाने के लिए पानी (3 कटोरी, 750 मिली), जरूरत हो तो और', quantity: 750, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Turmeric powder (1/2 tsp, 1 g)', name_hi: 'हल्दी पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Salt (1 tsp, 5 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 5 ग्राम), स्वाद अनुसार', quantity: 5, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for cooking dal (1 tbsp, 15 ml)', name_hi: 'दाल पकाने के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Onion, finely chopped (1/2 katori, 75 g)', name_hi: 'प्याज, बारीक कटा (1/2 कटोरी, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tomato, chopped (1/2 katori, 75 g)', name_hi: 'टमाटर, कटा (1/2 कटोरी, 75 ग्राम)', quantity: 75, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ginger-garlic paste (1 tsp, 5 g)', name_hi: 'अदरक-लहसुन पेस्ट (1 छोटा चम्मच, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'ginger garlic paste', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Green chilli, slit (1 piece, 5 g)', name_hi: 'हरी मिर्च, कटी (1 पीस, 5 ग्राम)', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Ghee for tempering (1.5 tbsp, 22 ml)', name_hi: 'तड़के के लिए घी (1.5 बड़ा चम्मच, 22 मिली)', quantity: 22, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Cumin seeds (1 tsp, 4 g)', name_hi: 'जीरा (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Garlic, sliced (4 cloves, 12 g)', name_hi: 'लहसुन, कटा (4 कली, 12 ग्राम)', quantity: 12, unit: 'g', cost_name: 'garlic', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dried red chilli (1 piece, 2 g)', name_hi: 'सूखी लाल मिर्च (1 पीस, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'red chilli', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Red chilli powder (1/2 tsp, 1 g)', name_hi: 'लाल मिर्च पाउडर (1/2 छोटा चम्मच, 1 ग्राम)', quantity: 1, unit: 'g', cost_name: 'red chilli powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Coriander leaves, chopped (1 tbsp, 4 g)', name_hi: 'हरा धनिया, कटा (1 बड़ा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings in India as of December 2026: about ₹60–₹110. Masoor dal, onion, tomato and ghee make up most of the cost; spices are usually small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹110। मुख्य खर्च मसूर दाल, प्याज, टमाटर और घी का है; मसाले आमतौर पर कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Rinse and start the dal',
+        title_hi: 'दाल धोएँ और उबालें',
+        time_display: '5 mins prep',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Rinse 150 g masoor dal in water two or three times until the water looks clearer. Put the dal in a pot with 750 ml water, turmeric, salt and 15 ml oil. Bring to a boil on medium heat, then lower the flame and simmer uncovered for 15 minutes, stirring now and then so it does not stick to the bottom.',
+        instruction_hi: '150 ग्राम मसूर दाल को दो-तीन बार तब तक धोएँ जब तक पानी लगभग साफ़ न दिखे। बर्तन में दाल, 750 मिली पानी, हल्दी, नमक और 15 मिली तेल डालें। मध्यम आंच पर उबालें, फिर आंच धीमी कर ढक्कन के बिना 15 मिनट पकाएँ, बीच-बीच में चलाते रहें ताकि तले में न चिपके।',
+        tip_en: 'Rinsing well removes surface starch; that helps the dal cook evenly without going gluey too fast.',
+        tip_hi: 'अच्छी तरह धोने से ऊपर की स्टार्च निकलती है; दाल जल्दी लसलसी हुए बिना समान पकती है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook the masala base in the dal',
+        title_hi: 'दाल में मसाला बेस पकाएँ',
+        time_display: '10 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Add chopped onion, tomato, ginger-garlic paste and slit green chilli to the simmering dal. Stir and cook for another 8 to 10 minutes until the onion softens, the tomato breaks down and the lentils are soft but still hold some shape. Mash lightly with the back of a spoon if you prefer a smoother body, but stop before it turns into a paste.',
+        instruction_hi: 'उबलती दाल में कटा प्याज, टमाटर, अदरक-लहसुन पेस्ट और कटी हरी मिर्च डालें। 8–10 मिनट और पकाएँ जब तक प्याज नरम हो, टमाटर गल जाए और दाल नरम हो पर थोड़ी बनावट रहे। चिकनापन चाहें तो चम्मच की पीठ से हल्का मसलें, पर पेस्ट जैसा न बनाएं।',
+        tip_en: 'Masoor dal thickens quickly; add a splash of hot water if it looks too thick before the lentils are fully soft.',
+        tip_hi: 'मसूर दाल जल्दी गाढ़ी होती है; दाल पूरी तरह नरम होने से पहले ज़्यादा गाढ़ी लगे तो थोड़ा गर्म पानी डालें।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Prepare the ghee tempering',
+        title_hi: 'घी का तड़का तैयार करें',
+        time_display: '5 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 300,
+        instruction_en: 'In a small pan heat 22 ml ghee. Add cumin seeds and let them crackle. Add sliced garlic and dried red chilli, fry until the garlic turns light golden and smells roasted. Turn off the heat, stir in red chilli powder for a few seconds, then pour the hot tempering over the dal immediately.',
+        instruction_hi: 'छोटे पैन में 22 मिली घी गरम करें। जीरा डालकर चटकाएँ। कटा लहसुन और सूखी लाल मिर्च डालकर सुनहरा होने तक भूनें। गैस बंद करें, लाल मिर्च पाउडर कुछ सेकंड चलाएँ, फिर गरम तड़का तुरंत दाल पर डालें।',
+        tip_en: 'Garlic browns fast; keep the heat moderate and pour the tempering as soon as the garlic is light golden to avoid bitterness.',
+        tip_hi: 'लहसुन जल्दी भूरा होता है; आंच मध्यम रखें और लहसुन हल्का सुनहरा होते ही तड़का डालें ताकि कड़वाहट न आए।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Finish and serve',
+        title_hi: 'अंतिम रूप दें और परोसें',
+        time_display: '2 mins',
+        heat_level: 'Low flame',
+        timer_seconds: 120,
+        instruction_en: 'Stir the tempering into the dal, taste for salt and add coriander leaves. Simmer on low heat for 1 to 2 minutes so the flavours come together. The dal should have a soft but not mushy texture, a gentle body, and a glossy finish from the ghee. Serve hot.',
+        instruction_hi: 'तड़का दाल में मिलाएँ, नमक चखें और धनिया डालें। 1–2 मिनट धीमी आंच पर पकाएँ। दाल नरम पर लसलसी नहीं होनी चाहिए, थोड़ा गाढ़ापन हो और घी से चमक दिखे। गरम परोसें।',
+        tip_en: 'If the dal thickens after standing, loosen it with a splash of hot water before serving again.',
+        tip_hi: 'बैठने के बाद दाल गाढ़ी हो जाए तो दोबारा परोसने से पहले थोड़ा गर्म पानी मिलाएँ।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Dal is mushy or pasty', cause_en: 'Cooked too long, stirred too hard, or used too little water', fix_en: 'Simmer just until lentils are soft with some shape left, stir gently, and add hot water if it thickens too fast.' },
+      { problem_en: 'Dal is thin and watery', cause_en: 'Too much water added or not simmered long enough after mixing masala', fix_en: 'Simmer uncovered on low heat for a few minutes to reduce, stirring occasionally, until it reaches a gentle body.' },
+      { problem_en: 'Tadka tastes burnt or bitter', cause_en: 'Garlic fried too long or red chilli powder added on high heat', fix_en: 'Fry garlic on medium heat until light golden, turn off the heat before adding chilli powder, then pour immediately over the dal.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Neutral oil with a small spoon of ghee added at the end', substitute_hi: 'सादा तेल और अंत में थोड़ा घी', taste_impact_en: 'Less rich aroma but still works', taste_impact_hi: 'खुशबू कम पर चलता है' },
+      { item_en: 'Onion and tomato', item_hi: 'प्याज और टमाटर', substitute_en: 'Skip them for a simpler version', substitute_hi: 'छोड़ दें', taste_impact_en: 'Lighter, more lentil-forward taste', taste_impact_hi: 'हल्का स्वाद, दाल की महक ज्यादा' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 2 days. Masoor dal thickens when cold, so reheat on low heat with a splash of hot water, stirring gently until loosened.',
+      reheating_instructions_hi: 'बंद डिब्बे में 2 दिन तक फ्रिज में रखें। ठंडा होने पर दाल गाढ़ी हो जाती है, इसलिए धीमी आंच पर थोड़ा गर्म पानी मिलाकर धीरे चलाते हुए गर्म करें।'
+    },
+    serving_suggestions_en: 'Serve hot with steamed rice or roti, with sliced onion and a squeeze of lemon if you like.',
+    serving_suggestions_hi: 'गरम चावल या रोटी के साथ परोसें, ऊपर चाहें तो कटा प्याज और नींबू निचोड़ें।',
+    faqs_en: [
+      'How do I know masoor dal is cooked right? It should be soft but still have a little shape, not a smooth paste, with a gentle body when stirred.',
+      'Can I pressure cook it? Yes. Cook with water, turmeric and salt for 1 to 2 whistles on medium heat, then add the masala base and tempering steps as written.',
+      'Why did my dal turn gluey? Overcooking or stirring too hard breaks the lentils down. Simmer gently and stop when soft but not falling apart.',
+      'Can I skip the tomato? Yes. The dal will be lighter in colour and taste more of lentils and spices; adjust salt and lemon if needed.',
+      'How do I fix thickened dal the next day? Add hot water a little at a time while reheating on low heat and stir gently until it reaches the consistency you want.'
+    ],
+    faqs_hi: [
+      'मसूर दाल सही पकी कैसे पहचानें? नरम हो पर थोड़ी बनावट बनी रहे, पेस्ट न बने और चलाने पर हल्का गाढ़ापन हो।',
+      'क्या प्रेशर कुकर में बना सकते हैं? हां। पानी, हल्दी, नमक के साथ 1–2 सीटी मध्यम आंच पर लगाएँ, फिर मसाला और तड़का वैसे ही करें।',
+      'दाल लसलसी क्यों हुई? ज़्यादा पकाने या तेज़ चलाने से दाल टूट जाती है। धीरे पकाएँ और नरम होते ही बंद करें।',
+      'क्या टमाटर छोड़ सकते हैं? हां। रंग और स्वाद हल्का होगा, दाल और मसालों की महक ज्यादा आएगी; नमक-नींबू अनुसार लें।',
+      'अगले दिन गाढ़ी दाल कैसे ठीक करें? धीमी आंच पर गर्म करते समय थोड़ा-थोड़ा गर्म पानी मिलाएँ और धीरे चलाकर मनचाही गाढ़ाई लाएँ।'
+    ],
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
