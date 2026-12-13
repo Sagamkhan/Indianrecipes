@@ -11254,6 +11254,139 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-maharashtrian-puran-poli',
+    slug: 'maharashtrian-puran-poli',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Maharashtrian Puran Poli with Chana Dal & Jaggery',
+    title_hi: 'महाराष्ट्रीयन पूरण पोली (चना दाल और गुड़)',
+    cuisine_region: 'Maharashtrian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Medium',
+    prep_time_mins: 30,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 50,
+    servings: 4,
+    calories: 380,
+    protein_g: 10,
+    carbs_g: 62,
+    fat_g: 11,
+    fiber_g: 6,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weeknight Dinner'],
+    image_url: '/images/recipes/maharashtrian-puran-poli.webp',
+    description: 'Maharashtrian puran poli is the festive sweet flatbread of Maharashtra: soft whole wheat dough stuffed with a smooth puran of cooked chana dal and jaggery, rolled thin and roasted with ghee until golden. This home version cooks the puran thick and halwa-like with melted ghee, cardamom and nutmeg, then seals equal portions of filling inside an oil-rested soft dough. Serve warm with a spoon of ghee poured over — the first bite should be soft, sweet and aromatic.',
+    description_hi: 'महाराष्ट्रीयन पूरण पोली महाराष्ट्र की त्योहारी मीठी रोटी है: नरम गेहूं के आटे में पकी चना दाल और गुड़ का चिकना पूरण भरकर पतला बेला जाता है और घी से सुनहरा सेंका जाता है। घर की इस विधि में पूरण पिघले घी, इलायची और जायफल के साथ गाढ़ा हलवा-जैसा पकाया जाता है, फिर तेल में रखे नरम आटे के अंदर बराबर हिस्से बंद किए जाते हैं। ऊपर एक चम्मच घी डालकर गरम परोसें — पहला कौर नरम, मीठा और खुशबूदार होना चाहिए।',
+    substitution_tip: 'No chana dal? Toor dal puran works too, softer and quicker to cook. Sugar can replace half the jaggery for a lighter colour. For a no-ghee version, roast with oil. The reserved dal cooking water makes katachi amti — a thin spicy soup, a traditional partner to puran poli.',
+    finishing_notes: {
+      best_served_with: 'Warm, with a spoon of melted ghee poured over each poli. Katachi amti or plain curd on the side completes the festive plate.',
+      storage_and_reheating: 'Poli keeps 2 days at room temperature wrapped in cloth, or 4 days refrigerated. Reheat briefly on a dry tawa, then drizzle fresh ghee.'
+    },
+    ingredients: [
+      { name_en: 'Whole wheat flour, atta (1.5 katori, 180 g)', name_hi: 'गेहूं का आटा (1.5 कटोरी, 180 ग्राम)', quantity: 180, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Salt (1/2 tsp, 3 g), for dough', name_hi: 'नमक (1/2 छोटा चम्मच, 3 ग्राम), आटे के लिए', quantity: 3, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Oil for dough (1 tbsp, 15 ml)', name_hi: 'आटे के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Water for dough (1/2 katori, 120 ml), as needed', name_hi: 'आटे के लिए पानी (1/2 कटोरी, 120 मिली), ज़रूरत अनुसार', quantity: 120, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Chana dal (1 katori, 200 g), soaked 2 hours', name_hi: 'चना दाल (1 कटोरी, 200 ग्राम), 2 घंटे भिगोएँ', quantity: 200, unit: 'g', cost_name: 'chana dal', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Jaggery, grated (3/4 katori, 180 g)', name_hi: 'गुड़, कद्दूकस किया (3/4 कटोरी, 180 ग्राम)', quantity: 180, unit: 'g', cost_name: 'jaggery', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Cardamom powder (1/2 tsp, 2 g)', name_hi: 'इलायची पाउडर (1/2 छोटा चम्मच, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Nutmeg, grated (1 pinch, 0.25 g), optional', name_hi: 'जायफल, कद्दूकस (1 चुटकी, 0.25 ग्राम), चाहें तो', quantity: 0.25, unit: 'g', cost_name: 'nutmeg', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Ghee, melted into puran (1 tbsp, 15 ml)', name_hi: 'घी, पूरण में पिघलाया (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Ghee, for roasting and serving (2 tbsp, 30 ml)', name_hi: 'घी, सेंकने और परोसने के लिए (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'ghee', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Dry flour for rolling (1/4 katori, 30 g)', name_hi: 'बेलने के लिए सूखा आटा (1/4 कटोरी, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'atta', cost_unit: 'g', category: 'Grains' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (8 polis) in India as of December 2026: about ₹110–₹190. Chana dal, jaggery and ghee make up most of the cost; atta is a small amount. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (8 पोलियाँ) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹110–₹190। मुख्य खर्च चना दाल, गुड़ और घी का है; आटा कम मात्रा में लगता है। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Cook chana dal soft and drain',
+        title_hi: 'चना दाल नरम पकाकर छानें',
+        time_display: '20 mins cooking',
+        heat_level: 'Medium flame',
+        timer_seconds: 1200,
+        instruction_en: 'Pressure cook soaked chana dal with enough water for 3 whistles until completely soft but not mushy, or simmer covered 35 to 40 minutes. Drain well and reserve the cooking water if you like — it makes katachi amti. Mash the dal coarse with a fork or potato masher.',
+        instruction_hi: 'भीगी चना दाल पर्याप्त पानी के साथ 3 सीटी तक पूरी नरम (लुगदी नहीं) पकाएँ, या ढककर 35-40 मिनट उबालें। अच्छी तरह छानें और चाहें तो पकाने का पानी बचाएँ — उससे कटाची आमटी बनती है। कांटे से मोटा मसलें।',
+        tip_en: 'Drain dal very well — watery dal makes runny puran that bursts while rolling.',
+        tip_hi: 'दाल अच्छी तरह छानें — पानी वाली दाल से बहता पूरण बनेगा जो बेलते समय फटेगा।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Cook the puran thick with jaggery',
+        title_hi: 'गुड़ के साथ पूरण गाढ़ा पकाएँ',
+        time_display: '10 mins cooking',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'In a wide pan, melt jaggery on low heat. Add mashed dal and melted ghee; stir constantly 8 to 10 minutes until the mixture thickens like halwa and leaves the pan sides. Stir in cardamom and nutmeg. Cool completely — puran must be firm enough to portion.',
+        instruction_hi: 'चौड़े पैन में धीमी आंच पर गुड़ पिघलाएँ। मसली दाल और पिघला घी डालें; लगातार 8-10 मिनट चलाएँ जब तक मिश्रण हलवे-सा गाढ़ा होकर पैन छोड़ने लगे। इलायची और जायफल मिलाएँ। पूरी तरह ठंडा करें — पूरण हिस्सा बनाने लायक सख्त होना चाहिए।',
+        tip_en: 'Puran should hold a spoon-cut mountain shape; if it slumps, cook 2 minutes more.',
+        tip_hi: 'पूरण चम्मच-काटे पहाड़ का आकार बनाए रखे; ढुलके तो 2 मिनट और पकाएँ।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Knead soft dough and stuff portions',
+        title_hi: 'नरम आटा गूंथकर भरावन भरें',
+        time_display: '30 mins resting',
+        heat_level: 'No heat',
+        timer_seconds: 1800,
+        instruction_en: 'Knead atta with salt, oil and water into a very soft, pliable dough. Rest covered 30 minutes so it rolls without tearing. Divide dough into 8 balls and puran into 8 portions. Flatten a dough ball, place puran in the centre, gather and pinch shut, then flatten gently into a thick disc.',
+        instruction_hi: 'आटे में नमक, तेल और पानी डालकर बहुत नरम लचीला आटा गूंथें। बिना फटे बेलने के लिए ढककर 30 मिनट रखें। आटा 8 लोइयाँ और पूरण 8 हिस्से बाँटें। लोई दबाकर चपटी करें, बीच में पूरण रखें, किनारे लाकर बंद करें, फिर हल्के से दबाकर मोटा गोल बनाएँ।',
+        tip_en: 'Soft, oil-rested dough is the secret — stiff dough cracks around the sweet filling.',
+        tip_hi: 'नरम तेल-रखा आटा ही रहस्य है — सख्त आटा मीठी भरावन के आसपास फटता है।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Roll thin and roast with ghee',
+        title_hi: 'पतला बेलकर घी से सेंकें',
+        time_display: '15 mins roasting',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Dust a stuffed disc with dry flour and roll gently to 15 to 18 cm, turning often and dusting lightly so filling does not break through. Roast on a hot tawa with a drizzle of ghee, flipping until golden spots appear on both sides. Serve warm with a spoon of ghee poured over.',
+        instruction_hi: 'भरी लोई पर सूखा आटा लगाकर हल्के से 15-18 सेमी बेलें, बार-बार पलटकर हल्का आटा लगाते हुए ताकि भरावन बाहर न आए। गरम तवे पर घी की बूंदों के साथ दोनों ओर सुनहरे धब्बे आने तक सेंकें। ऊपर एक चम्मच घी डालकर गरम परोसें।',
+        tip_en: 'Roll with light strokes from centre outward; heavy pressure pushes sweet filling out through the dough.',
+        tip_hi: 'बीच से बाहर हल्के दबाव से बेलें; ज़्यादा दबाव मीठी भरावन आटे से बाहर निकाल देता है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Puran leaks out while rolling', cause_en: 'Puran too wet, or dough too stiff', fix_en: 'Cook puran until halwa-thick and cool fully; rest dough longer so it stretches without tearing.' },
+      { problem_en: 'Poli is hard and dry', cause_en: 'Rolled too thick or roasted too long on dry tawa', fix_en: 'Roll thinner (15 to 18 cm), roast with ghee drizzle until just spotted, and stack wrapped in cloth.' },
+      { problem_en: 'Puran tastes bland', cause_en: 'Jaggery under-sweetened or spices skipped', fix_en: 'Balance to taste with a spoon more jaggery, and do not skip cardamom and nutmeg.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Chana dal puran', item_hi: 'चना दाल पूरण', substitute_en: 'Toor dal puran, same quantity (cooks faster)', substitute_hi: 'तूर दाल पूरण, समान मात्रा (जल्दी पकती है)', taste_impact_en: 'Softer filling, slightly tangier', taste_impact_hi: 'भरावन नरम, हल्की खटास' },
+      { item_en: 'Jaggery', item_hi: 'गुड़', substitute_en: 'Half sugar, half jaggery', substitute_hi: 'आधी चीनी, आधी गुड़', taste_impact_en: 'Paler colour, cleaner sweetness', taste_impact_hi: 'रंग हल्का, मिठास साफ़' },
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Oil for dough and roasting, same quantity', substitute_hi: 'आटे और सेंकने के लिए तेल, समान मात्रा', taste_impact_en: 'Lighter aroma, still soft', taste_impact_hi: 'खुशबू हल्की, फिर भी नरम' }
+    ],
+    storage_reheating: {
+      fridge_days: 4,
+      freezer_months: 0,
+      reheating_instructions_en: 'Wrap cooled polis in cloth and keep at room temperature up to 2 days, or refrigerate up to 4 days. Reheat briefly on a dry tawa, then drizzle fresh ghee before serving.',
+      reheating_instructions_hi: 'ठंडी पोलियाँ कपड़े में लपेटकर कमरे के तापमान पर 2 दिन, या फ्रिज में 4 दिन तक रखें। सूखे तवे पर थोड़ा गर्म करके परोसने से पहले ताज़ा घी डालें।'
+    },
+    serving_suggestions_en: 'Serve warm with a spoon of melted ghee poured over each poli, with katachi amti or plain curd on the side.',
+    serving_suggestions_hi: 'हर पोली पर पिघला घी एक चम्मच डालकर गरम परोसें, साथ में कटाची आमटी या सादा दही रखें।',
+    faqs_en: [
+      'Why rest the dough 30 minutes in oil? The rest makes it soft and stretchy so it rolls paper-thin around the filling without tearing — the hallmark of a good poli.',
+      'Can I use toor dal instead of chana dal? Yes. Toor dal puran is softer and cooks faster; drain it very well and cook the puran a minute or two longer to firm up.',
+      'How do I stop puran leaking while rolling? Cook puran halwa-thick, cool it fully so it firms, roll with light centre-out strokes, and dust flour lightly.',
+      'Can puran be made ahead? Yes — puran keeps 3 days refrigerated and freezes for a month. Bring to room temperature and knead smooth before stuffing.',
+      'How long do polis keep? Two days at room temperature wrapped in cloth, or 4 days refrigerated. Reheat on a dry tawa and add fresh ghee.'
+    ],
+    faqs_hi: [
+      'आटा तेल में 30 मिनट क्यों रखें? रखने से आटा नरम और खिंचने वाला बनता है ताकि भरावन के आसपास बिना फटे पतला बेले — अच्छी पोली की पहचान।',
+      'क्या चना दाल की जगह तूर दाल इस्तेमाल कर सकते हैं? हां। तूर दाल पूरण नरम है और जल्दी पकता है; अच्छी तरह छानें और सख्त होने के लिए पूरण एक-दो मिनट ज़्यादा पकाएँ।',
+      'बेलते समय पूरण बाहर आने से कैसे रोकें? पूरण हलवे-सा गाढ़ा पकाएँ, पूरी तरह ठंडा करें ताकि सख्त हो, बीच से बाहर हल्के बेलें, और हल्का आटा लगाएँ।',
+      'क्या पूरण पहले बना सकते हैं? हां — पूरण फ्रिज में 3 दिन और फ्रीज़ में 1 महीना चलता है। भरने से पहले कमरे के तापमान पर लाकर चिकना गूंथें।',
+      'पोलियाँ कितने दिन चलती हैं? कपड़े में लपेटकर कमरे के तापमान पर 2 दिन, या फ्रिज में 4 दिन। सूखे तवे पर गर्म करके ताज़ा घी डालें।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

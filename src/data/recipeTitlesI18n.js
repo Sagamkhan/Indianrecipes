@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'maharashtrian-puran-poli': 'Maharashtrian Puran Poli with Chana Dal & Jaggery',
   'homestyle-jalebi': 'Homestyle Crispy Jalebi in Saffron Syrup',
   'bengali-rasgulla': 'Bengali Rasgulla with Chenna in Cardamom Syrup',
   'maharashtrian-kesar-shrikhand': 'Maharashtrian Kesar Shrikhand with Hung Curd',
@@ -83,6 +84,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'maharashtrian-puran-poli': 'महाराष्ट्रीयन पूरण पोली (चना दाल और गुड़)',
   'homestyle-jalebi': 'घर जैसी कुरकुरी जलेबी (केसर चाशनी में)',
   'bengali-rasgulla': 'बंगाली रसगुल्ला (इलायची चाशनी में छेना)',
   'maharashtrian-kesar-shrikhand': 'महाराष्ट्रीयन केसर श्रीखंड (टंगे दही के साथ)',
@@ -153,6 +155,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'maharashtrian-puran-poli': 'चना दाल-गुड़ का मीठा पूरण नरम गेहूं आटे में भरकर पतला बेलकर घी से सेंका जाता है। गरम घी डालकर परोसें।',
   'homestyle-jalebi': 'मैदा-दही का खमीर उठा घोल कुंडलियों में तलकर केसर चाशनी में डुबोया जाता है। कुरकुरी रसीली जलेबी गरम रबड़ी के साथ परोसें।',
   'bengali-rasgulla': 'फुल-क्रीम दूध फाड़कर छेना चिकना गूंथकर गोले बनाए जाते हैं और हल्की इलायची चाशनी में स्पंजी उबाले जाते हैं। खूब ठंडा करके चाशनी में परोसें।',
   'maharashtrian-kesar-shrikhand': 'टंगे गाढ़े दही को पिसी चीनी, केसर दूध और इलायची के साथ चिकना फेंटकर ठंडा किया जाता है। मेवों से सजाकर बहुत ठंडा परोसें।',

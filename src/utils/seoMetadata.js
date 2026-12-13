@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'maharashtrian-puran-poli': {
+    en: {
+      title: 'Maharashtrian Puran Poli Recipe | Zaayka',
+      description: 'Make soft Maharashtrian puran poli at home with sweet chana dal-jaggery filling rolled in whole wheat dough, roasted with ghee. Serve warm with ghee!'
+    },
+    hi: {
+      title: 'महाराष्ट्रीयन पूरण पोली रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ नरम महाराष्ट्रीयन पूरण पोली — चना दाल-गुड़ की मीठी भरावन गेहूं आटे में भरकर घी से सेंकी हुई। गरम घी के साथ परोसें!'
+    }
+  },
   'homestyle-jalebi': {
     en: {
       title: 'Homestyle Crispy Jalebi Recipe | Zaayka',
