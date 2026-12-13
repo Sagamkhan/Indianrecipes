@@ -43,7 +43,7 @@ const HERO_SLIDER_RECIPES = [
     prep_time_mins: 35,
     cook_time_mins: 45,
     difficulty: 'Medium',
-    trendBadge: '👑 National #1 Viral Dish',
+    trendBadge: '',
     image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
   },
   {
@@ -521,13 +521,17 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                       </div>
 
                       <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/55 backdrop-blur-md border border-white/25 rounded-2xl p-3 sm:p-4 text-white space-y-2 shadow-2xl">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C]/90 text-white border border-orange-300/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
-                            {currentLang === 'hi'
-                              ? (index === 0 ? '👑 देश का #1 वायरल व्यंजन' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : '🍗 सर्वकालिक राष्ट्रीय पसंदीदा')
-                              : recipe.trendBadge}
-                          </span>
-                        </div>
+                        {(currentLang === 'hi'
+                          ? (index === 0 ? '' : index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : '🍗 सर्वकालिक राष्ट्रीय पसंदीदा')
+                          : recipe.trendBadge) && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#C2410C]/90 text-white border border-orange-300/40 shadow-xs truncate max-w-[170px] sm:max-w-none">
+                              {currentLang === 'hi'
+                                ? (index === 1 ? '🧈 सबसे पसंदीदा वेज ग्रेवी' : index === 2 ? '✨ शाही दावत' : '🍗 सर्वकालिक राष्ट्रीय पसंदीदा')
+                                : recipe.trendBadge}
+                            </span>
+                          </div>
+                        )}
 
                         <h2 className="text-base sm:text-lg font-black leading-tight text-white line-clamp-1">
                           {getCleanRecipeTitle(liveRecipe, currentLang)}
