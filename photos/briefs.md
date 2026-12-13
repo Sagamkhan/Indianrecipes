@@ -2,9 +2,9 @@
 
 **Status (2026-12-13):** 7 recipes have a real photo; 67 show an AI-generated
 placeholder dish image at `public/images/recipes/<slug>.webp`; `masoor-dal-tadka`,
-`homestyle-vegetable-sambar`, `punjabi-aloo-paratha` and `delhi-style-pani-puri`
-show designed "Photo coming soon" cards (no photo exists yet for any of them — the
-older "Photo coming
+`homestyle-vegetable-sambar`, `punjabi-aloo-paratha`, `delhi-style-pani-puri` and
+`homestyle-pepper-rasam` show designed "Photo coming soon" cards (no photo exists
+yet for any of them — the older "Photo coming
 soon" SVG cards remain in `public/images/thumbnails/` but are no longer referenced).
 These briefs remain the shoot list for replacing each placeholder with a real photo —
 see `photos/README.md` for the one-command delivery workflow.
@@ -19,7 +19,7 @@ Then run `npm test`. (`image_url` already points at these files — no data edit
 
 **Light (all briefs):** window daylight, soft shadows, no flash. Wipe the vessel rim clean before shooting.
 
-**Coverage:** 78 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 4 with a designed placeholder card (no real photo exists yet in history or author-photos/).
+**Coverage:** 79 recipes — 7 with a verified real photo, 67 with an AI-generated placeholder image, 5 with a designed placeholder card (no real photo exists yet in history or author-photos/).
 
 Variety check (enforced by the generator): within each category, no two recipes share both vessel and angle; 10 different surfaces are used across the set.
 
@@ -1119,6 +1119,21 @@ Variety check (enforced by the generator): within each category, no two recipes 
 - **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
 - **Alt text (EN):** Homestyle Vegetable Sambar with toor dal and tamarind served in a steel bowl on a banana leaf
 - **Alt text (HI):** घर जैसा सब्ज़ी सांबर (तूर दाल और इमली के साथ) — केले के पत्ते पर स्टील कटोरे में परोसा हुआ
+
+### `homestyle-pepper-rasam` — Homestyle Tomato Pepper Rasam with Garlic
+
+- **Status:** designed "Photo coming soon" card live — real photo still needed (this brief)
+- **Target file:** `public/images/recipes/homestyle-pepper-rasam.webp`
+- **Vessel:** steel bowl
+- **Surface:** white marble counter
+- **Camera angle:** overhead (top-down)
+- **Light:** window daylight, soft shadows, no flash
+- **Props (2–3, serving only):** steel spoon; small bowl of steamed rice (rice is served with this rasam)
+- **Colour palette:** reddish-brown broth with green coriander flecks
+- **Framing:** 16:10 landscape; dish centred with headroom; show the vessel rim the way it is served
+- **Realism notes:** shoot the dish exactly as cooked from the recipe; add nothing that is not in the recipe; steam is welcome only if the dish is served hot
+- **Alt text (EN):** Homestyle Tomato Pepper Rasam with garlic served in a steel bowl on a white marble counter
+- **Alt text (HI):** घर जैसा टमाटर काली मिर्च रसम (लहसुन के साथ) — सफ़ेद संगमरमर काउंटर पर स्टील कटोरे में परोसा हुआ
 
 ## Spices & Masalas
 

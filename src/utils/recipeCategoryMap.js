@@ -26,7 +26,8 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   }
 
   // 2. Dal & Lentils topic cluster
-  if (slug.includes('dal') || slug.includes('sambar') || slug === 'chole-bhature' || slug.includes('kachori') || slug.includes('rajma')) {
+  if (slug.includes('dal') || slug.includes('sambar') ||
+    slug.includes('rasam') || slug === 'chole-bhature' || slug.includes('kachori') || slug.includes('rajma')) {
     return {
       slug: 'dal-lentil-recipes',
       name: isHi ? 'दाल एवं तड़का रेसिपीज़' : 'Dal & Lentil Recipes',
@@ -160,6 +161,7 @@ const SIBLING_CLUSTER_MAP = {
   'homestyle-vegetable-sambar': ['crispy-masala-dosa', 'instant-suji-rava-uttapam-without-curd', 'curd-rice', 'masoor-dal-tadka'],
   'punjabi-aloo-paratha': ['bhandare-wali-aloo-tamatar-sabzi-cooker', '10-minute-paneer-stuffed-besan-cheela', 'indori-kanda-poha-10-min-breakfast', 'instant-suji-rava-uttapam-without-curd'],
   'delhi-style-pani-puri': ['delhi-style-crispy-aloo-tikki-chaat', 'crispy-samosa', 'dahi-bhalla', 'instant-suji-rava-uttapam-without-curd'],
+  'homestyle-pepper-rasam': ['homestyle-vegetable-sambar', 'curd-rice', 'masoor-dal-tadka', 'instant-suji-rava-uttapam-without-curd'],
   'crispy-masala-dosa': ['instant-suji-rava-uttapam-without-curd', 'curd-rice', 'indori-kanda-poha-10-min-breakfast', 'masala-edamame'],
   'curd-rice': ['instant-suji-rava-uttapam-without-curd', 'veg-pulao', 'restaurant-style-jeera-rice-fluffy', 'indori-kanda-poha-10-min-breakfast'],
 

@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'homestyle-pepper-rasam': {
+    en: {
+      title: 'Homestyle Tomato Pepper Rasam | Zaayka',
+      description: 'Sip hot homestyle tomato pepper rasam with crushed black pepper, cumin and garlic, tempered with mustard and curry leaves. Serve as soup or over rice!'
+    },
+    hi: {
+      title: 'घर जैसा टमाटर काली मिर्च रसम | Zaayka',
+      description: 'गरमागरम घर जैसा टमाटर रसम बनाएँ — कुटी काली मिर्च, जीरा और लहसुन के साथ, ऊपर राई-कढ़ी पत्ते का तड़का। सूप या चावल के साथ परोसें!'
+    }
+  },
   'delhi-style-pani-puri': {
     en: {
       title: 'Delhi Style Pani Puri Recipe | Zaayka',
