@@ -45,7 +45,11 @@ Allow: /images/
 Allow: /*.js$
 Allow: /*.css$
 Disallow: /zaayka-control-786
-Disallow: /*?q=
+
+# Query-string URLs (e.g. ?q=) are noindexed via the X-Robots-Tag response
+# header configured in vercel.json, NOT via robots.txt: a robots.txt block
+# stops crawlers from fetching the URL, so they could never see the noindex
+# (Google guidance: use noindex, not robots.txt, to drop a URL from search).
 
 # Sitemaps & AI Knowledge Files
 Sitemap: https://www.zaayka.in/sitemap.xml
