@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { X, Plus, Trash2, CheckCircle2, Flame, Image } from 'lucide-react';
 import { useRecipes } from '../context/RecipeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function SubmitRecipeModal({ isOpen, onClose }) {
   const { setRecipes } = useRecipes();
+  const { currentLang } = useLanguage() || { currentLang: 'en' };
+  const isHi = currentLang === 'hi';
 
   const [title, setTitle] = useState('');
   const [cuisineRegion, setCuisineRegion] = useState('North Indian');
@@ -52,13 +55,22 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
       carbs_g: 40,
       fat_g: 16,
       fiber_g: 5,
-      description: description || 'Delicious homemade Indian recipe shared by community chef.',
+      description:
+        description ||
+        (isHi
+          ? 'समुदाय के शेफ द्वारा साझा की गई स्वादिष्ट घर की बनी भारतीय रेसिपी।'
+          : 'Delicious homemade Indian recipe shared by community chef.'),
       image_url: imageUrl || '',
       ingredients: ingredients.filter(i => i.name.trim()),
-      steps: [
-        { step_number: 1, instruction: 'Prep all fresh ingredients, heat ghee or oil in a pan.', timer_seconds: 180, tip: 'Keep heat medium.' },
-        { step_number: 2, instruction: 'Cook until aromatic and garnish with freshly chopped coriander.', timer_seconds: 300, tip: 'Serve piping hot.' }
-      ],
+      steps: isHi
+        ? [
+            { step_number: 1, instruction: 'सभी ताज़ी सामग्री तैयार करें, पैन में घी या तेल गर्म करें।', timer_seconds: 180, tip: 'आंच मध्यम रखें।' },
+            { step_number: 2, instruction: 'खुशबू आने तक पकाएं और ताज़े कटे हरे धनिये से सजाएं।', timer_seconds: 300, tip: 'गरमा-गरम परोसें।' }
+          ]
+        : [
+            { step_number: 1, instruction: 'Prep all fresh ingredients, heat ghee or oil in a pan.', timer_seconds: 180, tip: 'Keep heat medium.' },
+            { step_number: 2, instruction: 'Cook until aromatic and garnish with freshly chopped coriander.', timer_seconds: 300, tip: 'Serve piping hot.' }
+          ],
       created_at: new Date().toISOString()
     };
 
@@ -85,10 +97,14 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
               <Plus className="w-4 h-4" />
             </div>
             <h3 className="text-base font-bold text-brand-charcoal dark:text-neutral-100">
-              Submit Your Own Recipe
+              {isHi ? 'अपनी रेसिपी साझा करें' : 'Submit Your Own Recipe'}
             </h3>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-600">
+          <button
+            onClick={onClose}
+            aria-label={isHi ? 'बंद करें' : 'Close'}
+            className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-600"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -96,58 +112,68 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
         {submitted ? (
           <div className="py-12 text-center space-y-2">
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-            <h4 className="text-base font-bold text-neutral-900 dark:text-white">Recipe Submitted Successfully!</h4>
-            <p className="text-xs text-neutral-500">Your recipe has been added to Zaayka.</p>
+            <h4 className="text-base font-bold text-neutral-900 dark:text-white">
+              {isHi ? 'रेसिपी सफलतापूर्वक जमा हो गई!' : 'Recipe Submitted Successfully!'}
+            </h4>
+            <p className="text-xs text-neutral-500">
+              {isHi ? 'आपकी रेसिपी ज़ायका में जोड़ दी गई है।' : 'Your recipe has been added to Zaayka.'}
+            </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 pt-4">
             <div>
               <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
-                Recipe Title
+                {isHi ? 'रेसिपी का नाम' : 'Recipe Title'}
               </label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Grandma's Special Dal Tadka"
+                placeholder={isHi ? 'जैसे: दादी माँ की स्पेशल दाल तड़का' : "e.g. Grandma's Special Dal Tadka"}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-neutral-100 outline-none focus:border-zaayka-500"
               />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">Cuisine</label>
+                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                  {isHi ? 'व्यंजन शैली' : 'Cuisine'}
+                </label>
                 <select
                   value={cuisineRegion}
                   onChange={(e) => setCuisineRegion(e.target.value)}
                   className="w-full px-2.5 py-2 rounded-xl bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-neutral-100 outline-none"
                 >
-                  <option value="North Indian">North Indian</option>
-                  <option value="South Indian">South Indian</option>
-                  <option value="Mughlai">Mughlai</option>
-                  <option value="Gujarati">Gujarati</option>
-                  <option value="Bengali">Bengali</option>
-                  <option value="Maharashtrian">Maharashtrian</option>
+                  <option value="North Indian">{isHi ? 'उत्तर भारतीय' : 'North Indian'}</option>
+                  <option value="South Indian">{isHi ? 'दक्षिण भारतीय' : 'South Indian'}</option>
+                  <option value="Mughlai">{isHi ? 'मुगलई' : 'Mughlai'}</option>
+                  <option value="Gujarati">{isHi ? 'गुजराती' : 'Gujarati'}</option>
+                  <option value="Bengali">{isHi ? 'बंगाली' : 'Bengali'}</option>
+                  <option value="Maharashtrian">{isHi ? 'महाराष्ट्रीयन' : 'Maharashtrian'}</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">Diet</label>
+                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                  {isHi ? 'आहार प्रकार' : 'Diet'}
+                </label>
                 <select
                   value={dietaryType}
                   onChange={(e) => setDietaryType(e.target.value)}
                   className="w-full px-2.5 py-2 rounded-xl bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-neutral-100 outline-none"
                 >
-                  <option value="veg">Pure Veg</option>
-                  <option value="non_veg">Non-Veg</option>
-                  <option value="jain">Jain / Satvik</option>
-                  <option value="vegan">Vegan</option>
+                  <option value="veg">{isHi ? 'शुद्ध शाकाहारी' : 'Pure Veg'}</option>
+                  <option value="non_veg">{isHi ? 'मांसाहारी' : 'Non-Veg'}</option>
+                  <option value="jain">{isHi ? 'जैन / सात्विक' : 'Jain / Satvik'}</option>
+                  <option value="vegan">{isHi ? 'वीगन' : 'Vegan'}</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">Prep (mins)</label>
+                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                  {isHi ? 'तैयारी (मिनट)' : 'Prep (mins)'}
+                </label>
                 <input
                   type="number"
                   value={prepTime}
@@ -157,7 +183,9 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">Cook (mins)</label>
+                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                  {isHi ? 'पकाने में (मिनट)' : 'Cook (mins)'}
+                </label>
                 <input
                   type="number"
                   value={cookTime}
@@ -168,12 +196,14 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">Description</label>
+              <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                {isHi ? 'विवरण' : 'Description'}
+              </label>
               <textarea
                 rows={2}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Briefly describe what makes this dish authentic..."
+                placeholder={isHi ? 'संक्षेप में बताएं कि इस व्यंजन को क्या खास बनाता है...' : 'Briefly describe what makes this dish authentic...'}
                 className="w-full px-3.5 py-2 rounded-xl bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs text-brand-charcoal dark:text-neutral-100 outline-none"
               />
             </div>
@@ -181,13 +211,15 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
             {/* Ingredients Section */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Key Ingredients</label>
+                <label className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
+                  {isHi ? 'मुख्य सामग्री' : 'Key Ingredients'}
+                </label>
                 <button
                   type="button"
                   onClick={handleAddIngredient}
                   className="text-xs font-bold text-zaayka-600 hover:underline flex items-center gap-1"
                 >
-                  <Plus className="w-3 h-3" /> Add Item
+                  <Plus className="w-3 h-3" /> {isHi ? 'सामग्री जोड़ें' : 'Add Item'}
                 </button>
               </div>
 
@@ -196,21 +228,21 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
                   <div key={idx} className="flex items-center gap-2">
                     <input
                       type="text"
-                      placeholder="Ingredient name"
+                      placeholder={isHi ? 'सामग्री का नाम' : 'Ingredient name'}
                       value={ing.name}
                       onChange={(e) => handleUpdateIngredient(idx, 'name', e.target.value)}
                       className="flex-1 px-3 py-1.5 rounded-lg bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs outline-none"
                     />
                     <input
                       type="number"
-                      placeholder="Qty"
+                      placeholder={isHi ? 'मात्रा' : 'Qty'}
                       value={ing.quantity}
                       onChange={(e) => handleUpdateIngredient(idx, 'quantity', e.target.value)}
                       className="w-16 px-2 py-1.5 rounded-lg bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs outline-none"
                     />
                     <input
                       type="text"
-                      placeholder="Unit"
+                      placeholder={isHi ? 'इकाई' : 'Unit'}
                       value={ing.unit}
                       onChange={(e) => handleUpdateIngredient(idx, 'unit', e.target.value)}
                       className="w-16 px-2 py-1.5 rounded-lg bg-neutral-50 dark:bg-brand-darkBorder/40 border border-neutral-200 dark:border-brand-darkBorder text-xs outline-none"
@@ -233,7 +265,7 @@ export default function SubmitRecipeModal({ isOpen, onClose }) {
               type="submit"
               className="w-full py-3 rounded-full bg-gradient-to-r from-zaayka-500 to-zaayka-600 hover:from-zaayka-600 hover:to-zaayka-700 text-white font-bold text-xs shadow-warm transition"
             >
-              Publish Recipe to Zaayka
+              {isHi ? 'ज़ायका पर रेसिपी प्रकाशित करें' : 'Publish Recipe to Zaayka'}
             </button>
           </form>
         )}

@@ -1886,6 +1886,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             onClose={() => setPrintModalOpen(false)}
             servings={servings}
             recipeTitle={recipe.title}
+            recipeTitleHi={getCleanRecipeTitle(recipe, 'hi')}
             dishPhoto={recipe.image_url || ''}
           />
         </Suspense>
