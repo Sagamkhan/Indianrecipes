@@ -3081,5 +3081,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/delhi-style-pani-puri.webp",
   "substitution_tip": "No semolina? Use maida puris the same way — they puff well but turn soft faster. Readymade puris work in a pinch: warm them 2 minutes in a low oven to re-crisp. For a wheat version, use a half atta, half semolina mix. Keep the pani unsalted until serving if making it well ahead — held pani loses its fresh green bite over hours."
+ },
+ {
+  "id": "rec-homestyle-pepper-rasam",
+  "slug": "homestyle-pepper-rasam",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Homestyle Tomato Pepper Rasam with Garlic",
+  "title_hi": "घर जैसा टमाटर काली मिर्च रसम (लहसुन के साथ)",
+  "description": "Homestyle tomato pepper rasam is the thin, peppery soup of Tamil Nadu: ripe tomatoes and tamarind water boiled down with crushed black pepper, cumin and garlic, then finished with a hot mustard tempering. This home version balances the tang with a pinch of jaggery and rests briefly so the spices settle. It is lighter than sambar and is sipped hot as a soup, or poured over rice with a little ghee.",
+  "description_hi": "घर जैसा टमाटर काली मिर्च रसम तमिलनाडु का पतला तीखा सूप है: पके टमाटर और इमली का पानी कुटी काली मिर्च, जीरा और लहसुन के साथ उबाला जाता है, फिर ऊपर गरम राई तड़का पड़ता है। घर की इस विधि में खटास गुड़ की चुटकी से संतुलित होती है और मसालों के बैठने के लिए थोड़ा ठहराया जाता है। यह सांबर से हल्का है और गरम सूप की तरह पिया जाता है, या थोड़े घी के साथ चावल पर डाला जाता है।",
+  "cuisine_region": "South Indian Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "Everyday Meal"
+  ],
+  "category_label": "South Indian Comfort Food",
+  "difficulty": "Easy",
+  "prep_time_mins": 10,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 70,
+  "protein_g": 2,
+  "carbs_g": 9,
+  "fat_g": 3,
+  "fiber_g": 2,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/homestyle-pepper-rasam.webp",
+  "substitution_tip": "No tamarind? Skip it when tomatoes are very ripe and tangy, and add a squeeze of lemon at the end. No fresh tomatoes? Use tomato puree from 4 tomatoes, simmered the same way. For a paruppu rasam, stir in 2 tbsp cooked toor dal water at step 2. Skip the green chilli if you prefer the pepper heat alone."
  }
 ];

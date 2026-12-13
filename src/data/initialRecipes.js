@@ -10446,6 +10446,145 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-homestyle-pepper-rasam',
+    slug: 'homestyle-pepper-rasam',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Homestyle Tomato Pepper Rasam with Garlic',
+    title_hi: 'घर जैसा टमाटर काली मिर्च रसम (लहसुन के साथ)',
+    cuisine_region: 'South Indian Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'Everyday Meal'],
+    category_label: 'South Indian Comfort Food',
+    difficulty: 'Easy',
+    prep_time_mins: 10,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 30,
+    servings: 4,
+    calories: 70,
+    protein_g: 2,
+    carbs_g: 9,
+    fat_g: 3,
+    fiber_g: 2,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/homestyle-pepper-rasam.webp',
+    description: 'Homestyle tomato pepper rasam is the thin, peppery soup of Tamil Nadu: ripe tomatoes and tamarind water boiled down with crushed black pepper, cumin and garlic, then finished with a hot mustard tempering. This home version balances the tang with a pinch of jaggery and rests briefly so the spices settle. It is lighter than sambar and is sipped hot as a soup, or poured over rice with a little ghee.',
+    description_hi: 'घर जैसा टमाटर काली मिर्च रसम तमिलनाडु का पतला तीखा सूप है: पके टमाटर और इमली का पानी कुटी काली मिर्च, जीरा और लहसुन के साथ उबाला जाता है, फिर ऊपर गरम राई तड़का पड़ता है। घर की इस विधि में खटास गुड़ की चुटकी से संतुलित होती है और मसालों के बैठने के लिए थोड़ा ठहराया जाता है। यह सांबर से हल्का है और गरम सूप की तरह पिया जाता है, या थोड़े घी के साथ चावल पर डाला जाता है।',
+    substitution_tip: 'No tamarind? Skip it when tomatoes are very ripe and tangy, and add a squeeze of lemon at the end. No fresh tomatoes? Use tomato puree from 4 tomatoes, simmered the same way. For a paruppu rasam, stir in 2 tbsp cooked toor dal water at step 2. Skip the green chilli if you prefer the pepper heat alone.',
+    finishing_notes: {
+      best_served_with: 'As a hot soup before a meal, or poured over steamed rice with a drizzle of ghee. A plain thoran or curry on the side makes it a complete South Indian meal.',
+      storage_and_reheating: 'Rasam keeps 2 days refrigerated in a sealed box. Reheat on low heat until steaming — do not boil hard, or the pepper flavour turns harsh.'
+    },
+    ingredients: [
+      { name_en: 'Tomatoes, ripe and chopped (4 medium, 400 g)', name_hi: 'पके टमाटर, कटे हुए (4 मध्यम, 400 ग्राम)', quantity: 400, unit: 'g', cost_name: 'tomato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Tamarind (lemon-size ball, 20 g), soaked in 1 katori warm water', name_hi: 'इमली (नींबू बराबर गोला, 20 ग्राम), 1 कटोरी गुनगुने पानी में भिगोएँ', quantity: 20, unit: 'g', cost_name: 'tamarind', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Water (4 katori, 1000 ml)', name_hi: 'पानी (4 कटोरी, 1000 मिली)', quantity: 1000, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Garlic cloves, crushed (6 cloves, 18 g)', name_hi: 'लहसुन कलियाँ, कुटी हुई (6 कलियाँ, 18 ग्राम)', quantity: 18, unit: 'g', cost_name: 'garlic', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Black peppercorns, coarsely crushed (1 tbsp, 7 g)', name_hi: 'काली मिर्च, मोटी कुटी (1 बड़ा चम्मच, 7 ग्राम)', quantity: 7, unit: 'g', cost_name: 'black pepper', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Cumin seeds (2 tsp, 8 g), divided between rasam mix and tempering', name_hi: 'जीरा (2 छोटे चम्मच, 8 ग्राम), रसम मिश्रण और तड़के में बाँटकर', quantity: 8, unit: 'g', cost_name: 'cumin', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Turmeric powder (1/4 tsp, 0.5 g)', name_hi: 'हल्दी पाउडर (1/4 छोटा चम्मच, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'turmeric', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Salt (1 tsp, 6 g), adjust to taste', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), स्वाद अनुसार', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Jaggery, grated (1 tsp, 5 g), optional', name_hi: 'गुड़, कद्दूकस किया (1 छोटा चम्मच, 5 ग्राम), चाहें तो', quantity: 5, unit: 'g', cost_name: 'jaggery', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Toor dal, cooked soft and thinned (optional, 2 tbsp cooked dal, 30 g)', name_hi: 'तूर दाल, नरम पकी और पतली (वैकल्पिक, 2 बड़े चम्मच पकी दाल, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'toor dal', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Green chilli, slit (1 piece, 5 g), optional', name_hi: 'हरी मिर्च, चीरा लगा (1 पीस, 5 ग्राम), चाहें तो', quantity: 5, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Oil for tempering (1 tbsp, 15 ml)', name_hi: 'तड़के के लिए तेल (1 बड़ा चम्मच, 15 मिली)', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Mustard seeds (1 tsp, 4 g)', name_hi: 'राई (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'mustard seeds', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Dried red chillies (2 pieces, 4 g)', name_hi: 'सूखी लाल मिर्च (2 पीस, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'red chilli', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Curry leaves (8-10 leaves, 2 g)', name_hi: 'करी पत्ता (8-10 पत्ते, 2 ग्राम)', quantity: 2, unit: 'g', cost_name: 'curry leaves', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Asafoetida, hing (1 pinch, 0.5 g)', name_hi: 'हींग (1 चुटकी, 0.5 ग्राम)', quantity: 0.5, unit: 'g', cost_name: 'asafoetida', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Coriander leaves, chopped (1 tbsp, 4 g)', name_hi: 'हरा धनिया, कटा (1 बड़ा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (about 1 litre rasam) in India as of December 2026: about ₹60–₹150. Tomatoes and tamarind make up most of the cost; pepper, garlic and tempering spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (लगभग 1 लीटर रसम) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹60–₹150। मुख्य खर्च टमाटर और इमली का है; काली मिर्च, लहसुन और तड़के के मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Crush the pepper mix and boil tomatoes',
+        title_hi: 'काली मिर्च मिश्रण कूटें और टमाटर उबालें',
+        time_display: '10 mins boiling',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Crush 7 g peppercorns, half the cumin (4 g) and the garlic cloves to a coarse paste. Boil the chopped tomatoes with the tamarind pulp water, turmeric and the crushed mix in a pot for 8 to 10 minutes, mashing the tomatoes with the back of a ladle until soft and pulpy.',
+        instruction_hi: '7 ग्राम काली मिर्च, आधा जीरा (4 ग्राम) और लहसुन मोटा कूट लें। कटे टमाटर इमली के रस, हल्दी और कुटे मिश्रण के साथ बर्तन में 8-10 मिनट उबालें, टमाटर करछुल की पीठ से मसलेकर नरम लुगदी बनाएँ।',
+        tip_en: 'Coarse-crushing, not powdering, keeps pepper flecks floating — that burst in each sip is the point of rasam.',
+        tip_hi: 'मोटा कूटने से (पाउडर नहीं) मिर्च के कण तैरते हैं — हर घूंट में वह तीखापन ही रसम की पहचान है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Add water and simmer till frothy',
+        title_hi: 'पानी डालकर झाग आने तक उबालें',
+        time_display: '10 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Add 1 litre water, salt and jaggery. If using, stir in the cooked toor dal water now. Simmer on medium-low heat for 8 to 10 minutes until a light froth forms on top and the raw tomato smell is gone. Do not boil vigorously — rasam turns harsh if boiled hard.',
+        instruction_hi: '1 लीटर पानी, नमक और गुड़ डालें। चाहें तो अब पकी तूर दाल का पानी मिलाएँ। मध्यम-धीमी आंच पर 8-10 मिनट उबालें जब तक ऊपर हल्का झाग आए और कच्ची टमाटर महक चली जाए। तेज़ उबाल न करें — ज़्यादा उबालने से रसम कड़वी हो जाती है।',
+        tip_en: 'A gentle froth plus two minutes off the boil at the end keeps the pepper aromatic instead of harsh.',
+        tip_hi: 'हल्का झाग और अंत में दो मिनट आंच से उतारना मिर्च को कड़वा बनाए बिना खुशबूदार रखता है।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Temper with mustard and curry leaves',
+        title_hi: 'राई-कढ़ी पत्ते का तड़का लगाएँ',
+        time_display: '2 mins tempering',
+        heat_level: 'Medium flame',
+        timer_seconds: 120,
+        instruction_en: 'Heat the oil in a small pan. Add mustard seeds and the remaining cumin and let them splutter, then add dried red chillies, curry leaves, asafoetida and green chilli. Fry a few seconds until fragrant and pour everything over the rasam at once.',
+        instruction_hi: 'छोटे पैन में तेल गरम करें। राई और बचा जीरा डालकर चटकाएँ, फिर सूखी लाल मिर्च, करी पत्ता, हींग और हरी मिर्च डालें। खुशबू आने तक कुछ सेकंड भूनकर सब तुरंत रसम पर डालें।',
+        tip_en: 'Mustard must splutter fully before the chillies go in — watch for the crackle, not the colour.',
+        tip_hi: 'मिर्च डालने से पहले राई पूरी तरह चटकनी चाहिए — रंग नहीं, चटक देखें।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Rest and serve hot',
+        title_hi: 'ठहराएँ और गरम परोसें',
+        time_display: '2 mins',
+        heat_level: 'No heat',
+        timer_seconds: 120,
+        instruction_en: 'Cover and rest 2 minutes so the tempering settles. Stir in the coriander leaves, taste for salt and tang, and adjust with a little more salt or jaggery if needed. Serve very hot, as a soup or poured over rice.',
+        instruction_hi: 'ढककर 2 मिनट रखें ताकि तड़का बैठ जाए। धनिया मिलाएँ, नमक-खटास चखकर ज़रूरत हो तो ठीक करें। सूप की तरह या चावल पर डालकर बहुत गरम परोसें।',
+        tip_en: 'If serving over rice, add the tempering-side rasam first and plain rasam after — the first ladle carries the flavour.',
+        tip_hi: 'चावल पर परोसें तो पहले तड़के वाला रसम डालें, फिर सादा — पहला करछुल स्वाद ले जाता है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Rasam tastes harsh or bitter', cause_en: 'Boiled too hard, or pepper powdered too fine', fix_en: 'Stop boiling, rest 5 minutes, and balance with a pinch of jaggery and a splash of hot water.' },
+      { problem_en: 'Rasam too sour', cause_en: 'Tomatoes or tamarind too strong', fix_en: 'Balance with 1/2 tsp jaggery and a splash of water; next time use half the tamarind.' },
+      { problem_en: 'Rasam too thin and flavourless', cause_en: 'Too much water, or spices not rested', fix_en: 'Simmer 3 to 4 minutes more to reduce slightly, rest covered 5 minutes, and adjust salt.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Tamarind', item_hi: 'इमली', substitute_en: 'Extra tomato (increase to 500 g), no tamarind', substitute_hi: 'ज़्यादा टमाटर (500 ग्राम तक), बिना इमली', taste_impact_en: 'Tangier tomato flavour, lighter depth', taste_impact_hi: 'टमाटर का स्वाद गहरा, मूल गहराई कम' },
+      { item_en: 'Toor dal (optional)', item_hi: 'तूर दाल (वैकल्पिक)', substitute_en: 'Skip the dal water entirely', substitute_hi: 'दाल का पानी पूरी तरह छोड़ें', taste_impact_en: 'Pure thin rasam, lighter body', taste_impact_hi: 'बिल्कुल पतला रसम, शरीर हल्का' },
+      { item_en: 'Oil tempering', item_hi: 'तेल तड़का', substitute_en: 'Ghee tempering, same quantity', substitute_hi: 'घी तड़का, समान मात्रा', taste_impact_en: 'Rounder aroma, richer finish', taste_impact_hi: 'खुशबू भरपूर, अंत गहरा' }
+    ],
+    storage_reheating: {
+      fridge_days: 2,
+      freezer_months: 0,
+      reheating_instructions_en: 'Refrigerate in a sealed container for up to 2 days. Reheat on low heat until steaming but do not boil hard, or the pepper turns harsh. Stir in fresh coriander before serving.',
+      reheating_instructions_hi: 'बंद डिब्बे में 2 दिन तक फ्रिज में रखें। धीमी आंच पर भाप आने तक गर्म करें, तेज़ उबाल न करें वरना मिर्च कड़वी हो जाएगी। परोसने से पहले ताज़ा धनिया मिलाएँ।'
+    },
+    serving_suggestions_en: 'Sip hot as a soup, or pour over steamed rice with a drizzle of ghee. Pairs well with a simple curry or thoran on the side.',
+    serving_suggestions_hi: 'गरम सूप की तरह पिएँ, या थोड़ा घी डालकर चावल पर डालें। साथ में साधारण सब्ज़ी या थोरन अच्छा चलता है।',
+    faqs_en: [
+      'What is the difference between rasam and sambar? Sambar is thicker, made with cooked dal and vegetables. Rasam is a thin soup flavoured mainly with pepper, cumin, garlic and tamarind-tomato tang.',
+      'Can I make rasam without tamarind? Yes, with very ripe tomatoes as here. Add a squeeze of lemon at the end if more tang is needed.',
+      'Why does my rasam taste bitter? Usually it boiled too hard, or the pepper was powdered fine instead of coarse-crushed. Simmer gently, rest covered, and balance with jaggery.',
+      'Can I add cooked dal? Yes — 2 tbsp of thinned cooked toor dal water at step 2 makes paruppu rasam, slightly thicker and heartier.',
+      'How long does rasam keep? Up to 2 days refrigerated. Reheat gently to steaming without a hard boil, and add fresh coriander before serving.'
+    ],
+    faqs_hi: [
+      'रसम और सांबर में क्या अंतर है? सांबर गाढ़ा होता है, पकी दाल और सब्ज़ियों के साथ बनता है। रसम पतला सूप है जिसमें मुख्य स्वाद काली मिर्च, जीरा, लहसुन और इमली-टमाटर की खटास का होता है।',
+      'क्या बिना इमली रसम बना सकते हैं? हां, यहाँ जैसे बहुत पके टमाटर से। ज़्यादा खटास चाहिए तो अंत में नींबू निचोड़ें।',
+      'मेरा रसम कड़वा क्यों लगता है? आमतौर पर वह तेज़ उबल गया होता है, या मिर्च मोटी कूटने की जगह बारीक पाउडर होती है। धीरे उबालें, ढककर रखें, और गुड़ से संतुलन करें।',
+      'क्या पकी दाल मिला सकते हैं? हां — चरण 2 में 2 बड़े चम्मच पतली पकी तूर दाल का पानी मिलाने से परुप्पु रसम बनता है, थोड़ा गाढ़ा और भरपूर।',
+      'रसम कितने दिन चलता है? फ्रिज में 2 दिन तक। तेज़ उबाल बिना धीरे-धीरे भाप आने तक गर्म करें, और परोसने से पहले ताज़ा धनिया मिलाएँ।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({
