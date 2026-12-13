@@ -14,7 +14,7 @@
     "check:times": "node scripts/check-times.js",
     "check:ratings": "node scripts/check-ratings.js",
     "validate:jsonld": "node scripts/validate-recipe-jsonld.mjs",
-    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js && node scripts/check-content.js && node scripts/check-count.js && node scripts/check-redirects.js && node scripts/check-redirect-chains.mjs && node scripts/check-drafts.js && node scripts/validate-recipe-jsonld.mjs",
+    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js && node scripts/check-content.js && node scripts/check-count.js && node scripts/check-redirects.js && node scripts/check-redirect-chains.mjs && node scripts/check-q-noindex.mjs && node scripts/check-drafts.js && node scripts/validate-recipe-jsonld.mjs",
     "audit:images": "node scripts/audit-images.mjs",
     "photo-briefs": "node scripts/generate-photo-briefs.mjs",
     "photos:intake": "node scripts/intake-photos.mjs",
@@ -24,6 +24,7 @@
     "check:count": "node scripts/check-count.js",
     "check:redirects": "node scripts/check-redirects.js",
     "check:redirect-chains": "node scripts/check-redirect-chains.mjs",
+    "check:q-noindex": "node scripts/check-q-noindex.mjs",
     "check:drafts": "node scripts/check-drafts.js"
   },
   "dependencies": {
