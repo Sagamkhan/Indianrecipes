@@ -1,16 +1,18 @@
 # Replacing AI placeholder photos with real photos
 
-**Inventory (2026-12-13):** 75 recipes — **7 real photos**, **67 AI-generated placeholders**,
-**1 designed placeholder card** (`masoor-dal-tadka`, no photo exists yet).
+**Inventory (2026-12-13):** 76 recipes — **7 real photos**, **67 AI-generated placeholders**,
+**2 designed placeholder cards** (`masoor-dal-tadka`, `homestyle-vegetable-sambar`;
+no photo exists yet for either).
 
 - **Real photos (keep):** `besan-ladoo`, `butter-chicken`, `crispy-samosa`,
   `hyderabadi-dum-biryani`, `mawa-gujiya`, `mix-veg-sabzi`, `paneer-butter-masala`
 - **AI placeholder (replace):** the other 67 — each has its own shoot brief in
   [`briefs.md`](briefs.md) (vessel, surface, angle, light, props).
-- **Designed placeholder card (replace):** `masoor-dal-tadka` shows a generated
-  "Photo coming soon" card instead of a dish photo — its shoot brief is also in
-  [`briefs.md`](briefs.md); once a real photo is dropped in, the intake overwrites
-  the card like any other placeholder.
+- **Designed placeholder cards (replace):** `masoor-dal-tadka` and
+  `homestyle-vegetable-sambar` show generated "Photo coming soon" cards instead
+  of a dish photo — their shoot briefs are also in [`briefs.md`](briefs.md); once
+  a real photo is dropped in, the intake overwrites the card like any other
+  placeholder.
 
 ## Delivery workflow
 
