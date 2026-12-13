@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'gujarati-methi-thepla': 'Gujarati Methi Thepla with Fenugreek Leaves',
   'homestyle-rava-upma': 'Homestyle Rava Upma with Vegetables',
   'homestyle-pepper-rasam': 'Homestyle Tomato Pepper Rasam with Garlic',
   'delhi-style-pani-puri': 'Delhi Style Pani Puri with Semolina Puris & Mint Pani',
@@ -79,6 +80,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'gujarati-methi-thepla': 'गुजराती मेथी थेपला (मेथी के पत्तों के साथ)',
   'homestyle-rava-upma': 'घर जैसा रवा उपमा (सब्ज़ियों के साथ)',
   'homestyle-pepper-rasam': 'घर जैसा टमाटर काली मिर्च रसम (लहसुन के साथ)',
   'delhi-style-pani-puri': 'दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ)',
@@ -145,6 +147,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'gujarati-methi-thepla': 'गेहूं के आटे में ताज़ी मेथी, दही और तिल गूंथकर पतला बेलकर तेल से सेंका जाता है। नरम थेपले दही-अचार के साथ गरम परोसें, सफ़र के लिए भी बढ़िया।',
   'homestyle-rava-upma': 'भुनी सूजी को उबलते पानी में प्याज, गाजर, मटर और राई तड़के के साथ पकाकर नरम फूला उपमा बनता है। नारियल चटनी या अचार के साथ गरम परोसें।',
   'homestyle-pepper-rasam': 'पके टमाटर और इमली का पानी कुटी काली मिर्च, जीरा और लहसुन के साथ उबालकर ऊपर राई तड़का लगाया जाता है। पतला तीखा सूप, चावल या सूप की तरह गरम परोसें।',
   'delhi-style-pani-puri': 'सूजी की कुरकुरी पूरियों में मसालेदार आलू-चना भरावन और इमली चटनी भरकर ठंडा पुदीना पानी डाला जाता है। परोसते ही खाएँ, पूरियाँ जल्दी नरम पड़ जाती हैं।',

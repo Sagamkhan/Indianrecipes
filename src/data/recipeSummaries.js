@@ -3151,5 +3151,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/homestyle-rava-upma.webp",
   "substitution_tip": "No fine rava? Use coarse semolina the same way and add 2 minutes more resting. For a wheat version, use broken wheat dalia and increase water by half a katori. Skip the tomato for a paler, classic white upma. Curd on the side tempers the green chilli heat well."
+ },
+ {
+  "id": "rec-gujarati-methi-thepla",
+  "slug": "gujarati-methi-thepla",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Gujarati Methi Thepla with Fenugreek Leaves",
+  "title_hi": "गुजराती मेथी थेपला (मेथी के पत्तों के साथ)",
+  "description": "Gujarati methi thepla is the beloved thin fenugreek flatbread of Gujarat: fresh methi leaves kneaded right into whole wheat dough with curd, spices and sesame, rolled paper-thin and roasted with a little oil until soft with brown spots. This home version keeps the dough soft with curd so the theplas stay pliable for days — the reason they are the classic travel and tiffin food of Gujarat. Serve warm with curd, pickle or a dollop of butter tea-time style.",
+  "description_hi": "गुजराती मेथी थेपला गुजरात की प्यारी पतली मेथी रोटी है: ताज़े मेथी पत्ते गेहूं के आटे में दही, मसालों और तिल के साथ गूंथे जाते हैं, कागज़-सा पतला बेलकर थोड़े तेल से नरम भूरे धब्बों तक सेंका जाता है। घर की इस विधि में दही से आटा नरम रखा जाता है ताकि थेपले दिनों तक मुलायम रहें — यही कारण है कि ये गुजरात का क्लासिक सफ़र और टिफिन खाना हैं। दही, अचार या चाय के साथ गरम परोसें।",
+  "cuisine_region": "Gujarati Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Gujarati Snacks & Breakfast",
+  "difficulty": "Easy",
+  "prep_time_mins": 20,
+  "cook_time_mins": 15,
+  "cook_time_display": "15 min",
+  "servings": 4,
+  "calories": 260,
+  "protein_g": 7,
+  "carbs_g": 40,
+  "fat_g": 8,
+  "fiber_g": 6,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/gujarati-methi-thepla.webp",
+  "substitution_tip": "No fresh methi? Use 2 tbsp dried kasuri methi soaked in warm water 10 minutes, squeezed dry. No curd? Knead with water and 1 tsp extra oil — texture will be slightly firmer. For a no-garlic version, skip ginger and green chilli. Whole wheat can be half maida for a softer bite, though theplas keep best with all atta."
  }
 ];

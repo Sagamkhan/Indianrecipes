@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'gujarati-methi-thepla': {
+    en: {
+      title: 'Gujarati Methi Thepla Recipe | Zaayka',
+      description: 'Make soft Gujarati methi thepla at home with fenugreek leaves kneaded into whole wheat dough, rolled thin, roasted with oil. Serve with curd and pickle!'
+    },
+    hi: {
+      title: 'गुजराती मेथी थेपला रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ नरम गुजराती मेथी थेपला — गेहूं के आटे में मेथी गूंथकर पतला बेलकर तेल से सेंका हुआ। दही और अचार के साथ गरम परोसें!'
+    }
+  },
   'homestyle-rava-upma': {
     en: {
       title: 'Homestyle Rava Upma Recipe | Zaayka',
