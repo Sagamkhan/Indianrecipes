@@ -10,7 +10,8 @@
 ### Change table (applied)
 | Field | Before | After |
 |---|---|---|
-| HI `RECIPE_HI_MISTAKES[2].desc` | `…गैस बंद करने के बाद 8-10 मिनट तक ढककर रखने से मसालों की खुशबू…` | `…गैस बंद करने के बाद थोड़ी देर ढककर रखने से मसालों की खुशबू…` |
+| HI `RECIPE_HI_MISTAKES[2].title` | `3. गैस बंद करने के बाद रेस्टिंग समय (दम) जरूर दें` | `3. पकाने के बाद थोड़ा रेस्ट दें` (via merged `fix/hindi-text-quality-20261211`) |
+| HI `RECIPE_HI_MISTAKES[2].desc` | `…गैस बंद करने के बाद 8-10 मिनट तक ढककर रखने से मसालों की खुशबू…` | `रेसिपी में बताए अनुसार पकाने के बाद ढककर कुछ मिनट रखें ताकि स्वाद और नमी अच्छे से मिल जाएँ…` (final: merged `fix/hindi-text-quality-20261211` version — defers to each recipe's own time, fully resolving the 2-min vs 8-10-min conflict) |
 | EN `kitchenMistakes[2].desc` | `Resist lifting the lid or serving the second heat turns off. Giving the dish 8–10 minutes to rest…` (also garbled) | `Do not lift the lid or serve the moment the heat turns off. Letting the dish rest covered for a few minutes…` |
 
 - Titles, recipe steps, ingredients, quantities, URLs, and JSON-LD fields: **unchanged**.
