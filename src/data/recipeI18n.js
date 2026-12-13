@@ -125,7 +125,7 @@ export const RECIPE_HI_MISTAKES = [
   },
   {
     title: '3. गैस बंद करने के बाद रेस्टिंग समय (दम) जरूर दें',
-    desc: 'सब्जी या बिरयानी बनते ही तुरंत ढक्कन न खोलें। गैस बंद करने के बाद 8-10 मिनट तक ढककर रखने से मसालों की खुशबू पूरी डिश में एकसार बैठ जाती है।'
+    desc: 'सब्जी या बिरयानी बनते ही तुरंत ढक्कन न खोलें। गैस बंद करने के बाद थोड़ी देर ढककर रखने से मसालों की खुशबू पूरी डिश में एकसार बैठ जाती है।'
   }
 ];
 
@@ -867,7 +867,7 @@ export function getLocalizedRecipe(recipe, lang = 'en') {
     },
     {
       title: '3. The Essential Resting Phase',
-      desc: 'Resist lifting the lid or serving the second heat turns off. Giving the dish 8–10 minutes to rest allows proteins to tenderize and rich spice oils to settle smoothly.'
+      desc: 'Do not lift the lid or serve the moment the heat turns off. Letting the dish rest covered for a few minutes allows proteins to tenderize and rich spice oils to settle smoothly.'
     }
   ];
 
