@@ -4,6 +4,7 @@ import {
   CheckCircle2, Circle, Flame, Sparkles, Eye, Volume2, VolumeX, Lightbulb, Clock, Bell, BellOff, ArrowLeft
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getCleanRecipeTitle } from '../data/recipeTitlesI18n';
 import CookingCelebrationModal from './CookingCelebrationModal';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { 
@@ -19,7 +20,8 @@ const confetti = (opts) => import('canvas-confetti').then((m) => m.default?.(opt
 const recordCookedMeal = (payload) => import('../lib/supabase').then((m) => m.recordCookedMeal?.(payload)).catch(() => {});
 
 export default function CookingModeModal({ recipe, onClose }) {
-  const { t } = useLanguage();
+  const { t, currentLang } = useLanguage() || { t: (k, d) => d || k, currentLang: 'en' };
+  const isHi = currentLang === 'hi';
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [checkedIngredients, setCheckedIngredients] = useState({});
   const [wakeLockActive, setWakeLockActive] = useState(false);
@@ -206,10 +208,10 @@ export default function CookingModeModal({ recipe, onClose }) {
           <button
             onClick={onClose}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#C2410C] hover:bg-[#FCEEE3] border border-[#F3E5D8] font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer shrink-0"
-            title="Return to recipe"
+            title={isHi ? 'रेसिपी पर वापस जाएं' : 'Return to recipe'}
           >
             <ArrowLeft className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>← Back</span>
+            <span>{isHi ? '← वापस' : '← Back'}</span>
           </button>
 
           <ZaaykaEmblem className="h-8 w-auto object-contain hidden sm:block shrink-0" />
@@ -227,13 +229,13 @@ export default function CookingModeModal({ recipe, onClose }) {
           {wakeLockActive && (
             <span className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-medium">
               <Eye className="w-3.5 h-3.5" />
-              {t('wakeLockActive', 'Screen Awake')}
+              {isHi ? 'स्क्रीन चालू' : t('wakeLockActive', 'Screen Awake')}
             </span>
           )}
           <button
             onClick={onClose}
             className="p-2 rounded-xl bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 transition"
-            title="Exit Cooking Mode"
+            title={isHi ? 'रसोई मोड बंद करें' : 'Exit Cooking Mode'}
           >
             <X className="w-5 h-5" />
           </button>
@@ -243,8 +245,8 @@ export default function CookingModeModal({ recipe, onClose }) {
       {/* Progress Bar */}
       <div className="my-3">
         <div className="flex justify-between text-xs text-neutral-400 font-medium mb-1">
-          <span>{t('step', 'Step')} {currentStepIndex + 1} of {totalSteps}</span>
-          <span>{progressPercent}% Complete</span>
+          <span>{t('step', 'Step')} {currentStepIndex + 1} {isHi ? 'में से' : 'of'} {totalSteps}</span>
+          <span>{progressPercent}% {isHi ? 'पूर्ण' : 'Complete'}</span>
         </div>
         <div className="w-full h-2 bg-neutral-800 rounded-full overflow-hidden">
           <div 
@@ -273,7 +275,7 @@ export default function CookingModeModal({ recipe, onClose }) {
               <Lightbulb className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">
-                  {t('chefTip', "Chef's Secret Tip")}
+                  {isHi ? 'शेफ का खास सुझाव' : t('chefTip', "Chef's Secret Tip")}
                 </span>
                 <p className="text-sm text-amber-100 mt-0.5">
                   {currentStep.tip}
@@ -302,9 +304,9 @@ export default function CookingModeModal({ recipe, onClose }) {
                   <div>
                     <span className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold block">
                       {isAlarmRinging 
-                        ? '🔔 Alarm Ringing!' 
+                        ? (isHi ? '🔔 अलार्म बज रहा है!' : '🔔 Alarm Ringing!')
                         : isTimerRunning 
-                        ? t('timerRunning', 'Timer Running') 
+                        ? (isHi ? 'टाइमर चल रहा है' : t('timerRunning', 'Timer Running'))
                         : t('startTimer', 'Audio Timer')}
                     </span>
                     <span className="font-mono text-3xl font-black text-white tracking-wider">
@@ -320,7 +322,7 @@ export default function CookingModeModal({ recipe, onClose }) {
                       className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg active:scale-95 animate-bounce"
                     >
                       <BellOff className="w-4 h-4" />
-                      <span>Stop Alarm</span>
+                      <span>{isHi ? 'अलार्म बंद करें' : 'Stop Alarm'}</span>
                     </button>
                   ) : (
                     <button
@@ -332,14 +334,18 @@ export default function CookingModeModal({ recipe, onClose }) {
                       }`}
                     >
                       {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
-                      <span>{isTimerRunning ? t('timerPaused', 'Pause') : 'Start'}</span>
+                      <span>
+                        {isHi
+                          ? (isTimerRunning ? 'रोकें' : 'शुरू करें')
+                          : (isTimerRunning ? t('timerPaused', 'Pause') : 'Start')}
+                      </span>
                     </button>
                   )}
 
                   <button
                     onClick={() => handleResetTimer(currentStep.timer_seconds)}
                     className="p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition"
-                    title="Reset Timer"
+                    title={isHi ? 'टाइमर रीसेट करें' : 'Reset Timer'}
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -353,13 +359,13 @@ export default function CookingModeModal({ recipe, onClose }) {
                     onClick={() => handleAddSeconds(60)}
                     className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-[11px] font-semibold transition"
                   >
-                    +1m
+                    {isHi ? '+1 मिनट' : '+1m'}
                   </button>
                   <button
                     onClick={() => handleAddSeconds(300)}
                     className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-[11px] font-semibold transition"
                   >
-                    +5m
+                    {isHi ? '+5 मिनट' : '+5m'}
                   </button>
                 </div>
 
@@ -370,7 +376,9 @@ export default function CookingModeModal({ recipe, onClose }) {
                       tickSoundEnabled ? 'bg-orange-950/60 text-orange-300 border border-orange-700/50' : 'bg-neutral-800 text-neutral-500'
                     }`}
                   >
-                    Tick: {tickSoundEnabled ? 'ON' : 'OFF'}
+                    {isHi
+                      ? `टिक: ${tickSoundEnabled ? 'चालू' : 'बंद'}`
+                      : `Tick: ${tickSoundEnabled ? 'ON' : 'OFF'}`}
                   </button>
                   <button
                     onClick={() => {
@@ -380,7 +388,7 @@ export default function CookingModeModal({ recipe, onClose }) {
                     className={`p-1.5 rounded-lg text-xs transition ${
                       !masterMute ? 'bg-emerald-950/60 text-emerald-300' : 'bg-rose-950/60 text-rose-300'
                     }`}
-                    title="Mute/Unmute"
+                    title={isHi ? 'म्यूट/अनम्यूट' : 'Mute/Unmute'}
                   >
                     {masterMute ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                   </button>
@@ -396,10 +404,10 @@ export default function CookingModeModal({ recipe, onClose }) {
           <div className="flex items-center justify-between mb-3 border-b border-neutral-800 pb-2">
             <span className="text-xs font-bold text-neutral-300 uppercase tracking-wider flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              {t('ingredients', 'Ingredients Checklist')}
+              {isHi ? 'सामग्री सूची' : t('ingredients', 'Ingredients Checklist')}
             </span>
             <span className="text-[11px] text-neutral-500">
-              {Object.values(checkedIngredients).filter(Boolean).length} / {recipe.ingredients.length} Added
+              {Object.values(checkedIngredients).filter(Boolean).length} / {recipe.ingredients.length} {isHi ? 'तैयार' : 'Added'}
             </span>
           </div>
 
@@ -489,6 +497,7 @@ export default function CookingModeModal({ recipe, onClose }) {
           onClose();
         }}
         recipeTitle={recipe.title}
+        recipeTitleHi={getCleanRecipeTitle(recipe, 'hi')}
         servings={recipe.servings || 4}
         totalSteps={totalSteps}
         dishPhoto={recipe.image_url}

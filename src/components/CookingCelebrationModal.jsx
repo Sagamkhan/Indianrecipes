@@ -3,10 +3,13 @@ import {
   Sparkles, Camera, CheckCircle2, Trophy, Clock, Users, 
   ArrowRight, X, Heart, ChefHat, History, Share2
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+
 export default function CookingCelebrationModal({
   isOpen,
   onClose,
   recipeTitle = 'Hyderabadi Dum Biryani',
+  recipeTitleHi = '',
   servings = 5,
   totalSteps = 6,
   dishPhoto = '',
@@ -14,6 +17,8 @@ export default function CookingCelebrationModal({
   onViewHistory,
   onGoHome
 }) {
+  const { currentLang } = useLanguage() || { currentLang: 'en' };
+  const isHi = currentLang === 'hi';
   useEffect(() => {
     if (!isOpen) return;
     let cancelled = false;
@@ -56,7 +61,7 @@ export default function CookingCelebrationModal({
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-            title="Close"
+            title={isHi ? 'बंद करें' : 'Close'}
           >
             <X className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -69,13 +74,17 @@ export default function CookingCelebrationModal({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-extrabold uppercase tracking-widest text-orange-100">
               <Sparkles className="w-3.5 h-3.5 fill-current" />
-              <span>DISH READY • SHABAASH!</span>
+              <span>{isHi ? 'पकवान तैयार • शाबाश!' : 'DISH READY • SHABAASH!'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-tight pt-1">
-              You Cooked {recipeTitle}!
+              {isHi
+                ? `${recipeTitleHi || recipeTitle} बनकर तैयार है!`
+                : `You Cooked ${recipeTitle}!`}
             </h2>
             <p className="text-xs sm:text-sm text-orange-100 font-medium">
-              A mouth-watering feast made with love & authentic Indian zaayka.
+              {isHi
+                ? 'प्यार और असली भारतीय ज़ायके के साथ बना एक स्वादिष्ट पकवान।'
+                : 'A mouth-watering feast made with love & authentic Indian zaayka.'}
             </p>
           </div>
         </div>
@@ -87,20 +96,20 @@ export default function CookingCelebrationModal({
           <div className="grid grid-cols-3 gap-2.5">
             <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 text-center shadow-xs">
               <Users className="w-4 h-4 mx-auto text-[#F97316] mb-1" />
-              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Servings</div>
-              <div className="text-sm font-black text-neutral-800 dark:text-neutral-100">{servings} People</div>
+              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">{isHi ? 'सर्विंग्स' : 'Servings'}</div>
+              <div className="text-sm font-black text-neutral-800 dark:text-neutral-100">{servings} {isHi ? 'लोग' : 'People'}</div>
             </div>
 
             <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 text-center shadow-xs">
               <CheckCircle2 className="w-4 h-4 mx-auto text-emerald-500 mb-1" />
-              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Steps Done</div>
-              <div className="text-sm font-black text-neutral-800 dark:text-neutral-100">{totalSteps}/{totalSteps} Completed</div>
+              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">{isHi ? 'पूर्ण चरण' : 'Steps Done'}</div>
+              <div className="text-sm font-black text-neutral-800 dark:text-neutral-100">{totalSteps}/{totalSteps} {isHi ? 'पूर्ण' : 'Completed'}</div>
             </div>
 
             <div className="p-3 rounded-2xl bg-white dark:bg-neutral-800 border border-orange-100 dark:border-neutral-700 text-center shadow-xs">
               <ChefHat className="w-4 h-4 mx-auto text-amber-500 mb-1" />
-              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Mastery</div>
-              <div className="text-sm font-black text-emerald-600 dark:text-emerald-400">Pro Chef ⭐</div>
+              <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">{isHi ? 'कौशल' : 'Mastery'}</div>
+              <div className="text-sm font-black text-emerald-600 dark:text-emerald-400">{isHi ? 'प्रो शेफ ⭐' : 'Pro Chef ⭐'}</div>
             </div>
           </div>
 
@@ -111,7 +120,11 @@ export default function CookingCelebrationModal({
                 <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
               </span>
               <span className="font-semibold">
-                Saved to your <strong>Cooking History</strong>
+                {isHi ? (
+                  <>आपके <strong>रसोई इतिहास</strong> में सहेजा गया</>
+                ) : (
+                  <>Saved to your <strong>Cooking History</strong></>
+                )}
               </span>
             </div>
             {onViewHistory && (
@@ -119,7 +132,7 @@ export default function CookingCelebrationModal({
                 onClick={onViewHistory}
                 className="font-bold underline hover:text-emerald-700 dark:hover:text-emerald-300 text-[11px] shrink-0 ml-2"
               >
-                View History
+                {isHi ? 'इतिहास देखें' : 'View History'}
               </button>
             )}
           </div>
@@ -134,10 +147,12 @@ export default function CookingCelebrationModal({
               className="w-full py-4 px-5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 active:scale-[0.98] transition flex items-center justify-center gap-2.5"
             >
               <Camera className="w-5 h-5 stroke-[2.5]" />
-              <span>📸 Take a Photo & Rate Your Dish ("I Made This!")</span>
+              <span>{isHi ? '📸 फोटो लें और अपनी डिश को रेट करें ("मैंने यह बनाया!")' : '📸 Take a Photo & Rate Your Dish ("I Made This!")'}</span>
             </button>
             <p className="text-center text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
-              Upload a real photo from your camera or gallery to inspire other home chefs!
+              {isHi
+                ? 'अन्य होम शेफ को प्रेरित करने के लिए अपने कैमरे या गैलरी से असली फोटो अपलोड करें!'
+                : 'Upload a real photo from your camera or gallery to inspire other home chefs!'}
             </p>
           </div>
 
@@ -149,7 +164,7 @@ export default function CookingCelebrationModal({
                 className="flex-1 py-2.5 px-3 rounded-xl bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 font-bold text-xs border border-neutral-200 dark:border-neutral-700 transition flex items-center justify-center gap-1.5"
               >
                 <History className="w-3.5 h-3.5 text-[#F97316]" />
-                <span>Cooking History</span>
+                <span>{isHi ? 'रसोई इतिहास' : 'Cooking History'}</span>
               </button>
             )}
 
@@ -161,7 +176,7 @@ export default function CookingCelebrationModal({
               }}
               className="flex-1 py-2.5 px-3 rounded-xl bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 font-bold text-xs border border-neutral-200 dark:border-neutral-700 transition flex items-center justify-center gap-1.5"
             >
-              <span>Explore More Recipes</span>
+              <span>{isHi ? 'और रेसिपी देखें' : 'Explore More Recipes'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

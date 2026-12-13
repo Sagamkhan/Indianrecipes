@@ -9,6 +9,7 @@ import {
 import { useLanguage, useTranslatedRecipe } from '../context/LanguageContext';
 import { useRecipes } from '../context/RecipeContext';
 import { INITIAL_RECIPES } from '../data/initialRecipes';
+import { getCleanRecipeTitle } from '../data/recipeTitlesI18n';
 import PrintPreviewModal from '../components/PrintPreviewModal';
 import CookingCelebrationModal from '../components/CookingCelebrationModal';
 import PhotoReviewSection from '../components/PhotoReviewSection';
@@ -1146,7 +1147,7 @@ export default function CookingModePage({
           <PhotoReviewSection
             recipeId={recipeId || 'biryani'}
             recipeSlug={recipeId || 'biryani'}
-            recipeTitle="Hyderabadi Dum Biryani"
+            recipeTitle={activeRecipe?.title || 'Hyderabadi Dum Biryani'}
             autoOpenForm={reviewFormAutoOpen}
           />
         </div>
@@ -1161,6 +1162,7 @@ export default function CookingModePage({
         onClose={() => setPrintModalOpen(false)}
         servings={servings}
         recipeTitle={activeRecipe?.title || 'Basmati Biryani'}
+        recipeTitleHi={activeRecipe ? getCleanRecipeTitle(activeRecipe, 'hi') : ''}
         dishPhoto={activeRecipe?.image_url || ''}
       />
 
@@ -1171,6 +1173,7 @@ export default function CookingModePage({
         isOpen={celebrationModalOpen}
         onClose={() => setCelebrationModalOpen(false)}
         recipeTitle={activeRecipe?.title || 'Hyderabadi Dum Biryani'}
+        recipeTitleHi={activeRecipe ? getCleanRecipeTitle(activeRecipe, 'hi') : ''}
         servings={servings}
         totalSteps={totalSteps}
         onTakeReview={handleGoToReview}

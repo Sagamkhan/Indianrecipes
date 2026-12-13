@@ -4,14 +4,116 @@ import {
   CheckCircle2, Lightbulb, AlertTriangle, Sparkles, ChefHat
 } from 'lucide-react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
+import { useLanguage } from '../context/LanguageContext';
+
+function getPrintCardData(isHi, servings, recipeTitle, recipeTitleHi = '') {
+  const displayTitle = isHi ? (recipeTitleHi || recipeTitle) : recipeTitle;
+  const riceQty = Math.round((400 * servings) / 4);
+
+  if (isHi) {
+    return {
+      displayTitle,
+      docTitle: `ज़ायका रेसिपी कार्ड - ${displayTitle}`,
+      brandLabel: 'ज़ायका • zaayka.in',
+      subtitle: 'प्रिंट प्रीव्यू • प्रिंटेबल रेसिपी PDF कार्ड',
+      closeLabel: 'मॉडल बंद करें',
+      cardBadge: 'किचन रेसिपी कार्ड',
+      servingsLabel: `${servings} लोग`,
+      summaryPill: `रसोई मोड | बिरयानी | ${servings} लोगों के लिए | लगभग 45 मिनट`,
+      metaLine: `परिवार की पसंदीदा • ${servings} लोग | 45 मिनट | आसान`,
+      ingredientsHeading: 'सामग्री',
+      ingredients: [
+        { name: 'बासमती चावल', amount: `${riceQty} ग्राम` },
+        { name: 'चिकन / मीट', amount: `${riceQty} ग्राम` },
+        { name: 'प्याज', amount: '2 मध्यम (स्लाइस किए हुए)' },
+        { name: 'दही', amount: '½ कप' },
+        { name: 'अदरक-लहसुन पेस्ट', amount: '1 बड़ा चम्मच' },
+        { name: 'हल्दी, धनिया, बिरयानी मसाला', amount: '' },
+        { name: 'दूध', amount: '½ कप (वैकल्पिक)' }
+      ],
+      methodHeading: 'बनाने की विधि',
+      steps: [
+        {
+          title: 'प्याज और मसाले भूनें',
+          time: '8-10 मिनट',
+          text: 'पैन में 2 बड़े चम्मच तेल गर्म करें, कटा हुआ प्याज सुनहरा भूरा होने तक भूनें। अदरक-लहसुन पेस्ट, हल्दी, धनिया और बिरयानी मसाला डालें। खुशबू आने तक 1–2 मिनट भूनें।'
+        },
+        {
+          title: 'चावल 70% उबालें',
+          time: '12 मिनट',
+          text: 'चावल को 70% पकने तक उबालें, फिर पानी छानकर अलग रख दें। लगभग 12 मिनट पकाएं।'
+        },
+        {
+          title: 'परत लगाना और दम देना',
+          time: '15 मिनट',
+          text: 'चावल और चिकन की बराबर परत लगाएं, ऊपर से ताज़ा हरा धनिया और दूध छिड़कें। ढक्कन बंद करके बिल्कुल धीमी आंच पर 15 मिनट पकाएं।'
+        }
+      ],
+      tipLabel: 'सुझाव:',
+      tipText: 'दम के दौरान धीमी आंच पर पकाएं | मसालों को जलने से बचाएं',
+      footerBrand: 'ज़ायका • प्रामाणिक भारतीय पाक कला मंच एवं PWA',
+      printBtn: 'प्रिंट करें',
+      downloadBtn: 'PDF डाउनलोड करें'
+    };
+  }
+
+  return {
+    displayTitle,
+    docTitle: `Zaayka Recipe Card - ${displayTitle}`,
+    brandLabel: 'Zaayka • zaayka.in',
+    subtitle: 'Print Preview • Printable Recipe PDF Card',
+    closeLabel: 'Close modal',
+    cardBadge: 'Kitchen Recipe Card',
+    servingsLabel: `${servings} Servings`,
+    summaryPill: `Cooking Mode | Biryani | Serves ${servings} | Approx 45 Minutes`,
+    metaLine: `Family Favorite • ${servings} Servings | 45 Minutes | Easy`,
+    ingredientsHeading: 'Ingredients',
+    ingredients: [
+      { name: 'Basmati Rice', amount: `${riceQty}g` },
+      { name: 'Chicken/Meat', amount: `${riceQty}g` },
+      { name: 'Onion', amount: '2 Medium (Sliced)' },
+      { name: 'Yogurt', amount: '½ Cup' },
+      { name: 'Ginger-Garlic Paste', amount: '1 Tbsp' },
+      { name: 'Turmeric, Coriander, Biryani Masala', amount: '' },
+      { name: 'Milk', amount: '½ Cup (Optional)' }
+    ],
+    methodHeading: 'Step-by-Step Method',
+    steps: [
+      {
+        title: 'Saute Onions & Spices',
+        time: '8-10 mins',
+        text: 'Heat 2 tbsp oil in pan, add sliced onion until golden brown. Add ginger-garlic paste, turmeric, coriander, and biryani masala. Sauté 1–2 minutes until fragrant.'
+      },
+      {
+        title: 'Boil Rice 70%',
+        time: '12 mins',
+        text: 'Boil rice until 70% cooked, then drain and set aside. Cook about 12 minutes.'
+      },
+      {
+        title: 'Layering & Dum',
+        time: '15 mins',
+        text: 'Layer the rice and chicken evenly, sprinkle fresh herbs and milk. Seal with lid and cook on very low heat for 15 minutes.'
+      }
+    ],
+    tipLabel: 'Tip:',
+    tipText: 'Cook on low heat during dum | Avoid burning spices',
+    footerBrand: 'Zaayka • Authentic Indian Culinary Platform & PWA',
+    printBtn: 'Print',
+    downloadBtn: 'Download PDF'
+  };
+}
 
 export default function PrintPreviewModal({ 
   isOpen, 
   onClose, 
   servings = 5,
   recipeTitle = 'Basmati Biryani',
+  recipeTitleHi = '',
   dishPhoto = ''
 }) {
+  const { currentLang } = useLanguage() || { currentLang: 'en' };
+  const isHi = currentLang === 'hi';
+  const cardData = getPrintCardData(isHi, servings, recipeTitle, recipeTitleHi);
   const cardRef = useRef(null);
 
   if (!isOpen) return null;
@@ -26,10 +128,10 @@ export default function PrintPreviewModal({
     // Generate clean, self-contained printable HTML document
     const htmlContent = `
 <!DOCTYPE html>
-<html>
+<html${isHi ? ' lang="hi"' : ''}>
 <head>
   <meta charset="utf-8">
-  <title>Zaayka Recipe Card - ${recipeTitle}</title>
+  <title>${cardData.docTitle}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
     body {
@@ -179,52 +281,42 @@ export default function PrintPreviewModal({
   <div class="card">
     <div class="header">
       <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/zaayka-logo.webp" style="height:32px;width:auto;border-radius:50%;background:#ffffff;padding:2px;" alt="Zaayka" />
-        <span style="font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:-0.5px;">Zaayka • zaayka.in</span>
+        <img src="/zaayka-logo.webp" style="height:32px;width:auto;border-radius:50%;background:#ffffff;padding:2px;" alt="${isHi ? 'ज़ायका' : 'Zaayka'}" />
+        <span style="font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:-0.5px;">${cardData.brandLabel}</span>
       </div>
-      <span style="font-size:12px;opacity:0.95;">${servings} Servings</span>
+      <span style="font-size:12px;opacity:0.95;">${cardData.servingsLabel}</span>
     </div>
     <div class="body">
-      <div class="summary-pill">Cooking Mode | Biryani | Serves ${servings} | Approx 45 Minutes</div>
-      ${dishPhoto ? `<img src="${dishPhoto}" class="dish-img" alt="${recipeTitle}">` : ''}
-      <h1 class="title">${recipeTitle}</h1>
-      <div class="meta">Family Favorite • ${servings} Servings | 45 Minutes | Easy</div>
+      <div class="summary-pill">${cardData.summaryPill}</div>
+      ${dishPhoto ? `<img src="${dishPhoto}" class="dish-img" alt="${cardData.displayTitle}">` : ''}
+      <h1 class="title">${cardData.displayTitle}</h1>
+      <div class="meta">${cardData.metaLine}</div>
       <div class="divider"></div>
       <div class="grid">
         <div class="col-left">
-          <h3>Ingredients</h3>
-          <div class="ing-row"><span class="dot"></span> Basmati Rice — ${Math.round(400 * servings / 4)}g</div>
-          <div class="ing-row"><span class="dot"></span> Chicken/Meat — ${Math.round(400 * servings / 4)}g</div>
-          <div class="ing-row"><span class="dot"></span> Onion — 2 Medium (Sliced)</div>
-          <div class="ing-row"><span class="dot"></span> Yogurt — ½ Cup</div>
-          <div class="ing-row"><span class="dot"></span> Ginger-Garlic Paste — 1 Tbsp</div>
-          <div class="ing-row"><span class="dot"></span> Turmeric, Coriander, Biryani Masala</div>
-          <div class="ing-row"><span class="dot"></span> Milk — ½ Cup (Optional)</div>
+          <h3>${cardData.ingredientsHeading}</h3>
+          ${cardData.ingredients
+            .map((ing) => `<div class="ing-row"><span class="dot"></span> ${ing.name}${ing.amount ? ` — ${ing.amount}` : ''}</div>`)
+            .join('\n          ')}
         </div>
         <div class="col-right">
-          <h3>Step-by-Step Method</h3>
-          <div class="step-box">
-            <span class="step-badge">1</span>
-            <span class="step-title">Saute Onions & Spices (8-10 mins)</span>
-            <div class="step-text">Heat 2 tbsp oil in pan, add sliced onion until golden brown. Add ginger-garlic paste, turmeric, coriander, and biryani masala. Sauté 1–2 minutes until fragrant.</div>
-          </div>
-          <div class="step-box">
-            <span class="step-badge">2</span>
-            <span class="step-title">Boil Rice 70% (12 mins)</span>
-            <div class="step-text">Boil rice until 70% cooked, then drain and set aside. Cook about 12 minutes.</div>
-          </div>
-          <div class="step-box">
-            <span class="step-badge">3</span>
-            <span class="step-title">Layering & Dum (15 mins)</span>
-            <div class="step-text">Layer the rice and chicken evenly, sprinkle fresh herbs and milk. Seal with lid and cook on very low heat for 15 minutes.</div>
-          </div>
+          <h3>${cardData.methodHeading}</h3>
+          ${cardData.steps
+            .map(
+              (step, idx) => `<div class="step-box">
+            <span class="step-badge">${idx + 1}</span>
+            <span class="step-title">${step.title} (${step.time})</span>
+            <div class="step-text">${step.text}</div>
+          </div>`
+            )
+            .join('\n          ')}
         </div>
       </div>
       <div class="tip-box">
-        💡 <strong>Tip:</strong> Cook on low heat during dum | Avoid burning spices
+        💡 <strong>${cardData.tipLabel}</strong> ${cardData.tipText}
       </div>
       <div class="footer-brand">
-        Zaayka • Authentic Indian Culinary Platform & PWA
+        ${cardData.footerBrand}
       </div>
     </div>
   </div>
@@ -271,10 +363,10 @@ export default function PrintPreviewModal({
             <ZaaykaEmblem className="h-8 w-auto object-contain" />
             <div>
               <h2 className="text-sm sm:text-base font-extrabold text-white tracking-tight">
-                Zaayka • zaayka.in
+                {cardData.brandLabel}
               </h2>
               <p className="text-[10px] text-orange-100 font-medium">
-                Print Preview • Printable Recipe PDF Card
+                {cardData.subtitle}
               </p>
             </div>
           </div>
@@ -283,7 +375,7 @@ export default function PrintPreviewModal({
           <button
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition active:scale-95 cursor-pointer"
-            aria-label="Close modal"
+            aria-label={cardData.closeLabel}
           >
             <X className="w-5 h-5" />
           </button>
@@ -297,11 +389,11 @@ export default function PrintPreviewModal({
             <div className="flex items-center gap-2">
               <ZaaykaEmblem className="h-6 w-auto object-contain" />
               <span className="text-xs font-black text-[#C2410C] font-sans tracking-tight">
-                Zaayka • zaayka.in
+                {cardData.brandLabel}
               </span>
             </div>
             <span className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
-              Kitchen Recipe Card
+              {cardData.cardBadge}
             </span>
           </div>
 
@@ -311,7 +403,7 @@ export default function PrintPreviewModal({
             {/* Top Summary Pill: Soft-peach rounded badge */}
             <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FCEEE3] dark:bg-amber-950/40 text-[#7C2D12] dark:text-amber-200 text-xs font-bold shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
-              <span>Cooking Mode | Biryani | Serves {servings} | Approx 45 Minutes</span>
+              <span>{cardData.summaryPill}</span>
             </div>
 
             {/* Dish Photo: only when a real photo exists (no stock fallback) */}
@@ -319,7 +411,7 @@ export default function PrintPreviewModal({
               <div className="overflow-hidden rounded-2xl border border-neutral-150 dark:border-neutral-800 shadow-sm">
                 <img
                   src={dishPhoto}
-                  alt={recipeTitle}
+                  alt={cardData.displayTitle}
                   className="w-full h-48 sm:h-56 object-cover hover:scale-102 transition duration-300"
                 />
               </div>
@@ -328,10 +420,10 @@ export default function PrintPreviewModal({
             {/* Recipe Title & Metadata */}
             <div>
               <div className="text-2xl sm:text-3xl font-black text-[#C2410C] dark:text-orange-400 tracking-tight">
-                {recipeTitle}
+                {cardData.displayTitle}
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-semibold mt-1">
-                Family Favorite • {servings} Servings | 45 Minutes | Easy
+                {cardData.metaLine}
               </p>
             </div>
 
@@ -346,19 +438,11 @@ export default function PrintPreviewModal({
             {/* Left Column — Ingredients List */}
             <div className="sm:col-span-5 space-y-3">
               <h3 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                <span>Ingredients</span>
+                <span>{cardData.ingredientsHeading}</span>
               </h3>
 
               <div className="space-y-2 text-xs">
-                {[
-                  { name: 'Basmati Rice', amount: `${Math.round(400 * servings / 4)}g` },
-                  { name: 'Chicken/Meat', amount: `${Math.round(400 * servings / 4)}g` },
-                  { name: 'Onion', amount: '2 Medium (Sliced)' },
-                  { name: 'Yogurt', amount: '½ Cup' },
-                  { name: 'Ginger-Garlic Paste', amount: '1 Tbsp' },
-                  { name: 'Turmeric, Coriander, Biryani Masala', amount: '' },
-                  { name: 'Milk', amount: '½ Cup (Optional)' }
-                ].map((ing, idx) => (
+                {cardData.ingredients.map((ing, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span className="font-medium">
@@ -373,68 +457,29 @@ export default function PrintPreviewModal({
             <div className="sm:col-span-7 space-y-3">
               <h3 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-[#C2410C]" />
-                <span>Step-by-Step Method</span>
+                <span>{cardData.methodHeading}</span>
               </h3>
 
               <div className="space-y-3.5">
-                
-                {/* Step 1 */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
-                      1.
-                    </span>
-                    <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-                      <span>Saute Onions & Spices</span>
-                      <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#C2410C]" />
-                        8-10 mins
+                {cardData.steps.map((step, idx) => (
+                  <div key={idx} className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                        {idx + 1}.
                       </span>
-                    </h4>
+                      <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+                        <span>{step.title}</span>
+                        <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
+                          <Clock className="w-3 h-3 text-[#C2410C]" />
+                          {step.time}
+                        </span>
+                      </h4>
+                    </div>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-300 pl-7 leading-relaxed font-normal">
+                      {step.text}
+                    </p>
                   </div>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-300 pl-7 leading-relaxed font-normal">
-                    Heat 2 tbsp oil in pan, add sliced onion until golden brown. Add ginger-garlic paste, turmeric, coriander, and biryani masala. Sauté 1–2 minutes until fragrant.
-                  </p>
-                </div>
-
-                {/* Step 2 */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
-                      2.
-                    </span>
-                    <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-                      <span>Boil Rice 70%</span>
-                      <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#C2410C]" />
-                        12 mins
-                      </span>
-                    </h4>
-                  </div>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-300 pl-7 leading-relaxed font-normal">
-                    Boil rice until 70% cooked, then drain and set aside. Cook about 12 minutes.
-                  </p>
-                </div>
-
-                {/* Step 3 */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
-                      3.
-                    </span>
-                    <h4 className="text-xs font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
-                      <span>Layering & Dum</span>
-                      <span className="text-[10px] text-neutral-400 font-normal flex items-center gap-0.5">
-                        <Clock className="w-3 h-3 text-[#C2410C]" />
-                        15 mins
-                      </span>
-                    </h4>
-                  </div>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-300 pl-7 leading-relaxed font-normal">
-                    Layer the rice and chicken evenly, sprinkle fresh herbs and milk. Seal with lid and cook on very low heat for 15 minutes.
-                  </p>
-                </div>
-
+                ))}
               </div>
 
             </div>
@@ -447,7 +492,7 @@ export default function PrintPreviewModal({
               <Lightbulb className="w-3.5 h-3.5" />
             </div>
             <p>
-              <strong>Tip:</strong> Cook on low heat during dum | Avoid burning spices
+              <strong>{cardData.tipLabel}</strong> {cardData.tipText}
             </p>
           </div>
 
@@ -460,7 +505,7 @@ export default function PrintPreviewModal({
               className="flex-1 w-full py-3 px-4 rounded-xl bg-[#C2410C] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
             >
               <Printer className="w-4 h-4 stroke-[2.5]" />
-              <span>Print</span>
+              <span>{cardData.printBtn}</span>
             </button>
 
             {/* Download PDF Button */}
@@ -469,7 +514,7 @@ export default function PrintPreviewModal({
               className="flex-1 w-full py-3 px-4 rounded-xl bg-[#C2410C] hover:bg-[#ea580c] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4 stroke-[2.5]" />
-              <span>Download PDF</span>
+              <span>{cardData.downloadBtn}</span>
             </button>
 
           </div>

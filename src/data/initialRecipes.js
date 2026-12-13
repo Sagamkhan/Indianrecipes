@@ -986,7 +986,7 @@ const RAW_RECIPES = [
     description_hi: 'खोया और मेवे की भरियाँ पैस्ट्री में बंद कर धीमी आंच पर तली जाती हैं ताकि खोल बिना काला हुए पके। तैयार गुजिया हल्की कुरकुरी और इलायची-खोया की खुशबू वाली हो। होली या दिवाली का मिठाई।',
     cuisine_region: 'Awadhi & UP Festive Tradition',
     dietary_type: 'veg',
-    dietary_tags: ['Traditional Sweets', 'Holi Special', 'Diwali Classic'],
+    dietary_tags: ['Traditional Sweets', 'Diwali Classic'],
     category_label: 'Holi & Diwali Festive Sweets',
     difficulty: 'Medium',
     prep_time_mins: 30,
@@ -999,7 +999,7 @@ const RAW_RECIPES = [
     fat_g: 12,
     fiber_g: 1,
     featured_today: false,
-    festival_tags: ['Diwali', 'Festive Mithai'],
+    festival_tags: ['Holi Special', 'Diwali', 'Festive Mithai'],
     image_url: '/images/recipes/mawa-gujiya.webp',
     substitution_tip: 'Dip fried gujiyas in light saffron sugar syrup for an Awadhi Shahi Gujiya experience.',
     finishing_notes: {
