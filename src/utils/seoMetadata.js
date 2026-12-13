@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'bengali-rasgulla': {
+    en: {
+      title: 'Bengali Rasgulla Recipe | Zaayka',
+      description: 'Make soft, spongy Bengali rasgulla at home with fresh chenna balls simmered in light cardamom syrup. Chill well and serve cold with their syrup!'
+    },
+    hi: {
+      title: 'बंगाली रसगुल्ला रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ नरम स्पंजी बंगाली रसगुल्ला — ताज़े छेने की गोलियाँ हल्की इलायची चाशनी में उबालकर। खूब ठंडा करके चाशनी के साथ परोसें!'
+    }
+  },
   'maharashtrian-kesar-shrikhand': {
     en: {
       title: 'Maharashtrian Kesar Shrikhand Recipe | Zaayka',

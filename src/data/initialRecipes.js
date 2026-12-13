@@ -10992,6 +10992,134 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-bengali-rasgulla',
+    slug: 'bengali-rasgulla',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Bengali Rasgulla with Chenna in Cardamom Syrup',
+    title_hi: 'बंगाली रसगुल्ला (इलायची चाशनी में छेना)',
+    cuisine_region: 'Bengali Home Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'Gluten-Free', 'Everyday Meal'],
+    category_label: 'Festive Sweets',
+    difficulty: 'Medium',
+    prep_time_mins: 30,
+    cook_time_mins: 20,
+    cook_time_display: '20 min',
+    total_time_mins: 50,
+    servings: 4,
+    calories: 210,
+    protein_g: 9,
+    carbs_g: 38,
+    fat_g: 4,
+    fiber_g: 0,
+    featured_today: false,
+    festival_tags: ['Celebration', 'Weeknight Dinner'],
+    image_url: '/images/recipes/bengali-rasgulla.webp',
+    description: 'Bengali rasgulla is the feather-soft chenna ball of eastern India: fresh curdled-milk chenna kneaded smooth, rolled into balls and simmered in light cardamom syrup until they double in size and turn spongy. This home version uses full-cream milk curdled with lemon juice, chenna hung just until moist, and a thin one-string syrup so the balls stay light. Chill them well in their syrup and serve cold — the squeeze test should spring back, never crack.',
+    description_hi: 'बंगाली रसगुल्ला पूर्वी भारत की पंख-सी नरम छेना गोली है: दूध फाड़कर बना ताज़ा छेना चिकना गूंथकर गोलियाँ बनाई जाती हैं और हल्की इलायची चाशनी में आकार दोगुना होने तक उबाली जाती हैं। घर की इस विधि में फुल-क्रीम दूध नींबू रस से फाड़ा जाता है, छेना बस नमी रहने तक टांगा जाता है, और पतली एक-तार चाशनी रखी जाती है ताकि गोलियाँ हल्की रहें। चाशनी में खूब ठंडा करके ठंडा परोसें — दबाने पर गोली वापस उछलनी चाहिए, टूटनी नहीं।',
+    substitution_tip: 'No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown.',
+    finishing_notes: {
+      best_served_with: 'Very cold, in their syrup, as a festive dessert on its own. A few pistachio slivers on top are optional.',
+      storage_and_reheating: 'Keeps 4 days refrigerated in its syrup in a sealed box. Do not freeze. Serve cold straight from the syrup; warm rasgulla turns dense and heavy.'
+    },
+    ingredients: [
+      { name_en: 'Full-cream milk (4 katori, 1000 ml)', name_hi: 'फुल-क्रीम दूध (4 कटोरी, 1000 मिली)', quantity: 1000, unit: 'ml', cost_name: 'milk', cost_unit: 'ml', category: 'Dairy' },
+      { name_en: 'Lemon juice, for curdling (3 tbsp, 45 ml), diluted', name_hi: 'नींबू रस, फाड़ने के लिए (3 बड़े चम्मच, 45 मिली), पतला करके', quantity: 45, unit: 'ml', cost_name: 'lemon juice', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Sugar, for syrup (1.5 katori, 300 g)', name_hi: 'चीनी, चाशनी के लिए (1.5 कटोरी, 300 ग्राम)', quantity: 300, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
+      { name_en: 'Water, for syrup (3 katori, 750 ml)', name_hi: 'पानी, चाशनी के लिए (3 कटोरी, 750 मिली)', quantity: 750, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Cardamom pods, crushed (4 pods, 3 g)', name_hi: 'इलायची, कुटी (4 दाने, 3 ग्राम)', quantity: 3, unit: 'g', cost_name: 'cardamom', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Pistachios, sliced (1 tbsp, 8 g), optional garnish', name_hi: 'पिस्ता, कटा (1 बड़ा चम्मच, 8 ग्राम), चाहें तो सजावट', quantity: 8, unit: 'g', cost_name: 'pistachios', cost_unit: 'g', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (12 rasgullas) in India as of December 2026: about ₹120–₹200. Full-cream milk makes up most of the cost; sugar and cardamom are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (12 रसगुल्ले) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹120–₹200। मुख्य खर्च फुल-क्रीम दूध का है; चीनी और इलायची कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Curdle milk and drain the chenna',
+        title_hi: 'दूध फाड़कर छेना निकालें',
+        time_display: '10 mins curdling',
+        heat_level: 'Medium flame',
+        timer_seconds: 600,
+        instruction_en: 'Boil 1 litre milk, then simmer on low. Add diluted lemon juice a little at a time, stirring gently, until the milk separates into greenish whey and white chenna solids. Switch off, rest 2 minutes, then strain through muslin and wash the chenna once under running water. Hang 30 minutes until moist but not dripping.',
+        instruction_hi: '1 लीटर दूध उबालकर धीमी आंच पर रखें। पतला नींबू रस थोड़ा-थोड़ा डालते हुए हल्के चलाएँ जब तक दूध हरे-से छाछ और सफ़ेद छेने में न बँट जाए। आंच बंदकर 2 मिनट रखें, फिर मलमल से छानकर छेना एक बार बहते पानी से धोएँ। नमी रहने तक (टपकता नहीं) 30 मिनट टांगें।',
+        tip_en: 'Stop adding lemon the moment the whey turns clear greenish — over-curdling makes hard, rubbery chenna.',
+        tip_hi: 'छाछ साफ़ हरी होते ही नींबू डालना बंद करें — ज़्यादा फाड़ने से छेना सख्त रबर-जैसा होता है।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Knead chenna smooth and roll balls',
+        title_hi: 'छेना चिकना गूंथकर गोले बनाएँ',
+        time_display: '10 mins kneading',
+        heat_level: 'No heat',
+        timer_seconds: 600,
+        instruction_en: 'Knead the warm chenna with your palms on a clean surface for 8 to 10 minutes until it turns smooth, pliable and releases a little fat shine. Roll 12 crack-free balls between your palms, sealing any cracks with a fingertip dip of chenna.',
+        instruction_hi: 'साफ़ सतह पर हथेलियों से गरम छेना 8-10 मिनट गूंथें जब तक चिकना, लचीला न हो जाए और हल्की चिकनाई चमक न आए। हथेलियों के बीच 12 बिना दरार के गोले बनाएँ, दरारें उँगली से छेना लगाकर बंद करें।',
+        tip_en: 'The knead is everything: under-kneaded chenna cracks and sinks; over-kneaded turns oily and dense.',
+        tip_hi: 'गूंथना ही सब है: कम गूंथा छेना फटकर डूबता है; ज़्यादा गूंथा तेलिया और घना हो जाता है।',
+      },
+      {
+        step_number: 3,
+        title_en: 'Simmer balls in light syrup',
+        title_hi: 'हल्की चाशनी में गोले उबालें',
+        time_display: '15 mins simmering',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Boil sugar, water and crushed cardamom in a wide pot until the sugar dissolves and syrup turns just sticky between fingers (one thread). Gently slide in the balls, cover and simmer on medium for 12 to 15 minutes, turning once. The rasgullas should nearly double in size and feel spongy when pressed.',
+        instruction_hi: 'चौड़े बर्तन में चीनी, पानी और कुटी इलायची उबालें जब तक चीनी घुलकर चाशनी उँगलियों के बीच बस चिपचिपी (एक तार) न हो जाए। गोले हल्के से डालें, ढककर मध्यम पर 12-15 मिनट उबालें, एक बार पलटें। रसगुल्ले आकार में लगभग दोगुने और दबाने पर स्पंजी होने चाहिए।',
+        tip_en: 'Keep the pot wide so balls float freely without crowding and breaking.',
+        tip_hi: 'बर्तन चौड़ा रखें ताकि गोले भीड़ बिना स्वतंत्र तैरें और टूटें नहीं।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Rest in syrup and chill',
+        title_hi: 'चाशनी में रखकर ठंडा करें',
+        time_display: '2 hrs cooling',
+        heat_level: 'Low flame',
+        timer_seconds: 7200,
+        instruction_en: 'Switch off and rest the rasgullas in their syrup at least 2 hours, then refrigerate until very cold. Serve cold in their syrup with a few pistachio slivers if you like.',
+        instruction_hi: 'आंच बंदकर रसगुल्ले चाशनी में कम से कम 2 घंटे रखें, फिर बहुत ठंडे होने तक फ्रिज में रखें। चाहें तो पिस्ता कतरन के साथ चाशनी में ठंडे परोसें।',
+        tip_en: 'Resting in syrup is what makes them truly spongy inside; serving straight from the pot keeps centers firm.',
+        tip_hi: 'चाशनी में रखना ही अंदर से सचमुच स्पंजी बनाता है; बर्तन से तुरंत परोसने पर बीच कच्चा-सख्त रहता है।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Rasgullas crack or sink in syrup', cause_en: 'Chenna under-kneaded or too dry from hanging', fix_en: 'Knead longer until smooth and crack-free, and hang chenna only until just moist, not bone dry.' },
+      { problem_en: 'Rasgullas stay dense and hard', cause_en: 'Chenna over-kneaded, or syrup too thick', fix_en: 'Knead just until smooth (8 to 10 minutes), keep syrup thin one-thread, and rest balls fully in syrup.' },
+      { problem_en: 'Rasgullas break apart while boiling', cause_en: 'Balls with hidden cracks, or syrup boiling too violently', fix_en: 'Seal cracks before boiling and keep a gentle medium simmer, never a rolling boil.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Lemon juice', item_hi: 'नींबू रस', substitute_en: 'Vinegar (2 tbsp) diluted in 1/4 katori water', substitute_hi: 'सिरका (2 बड़े चम्मच), 1/4 कटोरी पानी में पतला करके', taste_impact_en: 'Same curdling, neutral flavour when washed well', taste_impact_hi: 'फाड़ना वही, अच्छी तरह धोने पर स्वाद तटस्थ' },
+      { item_en: 'Full-cream milk', item_hi: 'फुल-क्रीम दूध', substitute_en: 'Toned milk (chenna yield will be less)', substitute_hi: 'टोन्ड दूध (छेना कम निकलेगा)', taste_impact_en: 'Fewer, slightly firmer rasgullas', taste_impact_hi: 'कम संख्या, थोड़े सख्त रसगुल्ले' },
+      { item_en: 'Cardamom syrup', item_hi: 'इलायची चाशनी', substitute_en: 'Plain syrup with 1 tsp rose water', substitute_hi: '1 छोटा चम्मच गुलाब जल वाली सादी चाशनी', taste_impact_en: 'Delicate floral note instead of spice', taste_impact_hi: 'मसाले की जगह हल्की फूलों वाली खुशबू' }
+    ],
+    storage_reheating: {
+      fridge_days: 4,
+      freezer_months: 0,
+      reheating_instructions_en: 'Store in their syrup in a sealed box for up to 4 days refrigerated. Serve cold straight from the fridge; do not freeze or microwave, as texture turns dense.',
+      reheating_instructions_hi: 'चाशनी में बंद डिब्बे में 4 दिन तक फ्रिज में रखें। फ्रीज़ या माइक्रोवेव न करें, बनावट घनी हो जाती है। सीधे फ्रिज से ठंडे परोसें।'
+    },
+    serving_suggestions_en: 'Serve very cold in their syrup, 3 rasgullas per bowl, with pistachio slivers if you like.',
+    serving_suggestions_hi: 'चाशनी में बहुत ठंडे परोसें, प्रति कटोरी 3 रसगुल्ले, चाहें तो पिस्ता कतरन के साथ।',
+    faqs_en: [
+      'Why is full-cream milk best for rasgulla? It gives more chenna per litre and a softer, richer curd. Toned milk works but yields fewer, firmer balls.',
+      'How do I know the chenna is kneaded enough? It turns smooth and pliable, shines faintly with released fat, and a small ball springs back without cracks when pressed.',
+      'Why did my rasgullas sink or break? Under-kneaded or over-dried chenna cracks and sinks, and a violent boil breaks weak balls. Knead crack-free and simmer gently.',
+      'How thin should the syrup be? Thin one-thread: between finger and thumb it forms a single sticky thread. Thick syrup coats the balls and keeps them dense inside.',
+      'How long do rasgulla keep? Four days refrigerated in their syrup. Serve cold; freezing and microwaving both ruin the spongy texture.'
+    ],
+    faqs_hi: [
+      'रसगुल्ले के लिए फुल-क्रीम दूध क्यों बेहतर है? इससे प्रति लीटर ज़्यादा छेना मिलता है और नरम समृद्ध परिणाम आता है। टोन्ड दूध भी चलता है पर कम और सख्त गोले बनेंगे।',
+      'छेना पर्याप्त गूंथा कैसे पहचानें? वह चिकना लचीला हो जाता है, हल्की चिकनाई से चमकता है, और छोटा गोला दबाने पर दरार बिना उछलता है।',
+      'मेरे रसगुल्ले डूबे या टूटे क्यों? कम गूंथा या ज़्यादा सूखा छेना फटकर डूबता है, और तेज़ उबाल कमज़ोर गोले तोड़ता है। बिना दरार गूंथें और धीरे उबालें।',
+      'चाशनी कितनी पतली होनी चाहिए? पतली एक-तार: उँगली और अंगूठे के बीच एक चिपचिपा धागा बने। गाढ़ी चाशनी गोलों को लपेटकर अंदर घना रखती है।',
+      'रसगुल्ले कितने दिन चलते हैं? चाशनी में फ्रिज में 4 दिन। ठंडे परोसें; फ्रीज़ और माइक्रोवेव दोनों स्पंजी बनावट बिगाड़ते हैं।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

@@ -3221,5 +3221,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/maharashtrian-kesar-shrikhand.webp",
   "substitution_tip": "No saffron? Use 1/4 tsp turmeric tinted warm milk for colour, though flavour will differ. No powdered sugar? Grind regular sugar fine, or use 3/4 katori icing sugar at the same weight. Greek yogurt can replace hung curd directly, about 500 g — whisk loosely as it is already thick."
+ },
+ {
+  "id": "rec-bengali-rasgulla",
+  "slug": "bengali-rasgulla",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Bengali Rasgulla with Chenna in Cardamom Syrup",
+  "title_hi": "बंगाली रसगुल्ला (इलायची चाशनी में छेना)",
+  "description": "Bengali rasgulla is the feather-soft chenna ball of eastern India: fresh curdled-milk chenna kneaded smooth, rolled into balls and simmered in light cardamom syrup until they double in size and turn spongy. This home version uses full-cream milk curdled with lemon juice, chenna hung just until moist, and a thin one-string syrup so the balls stay light. Chill them well in their syrup and serve cold — the squeeze test should spring back, never crack.",
+  "description_hi": "बंगाली रसगुल्ला पूर्वी भारत की पंख-सी नरम छेना गोली है: दूध फाड़कर बना ताज़ा छेना चिकना गूंथकर गोलियाँ बनाई जाती हैं और हल्की इलायची चाशनी में आकार दोगुना होने तक उबाली जाती हैं। घर की इस विधि में फुल-क्रीम दूध नींबू रस से फाड़ा जाता है, छेना बस नमी रहने तक टांगा जाता है, और पतली एक-तार चाशनी रखी जाती है ताकि गोलियाँ हल्की रहें। चाशनी में खूब ठंडा करके ठंडा परोसें — दबाने पर गोली वापस उछलनी चाहिए, टूटनी नहीं।",
+  "cuisine_region": "Bengali Home Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "Gluten-Free",
+   "Everyday Meal"
+  ],
+  "category_label": "Festive Sweets",
+  "difficulty": "Medium",
+  "prep_time_mins": 30,
+  "cook_time_mins": 20,
+  "cook_time_display": "20 min",
+  "servings": 4,
+  "calories": 210,
+  "protein_g": 9,
+  "carbs_g": 38,
+  "fat_g": 4,
+  "fiber_g": 0,
+  "featured_today": false,
+  "festival_tags": [
+   "Celebration",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/bengali-rasgulla.webp",
+  "substitution_tip": "No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown."
  }
 ];
