@@ -540,4 +540,11 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/punjabi-aloo-paratha"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/punjabi-aloo-paratha"/>
   </url>
+  <url>
+    <loc>https://www.zaayka.in/recipe/delhi-style-pani-puri</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.zaayka.in/recipe/delhi-style-pani-puri"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.zaayka.in/hi/recipe/delhi-style-pani-puri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zaayka.in/recipe/delhi-style-pani-puri"/>
+  </url>
 </urlset>

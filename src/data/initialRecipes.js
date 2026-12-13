@@ -10307,6 +10307,145 @@ const RAW_RECIPES = [
     ]
   },
 
+  {
+    id: 'rec-delhi-style-pani-puri',
+    slug: 'delhi-style-pani-puri',
+    date_published: '2026-12-13',
+    date_modified: '2026-12-13',
+    title: 'Delhi Style Pani Puri with Semolina Puris & Mint Pani',
+    title_hi: 'दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ)',
+    cuisine_region: 'Delhi Street Style',
+    dietary_type: 'veg',
+    dietary_tags: ['Vegetarian', 'High Fibre', 'Everyday Meal'],
+    category_label: 'Street Food & Chaat',
+    difficulty: 'Medium',
+    prep_time_mins: 30,
+    cook_time_mins: 25,
+    cook_time_display: '25 min',
+    total_time_mins: 55,
+    servings: 4,
+    calories: 280,
+    protein_g: 7,
+    carbs_g: 48,
+    fat_g: 8,
+    fiber_g: 5,
+    featured_today: false,
+    festival_tags: ['Everyday Meal', 'Weeknight Dinner'],
+    image_url: '/images/recipes/delhi-style-pani-puri.webp',
+    description: 'Delhi-style pani puri is the king of Indian street chaat: crisp hollow semolina puris filled with spiced potato and chickpeas, drizzled with tamarind chutney and flooded with icy mint-coriander pani. This home version makes the puris from scratch — a stiff semolina dough rested, rolled thin and fried so each puri puffs into a hollow shell. The filling and pani are prepared ahead and chilled, so assembly at serving time takes a minute per batch.',
+    description_hi: 'दिल्ली स्टाइल पानी पूरी भारतीय स्ट्रीट चाट का राजा है: कुरकुरी खोखली सूजी पूरियों में मसालेदार आलू और चना भरा जाता है, इमली चटनी डाली जाती है और ठंडा पुदीना-धनिया पानी भरा जाता है। घर की इस विधि में पूरियाँ शुरू से बनती हैं — सख्त सूजी आटा रखकर, पतला बेलकर तला जाता है ताकि हर पूरी खोखली फूल जाए। भरावन और पानी पहले से बनाकर ठंडा रखा जाता है, इसलिए परोसते समय जोड़ना एक मिनट का काम है।',
+    substitution_tip: 'No semolina? Use maida puris the same way — they puff well but turn soft faster. Readymade puris work in a pinch: warm them 2 minutes in a low oven to re-crisp. For a wheat version, use a half atta, half semolina mix. Keep the pani unsalted until serving if making it well ahead — held pani loses its fresh green bite over hours.',
+    finishing_notes: {
+      best_served_with: 'Immediately, 2 to 3 puris at a time, with extra pani and tamarind chutney on the side so guests can refill. The tamarind chutney recipe on this site works perfectly here.',
+      storage_and_reheating: 'Unassembled puris keep 3 days in an airtight box at room temperature and re-crisp in a warm oven for 3 to 4 minutes. The pani keeps 1 day refrigerated. Assemble only at serving time, or the puris turn soft within minutes.'
+    },
+    ingredients: [
+      { name_en: 'Fine semolina, rava (1 katori, 160 g)', name_hi: 'बारीक सूजी (1 कटोरी, 160 ग्राम)', quantity: 160, unit: 'g', cost_name: 'semolina', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Refined flour, maida (1/4 katori, 30 g)', name_hi: 'मैदा (1/4 कटोरी, 30 ग्राम)', quantity: 30, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Salt (1 tsp, 6 g), divided between puris, pani and filling', name_hi: 'नमक (1 छोटा चम्मच, 6 ग्राम), पूरियों, पानी और भरावन में बाँटकर', quantity: 6, unit: 'g', cost_name: 'salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Hot water for kneading puris (1/2 katori, 120 ml)', name_hi: 'पूरियों के लिए आटा गूंथने का गरम पानी (1/2 कटोरी, 120 मिली)', quantity: 120, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Oil for deep frying puris (1 katori, 200 ml)', name_hi: 'पूरियाँ तलने के लिए तेल (1 कटोरी, 200 मिली)', quantity: 200, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
+      { name_en: 'Potato, boiled and peeled (2 medium, 200 g)', name_hi: 'आलू, उबले और छीले (2 मध्यम, 200 ग्राम)', quantity: 200, unit: 'g', cost_name: 'potato', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Chickpeas, boiled (1/2 katori, 100 g cooked)', name_hi: 'काबुली चना, उबला (1/2 कटोरी, 100 ग्राम पका)', quantity: 100, unit: 'g', cost_name: 'chana', cost_unit: 'g', category: 'Lentils' },
+      { name_en: 'Onion, finely chopped (1 small, 50 g)', name_hi: 'प्याज, बारीक कटा (1 छोटा, 50 ग्राम)', quantity: 50, unit: 'g', cost_name: 'onion', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Green chillies (2 pieces, 10 g)', name_hi: 'हरी मिर्च (2 पीस, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'green chilli', cost_unit: 'g', category: 'Vegetables' },
+      { name_en: 'Fresh mint leaves (15-20 leaves, 10 g)', name_hi: 'पुदीना पत्ते (15-20 पत्ते, 10 ग्राम)', quantity: 10, unit: 'g', cost_name: 'mint', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Fresh coriander leaves (1/4 katori, 20 g)', name_hi: 'हरा धनिया (1/4 कटोरी, 20 ग्राम)', quantity: 20, unit: 'g', cost_name: 'coriander', cost_unit: 'g', category: 'Herbs' },
+      { name_en: 'Lemon juice (2 tbsp, 30 ml)', name_hi: 'नींबू रस (2 बड़े चम्मच, 30 मिली)', quantity: 30, unit: 'ml', cost_name: 'lemon juice', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Roasted cumin powder (1 tsp, 4 g)', name_hi: 'भुना जीरा पाउडर (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'cumin powder', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Chaat masala (1 tsp, 4 g)', name_hi: 'चाट मसाला (1 छोटा चम्मच, 4 ग्राम)', quantity: 4, unit: 'g', cost_name: 'chaat masala', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Black salt, kala namak (1/2 tsp, 3 g)', name_hi: 'काला नमक (1/2 छोटा चम्मच, 3 ग्राम)', quantity: 3, unit: 'g', cost_name: 'black salt', cost_unit: 'g', category: 'Spices' },
+      { name_en: 'Ice-cold water for the pani (3 katori, 750 ml), plus ice cubes', name_hi: 'पानी के लिए ठंडा पानी (3 कटोरी, 750 मिली), साथ में बर्फ', quantity: 750, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Tamarind chutney, to serve (4 tbsp, 60 g)', name_hi: 'इमली की चटनी, परोसने के लिए (4 बड़े चम्मच, 60 ग्राम)', quantity: 60, unit: 'g', cost_name: 'tamarind chutney', cost_unit: 'g', category: 'Pantry' }
+    ],
+    cost_estimate: 'Rough kitchen estimate for 4 servings (about 24 puris) in India as of December 2026: about ₹90–₹180. Semolina, frying oil and lemon make up most of the cost; fresh herbs and spices are small amounts. Prices vary by city, shop and brand, so use the calculator on this page with your local rates.',
+    cost_estimate_hi: '4 सर्विंग (लगभग 24 पूरियाँ) का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹180। मुख्य खर्च सूजी, तलने के तेल और नींबू का है; ताज़ी पत्तियाँ और मसाले कम मात्रा में लगते हैं। दाम शहर, दुकान और ब्रांड से बदलते हैं, इसलिए अपनी दरों से कैलकुलेटर में हिसाब लगाएँ।',
+    steps: [
+      {
+        step_number: 1,
+        title_en: 'Knead and rest the semolina dough',
+        title_hi: 'सूजी का आटा गूंथकर रखें',
+        time_display: '25 mins resting',
+        heat_level: 'No heat',
+        timer_seconds: 1500,
+        instruction_en: 'Mix 160 g semolina, 30 g maida and half the salt in a bowl. Add 120 ml hot water a little at a time and knead into a stiff, smooth dough — stiffer than roti dough. Cover with a damp cloth and rest for 30 minutes so the semolina hydrates fully.',
+        instruction_hi: '160 ग्राम सूजी, 30 ग्राम मैदा और आधा नमक बर्तन में मिलाएँ। 120 मिली गरम पानी थोड़ा-थोड़ा डालकर सख्त चिकना आटा गूंथें — रोटी के आटे से सख्त। गीले कपड़े से ढककर 30 मिनट रखें ताकि सूजी पूरी तरह फूल जाए।',
+        tip_en: 'The dough must stay stiff; soft dough makes puris that stay flat instead of puffing.',
+        tip_hi: 'आटा सख्त ही रहना चाहिए; नरम आटा फूलने की जगह चपटी पूरियाँ बनाएगा।'
+      },
+      {
+        step_number: 2,
+        title_en: 'Roll and fry the puris crisp',
+        title_hi: 'पूरियाँ बेलकर कुरकुरी तलें',
+        time_display: '15 mins frying',
+        heat_level: 'Medium flame',
+        timer_seconds: 900,
+        instruction_en: 'Divide the dough into 24 small balls. Roll each ball thin, about 5 to 6 cm across, dusting lightly. Heat oil to medium-hot — a small dough piece should rise in about 10 seconds. Fry puris in small batches, pressing gently with a slotted spoon so they puff up; turn once and fry until pale golden and crisp. Drain on paper.',
+        instruction_hi: 'आटे की 24 छोटी लोइयाँ बनाएँ। हर लोई हल्का आटा लगाकर लगभग 5-6 सेमी पतली बेलें। तेल मध्यम गरम करें — आटे का छोटा टुकड़ा लगभग 10 सेकंड में ऊपर आना चाहिए। छोटी-छोटी खेप में तलें, झारा से हल्के दबाएँ ताकि पूरियाँ फूल जाएँ; एक बार पलटकर हल्का सुनहरा और कुरकुरा होने तक तलें। कागज़ पर निकालें।',
+        tip_en: 'Oil must be hot enough for the puri to puff within seconds; if it browns slowly it will stay flat and hard.',
+        tip_hi: 'तेल इतना गरम होना चाहिए कि पूरी सेकंडों में फूल जाए; धीरे-धीरे भूरे होने पर वह चपटी और सख्त रह जाएगी।'
+      },
+      {
+        step_number: 3,
+        title_en: 'Blend the icy mint pani',
+        title_hi: 'ठंडा पुदीना पानी बनाएँ',
+        time_display: '5 mins blending',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Blend mint leaves, coriander leaves and green chillies with 250 ml of the cold water until smooth. Strain into a large bowl, stir in the remaining cold water, lemon juice, roasted cumin powder, chaat masala, black salt and remaining salt. Add ice cubes and chill until ready to serve.',
+        instruction_hi: 'पुदीना पत्ते, धनिया और हरी मिर्च 250 मिली ठंडे पानी के साथ चिकना पीसें। छानकर बड़े बर्तन में डालें, बचा ठंडा पानी, नींबू रस, भुना जीरा पाउडर, चाट मसाला, काला नमक और बचा नमक मिलाएँ। बर्फ के टुकड़े डालकर परोसने तक ठंडा रखें।',
+        tip_en: 'Keep the pani very cold and add lemon juice last so the fresh green flavour stays bright.',
+        tip_hi: 'पानी बहुत ठंडा रखें और नींबू रस आख़िर में डालें ताकि ताज़ा हरा स्वाद बना रहे।'
+      },
+      {
+        step_number: 4,
+        title_en: 'Mix the filling and assemble to serve',
+        title_hi: 'भरावन मिलाएँ और परोसें',
+        time_display: '5 mins assembling',
+        heat_level: 'No heat',
+        timer_seconds: 300,
+        instruction_en: 'Mash the boiled potatoes coarsely and mix with chickpeas, onion and a pinch each of chaat masala, roasted cumin and salt. To serve, crack a small hole in the top of each puri, spoon in a little filling and a few drops of tamarind chutney, then fill with pani and eat at once — puris go soft within minutes.',
+        instruction_hi: 'उबले आलू मोटा मसलकर चना, प्याज और एक चुटकी चाट मसाला, भुना जीरा व नमक मिलाएँ। परोसने के लिए हर पूरी के ऊपर छोटा छेद करें, थोड़ी भरावन और कुछ बूंदें इमली चटनी डालें, फिर पानी भरकर तुरंत खाएँ — पूरियाँ मिनटों में नरम हो जाती हैं।',
+        tip_en: 'Assemble only 2 to 3 puris at a time so each bite stays crisp.',
+        tip_hi: 'एक बार में सिर्फ़ 2-3 पूरियाँ जोड़ें ताकि हर कौर कुरकुरा रहे।'
+      }
+    ],
+    helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '⏱️ Weeknight Fast'],
+    outcome_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian'],
+    troubleshooting: [
+      { problem_en: 'Puris stay flat and hard', cause_en: 'Oil not hot enough, or dough too soft', fix_en: 'Heat oil until a test piece rises in about 10 seconds, keep the dough stiff, and press puris gently while frying so they puff.' },
+      { problem_en: 'Puris brown before puffing', cause_en: 'Oil too hot', fix_en: 'Lower the heat slightly so puris puff first within seconds, then fry to pale golden.' },
+      { problem_en: 'Pani tastes flat', cause_en: 'Too much water added at blending, or lemon stirred in too early', fix_en: 'Blend with less water first, stir in the remaining water after straining, and add lemon juice just before serving.' }
+    ],
+    ingredient_substitutions: [
+      { item_en: 'Semolina puris', item_hi: 'सूजी पूरियाँ', substitute_en: 'Readymade pani puri puris, warmed 2 minutes in a low oven', substitute_hi: 'बाज़ार की पानी पूरी पूरियाँ, धीमी आंच के ओवन में 2 मिनट गरम करें', taste_impact_en: 'Quicker, but less fresh and crisper unevenly', taste_impact_hi: 'जल्दी बनेगी, पर ताज़गी कम और कुरकुरापन असमान' },
+      { item_en: 'Mint leaves', item_hi: 'पुदीना पत्ते', substitute_en: 'Extra coriander with 1 tsp extra chaat masala in the pani', substitute_hi: 'पानी में ज़्यादा धनिया और 1 छोटा चम्मच अतिरिक्त चाट मसाला', taste_impact_en: 'Less fresh, tangier pani', taste_impact_hi: 'ताज़गी कम, पानी ज़्यादा खट्टा' },
+      { item_en: 'Chickpeas', item_hi: 'काबुली चना', substitute_en: 'Sprouted moong or boiled black chana', substitute_hi: 'अंकुरित मूंग या उबला काला चना', taste_impact_en: 'Lighter, crunchier filling', taste_impact_hi: 'भरावन हल्की और कुरकुरी' }
+    ],
+    storage_reheating: {
+      fridge_days: 1,
+      freezer_months: 0,
+      reheating_instructions_en: 'Unassembled puris keep 3 days in an airtight box at room temperature; re-crisp in a warm oven for 3 to 4 minutes. The pani keeps 1 day refrigerated — add fresh lemon juice before serving again. Assemble only at serving time.',
+      reheating_instructions_hi: 'बिना जोड़ी पूरियाँ बंद डिब्बे में कमरे के तापमान पर 3 दिन चलती हैं; गरम ओवन में 3-4 मिनट फिर कुरकुरी करें। पानी 1 दिन फ्रिज में चलता है — दोबारा परोसने से पहले ताज़ा नींबू रस मिलाएँ। जोड़ना सिर्फ़ परोसते समय करें।'
+    },
+    serving_suggestions_en: 'Serve immediately, 2 to 3 puris at a time, with extra pani and tamarind chutney on the side for refills.',
+    serving_suggestions_hi: 'तुरंत परोसें, एक बार में 2-3 पूरियाँ, साथ में अतिरिक्त पानी और इमली चटनी रखकर भरते रहें।',
+    faqs_en: [
+      'Why do my puris stay flat instead of puffing? The oil is usually not hot enough, or the dough is too soft. Keep the dough stiff, rest it 30 minutes, and fry in oil hot enough that a test piece rises in about 10 seconds.',
+      'Can I make the puris and pani ahead? Yes. Fried puris keep 3 days airtight at room temperature and re-crisp in a warm oven. The pani keeps 1 day refrigerated — add lemon juice fresh before serving.',
+      'Semolina or maida puris — which is better? Semolina puris stay crisp longer and puff into hollow shells. Maida puris are softer and turn soggy faster once filled.',
+      'How many puris per serving? About 6 small puris per person as a snack; as a full chaat meal, plan 8 to 10 per person.',
+      'Why does the pani lose its fresh taste when made early? Held pani oxidises and the mint flavour dulls over hours. Blend shortly before serving, keep it icy, and add lemon at the end.'
+    ],
+    faqs_hi: [
+      'मेरी पूरियाँ फूलने की जगह चपटी क्यों रहती हैं? आमतौर पर तेल पर्याप्त गरम नहीं होता, या आटा ज़्यादा नरम होता है। आटा सख्त रखें, 30 मिनट रखें, और इतने गरम तेल में तलें कि परीक्षण टुकड़ा लगभग 10 सेकंड में ऊपर आए।',
+      'क्या पूरियाँ और पानी पहले बना सकते हैं? हां। तली पूरियाँ बंद डिब्बे में कमरे के तापमान पर 3 दिन चलती हैं और गरम ओवन में फिर कुरकुरी होती हैं। पानी 1 दिन फ्रिज में चलता है — परोसने से पहले ताज़ा नींबू रस मिलाएँ।',
+      'सूजी या मैदा पूरियाँ — कौन बेहतर है? सूजी पूरियाँ ज़्यादा देर कुरकुरी रहती हैं और खोखली फूलती हैं। मैदा पूरियाँ नरम होती हैं और भरने के बाद जल्दी नरम पड़ जाती हैं।',
+      'प्रति सर्विंग कितनी पूरियाँ? नाश्ते के रूप में प्रति व्यक्ति लगभग 6 छोटी पूरियाँ; पूरी चाट के रूप में 8-10 प्रति व्यक्ति रखें।',
+      'पहले बनाया पानी ताज़ा स्वाद क्यों खो देता है? रखा पानी ऑक्सीकृत होता है और पुदीने का स्वाद घंटों में फीका पड़ता है। परोसने से ठीक पहले पीसें, बर्फ़ जैसा ठंडा रखें, और नींबू अंत में डालें।'
+    ]
+  },
+
 ];
 
 export const INITIAL_RECIPES = RAW_RECIPES.map(rec => ({

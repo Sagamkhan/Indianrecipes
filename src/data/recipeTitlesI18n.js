@@ -13,6 +13,7 @@ export function hasLatin(str) {
 }
 
 export const SLUG_TO_EN_TITLE = {
+  'delhi-style-pani-puri': 'Delhi Style Pani Puri with Semolina Puris & Mint Pani',
   'punjabi-aloo-paratha': 'Punjabi Aloo Paratha with Spiced Potato Filling',
   'homestyle-vegetable-sambar': 'Homestyle Vegetable Sambar with Toor Dal & Tamarind',
   'masoor-dal-tadka': 'Homestyle Red Lentil Masoor Dal Tadka with Ghee Tempering',
@@ -76,6 +77,7 @@ export const SLUG_TO_EN_TITLE = {
 };
 
 export const SLUG_TO_HI_TITLE = {
+  'delhi-style-pani-puri': 'दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ)',
   'punjabi-aloo-paratha': 'पंजाबी आलू पराठा (मसालेदार आलू भरावन के साथ)',
   'homestyle-vegetable-sambar': 'घर जैसा सब्ज़ी सांबर (तूर दाल और इमली के साथ)',
   'masoor-dal-tadka': 'घर जैसा मसूर दाल तड़का (घी के तड़के के साथ)',
@@ -139,6 +141,7 @@ export const SLUG_TO_HI_TITLE = {
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
+  'delhi-style-pani-puri': 'सूजी की कुरकुरी पूरियों में मसालेदार आलू-चना भरावन और इमली चटनी भरकर ठंडा पुदीना पानी डाला जाता है। परोसते ही खाएँ, पूरियाँ जल्दी नरम पड़ जाती हैं।',
   'punjabi-aloo-paratha': 'गेहूं के आटे की नरम लोई में उबले मसालेदार आलू भरकर बेलकर तवे पर घी से सुनहरा सेंका जाता है। दही, मक्खन या अचार के साथ रोज़ का नाश्ता।',
   'homestyle-vegetable-sambar': 'तूर दाल को नरम पकाकर इमली के पानी में सहजन, कद्दू, गाजर व आलू उबाले जाते हैं, सांबर पाउडर मिलता है और ऊपर सरसों का तड़का पड़ता है। चावल, इडली या डोसे के साथ रोज़ का खाना।',
   'masoor-dal-tadka': 'धुली मसूर दाल को नरम पकाकर प्याज-टमाटर के साथ मसाला मिलाया जाता है और ऊपर घी, जीरा व लहसुन का गरम तड़का डाला जाता है। चावल या रोटी के साथ रोज़ का आसान खाना।',

@@ -80,6 +80,16 @@ export const KNOWN_RECIPE_NAMES = {
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
 export const RECIPE_SEO_OVERRIDES = {
+  'delhi-style-pani-puri': {
+    en: {
+      title: 'Delhi Style Pani Puri Recipe | Zaayka',
+      description: 'Make crisp Delhi-style pani puri at home with semolina puris, spiced potato-chickpea filling and icy mint pani. Serve at once with tamarind chutney!'
+    },
+    hi: {
+      title: 'दिल्ली स्टाइल पानी पूरी रेसिपी | Zaayka',
+      description: 'घर पर बनाएँ कुरकुरी दिल्ली स्टाइल पानी पूरी — फूली सूजी की पूरियाँ, मसालेदार आलू-चना भरावन और ठंडा पुदीना पानी। इमली चटनी के साथ तुरंत परोसें!'
+    }
+  },
   'punjabi-aloo-paratha': {
     en: {
       title: 'Punjabi Aloo Paratha Recipe | Zaayka',

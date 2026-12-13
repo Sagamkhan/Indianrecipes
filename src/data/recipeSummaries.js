@@ -3046,5 +3046,40 @@ export const RECIPE_SUMMARIES = [
   ],
   "image_url": "/images/recipes/punjabi-aloo-paratha.webp",
   "substitution_tip": "No ghee? Roast with oil or butter instead. No whole wheat atta? Use refined flour dough the same way, though the texture will be softer and less nutty. Boiled sweet potato can replace potato for a lighter filling. If the dough tears while rolling, the balls need a longer rest — cover and rest 10 minutes more."
+ },
+ {
+  "id": "rec-delhi-style-pani-puri",
+  "slug": "delhi-style-pani-puri",
+  "date_published": "2026-12-13",
+  "date_modified": "2026-12-13",
+  "title": "Delhi Style Pani Puri with Semolina Puris & Mint Pani",
+  "title_hi": "दिल्ली स्टाइल पानी पूरी (सूजी की पूरियाँ और पुदीना पानी के साथ)",
+  "description": "Delhi-style pani puri is the king of Indian street chaat: crisp hollow semolina puris filled with spiced potato and chickpeas, drizzled with tamarind chutney and flooded with icy mint-coriander pani. This home version makes the puris from scratch — a stiff semolina dough rested, rolled thin and fried so each puri puffs into a hollow shell. The filling and pani are prepared ahead and chilled, so assembly at serving time takes a minute per batch.",
+  "description_hi": "दिल्ली स्टाइल पानी पूरी भारतीय स्ट्रीट चाट का राजा है: कुरकुरी खोखली सूजी पूरियों में मसालेदार आलू और चना भरा जाता है, इमली चटनी डाली जाती है और ठंडा पुदीना-धनिया पानी भरा जाता है। घर की इस विधि में पूरियाँ शुरू से बनती हैं — सख्त सूजी आटा रखकर, पतला बेलकर तला जाता है ताकि हर पूरी खोखली फूल जाए। भरावन और पानी पहले से बनाकर ठंडा रखा जाता है, इसलिए परोसते समय जोड़ना एक मिनट का काम है।",
+  "cuisine_region": "Delhi Street Style",
+  "dietary_type": "veg",
+  "dietary_tags": [
+   "Vegetarian",
+   "High Fibre",
+   "Everyday Meal"
+  ],
+  "category_label": "Street Food & Chaat",
+  "difficulty": "Medium",
+  "prep_time_mins": 30,
+  "cook_time_mins": 25,
+  "cook_time_display": "25 min",
+  "servings": 4,
+  "calories": 280,
+  "protein_g": 7,
+  "carbs_g": 48,
+  "fat_g": 8,
+  "fiber_g": 5,
+  "featured_today": false,
+  "festival_tags": [
+   "Everyday Meal",
+   "Weeknight Dinner"
+  ],
+  "image_url": "/images/recipes/delhi-style-pani-puri.webp",
+  "substitution_tip": "No semolina? Use maida puris the same way — they puff well but turn soft faster. Readymade puris work in a pinch: warm them 2 minutes in a low oven to re-crisp. For a wheat version, use a half atta, half semolina mix. Keep the pani unsalted until serving if making it well ahead — held pani loses its fresh green bite over hours."
  }
 ];
