@@ -33,3 +33,7 @@ dist-ssr
 
 # Audit artifacts (downloaded image cache; generated CSV is committed as evidence)
 reports/audit-images-cache/
+
+# Owner photo drops (inputs; processed output lives in public/images/recipes/)
+photos/incoming/*
+!photos/incoming/.gitkeep
