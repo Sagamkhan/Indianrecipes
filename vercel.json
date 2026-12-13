@@ -202,6 +202,601 @@
   ],
   "redirects": [
     {
+      "source": "/about-us",
+      "destination": "https://www.zaayka.in/about",
+      "permanent": true
+    },
+    {
+      "source": "/hi/about-us",
+      "destination": "https://www.zaayka.in/hi/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "https://www.zaayka.in/contact-us",
+      "permanent": true
+    },
+    {
+      "source": "/hi/contact",
+      "destination": "https://www.zaayka.in/hi/contact-us",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "https://www.zaayka.in/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/terms",
+      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://www.zaayka.in/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/privacy",
+      "destination": "https://www.zaayka.in/hi/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/editorial",
+      "destination": "https://www.zaayka.in/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/editorial",
+      "destination": "https://www.zaayka.in/hi/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/fssai-policy",
+      "destination": "https://www.zaayka.in/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/fssai-policy",
+      "destination": "https://www.zaayka.in/hi/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/return-refund-policy",
+      "destination": "https://www.zaayka.in/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/return-refund-policy",
+      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/dmca",
+      "destination": "https://www.zaayka.in/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/dmca",
+      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/copyright",
+      "destination": "https://www.zaayka.in/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/hi/copyright",
+      "destination": "https://www.zaayka.in/hi/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/ad-disclosure",
+      "destination": "https://www.zaayka.in/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/hi/ad-disclosure",
+      "destination": "https://www.zaayka.in/hi/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "https://www.zaayka.in/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/hi/sitemap",
+      "destination": "https://www.zaayka.in/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/hi/hi",
+      "destination": "https://www.zaayka.in/hi",
+      "permanent": true
+    },
+    {
+      "source": "/all-recipes",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/all-recipes",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festivals-calendar",
+      "destination": "https://www.zaayka.in/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festivals-calendar",
+      "destination": "https://www.zaayka.in/hi/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/categories",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/categories",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/gujarati",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/gujarati",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/gujarati-recipes",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/gujarati-recipes",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/maharashtrian-recipes",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/maharashtrian-recipes",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/bengali-recipes",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/bengali-recipes",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/jain-satvik-recipes",
+      "destination": "https://www.zaayka.in/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/jain-satvik-recipes",
+      "destination": "https://www.zaayka.in/hi/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/biryani-rice-dishes",
+      "destination": "https://www.zaayka.in/category/biryani-rice-dishes-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/biryani-rice-dishes",
+      "destination": "https://www.zaayka.in/hi/category/biryani-rice-dishes-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/paneer-curries",
+      "destination": "https://www.zaayka.in/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer-curries",
+      "destination": "https://www.zaayka.in/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/paneer-curries-recipes",
+      "destination": "https://www.zaayka.in/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer-curries-recipes",
+      "destination": "https://www.zaayka.in/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/paneer",
+      "destination": "https://www.zaayka.in/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/paneer",
+      "destination": "https://www.zaayka.in/hi/category/paneer-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/dal-lentil",
+      "destination": "https://www.zaayka.in/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/dal-lentil",
+      "destination": "https://www.zaayka.in/hi/category/dal-lentil-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/non-veg-curries",
+      "destination": "https://www.zaayka.in/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/non-veg-curries",
+      "destination": "https://www.zaayka.in/hi/category/non-veg-curries-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/vrat-fasting",
+      "destination": "https://www.zaayka.in/category/vrat-fasting-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/vrat-fasting",
+      "destination": "https://www.zaayka.in/hi/category/vrat-fasting-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/mithai-sweets",
+      "destination": "https://www.zaayka.in/category/mithai-sweets-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/mithai-sweets",
+      "destination": "https://www.zaayka.in/hi/category/mithai-sweets-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/dal-sabzi",
+      "destination": "https://www.zaayka.in/category/dal-sabzi-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/dal-sabzi",
+      "destination": "https://www.zaayka.in/hi/category/dal-sabzi-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/street-food-snacks",
+      "destination": "https://www.zaayka.in/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/street-food-snacks",
+      "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/category/street-food-snacks-recipes",
+      "destination": "https://www.zaayka.in/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/street-food-snacks-recipes",
+      "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/category/street-food-chaat-recipes",
+      "destination": "https://www.zaayka.in/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/street-food-chaat-recipes",
+      "destination": "https://www.zaayka.in/hi/category/street-food-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/category/south-indian",
+      "destination": "https://www.zaayka.in/category/south-indian-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/south-indian",
+      "destination": "https://www.zaayka.in/hi/category/south-indian-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/north-indian",
+      "destination": "https://www.zaayka.in/category/north-indian-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/north-indian",
+      "destination": "https://www.zaayka.in/hi/category/north-indian-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/category/mughlai",
+      "destination": "https://www.zaayka.in/category/mughlai-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/category/mughlai",
+      "destination": "https://www.zaayka.in/hi/category/mughlai-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/karwa-chauth-special-recipes",
+      "destination": "https://www.zaayka.in/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/karwa-chauth-special-recipes",
+      "destination": "https://www.zaayka.in/hi/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/festival/sunday-feast-special-recipes",
+      "destination": "https://www.zaayka.in/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/sunday-feast-special-recipes",
+      "destination": "https://www.zaayka.in/hi/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/festival/monsoon-chai-special-recipes",
+      "destination": "https://www.zaayka.in/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/monsoon-chai-special-recipes",
+      "destination": "https://www.zaayka.in/hi/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/festival/kids-tiffin-special-recipes",
+      "destination": "https://www.zaayka.in/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/kids-tiffin-special-recipes",
+      "destination": "https://www.zaayka.in/hi/festivals",
+      "permanent": true
+    },
+    {
+      "source": "/festival/diwali",
+      "destination": "https://www.zaayka.in/festival/diwali-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/diwali",
+      "destination": "https://www.zaayka.in/hi/festival/diwali-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/eid",
+      "destination": "https://www.zaayka.in/festival/eid-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/eid",
+      "destination": "https://www.zaayka.in/hi/festival/eid-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/holi",
+      "destination": "https://www.zaayka.in/festival/holi-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/holi",
+      "destination": "https://www.zaayka.in/hi/festival/holi-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/navratri-durga-puja",
+      "destination": "https://www.zaayka.in/festival/navratri-durga-puja-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/navratri-durga-puja",
+      "destination": "https://www.zaayka.in/hi/festival/navratri-durga-puja-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/ganesh-chaturthi",
+      "destination": "https://www.zaayka.in/festival/ganesh-chaturthi-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/ganesh-chaturthi",
+      "destination": "https://www.zaayka.in/hi/festival/ganesh-chaturthi-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/pongal-makar-sankranti",
+      "destination": "https://www.zaayka.in/festival/pongal-makar-sankranti-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/pongal-makar-sankranti",
+      "destination": "https://www.zaayka.in/hi/festival/pongal-makar-sankranti-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/festival/onam",
+      "destination": "https://www.zaayka.in/festival/onam-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/hi/festival/onam",
+      "destination": "https://www.zaayka.in/hi/festival/onam-special-recipes",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/hyderabadi-chicken-dum-biryani",
+      "destination": "https://www.zaayka.in/recipe/hyderabadi-dum-biryani",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/hyderabadi-chicken-dum-biryani",
+      "destination": "https://www.zaayka.in/hi/recipe/hyderabadi-dum-biryani",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe",
+      "destination": "https://www.zaayka.in/recipe/hyderabadi-dum-biryani",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/hyderabadi-chicken-dum-biryani-recipe",
+      "destination": "https://www.zaayka.in/hi/recipe/hyderabadi-dum-biryani",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/homestyle-chicken-curry",
+      "destination": "https://www.zaayka.in/recipe/home-style-chicken-curry",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/homestyle-chicken-curry",
+      "destination": "https://www.zaayka.in/hi/recipe/home-style-chicken-curry",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/egg-curry",
+      "destination": "https://www.zaayka.in/recipe/anda-curry",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/egg-curry",
+      "destination": "https://www.zaayka.in/hi/recipe/anda-curry",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/dahi-bhalla-chaat",
+      "destination": "https://www.zaayka.in/recipe/delhi-style-crispy-aloo-tikki-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/dahi-bhalla-chaat",
+      "destination": "https://www.zaayka.in/hi/recipe/delhi-style-crispy-aloo-tikki-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/holi-gujiya",
+      "destination": "https://www.zaayka.in/recipe/mawa-gujiya",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/holi-gujiya",
+      "destination": "https://www.zaayka.in/hi/recipe/mawa-gujiya",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/sabudana-khichdi",
+      "destination": "https://www.zaayka.in/recipe/sabudana-khichdi-navratri-vrat",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/sabudana-khichdi",
+      "destination": "https://www.zaayka.in/hi/recipe/sabudana-khichdi-navratri-vrat",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/samak-rice-kheer",
+      "destination": "https://www.zaayka.in/recipe/gulab-jamun",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/samak-rice-kheer",
+      "destination": "https://www.zaayka.in/hi/recipe/gulab-jamun",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/punjabi-dum-aloo",
+      "destination": "https://www.zaayka.in/recipe/aloo-gobhi-matar",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/punjabi-dum-aloo",
+      "destination": "https://www.zaayka.in/hi/recipe/aloo-gobhi-matar",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/mini-veg-uttapam",
+      "destination": "https://www.zaayka.in/recipe/instant-suji-rava-uttapam-without-curd",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/mini-veg-uttapam",
+      "destination": "https://www.zaayka.in/hi/recipe/instant-suji-rava-uttapam-without-curd",
+      "permanent": true
+    },
+    {
+      "source": "/recipe/gujiya",
+      "destination": "https://www.zaayka.in/recipe/mawa-gujiya",
+      "permanent": true
+    },
+    {
+      "source": "/hi/recipe/gujiya",
+      "destination": "https://www.zaayka.in/hi/recipe/mawa-gujiya",
+      "permanent": true
+    },
+    {
+      "source": "/fridge",
+      "destination": "https://www.zaayka.in/pantry/recipes-by-ingredients",
+      "permanent": true
+    },
+    {
+      "source": "/hi/fridge",
+      "destination": "https://www.zaayka.in/hi/pantry/recipes-by-ingredients",
+      "permanent": true
+    },
+    {
+      "source": "/pantry",
+      "destination": "https://www.zaayka.in/pantry/recipes-by-ingredients",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pantry",
+      "destination": "https://www.zaayka.in/hi/pantry/recipes-by-ingredients",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "https://www.zaayka.in/profile",
+      "permanent": true
+    },
+    {
+      "source": "/hi/dashboard",
+      "destination": "https://www.zaayka.in/hi/profile",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -210,601 +805,6 @@
         }
       ],
       "destination": "https://www.zaayka.in/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/about-us",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/hi/about-us",
-      "destination": "/hi/about",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact-us",
-      "permanent": true
-    },
-    {
-      "source": "/hi/contact",
-      "destination": "/hi/contact-us",
-      "permanent": true
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/terms",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/privacy",
-      "destination": "/hi/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/editorial",
-      "destination": "/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/editorial",
-      "destination": "/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/fssai-policy",
-      "destination": "/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/fssai-policy",
-      "destination": "/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/return-refund-policy",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/return-refund-policy",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/dmca",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/dmca",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/copyright",
-      "destination": "/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/hi/copyright",
-      "destination": "/hi/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/ad-disclosure",
-      "destination": "/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/hi/ad-disclosure",
-      "destination": "/hi/editorial-policy",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/sitemap",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/hi/hi",
-      "destination": "/hi",
-      "permanent": true
-    },
-    {
-      "source": "/all-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/all-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festivals-calendar",
-      "destination": "/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festivals-calendar",
-      "destination": "/hi/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/categories",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/categories",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/gujarati",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/gujarati",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/gujarati-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/gujarati-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/maharashtrian-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/maharashtrian-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/bengali-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/bengali-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/jain-satvik-recipes",
-      "destination": "/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/jain-satvik-recipes",
-      "destination": "/hi/recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/biryani-rice-dishes",
-      "destination": "/category/biryani-rice-dishes-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/biryani-rice-dishes",
-      "destination": "/hi/category/biryani-rice-dishes-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/paneer-curries",
-      "destination": "/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/paneer-curries",
-      "destination": "/hi/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/paneer-curries-recipes",
-      "destination": "/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/paneer-curries-recipes",
-      "destination": "/hi/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/paneer",
-      "destination": "/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/paneer",
-      "destination": "/hi/category/paneer-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/dal-lentil",
-      "destination": "/category/dal-lentil-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/dal-lentil",
-      "destination": "/hi/category/dal-lentil-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/non-veg-curries",
-      "destination": "/category/non-veg-curries-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/non-veg-curries",
-      "destination": "/hi/category/non-veg-curries-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/vrat-fasting",
-      "destination": "/category/vrat-fasting-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/vrat-fasting",
-      "destination": "/hi/category/vrat-fasting-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/mithai-sweets",
-      "destination": "/category/mithai-sweets-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/mithai-sweets",
-      "destination": "/hi/category/mithai-sweets-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/dal-sabzi",
-      "destination": "/category/dal-sabzi-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/dal-sabzi",
-      "destination": "/hi/category/dal-sabzi-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/street-food-snacks",
-      "destination": "/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-snacks",
-      "destination": "/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/category/street-food-snacks-recipes",
-      "destination": "/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-snacks-recipes",
-      "destination": "/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/category/street-food-chaat-recipes",
-      "destination": "/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/street-food-chaat-recipes",
-      "destination": "/hi/category/street-food-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/category/south-indian",
-      "destination": "/category/south-indian-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/south-indian",
-      "destination": "/hi/category/south-indian-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/north-indian",
-      "destination": "/category/north-indian-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/north-indian",
-      "destination": "/hi/category/north-indian-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/category/mughlai",
-      "destination": "/category/mughlai-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/category/mughlai",
-      "destination": "/hi/category/mughlai-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/karwa-chauth-special-recipes",
-      "destination": "/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/karwa-chauth-special-recipes",
-      "destination": "/hi/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/festival/sunday-feast-special-recipes",
-      "destination": "/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/sunday-feast-special-recipes",
-      "destination": "/hi/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/festival/monsoon-chai-special-recipes",
-      "destination": "/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/monsoon-chai-special-recipes",
-      "destination": "/hi/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/festival/kids-tiffin-special-recipes",
-      "destination": "/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/kids-tiffin-special-recipes",
-      "destination": "/hi/festivals",
-      "permanent": true
-    },
-    {
-      "source": "/festival/diwali",
-      "destination": "/festival/diwali-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/diwali",
-      "destination": "/hi/festival/diwali-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/eid",
-      "destination": "/festival/eid-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/eid",
-      "destination": "/hi/festival/eid-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/holi",
-      "destination": "/festival/holi-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/holi",
-      "destination": "/hi/festival/holi-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/navratri-durga-puja",
-      "destination": "/festival/navratri-durga-puja-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/navratri-durga-puja",
-      "destination": "/hi/festival/navratri-durga-puja-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/ganesh-chaturthi",
-      "destination": "/festival/ganesh-chaturthi-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/ganesh-chaturthi",
-      "destination": "/hi/festival/ganesh-chaturthi-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/pongal-makar-sankranti",
-      "destination": "/festival/pongal-makar-sankranti-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/pongal-makar-sankranti",
-      "destination": "/hi/festival/pongal-makar-sankranti-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/festival/onam",
-      "destination": "/festival/onam-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/hi/festival/onam",
-      "destination": "/hi/festival/onam-special-recipes",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/hyderabadi-chicken-dum-biryani",
-      "destination": "/recipe/hyderabadi-dum-biryani",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/hyderabadi-chicken-dum-biryani",
-      "destination": "/hi/recipe/hyderabadi-dum-biryani",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/hyderabadi-chicken-dum-biryani-recipe",
-      "destination": "/recipe/hyderabadi-dum-biryani",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/hyderabadi-chicken-dum-biryani-recipe",
-      "destination": "/hi/recipe/hyderabadi-dum-biryani",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/homestyle-chicken-curry",
-      "destination": "/recipe/home-style-chicken-curry",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/homestyle-chicken-curry",
-      "destination": "/hi/recipe/home-style-chicken-curry",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/egg-curry",
-      "destination": "/recipe/anda-curry",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/egg-curry",
-      "destination": "/hi/recipe/anda-curry",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/dahi-bhalla-chaat",
-      "destination": "/recipe/delhi-style-crispy-aloo-tikki-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/dahi-bhalla-chaat",
-      "destination": "/hi/recipe/delhi-style-crispy-aloo-tikki-chaat",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/holi-gujiya",
-      "destination": "/recipe/mawa-gujiya",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/holi-gujiya",
-      "destination": "/hi/recipe/mawa-gujiya",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/sabudana-khichdi",
-      "destination": "/recipe/sabudana-khichdi-navratri-vrat",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/sabudana-khichdi",
-      "destination": "/hi/recipe/sabudana-khichdi-navratri-vrat",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/samak-rice-kheer",
-      "destination": "/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/samak-rice-kheer",
-      "destination": "/hi/recipe/gulab-jamun",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/punjabi-dum-aloo",
-      "destination": "/recipe/aloo-gobhi-matar",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/punjabi-dum-aloo",
-      "destination": "/hi/recipe/aloo-gobhi-matar",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/mini-veg-uttapam",
-      "destination": "/recipe/instant-suji-rava-uttapam-without-curd",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/mini-veg-uttapam",
-      "destination": "/hi/recipe/instant-suji-rava-uttapam-without-curd",
-      "permanent": true
-    },
-    {
-      "source": "/recipe/gujiya",
-      "destination": "/recipe/mawa-gujiya",
-      "permanent": true
-    },
-    {
-      "source": "/hi/recipe/gujiya",
-      "destination": "/hi/recipe/mawa-gujiya",
-      "permanent": true
-    },
-    {
-      "source": "/fridge",
-      "destination": "/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/hi/fridge",
-      "destination": "/hi/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/pantry",
-      "destination": "/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/hi/pantry",
-      "destination": "/hi/pantry/recipes-by-ingredients",
-      "permanent": true
-    },
-    {
-      "source": "/dashboard",
-      "destination": "/profile",
-      "permanent": true
-    },
-    {
-      "source": "/hi/dashboard",
-      "destination": "/hi/profile",
       "permanent": true
     }
   ],
