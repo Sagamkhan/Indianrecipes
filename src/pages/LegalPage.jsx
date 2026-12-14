@@ -778,7 +778,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. गूगल ऐडसेंस एवं थर्ड-पार्टी कुकीज़ प्रकटीकरण</h3>
                   <p>
-                    ज़ायका वर्तमान में किसी विज्ञापन नेटवर्क के विज्ञापन नहीं दिखाता है। ऐडसेंस आवेदन लंबित रहते हुए साइट के विज्ञापन स्थानों पर लेबल वाले प्लेसहोल्डर बॉक्स दिखाए जाते हैं, और आज कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में गूगल ऐडसेंस सक्षम होने पर:
+                    ज़ायका वर्तमान में किसी विज्ञापन नेटवर्क के विज्ञापन नहीं दिखाता है। जब तक असली AdSense client/slot कॉन्फ़िगर और अनुमोदित नहीं होता, तब तक कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती और कोई विज्ञापन स्लॉट नहीं दिखाया जाता। भविष्य में गूगल ऐडसेंस सक्षम होने पर:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
                     <li>गूगल एक थर्ड-पार्टी वेंडर के रूप में तब हमारी साइट पर कुकीज़ (जैसे DoubleClick DART कुकी) का उपयोग आपकी रुचियों के अनुसार प्रासंगिक विज्ञापन दिखाने के लिए कर सकता है।</li>
@@ -796,7 +796,19 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     ज़ायका 13 वर्ष से कम आयु के बच्चों से जानबूझकर कोई व्यक्तिगत पहचान योग्य जानकारी एकत्र नहीं करता है। यदि आपको लगता है कि आपके बच्चे ने हमारी वेबसाइट पर कोई जानकारी दर्ज कर दी है, तो कृपया तुरंत <strong>hello@zaayka.in</strong> पर सूचित करें, हम उसे तुरंत हटा देंगे।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. शिकायत निवारण अधिकारी (Grievance Officer)</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. ज़ायका Android ऐप (Google Play)</h3>
+                  <p>
+                    Google Play पर उपलब्ध <strong>Zaayka</strong> Android ऐप (<code>in.zaayka.app</code>) इसी वेबसाइट की सामग्री का सुरक्षित, ऑफ़लाइन-सक्षम संस्करण है। ऐप के बारे में विशेष जानकारी:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>अनुमतियाँ:</strong> ऐप केवल <em>इंटरनेट</em> और <em>वाइब्रेशन (हैप्टिक फ़ीडबैक)</em> अनुमतियाँ मांगता है। लोकेशन, कैमरा, माइक्रोफ़ोन, संपर्क या फ़ाइल एक्सेस नहीं मांगा जाता।</li>
+                    <li><strong>स्थानीय संग्रहण:</strong> भाषा, थीम, पसंदीदा रेसिपी, शॉपिंग लिस्ट और कुकिंग हिस्ट्री केवल आपके फ़ोन के स्थानीय स्टोरेज में रहते हैं; वे हमारे सर्वर पर अपलोड नहीं होते।</li>
+                    <li><strong>विज्ञापन:</strong> Android ऐप में कोई विज्ञापन (AdSense/AdMob) नहीं दिखाया जाता और कोई विज्ञापन SDK शामिल नहीं है।</li>
+                    <li><strong>शेयर शीट:</strong> कोई रेसिपी शेयर करने पर ही Android की सिस्टम शेयर शीट खुलती है; आप जिस ऐप को चुनते हैं, उसे केवल वही लिंक मिलता है।</li>
+                    <li><strong>डेटा विलोपन:</strong> ऐप अनइंस्टॉल करने पर सारा स्थानीय डेटा हट जाता है। अतिरिक्त अनुरोध के लिए <strong>hello@zaayka.in</strong> पर ईमेल करें।</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">6. शिकायत निवारण अधिकारी (Grievance Officer)</h3>
                   <p>
                     सूचना प्रौद्योगिकी अधिनियम, 2000 और उसके तहत बनाए गए नियमों के अनुसार, हमारे शिकायत निवारण अधिकारी का विवरण नीचे दिया गया है:
                   </p>
@@ -823,7 +835,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Google AdSense & Third-Party Advertising Disclosures</h3>
                   <p>
-                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka does not currently serve advertisements from any ad network. Ad slots on the site show labelled placeholder boxes while the Google AdSense application is pending, and no Google advertising scripts are loaded today. If Google AdSense is enabled in future:
+                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka does not currently serve advertisements from any ad network. No Google advertising scripts are loaded, and no ad slots are shown, until a real AdSense client/slot is configured and approved. If Google AdSense is enabled in future:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
                     <li>Google, as a third-party vendor, may then use cookies (including the DoubleClick DART cookie) to serve advertisements based on your prior visits to zaayka.in and other websites across the internet.</li>
@@ -841,7 +853,19 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If a parent or guardian discovers that a child has provided contact details on our website, notify us immediately at <strong>hello@zaayka.in</strong>, and we will promptly delete the record from our system.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Statutory Grievance Redressal Officer</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Zaayka Android App (Google Play)</h3>
+                  <p>
+                    The <strong>Zaayka</strong> Android app (<code>in.zaayka.app</code>) on Google Play is a secure, offline-capable version of this same website. App-specific details:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>Permissions:</strong> The app requests only <em>Internet</em> and <em>Vibrate</em> (haptic feedback). It never requests location, camera, microphone, contacts or file access.</li>
+                    <li><strong>On-device storage:</strong> Language, theme, favourites, shopping list and cooking history stay in your phone’s local storage and are not uploaded to our servers.</li>
+                    <li><strong>Advertising:</strong> The Android app shows no advertisements (no AdSense/AdMob) and bundles no advertising SDK.</li>
+                    <li><strong>Share sheet:</strong> The Android system share sheet opens only when you tap Share on a recipe; only the chosen app receives that link.</li>
+                    <li><strong>Data deletion:</strong> Uninstalling the app removes all local data. For any additional request, email <strong>hello@zaayka.in</strong>.</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">6. Statutory Grievance Redressal Officer</h3>
                   <p>
                     In accordance with the Indian Information Technology Act, 2000, and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, the details of the Grievance Officer are:
                   </p>

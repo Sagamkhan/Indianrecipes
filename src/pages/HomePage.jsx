@@ -14,6 +14,8 @@ import { RECIPE_COUNT } from '../data/initialRecipes';
 import GlassyInteractiveStudio from '../components/GlassyInteractiveStudio';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
+const ThreeDShowcase = lazyWithRetry(() => import('../components/ThreeDShowcase'));
+
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
 
 const HERO_TICKERS = [
@@ -424,6 +426,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     key={f.path}
                     href={target}
                     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
+                    data-reveal="up"
                     className="rounded-2xl glass-card-interactive p-3.5 space-y-1 hover:-translate-y-0.5 block"
                   >
                     <span className="flex items-center gap-1.5 text-[#9A3412] dark:text-orange-300">
@@ -593,14 +596,21 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         </div>
       </section>
 
+      {/* SECTION 1.2: LIVE 3D KITCHEN (three.js / R3F / postprocessing) */}
+      <Suspense fallback={<div className="min-h-[420px] w-full" aria-hidden="true" />}>
+        <ThreeDShowcase currentLang={currentLang} />
+      </Suspense>
+
       {/* SECTION 1.5: INTERACTIVE MOOD, SURPRISE ROULETTE & GLASS AURA STUDIO (Modular & Removable) */}
-      <GlassyInteractiveStudio
-        recipes={recipes}
-        currentLang={currentLang}
-        onSelectRecipe={onSelectRecipe}
-        onNavigate={onNavigate}
-        onOpenCookingMode={openCookingMode}
-      />
+      <div data-reveal="up">
+        <GlassyInteractiveStudio
+          recipes={recipes}
+          currentLang={currentLang}
+          onSelectRecipe={onSelectRecipe}
+          onNavigate={onNavigate}
+          onOpenCookingMode={openCookingMode}
+        />
+      </div>
 
       {/* BELOW-THE-FOLD CODE-SPLIT SECTIONS (Fridge Matcher, Festival Menu, Favorites, Discovery, Trust, About) */}
       <Suspense fallback={<div className="min-h-[1200px] w-full" aria-hidden="true" />}>

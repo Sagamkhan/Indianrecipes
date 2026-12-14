@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.zaayka.app",
+      "sha256_cert_fingerprints": [
+        "4E:3E:37:60:49:C0:78:FD:E4:56:37:05:F6:F9:C3:0D:E7:1C:25:CF:22:30:E1:D1:B4:22:96:3D:8A:43:D1:D8"
+      ]
+    }
+  }
+]

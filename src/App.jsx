@@ -12,6 +12,8 @@ import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from '
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { prefetchRouteForPath, warmCoreChunksOnIdle } from './utils/prefetchRoutes';
 import { applyGlassAura, loadGlassAura } from './utils/glassThemeAura';
+import useSmoothScroll from './hooks/useSmoothScroll';
+import useScrollReveal from './hooks/useScrollReveal';
 import { ShoppingBag } from 'lucide-react';
 
 import lazyWithRetry from './utils/lazyWithRetry';
@@ -112,6 +114,32 @@ function AppContent() {
   const { user } = useAuth();
   const { currentLang, changeLanguage } = useLanguage();
   const coreRoute = stripLangPrefix(currentRoute);
+
+  // Premium motion layer: Lenis smooth scroll + GSAP scroll reveals
+  useSmoothScroll();
+  useScrollReveal([currentRoute]);
+
+  // Native Android hardware back: close any open overlay first.
+  useEffect(() => {
+    const onHardwareBack = (event) => {
+      if (searchModalOpen) {
+        event.preventDefault();
+        setSearchModalOpen(false);
+        return;
+      }
+      if (submitModalOpen) {
+        event.preventDefault();
+        setSubmitModalOpen(false);
+        return;
+      }
+      if (activeCookingRecipe) {
+        event.preventDefault();
+        closeCookingMode();
+      }
+    };
+    window.addEventListener('zaayka:hardware-back', onHardwareBack);
+    return () => window.removeEventListener('zaayka:hardware-back', onHardwareBack);
+  }, [searchModalOpen, submitModalOpen, activeCookingRecipe, closeCookingMode]);
 
   useEffect(() => {
     localStorage.setItem('zaayka_dark_mode', darkMode);
@@ -567,6 +595,15 @@ function AppContent() {
         </Suspense>
       )}
 
+      {!isAdminRoute && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-[#C2410C] focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-bold"
+        >
+          Skip to content
+        </a>
+      )}
+
       {/* Top Navigation Bar */}
       {!isAdminRoute && (
         <Header
@@ -579,7 +616,7 @@ function AppContent() {
       )}
 
       {/* Main View Router */}
-      <main className={`flex-1 w-full ${
+      <main id="main-content" tabIndex={-1} className={`flex-1 w-full ${
         isAdminRoute 
           ? '' 
           : coreRoute.startsWith('/recipe/')

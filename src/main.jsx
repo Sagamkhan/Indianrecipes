@@ -2,10 +2,16 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
+import { initNativeShell, isNativeApp } from './lib/native';
 import './index.css';
 
+// Android WebView gets its own shell (status bar, splash, hardware back).
+// The service worker is intentionally skipped inside the native app so the
+// bundled web assets are always the fresh ones that shipped with the APK.
+initNativeShell();
+
 // Register PWA service worker for install support, cached pages and auto-update
-if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+if (!isNativeApp() && typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')

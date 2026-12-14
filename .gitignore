@@ -37,3 +37,7 @@ reports/audit-images-cache/
 # Owner photo drops (inputs; processed output lives in public/images/recipes/)
 photos/incoming/*
 !photos/incoming/.gitkeep
+
+# Android release signing & generated binaries (never commit)
+android/keystore/
+release/

@@ -1,0 +1,118 @@
+name: Android APK + AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'What to build'
+        required: true
+        default: both
+        type: choice
+        options: [both, apk, aab]
+  push:
+    tags:
+      - 'android-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify 3D + Android toolchain
+        run: |
+          pnpm check:3d
+          pnpm check:android
+
+      - name: Build web app (Vite + SEO prerender)
+        run: pnpm build
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Sync Capacitor Android project
+        run: pnpm exec cap sync android
+
+      - name: Restore upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No signing secrets configured — only a debug APK will be built."
+            exit 0
+          fi
+          mkdir -p android/keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > android/keystore/upload-keystore.jks
+          cat > android/keystore/keystore.properties <<EOF
+          storeFile=upload-keystore.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+          chmod 600 android/keystore/upload-keystore.jks android/keystore/keystore.properties
+
+      - name: Build signed AAB + APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          BUILD_TYPE: ${{ inputs.build_type }}
+        run: |
+          cd android
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            case "${BUILD_TYPE:-both}" in
+              apk) ./gradlew assembleRelease --no-daemon ;;
+              aab) ./gradlew bundleRelease --no-daemon ;;
+              *)   ./gradlew bundleRelease assembleRelease --no-daemon ;;
+            esac
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
+
+      - name: Collect build outputs
+        run: |
+          mkdir -p artifacts
+          find android/app/build/outputs -name '*.apk' -exec cp {} artifacts/ \;
+          find android/app/build/outputs -name '*.aab' -exec cp {} artifacts/ \;
+          ls -lh artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zaayka-android
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach files to GitHub release
+        if: startsWith(github.ref, 'refs/tags/android-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true

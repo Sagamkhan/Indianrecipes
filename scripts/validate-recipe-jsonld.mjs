@@ -99,9 +99,25 @@ function validateRecipe(recipe, locale) {
       failures.push(`${label}: schema has ${schema.recipeInstructions.length} steps, source has ${recipe.steps?.length || 0}`);
     }
     (recipe.steps || []).forEach((step, idx) => {
-      const expected = (step.instruction_en || step.instruction || '').trim();
+      const enSource = (step.instruction_en || step.instruction || '').trim();
+      const hiSource = (step.instruction_hi || '').trim();
       const got = String(schema.recipeInstructions[idx]?.text || '').trim();
-      if (expected && got !== expected) warnings.push(`${label}: step ${idx + 1} text differs from source (check translator parity)`);
+
+      if (isHi) {
+        // Hindi schema must use the Hindi instruction source. Falling back to
+        // English is a real parity bug (not a "difference" warning).
+        if (!hiSource) {
+          failures.push(`${label}: step ${idx + 1} missing instruction_hi (Hindi would fall back to English)`);
+          return;
+        }
+        if (got !== hiSource) {
+          failures.push(`${label}: step ${idx + 1} Hindi JSON-LD text differs from instruction_hi source`);
+        }
+      } else {
+        if (enSource && got !== enSource) {
+          failures.push(`${label}: step ${idx + 1} English JSON-LD text differs from source instruction`);
+        }
+      }
     });
   }
 

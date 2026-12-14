@@ -1,31 +1,22 @@
 import { createClient } from '@supabase/supabase-js';
-
-// Supabase Configuration
-const getSupabaseConfig = () => {
-  const customUrl = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_url') : null;
-  const customKey = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_anon_key') : null;
-  
-  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || 'https://demo-zaayka.supabase.co';
-  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy';
-
-  const isConfigured =
-    Boolean(supabaseUrl) &&
-    Boolean(supabaseAnonKey) &&
-    /^https:\/\//i.test(supabaseUrl) &&
-    !supabaseUrl.includes('demo-zaayka') &&
-    !supabaseUrl.includes('your-project-id') &&
-    !supabaseAnonKey.includes('.dummy');
-
-  return { 
-    supabaseUrl, 
-    supabaseAnonKey, 
-    isConfigured
-  };
-};
+import { getSupabaseConfig } from './supabaseConfig';
 
 export const { supabaseUrl, supabaseAnonKey, isConfigured } = getSupabaseConfig();
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+if (!isConfigured && typeof window !== 'undefined') {
+  // Keep the site usable in local/demo mode, but make the missing config obvious.
+  console.warn(
+    '[Zaayka] Supabase is not configured. Running in local/mock mode. ' +
+      'Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (see .env.example).'
+  );
+}
+
+// Supabase client needs URL/key-shaped values; when unconfigured we pass inert
+// placeholders and a fetch shim so the app never calls a fake demo backend.
+const clientUrl = isConfigured ? supabaseUrl : 'https://placeholder.supabase.co';
+const clientKey = isConfigured ? supabaseAnonKey : 'public-anon-key-not-configured';
+
+export const supabase = createClient(clientUrl, clientKey, {
   auth: {
     persistSession: isConfigured,
     autoRefreshToken: isConfigured,
