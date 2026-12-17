@@ -96,7 +96,7 @@ async function main() {
     page = await connectCDP(await getPageTarget(browserWs));
     await page.send('Page.enable'); await page.send('Runtime.enable');
     await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
-    await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('zaayka_cookie_consent','accepted');localStorage.setItem('zaayka_pwa_installed','true');}catch(e){}` });
+    await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('zaayka_cookie_consent','accepted');localStorage.setItem('zaayka_pwa_installed','true');}catch(e){} window.__zaaykaPageErrors=[]; window.addEventListener('error',function(e){try{window.__zaaykaPageErrors.push(String((e&&e.error&&e.error.stack)||e.message||e));}catch(_){}},true); window.addEventListener('unhandledrejection',function(e){try{window.__zaaykaPageErrors.push(String((e&&e.reason&&e.reason.stack)||e.reason||e));}catch(_){} });` });
 
     async function checkPage(route) {
       const errors = [];
@@ -131,43 +131,106 @@ async function main() {
       }
     }
 
-    // Search interaction smoke test (home page)
+    // Search interaction smoke test (home page) - phone flow
+    const pageErrors = [];
+    const consoleErrors = [];
+    page.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push((p.args||[]).map(a=>a.value??a.description??'').join(' ').slice(0,220)); });
+    page.on('Runtime.exceptionThrown', (p) => { const msg = (p.exceptionDetails?.text || '') + ' ' + (p.exceptionDetails?.exception?.description || ''); pageErrors.push(msg.slice(0,260)); }); // uncaught page errors (pageerror)
+
     for (const query of ['payasam', 'paneer', 'biryani']) {
-      const searchErrors = [];
-      const onConsole = (p) => { if (p.type === 'error') searchErrors.push((p.args||[]).map(a=>a.value??a.description??'').join(' ').slice(0,180)); };
-      const onExc = (p) => searchErrors.push((p.exceptionDetails?.text || 'exception').slice(0,180));
-      page.on('Runtime.consoleAPICalled', onConsole); page.on('Runtime.exceptionThrown', onExc);
+      pageErrors.length = 0;
+      consoleErrors.length = 0;
+
       const loaded = new Promise((resolve) => { page.on('Page.loadEventFired', resolve); setTimeout(resolve, 15000).unref?.(); });
       await page.send('Page.navigate', { url: BASE + '/' });
       await loaded;
-      await new Promise(r=>setTimeout(r, 1500));
-      // open search (click search button or press /) and type query
-      await page.send('Runtime.evaluate', { expression: `(() => {
-        const btn = Array.from(document.querySelectorAll('button,[role=button]')).find(b => /search|खोज/i.test((b.getAttribute('aria-label')||'') + ' ' + (b.textContent||'')));
-        if (btn) btn.click();
-      })()` });
-      await new Promise(r=>setTimeout(r, 600));
-      await page.send('Runtime.evaluate', { expression: `(() => {
-        const input = document.querySelector('input[type="search"], input[placeholder*="Search"], input[placeholder*="खोज"], input[aria-label*="Search"], input');
-        if (input) {
-          input.focus();
-          input.value = ${JSON.stringify(query)};
+      await new Promise(r=>setTimeout(r, 1800));
+
+      // Open search the way a phone user does: tap the bottom "Search" nav button.
+      const clickRes = await page.send('Runtime.evaluate', { expression: `(() => {
+        const nav = document.querySelector('nav[aria-label="Mobile Android App Navigation"]') || document.body;
+        const btn = Array.from(nav.querySelectorAll('button')).find(b => {
+          const txt = (b.innerText || b.textContent || '').replace(/\\s+/g,' ').trim().toLowerCase();
+          const label = (b.getAttribute('aria-label') || '').toLowerCase();
+          return txt === 'search' || label === 'search';
+        });
+        if (btn) { btn.click(); return 'clicked-bottom-search'; }
+        return 'not-found';
+      })()`, returnByValue: true });
+      await new Promise(r=>setTimeout(r, 900));
+
+      // Type into the SEARCH MODAL input specifically (.glass-modal input), NOT the header search.
+      const focusRes = await page.send('Runtime.evaluate', { expression: `(() => {
+        const input = document.querySelector('input[placeholder*="Search recipes by name"]');
+        if (!input) return 'no-modal-input';
+        input.focus();
+        const r = input.getBoundingClientRect();
+        return JSON.stringify({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+      })()`, returnByValue: true });
+
+      let typeRes = 'none';
+      try {
+        const box = JSON.parse(String(focusRes?.result?.value || ''));
+        if (typeof box.x === 'number') {
+          await page.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', clickCount: 1 });
+          await page.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box.x, y: box.y, button: 'left', clickCount: 1 });
+          await page.send('Input.insertText', { text: query });
+          typeRes = 'typed-real';
+        }
+      } catch {}
+      if (typeRes === 'none') {
+        const fb = await page.send('Runtime.evaluate', { expression: `(() => {
+          const input = document.querySelector('input[placeholder*="Search recipes by name"]');
+          if (!input) return 'no-input';
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, ${JSON.stringify(query)}); else input.value = ${JSON.stringify(query)};
           input.dispatchEvent(new Event('input', {bubbles:true}));
           input.dispatchEvent(new Event('change', {bubbles:true}));
-        }
-      })()` });
-      await new Promise(r=>setTimeout(r, 1200));
-      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,800) || ""', returnByValue: true });
-      const text = String(bodyText?.result?.value || '');
-      const hasErrorBoundary = /something went wrong|error boundary/i.test(text);
-      const filteredErrors = searchErrors.filter(e => !/favicon|third-party|adsbygoogle/i.test(e));
-      if (hasErrorBoundary || filteredErrors.length) {
-        console.log(`FAIL search "${query}"`);
-        if (hasErrorBoundary) console.log('  error boundary visible');
-        filteredErrors.slice(0,2).forEach(e=>console.log('  '+e));
+          return 'typed-fallback';
+        })()`, returnByValue: true });
+        typeRes = fb?.result?.value || 'fallback-failed';
+      }
+      await new Promise(r=>setTimeout(r, 1800));
+
+      const state = await page.send('Runtime.evaluate', { expression: `(() => {
+        const text = document.body?.innerText || '';
+        const hasErrorBoundary = /something went wrong/i.test(text);
+        const modalInput = document.querySelector('input[placeholder*="Search recipes by name"]');
+        const modal = modalInput ? (modalInput.closest('.glass-modal') || modalInput.parentElement?.parentElement?.parentElement) : null;
+        const modalOpen = !!modal && !!modalInput && modalInput.getBoundingClientRect().width > 50;
+        const noMatch = /No recipes matched/i.test(text);
+        const scope = modal || document;
+        const resultCards = Array.from(scope.querySelectorAll('img[alt]')).filter(img => {
+          const r = img.getBoundingClientRect();
+          const alt = (img.getAttribute('alt') || '').trim();
+          return r.width > 20 && r.height > 20 && r.top >= 0 && r.bottom <= window.innerHeight && alt.length > 2 && !/logo/i.test(alt);
+        }).length;
+        const resultRows = Array.from(scope.querySelectorAll('div.group')).filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.width > 100 && r.height > 30 && r.top >= 0 && r.bottom <= window.innerHeight;
+        }).length;
+        const visibleResults = Math.max(resultCards, resultRows);
+        return { hasErrorBoundary, modalOpen, noMatch, resultCards, resultRows, visibleResults,
+          inputValue: modalInput?.value || '', pageErrors: Array.isArray(window.__zaaykaPageErrors) ? window.__zaaykaPageErrors : [],
+          modalText: (modal?.innerText || '').slice(0,300) };
+      })()`, returnByValue: true });
+      const s = state?.result?.value || {};
+      const filteredConsole = consoleErrors.filter(e => !/favicon|third-party|adsbygoogle|ERR_BLOCKED_BY_CLIENT|net::ERR/i.test(e));
+      const realPageErrors = [...pageErrors, ...((s.pageErrors)||[])].filter(e => e && !/favicon/i.test(String(e)));
+      const uniquePageErrors = [...new Set(realPageErrors.map(String))];
+
+      const ok = !s.hasErrorBoundary && uniquePageErrors.length === 0 && s.modalOpen && !s.noMatch && s.visibleResults > 0;
+      if (!ok) {
+        console.log(`FAIL search "${query}" (click=${clickRes?.result?.value || 'n/a'}, type=${typeRes})`);
+        if (s.hasErrorBoundary) console.log('  error boundary visible ("Something went wrong")');
+        if (uniquePageErrors.length) { console.log('  uncaught pageerror:'); uniquePageErrors.slice(0,2).forEach(e=>console.log('  '+String(e).slice(0,220))); }
+        if (!s.modalOpen) console.log('  search modal not open');
+        if (s.noMatch) console.log('  "No recipes matched" shown');
+        if (s.modalOpen && !s.noMatch && s.visibleResults === 0) console.log(`  no recipe result visible (cards=${s.resultCards}, rows=${s.resultRows}, modalText="${s.modalText}")`);
+        filteredConsole.slice(0,2).forEach(e=>console.log('  console: '+e));
         failures++;
       } else {
-        console.log(`OK   search "${query}"`);
+        console.log(`OK   search "${query}" (${s.visibleResults} results visible)`);
       }
     }
   } finally {
