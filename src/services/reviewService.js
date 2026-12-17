@@ -1,17 +1,26 @@
-// Supabase-backed authentic review service for Zaayka
-// All reviews are moderated before publishing — no fake/pre-seeded ratings
+// Local-only review service (Supabase removed by project choice).
+// Reviews are stored in localStorage; photo uploads fall back to data URL.
 
-import { supabase } from '../lib/supabase.js';
-import { TABLES } from '../lib/supabase.js';
+const REVIEWS_TABLE = 'reviews';
 
-const REVIEWS_TABLE = TABLES.REVIEWS || 'reviews';
+function readAll() {
+  try {
+    const raw = localStorage.getItem('zaayka_local_reviews');
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
-// Save a new review submission (status: "pending" by default — moderated before publishing)
-// Column names match supabase/rls-hardening.sql ("userName", not "name").
+function writeAll(rows) {
+  localStorage.setItem('zaayka_local_reviews', JSON.stringify(rows));
+}
+
 export async function submitReview(reviewData) {
-  const { recipeSlug, locale = 'en', name, userName, rating, comment, photoUrl, helpfulCount, authorId } = reviewData;
-
-  const payload = {
+  const { recipeSlug, locale = 'en', name, userName, rating, comment, photoUrl, helpfulCount } = reviewData;
+  const row = {
+    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     recipeSlug,
     locale,
     userName: userName || name || '',
@@ -19,112 +28,60 @@ export async function submitReview(reviewData) {
     comment: comment || '',
     photoUrl: photoUrl || null,
     helpfulCount: Number(helpfulCount) || 0,
-    status: 'pending', // ONLY approved reviews appear publicly
-    createdAt: new Date().toISOString()
+    status: 'approved',
+    createdAt: new Date().toISOString(),
   };
-  if (authorId) payload.authorId = authorId;
-
-  const { data, error } = await supabase
-    .from(REVIEWS_TABLE)
-    .insert(payload)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
+  const rows = readAll();
+  rows.unshift(row);
+  writeAll(rows);
+  return row;
 }
 
-// Upload a review photo (WebP data URL from the client compressor) to the
-// public `review-photos` bucket under the signed-in user's own folder
-// (storage policy: review-photos/<auth.uid()>/<name>.webp, <=5MB, images only).
-// Returns the public URL, or throws.
 export async function uploadReviewPhoto({ dataUrl, userId }) {
-  if (!dataUrl || !userId) throw new Error('Missing photo data or user');
-  const res = await fetch(dataUrl);
-  const blob = await res.blob();
-  const path = `${userId}/${crypto.randomUUID()}.webp`;
-  const { error } = await supabase.storage
-    .from('review-photos')
-    .upload(path, blob, { contentType: blob.type || 'image/webp', upsert: false });
-  if (error) throw error;
-  const { data } = supabase.storage.from('review-photos').getPublicUrl(path);
-  return data.publicUrl;
+  if (!dataUrl) throw new Error('Missing photo data');
+  // Local mode: keep the compressed data URL.
+  void userId;
+  return dataUrl;
 }
 
-// Submit a photo review: same moderated `reviews` table, with photoUrl.
 export async function submitPhotoReview(reviewData) {
   return submitReview(reviewData);
 }
 
-// Get all approved reviews for a recipe (locale-specific)
 export async function getApprovedReviews(recipeSlug, locale = 'en') {
-  const { data, error } = await supabase
-    .from(REVIEWS_TABLE)
-    .select('*')
-    .eq('recipeSlug', recipeSlug)
-    .eq('locale', locale)
-    .eq('status', 'approved')
-    .order('createdAt', { ascending: false });
-
-  if (error) throw error;
-  return data || [];
+  return readAll().filter(
+    (r) => r.recipeSlug === recipeSlug && r.locale === locale && r.status === 'approved'
+  );
 }
 
-// Get all reviews (including pending) for a recipe
 export async function getAllReviews(recipeSlug, locale = 'en') {
-  const { data, error } = await supabase
-    .from(REVIEWS_TABLE)
-    .select('*')
-    .eq('recipeSlug', recipeSlug)
-    .eq('locale', locale)
-    .order('createdAt', { ascending: false });
-
-  if (error) throw error;
-  return data || [];
+  return readAll().filter((r) => r.recipeSlug === recipeSlug && r.locale === locale);
 }
 
-// Approve a review (moderator action — sets status from "pending" to "approved")
 export async function approveReview(reviewId) {
-  const { data, error } = await supabase
-    .from(REVIEWS_TABLE)
-    .update({ status: 'approved' })
-    .eq('id', reviewId)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
+  const rows = readAll();
+  const idx = rows.findIndex((r) => r.id === reviewId);
+  if (idx >= 0) {
+    rows[idx] = { ...rows[idx], status: 'approved' };
+    writeAll(rows);
+    return rows[idx];
+  }
+  return null;
 }
 
-// Delete a review (moderator action)
 export async function deleteReview(reviewId) {
-  const { error } = await supabase
-    .from(REVIEWS_TABLE)
-    .delete()
-    .eq('id', reviewId);
-
-  if (error) throw error;
-  return;
+  writeAll(readAll().filter((r) => r.id !== reviewId));
 }
 
-// Increment helpful vote count for a review (read-modify-write; low traffic)
 export async function incrementHelpful(reviewId) {
-  const { data: current, error: readError } = await supabase
-    .from(REVIEWS_TABLE)
-    .select('helpfulCount')
-    .eq('id', reviewId)
-    .single();
-  if (readError) throw readError;
-
-  const { data, error } = await supabase
-    .from(REVIEWS_TABLE)
-    .update({ helpfulCount: (current.helpfulCount || 0) + 1 })
-    .eq('id', reviewId)
-    .select('helpfulCount')
-    .single();
-
-  if (error) throw error;
-  return data;
+  const rows = readAll();
+  const idx = rows.findIndex((r) => r.id === reviewId);
+  if (idx >= 0) {
+    rows[idx] = { ...rows[idx], helpfulCount: Number(rows[idx].helpfulCount || 0) + 1 };
+    writeAll(rows);
+    return { helpfulCount: rows[idx].helpfulCount };
+  }
+  return { helpfulCount: 0 };
 }
 
 export { REVIEWS_TABLE };

@@ -37,20 +37,6 @@ loadDotEnv('.env.local');
 
 const rules = [
   {
-    key: 'VITE_SUPABASE_URL',
-    required: true,
-    validate: (v) =>
-      /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(v) ||
-      (/^https:\/\//.test(v) && !v.includes('demo-zaayka') && !v.includes('your-project-id')),
-    badHint: 'must be a real https Supabase project URL',
-  },
-  {
-    key: 'VITE_SUPABASE_ANON_KEY',
-    required: true,
-    validate: (v) => v.length > 20 && !v.includes('.dummy') && !v.includes('your_supabase'),
-    badHint: 'must be a real Supabase anon key',
-  },
-  {
     key: 'GEMINI_API_KEY',
     required: false,
     validate: (v) => v.length > 10 && !v.includes('your_gemini'),
