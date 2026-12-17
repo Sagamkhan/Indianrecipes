@@ -12,7 +12,6 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import {
-  ContactShadows,
   Environment,
   Float,
   Lightformer,
@@ -20,18 +19,11 @@ import {
   OrbitControls,
   RoundedBox,
   Sparkles,
-  useGLTF,
 } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import { SPICE_PALETTES } from '../data/spicePalettes';
 
-/* Allow future compressed .glb models to load from the local /draco folder. */
-try {
-  useGLTF.setDecoderPath('/draco/');
-} catch {
-  /* noop */
-}
 
 /* ------------------------------------------------------------------ */
 /* Geometry helpers                                                    */
@@ -356,15 +348,11 @@ function SceneContent({ palette, autoRotate, pulse, quality }) {
         )}
       </group>
 
-      <ContactShadows
-        position={[0, -1.02, 0]}
-        opacity={0.5}
-        scale={9}
-        blur={2.6}
-        far={4}
-        resolution={quality === 'high' ? 384 : 192}
-        color="#1A0D05"
-      />
+      {/* Simple shadow plane (avoids ContactShadows ReadPixels GPU stalls) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}>
+        <circleGeometry args={[2.6, 48]} />
+        <meshBasicMaterial color="#1A0D05" transparent opacity={0.28} />
+      </mesh>
 
       <Environment resolution={128} frames={1}>
         <Lightformer form="ring" intensity={3.2} color="#FFD9A0" scale={6} position={[0, 6, -6]} />
