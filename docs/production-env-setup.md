@@ -10,6 +10,8 @@ Ye website bina real env ke local/mock mode me chal sakti hai, lekin production 
 
 | Variable | Kahan use hota hai | Notes |
 |---|---|---|
+| `VITE_SUPABASE_URL` | Frontend Supabase client | Real `https://<project>.supabase.co` URL |
+| `VITE_SUPABASE_ANON_KEY` | Frontend Supabase client | Real anon/public key |
 | `GEMINI_API_KEY` | `/api/gemini` server route | Secret; `VITE_` prefix mat lagana |
 | `ADMIN_USER_HASH` | `/api/admin-verify` | SHA-256 hex (server-side) |
 | `ADMIN_PASS_HASH` | `/api/admin-verify` | SHA-256 hex (server-side) |

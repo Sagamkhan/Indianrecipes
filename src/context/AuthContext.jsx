@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { isConfigured } from '../lib/supabaseConfig';
 
 const AuthContext = createContext();
 
@@ -102,19 +103,39 @@ export function AuthProvider({ children }) {
     recordLogin(demoProfile);
   };
 
-  const login = async (email, _password) => {
-    // Local-only login (Supabase removed).
-    const profile = {
-      id: 'user-' + Date.now(),
-      email,
-      full_name: email.split('@')[0],
-      role: email.includes('admin') ? 'admin' : 'user',
-      avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      dietary_preferences: ['veg']
-    };
-    setUser(profile);
-    recordLogin(profile);
-    return { success: true };
+  const login = async (email, password) => {
+    if (isConfigured) {
+      try {
+        const { supabase } = await import('../lib/supabase');
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        const profile = {
+          id: data.user.id,
+          email: data.user.email,
+          full_name: data.user.user_metadata?.full_name || email.split('@')[0],
+          role: data.user.user_metadata?.role || 'user',
+          avatar_url: data.user.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
+        };
+        setUser(profile);
+        recordLogin(profile);
+        return { success: true };
+      } catch (err) {
+        return { success: false, error: err.message };
+      }
+    } else {
+      // Mock login for offline / quick test
+      const profile = {
+        id: 'user-' + Date.now(),
+        email,
+        full_name: email.split('@')[0],
+        role: email.includes('admin') ? 'admin' : 'user',
+        avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+        dietary_preferences: ['veg']
+      };
+      setUser(profile);
+      recordLogin(profile);
+      return { success: true };
+    }
   };
 
   const sendOtp = async (email) => {
@@ -149,6 +170,9 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
+    if (isConfigured) {
+      import('../lib/supabase').then(({ supabase }) => supabase.auth.signOut()).catch(() => {});
+    }
     setUser(null);
   };
 

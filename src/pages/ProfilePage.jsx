@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { supabaseUrl, updateSupabaseCredentials, isConfigured } from '../lib/supabase';
 import EmailOtpLoginCard from '../components/EmailOtpLoginCard';
 import CookingHistoryCard from '../components/CookingHistoryCard';
 import SEOHead from '../components/SEOHead';
@@ -14,7 +15,19 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
   const { user, loginDemo, logout, loginHistory } = useAuth();
   const { t } = useLanguage();
 
+  const [supabaseUrlInput, setSupabaseUrlInput] = useState('');
+  const [supabaseKeyInput, setSupabaseKeyInput] = useState('');
+  const [showConfigSuccess, setShowConfigSuccess] = useState(false);
   const [showOtpCardManually, setShowOtpCardManually] = useState(false);
+
+  const handleSaveSupabase = (e) => {
+    e.preventDefault();
+    if (supabaseUrlInput && supabaseKeyInput) {
+      updateSupabaseCredentials(supabaseUrlInput, supabaseKeyInput);
+      setShowConfigSuccess(true);
+      setTimeout(() => setShowConfigSuccess(false), 3000);
+    }
+  };
 
   return (
     <div className="space-y-8 pb-16 max-w-7xl mx-auto">
@@ -228,7 +241,70 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
             </div>
           </div>
 
+          {/* Supabase Connection Settings */}
+          <div className="bg-white dark:bg-brand-darkCard p-6 rounded-[16px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <h2 className="text-base font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                  <Database className="w-5 h-5 text-emerald-600" />
+                  <span>Supabase Cloud Integration</span>
+                </h2>
+                <p className="text-xs text-neutral-500">
+                  Connect live Supabase PostgreSQL & Auth instance for real email OTP delivery.
+                </p>
+              </div>
+              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                isConfigured 
+                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' 
+                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+              }`}>
+                {isConfigured ? 'Connected' : 'Offline / Local Simulation'}
+              </span>
+            </div>
 
+            <form onSubmit={handleSaveSupabase} className="space-y-3 pt-2">
+              <div>
+                <label className="text-[10px] font-bold text-neutral-400 block mb-1 uppercase tracking-wider">
+                  Supabase Project URL
+                </label>
+                <input
+                  type="text"
+                  value={supabaseUrlInput}
+                  onChange={(e) => setSupabaseUrlInput(e.target.value)}
+                  placeholder="https://your-project-id.supabase.co"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F4EF] dark:bg-neutral-800/80 border border-[#EADBCC] dark:border-neutral-700 text-xs text-neutral-800 dark:text-neutral-200 outline-none focus:ring-2 focus:ring-[#F97316]"
+                />
+              </div>
+
+              <div>
+                <label className="text-[10px] font-bold text-neutral-400 block mb-1 uppercase tracking-wider">
+                  Supabase Anon Key
+                </label>
+                <input
+                  type="password"
+                  value={supabaseKeyInput}
+                  onChange={(e) => setSupabaseKeyInput(e.target.value)}
+                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F4EF] dark:bg-neutral-800/80 border border-[#EADBCC] dark:border-neutral-700 text-xs text-neutral-800 dark:text-neutral-200 outline-none font-mono focus:ring-2 focus:ring-[#F97316]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-xs"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Save Credentials & Reload</span>
+              </button>
+
+              {showConfigSuccess && (
+                <p className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Credentials saved! Reloading connection...
+                </p>
+              )}
+            </form>
+          </div>
 
         </div>
 
