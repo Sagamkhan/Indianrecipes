@@ -776,3 +776,9 @@ html.is-native a,
 html.is-native button {
   -webkit-touch-callout: none;
 }
+
+/* Perf: skip rendering work for offscreen sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
