@@ -782,3 +782,13 @@ html.is-native button {
   content-visibility: auto;
   contain-intrinsic-size: 1px 800px;
 }
+
+/* Accessibility: visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
