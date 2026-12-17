@@ -93,6 +93,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   // premature "Not Found".
   useEffect(() => { if (!recipesReady) ensureRecipes?.(); }, [recipesReady, ensureRecipes]);
 
+  useEffect(() => {
+    if (recipe?.slug) {
+      trackEvent('recipe_view', { recipe_slug: recipe.slug, category: recipe.category || '' });
+    }
+  }, [recipe?.slug]);
+
   if ((!recipe || !recipe.ingredients) && !recipesReady) {
     return (
       <div className="text-center py-24 space-y-4 font-sans">
@@ -242,10 +248,12 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           text: `Check out this authentic Indian recipe for ${recipe.title} on Zaayka!`,
           url: window.location.href,
         });
+        trackEvent('share', { method: 'native_share', recipe_slug: recipe.slug || '' });
       } catch (err) {}
     } else {
       try {
         await navigator.clipboard.writeText(window.location.href);
+        trackEvent('share', { method: 'copy_link', recipe_slug: recipe.slug || '' });
         showToast('Recipe link copied to clipboard!');
       } catch (e) {
         showToast('Link: ' + window.location.href);

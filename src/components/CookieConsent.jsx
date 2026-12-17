@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Cookie, X } from 'lucide-react';
+import { initGoogleServices } from '../utils/analyticsTracker';
 
 const STORAGE_KEY = 'zaayka_cookie_consent';
 
@@ -24,6 +25,9 @@ export default function CookieConsent() {
       localStorage.setItem(STORAGE_KEY, preference);
     } catch (e) {}
     setVisible(false);
+    if (preference === 'all') {
+      initGoogleServices();
+    }
   };
 
   if (!visible) return null;

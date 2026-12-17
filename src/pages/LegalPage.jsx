@@ -18,11 +18,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const isHi = currentLang === 'hi';
 
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactStartedAt] = useState(() => Date.now());
   const [formData, setFormData] = useState({ 
     name: '', 
     email: '', 
     subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
-    message: '' 
+    message: '',
+    website: '' // honeypot
   });
 
   // Normalize aliases to canonical permalink keys
@@ -54,13 +56,20 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+    // Spam protection: honeypot + minimum fill time
+    if (formData.website) return;
+    if (Date.now() - contactStartedAt < 3000) return;
+    const subject = encodeURIComponent(`[Zaayka] ${formData.subject}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    window.location.href = `mailto:hello@zaayka.in?subject=${subject}&body=${body}`;
     setContactSubmitted(true);
     setTimeout(() => {
       setFormData({ 
         name: '', 
         email: '', 
         subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
-        message: '' 
+        message: '',
+        website: ''
       });
     }, 4000);
   };
@@ -657,6 +666,16 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </div>
                   ) : (
                     <form onSubmit={handleContactSubmit} className="space-y-3">
+                      <div className="hidden" aria-hidden="true">
+                        <label>Website</label>
+                        <input
+                          type="text"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={formData.website}
+                          onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                        />
+                      </div>
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
                           {isHi ? 'आपका पूरा नाम *' : 'Full Name *'}

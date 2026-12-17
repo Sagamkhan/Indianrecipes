@@ -126,9 +126,15 @@ export function RecipeProvider({ children }) {
   }, [familyMealPlans]);
 
   const toggleSaveRecipe = (id) => {
-    setSavedRecipeIds(prev => 
-      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
-    );
+    setSavedRecipeIds(prev => {
+      const saving = !prev.includes(id);
+      if (saving) {
+        import('../utils/analyticsTracker').then(({ trackEvent }) => {
+          trackEvent('save_recipe', { recipe_id: String(id) });
+        }).catch(() => {});
+      }
+      return saving ? [...prev, id] : prev.filter(item => item !== id);
+    });
   };
 
   const isRecipeSaved = (id) => savedRecipeIds.includes(id);

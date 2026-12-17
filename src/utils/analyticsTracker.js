@@ -11,6 +11,40 @@ const STORAGE_KEYS = {
   SETTINGS: 'zaayka_site_settings_v1'
 };
 
+const CONSENT_KEY = 'zaayka_cookie_consent';
+
+export function hasAnalyticsConsent() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return localStorage.getItem(CONSENT_KEY) === 'all';
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeEventParams(params = {}) {
+  const blocked = /name|email|phone|address|password|token|otp/i;
+  const out = {};
+  for (const [k, v] of Object.entries(params || {})) {
+    if (blocked.test(String(k))) continue;
+    if (typeof v === 'string') out[k] = v.slice(0, 120);
+    else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v;
+  }
+  return out;
+}
+
+export function trackEvent(name, params = {}) {
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
+  const safe = sanitizeEventParams(params);
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, safe);
+    }
+  } catch {
+    // no-op
+  }
+}
+
 // Initial realistic subscribers seed for clean presentation
 const DEFAULT_SUBSCRIBERS = [
   { id: 'sub-1', email: 'sharma.priya92@gmail.com', date: '2026-11-20', source: 'Recipe Page (Biryani)', status: 'Active' },
@@ -72,7 +106,7 @@ export function getAnalyticsData() {
 
 // Record a page view without blocking the main thread (Zero INP delay)
 export function recordPageView(path = '/', title = 'Zaayka') {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
 
   const track = () => {
     try {
@@ -103,7 +137,7 @@ export function recordPageView(path = '/', title = 'Zaayka') {
 
 // Record a search term
 export function recordSearch(query) {
-  if (!query || typeof window === 'undefined') return;
+  if (!query || typeof window === 'undefined' || !hasAnalyticsConsent()) return;
   const clean = query.trim().toLowerCase();
   if (!clean || clean.length < 2) return;
   try {
@@ -112,6 +146,7 @@ export function recordSearch(query) {
     data.topSearches[clean] = (data.topSearches[clean] || 0) + 1;
     localStorage.setItem(STORAGE_KEYS.ANALYTICS, JSON.stringify(data));
   } catch (e) {}
+  trackEvent('search', { search_term: clean });
 }
 
 // Record a fridge ingredient selection
@@ -294,6 +329,8 @@ export function subscribeEmail(email, source = 'Footer') {
     localStorage.setItem(STORAGE_KEYS.SUBSCRIBERS, JSON.stringify(updated));
   } catch (e) {}
 
+  trackEvent('newsletter_signup', { source: String(source || 'website').slice(0, 40) });
+
   return { 
     success: true, 
     message: 'Welcome to Zaayka! 🥘 Check your inbox for spice ratios.' 
@@ -359,15 +396,29 @@ export function saveSiteSettings(settings = {}) {
   }
 }
 
-// Dynamically inject GA4 and Google Search Console tags in idle time (Zero Main-Thread Blocking)
+// Dynamically inject GA4, Signal and Google Search Console tags in idle time.
 export function initGoogleServices(settings = null) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const runInjection = () => {
     const config = settings || getSiteSettings();
+    const consent = hasAnalyticsConsent();
 
-    // 1. Google Analytics 4 (GA4) Injection
-    if (typeof config.ga4Id === 'string' && /^G-[A-Z0-9]+$/.test(config.ga4Id)) {
+    // 0. Signal/Webotapp tracker (only after analytics consent)
+    if (consent) {
+      const signalId = 'zaayka-signal-tracker';
+      if (!document.getElementById(signalId)) {
+        const s = document.createElement('script');
+        s.id = signalId;
+        s.src = 'https://signal.webotapp.com/tracker.js';
+        s.async = true;
+        s.setAttribute('data-site-id', 'zaayka.in');
+        document.head.appendChild(s);
+      }
+    }
+
+    // 1. Google Analytics 4 (GA4) Injection (consent required)
+    if (consent && typeof config.ga4Id === 'string' && /^G-[A-Z0-9]+$/.test(config.ga4Id)) {
       const scriptId = 'google-analytics-gtag';
       if (!document.getElementById(scriptId)) {
         const script = document.createElement('script');
