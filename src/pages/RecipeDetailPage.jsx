@@ -37,6 +37,7 @@ import {
   cleanIngredientName 
 } from '../utils/localizationFormatters';
 import { getPrepMins, getCookMins, getTotalMins } from '../utils/recipeTime.js';
+import { trackEvent } from '../utils/analyticsTracker';
 
 // Code-split heavy interactive modal & review components for fast INP and high speed score
 const PhotoReviewSection = lazy(() => import('../components/PhotoReviewSection'));
