@@ -37,7 +37,8 @@
     "android:collect": "node scripts/collect-android-outputs.mjs",
     "store:screenshots": "node scripts/capture-store-screenshots.mjs",
     "check:env": "node scripts/check-env.mjs",
-    "smoke:web": "node scripts/smoke-web.mjs"
+    "smoke:web": "node scripts/smoke-web.mjs",
+    "verify:web": "pnpm build && pnpm smoke:web"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

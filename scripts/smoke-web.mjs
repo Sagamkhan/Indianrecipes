@@ -19,7 +19,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 const ROUTES = [
   '/', '/all-recipes', '/recipe/hyderabadi-dum-biryani', '/pantry',
-  '/festivals', '/categories', '/hi', '/privacy-policy',
+  '/festivals', '/categories', '/hi', '/privacy-policy', '/about', '/contact',
+  '/terms-and-conditions', '/festival/diwali-special-recipes',
 ];
 
 function findBrowser() {
@@ -106,11 +107,23 @@ async function main() {
       await page.send('Page.navigate', { url: BASE + route });
       await loaded;
       await new Promise(r=>setTimeout(r, 1800));
-      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,200) || ""', returnByValue: true });
-      const text = bodyText?.result?.value || '';
-      const hasErrorBoundary = /something went wrong|error boundary/i.test(text) && errors.length > 0;
-      if (errors.length || hasErrorBoundary) { console.log(`FAIL ${route} (${errors.length} console errors)`); errors.slice(0,2).forEach(e=>console.log('  '+e)); failures++; }
-      else console.log(`OK   ${route}`);
+      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,300) || ""', returnByValue: true });
+      const title = await page.send('Runtime.evaluate', { expression: 'document.title || ""', returnByValue: true });
+      const text = String(bodyText?.result?.value || '');
+      const titleText = String(title?.result?.value || '');
+      const hasErrorBoundary = /something went wrong|error boundary/i.test(text);
+      const is404 = /404|page not found|page nahi mila/i.test(text) && /404|not found/i.test(titleText);
+      const tooShort = text.trim().length < 40;
+      if (errors.length || hasErrorBoundary || is404 || tooShort) {
+        console.log(`FAIL ${route}`);
+        if (hasErrorBoundary) console.log('  error boundary visible');
+        if (is404) console.log('  looks like 404');
+        if (tooShort) console.log('  page content too short');
+        errors.slice(0,2).forEach(e=>console.log('  '+e));
+        failures++;
+      } else {
+        console.log(`OK   ${route}`);
+      }
     }
   } finally {
     try { page?.close(); } catch {} try { chrome?.kill('SIGTERM'); } catch {} try { preview.kill('SIGTERM'); } catch {}
