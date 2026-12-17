@@ -18,7 +18,7 @@ export default function SearchModal({ isOpen, onClose, onSelectRecipe }) {
     ? recipes.filter(r => 
         r.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         r.cuisine_region.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (r.ingredients || []).some(ing => ing.name.toLowerCase().includes(searchTerm.toLowerCase()))
+        (r.ingredients || []).some(ing => (ing.name || ing.name_en || "").toLowerCase().includes(searchTerm.toLowerCase()))
       )
     : recipes.slice(0, 4);
 
