@@ -49,6 +49,12 @@ const rules = [
     validate: (v) => v === '' || /^ca-pub-\d{16}$/.test(v),
     badHint: 'must be empty or ca-pub-<16 digits>',
   },
+  {
+    key: 'VITE_ERROR_REPORT_URL',
+    required: false,
+    validate: (v) => v === '' || /^https:\/\//.test(v),
+    badHint: 'must be empty or an https URL',
+  },
 ];
 
 let warnings = 0;
