@@ -98,7 +98,7 @@ async function main() {
     await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('zaayka_cookie_consent','accepted');localStorage.setItem('zaayka_pwa_installed','true');}catch(e){}` });
 
-    for (const route of ROUTES) {
+    async function checkPage(route) {
       const errors = [];
       const onConsole = (p) => { if (p.type === 'error') errors.push((p.args||[]).map(a=>a.value??a.description??'').join(' ').slice(0,180)); };
       const onExc = (p) => errors.push((p.exceptionDetails?.text || 'exception').slice(0,180));
@@ -107,22 +107,67 @@ async function main() {
       await page.send('Page.navigate', { url: BASE + route });
       await loaded;
       await new Promise(r=>setTimeout(r, 1800));
-      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,300) || ""', returnByValue: true });
-      const title = await page.send('Runtime.evaluate', { expression: 'document.title || ""', returnByValue: true });
+      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,600) || \"\"', returnByValue: true });
+      const title = await page.send('Runtime.evaluate', { expression: 'document.title || \"\"', returnByValue: true });
       const text = String(bodyText?.result?.value || '');
       const titleText = String(title?.result?.value || '');
       const hasErrorBoundary = /something went wrong|error boundary/i.test(text);
       const is404 = /404|page not found|page nahi mila/i.test(text) && /404|not found/i.test(titleText);
       const tooShort = text.trim().length < 40;
-      if (errors.length || hasErrorBoundary || is404 || tooShort) {
+      return { errors, hasErrorBoundary, is404, tooShort, text, titleText };
+    }
+
+    for (const route of ROUTES) {
+      const r = await checkPage(route);
+      if (r.errors.length || r.hasErrorBoundary || r.is404 || r.tooShort) {
         console.log(`FAIL ${route}`);
-        if (hasErrorBoundary) console.log('  error boundary visible');
-        if (is404) console.log('  looks like 404');
-        if (tooShort) console.log('  page content too short');
-        errors.slice(0,2).forEach(e=>console.log('  '+e));
+        if (r.hasErrorBoundary) console.log('  error boundary visible');
+        if (r.is404) console.log('  looks like 404');
+        if (r.tooShort) console.log('  page content too short');
+        r.errors.slice(0,2).forEach(e=>console.log('  '+e));
         failures++;
       } else {
         console.log(`OK   ${route}`);
+      }
+    }
+
+    // Search interaction smoke test (home page)
+    for (const query of ['payasam', 'paneer', 'biryani']) {
+      const searchErrors = [];
+      const onConsole = (p) => { if (p.type === 'error') searchErrors.push((p.args||[]).map(a=>a.value??a.description??'').join(' ').slice(0,180)); };
+      const onExc = (p) => searchErrors.push((p.exceptionDetails?.text || 'exception').slice(0,180));
+      page.on('Runtime.consoleAPICalled', onConsole); page.on('Runtime.exceptionThrown', onExc);
+      const loaded = new Promise((resolve) => { page.on('Page.loadEventFired', resolve); setTimeout(resolve, 15000).unref?.(); });
+      await page.send('Page.navigate', { url: BASE + '/' });
+      await loaded;
+      await new Promise(r=>setTimeout(r, 1500));
+      // open search (click search button or press /) and type query
+      await page.send('Runtime.evaluate', { expression: `(() => {
+        const btn = Array.from(document.querySelectorAll('button,[role=button]')).find(b => /search|खोज/i.test((b.getAttribute('aria-label')||'') + ' ' + (b.textContent||'')));
+        if (btn) btn.click();
+      })()` });
+      await new Promise(r=>setTimeout(r, 600));
+      await page.send('Runtime.evaluate', { expression: `(() => {
+        const input = document.querySelector('input[type="search"], input[placeholder*="Search"], input[placeholder*="खोज"], input[aria-label*="Search"], input');
+        if (input) {
+          input.focus();
+          input.value = ${JSON.stringify(query)};
+          input.dispatchEvent(new Event('input', {bubbles:true}));
+          input.dispatchEvent(new Event('change', {bubbles:true}));
+        }
+      })()` });
+      await new Promise(r=>setTimeout(r, 1200));
+      const bodyText = await page.send('Runtime.evaluate', { expression: 'document.body?.innerText?.slice(0,800) || ""', returnByValue: true });
+      const text = String(bodyText?.result?.value || '');
+      const hasErrorBoundary = /something went wrong|error boundary/i.test(text);
+      const filteredErrors = searchErrors.filter(e => !/favicon|third-party|adsbygoogle/i.test(e));
+      if (hasErrorBoundary || filteredErrors.length) {
+        console.log(`FAIL search "${query}"`);
+        if (hasErrorBoundary) console.log('  error boundary visible');
+        filteredErrors.slice(0,2).forEach(e=>console.log('  '+e));
+        failures++;
+      } else {
+        console.log(`OK   search "${query}"`);
       }
     }
   } finally {

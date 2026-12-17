@@ -21,7 +21,7 @@
     "check:times": "node scripts/check-times.js",
     "check:ratings": "node scripts/check-ratings.js",
     "validate:jsonld": "node scripts/validate-recipe-jsonld.mjs",
-    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js && node scripts/check-content.js && node scripts/check-count.js && node scripts/check-redirects.js && node scripts/check-redirect-chains.mjs && node scripts/check-q-noindex.mjs && node scripts/check-drafts.js && node scripts/validate-recipe-jsonld.mjs && node scripts/check-env.mjs && node scripts/check-hindi-content.mjs && node scripts/check-seo-basics.mjs",
+    "test": "node scripts/check-images.js && node scripts/check-times.js && node scripts/check-ratings.js && node scripts/check-festival.js && node scripts/check-meta.js && node scripts/check-policy.js && node scripts/check-content.js && node scripts/check-count.js && node scripts/check-redirects.js && node scripts/check-redirect-chains.mjs && node scripts/check-q-noindex.mjs && node scripts/check-drafts.js && node scripts/validate-recipe-jsonld.mjs && node scripts/check-env.mjs && node scripts/check-hindi-content.mjs && node scripts/check-seo-basics.mjs && node scripts/check-ingredients.mjs",
     "audit:images": "node scripts/audit-images.mjs",
     "photo-briefs": "node scripts/generate-photo-briefs.mjs",
     "photos:intake": "node scripts/intake-photos.mjs",
@@ -40,7 +40,8 @@
     "smoke:web": "node scripts/smoke-web.mjs",
     "verify:web": "pnpm build && pnpm smoke:web",
     "check:hindi": "node scripts/check-hindi-content.mjs",
-    "check:seo": "node scripts/check-seo-basics.mjs"
+    "check:seo": "node scripts/check-seo-basics.mjs",
+    "check:ingredients": "node scripts/check-ingredients.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
