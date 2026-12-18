@@ -685,7 +685,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder={isHi ? 'उदा. अमित शर्मा' : 'e.g., Ananya Verma'}
+                          placeholder={isHi ? 'उदा. अमित शर्मा' : 'e.g., Amit Sharma'}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         />
                       </div>

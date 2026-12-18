@@ -26,17 +26,11 @@ export function AdminProvider({ children }) {
   });
 
   const [analytics] = useState({
-    totalUsers: 4820,
-    totalViews: 92430,
-    topSearched: [
-      { term: 'Hyderabadi Dum Biryani', count: 14200 },
-      { term: 'Shahi Paneer Butter Masala', count: 11800 },
-      { term: 'Ukadiche Modak', count: 8900 },
-      { term: 'Mysore Masala Dosa', count: 7600 },
-      { term: 'Mawa Gujiya', count: 6400 }
-    ],
-    dailyActiveUsers: 840,
-    totalRecipesCooked: 3240
+    totalUsers: 0,
+    totalViews: 0,
+    topSearched: [],
+    dailyActiveUsers: 0,
+    totalRecipesCooked: 0
   });
 
   const [usersList, setUsersList] = useState(() => {
@@ -44,13 +38,7 @@ export function AdminProvider({ children }) {
     if (saved) {
       try { return JSON.parse(saved); } catch (e) { return []; }
     }
-    return [
-      { id: 'usr-1', name: 'Ananya Sharma', email: 'ananya.sharma@gmail.com', role: 'admin', status: 'active', joined: '2026-01-10' },
-      { id: 'usr-2', name: 'Chef Sanjeev Rao', email: 'sanjeev.chef@zaayka.in', role: 'chef', status: 'active', joined: '2026-02-14' },
-      { id: 'usr-3', name: 'Aarav Mehta', email: 'aarav.m@gmail.com', role: 'user', status: 'active', joined: '2026-03-01' },
-      { id: 'usr-4', name: 'Zoya Fatima', email: 'zoya.f@hotmail.com', role: 'user', status: 'active', joined: '2026-03-12' },
-      { id: 'usr-5', name: 'Gautam Deshmukh', email: 'gautam.d@yahoo.com', role: 'chef', status: 'active', joined: '2026-04-05' }
-    ];
+    return [];
   });
 
   useEffect(() => {

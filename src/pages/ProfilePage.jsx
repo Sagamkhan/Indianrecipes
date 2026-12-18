@@ -228,7 +228,7 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
                         {log.device_type}
                       </h4>
                       <p className="text-[11px] text-neutral-500 mt-0.5">
-                        IP: {log.ip_address} • {new Date(log.logged_in_at).toLocaleString()}
+                        {new Date(log.logged_in_at).toLocaleString()}
                       </p>
                     </div>
                   </div>

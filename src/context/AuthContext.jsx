@@ -27,24 +27,7 @@ export function AuthProvider({ children }) {
     if (saved) {
       try { return JSON.parse(saved); } catch (e) { return []; }
     }
-    return [
-      {
-        id: 'log-1',
-        logged_in_at: new Date(Date.now() - 3600000 * 2).toISOString(),
-        ip_address: '192.168.1.42 (Local)',
-        device_type: 'Mobile (Android PWA)',
-        user_agent: 'Chrome/Android WebKit',
-        status: 'success'
-      },
-      {
-        id: 'log-2',
-        logged_in_at: new Date(Date.now() - 86400000).toISOString(),
-        ip_address: '103.21.124.90 (Mumbai)',
-        device_type: 'Desktop (Chrome Browser)',
-        user_agent: 'Chrome/124.0 Linux',
-        status: 'success'
-      }
-    ];
+    return [];
   });
 
   useEffect(() => {
@@ -59,11 +42,10 @@ export function AuthProvider({ children }) {
     localStorage.setItem('zaayka_login_history', JSON.stringify(loginHistory));
   }, [loginHistory]);
 
-  const recordLogin = (loggedInUser) => {
+  const recordLogin = () => {
     const newLog = {
       id: 'log-' + Date.now(),
       logged_in_at: new Date().toISOString(),
-      ip_address: '127.0.0.1 (Local Session)',
       device_type: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile (Android PWA)' : 'Desktop Browser',
       user_agent: navigator.userAgent.slice(0, 40) + '...',
       status: 'success'
