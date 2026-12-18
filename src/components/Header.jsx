@@ -459,7 +459,31 @@ const Header = React.memo(function Header({
                 </div>
               </nav>
 
-
+              {/* Install Zaayka App Permanent Button (Mobile Drawer) */}
+              <div className="pt-3 pb-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileDrawerOpen(false);
+                    if (typeof window !== 'undefined') {
+                      if (window.__triggerZaaykaPWAInstall) {
+                        window.__triggerZaaykaPWAInstall();
+                      } else {
+                        window.dispatchEvent(new CustomEvent('zaayka:trigger-install'));
+                      }
+                    }
+                  }}
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] hover:from-[#9A3412] hover:to-[#7C2D12] text-white text-xs font-bold shadow-warm transition-all cursor-pointer active:scale-98"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Smartphone className="w-4 h-4 text-white shrink-0" />
+                    <span>📲 Install Zaayka App</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-black uppercase tracking-wider">
+                    1-Tap
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Drawer Footer Info */}
