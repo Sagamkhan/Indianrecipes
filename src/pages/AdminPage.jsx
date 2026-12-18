@@ -1934,7 +1934,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     type="text"
                     value={publisherId}
                     onChange={(e) => setPublisherId(e.target.value)}
-                    placeholder="pub-1234567890123456"
+                    placeholder="pub-XXXXXXXXXXXXXXXX"
                     className="w-full px-4 py-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-mono font-bold text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
                   />
                   <p className="text-[11px] text-neutral-400">
