@@ -1497,7 +1497,7 @@ const hubPages = [
   {
     path: 'privacy-policy',
     titleEn: 'Privacy Policy — Zaayka Indian Recipes Platform',
-    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee, and IT Act compliance.',
+    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee.',
     titleHi: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा',
     descHi: 'ज़ायका प्लेटफॉर्म की प्राइवेसी पॉलिसी, डेटा सुरक्षा, गूगल ऐडसेंस कुकीज़ और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।'
   },
@@ -1768,7 +1768,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">गोपनीयता नीति: डेटा सुरक्षा और पारदर्शिता</h2>
-        <p>ज़ायका (zaayka.in), स्वामित्व <strong>शाहरोज खान</strong>, उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। हम भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 और गूगल प्रकाशक नीतियों का अक्षरशः पालन करते हैं।</p>
+        <p>ज़ायका (zaayka.in), स्वामित्व <strong>शाहरोज खान</strong>, उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। यह पेज बताता है कि ज़ायका अभी क्या डेटा संभालता है और कैसे।</p>
         <ul class="list-disc list-inside space-y-1.5">
           <li><strong>डेटा संग्रह:</strong> केवल न्यूज़लेटर या संपर्क फ़ॉर्म के लिए स्वेच्छा से दिया गया ईमेल संग्रह किया जाता है।</li>
           <li><strong>लोकल स्टोरेज:</strong> डार्क मोड, पसंदीदा रेसिपीज़ और फ्रिज इंग्रेडिएंट्स आपके ब्राउज़र के भीतर ही रहते हैं।</li>
@@ -1780,7 +1780,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Privacy Policy: Data Protection & User Privacy</h2>
-        <p>At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we place supreme value on user trust and digital privacy in compliance with the Indian Information Technology Act, 2000.</p>
+        <p>At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, uses this page to describe what the site currently does with data. This is not legal advice.</p>
         <ul class="list-disc list-inside space-y-1.5">
           <li><strong>Information We Collect:</strong> Voluntarily provided newsletter emails and contact inquiries.</li>
           <li><strong>Local Browser Storage:</strong> Theme mode, saved recipe bookmarks, and fridge ingredients remain stored locally in your browser.</li>

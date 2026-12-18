@@ -738,10 +738,10 @@ Zaayka was founded by Shahroz Khan in Kakrala, Budaun, Uttar Pradesh, with a sin
       route: 'privacy-policy',
       h1: 'Privacy Policy — Zaayka Data Protection & User Privacy',
       title: 'Privacy Policy — User Data Protection & DPDP Act | Zaayka',
-      desc: 'Read the official Zaayka Privacy Policy: transparent data collection, cookie usage, DPDP Act 2023 compliance, and user rights.',
+      desc: 'Read the official Zaayka Privacy Policy: transparent data collection, cookie usage, and user rights.',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">Privacy Policy — Zaayka Data Protection & User Privacy</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. At Zaayka (zaayka.in), operated by Shahroz Aslam Kakrala, protecting the privacy and personal data of our users is fundamental to our culinary mission. This Privacy Policy details how we collect, store, safeguard, and process your information in compliance with the Information Technology Act, 2000 and the Digital Personal Data Protection (DPDP) Act, 2023 of India.</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">Last Updated: November 2026. At Zaayka (zaayka.in), operated by Shahroz Aslam Kakrala, protecting the privacy and personal data of our users is fundamental to our culinary mission. This Privacy Policy details how we collect, store, safeguard, and process your information.</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">Information We Collect and How It Is Used</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2">We gather minimal information necessary to deliver authentic recipe guides and interactive cooking tools:</p>
 <ul class="list-disc pl-5 text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5 mb-4">
@@ -890,10 +890,10 @@ ${INDIAN_FESTIVALS.map(f => `
       route: 'privacy-policy',
       h1: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं उपभोक्ता प्राइवेसी',
       title: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं प्राइवेसी | Zaayka',
-      desc: 'ज़ायका की आधिकारिक प्राइवेसी पॉलिसी: उपयोगकर्ता डेटा सुरक्षा, कुकीज़ नीति, और डिजिटल पर्सनल डेटा संरक्षण अधिनियम 2023 का अनुपालन।',
+      desc: 'ज़ायका की आधिकारिक प्राइवेसी पॉलिसी: उपयोगकर्ता डेटा सुरक्षा, कुकीज़ नीति, और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।',
       content: `
 <h1 class="text-3xl font-black text-[#1F2937] dark:text-white mb-2">गोपनीयता नीति — ज़ायका डेटा सुरक्षा एवं उपभोक्ता प्राइवेसी</h1>
-<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (zaayka.in), जिसका संचालन शाहरोज असलम ककराला द्वारा किया जाता है, अपने सभी पाठकों की निजता और व्यक्तिगत डेटा की सुरक्षा के प्रति पूरी तरह प्रतिबद्ध है। यह नीति भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 और डिजिटल पर्सनल डेटा प्रोटेक्शन (DPDP) अधिनियम 2023 के तहत तैयार की गई है।</p>
+<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">अंतिम नवीनीकरण: नवंबर 2026। ज़ायका (zaayka.in), जिसका संचालन शाहरोज असलम ककराला द्वारा किया जाता है, अपने सभी पाठकों की निजता और व्यक्तिगत डेटा की सुरक्षा के प्रति पूरी तरह प्रतिबद्ध है।</p>
 <h2 class="text-xl font-bold text-[#1F2937] dark:text-white mt-8 mb-3">हम कौन सी जानकारी एकत्र करते हैं?</h2>
 <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2">हम केवल वही सीमित जानकारी एकत्र करते हैं जो आपको बेहतर रेसिपी अनुभव प्रदान करने के लिए आवश्यक है:</p>
 <ul class="list-disc pl-5 text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5 mb-4">
