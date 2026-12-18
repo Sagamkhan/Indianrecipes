@@ -501,55 +501,62 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
           
           {/* Dish Hero Image (Edge-to-Edge on mobile, full height cover on desktop) */}
-          <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
-            <RecipeImage
-              src={recipe.image_url}
-              slug={recipe.slug}
-              alt={recipe.image_placeholder ? recipeImageAlt(recipe, currentLang) : heroAlt}
-              priority={true}
-              width={1200}
-              height={750}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              containerClassName="w-full h-full min-h-[260px] sm:min-h-[360px]"
-            />
-            {/* Top gradient for floating buttons contrast on mobile */}
-            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 via-black/20 to-transparent lg:hidden pointer-events-none" />
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+              <RecipeImage
+                src={recipe.image_url}
+                slug={recipe.slug}
+                alt={recipe.image_placeholder ? recipeImageAlt(recipe, currentLang) : heroAlt}
+                priority={true}
+                width={1200}
+                height={750}
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                containerClassName="w-full h-full min-h-[260px] sm:min-h-[360px]"
+              />
+              {/* Top gradient for floating buttons contrast on mobile */}
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 via-black/20 to-transparent lg:hidden pointer-events-none" />
 
-            {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style with >=48px touch targets) */}
-            <button
-              type="button"
-              onClick={handleSmartBack}
-              className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer lg:hidden"
-              title="Back"
-              aria-label="Back to previous page"
-            >
-              <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
-            </button>
-
-            <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden touch-row">
+              {/* Mobile Native App Floating Buttons (Zomato / Swiggy Style with >=48px touch targets) */}
               <button
-                onClick={handleShare}
-                className="w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
-                title="Share Recipe"
-                aria-label="Share Recipe"
+                type="button"
+                onClick={handleSmartBack}
+                className="absolute top-3.5 left-3.5 z-20 min-w-[48px] min-h-[48px] rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer lg:hidden"
+                title="Back"
+                aria-label="Back to previous page"
               >
-                <Share2 className="w-4 h-4 stroke-[2.5]" />
+                <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
               </button>
 
-              <button
-                onClick={() => {
-                  toggleSaveRecipe(recipe.id);
-                  showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
-                }}
-                className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
-                  isSaved ? 'bg-rose-500 text-white' : 'bg-black/75 text-white'
-                }`}
-                title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
-                aria-label="Favorite"
-              >
-                <Heart className={`w-4 h-4 stroke-[2.5] ${isSaved ? 'fill-white' : ''}`} />
-              </button>
+              <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2 lg:hidden touch-row">
+                <button
+                  onClick={handleShare}
+                  className="w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
+                  title="Share Recipe"
+                  aria-label="Share Recipe"
+                >
+                  <Share2 className="w-4 h-4 stroke-[2.5]" />
+                </button>
+
+                <button
+                  onClick={() => {
+                    toggleSaveRecipe(recipe.id);
+                    showToast(!isSaved ? 'Saved to Family Favorites!' : 'Removed from Favorites');
+                  }}
+                  className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer ${
+                    isSaved ? 'bg-rose-500 text-white' : 'bg-black/75 text-white'
+                  }`}
+                  title={isSaved ? 'Saved in Favorites' : 'Add to Favorites'}
+                  aria-label="Favorite"
+                >
+                  <Heart className={`w-4 h-4 stroke-[2.5] ${isSaved ? 'fill-white' : ''}`} />
+                </button>
+              </div>
             </div>
+            {recipe.image_is_ai === true && (
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 text-right px-4 py-1.5">
+                {currentLang === 'hi' ? 'AI से बनी चित्र' : 'AI-generated illustration'}
+              </p>
+            )}
           </div>
 
           {/* Right Column: Badges, Title, Description, Rating */}

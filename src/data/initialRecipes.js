@@ -11017,6 +11017,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Celebration', 'Weeknight Dinner'],
     image_url: '/images/recipes/bengali-rasgulla.webp',
+    image_is_ai: true,
     description: 'Bengali rasgulla is the feather-soft chenna ball of eastern India: fresh curdled-milk chenna kneaded smooth, rolled into balls and simmered in light cardamom syrup until they double in size and turn spongy. This home version uses full-cream milk curdled with lemon juice, chenna hung just until moist, and a thin one-string syrup so the balls stay light. Chill them well in their syrup and serve cold — the squeeze test should spring back, never crack.',
     description_hi: 'बंगाली रसगुल्ला पूर्वी भारत की पंख-सी नरम छेना गोली है: दूध फाड़कर बना ताज़ा छेना चिकना गूंथकर गोलियाँ बनाई जाती हैं और हल्की इलायची चाशनी में आकार दोगुना होने तक उबाली जाती हैं। घर की इस विधि में फुल-क्रीम दूध नींबू रस से फाड़ा जाता है, छेना बस नमी रहने तक टांगा जाता है, और पतली एक-तार चाशनी रखी जाती है ताकि गोलियाँ हल्की रहें। चाशनी में खूब ठंडा करके ठंडा परोसें — दबाने पर गोली वापस उछलनी चाहिए, टूटनी नहीं।',
     substitution_tip: 'No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown.',
