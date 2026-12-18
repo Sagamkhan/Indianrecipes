@@ -1,3 +1,4 @@
-# Google AdSense Publisher verification file for Zaayka (https://www.zaayka.in)
-# Replace pub-XXXXXXXXXXXXXXXX with your approved AdSense Publisher ID
+# Google AdSense ads.txt for Zaayka (https://www.zaayka.in)
+# PLACEHOLDER ONLY — replace pub-XXXXXXXXXXXXXXXX with the REAL approved AdSense Publisher ID after approval.
+# Do NOT invent/fake an ID. Until replaced, this line is not a valid publisher declaration.
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

@@ -58,6 +58,13 @@ export default function AdSlot({
   const showRealAd = /^ca-pub-\d{16}$/.test(clientId) && /^\d+$/.test(slotId);
   const nativeApp = isNativeApp();
 
+  // Thin-content guard: do not show ads on pages with under 300 words of real text.
+  const pageWordCount = typeof document !== 'undefined'
+    ? (document.querySelector('main, article, [role="main"]')?.innerText || document.body?.innerText || '')
+        .trim().split(/\s+/).filter(Boolean).length
+    : 999;
+  const isThinContentPage = pageWordCount < 300;
+
   useEffect(() => {
     if (nativeApp || isRestrictedRoute || !cfg.enabled || !showRealAd) return;
     const initAd = () => {
@@ -86,6 +93,7 @@ export default function AdSlot({
 
   if (nativeApp) return null;
   if (isRestrictedRoute) return null;
+  if (isThinContentPage) return null;
   if (!adsenseConfig?.enabled) return null;
 
   // Toggle checks based on admin preferences
