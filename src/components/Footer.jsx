@@ -29,17 +29,6 @@ export default function Footer({ onNavigate }) {
   };
 
   const handleNav = (path, e) => {
-    if (path === 'install') {
-      if (e) e.preventDefault();
-      if (typeof window !== 'undefined') {
-        if (window.__triggerZaaykaPWAInstall) {
-          window.__triggerZaaykaPWAInstall();
-        } else {
-          window.dispatchEvent(new CustomEvent('zaayka:trigger-install'));
-        }
-      }
-      return;
-    }
     if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) {
       return;
     }
