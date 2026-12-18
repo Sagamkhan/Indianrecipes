@@ -14,7 +14,6 @@ import { RECIPE_COUNT } from '../data/initialRecipes';
 import GlassyInteractiveStudio from '../components/GlassyInteractiveStudio';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
-const ThreeDShowcase = lazyWithRetry(() => import('../components/ThreeDShowcase'));
 
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
 
@@ -596,10 +595,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
         </div>
       </section>
 
-      {/* SECTION 1.2: LIVE 3D KITCHEN (three.js / R3F / postprocessing) */}
-      <Suspense fallback={<div className="min-h-[420px] w-full" aria-hidden="true" />}>
-        <ThreeDShowcase currentLang={currentLang} />
-      </Suspense>
 
       {/* SECTION 1.5: INTERACTIVE MOOD, SURPRISE ROULETTE & GLASS AURA STUDIO (Modular & Removable) */}
       <div data-reveal="up">
