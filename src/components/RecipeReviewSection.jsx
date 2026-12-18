@@ -137,7 +137,7 @@ export default function RecipeReviewSection({ recipeSlug, locale = 'en', recipeT
               onChange={(e) => setName(e.target.value)}
               maxLength={80}
               className="w-full px-3 py-2 rounded-lg border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm"
-              placeholder={isHi ? 'जैसे: प्रिया शर्मा' : 'e.g., Priya Sharma'}
+              placeholder={isHi ? 'जैसे: अनन्या शर्मा' : 'e.g., Ananya Sharma'}
             />
           </div>
           <div>

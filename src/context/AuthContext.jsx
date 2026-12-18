@@ -3,21 +3,23 @@ import { isConfigured } from '../lib/supabaseConfig';
 
 const AuthContext = createContext();
 
+const DEMO_USER_IDS = new Set(['demo-user-1', 'admin-1', 'chef-1', 'user-1']);
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('zaayka_user');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return null; }
+      try {
+        const parsed = JSON.parse(saved);
+        // Never auto-restore fake demo/admin profiles; require real login.
+        if (parsed && DEMO_USER_IDS.has(parsed.id)) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
     }
-    // Default logged in as demo guest/admin for smooth testing
-    return {
-      id: 'demo-user-1',
-      email: 'chef.zaayka@india.org',
-      full_name: 'Priya Sharma (Head Chef)',
-      role: 'admin', // 'user' | 'chef' | 'admin'
-      avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      dietary_preferences: ['veg']
-    };
+    // No saved real session: treat visitor as logged-out guest.
+    return null;
   });
 
   const [loginHistory, setLoginHistory] = useState(() => {

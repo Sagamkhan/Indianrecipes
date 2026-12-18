@@ -36,7 +36,7 @@ import {
 const INITIAL_COMMUNITY_REVIEWS = [
   {
     id: 'rev-1',
-    userName: 'Priya Sharma',
+    userName: 'Admin User',
     userCity: 'Lucknow',
     recipeTitle: 'Hyderabadi Chicken Dum Biryani',
     recipeSlug: 'hyderabadi-dum-biryani',
