@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 export default function ProfilePage({ onNavigate, onSelectRecipe }) {
-  const { user, loginDemo, logout, loginHistory } = useAuth();
+  const { user, logout, loginHistory } = useAuth();
   const { t } = useLanguage();
 
   const [supabaseUrlInput, setSupabaseUrlInput] = useState('');
@@ -131,45 +131,6 @@ export default function ProfilePage({ onNavigate, onSelectRecipe }) {
                 >
                   Change Account
                 </button>
-              </div>
-
-              {/* Quick Role Tester Bar */}
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200/70 dark:border-neutral-700 space-y-2">
-                <span className="text-[10px] font-bold text-neutral-400 dark:text-neutral-400 uppercase tracking-wider block">
-                  Quick Role Switcher (Demo Simulator)
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    onClick={() => loginDemo('admin')}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-center ${
-                      user?.role === 'admin' 
-                        ? 'bg-amber-600 text-white font-bold shadow-xs' 
-                        : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100'
-                    }`}
-                  >
-                    👑 Admin
-                  </button>
-                  <button
-                    onClick={() => loginDemo('chef')}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-center ${
-                      user?.role === 'chef' 
-                        ? 'bg-[#F97316] text-white font-bold shadow-xs' 
-                        : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100'
-                    }`}
-                  >
-                    👨‍🍳 Chef
-                  </button>
-                  <button
-                    onClick={() => loginDemo('user')}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-center ${
-                      user?.role === 'user' 
-                        ? 'bg-emerald-600 text-white font-bold shadow-xs' 
-                        : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100'
-                    }`}
-                  >
-                    🍴 Foodie
-                  </button>
-                </div>
               </div>
 
               {/* Action Buttons */}

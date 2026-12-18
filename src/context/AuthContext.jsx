@@ -54,6 +54,10 @@ export function AuthProvider({ children }) {
   };
 
   const loginDemo = (role = 'admin') => {
+    // DEV-only helper: never available in production builds.
+    if (!import.meta.env.DEV) {
+      return { success: false, error: 'Demo login is not available.' };
+    }
     let demoProfile;
     if (role === 'admin') {
       demoProfile = {
