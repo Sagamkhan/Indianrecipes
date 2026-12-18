@@ -1170,19 +1170,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
              ========================================================================= */}
           {normalizedPageType === 'dmca' && (
             <div className="space-y-6">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-                  {isHi ? 'कॉपीराइट एवं डीएमसीए नीति' : 'DMCA & Intellectual Property Takedown Policy'}
-                </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? 'डिजिटल मिलेनियम कॉपीराइट एक्ट एवं भारतीय कॉपीराइट अधिनियम' : 'Digital Millennium Copyright Act Compliance & Copyright Enforcement'}
-                </p>
-              </div>
-
               <p>
                 {isHi
-                  ? 'ज़ायका रचनाकारों, शेफ और फोटोग्राफरों के बौद्धिक संपदा अधिकारों का पूर्ण सम्मान करता है और भारतीय कॉपीराइट अधिनियम 1957 तथा डीएमसीए के तहत कार्य करता है।'
-                  : 'Zaayka respects the intellectual property rights of culinary creators, photographers, and writers, adhering strictly to the Digital Millennium Copyright Act (DMCA) and Indian Copyright Act, 1957.'}
+                  ? 'ज़ायका अपने रेसिपी और फ़ोटो प्रकाशित करता है। यदि आपको लगता है कि इस साइट की कोई सामग्री आपकी है और बिना अनुमति के प्रयोग हुई है, तो कृपया hello@zaayka.in पर पृष्ठ URL और विवरण के साथ ईमेल करें। हम समीक्षा करके जवाब देंगे।'
+                  : 'Zaayka publishes its own recipes and photos. If you believe content on this site is yours and was used without permission, email hello@zaayka.in with the page URL and details. We will review and respond.'}
               </p>
 
               <h3 className="text-base font-bold text-[#C2410C] pt-1">
