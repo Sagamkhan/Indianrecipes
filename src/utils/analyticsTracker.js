@@ -312,7 +312,7 @@ export function subscribeEmail(email, source = 'Footer') {
   
   const existing = list.find(s => s.email.toLowerCase() === cleanEmail);
   if (existing) {
-    return { success: true, message: 'You are already subscribed to Zaayka! 🎉' };
+    return { success: true, message: 'Saved on this device. We will notify you when email updates start.' };
   }
 
   const today = new Date().toISOString().split('T')[0];
@@ -321,7 +321,7 @@ export function subscribeEmail(email, source = 'Footer') {
     email: cleanEmail,
     date: today,
     source: source,
-    status: 'Active'
+    status: 'Saved locally'
   };
 
   const updated = [newSub, ...list];
@@ -333,7 +333,7 @@ export function subscribeEmail(email, source = 'Footer') {
 
   return { 
     success: true, 
-    message: 'Welcome to Zaayka! 🥘 Check your inbox for spice ratios.' 
+    message: 'Saved on this device. We will notify you when email updates start.' 
   };
 }
 

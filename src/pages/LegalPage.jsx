@@ -790,7 +790,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">1. साइट अभी क्या जानकारी/डेटा संभालती है</h3>
                   <ul className="list-disc list-inside space-y-1.5 pl-2">
                     <li><strong>ईमेल लॉगिन (Supabase):</strong> अगर आप लॉगिन/OTP इस्तेमाल करते हैं और Supabase कॉन्फ़िगर है, तो आपका ईमेल और लॉगिन से जुड़ा basic account data Supabase auth के ज़रिए प्रोसेस हो सकता है। अगर Supabase कॉन्फ़िगर नहीं है, तो प्रोडक्शन में यह लॉगिन उपलब्ध नहीं होता।</li>
-                    <li><strong>न्यूज़लेटर ईमेल (localStorage):</strong> न्यूज़लेटर फ़ॉर्म में दिया गया ईमेल इस समय आपके ब्राउज़र के localStorage में सेव होता है (ताकि साइट उसे दिखा/मैनेज कर सके)।</li>
+                    <li><strong>न्यूज़लेटर ईमेल (localStorage):</strong> अगर आप न्यूज़लेटर/सेव फ़ॉर्म में ईमेल डालते हैं, तो वह अभी सिर्फ आपके ब्राउज़र के localStorage में इसी डिवाइस पर सेव होता है (इस साइट कोड द्वारा किसी ईमेल न्यूज़लेटर सर्विस को नहीं भेजा जाता)। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।</li>
                     <li><strong>ब्राउज़र localStorage:</strong> भाषा, थीम (डार्क/लाइट), कुकी सहमति, सेव की गई रेसिपी/पसंद, मील प्लान/कुकिंग हिस्ट्री, रिव्यू/फ़ोटो रिव्यू जैसा लोकल डेटा, और कुछ साइट सेटिंग्स आपके डिवाइस के localStorage में रह सकती हैं।</li>
                     <li><strong>Google Analytics 4 (GA4):</strong> GA4 तभी लोड होता है जब साइट में GA4 Measurement ID कॉन्फ़िगर हो और आपने cookie consent में “Accept all” चुना हो।</li>
                     <li><strong>Signal analytics स्क्रिप्ट:</strong> Signal (Webotapp) ट्रैकर स्क्रिप्ट भी consent के बाद ही लोड की जाती है (जब consent “all” हो)।</li>
@@ -845,7 +845,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">1. What the site currently handles</h3>
                   <ul className="list-disc list-inside space-y-1.5 pl-2">
                     <li><strong>Email login (Supabase):</strong> If you use login/OTP and Supabase is configured, your email and basic account/auth data may be processed through Supabase Auth. If Supabase is not configured, this login is not available in production.</li>
-                    <li><strong>Newsletter email (localStorage):</strong> The email you enter in the newsletter form is currently saved in your browser's localStorage so the site can store/manage that subscription entry.</li>
+                    <li><strong>Newsletter email (localStorage):</strong> If you enter an email in a newsletter/save form, it is currently saved only in your browser's localStorage on this device (not sent to an email newsletter service by this site code). We will notify you when email updates start.</li>
                     <li><strong>Browser localStorage:</strong> The site stores local preferences/data in your browser, such as language, theme (dark/light), cookie consent choice, saved recipes/favorites, meal plans/cooking history, local reviews/photo-review data, and some site settings.</li>
                     <li><strong>Google Analytics 4 (GA4):</strong> GA4 is loaded only when a GA4 Measurement ID is configured and you choose “Accept all” in the cookie consent.</li>
                     <li><strong>Signal analytics script:</strong> The Signal (Webotapp) tracker script is also loaded only after analytics consent (“all”).</li>

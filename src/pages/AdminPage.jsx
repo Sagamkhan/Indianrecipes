@@ -1553,7 +1553,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     </span>
                   </h1>
                   <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] mt-0.5">
-                    Real home cooks and readers who subscribed via Zaayka's public footer & recipe pages.
+                    Emails saved on this device via local newsletter/save forms (no email service connected yet).
                   </p>
                 </div>
 

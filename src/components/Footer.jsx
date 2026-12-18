@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ZaaykaEmblem } from './ZaaykaLogo';
 import { useLanguage } from '../context/LanguageContext';
+import { subscribeEmail } from '../utils/analyticsTracker';
 
 /**
  * Compact, policy-compliant Zaayka Footer.
@@ -17,6 +18,19 @@ import { useLanguage } from '../context/LanguageContext';
  */
 export default function Footer({ onNavigate }) {
   const { currentLang } = useLanguage();
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState('idle');
+
+  const handleNewsletterSave = (e) => {
+    e.preventDefault();
+    const result = subscribeEmail(email, 'Footer');
+    setStatus(result.success ? 'success' : 'error');
+    setMessage(result.message || (currentLang === 'hi'
+      ? 'इस डिवाइस पर सेव किया गया। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।'
+      : 'Saved on this device. We will notify you when email updates start.'));
+    if (result.success) setEmail('');
+  };
 
   const resolveFooterPath = (path) => {
     if (!path || path === 'install' || path.startsWith('http') || path.startsWith('#') || path.endsWith('.xml') || path.endsWith('.txt')) {
@@ -116,6 +130,32 @@ export default function Footer({ onNavigate }) {
           <a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">YouTube</a>
           <a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Instagram</a>
           <a href="https://www.pinterest.com/zaaykain/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Pinterest</a>
+        </div>
+
+        {/* Email save (honest, local only) */}
+        <div className="max-w-md mx-auto w-full text-center space-y-2">
+          <p className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
+            {currentLang === 'hi' ? 'ईमेल अपडेट (अभी local save)' : 'Email updates (saved locally for now)'}
+          </p>
+          <form onSubmit={handleNewsletterSave} className="flex gap-2 items-center justify-center">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={currentLang === 'hi' ? 'अपना ईमेल लिखें' : 'Enter your email'}
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-orange-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-xs"
+              aria-label={currentLang === 'hi' ? 'ईमेल' : 'Email'}
+            />
+            <button type="submit" className="px-3 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold">
+              {currentLang === 'hi' ? 'सेव करें' : 'Save'}
+            </button>
+          </form>
+          {message && (
+            <p className={`text-[11px] ${status === 'error' ? 'text-red-600' : 'text-emerald-700 dark:text-emerald-400'}`} role="status">{message}</p>
+          )}
+          <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
+            {currentLang === 'hi' ? 'इस डिवाइस पर सेव किया गया। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।' : 'Saved on this device. We will notify you when email updates start.'}
+          </p>
         </div>
 
         {/* 5. Language switch */}
