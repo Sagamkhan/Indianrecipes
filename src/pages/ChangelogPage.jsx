@@ -9,11 +9,11 @@ export default function ChangelogPage({ onNavigate }) {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-16 space-y-6">
       <SEOHead
-        title={isHi ? 'परिवर्तन सूची — ज़ायका' : 'Changelog — Zaayka'}
+        title={isHi ? 'परिवर्तन सूची — ज़ायका रेसिपी अपडेट' : 'Changelog — Zaayka Recipe Updates'}
         description={
           isHi
-            ? 'ज़ायका रेसिपीज़ में हुए महत्वपूर्ण बदलावों का रिकॉर्ड।'
-            : 'A record of meaningful changes to Zaayka recipes.'
+            ? 'ज़ायका रेसिपीज़, पेजों और साइट फ़ीचर्स में हुए महत्वपूर्ण बदलावों का रिकॉर्ड, तारीख़ और कारण के साथ।'
+            : 'A record of meaningful changes to Zaayka recipes, pages and site features, with dates and reasons for each update.'
         }
         canonical={isHi ? '/hi/changelog' : '/changelog'}
         ogType="website"

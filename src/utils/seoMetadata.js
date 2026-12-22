@@ -24,6 +24,34 @@ export function clampText(text, maxChars) {
 }
 
 /**
+ * Clamp a meta description at the last complete sentence when possible, so
+ * snippets never end mid-phrase.
+ */
+export function clampAtSentence(text, maxChars = 160) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean || clean.length <= maxChars) return clean;
+  const cut = clean.slice(0, maxChars);
+  const sentenceEnd = Math.max(
+    cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '), cut.lastIndexOf('। ')
+  );
+  if (sentenceEnd >= 100) return cut.slice(0, sentenceEnd + 1).trim();
+  return clampText(clean, maxChars);
+}
+
+/**
+ * Pad a short-but-complete description with a factual clause so SERP
+ * snippets use their full space. Never pads truncated text.
+ */
+export function padShortDescription(text, suffix, minChars = 120, maxChars = 155) {
+  const clean = String(text || '').trim();
+  if (!suffix || clean.length >= minChars || !/[.!?।]$/.test(clean)) return clean;
+  const room = maxChars - clean.length - 1;
+  if (room < 15) return clean;
+  const extra = suffix.length <= room ? suffix : clampText(suffix, room);
+  return `${clean} ${extra}`.trim();
+}
+
+/**
  * 1. HOMEPAGE METADATA (Strict Character & Pixel Limits)
  * - Title: 55 characters (strictly 50–58 chars, under 580px)
  * - Description: 124 characters (strictly 115–128 chars, 100% mobile visible)
@@ -37,7 +65,7 @@ export const HOMEPAGE_METADATA = {
   },
   hi: {
     title: 'ज़ायका — भारतीय रेसिपी और डिश | पनीर, बिरयानी, दाल व अन्य',
-    description: 'घर पर भारतीय रेसिपी बनाएं—दम बिरयानी, छोले भटूरे, दाल तड़का और पनीर—लाइव स्टेप टाइमर, ₹ लागत कैलकुलेटर और फ्रिज मैचर के साथ।',
+    description: 'ज़ायका (Zaika) पर हिंदी में भारतीय रेसिपी बनाएं—दम बिरयानी, छोले भटूरे, दाल तड़का और पनीर—लाइव स्टेप टाइमर, ₹ लागत कैलकुलेटर और फ्रिज मैचर के साथ।',
     ogTitle: 'Zaayka in Hindi — प्रामाणिक भारतीय रेसिपी और कुकिंग गाइड',
     ogDescription: 'ज़ायका पर पारंपरिक भारतीय व्यंजन बनाएं लाइव कुकिंग टाइमर, ₹ बजट कैलकुलेटर और फ्रिज इंग्रेडिएंट्स के साथ।',
   }
@@ -82,12 +110,12 @@ export const KNOWN_RECIPE_NAMES = {
 export const RECIPE_SEO_OVERRIDES = {
   'kerala-style-payasam': {
     en: {
-      title: 'Kerala Style Payasam Recipe | Zaayka',
-      description: 'Make creamy Kerala-style payasam at home with rice simmered in milk, jaggery and coconut milk, garnished with ghee-fried cashews and raisins. Serve warm!'
+      title: 'Kerala Payasam Recipe (40m) | Rice, Jaggery & Coconut Milk',
+      description: 'Creamy Kerala payasam with rice, jaggery and coconut milk, finished with ghee-fried cashews and raisins. Step timers, tips and cost estimate.'
     },
     hi: {
-      title: 'केरल स्टाइल पायसम रेसिपी | Zaayka',
-      description: 'घर पर बनाएँ मलाईदार केरल स्टाइल पायसम — दूध में उबला चावल, गुड़ और नारियल दूध के साथ, ऊपर घी में तले काजू-किशमिश। गरम परोसें!'
+      title: 'केरल पायसम रेसिपी (40 मिनट) | चावल, गुड़ और नारियल',
+      description: 'घर पर मलाईदार केरल पायसम — दूध में उबला चावल, गुड़ और नारियल दूध, ऊपर घी में तले काजू-किशमिश। स्टेप टाइमर और टिप्स के साथ।'
     }
   },
   'mumbai-style-sev-puri': {
@@ -646,8 +674,8 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Make dry aloo matar sabzi on an induction cooktop with everyday spices and simple steps — no gas stove needed.'
     },
     hi: {
-      title: 'इंडक्शन आलू मटर सब्जी रेसिपी | ज़ायका',
-      description: 'इंडक्शन पर सूखी आलू मटर सब्जी बनाएं — रोज़ के मसाले, आसान विधि, बिना गैस चूल्हा।'
+      title: 'इंडक्शन पर सब्जी कैसे बनाएं? आलू मटर विधि | ज़ायका',
+      description: 'इंडक्शन पर सूखी आलू मटर सब्जी कैसे बनाएं? हीट सेटिंग, रोज़ के मसाले और सही समय — आसान स्टेप्स में।'
     }
   },
   'induction-veg-pulao': {
@@ -656,8 +684,8 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Vegetable pulao cooked fully on an induction cooktop, without a pressure cooker. Water ratio, heat settings and stage timings from a home test.'
     },
     hi: {
-      title: 'इंडक्शन वेज पुलाव रेसिपी (खिला चावल, बिना कुकर) | ज़ायका',
-      description: 'इंडक्शन पर पूरी तरह पका वेज पुलाव, बिना प्रेशर कुकर। पानी का अनुपात, हीट सेटिंग और समय परीक्षण से।'
+      title: 'इंडक्शन पर पुलाव कैसे बनाएं? खिला चावल विधि | ज़ायका',
+      description: 'इंडक्शन पर बिना कुकर खिला वेज पुलाव कैसे बनाएं? पानी का अनुपात, हीट सेटिंग और हर चरण का समय अंदर।'
     }
   },
   'induction-dal-tadka-pan': {
@@ -666,8 +694,8 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'Pan-method dal tadka on an induction cooktop, no pressure cooker. Water, heat settings and softening time inside.'
     },
     hi: {
-      title: 'इंडक्शन पर दाल तड़का रेसिपी (पैन विधि) | ज़ायका',
-      description: 'इंडक्शन पर पैन में बनी दाल तड़का, बिना प्रेशर कुकर। पानी, हीट सेटिंग और गलने का समय अंदर।'
+      title: 'इंडक्शन पर दाल तड़का कैसे बनाएं? पैन विधि | ज़ायका',
+      description: 'इंडक्शन पर पैन में दाल तड़का कैसे बनाएं, बिना प्रेशर कुकर? पानी, हीट सेटिंग और दाल गलने का समय अंदर।'
     }
   },
   'malai-barfi': {
@@ -780,6 +808,66 @@ export const RECIPE_SEO_OVERRIDES = {
       description: 'मीठे दूध में उबली सेवइयाँ, इलायची और मेवों के साथ — गरम या ठंडी परोसी जाने वाली आसान त्योहार खीर।'
     }
   },
+  'anda-curry': {
+    en: {
+      title: 'Anda Curry Recipe (35m) | Creamy Indian Egg Curry',
+      description: 'Creamy Indian anda curry with boiled eggs in an onion-tomato masala. 35-minute recipe with step timers, cost estimate and serving tips.'
+    },
+    hi: {
+      title: 'अंडा करी रेसिपी (35 मिनट) | घर जैसी मसालेदार',
+      description: 'उबले अंडों की घर जैसी भारतीय अंडा करी प्याज़-टमाटर मसाले में। 35 मिनट की रेसिपी, स्टेप टाइमर, लागत अनुमान और परोसने के टिप्स।'
+    }
+  },
+  'homemade-garam-masala': {
+    en: {
+      title: 'Garam Masala Recipe (13m) | Homemade & Aromatic',
+      description: 'How to make garam masala at home: toast whole spices, cool, then grind. Exact ratio, storage tips and a 13-minute step-by-step method.'
+    },
+    hi: {
+      title: 'गरम मसाला रेसिपी (13 मिनट) | घर पर बनाएं',
+      description: 'घर पर गरम मसाला कैसे बनाएं: साबुत मसाले भूनें, ठंडा करें और पीसें। सही अनुपात, सेवा टिप्स और 13 मिनट की आसान विधि।'
+    }
+  },
+  'mutton-curry': {
+    en: {
+      title: 'Mutton Curry Recipe (80m) | How to Make Curry at Home',
+      description: 'How to make mutton curry at home: slow-cook tender goat meat in an onion-tomato masala with whole spices. 80-minute recipe with step timers.'
+    },
+    hi: {
+      title: 'मटन करी रेसिपी (80 मिनट) | घर जैसी',
+      description: 'घर पर मटन करी कैसे बनाएं: प्याज़-टमाटर मसाले और साबुत मसालों में मटन को धीमी आंच पर गलाएं। 80 मिनट की रेसिपी, स्टेप टाइमर के साथ।'
+    }
+  },
+  'home-style-chicken-curry': {
+    en: {
+      title: 'Chicken Curry Recipe (45m) | Home-Style Indian Gravy',
+      description: 'Home-style Indian chicken curry with bone-in chicken simmered in an onion-tomato gravy. 45-minute recipe with step timers and cost estimate.'
+    },
+    hi: {
+      title: 'चिकन करी रेसिपी (45 मिनट) | घर जैसी ग्रेवी',
+      description: 'घर जैसी भारतीय चिकन करी प्याज़-टमाटर ग्रेवी में धीमी आंच पर पकी। 45 मिनट की रेसिपी, स्टेप टाइमर और लागत अनुमान के साथ।'
+    }
+  },
+  'fish-curry': {
+    en: {
+      title: 'Fish Curry Recipe (35m) | Homestyle Indian Masala',
+      description: 'Homestyle Indian fish curry simmered in a tangy onion-tomato masala. 35-minute recipe with prep tips, step timers and cost estimate.'
+    },
+    hi: {
+      title: 'फिश करी रेसिपी (35 मिनट) | घर जैसी भारतीय',
+      description: 'घर जैसी भारतीय फिश करी खट्टी-मीठी प्याज़-टमाटर ग्रेवी में। 35 मिनट की रेसिपी, तैयारी के टिप्स और स्टेप टाइमर के साथ।'
+    }
+  },
+  'easy-fish-curry': {
+    en: {
+      title: 'Easy Fish Curry (40m) | Quick Everyday Indian Curry',
+      description: 'Easy fish curry for weeknights: quick Indian masala, minimal prep and tender fish. 40-minute recipe with step timers and cost estimate.'
+    },
+    hi: {
+      title: 'आसान मछली करी (40 मिनट) | रोज़ की भारतीय',
+      description: 'रोज़ के लिए आसान मछली करी: झटपट भारतीय मसाला, कम तैयारी और नरम मछली। 40 मिनट की रेसिपी, स्टेप टाइमर और लागत अनुमान।'
+    }
+  },
   'ukadiche-modak': {
     en: {
       title: 'Ukadiche Modak Recipe (Rice Flour Dumplings) | Zaayka',
@@ -827,12 +915,16 @@ export function getRecipeMetadata(recipe, lang = 'en') {
 
   let title = override?.title || '';
   let description = override?.description || '';
+  const sourceDescription = isHindi
+    ? (recipe?.description_hi || recipe?.description)
+    : (recipe?.description || recipe?.description_hi);
 
   if (!title || !description) {
     if (isHindi) {
       title = title || `${cleanName} रेसिपी ${totalTime} मिनट में | Zaayka`;
       if (title.length > 58) title = `${cleanName} रेसिपी | Zaayka`;
-      description = description || `घर पर बनाएं स्वादिष्ट ${cleanName} (${totalTime} मिनट में)! असली स्वाद, ताजी सामग्री और आसान कुकिंग टाइमर।`;
+      description = description || clampAtSentence(sourceDescription, 155)
+        || `घर पर बनाएं स्वादिष्ट ${cleanName} (${totalTime} मिनट में)! असली स्वाद, ताजी सामग्री और आसान कुकिंग टाइमर।`;
     } else {
       const isKnown = Boolean(KNOWN_RECIPE_NAMES[slug]);
       if (isKnown || cleanName.toLowerCase().includes('recipe') || cleanName.includes('Biryani')) {
@@ -843,12 +935,22 @@ export function getRecipeMetadata(recipe, lang = 'en') {
         if (title.length > 58) title = `${cleanName} Recipe | Zaayka`;
       }
       const baseName = cleanName.split('(')[0].replace(/Recipe/i, '').trim();
-      description = `Cook delicious ${baseName} in ${totalTime} mins! Authentic taste, fresh ingredients, step-by-step timers & chef secrets.`;
+      description = description || clampAtSentence(sourceDescription, 155)
+        || `Cook delicious ${baseName} in ${totalTime} mins! Authentic taste, fresh ingredients, step-by-step timers & chef secrets.`;
     }
   }
 
+  description = padShortDescription(
+    description,
+    isHindi
+      ? 'पूरी सामग्री, स्टेप टाइमर और लागत अनुमान के साथ।'
+      : 'Full recipe with ingredients, step timers and cost estimate.',
+    120,
+    145
+  );
+
   title = clampText(title, 59);
-  description = clampText(description, 160);
+  description = clampText(description, 155);
 
   return {
     title,
@@ -1028,6 +1130,13 @@ export function getCategoryMetadata(categorySlug, lang = 'en') {
 
   const canonicalBase = cleanSlug === 'street-food-chaat' ? 'street-food-chaat' : `${cleanSlug}-recipes`;
 
+  description = padShortDescription(
+    description,
+    isHindi ? 'ज़ायका पर सभी रेसिपी देखें।' : 'Explore all recipes on Zaayka.',
+    100,
+    128
+  );
+
   return {
     title: clampText(title, 58),
     description: clampText(description, 128),
@@ -1112,6 +1221,13 @@ export function getFestivalMetadata(festival, lang = 'en') {
   const canonical = isHindi
     ? `/hi/festival/${slug}-special-recipes`
     : `/festival/${slug}-special-recipes`;
+
+  description = padShortDescription(
+    description,
+    isHindi ? 'ज़ायका पर सभी रेसिपी देखें।' : 'Explore all recipes on Zaayka.',
+    100,
+    128
+  );
 
   return {
     title: clampText(title, 58),

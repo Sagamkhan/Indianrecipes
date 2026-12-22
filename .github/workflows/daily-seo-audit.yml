@@ -1,0 +1,41 @@
+name: Daily SEO Audit
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 IST, every day
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-seo-audit
+  cancel-in-progress: true
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (Vite + SEO prerender)
+        run: pnpm build
+
+      - name: Local SEO audit
+        run: node scripts/seo-audit.mjs
+
+      - name: Live sitemap URL audit
+        run: node scripts/seo-audit.mjs --live
