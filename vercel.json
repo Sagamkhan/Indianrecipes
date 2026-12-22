@@ -342,6 +342,16 @@
       "permanent": true
     },
     {
+      "source": "/sitemap-pages.xml",
+      "destination": "https://www.zaayka.in/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap-posts.xml",
+      "destination": "https://www.zaayka.in/sitemap.xml",
+      "permanent": true
+    },
+    {
       "source": "/hi/hi",
       "destination": "https://www.zaayka.in/hi",
       "permanent": true
@@ -862,14 +872,6 @@
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap.xml"
-    },
-    {
-      "source": "/sitemap-pages.xml",
-      "destination": "/sitemap-pages.xml"
-    },
-    {
-      "source": "/sitemap-posts.xml",
-      "destination": "/sitemap-posts.xml"
     },
     {
       "source": "/manifest.json",
