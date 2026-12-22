@@ -163,7 +163,7 @@ Return ONLY valid JSON (no markdown fence) with exactly this shape:
 Requirements: at least 7 ingredients with exact grams AND cups/tbsp in the name, at least 6 steps with gas AND induction notes where relevant, 2-3 genuine FAQs per language, detailed instructions (total English instruction text 250+ words).`;
 }
 
-async function callGemini(prompt) {
+async function callGemini(prompt, attempt = 1) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`;
   const res = await fetch(url, {
     method: 'POST',
@@ -173,7 +173,15 @@ async function callGemini(prompt) {
       generationConfig: { temperature: 0.85, responseMimeType: 'application/json', maxOutputTokens: 8192 },
     }),
   });
-  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) {
+    const body = (await res.text()).slice(0, 200);
+    // 429/503 are transient (quota or demand spikes): back off and retry.
+    if ((res.status === 429 || res.status === 503) && attempt < 3) {
+      await new Promise((r) => setTimeout(r, attempt * 15000));
+      return callGemini(prompt, attempt + 1);
+    }
+    throw new Error(`Gemini HTTP ${res.status}: ${body}`);
+  }
   const json = await res.json();
   const text = (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
   if (!text) throw new Error('Gemini returned no text');
