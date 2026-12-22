@@ -118,7 +118,7 @@ export default function Footer({ onNavigate }) {
               key={link.path}
               href={resolveFooterPath(link.path)}
               onClick={(e) => handleNav(link.path, e)}
-              className="hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-0.5"
+              className="hover:text-[#C2410C] dark:hover:text-[#FB923C] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left block text-neutral-600 dark:text-neutral-400 font-medium py-2"
             >
               {link.label}
             </a>
