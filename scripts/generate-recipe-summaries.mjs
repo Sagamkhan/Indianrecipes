@@ -26,7 +26,7 @@ const SUMMARY_FIELDS = [
   'difficulty', 'prep_time_mins', 'cook_time_mins', 'cook_time_display',
   'servings', 'calories', 'protein_g', 'carbs_g', 'fat_g', 'fiber_g',
   'featured_today', 'festival_tags', 'image_url', 'og_image_url', 'image_alt', 'image_alt_hi', 'image_placeholder',
-  'substitution_tip'
+  'image_is_ai', 'substitution_tip'
 ];
 
 const summaries = INITIAL_RECIPES.map((recipe) => {

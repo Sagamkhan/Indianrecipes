@@ -344,6 +344,19 @@ function applyHtmlMetadata(html, {
 function buildHomepageRootHtml(lang = 'en') {
   const isHi = lang === 'hi';
   const prefix = isHi ? '/hi' : '';
+  const homeFaqJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (isHi ? [
+      ['ज़ायका रेसिपी में प्रामाणिक स्वाद कैसे जोड़ा जाता है?', 'हर रेसिपी में कम, मध्यम और तेज़ आंच के चरण और दृश्य संकेत दिए गए हैं, जैसे प्याज सुनहरा होना, टमाटर नरम होना और किनारों पर तेल दिखना। इन संकेतों से मसालों के पकने का अंदाज़ होता है और जलने की संभावना कम होती है।'],
+      ['सामग्री लागत कैलकुलेटर कैसे काम करता है?', 'हमारा कैलकुलेटर ज़ायका की आधारभूत किराना सूची से प्रति-सामग्री इकाई दरें लेकर आपकी चुनी हुई सर्विंग के अनुसार अनुमान लगाता है। यह लाइव मूल्य फ़ीड नहीं है; पूरा तरीका कार्यप्रणाली पृष्ठ पर देखें।'],
+      ['ज़ायका ऑफलाइन कैसे काम करता है?', 'ज़ायका एक PWA है। होमपेज, /recipes और आपके द्वारा पहले खोले गए /recipe/... पेज ब्राउज़र में cached होते हैं, इसलिए वे बिना इंटरनेट के भी खुल सकते हैं। लॉगिन, अनुवाद और विज्ञापन जैसी लाइव सुविधाओं के लिए इंटरनेट ज़रूरी है।'],
+    ] : [
+      ['How does Zaayka describe authentic Indian flavour in recipes?', 'Each recipe lists low, medium and high flame stages along with visual cues such as onions turning golden, tomatoes softening and oil separating at the edges. These cues help home cooks judge when spices are cooked and reduce the chance of scorching.'],
+      ['How does the ingredient cost calculator work?', 'Our calculator prices each listed ingredient from Zaayka’s manually maintained baseline grocery basket, then scales quantities to your selected servings. It is not a live price feed; the full method and reference dates are on the Methodology page.'],
+      ['How does offline access work on Zaayka?', 'Zaayka is a Progressive Web App. The homepage, /recipes and any /recipe/... page you have already opened are cached by the browser, so they can be reopened offline; their timers and cost calculator keep working on the loaded page. Sign-in, translation and ads need an internet connection.'],
+    ]).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  });
   const sectionDefs = [
     {
       id: 'biryani',
@@ -625,6 +638,7 @@ function buildHomepageRootHtml(lang = 'en') {
       </div>
     </div>
   </section>
+  <script type="application/ld+json">${homeFaqJsonLd}</script>
 
   <!-- E-E-A-T Publisher & Editorial Notice -->
   <section class="text-xs text-neutral-600 dark:text-neutral-300 border-t border-[#F3E5D8] pt-6 leading-relaxed">
@@ -1497,7 +1511,7 @@ const hubPages = [
   {
     path: 'privacy-policy',
     titleEn: 'Privacy Policy — Zaayka Indian Recipes Platform',
-    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee, and IT Act compliance.',
+    descEn: 'Read the privacy policy for Zaayka (zaayka.in), outlining data protection, Google AdSense cookies, zero-sale guarantee.',
     titleHi: 'गोपनीयता नीति — ज़ायका डेटा सुरक्षा',
     descHi: 'ज़ायका प्लेटफॉर्म की प्राइवेसी पॉलिसी, डेटा सुरक्षा, गूगल ऐडसेंस कुकीज़ और उपयोगकर्ता अधिकारों की विस्तृत जानकारी।'
   },
@@ -1520,21 +1534,21 @@ const hubPages = [
     titleEn: 'Recipe, Health & Nutritional Disclaimer — Zaayka',
     descEn: 'Read Zaayka culinary disclaimers regarding allergen safety, nutritional approximations, gas flame safety, and baseline grocery cost estimates.',
     titleHi: 'अस्वीकरण एवं पोषण दिशानिर्देश (Disclaimer) — ज़ायका',
-    descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
+    descHi: 'ज़ायका पोषण संबंधी अनुमानों, गंभीर एलर्जी चेतावनियों, गैस फ्लेम सुरक्षा और रसोई सुरक्षा से संबंधित आधिकारिक अस्वीकरण।'
   },
   {
     path: 'cookie-policy',
     titleEn: 'Cookie Policy — Zaayka',
     descEn: 'How Zaayka uses cookies and local browser storage: essential preferences, aggregate analytics, and advertising cookies (not used at present).',
-    titleHi: 'कुकी नीति — ज़ायका',
+    titleHi: 'कुकी नीति (Cookie Policy) — ज़ायका',
     descHi: 'ज़ायका कुकीज़ और लोकल स्टोरेज का उपयोग कैसे करता है: आवश्यक वरीयताएँ, समग्र विश्लेषण और विज्ञापन कुकीज़ (वर्तमान में उपयोग नहीं)।'
   },
   {
     path: 'changelog',
-    titleEn: 'Changelog — Zaayka',
-    descEn: 'A record of meaningful changes to Zaayka recipes.',
-    titleHi: 'परिवर्तन सूची — ज़ायका',
-    descHi: 'ज़ायका रेसिपीज़ में हुए महत्वपूर्ण बदलावों का रिकॉर्ड।'
+    titleEn: 'Changelog — Zaayka Recipe Updates',
+    descEn: 'A record of meaningful changes to Zaayka recipes, pages and site features, with dates and reasons for each update.',
+    titleHi: 'परिवर्तन सूची — ज़ायका रेसिपी अपडेट',
+    descHi: 'ज़ायका रेसिपीज़, पेजों और साइट फ़ीचर्स में हुए महत्वपूर्ण बदलावों का रिकॉर्ड, तारीख़ और कारण के साथ।'
   },
   {
     path: 'recipes',
@@ -1555,7 +1569,7 @@ const hubPages = [
     titleEn: 'Indian Festival Recipes — Diwali, Eid, Holi | Zaayka',
     descEn: 'Celebrate Indian festivals with authentic traditional sweets, snacks, and festive meal recipes tested for family celebrations.',
     titleHi: 'भारतीय त्योहार रेसिपी कैलेंडर — दिवाली, ईद, होली | ज़ायका',
-    descHi: 'त्योहारों के खास पकवान, पारंपरिक मिठाइयाँ और शाही दावत रेसिपीज़ ज़ायका कैलेंडर के साथ।'
+    descHi: 'त्योहारों के खास पकवान, पारंपरिक मिठाइयाँ और शाही दावत रेसिपीज़ ज़ायका त्योहार कैलेंडर के साथ खोजें।'
   },
   {
     path: 'categories',
@@ -1768,7 +1782,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     bodyContent = isHi ? `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">गोपनीयता नीति: डेटा सुरक्षा और पारदर्शिता</h2>
-        <p>ज़ायका (zaayka.in), स्वामित्व <strong>शाहरोज खान</strong>, उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। हम भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 और गूगल प्रकाशक नीतियों का अक्षरशः पालन करते हैं।</p>
+        <p>ज़ायका (zaayka.in), स्वामित्व <strong>शाहरोज खान</strong>, उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। यह पेज बताता है कि ज़ायका अभी क्या डेटा संभालता है और कैसे।</p>
         <ul class="list-disc list-inside space-y-1.5">
           <li><strong>डेटा संग्रह:</strong> केवल न्यूज़लेटर या संपर्क फ़ॉर्म के लिए स्वेच्छा से दिया गया ईमेल संग्रह किया जाता है।</li>
           <li><strong>लोकल स्टोरेज:</strong> डार्क मोड, पसंदीदा रेसिपीज़ और फ्रिज इंग्रेडिएंट्स आपके ब्राउज़र के भीतर ही रहते हैं।</li>
@@ -1780,7 +1794,7 @@ function buildHubRootHtml(hub, lang = 'en') {
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
         <h2 class="text-xl font-bold text-neutral-900 dark:text-white">Privacy Policy: Data Protection & User Privacy</h2>
-        <p>At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we place supreme value on user trust and digital privacy in compliance with the Indian Information Technology Act, 2000.</p>
+        <p>At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, uses this page to describe what the site currently does with data. This is not legal advice.</p>
         <ul class="list-disc list-inside space-y-1.5">
           <li><strong>Information We Collect:</strong> Voluntarily provided newsletter emails and contact inquiries.</li>
           <li><strong>Local Browser Storage:</strong> Theme mode, saved recipe bookmarks, and fridge ingredients remain stored locally in your browser.</li>

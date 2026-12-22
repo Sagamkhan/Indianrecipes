@@ -171,7 +171,7 @@ export const FESTIVAL_RECIPES = [
 ];
 
 export default function FestivalCalendarPage({ onSelectRecipe, onNavigate }) {
-  const { isRecipeSaved, toggleSaveRecipe } = useRecipes();
+  const { recipes, isRecipeSaved, toggleSaveRecipe } = useRecipes();
   const { currentLang } = useLanguage();
   const isHi = currentLang === 'hi';
 

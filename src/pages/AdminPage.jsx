@@ -32,45 +32,8 @@ import {
   getPerformanceMetrics
 } from '../utils/analyticsTracker';
 
-// Sample community photo reviews for moderation
-const INITIAL_COMMUNITY_REVIEWS = [
-  {
-    id: 'rev-1',
-    userName: 'Priya Sharma',
-    userCity: 'Lucknow',
-    recipeTitle: 'Hyderabadi Chicken Dum Biryani',
-    recipeSlug: 'hyderabadi-dum-biryani',
-    rating: 5,
-    comment: 'Cooked this on Sunday for 6 people! Saffron aroma was unbelievable and rice grains separated perfectly.',
-    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&auto=format&fit=crop&q=80',
-    date: '2 hours ago',
-    status: 'Approved'
-  },
-  {
-    id: 'rev-2',
-    userName: 'Rohan Mehta',
-    userCity: 'Ahmedabad',
-    recipeTitle: 'Restaurant Style Paneer Butter Masala',
-    recipeSlug: 'paneer-butter-masala',
-    rating: 5,
-    comment: 'The cashew makhani gravy tip made it 10x richer than restaurant gravies. Family loved it!',
-    imageUrl: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&auto=format&fit=crop&q=80',
-    date: 'Yesterday',
-    status: 'Approved'
-  },
-  {
-    id: 'rev-3',
-    userName: 'Ananya Verma',
-    userCity: 'Delhi',
-    recipeTitle: 'Silver Leaf Kaju Katli',
-    recipeSlug: 'kaju-katli',
-    rating: 4.8,
-    comment: 'First time making Diwali sweets at home! Soft diamonds.',
-    imageUrl: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=400&auto=format&fit=crop&q=80',
-    date: '3 days ago',
-    status: 'Pending'
-  }
-];
+// Community photo reviews for moderation (starts empty; real reviews appear here)
+const INITIAL_COMMUNITY_REVIEWS = [];
 
 export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTab = 'dashboard' }) {
   const { recipes = [], setRecipes } = useRecipes() || {};
@@ -1590,7 +1553,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     </span>
                   </h1>
                   <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#A1A1AA] mt-0.5">
-                    Real home cooks and readers who subscribed via Zaayka's public footer & recipe pages.
+                    Emails saved on this device via local newsletter/save forms (no email service connected yet).
                   </p>
                 </div>
 
@@ -1934,7 +1897,7 @@ export default function AdminPage({ onNavigate, darkMode, setDarkMode, initialTa
                     type="text"
                     value={publisherId}
                     onChange={(e) => setPublisherId(e.target.value)}
-                    placeholder="pub-1234567890123456"
+                    placeholder="pub-XXXXXXXXXXXXXXXX"
                     className="w-full px-4 py-2.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-xs font-mono font-bold text-neutral-900 dark:text-white outline-none focus:ring-2 focus:ring-[#F97316]"
                   />
                   <p className="text-[11px] text-neutral-400">

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { LANGUAGES, TRANSLATIONS } from '../i18n/translations';
 import { 
   translateBatchWithGemini, 
@@ -231,6 +231,13 @@ export function useTranslatedText(englishText) {
 export function useTranslatedRecipe(recipe) {
   const { currentLang, setIsTranslating } = useLanguage();
   const slug = recipe?.slug || recipe?.id || '';
+  // The recipe object is first loaded from the lightweight summaries and later
+  // replaced by the full recipe (ingredients, steps, image_is_ai, ...). The
+  // signature changes on that swap so the effect below re-syncs instead of
+  // keeping the first object it ever saw.
+  const sourceVersion = recipe
+    ? `${slug}:${recipe.ingredients?.length || 0}:${recipe.steps?.length || 0}:${recipe.image_is_ai ? 1 : 0}`
+    : '';
 
   const [translatedRecipe, setTranslatedRecipe] = useState(() => {
     if (!recipe || currentLang === 'en') return recipe;
@@ -272,9 +279,15 @@ export function useTranslatedRecipe(recipe) {
       });
 
     return () => { isMounted = false; };
-  }, [slug, currentLang]);
+  }, [sourceVersion, currentLang]);
 
-  return translatedRecipe || recipe;
+  // Metadata such as image_is_ai is never translated. Overlay it from the
+  // canonical source so a cached translation can never hide the AI label.
+  return useMemo(() => {
+    const resolved = translatedRecipe || recipe;
+    if (!resolved || !recipe) return resolved;
+    return { ...resolved, image_is_ai: recipe.image_is_ai === true || resolved.image_is_ai === true };
+  }, [translatedRecipe, recipe]);
 }
 
 /**

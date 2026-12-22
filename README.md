@@ -67,7 +67,7 @@ Seamless real-time language switcher supporting 12 Indian languages:
 
 ### Start Dev Server:
 ```bash
-cd /data/user/0/ai.antigem/files/home/projects/zaayka
+cd /data/user/0/ai.antigem/files/home/Recipe
 pnpm dev
 ```
 Open **`http://localhost:5173`** in Chrome on your phone.
@@ -76,3 +76,29 @@ Open **`http://localhost:5173`** in Chrome on your phone.
 1. In Chrome, open `http://localhost:5173`
 2. Tap the **"Install App"** prompt banner at the top, or tap Chrome menu (⋮) -> **"Install app"** / **"Add to Home screen"**.
 3. Zaayka will now launch in standalone fullscreen app mode with offline caching!
+
+### 📦 Native Android APK + Play Store AAB (Capacitor)
+
+Ye project ab sirf PWA nahi — ek real Android app bhi hai (`in.zaayka.app`).
+
+```bash
+pnpm check:android     # Android toolchain verify
+pnpm cap:sync          # web build + native assets sync
+pnpm android:debug     # debug APK (phone testing)
+pnpm android:release   # signed release APK + Play Store AAB
+```
+
+Ready outputs (after `pnpm android:release`):
+
+```
+release/zaayka-1.0.0-debug.apk     # direct install
+release/zaayka-1.0.0-release.apk   # share / sideload
+release/zaayka-1.0.0-release.aab   # Google Play Console upload
+```
+
+- 3D + physics + animations app ke andar bundled hain (offline bhi chalega)
+- Native: splash, adaptive icons, status bar, hardware back, haptics, share sheet, App Links
+- Cloud build: `.github/workflows/android-release.yml` (GitHub Actions se signed APK + AAB)
+
+Puri guide: [`docs/android-play-store-hindi.md`](docs/android-play-store-hindi.md)
+3D stack guide: [`docs/3d-setup-hindi.md`](docs/3d-setup-hindi.md)

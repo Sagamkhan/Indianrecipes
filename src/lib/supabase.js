@@ -5,8 +5,8 @@ const getSupabaseConfig = () => {
   const customUrl = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_url') : null;
   const customKey = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_anon_key') : null;
   
-  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || 'https://demo-zaayka.supabase.co';
-  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy';
+  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || '';
+  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
   const isConfigured =
     Boolean(supabaseUrl) &&
@@ -25,26 +25,48 @@ const getSupabaseConfig = () => {
 
 export const { supabaseUrl, supabaseAnonKey, isConfigured } = getSupabaseConfig();
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: isConfigured,
-    autoRefreshToken: isConfigured,
-    detectSessionInUrl: isConfigured,
-  },
-  ...(isConfigured
-    ? {}
-    : {
-        global: {
-          fetch: () =>
-            Promise.resolve(
-              new Response('[]', {
-                status: 200,
-                headers: { 'Content-Type': 'application/json' },
-              })
-            ),
-        },
-      }),
-});
+const createSupabaseStub = () => {
+  const ok = async () => ({ data: null, error: null, session: null, user: null });
+  const query = () => {
+    const q = {
+      select: () => q,
+      insert: () => q,
+      update: () => q,
+      upsert: () => q,
+      delete: () => q,
+      eq: () => q,
+      order: () => q,
+      limit: () => q,
+      maybeSingle: ok,
+      single: ok,
+      then: (resolve, reject) => Promise.resolve({ data: [], error: null }).then(resolve, reject),
+    };
+    return q;
+  };
+  return {
+    auth: {
+      signInWithOtp: async () => ({ data: null, error: new Error('Login is not available right now. Please try again later.') }),
+      verifyOtp: async () => ({ data: { session: null, user: null }, error: new Error('Login is not available right now. Please try again later.') }),
+      signInWithPassword: async () => ({ data: { session: null, user: null }, error: new Error('Login is not available right now. Please try again later.') }),
+      signOut: async () => ({ error: null }),
+      getSession: async () => ({ data: { session: null }, error: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+    },
+    from: () => query(),
+    storage: { from: () => ({ upload: async () => ({ data: null, error: null }), getPublicUrl: () => ({ data: { publicUrl: '' } }) }) },
+    functions: { invoke: async () => ({ data: null, error: new Error('Not configured') }) },
+  };
+};
+
+export const supabase = isConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    })
+  : createSupabaseStub();
 
 // Relational Tables Schema Definitions
 export const TABLES = {
@@ -75,11 +97,15 @@ export async function sendEmailOtp(email) {
     }
   }
 
-  // Local Offline Simulation
-  const mockCode = '123456';
-  localStorage.setItem('zaayka_mock_otp', JSON.stringify({ email, code: mockCode, timestamp: Date.now() }));
-  console.log(`[Zaayka OTP Simulation] Sent 6-digit OTP code ${mockCode} to ${email}`);
-  return { success: true, mockCode };
+  // Local DEV-only simulation (never in production builds)
+  if (import.meta.env.DEV) {
+    const mockCode = '123456';
+    localStorage.setItem('zaayka_mock_otp', JSON.stringify({ email, code: mockCode, timestamp: Date.now() }));
+    console.log(`[Zaayka OTP Simulation] Sent 6-digit OTP code ${mockCode} to ${email}`);
+    return { success: true, mockCode };
+  }
+
+  return { success: false, error: 'Login is not available right now. Please try again later.' };
 }
 
 export async function verifyEmailOtp(email, token) {
@@ -97,24 +123,28 @@ export async function verifyEmailOtp(email, token) {
     }
   }
 
-  // Local Simulation Verification
-  const stored = localStorage.getItem('zaayka_mock_otp');
-  if (stored) {
-    const { code } = JSON.parse(stored);
-    if (token === code || token === '123456') {
-      const mockUser = {
-        id: 'usr-' + Date.now(),
-        email,
-        full_name: email.split('@')[0],
-        role: email.includes('admin') ? 'admin' : 'user',
-        avatar_initial: email[0].toUpperCase(),
-        created_at: new Date().toISOString()
-      };
-      localStorage.setItem('zaayka_user', JSON.stringify(mockUser));
-      return { success: true, user: mockUser };
+  // Local DEV-only simulation (never in production builds)
+  if (import.meta.env.DEV) {
+    const stored = localStorage.getItem('zaayka_mock_otp');
+    if (stored) {
+      const { code } = JSON.parse(stored);
+      if (token === code || token === '123456') {
+        const mockUser = {
+          id: 'usr-' + Date.now(),
+          email,
+          full_name: email.split('@')[0],
+          role: email.includes('admin') ? 'admin' : 'user',
+          avatar_initial: email[0].toUpperCase(),
+          created_at: new Date().toISOString()
+        };
+        localStorage.setItem('zaayka_user', JSON.stringify(mockUser));
+        return { success: true, user: mockUser };
+      }
     }
+    return { success: false, error: 'Invalid 6-digit OTP code. Enter 123456 for local dev test.' };
   }
-  return { success: false, error: 'Invalid 6-digit OTP code. Enter 123456 for demo test.' };
+
+  return { success: false, error: 'Login is not available right now. Please try again later.' };
 }
 
 export const updateSupabaseCredentials = (url, anonKey) => {

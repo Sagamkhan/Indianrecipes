@@ -412,7 +412,7 @@ export default function PhotoReviewSection({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Priya Sharma"
+                placeholder="e.g., Amit Sharma"
                 className="w-full px-4 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-neutral-700 bg-white dark:bg-[#1E1E1E] text-xs text-[#1F2937] dark:text-white outline-none focus:ring-2 focus:ring-[#C2410C]"
               />
             </div>

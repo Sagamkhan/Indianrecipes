@@ -18,11 +18,13 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const isHi = currentLang === 'hi';
 
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactStartedAt] = useState(() => Date.now());
   const [formData, setFormData] = useState({ 
     name: '', 
     email: '', 
     subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
-    message: '' 
+    message: '',
+    website: '' // honeypot
   });
 
   // Normalize aliases to canonical permalink keys
@@ -54,13 +56,20 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+    // Spam protection: honeypot + minimum fill time
+    if (formData.website) return;
+    if (Date.now() - contactStartedAt < 3000) return;
+    const subject = encodeURIComponent(`[Zaayka] ${formData.subject}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    window.location.href = `mailto:hello@zaayka.in?subject=${subject}&body=${body}`;
     setContactSubmitted(true);
     setTimeout(() => {
       setFormData({ 
         name: '', 
         email: '', 
         subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
-        message: '' 
+        message: '',
+        website: ''
       });
     }, 4000);
   };
@@ -657,6 +666,16 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     </div>
                   ) : (
                     <form onSubmit={handleContactSubmit} className="space-y-3">
+                      <div className="hidden" aria-hidden="true">
+                        <label>Website</label>
+                        <input
+                          type="text"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={formData.website}
+                          onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                        />
+                      </div>
                       <div>
                         <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
                           {isHi ? 'आपका पूरा नाम *' : 'Full Name *'}
@@ -666,7 +685,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder={isHi ? 'उदा. अमित शर्मा' : 'e.g., Ananya Verma'}
+                          placeholder={isHi ? 'उदा. अमित शर्मा' : 'e.g., Amit Sharma'}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E5D8] dark:border-[#2E2E2E] bg-[#FDF8F2] dark:bg-neutral-900 text-neutral-800 dark:text-white text-xs outline-none focus:ring-2 focus:ring-[#C2410C]"
                         />
                       </div>
@@ -758,51 +777,61 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                   {isHi ? 'गोपनीयता नीति: डेटा सुरक्षा और पारदर्शिता' : 'Privacy Policy: Data Protection & User Privacy Commitment'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? 'भारतीय सूचना प्रौद्योगिकी अधिनियम 2000 एवं गूगल प्रकाशक नीतियों के अनुरूप' : 'Compliant with Information Technology Act, 2000 & Google AdSense Publisher Guidelines'}
+                  {isHi ? 'यह पेज बताता है कि ज़ायका अभी क्या डेटा संभालता है और कैसे।' : 'This page explains what data Zaayka currently handles and how.'}
                 </p>
               </div>
 
               {isHi ? (
                 <>
                   <p>
-                    <strong>ज़ायका (zaayka.in)</strong>, स्वामित्व <strong>शाहरोज खान</strong>, अपने सभी पाठकों और उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। हम यह भली-भांति समझते हैं कि आप हमारे मंच पर केवल स्वादिष्ट व्यंजन सीखने और पकाने आते हैं, न कि अपना निजी डेटा साझा करने। यह गोपनीयता नीति स्पष्ट और सरल भाषा में बताती है कि हम कौन-सी जानकारी एकत्र करते हैं और आपकी सुरक्षा कैसे सुनिश्चित की जाती है।
+                    <strong>ज़ायका (zaayka.in)</strong>, स्वामित्व <strong>शाहरोज खान</strong>, इस पेज पर वही बातें बताता है जो साइट अभी वास्तव में करती है। यह कानूनी सलाह नहीं है।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. हमारे द्वारा एकत्रित जानकारी</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. साइट अभी क्या जानकारी/डेटा संभालती है</h3>
                   <ul className="list-disc list-inside space-y-1.5 pl-2">
-                    <li><strong>उपयोगकर्ता द्वारा स्वेच्छा से दी गई जानकारी:</strong> जब आप हमारे न्यूज़लेटर की सदस्यता लेते हैं या संपर्क फ़ॉर्म भरते हैं, तो आपका नाम और ईमेल पता सुरक्षित रूप से संग्रहीत होता है।</li>
-                    <li><strong>ब्राउज़र लोकल स्टोरेज (Local Storage):</strong> आपकी डार्क मोड/लाइट मोड पसंद, बुकमार्क की गई पसंदीदा रेसिपीज़ और स्मार्ट फ्रिज में चुनी गई सब्जियां आपके अपने डिवाइस पर सुरक्षित रहती हैं। यह डेटा हमारे सर्वर पर नहीं भेजा जाता।</li>
-                    <li><strong>अनाम सर्वर लॉग्स:</strong> आईपी एड्रेस, ब्राउज़र प्रकार, विज़िट किया गया समय और पेजों की लोड स्पीड—यह सब केवल वेबसाइट की तकनीकी सुरक्षा और प्रदर्शन को बेहतर बनाने के लिए देखा जाता है।</li>
-                    <li><strong>समग्र विश्लेषण:</strong> साइट अपने होमपेज से एक एनालिटिक्स ट्रैकर स्क्रिप्ट (Signal by Webotapp) लोड करती है ताकि समग्र उपयोग मापा जा सके। गूगल एनालिटिक्स (GA4) तभी लोड होता है जब साइट प्रशासक द्वारा माप आईडी कॉन्फ़िगर की गई हो।</li>
+                    <li><strong>ईमेल लॉगिन (Supabase):</strong> अगर आप लॉगिन/OTP इस्तेमाल करते हैं और Supabase कॉन्फ़िगर है, तो आपका ईमेल और लॉगिन से जुड़ा basic account data Supabase auth के ज़रिए प्रोसेस हो सकता है। अगर Supabase कॉन्फ़िगर नहीं है, तो प्रोडक्शन में यह लॉगिन उपलब्ध नहीं होता।</li>
+                    <li><strong>न्यूज़लेटर ईमेल (localStorage):</strong> अगर आप न्यूज़लेटर/सेव फ़ॉर्म में ईमेल डालते हैं, तो वह अभी सिर्फ आपके ब्राउज़र के localStorage में इसी डिवाइस पर सेव होता है (इस साइट कोड द्वारा किसी ईमेल न्यूज़लेटर सर्विस को नहीं भेजा जाता)। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।</li>
+                    <li><strong>ब्राउज़र localStorage:</strong> भाषा, थीम (डार्क/लाइट), कुकी सहमति, सेव की गई रेसिपी/पसंद, मील प्लान/कुकिंग हिस्ट्री, रिव्यू/फ़ोटो रिव्यू जैसा लोकल डेटा, और कुछ साइट सेटिंग्स आपके डिवाइस के localStorage में रह सकती हैं।</li>
+                    <li><strong>Google Analytics 4 (GA4):</strong> GA4 तभी लोड होता है जब साइट में GA4 Measurement ID कॉन्फ़िगर हो और आपने cookie consent में “Accept all” चुना हो।</li>
+                    <li><strong>Signal analytics स्क्रिप्ट:</strong> Signal (Webotapp) ट्रैकर स्क्रिप्ट भी consent के बाद ही लोड की जाती है (जब consent “all” हो)।</li>
+                    <li><strong>Google AdSense:</strong> AdSense स्क्रिप्ट/स्लॉट केवल तभी लोड होते हैं जब असली AdSense client ID कॉन्फ़िगर हो। कॉन्फ़िगर न होने पर कोई AdSense विज्ञापन स्क्रिप्ट/स्लॉट नहीं दिखता।</li>
+                    <li><strong>संपर्क:</strong> संपर्क फ़ॉर्म “Send Email” पर आपका ईमेल ऐप (mailto) खोलता है, जो <strong>hello@zaayka.in</strong> पर संदेश तैयार करता है।</li>
                   </ul>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. गूगल ऐडसेंस एवं थर्ड-पार्टी कुकीज़ प्रकटीकरण</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. कुकी/ट्रैकिंग और विज्ञापन</h3>
                   <p>
-                    ज़ायका वर्तमान में किसी विज्ञापन नेटवर्क के विज्ञापन नहीं दिखाता है। ऐडसेंस आवेदन लंबित रहते हुए साइट के विज्ञापन स्थानों पर लेबल वाले प्लेसहोल्डर बॉक्स दिखाए जाते हैं, और आज कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में गूगल ऐडसेंस सक्षम होने पर:
+                    ज़ायका पर analytics consent “all” होने पर ही GA4/Signal जैसी analytics स्क्रिप्ट लोड होती हैं। AdSense अभी तभी काम करेगा जब उसका असली client ID कॉन्फ़िगर हो। अगर भविष्य में AdSense सक्षम किया जाए, तो Google अपनी कुकी/टैग इस्तेमाल कर सकता है — उसकी जानकारी Google की अपनी नीतियों/सेटिंग्स में देखें:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
-                    <li>गूगल एक थर्ड-पार्टी वेंडर के रूप में तब हमारी साइट पर कुकीज़ (जैसे DoubleClick DART कुकी) का उपयोग आपकी रुचियों के अनुसार प्रासंगिक विज्ञापन दिखाने के लिए कर सकता है।</li>
-                    <li>आप कभी भी अपनी पसंद के अनुसार व्यक्तिगत विज्ञापनों को बंद कर सकते हैं। इसके लिए आप सीधे <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">गूगल ऐड सेटिंग्स <ExternalLink className="w-3 h-3" /></a> पर जा सकते हैं।</li>
-                    <li>आप थर्ड-पार्टी कुकीज़ को बंद करने के लिए <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a> का उपयोग भी कर सकते हैं।</li>
+                    <li><a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a></li>
+                    <li><a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a></li>
                   </ul>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. डेटा न बेचने की पूर्ण गारंटी</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. डेटा शेयरिंग</h3>
                   <p>
-                    हम स्पष्ट और अटल शब्दों में घोषणा करते हैं: ज़ायका अपने किसी भी पाठक के नाम, ईमेल या संपर्क विवरण को किसी भी डेटा ब्रोकर, टेलीमार्केटर या बाहरी तीसरे पक्ष को न तो बेचता है, न किराए पर देता है और न ही साझा करता है।
+                    हम जानबूझकर आपका नाम/ईमेल डेटा ब्रोकर को बेचने के लिए नहीं बनाते। ऊपर बताई गई third-party सेवाएँ (जैसे Supabase, Google Analytics/AdSense जब कॉन्फ़िगर और consent/उपयोग हो) अपनी सेवा देने के लिए डेटा प्रोसेस कर सकती हैं।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बच्चों की गोपनीयता सुरक्षा</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बच्चों की गोपनीयता</h3>
                   <p>
-                    ज़ायका 13 वर्ष से कम आयु के बच्चों से जानबूझकर कोई व्यक्तिगत पहचान योग्य जानकारी एकत्र नहीं करता है। यदि आपको लगता है कि आपके बच्चे ने हमारी वेबसाइट पर कोई जानकारी दर्ज कर दी है, तो कृपया तुरंत <strong>hello@zaayka.in</strong> पर सूचित करें, हम उसे तुरंत हटा देंगे।
+                    ज़ायका 13 वर्ष से कम उम्र के बच्चों से जानबूझकर व्यक्तिगत जानकारी लेने के लिए नहीं बनाया गया है। अगर आपको ऐसा लगे कि बच्चे ने जानकारी दी है, तो <strong>hello@zaayka.in</strong> पर लिखें।
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. शिकायत निवारण अधिकारी (Grievance Officer)</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. ज़ायका Android ऐप (Google Play)</h3>
                   <p>
-                    सूचना प्रौद्योगिकी अधिनियम, 2000 और उसके तहत बनाए गए नियमों के अनुसार, हमारे शिकायत निवारण अधिकारी का विवरण नीचे दिया गया है:
+                    Google Play पर उपलब्ध <strong>Zaayka</strong> Android ऐप (<code>in.zaayka.app</code>) इसी वेबसाइट का ऐप संस्करण है। ऐप के बारे में:
                   </p>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>अनुमतियाँ:</strong> ऐप में Internet और Vibration (haptic) अनुमति का उपयोग है।</li>
+                    <li><strong>स्थानीय संग्रहण:</strong> भाषा, थीम, पसंदीदा, शॉपिंग लिस्ट और कुकिंग हिस्ट्री जैसे डेटा आपके फ़ोन के local storage में रह सकते हैं।</li>
+                    <li><strong>विज्ञापन:</strong> Android ऐप में AdSense/AdMob विज्ञापन SDK शामिल नहीं है।</li>
+                    <li><strong>शेयर शीट:</strong> रेसिपी शेयर करने पर Android सिस्टम शेयर शीट खुलती है।</li>
+                    <li><strong>डेटा हटाना:</strong> ऐप अनइंस्टॉल करने पर लोकल ऐप डेटा हट सकता है। अतिरिक्त अनुरोध के लिए <strong>hello@zaayka.in</strong> पर ईमेल करें।</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">6. संपर्क</h3>
                   <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
-                    <p><strong>शिकायत अधिकारी:</strong> शाहरोज खान</p>
-                    <p><strong>पद:</strong> संस्थापक एवं स्वामी, ज़ायका</p>
+                    <p><strong>नाम:</strong> शाहरोज खान</p>
                     <p><strong>पता:</strong> वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
                     <p><strong>ईमेल:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
                   </div>
@@ -810,46 +839,56 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               ) : (
                 <>
                   <p>
-                    At <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, we place supreme value on user trust and digital privacy. We understand that you visit Zaayka to discover authentic regional dishes, master spice balancing, and cook wholesome meals for your loved ones—not to have your personal data harvested or monetized. This Privacy Policy outlines what information we process, how it is safeguarded, and your explicit rights under the law.
+                    <strong>Zaayka (zaayka.in)</strong>, owned and operated by <strong>Shahroz Khan</strong>, uses this page to describe what the site currently does with data. This is not legal advice.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. Information We Collect and Process</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">1. What the site currently handles</h3>
                   <ul className="list-disc list-inside space-y-1.5 pl-2">
-                    <li><strong>Voluntarily Submitted Information:</strong> When you subscribe to our weekly recipe newsletter or submit a contact inquiry, we securely collect your name and email address.</li>
-                    <li><strong>Local Client-Side Storage:</strong> To offer a fast, frictionless experience, your theme preference (Dark Mode vs. Light Mode), saved recipe bookmarks, and ingredient selections in the "What’s in My Fridge" finder remain stored strictly inside your local web browser's LocalStorage. This data is not uploaded to our remote databases.</li>
-                    <li><strong>Technical Server Metrics:</strong> Standard anonymized logs including Internet Protocol (IP) addresses, browser variants, operating systems, and page response latency to maintain server stability and defend against DDoS attacks.</li>
-                    <li><strong>Aggregate Analytics:</strong> The site loads an analytics tracker script (Signal by Webotapp) from its homepage to measure aggregate usage. Google Analytics (GA4) is loaded only if a measurement ID has been configured by the site administrator.</li>
+                    <li><strong>Email login (Supabase):</strong> If you use login/OTP and Supabase is configured, your email and basic account/auth data may be processed through Supabase Auth. If Supabase is not configured, this login is not available in production.</li>
+                    <li><strong>Newsletter email (localStorage):</strong> If you enter an email in a newsletter/save form, it is currently saved only in your browser's localStorage on this device (not sent to an email newsletter service by this site code). We will notify you when email updates start.</li>
+                    <li><strong>Browser localStorage:</strong> The site stores local preferences/data in your browser, such as language, theme (dark/light), cookie consent choice, saved recipes/favorites, meal plans/cooking history, local reviews/photo-review data, and some site settings.</li>
+                    <li><strong>Google Analytics 4 (GA4):</strong> GA4 is loaded only when a GA4 Measurement ID is configured and you choose “Accept all” in the cookie consent.</li>
+                    <li><strong>Signal analytics script:</strong> The Signal (Webotapp) tracker script is also loaded only after analytics consent (“all”).</li>
+                    <li><strong>Google AdSense:</strong> AdSense scripts/slots are loaded only when a real AdSense client ID is configured. When not configured, no AdSense ad scripts/slots are shown.</li>
+                    <li><strong>Contact:</strong> The contact form's “Send Email” action opens your email app (mailto) to <strong>hello@zaayka.in</strong>.</li>
                   </ul>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Google AdSense & Third-Party Advertising Disclosures</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Cookies/tracking and ads</h3>
                   <p>
-                    To maintain our entire recipe archive, cooking timers, and culinary calculators completely free for the public without charging subscriptions, Zaayka does not currently serve advertisements from any ad network. Ad slots on the site show labelled placeholder boxes while the Google AdSense application is pending, and no Google advertising scripts are loaded today. If Google AdSense is enabled in future:
+                    Analytics scripts (GA4/Signal) are loaded only after “Accept all” cookie consent. AdSense works only when a real client ID is configured. If AdSense is enabled in future, Google may use its own cookies/tags according to Google’s policies/settings:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-2">
-                    <li>Google, as a third-party vendor, may then use cookies (including the DoubleClick DART cookie) to serve advertisements based on your prior visits to zaayka.in and other websites across the internet.</li>
-                    <li>You have the complete right to opt out of personalized interest-based advertising at any time by configuring your <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a>.</li>
-                    <li>You may also opt out of third-party ad network tracking via <a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a>.</li>
+                    <li><a href="https://adssettings.google.com" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">Google Ads Settings <ExternalLink className="w-3 h-3" /></a></li>
+                    <li><a href="https://www.aboutads.info" target="_blank" rel="noreferrer" className="text-[#C2410C] font-bold underline inline-flex items-center gap-1">aboutads.info <ExternalLink className="w-3 h-3" /></a></li>
                   </ul>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Zero-Data-Selling Commitment</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">3. Data sharing</h3>
                   <p>
-                    Zaayka maintains a zero-data-selling commitment: we do not sell, rent, monetize, or barter your email addresses, cooking habits, or personal contact records to third-party marketing brokers, data aggregators, or commercial advertisers.
+                    We do not intentionally build Zaayka to sell your name/email to data brokers. The third-party services listed above (such as Supabase, and Google Analytics/AdSense when configured and used/consented) may process data needed to provide their service.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Protection of Children’s Privacy</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Children’s privacy</h3>
                   <p>
-                    Zaayka does not knowingly collect personally identifiable information from children under the age of 13. If a parent or guardian discovers that a child has provided contact details on our website, notify us immediately at <strong>hello@zaayka.in</strong>, and we will promptly delete the record from our system.
+                    Zaayka is not intended to knowingly collect personal information from children under 13. If you believe a child provided information, contact <strong>hello@zaayka.in</strong>.
                   </p>
 
-                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Statutory Grievance Redressal Officer</h3>
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Zaayka Android App (Google Play)</h3>
                   <p>
-                    In accordance with the Indian Information Technology Act, 2000, and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, the details of the Grievance Officer are:
+                    The <strong>Zaayka</strong> Android app (<code>in.zaayka.app</code>) on Google Play is an app version of this website. App details:
                   </p>
+                  <ul className="list-disc list-inside space-y-1.5 pl-2">
+                    <li><strong>Permissions:</strong> The app uses Internet and Vibrate (haptic) permissions.</li>
+                    <li><strong>On-device storage:</strong> Language, theme, favourites, shopping list and cooking history may be stored in local device storage.</li>
+                    <li><strong>Advertising:</strong> The Android app does not include AdSense/AdMob ad SDKs.</li>
+                    <li><strong>Share sheet:</strong> The Android share sheet opens when you tap Share on a recipe.</li>
+                    <li><strong>Data deletion:</strong> Uninstalling the app can remove local app data. For additional requests, email <strong>hello@zaayka.in</strong>.</li>
+                  </ul>
+
+                  <h3 className="text-base font-bold text-[#C2410C] pt-1">6. Contact</h3>
                   <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
-                    <p><strong>Grievance Officer:</strong> Shahroz Khan</p>
-                    <p><strong>Designation:</strong> Founder & Proprietor, Zaayka</p>
-                    <p><strong>Postal Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
-                    <p><strong>Direct Redressal Email:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+                    <p><strong>Name:</strong> Shahroz Khan</p>
+                    <p><strong>Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
+                    <p><strong>Email:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
                   </div>
                 </>
               )}
@@ -1003,7 +1042,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Third-Party Commercial Advertising Disclaimer</h3>
                   <p>
-                    Zaayka does not currently serve third-party advertisements. If Google AdSense advertisements are enabled in future, they will be dynamically populated by external algorithms, and Zaayka and Shahroz Khan do not explicitly endorse or guarantee the claims, merchandise, or services advertised by third-party sponsors.
+                    AdSense scripts/slots are loaded only when a real AdSense client ID is configured. If AdSense is enabled in future, ads shown may come from Google/third-party systems and their claims are not Zaayka’s own claims.
                   </p>
                 </>
               )}
@@ -1096,31 +1135,31 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             <div className="space-y-6">
               <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
                 <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-                  {isHi ? 'कुकी नीति: कुकीज़ एवं लोकल स्टोरेज का उपयोग' : 'Cookie Policy: How We Use Cookies & Local Browser Storage'}
+                  {isHi ? 'कुकी नीति: कुकीज़ एवं लोकल स्टोरेज' : 'Cookie Policy: Cookies & Local Storage'}
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? 'ब्राउज़र वरीयताएँ और विज्ञापन कुकीज़ का विवरण' : 'Clear Guidelines on Essential, Analytical, and Advertising Cookies'}
+                  {isHi ? 'ज़ायका पर अभी जो स्टोरेज/ट्रैकिंग इस्तेमाल होती है उसका विवरण' : 'What storage/tracking Zaayka currently uses'}
                 </p>
               </div>
 
               <p>
                 {isHi
-                  ? 'यह कुकी नीति बताती है कि ज़ायका (zaayka.in) आपकी प्राथमिकताओं को याद रखने और आपको एक सहज अनुभव प्रदान करने के लिए कुकीज़ और ब्राउज़र स्टोरेज का उपयोग कैसे करता है।'
-                  : 'This Cookie Policy explains what cookies are, how Zaayka (zaayka.in) utilizes them, and how you can manage or disable cookie preferences on your device.'}
+                  ? 'यह पेज बताता है कि ज़ायका (zaayka.in) अभी किन ब्राउज़र स्टोरेज और स्क्रिप्ट्स का उपयोग करता है।'
+                  : 'This page explains which browser storage and scripts Zaayka (zaayka.in) currently uses.'}
               </p>
 
               <h3 className="text-base font-bold text-[#C2410C] pt-1">
-                {isHi ? 'ज़ायका पर उपयोग की जाने वाली कुकीज़ के प्रकार' : 'Types of Cookies Utilized on Zaayka'}
+                {isHi ? 'ज़ायका पर अभी उपयोग होने वाली चीज़ें' : 'What Zaayka currently uses'}
               </h3>
               <ul className="list-disc list-inside space-y-2 pl-2">
                 <li>
-                  <strong>{isHi ? 'अनिवार्य कुकीज़ एवं लोकल स्टोरेज:' : 'Essential & Functional Cookies:'}</strong> {isHi ? 'डार्क मोड या लाइट मोड थीम को याद रखने, बुकमार्क की गई रेसिपीज और स्मार्ट फ्रिज में चुनी गई सामग्रियों को सहेजने के लिए।' : 'Essential for saving theme mode (Dark/Light), bookmarking recipes, and preserving fridge ingredients.'}
+                  <strong>{isHi ? 'लोकल स्टोरेज (ज़रूरी/फ़ंक्शनल):' : 'Local storage (essential/functional):'}</strong> {isHi ? 'भाषा, डार्क/लाइट थीम, कुकी सहमति, सेव की गई रेसिपी/पसंद, मील प्लान/कुकिंग हिस्ट्री, लोकल रिव्यू/फ़ोटो-रिव्यू डेटा और कुछ साइट सेटिंग्स आपके ब्राउज़र के localStorage में रखी जा सकती हैं।' : 'Language, dark/light theme, cookie consent choice, saved recipes/favorites, meal plans/cooking history, local review/photo-review data, and some site settings may be stored in your browser localStorage.'}
                 </li>
                 <li>
-                  <strong>{isHi ? 'विश्लेषणात्मक कुकीज़:' : 'Performance Analytics:'}</strong> {isHi ? 'वेबसाइट की गति और लोकप्रिय रेसिपीज का अनाम विश्लेषण करने के लिए।' : 'Aggregates anonymous metrics on page load times and recipe popularity to improve platform performance.'}
+                  <strong>{isHi ? 'Analytics (सहमति के बाद):' : 'Analytics (after consent):'}</strong> {isHi ? 'अगर आपने “Accept all” चुना है और GA4 Measurement ID कॉन्फ़िगर है, तो Google Analytics 4 (GA4) लोड हो सकता है। “Accept all” सहमति पर Signal (Webotapp) ट्रैकर स्क्रिप्ट भी लोड की जाती है।' : 'If you choose “Accept all” and a GA4 Measurement ID is configured, Google Analytics 4 (GA4) may load. The Signal (Webotapp) tracker script also loads after “all” consent.'}
                 </li>
                 <li>
-                  <strong>{isHi ? 'गूगल विज्ञापन कुकीज़:' : 'Google AdSense Advertising Cookies:'}</strong> {isHi ? 'वर्तमान में उपयोग नहीं होतीं: आज ज़ायका पर कोई गूगल विज्ञापन स्क्रिप्ट लोड नहीं होती। भविष्य में ऐडसेंस सक्षम होने पर गूगल प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ सेट कर सकता है।' : 'Not used at present: no Google advertising scripts are loaded on Zaayka today. If AdSense is enabled in future, Google may set cookies to serve relevant ads based on prior browsing.'}
+                  <strong>{isHi ? 'Google AdSense (केवल कॉन्फ़िगर होने पर):' : 'Google AdSense (only when configured):'}</strong> {isHi ? 'AdSense स्क्रिप्ट/स्लॉट केवल तब लोड होते हैं जब असली AdSense client ID कॉन्फ़िगर हो। अगर भविष्य में AdSense सक्षम किया जाए, तो Google अपनी कुकी/टैग इस्तेमाल कर सकता है।' : 'AdSense scripts/slots are loaded only when a real AdSense client ID is configured. If AdSense is enabled in future, Google may use its own cookies/tags.'}
                 </li>
               </ul>
             </div>
@@ -1131,19 +1170,10 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
              ========================================================================= */}
           {normalizedPageType === 'dmca' && (
             <div className="space-y-6">
-              <div className="border-b border-[#F3E5D8] dark:border-[#2E2E2E] pb-3">
-                <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-                  {isHi ? 'कॉपीराइट एवं डीएमसीए नीति' : 'DMCA & Intellectual Property Takedown Policy'}
-                </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  {isHi ? 'डिजिटल मिलेनियम कॉपीराइट एक्ट एवं भारतीय कॉपीराइट अधिनियम' : 'Digital Millennium Copyright Act Compliance & Copyright Enforcement'}
-                </p>
-              </div>
-
               <p>
                 {isHi
-                  ? 'ज़ायका रचनाकारों, शेफ और फोटोग्राफरों के बौद्धिक संपदा अधिकारों का पूर्ण सम्मान करता है और भारतीय कॉपीराइट अधिनियम 1957 तथा डीएमसीए के तहत कार्य करता है।'
-                  : 'Zaayka respects the intellectual property rights of culinary creators, photographers, and writers, adhering strictly to the Digital Millennium Copyright Act (DMCA) and Indian Copyright Act, 1957.'}
+                  ? 'ज़ायका अपने रेसिपी और फ़ोटो प्रकाशित करता है। यदि आपको लगता है कि इस साइट की कोई सामग्री आपकी है और बिना अनुमति के प्रयोग हुई है, तो कृपया hello@zaayka.in पर पृष्ठ URL और विवरण के साथ ईमेल करें। हम समीक्षा करके जवाब देंगे।'
+                  : 'Zaayka publishes its own recipes and photos. If you believe content on this site is yours and was used without permission, email hello@zaayka.in with the page URL and details. We will review and respond.'}
               </p>
 
               <h3 className="text-base font-bold text-[#C2410C] pt-1">
@@ -1215,7 +1245,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><a href={isHi ? '/hi/about' : '/about'} className="hover:text-[#C2410C] block">{isHi ? 'हमारे बारे में (About Us)' : 'About Us (Zaayka & Shahroz Khan)'}</a></li>
                     <li><a href={isHi ? '/hi/editorial-policy' : '/editorial-policy'} className="hover:text-[#C2410C] block">{isHi ? 'संपादकीय एवं रेसिपी मानक नीति' : 'Editorial & Recipe Standards'}</a></li>
                     <li><a href={isHi ? '/hi/contact-us' : '/contact-us'} className="hover:text-[#C2410C] block">{isHi ? 'हमसे संपर्क करें (Contact Desk)' : 'Contact Us (Kitchen Desk)'}</a></li>
-                    <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (AdSense & IT Act)'}</a></li>
+                    <li><a href={isHi ? '/hi/privacy-policy' : '/privacy-policy'} className="hover:text-[#C2410C] block">{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy (Data Practices)'}</a></li>
                     <li><a href={isHi ? '/hi/terms-and-conditions' : '/terms-and-conditions'} className="hover:text-[#C2410C] block">{isHi ? 'नियम एवं शर्तें (Terms & Conditions)' : 'Terms & Conditions'}</a></li>
                     <li><a href={isHi ? '/hi/disclaimer' : '/disclaimer'} className="hover:text-[#C2410C] block">{isHi ? 'अस्वीकरण एवं पोषण दिशानिर्देश' : 'Recipe & Health Disclaimer'}</a></li>
                   </ul>

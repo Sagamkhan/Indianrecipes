@@ -3,21 +3,23 @@ import { isConfigured } from '../lib/supabaseConfig';
 
 const AuthContext = createContext();
 
+const DEMO_USER_IDS = new Set(['demo-user-1', 'admin-1', 'chef-1', 'user-1']);
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('zaayka_user');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return null; }
+      try {
+        const parsed = JSON.parse(saved);
+        // Never auto-restore fake demo/admin profiles; require real login.
+        if (parsed && DEMO_USER_IDS.has(parsed.id)) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
     }
-    // Default logged in as demo guest/admin for smooth testing
-    return {
-      id: 'demo-user-1',
-      email: 'chef.zaayka@india.org',
-      full_name: 'Priya Sharma (Head Chef)',
-      role: 'admin', // 'user' | 'chef' | 'admin'
-      avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      dietary_preferences: ['veg']
-    };
+    // No saved real session: treat visitor as logged-out guest.
+    return null;
   });
 
   const [loginHistory, setLoginHistory] = useState(() => {
@@ -25,24 +27,7 @@ export function AuthProvider({ children }) {
     if (saved) {
       try { return JSON.parse(saved); } catch (e) { return []; }
     }
-    return [
-      {
-        id: 'log-1',
-        logged_in_at: new Date(Date.now() - 3600000 * 2).toISOString(),
-        ip_address: '192.168.1.42 (Local)',
-        device_type: 'Mobile (Android PWA)',
-        user_agent: 'Chrome/Android WebKit',
-        status: 'success'
-      },
-      {
-        id: 'log-2',
-        logged_in_at: new Date(Date.now() - 86400000).toISOString(),
-        ip_address: '103.21.124.90 (Mumbai)',
-        device_type: 'Desktop (Chrome Browser)',
-        user_agent: 'Chrome/124.0 Linux',
-        status: 'success'
-      }
-    ];
+    return [];
   });
 
   useEffect(() => {
@@ -57,11 +42,10 @@ export function AuthProvider({ children }) {
     localStorage.setItem('zaayka_login_history', JSON.stringify(loginHistory));
   }, [loginHistory]);
 
-  const recordLogin = (loggedInUser) => {
+  const recordLogin = () => {
     const newLog = {
       id: 'log-' + Date.now(),
       logged_in_at: new Date().toISOString(),
-      ip_address: '127.0.0.1 (Local Session)',
       device_type: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile (Android PWA)' : 'Desktop Browser',
       user_agent: navigator.userAgent.slice(0, 40) + '...',
       status: 'success'
@@ -70,6 +54,10 @@ export function AuthProvider({ children }) {
   };
 
   const loginDemo = (role = 'admin') => {
+    // DEV-only helper: never available in production builds.
+    if (!import.meta.env.DEV) {
+      return { success: false, error: 'Demo login is not available.' };
+    }
     let demoProfile;
     if (role === 'admin') {
       demoProfile = {

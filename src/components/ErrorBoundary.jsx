@@ -1,4 +1,5 @@
 import React from 'react';
+import { captureError } from '../utils/monitoring';
 
 /**
  * Safety ErrorBoundary component for Zaayka (zaayka.in)
@@ -36,6 +37,7 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('Zaayka ErrorBoundary caught a runtime error:', error, errorInfo);
+    captureError(error, { type: 'react.errorBoundary', componentStack: errorInfo?.componentStack?.slice(0, 1000) });
     this.setState({ errorInfo });
 
     const msg = error?.message || '';

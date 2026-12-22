@@ -126,9 +126,15 @@ export function RecipeProvider({ children }) {
   }, [familyMealPlans]);
 
   const toggleSaveRecipe = (id) => {
-    setSavedRecipeIds(prev => 
-      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
-    );
+    setSavedRecipeIds(prev => {
+      const saving = !prev.includes(id);
+      if (saving) {
+        import('../utils/analyticsTracker').then(({ trackEvent }) => {
+          trackEvent('save_recipe', { recipe_id: String(id) });
+        }).catch(() => {});
+      }
+      return saving ? [...prev, id] : prev.filter(item => item !== id);
+    });
   };
 
   const isRecipeSaved = (id) => savedRecipeIds.includes(id);
@@ -157,14 +163,14 @@ export function RecipeProvider({ children }) {
   const calculateRecipeMatch = (recipe, selectedIngs) => {
     if (!recipe.ingredients || recipe.ingredients.length === 0) return { matchPercent: 0, matchedCount: 0, totalCount: 0, missing: [] };
     
-    const recipeIngNames = recipe.ingredients.map(ing => ing.name.toLowerCase());
+    const recipeIngNames = recipe.ingredients.map(ing => (ing.name || ing.name_en || "").toLowerCase());
     const selectedNormalized = selectedIngs.map(i => i.toLowerCase());
 
     const matched = [];
     const missing = [];
 
     recipe.ingredients.forEach(ing => {
-      const ingNameLower = ing.name.toLowerCase();
+      const ingNameLower = (ing.name || ing.name_en || "").toLowerCase();
       // Match substring or full name
       const hasMatch = selectedNormalized.some(sel => 
         ingNameLower.includes(sel) || sel.includes(ingNameLower.split(' ')[0])
@@ -194,7 +200,7 @@ export function RecipeProvider({ children }) {
       (rec.title_ur && rec.title_ur.includes(searchQuery)) ||
       rec.cuisine_region.toLowerCase().includes(searchQuery.toLowerCase()) ||
       rec.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (rec.ingredients || []).some(ing => ing.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      (rec.ingredients || []).some(ing => (ing.name || ing.name_en || "").toLowerCase().includes(searchQuery.toLowerCase()));
 
     // Dietary filter
     let matchesDiet = true;

@@ -12,6 +12,8 @@ import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from '
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { prefetchRouteForPath, warmCoreChunksOnIdle } from './utils/prefetchRoutes';
 import { applyGlassAura, loadGlassAura } from './utils/glassThemeAura';
+import useSmoothScroll from './hooks/useSmoothScroll';
+import useScrollReveal from './hooks/useScrollReveal';
 import { ShoppingBag } from 'lucide-react';
 
 import lazyWithRetry from './utils/lazyWithRetry';
@@ -90,6 +92,12 @@ const findRecipe = (list, slugOrId) => {
 };
 
 function AppContent() {
+  // Reveal the app after React's first commit. Until then #root is hidden by
+  // the inline boot guard in index.html so the prerendered shell cannot
+  // collapse and cause a large layout shift.
+  useEffect(() => {
+    document.documentElement.classList.remove('app-booting');
+  }, []);
   // Simple, rock-solid routing that responds to both hash and pathname
   const [currentRoute, setCurrentRoute] = useState(() => getActiveRoute());
 
@@ -112,6 +120,32 @@ function AppContent() {
   const { user } = useAuth();
   const { currentLang, changeLanguage } = useLanguage();
   const coreRoute = stripLangPrefix(currentRoute);
+
+  // Premium motion layer: Lenis smooth scroll + GSAP scroll reveals
+  useSmoothScroll();
+  useScrollReveal([currentRoute]);
+
+  // Native Android hardware back: close any open overlay first.
+  useEffect(() => {
+    const onHardwareBack = (event) => {
+      if (searchModalOpen) {
+        event.preventDefault();
+        setSearchModalOpen(false);
+        return;
+      }
+      if (submitModalOpen) {
+        event.preventDefault();
+        setSubmitModalOpen(false);
+        return;
+      }
+      if (activeCookingRecipe) {
+        event.preventDefault();
+        closeCookingMode();
+      }
+    };
+    window.addEventListener('zaayka:hardware-back', onHardwareBack);
+    return () => window.removeEventListener('zaayka:hardware-back', onHardwareBack);
+  }, [searchModalOpen, submitModalOpen, activeCookingRecipe, closeCookingMode]);
 
   useEffect(() => {
     localStorage.setItem('zaayka_dark_mode', darkMode);
@@ -567,6 +601,15 @@ function AppContent() {
         </Suspense>
       )}
 
+      {!isAdminRoute && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-[#C2410C] focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-bold"
+        >
+          Skip to content
+        </a>
+      )}
+
       {/* Top Navigation Bar */}
       {!isAdminRoute && (
         <Header
@@ -579,12 +622,12 @@ function AppContent() {
       )}
 
       {/* Main View Router */}
-      <main className={`flex-1 w-full ${
+      <main id="main-content" tabIndex={-1} className={`flex-1 w-full ${
         isAdminRoute 
           ? '' 
           : coreRoute.startsWith('/recipe/')
-            ? 'max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
-            : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
+            ? 'min-h-screen max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
+            : 'min-h-screen max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
       }`}>
         <Suspense fallback={<LightweightLoader />}>
           {renderRouteContent()}

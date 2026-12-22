@@ -4,7 +4,7 @@
 // Regenerate after editing src/data/initialRecipes.js:
 //   node scripts/generate-recipe-summaries.mjs
 // Sync is enforced by scripts/check-count.js.
-export const RECIPE_SUMMARY_FIELDS = ["id","slug","date_published","date_modified","title","title_hi","title_ur","description","description_hi","cuisine_region","dietary_type","dietary_tags","category_label","difficulty","prep_time_mins","cook_time_mins","cook_time_display","servings","calories","protein_g","carbs_g","fat_g","fiber_g","featured_today","festival_tags","image_url","og_image_url","image_alt","image_alt_hi","image_placeholder","substitution_tip"];
+export const RECIPE_SUMMARY_FIELDS = ["id","slug","date_published","date_modified","title","title_hi","title_ur","description","description_hi","cuisine_region","dietary_type","dietary_tags","category_label","difficulty","prep_time_mins","cook_time_mins","cook_time_display","servings","calories","protein_g","carbs_g","fat_g","fiber_g","featured_today","festival_tags","image_url","og_image_url","image_alt","image_alt_hi","image_placeholder","image_is_ai","substitution_tip"];
 
 export const RECIPE_SUMMARIES = [
  {
@@ -3080,6 +3080,7 @@ export const RECIPE_SUMMARIES = [
    "Weeknight Dinner"
   ],
   "image_url": "/images/recipes/delhi-style-pani-puri.webp",
+  "image_is_ai": true,
   "substitution_tip": "No semolina? Use maida puris the same way — they puff well but turn soft faster. Readymade puris work in a pinch: warm them 2 minutes in a low oven to re-crisp. For a wheat version, use a half atta, half semolina mix. Keep the pani unsalted until serving if making it well ahead — held pani loses its fresh green bite over hours."
  },
  {
@@ -3255,6 +3256,7 @@ export const RECIPE_SUMMARIES = [
    "Weeknight Dinner"
   ],
   "image_url": "/images/recipes/bengali-rasgulla.webp",
+  "image_is_ai": true,
   "substitution_tip": "No lemon? Curdle with 2 tbsp vinegar diluted in 1/4 katori water, added a little at a time. For a firmer bite, add 1 tsp maida to the chenna before kneading — though classic rasgulla needs no flour. Syrup can be made with half sugar, half jaggery for a deeper colour, but balls will tint light brown."
  },
  {

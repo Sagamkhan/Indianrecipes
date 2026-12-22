@@ -1,0 +1,87 @@
+name: Daily Recipe Generation
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 IST, every day
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many recipes to generate (1-5)'
+        required: false
+        default: '5'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-recipes
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pre-release
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate 5 balanced bilingual recipes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IMAGE_API_URL: ${{ secrets.IMAGE_API_URL }}
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+        run: node scripts/generate-daily-recipes.mjs --count "${{ github.event.inputs.count || '5' }}"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain src/data public/images)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Warn when nothing was generated
+        if: steps.changes.outputs.changed != 'true'
+        run: |
+          echo "::warning::No recipes generated. Add GEMINI_API_KEY (and optional IMAGE_API_URL/IMAGE_API_KEY) or owner photos in photos/incoming/."
+
+      - name: Verify before opening a PR
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          pnpm build
+          pnpm test
+          pnpm smoke:web
+          node scripts/seo-audit.mjs
+
+      - name: Open PR against pre-release (never main)
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(date -u +%F)
+          BRANCH="auto/daily-recipes-$DATE"
+          git config user.name "zaayka-bot"
+          git config user.email "bot@zaayka.in"
+          git checkout -b "$BRANCH"
+          git add src/data public/images public/sitemap*.xml public/llms.txt public/llms-full.txt
+          git commit -m "Add daily recipes ($DATE)"
+          git push -u origin "$BRANCH"
+          gh pr create --base pre-release --head "$BRANCH" \
+            --title "Daily recipes: $DATE" \
+            --body "Automated bilingual recipe generation. Verified with pnpm build, pnpm test, pnpm smoke:web and the SEO audit before this PR. Targets pre-release only, never main."

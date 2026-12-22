@@ -6,8 +6,8 @@ export function getSupabaseConfig() {
   const customUrl = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_url') : null;
   const customKey = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_anon_key') : null;
 
-  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || 'https://demo-zaayka.supabase.co';
-  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy';
+  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || '';
+  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
   const isConfigured =
     Boolean(supabaseUrl) &&

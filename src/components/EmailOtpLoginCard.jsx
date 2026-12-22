@@ -261,12 +261,12 @@ export default function EmailOtpLoginCard({ onLoginSuccess, className = '' }) {
           </div>
         )}
 
-        {/* Demo OTP Helper (when running in local simulation) */}
-        {demoCodeHint && step === 2 && (
+        {/* DEV-only OTP helper (never shown in production builds) */}
+        {import.meta.env.DEV && demoCodeHint && step === 2 && (
           <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 text-amber-800 dark:text-amber-200 text-[11px] flex items-center justify-between">
             <span className="flex items-center gap-1.5 font-medium">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              Demo Test OTP Code:
+              Local dev OTP:
             </span>
             <button
               onClick={() => {
