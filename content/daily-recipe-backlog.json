@@ -1,0 +1,31 @@
+[
+  { "bucket": "sabzi", "slug": "kaddu-ki-khatti-meethi-sabzi", "title": "Kaddu Ki Khatti Meethi Sabzi", "angle": "sweet-sour pumpkin sabzi with amchur and jaggery" },
+  { "bucket": "sabzi", "slug": "arbi-masala-fry", "title": "Arbi Masala Fry", "angle": "crispy taro fry with ajwain and amchur" },
+  { "bucket": "sabzi", "slug": "chana-saag", "title": "Chana Saag", "angle": "spinach and chickpea saag with garlic tadka" },
+  { "bucket": "sabzi", "slug": "mooli-palak-saag", "title": "Mooli Palak Saag", "angle": "radish-leaf and spinach saag with makhan-style finish" },
+  { "bucket": "sabzi", "slug": "tinda-bharwa-sabzi", "title": "Bharwa Tinda Sabzi", "angle": "stuffed apple gourd with a masala filling" },
+
+  { "bucket": "breakfast", "slug": "moong-dal-cheela", "title": "Moong Dal Cheela", "angle": "crispy green gram pancakes with paneer filling" },
+  { "bucket": "breakfast", "slug": "vermicelli-upma", "title": "Vermicelli Upma", "angle": "south-style semiya upma with vegetables" },
+  { "bucket": "breakfast", "slug": "sabudana-vada", "title": "Sabudana Vada", "angle": "crispy vrat sabudana vada with peanut chutney" },
+  { "bucket": "breakfast", "slug": "paneer-paratha", "title": "Paneer Paratha", "angle": "soft stuffed paneer paratha with curd" },
+  { "bucket": "breakfast", "slug": "masala-oats", "title": "Masala Oats", "angle": "savoury Indian oats with vegetables" },
+
+  { "bucket": "regional", "slug": "litti-chokha", "title": "Litti Chokha", "angle": "Bihar-style baked sattu litti with baingan chokha" },
+  { "bucket": "regional", "slug": "macher-jhol", "title": "Macher Jhol", "angle": "Bengali light fish curry with potato" },
+  { "bucket": "regional", "slug": "gongura-pachadi", "title": "Gongura Pachadi", "angle": "Andhra sorrel-leaf chutney" },
+  { "bucket": "regional", "slug": "appam-veg-stew", "title": "Appam With Vegetable Stew", "angle": "Kerala appam and coconut-milk stew" },
+  { "bucket": "regional", "slug": "dhansak", "title": "Parsi Dhansak", "angle": "Parsi dal with vegetables and browned onions" },
+
+  { "bucket": "sweet", "slug": "rava-kesari", "title": "Rava Kesari", "angle": "semolina kesari bath with saffron and cashews" },
+  { "bucket": "sweet", "slug": "sakkarai-pongal", "title": "Sakkarai Pongal", "angle": "Tamil sweet pongal with jaggery and cardamom" },
+  { "bucket": "sweet", "slug": "moong-dal-halwa", "title": "Moong Dal Halwa", "angle": "slow-roasted moong dal halwa with ghee" },
+  { "bucket": "sweet", "slug": "coconut-barfi", "title": "Coconut Barfi", "angle": "two-ingredient coconut and milk barfi" },
+  { "bucket": "sweet", "slug": "malpua", "title": "Malpua", "angle": "crisp-edged malpua with rabri" },
+
+  { "bucket": "quick", "slug": "induction-paneer-bhurji", "title": "Induction Paneer Bhurji", "angle": "10-minute paneer scramble on induction" },
+  { "bucket": "quick", "slug": "induction-egg-bhurji", "title": "Induction Egg Bhurji", "angle": "street-style egg bhurji on induction" },
+  { "bucket": "quick", "slug": "induction-soya-chunk-curry", "title": "Induction Soya Chunk Curry", "angle": "protein-rich soya curry on induction" },
+  { "bucket": "quick", "slug": "induction-aloo-poha", "title": "Induction Aloo Poha", "angle": "one-pan poha on induction" },
+  { "bucket": "quick", "slug": "induction-mushroom-masala", "title": "Induction Mushroom Masala", "angle": "mushroom masala on induction in 15 minutes" }
+]

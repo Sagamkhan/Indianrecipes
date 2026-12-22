@@ -1,0 +1,118 @@
+name: Hourly Health Check
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: hourly-health
+  cancel-in-progress: true
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pre-release
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Live page health check
+        id: health
+        continue-on-error: true
+        run: node scripts/check-live-health.mjs 2>&1 | tee health.log
+
+      - name: Live sitemap URL audit
+        id: audit
+        continue-on-error: true
+        run: node scripts/seo-audit.mjs --live 2>&1 | tee audit.log
+
+      # Safe auto-heal boundary: only deterministic, repo-side regeneration.
+      # Live outages / DNS / Vercel issues are never "fixed" by mutating code.
+      - name: Deterministic auto-heal (rebuild + sitemaps)
+        id: heal
+        if: steps.health.outcome == 'failure' || steps.audit.outcome == 'failure'
+        run: |
+          pnpm build
+          if git diff --quiet -- public/sitemap*.xml; then
+            echo "healed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "healed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify auto-heal and open PR to pre-release
+        if: steps.heal.outputs.healed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pnpm build
+          pnpm test
+          pnpm smoke:web
+          node scripts/seo-audit.mjs
+          BRANCH="auto/heal-sitemaps-${{ github.run_id }}"
+          git config user.name "zaayka-bot"
+          git config user.email "bot@zaayka.in"
+          git checkout -b "$BRANCH"
+          git add public/sitemap*.xml
+          git commit -m "Regenerate sitemaps (hourly auto-heal)"
+          git push -u origin "$BRANCH"
+          gh pr create --base pre-release --head "$BRANCH" \
+            --title "Auto-heal: regenerate sitemaps (${{ github.run_id }})" \
+            --body "Deterministic sitemap regeneration. All checks passed before this PR was opened. Targets pre-release only."
+
+      - name: Open or update alert issue
+        if: steps.health.outcome == 'failure' || steps.audit.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="🚨 Hourly health check failing"
+          {
+            echo "Automated alert from \`.github/workflows/hourly-health-check.yml\` at $(date -u)."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '### Live health check'
+            echo '```'
+            tail -40 health.log 2>/dev/null || echo 'no output'
+            echo '```'
+            echo '### Live sitemap audit'
+            echo '```'
+            tail -25 audit.log 2>/dev/null || echo 'no output'
+            echo '```'
+          } > issue-body.md
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file issue-body.md
+          else
+            gh issue create --title "$TITLE" --body-file issue-body.md
+          fi
+
+      - name: Close alert issue after recovery
+        if: steps.health.outcome == 'success' && steps.audit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="🚨 Hourly health check failing"
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "Recovered: the latest hourly health check and live sitemap audit passed. Closing."
+            gh issue close "$NUM"
+          fi
