@@ -52,7 +52,7 @@ const count = Math.max(1, Math.min(5, Number(argValue('--count', '5')) || 5));
 const today = new Date().toISOString().slice(0, 10);
 
 const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const IMAGE_API_URL = process.env.IMAGE_API_URL || '';
 const IMAGE_API_KEY = process.env.IMAGE_API_KEY || '';
 
