@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- The prerendered shell exists for crawlers; React replaces it on boot.
+         Keeping it out of layout until React's first commit removes a ~0.49
+         layout shift on every direct page load. The timeout is a no-JS/react
+         failure fallback so the shell can never stay hidden forever. -->
+    <script>document.documentElement.classList.add('app-booting');setTimeout(function(){document.documentElement.classList.remove('app-booting')},3000);</script>
+    <style>html.app-booting #root{display:none}</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Zaayka — Indian Recipes & Dishes | Paneer, Biryani, Dal</title>

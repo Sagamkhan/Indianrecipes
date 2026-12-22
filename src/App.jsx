@@ -92,6 +92,12 @@ const findRecipe = (list, slugOrId) => {
 };
 
 function AppContent() {
+  // Reveal the app after React's first commit. Until then #root is hidden by
+  // the inline boot guard in index.html so the prerendered shell cannot
+  // collapse and cause a large layout shift.
+  useEffect(() => {
+    document.documentElement.classList.remove('app-booting');
+  }, []);
   // Simple, rock-solid routing that responds to both hash and pathname
   const [currentRoute, setCurrentRoute] = useState(() => getActiveRoute());
 
@@ -620,8 +626,8 @@ function AppContent() {
         isAdminRoute 
           ? '' 
           : coreRoute.startsWith('/recipe/')
-            ? 'max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
-            : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
+            ? 'min-h-screen max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6 lg:py-8 pb-32 lg:pb-12 box-border'
+            : 'min-h-screen max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 pb-24 lg:pb-0 box-border'
       }`}>
         <Suspense fallback={<LightweightLoader />}>
           {renderRouteContent()}
