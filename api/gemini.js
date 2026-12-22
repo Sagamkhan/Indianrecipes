@@ -4,7 +4,8 @@
  * exposed to the browser. Returns a generic error shape on failure.
  */
 
-const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const MAX_PROMPT_CHARS = 24000;
 const WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS = 30;
