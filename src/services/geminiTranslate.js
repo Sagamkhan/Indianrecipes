@@ -220,30 +220,19 @@ export async function translateBatchWithGemini(textsObj, targetLang) {
     return saved;
   }
 
-  const langDesc = LANGUAGE_DESCRIPTORS[targetLang] || targetLang;
-
-  const prompt = `You are a professional Indian culinary and master recipe translator for the Zaayka authentic cooking platform (zaayka.in).
-Translate all text values in the following JSON into ${langDesc}.
-
-STRICT TRANSLATION RULES:
-1. Return ONLY valid JSON with EXACTLY identical keys, types, and structure as the input.
-2. Tone: Warm, authentic, beginner-friendly Indian home cooking rasoi style. Use authentic Indian culinary terms where natural (e.g. Tadka, Dum, Bhunai, Masala, Kadai, Dheemi Aanch).
-3. Zero English Leftovers: Do not leave any English sentences, phrases, or button words behind, EXCEPT when target language is Hinglish (where you write natural Hindi in English/Latin letters).
-4. Brand Name: Always preserve "Zaayka" as is (or "ज़ायका", "ذائقہ", "ਜ਼ਾਇਕਾ", "জায়কা" in respective scripts).
-5. Accurate Quantities: Keep numbers, metric units (g, ml, tbsp, tsp, cup), and rupee signs (₹) intact.
-6. Do NOT include markdown code blocks (\`\`\`json or \`\`\`), no preface, and no explanations. Output ONLY raw parseable JSON.
-
-Input JSON:
-${serialized}`;
-
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000); // 12-second safety timeout
 
     const response = await fetch('/api/gemini', {
       method: 'POST',
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, responseMimeType: 'application/json', temperature: 0.2 }),
+      body: JSON.stringify({
+        mode: 'translate',
+        targetLang,
+        texts: textsObj
+      }),
       signal: controller.signal
     });
 

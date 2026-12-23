@@ -288,27 +288,15 @@ export default function AdminRecipeFormPage({ recipeId, onNavigate, darkMode, se
     try {
       const ingList = ingredients.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ');
 
-      const prompt = `Write a 100% original, deeply engaging, 550-word Indian home-cooking article for the recipe "${recipeName.trim()}" with ingredients: ${ingList}.
-Strict instructions:
-- Tone: Warm, personal Indian home cook (like an experienced Dadi/Ammi or home chef).
-- NO robotic AI cliches: Strictly DO NOT use "In today's fast-paced world", "Elevate your culinary experience", "A symphony of flavors", "Delve into", "Testament to", or "Mouth-watering delight".
-- Structure with clear Markdown H3 headings:
-  ### 1. From Our Kitchen — Personal Story & Heritage
-  (2 warm paragraphs of cooking history and family kitchen memory)
-  ### 2. What Makes This Version Truly Authentic
-  (Why this traditional technique yields real taste)
-  ### 3. Smart Ingredient Selection & Substitutions
-  (Tips on choosing quality spices, oils, rice, or veggies, and satvik/substitutions)
-  ### 4. Secrets to Getting the Taste & Texture Right
-  (Flame control, browning secrets, salt balance, and common mistakes to avoid)
-  ### 5. Best Ways to Serve, Pair & Store
-  (Accompaniments like raita, chutney, paratha, and refrigerating/reheating tips)
-Ensure total word count is between 520 and 580 words. Return raw markdown only.`;
-
       const response = await fetch('/api/gemini', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt, temperature: 0.7, maxOutputTokens: 1200 })
+        body: JSON.stringify({
+          mode: 'article',
+          recipeName: recipeName.trim(),
+          ingredients: ingList
+        })
       });
 
       if (!response.ok) throw new Error('Article generation is unavailable right now.');

@@ -1,4 +1,14 @@
-import { createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, scryptSync, timingSafeEqual } from 'node:crypto';
+import {
+  SESSION_COOKIE,
+  STEP1_COOKIE,
+  STEP1_TTL_MS,
+  SESSION_TTL_MS,
+  getSigningSecret,
+  signToken,
+  verifyToken,
+  parseCookies,
+} from './_adminSession.js';
 
 /**
  * Server-side admin credential verification & signed HttpOnly session cookie.
@@ -15,10 +25,6 @@ import { createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto
  *   SHA-256 env vars (ADMIN_USER_HASH, ADMIN_PASS_HASH, ADMIN_PIN_HASH).
  */
 
-const SESSION_COOKIE = 'zaayka_admin_session';
-const STEP1_COOKIE = 'zaayka_admin_step1';
-const STEP1_TTL_MS = 5 * 60 * 1000; // 5 minutes
-const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
 const MAX_ATTEMPTS = 8;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_THROTTLE_KEYS = 2000;
@@ -59,64 +65,6 @@ function verifySecret(input, { scryptEnv, sha256Env }) {
   if (scryptEnv) return verifyScrypt(input, scryptEnv);
   if (sha256Env) return safeEqualHex(sha256(input), sha256Env);
   return false;
-}
-
-function getSigningSecret() {
-  if (process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16) {
-    return process.env.ADMIN_SESSION_SECRET;
-  }
-  const parts = [
-    process.env.ADMIN_USER_HASH || '',
-    process.env.ADMIN_PASS_SCRYPT || process.env.ADMIN_PASS_HASH || '',
-    process.env.ADMIN_PIN_SCRYPT || process.env.ADMIN_PIN_HASH || '',
-  ].filter(Boolean);
-  if (parts.length < 2) return null; // fail closed when credentials are not configured
-  return createHash('sha256')
-    .update(`zaayka-admin-hmac-v1:${parts.join('|')}`)
-    .digest('hex');
-}
-
-function signToken(payload, secret) {
-  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-  const sig = createHmac('sha256', secret).update(encoded).digest('base64url');
-  return `${encoded}.${sig}`;
-}
-
-function verifyToken(token, secret, expectedPurpose) {
-  if (!token || !secret || typeof token !== 'string') return null;
-  const dotIdx = token.indexOf('.');
-  if (dotIdx <= 0) return null;
-  const encoded = token.slice(0, dotIdx);
-  const sig = token.slice(dotIdx + 1);
-  if (!encoded || !sig) return null;
-
-  const expectedSig = createHmac('sha256', secret).update(encoded).digest('base64url');
-  const sigBuf = Buffer.from(sig, 'utf8');
-  const expBuf = Buffer.from(expectedSig, 'utf8');
-  if (sigBuf.length !== expBuf.length || !timingSafeEqual(sigBuf, expBuf)) return null;
-
-  try {
-    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
-    if (!payload || payload.p !== expectedPurpose) return null;
-    if (typeof payload.exp !== 'number' || Date.now() > payload.exp) return null;
-    return payload;
-  } catch (_) {
-    return null;
-  }
-}
-
-function parseCookies(req) {
-  const header = req.headers?.cookie || '';
-  const out = {};
-  if (!header || typeof header !== 'string') return out;
-  for (const part of header.split(';')) {
-    const eq = part.indexOf('=');
-    if (eq === -1) continue;
-    const key = part.slice(0, eq).trim();
-    const val = part.slice(eq + 1).trim();
-    if (key) out[key] = decodeURIComponent(val);
-  }
-  return out;
 }
 
 function isSecureRequest(req) {

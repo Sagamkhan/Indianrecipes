@@ -319,28 +319,18 @@ export default function GlobalTranslator() {
       let translatedBatch = null;
 
       try {
-          const langName = LANGUAGE_DESCRIPTORS[currentLang] || currentLang;
-          const prompt = `You are a professional Indian culinary and website UI translator for Zaayka (zaayka.in).
-Translate every value in the following JSON object from English into ${langName} naturally for an Indian home-cooking recipe application.
-
-CRITICAL RULES:
-1. Return ONLY valid JSON with EXACTLY identical keys.
-2. Tone: Warm, natural, beginner-friendly Indian kitchen style (use terms like Tadka, Dum, Bhunai, Masala, Kadai where appropriate).
-3. Zero English leftovers in values (unless target is Hinglish, where you write natural Hindi in English/Latin letters).
-4. Keep the brand name "Zaayka" unchanged.
-5. Preserve formatting, punctuation, and capitalization appropriately.
-6. Return ONLY raw JSON, no markdown codeblocks, no explanations.
-
-Input JSON:
-${JSON.stringify(batchObj)}`;
-
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 12000);
 
           const response = await fetch('/api/gemini', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, responseMimeType: 'application/json', temperature: 0.1 }),
+            body: JSON.stringify({
+              mode: 'translate',
+              targetLang: currentLang,
+              texts: batchObj
+            }),
             signal: controller.signal
           });
 
