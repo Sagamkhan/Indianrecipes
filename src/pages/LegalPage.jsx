@@ -18,6 +18,9 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
   const isHi = currentLang === 'hi';
 
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactError, setContactError] = useState('');
+  const [contactMailtoUrl, setContactMailtoUrl] = useState('');
   const [contactStartedAt] = useState(() => Date.now());
   const [formData, setFormData] = useState({ 
     name: '', 
@@ -52,25 +55,74 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
     'ad-disclosure': 'editorial-policy'
   };
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
-    // Spam protection: honeypot + minimum fill time
     if (formData.website) return;
-    if (Date.now() - contactStartedAt < 3000) return;
-    const subject = encodeURIComponent(`[Zaayka] ${formData.subject}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    window.location.href = `mailto:hello@zaayka.in?subject=${subject}&body=${body}`;
-    setContactSubmitted(true);
-    setTimeout(() => {
-      setFormData({ 
-        name: '', 
-        email: '', 
-        subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help', 
-        message: '',
-        website: ''
+    const elapsedMs = Date.now() - contactStartedAt;
+    if (elapsedMs < 3000) {
+      setContactError(isHi
+        ? 'कृपया सबमिट करने से पहले कुछ सेकंड प्रतीक्षा करें।'
+        : 'Please wait a moment before submitting.');
+      return;
+    }
+
+    setContactSending(true);
+    setContactError('');
+    setContactMailtoUrl('');
+
+    const mailtoSubject = encodeURIComponent(`[Zaayka] ${formData.subject}`);
+    const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    const fallbackMailto = `mailto:hello@zaayka.in?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject,
+          message: formData.message.trim(),
+          website: formData.website,
+          elapsedMs
+        })
       });
-    }, 4000);
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.ok) {
+        setContactSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          subject: isHi ? 'रेसिपी सहायता एवं सामग्री माप' : 'Recipe Inquiry & Measurement Help',
+          message: '',
+          website: ''
+        });
+      } else if (response.status === 503 && data.configured === false) {
+        setContactError(isHi
+          ? 'ऑनलाइन ईमेल सेवा अभी सक्रिय नहीं है — कृपया नीचे दिए बटन से अपना ईमेल ऐप खोलकर संदेश भेजें।'
+          : 'Direct web delivery is not active yet — please use the button below to send via your email app.');
+        setContactMailtoUrl(fallbackMailto);
+      } else if (response.status === 429) {
+        setContactError(isHi
+          ? 'बहुत अधिक प्रयास किए गए हैं। कृपया कुछ देर बाद पुनः प्रयास करें।'
+          : 'Too many requests. Please try again later.');
+      } else {
+        setContactError(isHi
+          ? 'संदेश भेजा नहीं जा सका। कृपया नाम, ईमेल व कम से कम 10 अक्षरों का संदेश जाँचें।'
+          : (data.error || 'Could not send message. Please check your details and try again.'));
+        setContactMailtoUrl(fallbackMailto);
+      }
+    } catch (_) {
+      setContactError(isHi
+        ? 'नेटवर्क समस्या के कारण संदेश भेजा नहीं जा सका। आप नीचे से ईमेल ऐप खोल सकते हैं।'
+        : 'Network error — could not send message. You can send it using your email app below.');
+      setContactMailtoUrl(fallbackMailto);
+    } finally {
+      setContactSending(false);
+    }
   };
 
   const getPageTitle = (type) => {
@@ -659,12 +711,29 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       </p>
                       <p className="text-xs text-emerald-700 dark:text-emerald-300">
                         {isHi 
-                          ? 'संस्थापक शाहरोज खान और ज़ायका टीम को आपका संदेश मिल गया है। हम हर संदेश सावधानी से पढ़ते हैं और यथासंभव जल्द आपके ईमेल पर जवाब देंगे।'
+                          ? 'संस्थापक शहरोज़ खान और ज़ायका टीम को आपका संदेश मिल गया है। हम हर संदेश सावधानी से पढ़ते हैं और यथासंभव जल्द आपके ईमेल पर जवाब देंगे।'
                           : 'Shahroz Khan and the Zaayka culinary desk have received your message. We read every message carefully and will reply to your email as soon as we reasonably can.'}
                       </p>
                     </div>
                   ) : (
                     <form onSubmit={handleContactSubmit} className="space-y-3">
+                      {contactError && (
+                        <div
+                          role="alert"
+                          className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs space-y-2"
+                        >
+                          <p className="font-semibold">{contactError}</p>
+                          {contactMailtoUrl && (
+                            <a
+                              href={contactMailtoUrl}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C2410C] text-white font-bold hover:bg-[#9A3412] transition"
+                            >
+                              <Mail className="w-3.5 h-3.5" />
+                              <span>{isHi ? 'ईमेल ऐप में खोलें (hello@zaayka.in)' : 'Open in Email App (hello@zaayka.in)'}</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
                       <div className="hidden" aria-hidden="true">
                         <label>Website</label>
                         <input
@@ -740,6 +809,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                         <textarea
                           rows={4}
                           required
+                          minLength={10}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder={
@@ -753,10 +823,15 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition cursor-pointer active:scale-98"
+                        disabled={contactSending}
+                        className="w-full py-3 rounded-full bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition cursor-pointer active:scale-98"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>{isHi ? 'संदेश भेजें →' : 'Send Message to Culinary Desk →'}</span>
+                        <span>
+                          {contactSending
+                            ? (isHi ? 'संदेश भेजा जा रहा है...' : 'Sending Message...')
+                            : (isHi ? 'संदेश भेजें →' : 'Send Message to Culinary Desk →')}
+                        </span>
                       </button>
                     </form>
                   )}
