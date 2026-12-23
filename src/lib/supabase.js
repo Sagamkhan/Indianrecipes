@@ -2,11 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 
 // Supabase Configuration
 const getSupabaseConfig = () => {
-  const customUrl = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_url') : null;
-  const customKey = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_anon_key') : null;
-  
-  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || '';
-  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+  const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
   const isConfigured =
     Boolean(supabaseUrl) &&
@@ -146,14 +143,6 @@ export async function verifyEmailOtp(email, token) {
 
   return { success: false, error: 'Login is not available right now. Please try again later.' };
 }
-
-export const updateSupabaseCredentials = (url, anonKey) => {
-  if (url && anonKey) {
-    localStorage.setItem('zaayka_supabase_url', url.trim());
-    localStorage.setItem('zaayka_supabase_anon_key', anonKey.trim());
-    window.location.reload();
-  }
-};
 
 // Cooking History Helpers
 export async function fetchUserCookingHistory(userId) {

@@ -3,11 +3,8 @@
  * Lets AuthContext check configuration state without pulling 215 KB Supabase SDK on boot.
  */
 export function getSupabaseConfig() {
-  const customUrl = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_url') : null;
-  const customKey = typeof window !== 'undefined' ? localStorage.getItem('zaayka_supabase_anon_key') : null;
-
-  const supabaseUrl = customUrl || import.meta.env.VITE_SUPABASE_URL || '';
-  const supabaseAnonKey = customKey || import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+  const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
   const isConfigured =
     Boolean(supabaseUrl) &&
