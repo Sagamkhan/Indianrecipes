@@ -116,7 +116,7 @@ Current verified coverage (**87 recipes**):
 - Step cautions (`caution_hi`): **213/213**
 - Direct `name_hi`/`hindi_name` on ingredient objects: **1,058/1,058** (completed across all 87 recipes).
 - Detailed articles (`RECIPE_ARTICLES`): **35/87** exist (all currently English-only; 52 recipes have no detailed article yet).
-- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **1/87** (`hyderabadi-dum-biryani`).
+- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **5/87** (`hyderabadi-dum-biryani`, `butter-chicken`, `paneer-butter-masala`, `chole-bhature`, `crispy-samosa`).
 
 **Exact next editorial priorities**
 1. Add Hindi versions for the 35 existing detailed articles and draft articles for the remaining 52 recipes.
