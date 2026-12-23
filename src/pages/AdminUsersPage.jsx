@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Flame, BookOpen, Users, Ban, Sparkles, Plus, Download, 
   Search, Filter, CheckCircle2, AlertCircle, Eye, X, 
@@ -8,89 +8,10 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { ADMIN_BASE_ROUTE, performZaaykaAdminLogout } from '../utils/adminAuth';
 import { ZaaykaEmblem } from '../components/ZaaykaLogo';
+import { supabase, isConfigured } from '../lib/supabase';
 
-// Sample users for layout/demo until this page is wired to a real user
-// source. Every count on this page is computed from this list - no totals
-// are invented. TODO(author): wire to public.profiles (see supabase/schema.sql);
-// that table has no status/allergy/dishesCooked columns, so those fields need
-// a source decision first.
-const SAMPLE_USERS = [
-  {
-    id: 'USR1001',
-    initials: 'RS',
-    name: 'Rahul Sharma',
-    email: 'rahul.sharma23@gmail.com',
-    familyPreference: 'Vegetarian',
-    allergy: 'None',
-    hasAllergy: false,
-    dishesCooked: 45,
-    lastLogin: 'Today, 10:32 AM',
-    status: 'Active',
-    phone: '+91 98765 43210',
-    joined: 'Jan 15, 2025',
-    recentDishes: ['Shahi Paneer Butter Masala', 'Veg Pulao', 'Dal Tadka']
-  },
-  {
-    id: 'USR1002',
-    initials: 'PV',
-    name: 'Priya Verma',
-    email: 'priya.verma88@gmail.com',
-    familyPreference: 'Jain',
-    allergy: 'Peanut & Dairy',
-    hasAllergy: true,
-    dishesCooked: 32,
-    lastLogin: 'Oct 12, 2025, 06:15 PM',
-    status: 'Active',
-    phone: '+91 98112 23344',
-    joined: 'Feb 20, 2025',
-    recentDishes: ['Jain Kadhi Khichdi', 'No-Onion Matar Paneer', 'Fruit Chaat']
-  },
-  {
-    id: 'USR1003',
-    initials: 'AK',
-    name: 'Amit Kumar',
-    email: 'amit.kumar90@yahoo.com',
-    familyPreference: 'Non-Veg',
-    allergy: 'Shellfish',
-    hasAllergy: true,
-    dishesCooked: 78,
-    lastLogin: 'Oct 11, 2025, 09:04 PM',
-    status: 'Blocked',
-    phone: '+91 97234 56789',
-    joined: 'Nov 05, 2024',
-    recentDishes: ['Hyderabadi Chicken Dum Biryani', 'Mutton Korma', 'Butter Chicken']
-  },
-  {
-    id: 'USR1004',
-    initials: 'SN',
-    name: 'Sneha Nair',
-    email: 'sneha.nair7@outlook.com',
-    familyPreference: 'Vegetarian',
-    allergy: 'Gluten',
-    hasAllergy: true,
-    dishesCooked: 21,
-    lastLogin: 'Oct 13, 2025, 08:10 AM',
-    status: 'Active',
-    phone: '+91 99887 76655',
-    joined: 'Mar 10, 2025',
-    recentDishes: ['Rice Rawa Upma', 'Avial & Brown Rice', 'Palak Paneer']
-  },
-  {
-    id: 'USR1005',
-    initials: 'VK',
-    name: 'Vikas Singh',
-    email: 'vikas.singh45@gmail.com',
-    familyPreference: 'Non-Veg',
-    allergy: 'None',
-    hasAllergy: false,
-    dishesCooked: 63,
-    lastLogin: 'Oct 10, 2025, 11:45 PM',
-    status: 'Unblocked',
-    phone: '+91 98450 12345',
-    joined: 'Dec 18, 2024',
-    recentDishes: ['Chicken Tikka Masala', 'Egg Curry', 'Jeera Rice']
-  }
-];
+// Users load from Supabase public.profiles when configured.
+// No fake/sample emails, phone numbers, or cooking counts are shipped.
 
 export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
   const { user, logout } = useAuth();
@@ -111,8 +32,50 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
     });
   }, []);
 
-  // User State
-  const [users, setUsers] = useState(SAMPLE_USERS);
+  // User State (real profiles only — empty when Supabase is not connected)
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    if (!isConfigured) return;
+    let active = true;
+    supabase
+      .from('profiles')
+      .select('id, full_name, email, role, created_at')
+      .order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (!active || error || !Array.isArray(data)) return;
+        const mapped = data.map((p) => {
+          const name = p.full_name || p.email?.split('@')[0] || 'Member';
+          const initials = name
+            .split(' ')
+            .filter(Boolean)
+            .map((part) => part[0])
+            .join('')
+            .toUpperCase()
+            .slice(0, 2) || 'U';
+          return {
+            id: p.id,
+            initials,
+            name,
+            email: p.email || '',
+            familyPreference: 'Not set',
+            allergy: 'None',
+            hasAllergy: false,
+            dishesCooked: 0,
+            lastLogin: '—',
+            status: 'Active',
+            phone: '',
+            joined: p.created_at ? new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : '—',
+            recentDishes: []
+          };
+        });
+        setUsers(mapped);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All'); // All, Active, Blocked, Unblocked
   const [preferenceFilter, setPreferenceFilter] = useState('All'); // All, Vegetarian, Jain, Non-Veg
@@ -239,9 +202,9 @@ export default function AdminUsersPage({ onNavigate, darkMode, setDarkMode }) {
       dishesCooked: parseInt(newUserDishes, 10) || 0,
       lastLogin: 'Just now',
       status: 'Active',
-      phone: '+91 98000 11223',
+      phone: '',
       joined: todayFormatted,
-      recentDishes: ['Butter Chicken', 'Biryani']
+      recentDishes: []
     };
 
     setUsers(prev => [newUserObj, ...prev]);

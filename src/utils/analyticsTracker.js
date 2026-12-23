@@ -45,33 +45,10 @@ export function trackEvent(name, params = {}) {
   }
 }
 
-// Initial realistic subscribers seed for clean presentation
-const DEFAULT_SUBSCRIBERS = [
-  { id: 'sub-1', email: 'sharma.priya92@gmail.com', date: '2026-11-20', source: 'Recipe Page (Biryani)', status: 'Active' },
-  { id: 'sub-2', email: 'rohit.verma_delhi@yahoo.com', date: '2026-11-20', source: 'Footer Newsletter', status: 'Active' },
-  { id: 'sub-3', email: 'anita.deshmukh@rediffmail.com', date: '2026-11-19', source: 'Fridge Finder', status: 'Active' },
-  { id: 'sub-4', email: 'kabir_khan_chef@outlook.com', date: '2026-11-18', source: 'Festival Page', status: 'Active' },
-  { id: 'sub-5', email: 'deepika.nair.blr@gmail.com', date: '2026-11-17', source: 'Footer Newsletter', status: 'Active' }
-];
-
-// Seed top searches if user hasn'\''t searched yet
-const DEFAULT_SEARCHES = {
-  'biryani': 142,
-  'paneer butter masala': 98,
-  'chole bhature': 86,
-  'kaju katli': 74,
-  'dal makhani': 62,
-  'samosa': 55
-};
-
-const DEFAULT_FRIDGE = {
-  'Aloo (Potato)': 184,
-  'Paneer': 165,
-  'Tomato (Tamatar)': 150,
-  'Pyaz (Onion)': 142,
-  'Matar (Green Peas)': 118,
-  'Palak (Spinach)': 89
-};
+// No fake/seeded subscribers, searches, fridge counts, or baseline views.
+const DEFAULT_SUBSCRIBERS = [];
+const DEFAULT_SEARCHES = {};
+const DEFAULT_FRIDGE = {};
 
 // Load analytics data safely
 export function getAnalyticsData() {
@@ -80,19 +57,11 @@ export function getAnalyticsData() {
     const raw = localStorage.getItem(STORAGE_KEYS.ANALYTICS);
     if (!raw) {
       const initial = {
-        totalViews: 1485,
-        viewsByPath: {
-          '/': 620,
-          '/recipes': 380,
-          '/pantry/recipes-by-ingredients': 210,
-          '/festivals': 145,
-          '/recipe/hyderabadi-dum-biryani': 185,
-          '/recipe/paneer-butter-masala': 130,
-          '/recipe/butter-chicken': 115
-        },
+        totalViews: 0,
+        viewsByPath: {},
         dailyViews: {},
-        topSearches: { ...DEFAULT_SEARCHES },
-        topFridge: { ...DEFAULT_FRIDGE }
+        topSearches: {},
+        topFridge: {}
       };
       localStorage.setItem(STORAGE_KEYS.ANALYTICS, JSON.stringify(initial));
       return initial;
@@ -160,48 +129,19 @@ export function recordFridgeSelection(ingredient) {
   } catch (e) {}
 }
 
-// Live active visitor tracking (realistic live simulation)
+// Real-time multi-user live visitor tracking requires an external analytics service (e.g. GA4 Realtime).
+// Never invent visitor counts, device splits, or city percentages.
 export function getLiveActiveVisitors() {
-  const hour = new Date().getHours();
-  // Traffic peaks around lunch (12-14) and dinner (19-22) in India
-  let baseVisitors = 14;
-  if ((hour >= 11 && hour <= 14) || (hour >= 19 && hour <= 22)) {
-    baseVisitors = 22;
-  } else if (hour >= 1 && hour <= 6) {
-    baseVisitors = 7;
-  }
-  
-  // Minute-based slight variance
-  const minute = new Date().getMinutes();
-  const variance = (minute % 5) - 2;
-  const count = Math.max(5, baseVisitors + variance);
-
-  const activePages = [
-    { title: 'Hyderabadi Dum Biryani', path: '/recipe/hyderabadi-dum-biryani', count: Math.ceil(count * 0.35) },
-    { title: 'Restaurant Style Paneer Butter Masala', path: '/recipe/paneer-butter-masala', count: Math.ceil(count * 0.25) },
-    { title: 'Smart Fridge Ingredient Finder', path: '/pantry/recipes-by-ingredients', count: Math.ceil(count * 0.20) },
-    { title: 'All Recipes Discovery Hub', path: '/recipes', count: Math.ceil(count * 0.12) },
-    { title: 'Zaayka Homepage', path: '/', count: Math.max(1, Math.ceil(count * 0.08)) }
-  ];
-
-  const topCities = [
-    { city: 'Mumbai', percent: 26 },
-    { city: 'Delhi NCR', percent: 24 },
-    { city: 'Lucknow', percent: 18 },
-    { city: 'Bengaluru', percent: 16 },
-    { city: 'Hyderabad', percent: 16 }
-  ];
-
   return {
-    count,
-    mobilePercent: 82,
-    desktopPercent: 18,
-    activePages,
-    topCities
+    count: 0,
+    mobilePercent: 0,
+    desktopPercent: 0,
+    activePages: [],
+    topCities: []
   };
 }
 
-// 7-day traffic trend data calculation
+// 7-day traffic trend data calculation (real recorded local views only)
 export function get7DayTrafficTrend() {
   const days = [];
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -209,27 +149,21 @@ export function get7DayTrafficTrend() {
   const data = getAnalyticsData();
   const daily = data.dailyViews || {};
 
-  // Baseline traffic numbers per day for realistic graph
-  const baseline = [180, 210, 195, 235, 280, 310, 260];
-
   for (let i = 6; i >= 0; i--) {
     const d = new Date(now);
     d.setDate(d.getDate() - i);
     const dateStr = d.toISOString().split('T')[0];
     const name = i === 0 ? 'Today' : dayNames[d.getDay()];
-    
     const realViews = daily[dateStr] || 0;
-    const base = baseline[(d.getDay() + 6) % 7];
-    const totalViews = base + realViews;
 
     days.push({
       dateStr,
       label: name,
-      views: totalViews
+      views: realViews
     });
   }
 
-  const maxViews = Math.max(...days.map(d => d.views), 350);
+  const maxViews = Math.max(...days.map(d => d.views), 1);
 
   return {
     days,
@@ -239,25 +173,22 @@ export function get7DayTrafficTrend() {
   };
 }
 
-// Top recipes view calculation
+// Top recipes view calculation (real recorded views only)
 export function getTopRecipesList(recipes = [], limit = 5) {
   const data = getAnalyticsData();
   const viewsByPath = data.viewsByPath || {};
 
-  // Map recipes with view counts
   const ranked = recipes.map(r => {
     const slug = r.slug || r.id;
     const path = `/recipe/${slug}`;
     const directViews = viewsByPath[path] || 0;
-    // Add baseline view count based on likes/cooking time to make it lively
-    const baseline = (r.prep_time_minutes || 20) * 8 + (r.id ? parseInt(r.id.replace(/\D/g, '') || '10', 10) * 15 : 120);
     return {
       id: r.id,
       title: r.title,
-      slug: slug,
+      slug,
       category: r.category || 'Main Course',
       image: r.image_url,
-      views: baseline + directViews
+      views: directViews
     };
   });
 
