@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAdmin } from '../context/AdminContext';
 import { isNativeApp } from '../lib/native';
 
@@ -14,7 +14,7 @@ import { isNativeApp } from '../lib/native';
  * Real ad units render only when a valid publisher client ID and a slot ID
  * are configured (build-time env VITE_ADSENSE_CLIENT_ID /
  * VITE_ADSENSE_SLOT_* first, then admin-saved settings). Without them the
- * labelled placeholder box is shown, exactly as before.
+ * slot renders nothing.
  */
 export default function AdSlot({
   position = 'below-content',
@@ -24,14 +24,16 @@ export default function AdSlot({
   const { adsenseConfig } = useAdmin();
   const effectivePosition = placement || position;
 
-  // Check current hash route to suppress ads on prohibited pages
-  const currentHash = typeof window !== 'undefined' ? window.location.hash || '' : '';
+  // Check BOTH clean pathname AND hash route to suppress ads on prohibited pages
+  const currentLocation = typeof window !== 'undefined'
+    ? `${window.location.pathname || ''}${window.location.hash || ''}`.toLowerCase()
+    : '';
   const isRestrictedRoute =
-    currentHash.includes('/cooking-mode') ||
-    currentHash.includes('/login') ||
-    currentHash.includes('/zaayka-control-786') ||
-    currentHash.includes('/admin') ||
-    currentHash.includes('/404');
+    currentLocation.includes('/cooking-mode') ||
+    currentLocation.includes('/login') ||
+    currentLocation.includes('/zaayka-control-786') ||
+    currentLocation.includes('/admin') ||
+    currentLocation.includes('/404');
 
   const cfg = adsenseConfig || {};
   const envClient = (import.meta.env.VITE_ADSENSE_CLIENT_ID || '').trim();
@@ -58,15 +60,30 @@ export default function AdSlot({
   const showRealAd = /^ca-pub-\d{16}$/.test(clientId) && /^\d+$/.test(slotId);
   const nativeApp = isNativeApp();
 
-  // Thin-content guard: do not show ads on pages with under 300 words of real text.
-  const pageWordCount = typeof document !== 'undefined'
-    ? (document.querySelector('main, article, [role="main"]')?.innerText || document.body?.innerText || '')
-        .trim().split(/\s+/).filter(Boolean).length
-    : 999;
-  const isThinContentPage = pageWordCount < 300;
+  // Thin-content guard measured after paint so route changes & hydration settle first
+  const [isThinContentPage, setIsThinContentPage] = useState(true);
 
   useEffect(() => {
-    if (nativeApp || isRestrictedRoute || !cfg.enabled || !showRealAd) return;
+    if (typeof document === 'undefined') return;
+    const measure = () => {
+      const text = (document.querySelector('main, article, [role="main"]')?.innerText || document.body?.innerText || '').trim();
+      const count = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      setIsThinContentPage(count < 300);
+    };
+    const id = typeof window !== 'undefined' && 'requestAnimationFrame' in window
+      ? window.requestAnimationFrame(measure)
+      : setTimeout(measure, 150);
+    return () => {
+      if (typeof window !== 'undefined' && 'cancelAnimationFrame' in window && typeof id === 'number') {
+        window.cancelAnimationFrame(id);
+      } else {
+        clearTimeout(id);
+      }
+    };
+  }, [currentLocation]);
+
+  useEffect(() => {
+    if (nativeApp || isRestrictedRoute || isThinContentPage || !cfg.enabled || !showRealAd) return;
     const initAd = () => {
       const scriptId = 'adsbygoogle-init';
       if (!document.getElementById(scriptId)) {
@@ -80,7 +97,7 @@ export default function AdSlot({
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (e) {
-        // Ad blocker or script not ready yet; the labelled box stays put.
+        // Ad blocker or script not ready yet
       }
     };
     if ('requestIdleCallback' in window) {
@@ -89,7 +106,7 @@ export default function AdSlot({
     }
     const t = setTimeout(initAd, 1200);
     return () => clearTimeout(t);
-  }, [showRealAd, clientId, slotId, isRestrictedRoute, cfg.enabled, nativeApp]);
+  }, [showRealAd, clientId, slotId, isRestrictedRoute, isThinContentPage, cfg.enabled, nativeApp]);
 
   if (nativeApp) return null;
   if (isRestrictedRoute) return null;

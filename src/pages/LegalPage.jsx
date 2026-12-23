@@ -45,7 +45,6 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
     'editorial': 'editorial-policy',
     'privacy': 'privacy-policy',
     'terms': 'terms-and-conditions',
-    'cookie-policy': 'privacy-policy',
     'fssai-policy': 'editorial-policy',
     'return-refund-policy': 'terms-and-conditions',
     'dmca': 'terms-and-conditions',

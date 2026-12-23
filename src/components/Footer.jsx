@@ -26,9 +26,15 @@ export default function Footer({ onNavigate }) {
     e.preventDefault();
     const result = subscribeEmail(email, 'Footer');
     setStatus(result.success ? 'success' : 'error');
-    setMessage(result.message || (currentLang === 'hi'
-      ? 'इस डिवाइस पर सेव किया गया। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।'
-      : 'Saved on this device. We will notify you when email updates start.'));
+    if (currentLang === 'hi') {
+      setMessage(result.success
+        ? 'इस डिवाइस पर सेव किया गया। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।'
+        : 'कृपया एक मान्य ईमेल पता दर्ज करें।');
+    } else {
+      setMessage(result.message || (result.success
+        ? 'Saved on this device. We will notify you when email updates start.'
+        : 'Please enter a valid email address.'));
+    }
     if (result.success) setEmail('');
   };
 
@@ -106,7 +112,7 @@ export default function Footer({ onNavigate }) {
           </p>
           <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400 text-center max-w-2xl">
             {currentLang === 'hi'
-              ? 'ज़ायका (zaayka.in) — शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन। zaykakatadka.com या अन्य समान नाम वाली साइटों/चैनलों से कोई संबंध नहीं।'
+              ? 'ज़ायका (zaayka.in) — शहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन। zaykakatadka.com या अन्य समान नाम वाली साइटों/चैनलों से कोई संबंध नहीं।'
               : 'Zaayka (zaayka.in) — independent Indian home-cooking recipes, step timers and cost guides by Shahroz Khan. Not affiliated with zaykakatadka.com or similarly named sites.'}
           </p>
         </div>
@@ -135,7 +141,7 @@ export default function Footer({ onNavigate }) {
         {/* Email save (honest, local only) */}
         <div className="max-w-md mx-auto w-full text-center space-y-2">
           <p className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
-            {currentLang === 'hi' ? 'ईमेल अपडेट (अभी local save)' : 'Email updates (saved locally for now)'}
+            {currentLang === 'hi' ? 'ईमेल अपडेट (अभी केवल इस डिवाइस पर सेव)' : 'Email updates (saved on this device only)'}
           </p>
           <form onSubmit={handleNewsletterSave} className="flex gap-2 items-center justify-center">
             <input
@@ -146,7 +152,7 @@ export default function Footer({ onNavigate }) {
               className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-orange-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-xs"
               aria-label={currentLang === 'hi' ? 'ईमेल' : 'Email'}
             />
-            <button type="submit" className="px-3 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold">
+            <button type="submit" className="px-3 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-bold cursor-pointer">
               {currentLang === 'hi' ? 'सेव करें' : 'Save'}
             </button>
           </form>
@@ -154,13 +160,15 @@ export default function Footer({ onNavigate }) {
             <p className={`text-[11px] ${status === 'error' ? 'text-red-600' : 'text-emerald-700 dark:text-emerald-400'}`} role="status">{message}</p>
           )}
           <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-            {currentLang === 'hi' ? 'इस डिवाइस पर सेव किया गया। जब ईमेल अपडेट शुरू होंगे, हम आपको सूचित करेंगे।' : 'Saved on this device. We will notify you when email updates start.'}
+            {currentLang === 'hi'
+              ? 'अभी ईमेल सेवा शुरू नहीं हुई है — आपका ईमेल केवल आपके इसी डिवाइस में सुरक्षित रखा जाएगा।'
+              : 'Email delivery is not active yet — your address will only be stored on this device for now.'}
           </p>
         </div>
 
         {/* 5. Language switch */}
         <div className="flex items-center justify-center gap-2 text-xs font-bold">
-          <span className="text-neutral-500 dark:text-neutral-400">Language:</span>
+          <span className="text-neutral-500 dark:text-neutral-400">{currentLang === 'hi' ? 'भाषा:' : 'Language:'}</span>
           {languageLinks.map((langLink) => (
             <a
               key={langLink.path}
@@ -180,8 +188,13 @@ export default function Footer({ onNavigate }) {
 
         {/* 4. Copyright */}
         <div className="text-center space-y-1">
-          <p className="text-xs text-neutral-600 dark:text-[#A1A1AA] font-medium">© 2026 Zaayka. All rights reserved.</p>
-          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Contact: <a href="mailto:hello@zaayka.in" className="hover:text-[#C2410C] underline">hello@zaayka.in</a></p>
+          <p className="text-xs text-neutral-600 dark:text-[#A1A1AA] font-medium">
+            {currentLang === 'hi' ? '© 2026 ज़ायका। सर्वाधिकार सुरक्षित।' : '© 2026 Zaayka. All rights reserved.'}
+          </p>
+          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+            {currentLang === 'hi' ? 'संपर्क: ' : 'Contact: '}
+            <a href="mailto:hello@zaayka.in" className="hover:text-[#C2410C] underline">hello@zaayka.in</a>
+          </p>
         </div>
       </div>
     </footer>
