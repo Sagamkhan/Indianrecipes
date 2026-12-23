@@ -3,7 +3,7 @@
  * Supports PWA install, cache busting, offline access to previously visited pages, and safe routing.
  */
 
-const CACHE_NAME = 'zaayka-pwa-v7';
+const CACHE_NAME = 'zaayka-pwa-v8';
 
 const CORE_SHELL_ASSETS = [
   '/',
@@ -63,11 +63,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Bypass Hidden Admin Portal & bot probe routes completely
+  // 2. Bypass ALL API endpoints, Hidden Admin Portal, private account routes & bot probes completely
   if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname === '/api' ||
     url.pathname.startsWith('/zaayka-control-786') ||
     url.pathname.startsWith('/admin') ||
-    url.pathname.startsWith('/wp-admin')
+    url.pathname.startsWith('/wp-admin') ||
+    url.pathname.startsWith('/login') ||
+    url.pathname.startsWith('/hi/login') ||
+    url.pathname.startsWith('/profile') ||
+    url.pathname.startsWith('/hi/profile') ||
+    url.pathname.startsWith('/history') ||
+    url.pathname.startsWith('/hi/history')
   ) {
     return;
   }

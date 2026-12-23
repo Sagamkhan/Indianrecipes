@@ -37,11 +37,43 @@
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 
+# API & Admin Endpoints (Never cache, never index)
+/api/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  Pragma: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+/zaayka-control-786*
+  Cache-Control: no-store, no-cache, must-revalidate
+  Pragma: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+/login*
+  X-Robots-Tag: noindex, nofollow
+
+/hi/login*
+  X-Robots-Tag: noindex, nofollow
+
+/profile*
+  Cache-Control: no-store, no-cache, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
+/hi/profile*
+  Cache-Control: no-store, no-cache, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
+/history*
+  X-Robots-Tag: noindex, nofollow
+
+/hi/history*
+  X-Robots-Tag: noindex, nofollow
+
 # Global Security & Indexing Headers
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   X-XSS-Protection: 1; mode=block
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: same-site
   Upgrade-Insecure-Requests: 1
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
