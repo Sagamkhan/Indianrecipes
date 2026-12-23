@@ -929,6 +929,574 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  'restaurant-style-dal-makhani-cooker': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Practical tips for velvety dark dal makhani in a pressure cooker, easy swaps and safe storage.',
+
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the vigorous hand-rub wash',
+            fix: 'Soak whole black urad overnight, then rub the lentils between your palms and change the water 3–4 times so the dark bitterness rinses away and the colour stays rich.'
+          },
+          {
+            mistake: 'Stopping right after the pressure cooker whistles',
+            fix: 'Pressure cooking softens the lentils, but simmering uncovered on low for 20–25 minutes while gently mashing gives the signature creamy restaurant sheen.'
+          },
+          {
+            mistake: 'Boiling hard after adding cream and butter',
+            fix: 'Keep the flame lowest when folding in butter and cream, and stir steadily so the dairy emulsifies instead of splitting.'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          { ingredient: 'Fresh homemade malai', swap: 'Instead of heavy cream', impact: 'Equally silky; whisk smooth with 1 tbsp milk before stirring in.' },
+          { ingredient: 'Ghee + salted butter mix', swap: 'Instead of white makhan', impact: 'Keeps the buttery aroma when unsalted homemade butter is unavailable.' },
+          { ingredient: 'Chitra rajma', swap: 'Instead of dark red rajma', impact: 'Softens slightly faster; mash gently to thicken the base.' },
+          { ingredient: 'Smoked paprika pinch', swap: 'Instead of charcoal dhungar', impact: 'Delivers gentle smokiness without lighting charcoal indoors.' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '4 days',
+        freezerDays: 'Up to 2 months',
+        storageNotes:
+          'Dal makhani thickens as it cools and tastes deeper the next day. Store in an airtight glass container; freeze without the final cream swirl.',
+        reheatingSteps: [
+          'Stovetop: add 1/3 cup hot water or milk, simmer gently on low for 6–8 minutes stirring often so the bottom does not catch.',
+          'Microwave: cover loosely and heat in 1-minute bursts, stirring midway with a splash of hot water.',
+          'Finish with a small knob of butter right before serving.'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'Serving Suggestions',
+        items: [
+          { pairing: 'Butter naan or garlic kulcha', why: 'Thick smoky dal clings beautifully to blistered bread.' },
+          { pairing: 'Steamed jeera rice', why: 'Comforting classic pairing for family dinners.' },
+          { pairing: 'Laccha pyaz with lemon', why: 'Sharp crunch balances butter and cream richness.' },
+          { pairing: 'Boondi raita', why: 'Cools warm Kashmiri chili and garam masala.' },
+          { pairing: 'Tandoori roti', why: 'Wholesome everyday option with less heaviness.' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Dal stays grainy or watery', cause: 'Short simmering or no mashing', fix: 'Mash 15% of lentils against the pan wall and simmer low 15–20 minutes.' },
+          { problem: 'Bottom starts scorching', cause: 'Thick dal on high heat', fix: 'Switch to the lowest flame, add hot water, and stir every 3 minutes.' },
+          { problem: 'Dark bitter taste', cause: 'Black urad not washed well enough', fix: 'Balance with 1 tbsp butter and 2 tbsp cream, and rub lentils thoroughly next time.' },
+          { problem: 'Lentils remain hard', cause: 'Insufficient soaking or old dal', fix: 'Soak 8–10 hours and add 2 extra whistles on low heat.' },
+          { problem: 'Too heavy or rich', cause: 'Excess cream or butter', fix: 'Loosen with warm water and finish with crushed roasted kasuri methi and lemon drops.' }
+        ]
+      }
+    },
+
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'प्रेशर कुकर में मखमली रेस्टोरेंट स्टाइल दाल मखनी, आसान विकल्प और भंडारण के व्यावहारिक टिप्स।',
+
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के उपाय',
+        items: [
+          {
+            mistake: 'काली उड़द को अच्छी तरह रगड़कर न धोना',
+            fix: 'रात भर भिगोने के बाद दाल को हथेलियों से मसलकर 3–4 बार साफ़ पानी से धोएँ, ताकि कसैलापन निकल जाए और रंग सुंदर आए।'
+          },
+          {
+            mistake: 'कुकर की सीटी के तुरंत बाद गैस बंद कर देना',
+            fix: 'सीटी से दाल गलती है, पर असली गाढ़ापन और मखमली स्वाद 20–25 मिनट धीमी आँच पर हल्के मैश करते हुए पकाने से आता है।'
+          },
+          {
+            mistake: 'क्रीम-मक्खन डालकर तेज़ आँच पर उबालना',
+            fix: 'मक्खन और क्रीम मिलाते समय आँच सबसे धीमी रखें और लगातार चलाएँ ताकि क्रीम फटे नहीं।'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          { ingredient: 'घर की ताज़ी मलाई', swap: 'हैवी क्रीम की जगह', impact: '1 बड़े चम्मच दूध के साथ फेंटकर डालें — वही मखमली बनावट मिलेगी।' },
+          { ingredient: 'घी और बटर का मिश्रण', swap: 'सफ़ेद मक्खन की जगह', impact: 'घर का मक्खन न होने पर भी सुगंध और स्वाद बेहतरीन रहता है।' },
+          { ingredient: 'चित्रा राजमा', swap: 'लाल राजमा की जगह', impact: 'जल्दी गलता है और ग्रेवी को अच्छा गाढ़ा करता है।' },
+          { ingredient: 'चुटकी स्मोक्ड पेपरिका', swap: 'कोयले के धुंगार की जगह', impact: 'घर के अंदर बिना कोयला जलाए हल्का स्मोकी स्वाद देता है।' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ लाइफ',
+        fridgeDays: '4 दिन',
+        freezerDays: '2 महीने तक',
+        storageNotes:
+          'ठंडी होने पर दाल मखनी गाढ़ी हो जाती है और अगले दिन स्वाद और गहरा लगता है। फ्रीज़ करते समय ऊपर की क्रीम न मिलाएँ।',
+        reheatingSteps: [
+          'गैस पर: एक-तिहाई कप गर्म पानी या दूध मिलाकर धीमी आँच पर 6–8 मिनट चलाते हुए गर्म करें।',
+          'माइक्रोवेव: हल्के ढक्कन से ढककर 1-1 मिनट के अंतराल में थोड़ा पानी मिलाकर गर्म करें।',
+          'परोसने से ठीक पहले ऊपर से थोड़ा मक्खन डालें।'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'परोसने के सुझाव',
+        items: [
+          { pairing: 'बटर नान या गार्लिक कुलचा', why: 'गाढ़ी स्मोकी दाल नान के साथ शानदार लगती है।' },
+          { pairing: 'जीरा चावल', why: 'पारिवारिक खाने के लिए सबसे पसंदीदा जोड़।' },
+          { pairing: 'नींबू लगा लच्छा प्याज़', why: 'मक्खन-क्रीम की समृद्धि को ताज़गी से संतुलित करता है।' },
+          { pairing: 'बूंदी रायता', why: 'गरम मसाले और मिर्च की गरमाहट शांत करता है।' },
+          { pairing: 'तंदूरी रोटी', why: 'रोज़मर्रा के लिए हल्का और स्वादिष्ट विकल्प।' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'दाल और पानी अलग दिखें', cause: 'कम पकाना या मैश न करना', fix: '15% दाल को कलछी से हल्का मैश कर धीमी आँच पर 15–20 मिनट और पकाएँ।' },
+          { problem: 'तले में दाल लगने लगे', cause: 'गाढ़ी दाल और तेज़ आँच', fix: 'धीमी आँच पर थोड़ा गर्म पानी डालकर हर 3 मिनट में चलाएँ।' },
+          { problem: 'हल्का कड़वा स्वाद', cause: 'साबुत उड़द ठीक से न धुलना', fix: '1 बड़ा चम्मच मक्खन और 2 बड़े चम्मच क्रीम मिलाकर संतुलित करें।' },
+          { problem: 'दाल सख़्त रह जाए', cause: 'कम भिगोना या पुरानी दाल', fix: '8–10 घंटे भिगोएँ और 2 अतिरिक्त धीमी सीटी लगाएँ।' },
+          { problem: 'बहुत भारी लगे', cause: 'ज़्यादा क्रीम या मक्खन', fix: 'गर्म पानी से पतला करें और भुनी कसूरी मेथी व कुछ बूँदें नींबू मिलाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'dhaba-style-rajma-chawal-cooker': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Essential notes for melt-in-mouth Punjabi rajma, thick masala gravy, swaps and reheating.',
+
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Cooking rajma without soaking or using old stock',
+            fix: 'Soak kidney beans at least 8–10 hours in plenty of water and discard the soaking water before pressure cooking.'
+          },
+          {
+            mistake: 'Adding salt too early in hard water',
+            fix: 'If your tap water is hard, cook rajma soft with just a pinch of baking soda first, then add full salt with the masala.'
+          },
+          {
+            mistake: 'Leaving the gravy watery',
+            fix: 'Lightly mash 2 ladlefuls of cooked rajma directly inside the cooker and simmer uncovered for 8–10 minutes until glossy.'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          { ingredient: 'Jammu rajma', swap: 'Instead of chitra rajma', impact: 'Smaller beans with deeper earthy flavour; needs 1–2 extra whistles.' },
+          { ingredient: 'Desi ghee', swap: 'Instead of mustard oil', impact: 'Milder nutty richness if you skip pungent mustard oil.' },
+          { ingredient: 'Amchur (1/2 tsp)', swap: 'If tomatoes feel flat', impact: 'Restores classic dhaba tang without extra liquid.' },
+          { ingredient: 'Black cardamom + bay leaf', swap: 'If garam masala is low', impact: 'Gives signature smoky North Indian base aroma.' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3–4 days',
+        freezerDays: 'Up to 2 months (rajma only)',
+        storageNotes:
+          'Cool thoroughly within 2 hours and refrigerate rajma and steamed rice separately in airtight boxes. Rice keeps best for 2–3 days.',
+        reheatingSteps: [
+          'Rajma (stovetop): add 2–4 tbsp hot water and simmer on low 5 minutes, stirring so mashed beans do not stick.',
+          'Rajma (microwave): heat covered in 1-minute intervals until steaming hot.',
+          'Rice: sprinkle 1 tbsp water, cover and steam 2–3 minutes so grains stay fluffy.'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'Serving Suggestions',
+        items: [
+          { pairing: 'Steamed basmati rice', why: 'The timeless Sunday rajma-chawal comfort combo.' },
+          { pairing: 'Raw onion rings + lemon', why: 'Fresh crispness cuts through thick spiced gravy.' },
+          { pairing: 'Green mango pickle', why: 'Classic Punjabi tangy kick on the side.' },
+          { pairing: 'Roasted papad', why: 'Adds crunchy texture contrast to soft beans.' },
+          { pairing: 'Fresh curd or cucumber raita', why: 'Balances warm ginger-chili masala.' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Rajma beans stay firm', cause: 'Insufficient soaking or hard water', fix: 'Soak 10 hours and add 1/8 tsp baking soda with 2 extra low whistles.' },
+          { problem: 'Gravy is too thin', cause: 'Too much boiling water left in pot', fix: 'Mash a scoop of beans and simmer uncovered until thick.' },
+          { problem: 'Sour tomato edge', cause: 'Puree not cooked until oil separates', fix: 'Sauté tomato masala 5 minutes longer and pinch in a touch of jaggery.' },
+          { problem: 'Bland seasoning', cause: 'Salt held back while boiling', fix: 'Taste after simmering and add salt, amchur and crushed kasuri methi.' },
+          { problem: 'Flat flavour', cause: 'Whole spices skipped', fix: 'Add a quick ghee tadka of cumin, ginger juliennes and Kashmiri chili.' }
+        ]
+      }
+    },
+
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'मुँह में घुलने वाले पंजाबी ढाबा स्टाइल राजमा, गाढ़ी ग्रेवी, आसान विकल्प और भंडारण सुझाव।',
+
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के उपाय',
+        items: [
+          {
+            mistake: 'राजमा को कम भिगोना',
+            fix: 'राजमा को कम से कम 8–10 घंटे भरपूर पानी में भिगोएँ और उबालने से पहले भिगोया पानी बदल दें।'
+          },
+          {
+            mistake: 'खारे पानी में शुरुआत में ज़्यादा नमक डालना',
+            fix: 'यदि पानी सख़्त है तो पहले चुटकी भर बेकिंग सोडा के साथ राजमा गला लें, फिर मसाले में नमक मिलाएँ।'
+          },
+          {
+            mistake: 'ग्रेवी को पतला ही छोड़ देना',
+            fix: 'दो कलछी उबले राजमा कुकर में ही हल्के मैश करें और बिना ढके 8–10 मिनट धीमी आँच पर गाढ़ा करें।'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          { ingredient: 'जम्मू राजमा', swap: 'चित्रा राजमा की जगह', impact: 'गहरा स्वाद देता है; गलने में 1–2 अतिरिक्त सीटी लगती हैं।' },
+          { ingredient: 'देसी घी', swap: 'सरसों के तेल की जगह', impact: 'तीखेपन की जगह सौंधा और हल्का स्वाद देता है।' },
+          { ingredient: 'आधा छोटा चम्मच अमचूर', swap: 'टमाटर कम खट्टे हों तो', impact: 'बिना पानी बढ़ाए ढाबा स्टाइल खट्टापन लाता है।' },
+          { ingredient: 'बड़ी इलायची और तेजपत्ता', swap: 'गरम मसाला कम होने पर', impact: 'पारंपरिक उत्तर भारतीय खुशबू देता है।' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ लाइफ',
+        fridgeDays: '3–4 दिन',
+        freezerDays: '2 महीने तक (केवल राजमा)',
+        storageNotes:
+          '2 घंटे में ठंडा कर राजमा और चावल को अलग-अलग एयरटाइट डिब्बे में फ्रिज में रखें। उबले चावल 2–3 दिन में इस्तेमाल कर लें।',
+        reheatingSteps: [
+          'राजमा (गैस): 2–4 बड़े चम्मच गर्म पानी डालकर धीमी आँच पर 5 मिनट चलाते हुए पकाएँ।',
+          'राजमा (माइक्रोवेव): ढककर 1-1 मिनट के अंतराल में गर्म करें।',
+          'चावल: 1 बड़ा चम्मच पानी छिड़ककर ढकें और 2–3 मिनट भाप में गर्म करें।'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'परोसने के सुझाव',
+        items: [
+          { pairing: 'उबले बासमती चावल', why: 'रविवार के दोपहर के खाने की सदाबहार जोड़ी।' },
+          { pairing: 'कच्चा प्याज़ और नींबू', why: 'गाढ़ी मसालेदार ग्रेवी के साथ ताज़ा कुरकुरापन।' },
+          { pairing: 'कच्चे आम का अचार', why: 'पंजाबी थाली में खट्टा-चटपटा स्वाद जोड़ता है।' },
+          { pairing: 'भुना पापड़', why: 'नरम राजमा-चावल के साथ कुरकुरा संतुलन।' },
+          { pairing: 'खीरा रायता या सादा दही', why: 'अदरक-मिर्च की गर्मी को ठंडक देता है।' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'राजमा सख़्त रह जाएँ', cause: 'कम भिगोना या खारा पानी', fix: '10 घंटे भिगोएँ और चुटकी भर मीठा सोडा डालकर 2 अतिरिक्त सीटी लगाएँ।' },
+          { problem: 'ग्रेवी पतली रह जाए', cause: 'उबालने का ज़्यादा पानी', fix: 'थोड़े राजमा मैश करें और खुला पकाकर गाढ़ा करें।' },
+          { problem: 'टमाटर की खटास ज़्यादा लगे', cause: 'मसाला ठीक से न भुनना', fix: 'तेल अलग होने तक 5 मिनट और भूनें और चुटकी गुड़ मिलाएँ।' },
+          { problem: 'स्वाद फीका लगे', cause: 'कम नमक या मसाला', fix: 'अंत में नमक, अमचूर और भुनी कसूरी मेथी चखकर मिलाएँ।' },
+          { problem: 'खुशबू कम हो', cause: 'खड़े मसाले छूट जाना', fix: 'अंत में घी में जीरा, अदरक लच्छे और कश्मीरी मिर्च का तड़का दें।' }
+        ]
+      }
+    }
+  },
+
+  'veg-pulao': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Quick kitchen checks for long separate basmati grains, balanced spice aroma and easy storage.',
+
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding too much water',
+            fix: 'For soaked aged basmati in a pot, use about 1.75 cups water per cup of rice (or 1.5 cups in a pressure cooker) so grains stay distinct.'
+          },
+          {
+            mistake: 'Vigorous stirring after adding water',
+            fix: 'Once rice goes in, stir gently once and leave covered; frequent stirring breaks soaked basmati into mush.'
+          },
+          {
+            mistake: 'Skipping the resting step',
+            fix: 'Keep the lid closed for 10 minutes after turning off heat, then fluff gently from the rim with a fork.'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          { ingredient: 'Paneer cubes or soya chunks', swap: 'Extra protein add-in', impact: 'Pan-sear lightly first so pieces hold firm texture.' },
+          { ingredient: 'Vegetable stock', swap: 'Instead of plain water', impact: 'Adds deeper savouriness without extra whole spices.' },
+          { ingredient: 'Coconut milk (half)', swap: 'Part of cooking liquid', impact: 'Gives subtle South Indian richness; lower heat slightly.' },
+          { ingredient: 'Cooking oil', swap: 'Instead of desi ghee', impact: 'Vegan option; add an extra green cardamom pod for fragrance.' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Up to 1 month',
+        storageNotes:
+          'Spread leftover pulao slightly to cool within 2 hours, then pack in an airtight box. Keep raita separate.',
+        reheatingSteps: [
+          'Stovetop: place in a pan, sprinkle 2 tbsp water, cover and steam on lowest flame for 4–5 minutes.',
+          'Microwave: cover with a damp paper towel and heat 1.5–2 minutes, fluffing gently with a fork.',
+          'Reheat only once and do not leave rice at room temperature past 2 hours.'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'Serving Suggestions',
+        items: [
+          { pairing: 'Boondi or cucumber raita', why: 'Classic cooling match for fragrant ghee rice.' },
+          { pairing: 'Paneer butter masala or dal tadka', why: 'Makes a wholesome festive or guest menu.' },
+          { pairing: 'Roasted papad & mango pickle', why: 'Adds crunch and sharp tang with zero extra effort.' },
+          { pairing: 'Mint-coriander chutney', why: 'Fresh spicy lift for quick weekday lunches.' },
+          { pairing: 'Kachumber salad', why: 'Bright lemony crunch balances soft vegetables.' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Sticky or mushy rice', cause: 'Too much water or fresh unaged rice', fix: 'Rinse until water runs clear, soak 20 minutes, and trim water ratio.' },
+          { problem: 'Undercooked crunchy grains', cause: 'Steam leaked or water dried too fast', fix: 'Sprinkle 3 tbsp hot water, cover tightly, and steam 5 minutes on low.' },
+          { problem: 'Vegetables turned grey/mushy', cause: 'Cut too small before sautéing', fix: 'Dice carrots and beans evenly and sauté briefly on medium-high.' },
+          { problem: 'Bottom layer browned', cause: 'High flame after boiling started', fix: 'Lower heat immediately once covered and rest 10 minutes off flame.' },
+          { problem: 'Flat aroma', cause: 'Whole spices added to cold fat', fix: 'Let cardamom, cloves and bay leaf crackle gently in warm ghee first.' }
+        ]
+      }
+    },
+
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'खिले-खिले बासमती दाने, संतुलित खड़े मसालों की खुशबू, आसान विकल्प और भंडारण सुझाव।',
+
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के उपाय',
+        items: [
+          {
+            mistake: 'ज़्यादा पानी डाल देना',
+            fix: 'भीगे बासमती के लिए पतीले में 1 कप चावल पर 1.75 कप पानी (और कुकर में 1.5 कप) रखें ताकि दाने अलग-अलग रहें।'
+          },
+          {
+            mistake: 'पकते चावल को बार-बार चलाना',
+            fix: 'पानी डालने के बाद एक बार हल्के से मिलाकर ढक दें; बार-बार चलाने से दाने टूटकर चिपक जाते हैं।'
+          },
+          {
+            mistake: 'पकने के तुरंत बाद ढक्कन खोल देना',
+            fix: 'आँच बंद कर 10 मिनट ढका छोड़ें, फिर काँटे से किनारों की ओर से हल्के हाथ से फुलाएँ।'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          { ingredient: 'पनीर या सोया चंक्स', swap: 'अतिरिक्त प्रोटीन के लिए', impact: 'पहले हल्का सुनहरा सेंककर मिलाएँ ताकि टूटें नहीं।' },
+          { ingredient: 'वेजिटेबल स्टॉक', swap: 'सादे पानी की जगह', impact: 'पुलाव में गहरा स्वादिष्ट फ्लेवर लाता है।' },
+          { ingredient: 'आधा नारियल दूध', swap: 'पानी के आधे हिस्से की जगह', impact: 'हल्का दक्षिण भारतीय स्वाद और मुलायम खुशबू देता है।' },
+          { ingredient: 'खाना पकाने का तेल', swap: 'देसी घी की जगह', impact: 'वीगन विकल्प; खुशबू के लिए 1 हरी इलायची बढ़ाएँ।' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ लाइफ',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीने तक',
+        storageNotes:
+          '2 घंटे में ठंडा कर एयरटाइट डिब्बे में फ्रिज में रखें। रायता हमेशा अलग रखें।',
+        reheatingSteps: [
+          'गैस पर: पैन में 2 बड़े चम्मच पानी छिड़ककर ढकें और धीमी आँच पर 4–5 मिनट भाप दें।',
+          'माइक्रोवेव: गीले पेपर टॉवल से ढककर 1.5–2 मिनट गर्म करें और काँटे से हल्का फुलाएँ।',
+          'केवल एक बार गर्म करें और कमरे के तापमान पर 2 घंटे से ज़्यादा न छोड़ें।'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'परोसने के सुझाव',
+        items: [
+          { pairing: 'बूंदी या खीरा रायता', why: 'सुगंधित घी पुलाव की सबसे क्लासिक जोड़ी।' },
+          { pairing: 'पनीर बटर मसाला या दाल तड़का', why: 'मेहमानों के लिए पूरा और संतुलित भोजन बनता है।' },
+          { pairing: 'भुना पापड़ और आम का अचार', why: 'बिना अतिरिक्त मेहनत के कुरकुरा और खट्टा स्वाद।' },
+          { pairing: 'पुदीना-धनिया चटनी', why: 'लंचबॉक्स या हल्के खाने में ताज़गी लाती है।' },
+          { pairing: 'कचूमर सलाद', why: 'नींबू वाला कुरकुरा स्वाद सब्ज़ियों को निखारता है।' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'चावल चिपचिपे हो जाएँ', cause: 'ज़्यादा पानी या नए चावल', fix: 'साफ़ पानी निकलने तक धोएँ, 20 मिनट भिगोएँ और पानी कम रखें।' },
+          { problem: 'दाने कच्चे या कड़े रहें', cause: 'भाप निकलना या पानी कम', fix: '3 बड़े चम्मच गर्म पानी छिड़ककर कसकर ढकें और 5 मिनट धीमी आँच दें।' },
+          { problem: 'सब्ज़ियाँ बहुत गल जाएँ', cause: 'बहुत बारीक काटना', fix: 'गाजर और बीन्स एक समान आकार में काटकर हल्का भूनें।' },
+          { problem: 'तला जलने लगे', cause: 'उबाल के बाद तेज़ आँच', fix: 'ढकते ही आँच सबसे धीमी कर दें।' },
+          { problem: 'खुशबू कम आए', cause: 'ठंडे घी में मसाले डालना', fix: 'गुनगुने घी में इलायची, लौंग और तेजपत्ता हल्का चटकाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'kaju-katli': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Halwai secrets for silky, non-sticky cashew dough, clean diamond cuts, swaps and storage.',
+
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Grinding cashews continuously until they release oil',
+            fix: 'Use dry room-temperature cashews and grind in short 3-second pulses, stopping to scrape and sift so you get airy powder instead of nut butter.'
+          },
+          {
+            mistake: 'Cooking sugar syrup past one-string stage',
+            fix: 'Watch for a single soft string between thumb and forefinger. Over-boiled syrup makes brittle, crumbly katli.'
+          },
+          {
+            mistake: 'Leaving the dough uncovered while cooling',
+            fix: 'Knead warm dough lightly with ghee on parchment and roll promptly while pliable so edges do not crack.'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          { ingredient: 'Skip silver vark', swap: 'For home-made serving', impact: 'Completely optional; use saffron strands or pistachio dust for colour.' },
+          { ingredient: 'Pinch of cardamom powder', swap: 'Instead of rose water', impact: 'Gives classic mild North Indian sweet aroma.' },
+          { ingredient: 'Almonds (blanched & peeled)', swap: 'For badam katli variation', impact: 'Same method works cleanly with slightly nuttier bite.' },
+          { ingredient: 'Organic raw sugar', swap: 'Instead of refined white sugar', impact: 'Slightly ivory-cream shade with milder sweetness.' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'Storage, Shelf Life & Serving Temperature',
+        fridgeDays: 'Up to 2 weeks (airtight)',
+        freezerDays: 'Up to 2 months',
+        storageNotes:
+          'Store layered between butter paper in a dry airtight tin. At cool room temperature it keeps well for 5–7 days; bring refrigerated pieces to room temperature for 15 minutes before serving.',
+        reheatingSteps: [
+          'If dough feels dry while rolling, knead in 1 tsp warm milk or water and 1/2 tsp ghee.',
+          'Never microwave finished kaju katli — it turns sticky and loses clean edges.',
+          'Serve at room temperature for the softest melt-in-mouth bite.'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'Serving Suggestions',
+        items: [
+          { pairing: 'Diwali & Rakhi sweet box', why: 'Long shelf life and neat diamond slices travel beautifully.' },
+          { pairing: 'Namkeen mathri or roasted makhana', why: 'Crisp savoury bite balances sweet cashew fudge.' },
+          { pairing: 'Cardamom-saffron milk', why: 'Elevates festive evening dessert platters.' },
+          { pairing: 'With fresh rose petals', why: 'Clean decorative finish without silver leaf.' },
+          { pairing: 'Plain masala chai', why: 'Classic Indian tea-time hospitality treat.' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Cashew powder turned oily paste', cause: 'Continuous high-speed blending', fix: 'Use short pulses and chill cashews 15 minutes before grinding next batch.' },
+          { problem: 'Katli stays sticky and soft', cause: 'Under-cooked sugar syrup or wet mixture', fix: 'Cook gently on low 2 more minutes until dough leaves pan cleanly.' },
+          { problem: 'Hard or crumbly slices', cause: 'Syrup cooked past one-string stage', fix: 'Knead 1–2 tsp warm milk into the warm dough before rolling.' },
+          { problem: 'Cracks while rolling', cause: 'Dough cooled too much', fix: 'Knead warm with a little ghee between two sheets of parchment.' },
+          { problem: 'Blotchy grey-brown shade', cause: 'High flame scorched cashew paste', fix: 'Stay on lowest flame and stir nonstop in a heavy-bottom pan.' }
+        ]
+      }
+    },
+
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'हलवाई जैसी मुलायम, बिना चिपकने वाली काजू कतली, साफ़ डायमंड कटिंग और भंडारण के टिप्स।',
+
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के उपाय',
+        items: [
+          {
+            mistake: 'मिक्सी लगातार चलाकर काजू से तेल निकाल देना',
+            fix: 'सूखे काजू को केवल 3-3 सेकंड के पल्स मोड में पीसें और छान लें, ताकि बारीक पाउडर बने — पेस्ट नहीं।'
+          },
+          {
+            mistake: 'चीनी की चाशनी को एक तार से ज़्यादा पकाना',
+            fix: 'अंगूठे और उँगली के बीच सिर्फ़ एक हल्का तार बनते ही काजू पाउडर डालें; ज़्यादा पकने पर कतली सख़्त हो जाती है।'
+          },
+          {
+            mistake: 'मिश्रण को पूरी तरह ठंडा करके बेलना',
+            fix: 'हल्का गुनगुना रहते ही बटर पेपर पर घी लगाकर मसलें और तुरंत बेलें ताकि किनारे न फटें।'
+          }
+        ]
+      },
+
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          { ingredient: 'चाँदी के वर्क को छोड़ दें', swap: 'घरेलू सजावट के लिए', impact: 'केसर के धागे या पिस्ता पाउडर से भी बहुत सुंदर दिखती है।' },
+          { ingredient: 'चुटकी इलायची पाउडर', swap: 'गुलाब जल की जगह', impact: 'हल्की पारंपरिक भारतीय मिठाई की खुशबू देता है।' },
+          { ingredient: 'छिले हुए बादाम', swap: 'बादाम कतली बनाने के लिए', impact: 'इसी विधि से स्वादिष्ट बादाम कतली तैयार होती है।' },
+          { ingredient: 'ऑर्गेनिक खाँड / ब्राउन शुगर', swap: 'सफ़ेद चीनी की जगह', impact: 'रंग हल्का क्रीम आता है और मिठास संतुलित रहती है।' }
+        ]
+      },
+
+      storageAndReheating: {
+        heading: 'भंडारण, शेल्फ लाइफ और परोसने का तापमान',
+        fridgeDays: '2 सप्ताह तक (एयरटाइट)',
+        freezerDays: '2 महीने तक',
+        storageNotes:
+          'बटर पेपर की परत लगाकर सूखे एयरटाइट डिब्बे में रखें। ठंडे मौसम में बाहर 5–7 दिन ठीक रहती है; फ्रिज से निकालकर 15 मिनट बाद परोसें।',
+        reheatingSteps: [
+          'यदि बेलते समय मिश्रण सूखा लगे तो 1 छोटा चम्मच गुनगुना दूध और आधा छोटा चम्मच घी मिलाकर मसलें।',
+          'बनी हुई काजू कतली को माइक्रोवेव न करें — वह चिपचिपी हो जाती है।',
+          'सबसे अच्छे स्वाद के लिए कमरे के तापमान पर ही परोसें।'
+        ]
+      },
+
+      servingSuggestions: {
+        heading: 'परोसने के सुझाव',
+        items: [
+          { pairing: 'दिवाली और राखी मिठाई बॉक्स', why: 'लंबी शेल्फ लाइफ और साफ़ आकार उपहार के लिए उत्तम।' },
+          { pairing: 'नमकीन मठरी या भुना मखाना', why: 'मीठे के साथ हल्का नमकीन-कुरकुरा संतुलन।' },
+          { pairing: 'केसर-इलायची दूध', why: 'त्योहारी दावत की मिठास बढ़ाता है।' },
+          { pairing: 'ताज़ी गुलाब की पंखुड़ियाँ', why: 'बिना वर्क के आकर्षक सजावट।' },
+          { pairing: 'मसाला चाय', why: 'मेहमाननवाज़ी की क्लासिक भारतीय पसंद।' }
+        ]
+      },
+
+      troubleshooting: {
+        heading: 'समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'काजू पाउडर से तेल निकल जाए', cause: 'मिक्सी लगातार तेज़ चलाना', fix: 'पल्स मोड में पीसें और अगली बार काजू 15 मिनट फ्रिज में ठंडा करें।' },
+          { problem: 'कतली चिपचिपी रहे', cause: 'चाशनी कम पकना या नमी', fix: 'धीमी आँच पर 2 मिनट और पकाएँ जब तक मिश्रण पैन न छोड़ दे।' },
+          { problem: 'टुकड़े सख़्त या टूटें', cause: 'चाशनी एक तार से ज़्यादा पकी', fix: 'गुनगुने मिश्रण में 1–2 छोटे चम्मच गुनगुना दूध मिलाकर मसलें।' },
+          { problem: 'बेलते वक्त किनारे फटें', cause: 'मिश्रण ज़्यादा ठंडा होना', fix: 'हल्का गुनगुना रहते ही दो बटर पेपर के बीच थोड़ा घी लगाकर बेलें।' },
+          { problem: 'रंग हल्का भूरा हो जाए', cause: 'तेज़ आँच पर लगना', fix: 'भारी तले के पैन में सबसे धीमी आँच पर लगातार चलाते रहें।' }
+        ]
+      }
+    }
   }
 };
 
