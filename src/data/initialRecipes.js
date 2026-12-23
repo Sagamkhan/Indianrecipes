@@ -1492,7 +1492,8 @@ const RAW_RECIPES = [
         instruction_hi: "0.5 कप गरम पानी डालें। कसे ढक्कन से ढककर धीमी आंच पर 10 से 12 मिनट पकाएँ। समय-समय पर जाँचें जब तक आलू और गोभी कांटे से आसानी से न भेदे जाएँ पर अपना आकार शान से बनाए रखें।",
         tip: 'Keep flame low so vegetables steam gently in their own trapped juices.',
         tip_hi: "आंच कम रखें ताकि सब्ज़ियाँ अपने फँसे रस में धीरे भापें।",
-        caution: 'Avoid over-stirring while steaming or the tender florets will break.'
+        caution: 'Avoid over-stirring while steaming or the tender florets will break.',
+        caution_hi: "भापते समय बार-बार ज़्यादा न चलाएँ, नहीं तो नरम फूलगोभी के टुकड़े टूट जाएँगे।"
       },
       {
         step_number: 6,

@@ -554,7 +554,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
             </div>
             {recipe.image_is_ai === true && (
               <p className="text-xs text-neutral-500 dark:text-neutral-400 text-right px-4 py-1.5">
-                {currentLang === 'hi' ? 'AI से बनी चित्र' : 'AI-generated illustration'}
+                {currentLang === 'hi' ? 'AI से बना चित्र' : 'AI-generated illustration'}
               </p>
             )}
           </div>

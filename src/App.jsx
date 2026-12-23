@@ -57,10 +57,13 @@ const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
 
 // Lightweight frosted glass skeleton loader for instant-feeling route transitions
 function LightweightLoader() {
+  const { currentLang } = useLanguage();
   return (
     <div className="glass-surface rounded-3xl p-6 sm:p-8 min-h-[32vh] flex flex-col items-center justify-center space-y-3 animate-pulse">
       <div className="w-9 h-9 rounded-full border-[3px] border-orange-200/80 dark:border-orange-900/50 border-t-[#C2410C] animate-spin" />
-      <span className="text-xs font-bold text-[#9A3412] dark:text-orange-300 tracking-wide">Opening Zaayka...</span>
+      <span className="text-xs font-bold text-[#9A3412] dark:text-orange-300 tracking-wide">
+        {currentLang === 'hi' ? 'ज़ायका खुल रहा है...' : 'Opening Zaayka...'}
+      </span>
     </div>
   );
 }

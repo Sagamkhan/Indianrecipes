@@ -47,7 +47,12 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         'Indian Food Composition Tables (IFCT 2017)',
         'Culinary Sensory Doneness Indicators'
       ],
-      url: `https://www.zaayka.in${canonicalUrl}`
+      url: `https://www.zaayka.in${canonicalUrl}`,
+      sameAs: [
+        'https://www.youtube.com/@zaaykain',
+        'https://www.instagram.com/zaayka.in',
+        'https://www.pinterest.com/zaaykain/'
+      ]
     }
   };
 
@@ -84,7 +89,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         <button
           onClick={() => {
             if (onNavigate) onNavigate(isHi ? '/hi/about' : '/about');
-            else window.location.hash = isHi ? '/hi/about' : '/about';
+            else window.location.assign(isHi ? '/hi/about' : '/about');
           }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#2A2A2A] hover:bg-[#FCEEE3] dark:hover:bg-[#333333] border border-[#F3E5D8] dark:border-[#383838] hover:border-[#F97316] text-xs font-bold text-[#1F2937] dark:text-neutral-200 hover:text-[#F97316] shadow-xs transition active:scale-95 cursor-pointer"
         >
@@ -97,7 +102,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
           <span>›</span>
           <a href={isHi ? '/hi/about' : '/about'} className="hover:text-[#C2410C]">{isHi ? 'हमारे बारे में' : 'About'}</a>
           <span>›</span>
-          <span className="text-[#C2410C] font-semibold">Shahroz Khan</span>
+          <span className="text-[#C2410C] font-semibold">{isHi ? 'शहरोज़ खान' : 'Shahroz Khan'}</span>
         </nav>
       </div>
 
@@ -126,7 +131,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
               </h1>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-center sm:justify-start gap-1.5 font-medium">
                 <MapPin className="w-3.5 h-3.5 text-[#F97316]" />
-                <span>Kakrala, District Budaun, Uttar Pradesh, India</span>
+                <span>{isHi ? 'ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत' : 'Kakrala, District Budaun, Uttar Pradesh, India'}</span>
                 <span>•</span>
                 <span>hello@zaayka.in</span>
               </p>
@@ -143,20 +148,34 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         {/* Quick Highlights Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#F3E5D8] dark:border-[#2E2E2E]">
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Published Recipes</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">{RECIPE_SUMMARIES.length} Recipes</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">
+              {isHi ? 'प्रकाशित रेसिपीज़' : 'Published Recipes'}
+            </span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">
+              {isHi ? `${RECIPE_SUMMARIES.length} रेसिपीज़` : `${RECIPE_SUMMARIES.length} Recipes`}
+            </span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Nutrition Source</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">
+              {isHi ? 'पोषण स्रोत' : 'Nutrition Source'}
+            </span>
             <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">IFCT 2017</span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Heat Guidance</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">LPG & Induction</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">
+              {isHi ? 'आंच मार्गदर्शन' : 'Heat Guidance'}
+            </span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">
+              {isHi ? 'गैस और इंडक्शन' : 'LPG & Induction'}
+            </span>
           </div>
           <div className="p-3 bg-[#FAF5EE] dark:bg-neutral-800/40 rounded-2xl text-center">
-            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">Independence</span>
-            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">100% Unbiased</span>
+            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider block">
+              {isHi ? 'स्वतंत्रता' : 'Independence'}
+            </span>
+            <span className="text-lg font-black text-[#C2410C] dark:text-orange-400">
+              {isHi ? '100% निष्पक्ष' : '100% Unbiased'}
+            </span>
           </div>
         </div>
       </header>
