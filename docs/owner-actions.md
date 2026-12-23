@@ -6,31 +6,30 @@ test records), Search Console data, or an editorial decision. Each item says
 exactly what is needed and where it goes. Items already prepared in code are
 marked as such; nothing below is guessed.
 
-Last verified against the code: 2026-12-09.
+Last verified against the code: 2026-12-23.
 
-## Status 2026-12-09 — all 12 numbered fixes (#1–#12) are done and live
+## Status 2026-12-23 — Live repository inventory (87 recipes, EN+HI)
 
-Every numbered kami from the deep-check is complete, merged and
-live-verified (74 recipes, EN+HI). What remains below needs **owner-only
-inputs** that cannot be produced from the repository — each is a small,
-one-time action:
+Every numbered code kami plus security hardening #1–#7 are complete and pushed to `main` (**87 recipes**, **484/484 Hindi steps**, **213/213 Hindi cautions**, **87/87 `-og.webp` social images**, **35/87 detailed English articles**, **1/87 helpful guides**).
+
+What remains below needs **owner-only inputs** that cannot be produced from the repository:
 
 1. **AdSense publisher ID + slot IDs** (§1) — from your approved AdSense
-   account; send them (or set the Vercel env vars yourself) and the real
-   `ads.txt` line + ad units go live. Code is already wired.
+   account; replace the placeholder in `public/ads.txt` and set Vercel env vars.
 2. **Supabase one-time setup** (§4) — run the 3 SQL files in the Supabase
    SQL editor, enable Email auth, set `VITE_SUPABASE_URL` /
-   `VITE_SUPABASE_ANON_KEY` in Vercel env, redeploy. Photo/text reviews
-   then run on the backend; until then they stay browser-local.
-3. **Real dish photos** (§9 / `photos/briefs.md`) — 67 recipes still need
-   owner-shot photos to the briefs; drop them in, nothing else changes.
+   `VITE_SUPABASE_ANON_KEY` in Vercel env, redeploy. Photo/text reviews and
+   `AdminUsersPage` profiles then sync from Supabase.
+3. **Real dish photos** (§9 / `photos/briefs.md`) — 80 recipes still do not
+   have an owner-shot photo in `author-photos/` (7 verified owner photos exist).
+   Only 2 recipes currently carry `image_is_ai: true`.
 4. **Lighthouse scores** (§2) — paste the 3 URLs into
-   https://pagespeed.web.dev/ (Mobile) and fill the scores table. The
-   PageSpeed API quota is unavailable in the build environment (429), so
-   this needs your browser.
-
-Nothing else is outstanding in code. If you send items 1–2, they can be
-applied and redeployed the same day.
+   https://pagespeed.web.dev/ (Mobile) and fill the scores table.
+5. **Security env upgrades (recommended)** — `/api/admin-verify` now issues
+   server-signed HttpOnly cookies and `/api/gemini` requires strict mode +
+   same-origin (or admin cookie for articles). Set a random 32+ char
+   `ADMIN_SESSION_SECRET` and consider upgrading to `ADMIN_PASS_SCRYPT` /
+   `ADMIN_PIN_SCRYPT` in Vercel env (legacy `ADMIN_*_HASH` stays supported).
 
 ---
 
@@ -107,23 +106,22 @@ Record Performance / Accessibility / Best Practices / SEO for each here:
 | `/recipe/hyderabadi-dum-biryani` | | | | | |
 | `/category/paneer-recipes` | | | | | |
 
-## 3. Hindi completion — step translations + GSC top-10
+## 3. Hindi completion — verified live status (2026-12-23)
 
-Current verified coverage (59 recipes): `title_hi` 59/59,
-`description_hi` 59/59, ingredient names bilingual 59/59, but **step-level
-Hindi exists for only 127 of 340 steps** (24 recipes fully translated). The
-other 35 recipes use English step text on their Hindi pages. Full missing
-list in the appendix.
+Current verified coverage (**87 recipes**):
+- `title_hi`: **87/87**
+- `description_hi`: **87/87**
+- Step-level Hindi (`instruction_hi`): **484/484 steps across 87/87 recipes** (completed — appendix below is historical and kept only for reference).
+- Step tips (`tip_hi`): **213/213**
+- Step cautions (`caution_hi`): **213/213**
+- Direct `name_hi`/`hindi_name` on ingredient objects: **509/1,058** (remaining 549 can be filled directly into `initialRecipes.js`).
+- Detailed articles (`RECIPE_ARTICLES`): **35/87** exist (all currently English-only; 52 recipes have no detailed article yet).
+- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **1/87** (`hyderabadi-dum-biryani`).
 
-**Exact steps for the owner**
-1. Search Console → Performance → Pages → export the top 10 pages by
-   impressions; paste the list here:
-   `TOP10: (paste slugs/URLs)`
-2. Those 10 get step translations (`instruction_hi`, `title_hi`, `tip_hi`
-   per step, same shape as `veg-dum-biryani`) first; the remaining 25 follow.
-
-Note: `hindi-seo-audit.md` tiers were computed against an older 77-slug
-inventory; the counts above are from the current 59-recipe data.
+**Exact next editorial priorities**
+1. Add Hindi versions for the 35 existing detailed articles and draft articles for the remaining 52 recipes.
+2. Add `helpfulGuide` entries (mistakes, substitutions, storage, troubleshooting) for high-traffic recipes.
+3. Fill direct `name_hi` on the remaining 549 ingredient entries.
 
 ## 4. Photo reviews backend — code wired, owner must apply SQL + env vars
 
