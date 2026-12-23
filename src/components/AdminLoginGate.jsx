@@ -6,7 +6,6 @@ import SEOHead from './SEOHead';
 import { 
   verifyStep1Credentials, 
   verifyStep2Pin, 
-  createAdminSession, 
   getLockoutStatus, 
   recordFailedAttempt, 
   clearLockout 
@@ -108,8 +107,7 @@ export default function AdminLoginGate({ onLoginSuccess, onNavigate }) {
       const isPinValid = await verifyStep2Pin(securityPin);
 
       if (isPinValid) {
-        // Create strict 2-hour signed session
-        createAdminSession(username);
+        // Server has issued the 2-hour HMAC-signed HttpOnly session cookie
         clearLockout();
         setIsSubmitting(false);
 
@@ -118,7 +116,7 @@ export default function AdminLoginGate({ onLoginSuccess, onNavigate }) {
         } else if (onNavigate) {
           onNavigate('/zaayka-control-786/dashboard');
         } else {
-          window.location.hash = '/zaayka-control-786/dashboard';
+          window.location.assign('/zaayka-control-786/dashboard');
         }
       } else {
         const attemptResult = recordFailedAttempt();

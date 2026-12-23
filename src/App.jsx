@@ -7,7 +7,7 @@ import { AdminProvider } from './context/AdminContext';
 import Header from './components/Header';
 import MobileBottomNav from './components/MobileBottomNav';
 import SEOHead from './components/SEOHead';
-import { ADMIN_BASE_ROUTE, isZaaykaAdminAuthenticated } from './utils/adminAuth';
+import { ADMIN_BASE_ROUTE, verifyAdminSession } from './utils/adminAuth';
 import { normalizeRoute, getActiveRoute, stripLangPrefix, addLangPrefix } from './utils/routes';
 import { recordPageView, initGoogleServices } from './utils/analyticsTracker';
 import { prefetchRouteForPath, warmCoreChunksOnIdle } from './utils/prefetchRoutes';
@@ -104,9 +104,8 @@ function AppContent() {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() => {
-    return isZaaykaAdminAuthenticated();
-  });
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [checkingAdminSession, setCheckingAdminSession] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     // Default to clean White & Warm Cream Light Mode
     const adminTheme = localStorage.getItem('zaayka_admin_theme');
@@ -120,6 +119,32 @@ function AppContent() {
   const { user } = useAuth();
   const { currentLang, changeLanguage } = useLanguage();
   const coreRoute = stripLangPrefix(currentRoute);
+
+  // Sync admin logout event across App state
+  useEffect(() => {
+    const onAdminLogout = () => {
+      setIsAdminAuthenticated(false);
+    };
+    window.addEventListener('zaayka:admin-logout', onAdminLogout);
+    return () => window.removeEventListener('zaayka:admin-logout', onAdminLogout);
+  }, []);
+
+  // Verify the server-signed HttpOnly cookie ONLY when visiting an admin route
+  useEffect(() => {
+    if (!coreRoute.startsWith(ADMIN_BASE_ROUTE)) return;
+    let active = true;
+    setCheckingAdminSession(true);
+    verifyAdminSession()
+      .then((ok) => {
+        if (active) setIsAdminAuthenticated(ok);
+      })
+      .finally(() => {
+        if (active) setCheckingAdminSession(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [coreRoute]);
 
   // Premium motion layer: Lenis smooth scroll + GSAP scroll reveals
   useSmoothScroll();
@@ -498,8 +523,11 @@ function AppContent() {
       );
     }
 
-    // Hidden Admin Panel URL (/#/zaayka-control-786/*) with Dedicated Login Gate Guard
+    // Hidden Admin Panel URL (/zaayka-control-786/*) with Server-Verified Session Guard
     if (coreRoute.startsWith(ADMIN_BASE_ROUTE)) {
+      if (checkingAdminSession && !isAdminAuthenticated) {
+        return <LightweightLoader />;
+      }
       if (!isAdminAuthenticated) {
         return (
           <AdminLoginGate
