@@ -114,14 +114,13 @@ Current verified coverage (**87 recipes**):
 - Step-level Hindi (`instruction_hi`): **484/484 steps across 87/87 recipes** (completed — appendix below is historical and kept only for reference).
 - Step tips (`tip_hi`): **213/213**
 - Step cautions (`caution_hi`): **213/213**
-- Direct `name_hi`/`hindi_name` on ingredient objects: **509/1,058** (remaining 549 can be filled directly into `initialRecipes.js`).
+- Direct `name_hi`/`hindi_name` on ingredient objects: **1,058/1,058** (completed across all 87 recipes).
 - Detailed articles (`RECIPE_ARTICLES`): **35/87** exist (all currently English-only; 52 recipes have no detailed article yet).
 - Helpful guides (`RECIPE_HELPFUL_GUIDES`): **1/87** (`hyderabadi-dum-biryani`).
 
 **Exact next editorial priorities**
 1. Add Hindi versions for the 35 existing detailed articles and draft articles for the remaining 52 recipes.
 2. Add `helpfulGuide` entries (mistakes, substitutions, storage, troubleshooting) for high-traffic recipes.
-3. Fill direct `name_hi` on the remaining 549 ingredient entries.
 
 ## 4. Photo reviews backend — code wired, owner must apply SQL + env vars
 

@@ -35,17 +35,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stays fresh in the refrigerator for up to 3 days in an airtight container. To reheat, sprinkle 2 tbsp of warm water or milk over the rice and steam covered on low heat for 8 minutes to restore fluffiness.'
     },
     ingredients: [
-      { name: 'Basmati Rice (Long-Grain Aged)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Chicken (Curry Cut on the Bone)', quantity: 750, unit: 'g', category: 'Meat & Poultry' },
-      { name: 'Thick Yogurt (Dahi/Curd)', quantity: 1, unit: 'cup', category: 'Dairy' },
-      { name: 'Onions (Thinly Sliced for Birista)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste (Freshly Ground)', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Desi Ghee', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Shahi Biryani Masala Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Saffron Strands (Kesar soaked in warm milk)', quantity: 15, unit: 'strands', category: 'Spices' },
-      { name: 'Fresh Mint & Coriander Leaves', quantity: 0.5, unit: 'cup', category: 'Herbs' },
-      { name: 'Whole Spices (Cardamom, Cloves, Bay Leaf, Star Anise)', quantity: 1, unit: 'tbsp', category: 'Spices' }
+      { name: 'Basmati Rice (Long-Grain Aged)', name_hi: "बासमती चावल (लंबे दाने, उम्रदार)", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Chicken (Curry Cut on the Bone)', name_hi: "चिकन (करी कट, हड्डी सहित)", quantity: 750, unit: 'g', category: 'Meat & Poultry' },
+      { name: 'Thick Yogurt (Dahi/Curd)', name_hi: "गाढ़ा दही", quantity: 1, unit: 'cup', category: 'Dairy' },
+      { name: 'Onions (Thinly Sliced for Birista)', name_hi: "प्याज़ (बिरिस्ता के लिए पतला कटा)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly Ground)', name_hi: "अदरक-लहसुन का पेस्ट (ताज़ा पिसा हुआ)", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Shahi Biryani Masala Powder', name_hi: "शाही बिरयानी मसाला पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Saffron Strands (Kesar soaked in warm milk)', name_hi: "केसर के धागे (गुनगुने दूध में भीगे)", quantity: 15, unit: 'strands', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander Leaves', name_hi: "ताज़े पुदीना और हरा धनिया पत्ते", quantity: 0.5, unit: 'cup', category: 'Herbs' },
+      { name: 'Whole Spices (Cardamom, Cloves, Bay Leaf, Star Anise)', name_hi: "खड़े मसाले (इलायची, लौंग, तेजपत्ता, चक्रफूल)", quantity: 1, unit: 'tbsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -182,16 +182,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores exceptionally well in the fridge for up to 4 days as flavors deepen overnight. Reheat gently in a pan with a tablespoon of milk or hot water on low flame.'
     },
     ingredients: [
-      { name: 'Boneless Chicken Thighs (Bite-Sized)', quantity: 600, unit: 'g', category: 'Meat & Poultry' },
-      { name: 'Ripe Red Tomatoes (Roughly Chopped)', quantity: 6, unit: 'piece', category: 'Vegetables' },
-      { name: 'Amul Salted Butter', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Heavy Cream (Malai)', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cashew Nuts (Kaju)', quantity: 18, unit: 'piece', category: 'Nuts' },
-      { name: 'Ginger-Garlic Paste', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 2, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Toasted Dried Fenugreek)', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Honey or Sugar', quantity: 1, unit: 'tsp', category: 'Pantry' }
+      { name: 'Boneless Chicken Thighs (Bite-Sized)', name_hi: "बोनलेस चिकन थाई (छोटे टुकड़े)", quantity: 600, unit: 'g', category: 'Meat & Poultry' },
+      { name: 'Ripe Red Tomatoes (Roughly Chopped)', name_hi: "पके लाल टमाटर (मोटे कटे हुए)", quantity: 6, unit: 'piece', category: 'Vegetables' },
+      { name: 'Amul Salted Butter', name_hi: "अमूल नमकीन मक्खन", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Heavy Cream (Malai)', name_hi: "ताज़ी गाढ़ी क्रीम (मलाई)", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cashew Nuts (Kaju)', name_hi: "काजू", quantity: 18, unit: 'piece', category: 'Nuts' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 2, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Toasted Dried Fenugreek)', name_hi: "भुनी हुई कसूरी मेथी", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala Powder', name_hi: "गरम मसाला पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Honey or Sugar', name_hi: "शहद या चीनी", quantity: 1, unit: 'tsp', category: 'Pantry' }
     ],
     steps: [
       {
@@ -328,16 +328,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores well for up to 3 days in the fridge. When reheating, add 2 tbsp of warm milk to loosen the gravy, as cashew sauce naturally thickens when cold.'
     },
     ingredients: [
-      { name: 'Fresh Soft Paneer (Cut into 1-inch cubes)', quantity: 350, unit: 'g', category: 'Dairy' },
-      { name: 'Ripe Red Tomatoes (Chopped)', quantity: 5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee / Butter', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Heavy Cream', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Whole Cashews (Kaju)', quantity: 18, unit: 'piece', category: 'Nuts' },
-      { name: 'Ginger (Sliced)', quantity: 1, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Garlic Cloves', quantity: 5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Toasted)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Cardamom & Cinnamon Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' }
+      { name: 'Fresh Soft Paneer (Cut into 1-inch cubes)', name_hi: "ताज़ा नरम पनीर (1 इंच के टुकड़ों में कटा)", quantity: 350, unit: 'g', category: 'Dairy' },
+      { name: 'Ripe Red Tomatoes (Chopped)', name_hi: "पके लाल टमाटर (कटे हुए)", quantity: 5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee / Butter', name_hi: "देसी घी या मक्खन", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Heavy Cream', name_hi: "गाढ़ी क्रीम", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Whole Cashews (Kaju)', name_hi: "साबुत काजू", quantity: 18, unit: 'piece', category: 'Nuts' },
+      { name: 'Ginger (Sliced)', name_hi: "अदरक (पतली कटी हुई)", quantity: 1, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Garlic Cloves', name_hi: "लहसुन की कलियाँ", quantity: 5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Toasted)', name_hi: "भुनी हुई कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Cardamom & Cinnamon Powder', name_hi: "इलायची और दालचीनी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -463,15 +463,15 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Keep in an airtight container in the fridge for up to 2 days. Reheat covered in a microwave or sprinkle a tablespoon of water and steam in a pan.'
     },
     ingredients: [
-      { name: 'Aged Basmati Rice', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Mixed Vegetables (Carrot, Beans, Florets)', quantity: 1.5, unit: 'cups', category: 'Vegetables' },
-      { name: 'Sweet Green Peas (Matar)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Onion (Sliced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Shahi Jeera (Caraway Seeds)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fresh Mint & Coriander', quantity: 0.25, unit: 'cup', category: 'Herbs' },
-      { name: 'Slit Green Chilies', quantity: 2, unit: 'piece', category: 'Vegetables' }
+      { name: 'Aged Basmati Rice', name_hi: "उम्रदार बासमती चावल", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Mixed Vegetables (Carrot, Beans, Florets)', name_hi: "मिली-जुली सब्ज़ियाँ (गाजर, बीन्स, गोभी)", quantity: 1.5, unit: 'cups', category: 'Vegetables' },
+      { name: 'Sweet Green Peas (Matar)', name_hi: "मीठी हरी मटर", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Onion (Sliced)', name_hi: "प्याज़ (लंबा कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Shahi Jeera (Caraway Seeds)', name_hi: "शाही जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon)', name_hi: "खड़े मसाले (इलायची, तेजपत्ता, चक्रफूल, दालचीनी)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander', name_hi: "ताज़ा पुदीना और हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' },
+      { name: 'Slit Green Chilies', name_hi: "चीरा लगी हरी मिर्च", quantity: 2, unit: 'piece', category: 'Vegetables' }
     ],
     steps: [
       {
@@ -608,16 +608,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Fried samosas can be stored in the fridge for up to 3 days. Reheat in a preheated oven or air fryer at 180°C for 5 minutes to restore crispy flakiness; avoid microwaving which makes pastry soggy.'
     },
     ingredients: [
-      { name: 'Maida (All-Purpose Flour)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Boiled Potatoes (Peeled & Chunky Crushed)', quantity: 4, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee or Oil for Moyan (Pastry Fat)', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Ajwain (Carom Seeds)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Green Peas (Boiled)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Crushed Coriander Seeds & Cumin', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Amchur (Dry Mango Powder) or Anardana', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Finely Chopped Green Chilies & Ginger', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Oil for Deep Frying', quantity: 500, unit: 'ml', category: 'Pantry' }
+      { name: 'Maida (All-Purpose Flour)', name_hi: "मैदा", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Boiled Potatoes (Peeled & Chunky Crushed)', name_hi: "उबले आलू (छिले और दरदरे फोड़े हुए)", quantity: 4, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee or Oil for Moyan (Pastry Fat)', name_hi: "मोयन के लिए देसी घी या तेल", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Ajwain (Carom Seeds)', name_hi: "अजवाइन", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Green Peas (Boiled)', name_hi: "उबले हरी मटर", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Crushed Coriander Seeds & Cumin', name_hi: "कुटा हुआ साबुत धनिया और जीरा", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Amchur (Dry Mango Powder) or Anardana', name_hi: "अमचूर पाउडर या अनारदाना", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', name_hi: "गरम मसाला और कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Finely Chopped Green Chilies & Ginger', name_hi: "बारीक कटी हरी मिर्च और अदरक", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Oil for Deep Frying', name_hi: "तलने के लिए तेल", quantity: 500, unit: 'ml', category: 'Pantry' }
     ],
     steps: [
       {
@@ -757,12 +757,12 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores exceptionally well in an airtight box at cool room temperature for up to 10 days, or refrigerated for up to 3 weeks.'
     },
     ingredients: [
-      { name: 'Whole Cashew Nuts (Kaju)', quantity: 250, unit: 'g', category: 'Nuts' },
-      { name: 'Refined White Sugar', quantity: 150, unit: 'g', category: 'Pantry' },
-      { name: 'Water', quantity: 75, unit: 'ml', category: 'Pantry' },
-      { name: 'Cardamom Powder (Elaichi)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Desi Ghee (For Kneading)', quantity: 1, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Pure Edible Silver Leaf (Vark - Optional)', quantity: 2, unit: 'sheets', category: 'Special' }
+      { name: 'Whole Cashew Nuts (Kaju)', name_hi: "साबुत काजू", quantity: 250, unit: 'g', category: 'Nuts' },
+      { name: 'Refined White Sugar', name_hi: "चीनी", quantity: 150, unit: 'g', category: 'Pantry' },
+      { name: 'Water', name_hi: "पानी", quantity: 75, unit: 'ml', category: 'Pantry' },
+      { name: 'Cardamom Powder (Elaichi)', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Desi Ghee (For Kneading)', name_hi: "गूँथने के लिए देसी घी", quantity: 1, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Pure Edible Silver Leaf (Vark - Optional)', name_hi: "चाँदी का वर्क (खाने योग्य, वैकल्पिक)", quantity: 2, unit: 'sheets', category: 'Special' }
     ],
     steps: [
       {
@@ -885,12 +885,12 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores for up to 4 weeks at room temperature in a clean, airtight container. No refrigeration needed.'
     },
     ingredients: [
-      { name: 'Besan (Coarse Gram Flour / Ladoo Besan)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Pure Desi Ghee', quantity: 0.75, unit: 'cup', category: 'Dairy' },
-      { name: 'Tagar / Boora Sugar (Craggy Bura)', quantity: 1, unit: 'cup', category: 'Pantry' },
-      { name: 'Green Cardamom Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Slivered Almonds & Pistachios', quantity: 2, unit: 'tbsp', category: 'Nuts' },
-      { name: 'Milk or Water (For Danedar Splash)', quantity: 1, unit: 'tbsp', category: 'Dairy' }
+      { name: 'Besan (Coarse Gram Flour / Ladoo Besan)', name_hi: "मोटा बेसन (लड्डू बेसन)", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Pure Desi Ghee', name_hi: "शुद्ध देसी घी", quantity: 0.75, unit: 'cup', category: 'Dairy' },
+      { name: 'Tagar / Boora Sugar (Craggy Bura)', name_hi: "तगार / दानेदार बूरा", quantity: 1, unit: 'cup', category: 'Pantry' },
+      { name: 'Green Cardamom Powder', name_hi: "हरी इलायची पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Slivered Almonds & Pistachios', name_hi: "बादाम और पिस्ता की कतरन", quantity: 2, unit: 'tbsp', category: 'Nuts' },
+      { name: 'Milk or Water (For Danedar Splash)', name_hi: "दूध या पानी (दानेदार बनाने के लिए)", quantity: 1, unit: 'tbsp', category: 'Dairy' }
     ],
     steps: [
       {
@@ -1013,15 +1013,15 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stays fresh in a sealed tin for up to 10 days at cool room temperature.'
     },
     ingredients: [
-      { name: 'Maida (Flour for Pastry)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Pure Desi Ghee (Moyan)', quantity: 3.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Khoya / Mawa (Crumbled)', quantity: 250, unit: 'g', category: 'Dairy' },
-      { name: 'Desiccated Coconut (Dry Nariyal)', quantity: 0.5, unit: 'cup', category: 'Pantry' },
-      { name: 'Powdered Sugar or Boora', quantity: 0.75, unit: 'cup', category: 'Pantry' },
-      { name: 'Chopped Almonds, Cashews, Pistachios', quantity: 3, unit: 'tbsp', category: 'Nuts' },
-      { name: 'Green Cardamom Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Chironji & Raisins (Kishmish)', quantity: 1.5, unit: 'tbsp', category: 'Nuts' },
-      { name: 'Oil or Ghee for Frying', quantity: 500, unit: 'ml', category: 'Pantry' }
+      { name: 'Maida (Flour for Pastry)', name_hi: "मैदा (पपड़ी/आटे के लिए)", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Pure Desi Ghee (Moyan)', name_hi: "शुद्ध देसी घी (मोयन के लिए)", quantity: 3.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Khoya / Mawa (Crumbled)', name_hi: "ताज़ा खोया / मावा (चूरा किया हुआ)", quantity: 250, unit: 'g', category: 'Dairy' },
+      { name: 'Desiccated Coconut (Dry Nariyal)', name_hi: "नारियल का बुरादा (सूखा नारियल)", quantity: 0.5, unit: 'cup', category: 'Pantry' },
+      { name: 'Powdered Sugar or Boora', name_hi: "पिसी चीनी या बूरा", quantity: 0.75, unit: 'cup', category: 'Pantry' },
+      { name: 'Chopped Almonds, Cashews, Pistachios', name_hi: "कटे हुए बादाम, काजू और पिस्ता", quantity: 3, unit: 'tbsp', category: 'Nuts' },
+      { name: 'Green Cardamom Powder', name_hi: "हरी इलायची पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Chironji & Raisins (Kishmish)', name_hi: "चिरौंजी और किशमिश", quantity: 1.5, unit: 'tbsp', category: 'Nuts' },
+      { name: 'Oil or Ghee for Frying', name_hi: "तलने के लिए तेल या घी", quantity: 500, unit: 'ml', category: 'Pantry' }
     ],
     steps: [
       {
@@ -1147,17 +1147,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Tastes divine when chilled! Stores in the fridge for up to 24 hours. If curd rice thickens overnight, stir in 3-4 tbsp of cold milk before serving.'
     },
     ingredients: [
-      { name: 'Sona Masoori or Ponni Raw Rice', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Fresh Thick Curd / Yogurt', quantity: 1.5, unit: 'cups', category: 'Dairy' },
-      { name: 'Fresh Milk (Cools & Prevents Souring)', quantity: 0.5, unit: 'cup', category: 'Dairy' },
-      { name: 'Desi Ghee or Sesame Oil', quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Mustard Seeds (Rai)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Urad Dal (Split Black Gram)', quantity: 1, unit: 'tsp', category: 'Lentils' },
-      { name: 'Hing (Asafoetida)', quantity: 0.25, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Ginger (Finely Minced)', quantity: 1, unit: 'tsp', category: 'Vegetables' },
-      { name: 'Green Chilies (Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Curry Leaves', quantity: 10, unit: 'piece', category: 'Herbs' },
-      { name: 'Fresh Pomegranate Arils for Garnish', quantity: 3, unit: 'tbsp', category: 'Fruits' }
+      { name: 'Sona Masoori or Ponni Raw Rice', name_hi: "सोना मसूरी या पोन्नी कच्चा चावल", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Fresh Thick Curd / Yogurt', name_hi: "ताज़ा गाढ़ा दही", quantity: 1.5, unit: 'cups', category: 'Dairy' },
+      { name: 'Fresh Milk (Cools & Prevents Souring)', name_hi: "ताज़ा दूध", quantity: 0.5, unit: 'cup', category: 'Dairy' },
+      { name: 'Desi Ghee or Sesame Oil', name_hi: "देसी घी या तिल का तेल", quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Mustard Seeds (Rai)', name_hi: "राई (सरसों दाना)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Urad Dal (Split Black Gram)', name_hi: "उड़द दाल", quantity: 1, unit: 'tsp', category: 'Lentils' },
+      { name: 'Hing (Asafoetida)', name_hi: "हींग", quantity: 0.25, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Ginger (Finely Minced)', name_hi: "ताज़ा अदरक (बारीक कटा हुआ)", quantity: 1, unit: 'tsp', category: 'Vegetables' },
+      { name: 'Green Chilies (Finely Chopped)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Curry Leaves', name_hi: "ताज़े करी पत्ते", quantity: 10, unit: 'piece', category: 'Herbs' },
+      { name: 'Fresh Pomegranate Arils for Garnish', name_hi: "सजाने के लिए ताज़े अनार के दाने", quantity: 3, unit: 'tbsp', category: 'Fruits' }
     ],
     steps: [
       {
@@ -1283,16 +1283,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Chole taste even better the next day as spices infuse into the chickpeas! Keeps well for up to 4 days refrigerated.'
     },
     ingredients: [
-      { name: 'Kabuli Chana (Chickpeas, Soaked Overnight)', quantity: 2, unit: 'cups', category: 'Lentils' },
-      { name: 'Tea Bags (For Dark Rich Color)', quantity: 2, unit: 'tea bags', category: 'Pantry' },
-      { name: 'Onions (Finely Pureed or Grated)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomato Puree', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Desi Ghee or Mustard Oil', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Amritsari Chole Masala', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Amchur (Dry Mango Powder)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi & Slit Green Chilies', quantity: 1, unit: 'tbsp', category: 'Herbs' },
-      { name: 'Whole Spices (Black Cardamom, Cinnamon, Bay Leaf)', quantity: 1, unit: 'tbsp', category: 'Spices' }
+      { name: 'Kabuli Chana (Chickpeas, Soaked Overnight)', name_hi: "काबुली चना (रात भर भिगोया हुआ)", quantity: 2, unit: 'cups', category: 'Lentils' },
+      { name: 'Tea Bags (For Dark Rich Color)', name_hi: "टी बैग (गहरे रंग के लिए)", quantity: 2, unit: 'tea bags', category: 'Pantry' },
+      { name: 'Onions (Finely Pureed or Grated)', name_hi: "प्याज़ (बारीक पिसा या कद्दूकस किया)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomato Puree', name_hi: "टमाटर प्यूरी", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Desi Ghee or Mustard Oil', name_hi: "देसी घी या सरसों का तेल", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Amritsari Chole Masala', name_hi: "अमृतसरी छोले मसाला", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Amchur (Dry Mango Powder)', name_hi: "अमचूर पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi & Slit Green Chilies', name_hi: "कसूरी मेथी और चीरा लगी हरी मिर्च", quantity: 1, unit: 'tbsp', category: 'Herbs' },
+      { name: 'Whole Spices (Black Cardamom, Cinnamon, Bay Leaf)', name_hi: "खड़े मसाले (बड़ी इलायची, दालचीनी, तेजपत्ता)", quantity: 1, unit: 'tbsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -1418,17 +1418,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores in an airtight container in the fridge for up to 3 days. Reheat on low flame in a covered pan with 2 tablespoons of water.'
     },
     ingredients: [
-      { name: 'Potatoes (Aloo - Cut into medium wedges)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Cauliflower (Gobhi - Cut into medium florets)', quantity: 2.5, unit: 'cups', category: 'Vegetables' },
-      { name: 'Green Peas (Matar - Fresh or Frozen)', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste (Freshly crushed)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Mustard Oil or Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili & Turmeric Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Coriander (Dhaniya)', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+      { name: 'Potatoes (Aloo - Cut into medium wedges)', name_hi: "आलू (मध्यम टुकड़ों में कटे)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Cauliflower (Gobhi - Cut into medium florets)', name_hi: "फूलगोभी (मध्यम फूलों में कटी)", quantity: 2.5, unit: 'cups', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Fresh or Frozen)', name_hi: "हरी मटर (ताज़ी या फ्रोज़न)", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly crushed)', name_hi: "अदरक-लहसुन का पेस्ट (ताज़ा कुटा हुआ)", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Mustard Oil or Desi Ghee', name_hi: "सरसों का तेल या देसी घी", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili & Turmeric Powder', name_hi: "कश्मीरी लाल मिर्च और हल्दी पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', name_hi: "गरम मसाला और कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander (Dhaniya)', name_hi: "ताज़ा हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -1554,16 +1554,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores well in the fridge for up to 3 days. Reheat gently with 2 tablespoons of warm milk or water to adjust gravy consistency.'
     },
     ingredients: [
-      { name: 'Fresh Paneer (Cottage Cheese - Cut into 1-inch cubes)', quantity: 300, unit: 'g', category: 'Dairy' },
-      { name: 'Green Peas (Matar - Sweet & Tender)', quantity: 1.5, unit: 'cups', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Pureed)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onions (Pyaz - Finely Chopped or Pureed)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Cashews (Kaju - Soaked & ground)', quantity: 12, unit: 'piece', category: 'Nuts' },
-      { name: 'Ginger-Garlic Paste', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Desi Ghee or Butter', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Cream (Malai)', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Kashmiri Chili & Coriander Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Fresh Paneer (Cottage Cheese - Cut into 1-inch cubes)', name_hi: "ताज़ा पनीर (1 इंच के टुकड़ों में कटा)", quantity: 300, unit: 'g', category: 'Dairy' },
+      { name: 'Green Peas (Matar - Sweet & Tender)', name_hi: "मीठी और नरम हरी मटर", quantity: 1.5, unit: 'cups', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Pureed)', name_hi: "टमाटर (पिसे हुए)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onions (Pyaz - Finely Chopped or Pureed)', name_hi: "प्याज़ (बारीक कटा या पिसा हुआ)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Cashews (Kaju - Soaked & ground)', name_hi: "काजू (भीगे और पिसे हुए)", quantity: 12, unit: 'piece', category: 'Nuts' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Desi Ghee or Butter', name_hi: "देसी घी या मक्खन", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Cream (Malai)', name_hi: "ताज़ी क्रीम (मलाई)", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Kashmiri Chili & Coriander Powder', name_hi: "कश्मीरी मिर्च और धनिया पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', name_hi: "गरम मसाला और कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -1689,16 +1689,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best enjoyed fresh. Can be refrigerated for up to 2 days. Reheat on low flame; avoid boiling which discolors the spinach greens.'
     },
     ingredients: [
-      { name: 'Fresh Spinach Leaves (Palak - Washed & stemmed)', quantity: 350, unit: 'g', category: 'Vegetables' },
-      { name: 'Fresh Paneer (Cut into 1-inch cubes)', quantity: 250, unit: 'g', category: 'Dairy' },
-      { name: 'Garlic (Lahsun - Finely sliced for tadka)', quantity: 8, unit: 'cloves', category: 'Vegetables' },
-      { name: 'Onion (Pyaz - Finely Minced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Chilies (Hari Mirch)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee or Butter', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Cream', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Kasuri Methi & Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Fresh Spinach Leaves (Palak - Washed & stemmed)', name_hi: "ताज़े पालक के पत्ते (धुले और डंठल हटाए हुए)", quantity: 350, unit: 'g', category: 'Vegetables' },
+      { name: 'Fresh Paneer (Cut into 1-inch cubes)', name_hi: "ताज़ा पनीर (1 इंच के टुकड़ों में कटा)", quantity: 250, unit: 'g', category: 'Dairy' },
+      { name: 'Garlic (Lahsun - Finely sliced for tadka)', name_hi: "लहसुन (तड़के के लिए बारीक कटा)", quantity: 8, unit: 'cloves', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Minced)', name_hi: "प्याज़ (बेहद बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Chilies (Hari Mirch)', name_hi: "हरी मिर्च", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee or Butter', name_hi: "देसी घी या मक्खन", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Cream', name_hi: "ताज़ी क्रीम", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Kasuri Methi & Garam Masala', name_hi: "कसूरी मेथी और गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -1824,16 +1824,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores in the fridge for up to 2 days. Reheat uncovered in an open pan on medium flame to retain crispness.'
     },
     ingredients: [
-      { name: 'Fresh Tender Okra (Bhindi - Washed, dried & cut into 1-inch pieces)', quantity: 400, unit: 'g', category: 'Vegetables' },
-      { name: 'Onions (Pyaz - 1 finely chopped, 1 cut into large petals)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic (Adrak-Lahsun - Minced)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Mustard Oil or Cooking Oil', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Amchur (Dry Mango Powder)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Ajwain (Carom Seeds)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Cumin & Fennel Seeds (Jeera & Saunf)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Chili & Turmeric', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Fresh Tender Okra (Bhindi - Washed, dried & cut into 1-inch pieces)', name_hi: "ताज़ी नरम भिंडी (धुली, सुखाई और 1 इंच कटी हुई)", quantity: 400, unit: 'g', category: 'Vegetables' },
+      { name: 'Onions (Pyaz - 1 finely chopped, 1 cut into large petals)', name_hi: "प्याज़ (1 बारीक कटा, 1 बड़ी पंखुड़ियों में कटा)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic (Adrak-Lahsun - Minced)', name_hi: "अदरक-लहसुन (बारीक कटा हुआ)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Mustard Oil or Cooking Oil', name_hi: "सरसों का तेल या सामान्य तेल", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Amchur (Dry Mango Powder)', name_hi: "अमचूर पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Ajwain (Carom Seeds)', name_hi: "अजवाइन", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Cumin & Fennel Seeds (Jeera & Saunf)', name_hi: "जीरा और सौंफ", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Chili & Turmeric', name_hi: "कश्मीरी मिर्च और हल्दी", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', name_hi: "गरम मसाला और कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -1959,16 +1959,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores well for up to 3 days in the fridge. Reheat in a pan on medium flame with a small spoonful of mustard oil or ghee.'
     },
     ingredients: [
-      { name: 'Large Bharta Eggplant (Baingan - Shiny & lightweight)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Garlic Cloves (To insert into slits)', quantity: 6, unit: 'cloves', category: 'Vegetables' },
-      { name: 'Green Peas (Matar - Sweet & Tender)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Onions (Pyaz - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Chilies (Hari Mirch - Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Mustard Oil (Sarson ka Tel)', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Chili & Turmeric', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Fresh Coriander', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Large Bharta Eggplant (Baingan - Shiny & lightweight)', name_hi: "बड़ा भरता बैंगन (चमकदार और हल्का)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Garlic Cloves (To insert into slits)', name_hi: "लहसुन की कलियाँ (चीरे में लगाने के लिए)", quantity: 6, unit: 'cloves', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Sweet & Tender)', name_hi: "मीठी और नरम हरी मटर", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Onions (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Chilies (Hari Mirch - Chopped)', name_hi: "हरी मिर्च (कटी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Mustard Oil (Sarson ka Tel)', name_hi: "सरसों का तेल", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Chili & Turmeric', name_hi: "कश्मीरी मिर्च और हल्दी", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Fresh Coriander', name_hi: "गरम मसाला और ताज़ा हरा धनिया", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2091,18 +2091,18 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stores in the fridge for up to 3 days in a sealed container. Reheat in a saucepan on low heat with 2 tablespoons of warm milk or water.'
     },
     ingredients: [
-      { name: 'Cauliflower (Gobhi - Cut into small florets)', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Carrots (Gajar - Diced into 1/2-inch cubes)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'French Beans (Cut into 1-inch pieces)', quantity: 0.75, unit: 'cup', category: 'Vegetables' },
-      { name: 'Green Peas (Matar)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Capsicum (Shimla Mirch - Diced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Paneer (Cut into small cubes)', quantity: 150, unit: 'g', category: 'Dairy' },
-      { name: 'Onion (Pyaz - Pureed or Finely Minced)', quantity: 1.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Pureed)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee or Butter', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Cream', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Kasuri Methi & Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Shahi Jeera & Ginger-Garlic Paste', quantity: 1.5, unit: 'tbsp', category: 'Spices' }
+      { name: 'Cauliflower (Gobhi - Cut into small florets)', name_hi: "फूलगोभी (छोटे फूलों में कटी)", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Carrots (Gajar - Diced into 1/2-inch cubes)', name_hi: "गाजर (आधा इंच के टुकड़ों में कटी)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'French Beans (Cut into 1-inch pieces)', name_hi: "फ्रेंच बीन्स (1 इंच के टुकड़ों में कटी)", quantity: 0.75, unit: 'cup', category: 'Vegetables' },
+      { name: 'Green Peas (Matar)', name_hi: "हरी मटर", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Capsicum (Shimla Mirch - Diced)', name_hi: "शिमला मिर्च (छोटे टुकड़ों में कटी)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Paneer (Cut into small cubes)', name_hi: "पनीर (छोटे टुकड़ों में कटा)", quantity: 150, unit: 'g', category: 'Dairy' },
+      { name: 'Onion (Pyaz - Pureed or Finely Minced)', name_hi: "प्याज़ (पिसा या बारीक कटा हुआ)", quantity: 1.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Pureed)', name_hi: "टमाटर (पिसे हुए)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee or Butter', name_hi: "देसी घी या मक्खन", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Cream', name_hi: "ताज़ी क्रीम", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Kasuri Methi & Garam Masala', name_hi: "कसूरी मेथी और गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Shahi Jeera & Ginger-Garlic Paste', name_hi: "शाही जीरा और अदरक-लहसुन पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -2228,17 +2228,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best enjoyed fresh and crisp off the tawa. If packing for tiffin, wrap loosely in butter paper. Reheat on a dry tawa for 1-2 minutes to restore crisp edges.'
     },
     ingredients: [
-      { name: 'Gram Flour (Besan - Sifted)', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Fresh Paneer (Grated or Crumbled)', quantity: 100, unit: 'g', category: 'Dairy' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Chilies (Hari Mirch - Minced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Ginger (Adrak - Grated)', quantity: 1, unit: 'tsp', category: 'Vegetables' },
-      { name: 'Ajwain (Carom Seeds - Rubbed between palms)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Asafoetida (Hing) & Turmeric', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Chili Powder & Chaat Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Desi Ghee or Mustard Oil', quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Water (For pouring batter)', quantity: 0.75, unit: 'cup', category: 'Beverages' },
-      { name: 'Fresh Coriander (Finely Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Gram Flour (Besan - Sifted)', name_hi: "बेसन (छना हुआ)", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Fresh Paneer (Grated or Crumbled)', name_hi: "ताज़ा पनीर (कद्दूकस या चूरा किया हुआ)", quantity: 100, unit: 'g', category: 'Dairy' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Chilies (Hari Mirch - Minced)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Ginger (Adrak - Grated)', name_hi: "ताज़ा अदरक (कद्दूकस किया हुआ)", quantity: 1, unit: 'tsp', category: 'Vegetables' },
+      { name: 'Ajwain (Carom Seeds - Rubbed between palms)', name_hi: "अजवाइन (हथेलियों से मसली हुई)", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Asafoetida (Hing) & Turmeric', name_hi: "हींग और हल्दी", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Chili Powder & Chaat Masala', name_hi: "कश्मीरी मिर्च पाउडर और चाट मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Desi Ghee or Mustard Oil', name_hi: "देसी घी या सरसों का तेल", quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Water (For pouring batter)', name_hi: "पानी (घोल को सही गाढ़ा करने के लिए)", quantity: 0.75, unit: 'cup', category: 'Beverages' },
+      { name: 'Fresh Coriander (Finely Chopped)', name_hi: "ताज़ा हरा धनिया (बारीक कटा)", quantity: 2, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2364,20 +2364,20 @@ const RAW_RECIPES = [
       storage_and_reheating: 'The starch in hand-broken potatoes naturally thickens the gravy as it rests. Stores in the fridge for up to 3 days. Reheat on low flame with 1/4 cup boiling water to restore flowing rassa consistency.'
     },
     ingredients: [
-      { name: 'Potatoes (Aloo - Boiled & Hand-Crushed)', quantity: 4, unit: 'piece', category: 'Vegetables' },
-      { name: 'Country Tomatoes (Desi Tamatar - Finely Chopped)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger (Adrak - Grated or Minced)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Green Chilies (Hari Mirch - Slit)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Mustard Oil (Sarson ka Tel) or Desi Ghee', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera) & Fennel (Saunf)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Coriander Seeds (Sabut Dhaniya - Coarsely Crushed)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Strong Asafoetida (Hing)', quantity: 0.25, unit: 'tsp', category: 'Spices' },
-      { name: 'Turmeric & Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Coriander Powder & Dry Mango Powder (Amchur)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Kasuri Methi & Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Black Salt (Kala Namak) & Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Water (For rich gravy)', quantity: 2, unit: 'cups', category: 'Beverages' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 0.5, unit: 'cup', category: 'Herbs' }
+      { name: 'Potatoes (Aloo - Boiled & Hand-Crushed)', name_hi: "उबले आलू (हाथ से फोड़े हुए)", quantity: 4, unit: 'piece', category: 'Vegetables' },
+      { name: 'Country Tomatoes (Desi Tamatar - Finely Chopped)', name_hi: "देसी टमाटर (बारीक कटे हुए)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger (Adrak - Grated or Minced)', name_hi: "अदरक (कद्दूकस या बारीक कटी)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Green Chilies (Hari Mirch - Slit)', name_hi: "हरी मिर्च (चीरा लगी हुई)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Mustard Oil (Sarson ka Tel) or Desi Ghee', name_hi: "सरसों का तेल या देसी घी", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera) & Fennel (Saunf)', name_hi: "जीरा और सौंफ", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Coriander Seeds (Sabut Dhaniya - Coarsely Crushed)', name_hi: "साबुत धनिया (दरदरा कुटा हुआ)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Strong Asafoetida (Hing)', name_hi: "तेज़ हींग", quantity: 0.25, unit: 'tsp', category: 'Spices' },
+      { name: 'Turmeric & Kashmiri Red Chili Powder', name_hi: "हल्दी और कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder & Dry Mango Powder (Amchur)', name_hi: "धनिया पाउडर और अमचूर", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Kasuri Methi & Garam Masala', name_hi: "कसूरी मेथी और गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Black Salt (Kala Namak) & Salt', name_hi: "काला नमक और सादा नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Water (For rich gravy)', name_hi: "पानी (ग्रेवी के लिए)", quantity: 2, unit: 'cups', category: 'Beverages' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 0.5, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2503,17 +2503,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Stays soft in children\'s lunchboxes for up to 6 hours wrapped in parchment paper. To reheat, warm for 1 minute on a hot tawa with 1/4 tsp pure ghee.'
     },
     ingredients: [
-      { name: 'Fine Semolina (Suji / Rava)', quantity: 1.5, unit: 'cups', category: 'Grains' },
-      { name: 'Fresh Lemon Juice (Curd Replacement)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Warm Water (To hydrate suji)', quantity: 1.25, unit: 'cups', category: 'Beverages' },
-      { name: 'Baking Soda or Fruit Salt (Eno)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomato (Tamatar - Deseeded & Diced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Carrot (Gajar - Grated)', quantity: 0.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Chilies & Ginger (Minced)', quantity: 1.5, unit: 'tsp', category: 'Vegetables' },
-      { name: 'Mustard Seeds (Rai) & Curry Leaves', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Cooking Oil or Desi Ghee', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Coriander (Chopped) & Salt', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Fine Semolina (Suji / Rava)', name_hi: "बारीक सूजी / रवा", quantity: 1.5, unit: 'cups', category: 'Grains' },
+      { name: 'Fresh Lemon Juice (Curd Replacement)', name_hi: "ताज़ा नींबू का रस (दही के विकल्प में)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Warm Water (To hydrate suji)', name_hi: "गुनगुना पानी (सूजी भिगोने के लिए)", quantity: 1.25, unit: 'cups', category: 'Beverages' },
+      { name: 'Baking Soda or Fruit Salt (Eno)', name_hi: "बेकिंग सोडा या इनो (फ्रूट सॉल्ट)", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomato (Tamatar - Deseeded & Diced)', name_hi: "टमाटर (बीज निकालकर कटे हुए)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Carrot (Gajar - Grated)', name_hi: "गाजर (कद्दूकस की हुई)", quantity: 0.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Chilies & Ginger (Minced)', name_hi: "हरी मिर्च और अदरक (बारीक कटी)", quantity: 1.5, unit: 'tsp', category: 'Vegetables' },
+      { name: 'Mustard Seeds (Rai) & Curry Leaves', name_hi: "राई और करी पत्ते", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Cooking Oil or Desi Ghee', name_hi: "तेल या देसी घी", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Coriander (Chopped) & Salt', name_hi: "ताज़ा हरा धनिया (कटा) और नमक", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2639,19 +2639,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Yellow dal thickens significantly as it cools due to released lentil starches. Keeps refrigerated for 3 days. Reheat on low flame with 1/2 cup boiling water, then give a mini fresh ghee tadka for instant freshness.'
     },
     ingredients: [
-      { name: 'Split Pigeon Peas (Toor / Arhar Dal)', quantity: 0.75, unit: 'cup', category: 'Grains' },
-      { name: 'Yellow Petite Lentils (Dhuli Moong Dal)', quantity: 0.25, unit: 'cup', category: 'Grains' },
-      { name: 'Garlic Cloves (Lahsun - Sliced Thin)', quantity: 8, unit: 'cloves', category: 'Vegetables' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger & Green Chilies (Slit)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Desi Cow Ghee', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera) & Strong Hing', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Dry Kashmiri Red Chilies', quantity: 2, unit: 'piece', category: 'Spices' },
-      { name: 'Turmeric & Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Coriander Powder & Kasuri Methi', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Water (For cooking & adjusting)', quantity: 3, unit: 'cups', category: 'Beverages' },
-      { name: 'Fresh Lemon Juice & Coriander', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Split Pigeon Peas (Toor / Arhar Dal)', name_hi: "अरहर / तुअर दाल", quantity: 0.75, unit: 'cup', category: 'Grains' },
+      { name: 'Yellow Petite Lentils (Dhuli Moong Dal)', name_hi: "धुली मूंग दाल", quantity: 0.25, unit: 'cup', category: 'Grains' },
+      { name: 'Garlic Cloves (Lahsun - Sliced Thin)', name_hi: "लहसुन की कलियाँ (पतली कटी हुई)", quantity: 8, unit: 'cloves', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger & Green Chilies (Slit)', name_hi: "अदरक और हरी मिर्च (चीरा लगी हुई)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Desi Cow Ghee', name_hi: "देसी गाय का घी", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera) & Strong Hing', name_hi: "जीरा और तेज़ हींग", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Dry Kashmiri Red Chilies', name_hi: "साबुत सूखी कश्मीरी लाल मिर्च", quantity: 2, unit: 'piece', category: 'Spices' },
+      { name: 'Turmeric & Kashmiri Red Chili Powder', name_hi: "हल्दी और कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder & Kasuri Methi', name_hi: "धनिया पाउडर और कसूरी मेथी", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Water (For cooking & adjusting)', name_hi: "पानी (पकाने और ग्रेवी के लिए)", quantity: 3, unit: 'cups', category: 'Beverages' },
+      { name: 'Fresh Lemon Juice & Coriander', name_hi: "ताज़ा नींबू का रस और हरा धनिया", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2777,19 +2777,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Maggi noodles are best enjoyed steaming hot straight from the pan. Reheating makes instant noodles soggy; if reheating is necessary, add 3 tablespoons of hot water and microwave for 45 seconds.'
     },
     ingredients: [
-      { name: 'Maggi 2-Minute Noodles', quantity: 2, unit: 'packs', category: 'Grains' },
-      { name: 'Tastemaker Seasoning Packets', quantity: 2, unit: 'sachets', category: 'Spices' },
-      { name: 'Peanuts (Moongphali - Roasted crunchy)', quantity: 3, unit: 'tbsp', category: 'Spices' },
-      { name: 'Butter or Desi Ghee', quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomato (Tamatar - Finely Diced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Capsicum (Shimla Mirch - Diced)', quantity: 0.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Peas (Matar - Sweet & Tender)', quantity: 0.25, unit: 'cup', category: 'Vegetables' },
-      { name: 'Green Chili (Hari Mirch - Minced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Turmeric & Kashmiri Chili Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Chaat Masala & Garam Masala', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Water (For saucy street consistency)', quantity: 2.25, unit: 'cups', category: 'Beverages' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Maggi 2-Minute Noodles', name_hi: "मैगी 2-मिनट नूडल्स", quantity: 2, unit: 'packs', category: 'Grains' },
+      { name: 'Tastemaker Seasoning Packets', name_hi: "टेस्टमेकर मसाला पैकेट", quantity: 2, unit: 'sachets', category: 'Spices' },
+      { name: 'Peanuts (Moongphali - Roasted crunchy)', name_hi: "भुनी हुई कुरकुरी मूंगफली", quantity: 3, unit: 'tbsp', category: 'Spices' },
+      { name: 'Butter or Desi Ghee', name_hi: "मक्खन या देसी घी", quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomato (Tamatar - Finely Diced)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Capsicum (Shimla Mirch - Diced)', name_hi: "शिमला मिर्च (छोटे टुकड़ों में कटी)", quantity: 0.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Sweet & Tender)', name_hi: "मीठी और नरम हरी मटर", quantity: 0.25, unit: 'cup', category: 'Vegetables' },
+      { name: 'Green Chili (Hari Mirch - Minced)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Turmeric & Kashmiri Chili Powder', name_hi: "हल्दी और कश्मीरी मिर्च पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Chaat Masala & Garam Masala', name_hi: "चाट मसाला और गरम मसाला", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Water (For saucy street consistency)', name_hi: "पानी (स्ट्रीट स्टाइल ग्रेवी के लिए)", quantity: 2.25, unit: 'cups', category: 'Beverages' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 2, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -2915,19 +2915,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best enjoyed immediately off the tawa while sizzling hot. Leftovers store in an airtight container for up to 2 days. Reheat on a hot dry tawa for 2 minutes to restore blistered edges.'
     },
     ingredients: [
-      { name: 'Fresh Malai Paneer (Cut into 1.5-inch thick cubes)', quantity: 300, unit: 'g', category: 'Dairy' },
-      { name: 'Thick Hung Curd (Hung in muslin for 20 mins)', quantity: 0.75, unit: 'cup', category: 'Dairy' },
-      { name: 'Roasted Gram Flour (Bhuna Besan - Slow toasted)', quantity: 2, unit: 'tbsp', category: 'Grains' },
-      { name: 'Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked)', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Capsicum (Shimla Mirch - Cut into squares)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Red Onion (Pyaz - Separated into square petals)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomato (Tamatar - Firm, deseeded & cubed)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste (Freshly crushed)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Kashmiri Red Chili Powder & Turmeric', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Toasted & crushed) & Garam Masala', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Ajwain (Carom seeds - Rubbed) & Chaat Masala', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Desi Ghee & Charcoal Briquette (For dhungar smoke)', quantity: 1, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Black Salt & Salt', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Fresh Malai Paneer (Cut into 1.5-inch thick cubes)', name_hi: "ताज़ा मलाई पनीर (1.5 इंच के टुकड़ों में कटा)", quantity: 300, unit: 'g', category: 'Dairy' },
+      { name: 'Thick Hung Curd (Hung in muslin for 20 mins)', name_hi: "गाढ़ा हंग कर्ड (20 मिनट कपड़े में बंधा)", quantity: 0.75, unit: 'cup', category: 'Dairy' },
+      { name: 'Roasted Gram Flour (Bhuna Besan - Slow toasted)', name_hi: "धीमी आंच पर भुना बेसन", quantity: 2, unit: 'tbsp', category: 'Grains' },
+      { name: 'Cold-Pressed Mustard Oil (Sarson ka Tel - Smoked)', name_hi: "कच्ची घानी सरसों का तेल (धुआँ निकाला हुआ)", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Capsicum (Shimla Mirch - Cut into squares)', name_hi: "शिमला मिर्च (चौकोर टुकड़ों में कटी)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Red Onion (Pyaz - Separated into square petals)', name_hi: "लाल प्याज़ (चौकोर पंखुड़ियों में अलग किया)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomato (Tamatar - Firm, deseeded & cubed)', name_hi: "टमाटर (सख़्त, बीज निकालकर टुकड़ों में कटे)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly crushed)', name_hi: "अदरक-लहसुन का पेस्ट (ताज़ा कुटा हुआ)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Kashmiri Red Chili Powder & Turmeric', name_hi: "कश्मीरी लाल मिर्च पाउडर और हल्दी", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Toasted & crushed) & Garam Masala', name_hi: "भुनी-मसली कसूरी मेथी और गरम मसाला", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Ajwain (Carom seeds - Rubbed) & Chaat Masala', name_hi: "अजवाइन (मसली हुई) और चाट मसाला", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Desi Ghee & Charcoal Briquette (For dhungar smoke)', name_hi: "देसी घी और कोयले का टुकड़ा (धुंगार के लिए)", quantity: 1, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Black Salt & Salt', name_hi: "काला नमक और सादा नमक", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -3053,19 +3053,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Because the filling is roasted completely dry, these kachoris stay fresh at room temperature for up to 7 days in an airtight container! To reheat, bake or air fry at 160°C for 5 minutes; never microwave.'
     },
     ingredients: [
-      { name: 'All-Purpose Flour (Maida - Sifted)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Pure Desi Ghee (Melted warm for moyan)', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Yellow Split Moong Dal (Soaked 2 hours & pulsed)', quantity: 0.5, unit: 'cup', category: 'Grains' },
-      { name: 'Gram Flour (Besan - To absorb filling moisture)', quantity: 2, unit: 'tbsp', category: 'Grains' },
-      { name: 'Fennel Seeds (Saunf - Coarsely crushed)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Whole Coriander Seeds (Sabut Dhaniya - Coarsely crushed)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Strong Asafoetida (Hing)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Ginger & Green Chili Paste', quantity: 1, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Garam Masala & Dry Mango Powder (Amchur)', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili & Turmeric', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Cold Water (To knead semi-soft pliable dough)', quantity: 0.6, unit: 'cup', category: 'Beverages' },
-      { name: 'Cooking Oil or Ghee (For slow deep-frying)', quantity: 3, unit: 'cups', category: 'Dairy' },
-      { name: 'Salt & Ajwain', quantity: 1.5, unit: 'tsp', category: 'Spices' }
+      { name: 'All-Purpose Flour (Maida - Sifted)', name_hi: "मैदा (छना हुआ)", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Pure Desi Ghee (Melted warm for moyan)', name_hi: "शुद्ध देसी घी (मोयन के लिए गुनगुना पिघला)", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Yellow Split Moong Dal (Soaked 2 hours & pulsed)', name_hi: "धुली मूंग दाल (2 घंटे भीगी और दरदरी पिसी)", quantity: 0.5, unit: 'cup', category: 'Grains' },
+      { name: 'Gram Flour (Besan - To absorb filling moisture)', name_hi: "बेसन (भरावन की नमी सोखने के लिए)", quantity: 2, unit: 'tbsp', category: 'Grains' },
+      { name: 'Fennel Seeds (Saunf - Coarsely crushed)', name_hi: "सौंफ (दरदरी कुटी हुई)", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Whole Coriander Seeds (Sabut Dhaniya - Coarsely crushed)', name_hi: "साबुत धनिया (दरदरा कुटा हुआ)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Strong Asafoetida (Hing)', name_hi: "तेज़ हींग", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Ginger & Green Chili Paste', name_hi: "अदरक और हरी मिर्च का पेस्ट", quantity: 1, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Garam Masala & Dry Mango Powder (Amchur)', name_hi: "गरम मसाला और अमचूर पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili & Turmeric', name_hi: "कश्मीरी लाल मिर्च और हल्दी", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Cold Water (To knead semi-soft pliable dough)', name_hi: "ठंडा पानी (नरम आटा गूँथने के लिए)", quantity: 0.6, unit: 'cup', category: 'Beverages' },
+      { name: 'Cooking Oil or Ghee (For slow deep-frying)', name_hi: "धीमी आंच पर तलने के लिए तेल या घी", quantity: 3, unit: 'cups', category: 'Dairy' },
+      { name: 'Salt & Ajwain', name_hi: "नमक और अजवाइन", quantity: 1.5, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -3191,18 +3191,18 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Because leftover rice is already used, consume freshly made. Leftovers can be kept in the fridge for 24 hours. Reheat in a skillet on medium flame with 1 tsp butter and 1 tbsp water.'
     },
     ingredients: [
-      { name: 'Cooked Leftover Basmati Rice (Chilled & separated)', quantity: 3, unit: 'cups', category: 'Grains' },
-      { name: 'Salted Butter (Amul Butter)', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Boiled Potatoes (Aloo - Diced into small cubes)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onions (Pyaz - Finely chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Country Tomatoes (Tamatar - Finely chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Capsicum (Shimla Mirch - Finely diced for crunch)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Peas (Matar - Boiled or frozen)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Fresh Garlic & Kashmiri Chili Paste (Street style)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Pav Bhaji Masala Powder', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Cumin Seeds (Jeera) & Turmeric', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Hot Water (Street vendor secret splash)', quantity: 2, unit: 'tbsp', category: 'Beverages' },
-      { name: 'Fresh Coriander Leaves & Lemon Juice', quantity: 2, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Cooked Leftover Basmati Rice (Chilled & separated)', name_hi: "पके हुए बासमती चावल (ठंडे व खिले हुए)", quantity: 3, unit: 'cups', category: 'Grains' },
+      { name: 'Salted Butter (Amul Butter)', name_hi: "नमकीन मक्खन (अमूल बटर)", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Boiled Potatoes (Aloo - Diced into small cubes)', name_hi: "उबले आलू (छोटे टुकड़ों में कटे)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onions (Pyaz - Finely chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Country Tomatoes (Tamatar - Finely chopped)', name_hi: "देसी टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Capsicum (Shimla Mirch - Finely diced for crunch)', name_hi: "शिमला मिर्च (बारीक कटी हुई)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Boiled or frozen)', name_hi: "हरी मटर (उबली या फ्रोज़न)", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Fresh Garlic & Kashmiri Chili Paste (Street style)', name_hi: "ताज़ा लहसुन और कश्मीरी मिर्च पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Pav Bhaji Masala Powder', name_hi: "पाव भाजी मसाला पाउडर", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Cumin Seeds (Jeera) & Turmeric', name_hi: "जीरा और हल्दी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Hot Water (Street vendor secret splash)', name_hi: "गर्म पानी (स्ट्रीट स्टाइल तड़का छींटा)", quantity: 2, unit: 'tbsp', category: 'Beverages' },
+      { name: 'Fresh Coriander Leaves & Lemon Juice', name_hi: "ताज़ा हरा धनिया और नींबू का रस", quantity: 2, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -3328,17 +3328,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Pre-form shaped raw tikkis and keep refrigerated for up to 24 hours before frying. Reheat fried tikkis in an air fryer or on a dry tawa on medium heat for 3 minutes to restore that crackling crust.'
     },
     ingredients: [
-      { name: 'Starchy Potatoes (Aloo - Boiled & chilled 2 hours)', quantity: 4, unit: 'piece', category: 'Vegetables' },
-      { name: 'Thick Flattened Rice (Poha - Washed & drained)', quantity: 0.5, unit: 'cup', category: 'Grains' },
-      { name: 'Green Peas (Matar - Boiled & lightly mashed)', quantity: 0.75, unit: 'cup', category: 'Vegetables' },
-      { name: 'Fresh Ginger & Green Chilies (Minced)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Desi Ghee or Mustard Oil (For slow shallow frying)', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Roasted Cumin Powder (Bhuna Jeera) & Chaat Masala', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Black Salt (Kala Namak) & Dry Mango Powder (Amchur)', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Red Chili Powder & Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Chilled Thick Curd (Dahi - Whisked with sugar)', quantity: 1.5, unit: 'cups', category: 'Dairy' },
-      { name: 'Tangy Tamarind Chutney & Spicy Mint Chutney', quantity: 0.5, unit: 'cup', category: 'Beverages' },
-      { name: 'Fresh Coriander Leaves & Pomegranate Arils', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+      { name: 'Starchy Potatoes (Aloo - Boiled & chilled 2 hours)', name_hi: "उबले आलू (2 घंटे ठंडे किए हुए)", quantity: 4, unit: 'piece', category: 'Vegetables' },
+      { name: 'Thick Flattened Rice (Poha - Washed & drained)', name_hi: "मोटा पोहा (धुला और निथरा हुआ)", quantity: 0.5, unit: 'cup', category: 'Grains' },
+      { name: 'Green Peas (Matar - Boiled & lightly mashed)', name_hi: "हरी मटर (उबली और हल्की मैश की हुई)", quantity: 0.75, unit: 'cup', category: 'Vegetables' },
+      { name: 'Fresh Ginger & Green Chilies (Minced)', name_hi: "ताज़ा अदरक और हरी मिर्च (बारीक कटी)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Desi Ghee or Mustard Oil (For slow shallow frying)', name_hi: "धीमे शैलो फ्राई के लिए देसी घी या सरसों का तेल", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Roasted Cumin Powder (Bhuna Jeera) & Chaat Masala', name_hi: "भुना जीरा पाउडर और चाट मसाला", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Black Salt (Kala Namak) & Dry Mango Powder (Amchur)', name_hi: "काला नमक और अमचूर पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Red Chili Powder & Garam Masala', name_hi: "लाल मिर्च पाउडर और गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Chilled Thick Curd (Dahi - Whisked with sugar)', name_hi: "ताज़ा ठंडा गाढ़ा दही (चीनी डालकर फेंटा हुआ)", quantity: 1.5, unit: 'cups', category: 'Dairy' },
+      { name: 'Tangy Tamarind Chutney & Spicy Mint Chutney', name_hi: "खट्टी-मीठी इमली चटनी और तीखी पुदीना चटनी", quantity: 0.5, unit: 'cup', category: 'Beverages' },
+      { name: 'Fresh Coriander Leaves & Pomegranate Arils', name_hi: "ताज़ा हरा धनिया और अनार के दाने", quantity: 0.25, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -3464,18 +3464,18 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Steam-cooked atta momos stay soft for up to 24 hours in an airtight container. To reheat, steam over boiling water for 3 minutes or pan-fry in 1 tsp sesame oil for crispy kothe momos.'
     },
     ingredients: [
-      { name: 'Fine Whole Wheat Flour (Chakki Atta)', quantity: 1.5, unit: 'cups', category: 'Grains' },
-      { name: 'Cabbage (Patta Gobhi - Extremely finely minced)', quantity: 2, unit: 'cups', category: 'Vegetables' },
-      { name: 'Carrots (Gajar - Finely grated)', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Red Onion (Pyaz - Extremely finely minced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Capsicum (Shimla Mirch - Finely minced)', quantity: 0.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Garlic & Ginger (Minced)', quantity: 2, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Green Chilies & Fresh Coriander', quantity: 2, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Sesame Oil or Neutral Oil', quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fine Salt (or to taste)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Crushed Black Pepper', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Soy Sauce (Dark or light)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Water (For dough kneading & kadhai steaming)', quantity: 3, unit: 'cups', category: 'Beverages' }
+      { name: 'Fine Whole Wheat Flour (Chakki Atta)', name_hi: "गेहूँ का आटा (चक्की आटा)", quantity: 1.5, unit: 'cups', category: 'Grains' },
+      { name: 'Cabbage (Patta Gobhi - Extremely finely minced)', name_hi: "पत्तागोभी (बेहद बारीक कटी हुई)", quantity: 2, unit: 'cups', category: 'Vegetables' },
+      { name: 'Carrots (Gajar - Finely grated)', name_hi: "गाजर (बारीक कद्दूकस की हुई)", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Red Onion (Pyaz - Extremely finely minced)', name_hi: "लाल प्याज़ (बेहद बारीक कटा)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Capsicum (Shimla Mirch - Finely minced)', name_hi: "शिमला मिर्च (बेहद बारीक कटी हुई)", quantity: 0.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Garlic & Ginger (Minced)', name_hi: "ताज़ा लहसुन और अदरक (बारीक कटा)", quantity: 2, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Green Chilies & Fresh Coriander', name_hi: "हरी मिर्च और ताज़ा हरा धनिया", quantity: 2, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Sesame Oil or Neutral Oil', name_hi: "तिल का तेल या सामान्य तेल", quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fine Salt (or to taste)', name_hi: "नमक (स्वादानुसार)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Crushed Black Pepper', name_hi: "कुटी हुई काली मिर्च", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Soy Sauce (Dark or light)', name_hi: "सोया सॉस (डार्क या लाइट)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Water (For dough kneading & kadhai steaming)', name_hi: "पानी (आटा गूँथने और भाप के लिए)", quantity: 3, unit: 'cups', category: 'Beverages' }
     ],
     steps: [
       {
@@ -3601,17 +3601,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Store in an airtight container in the refrigerator for up to 24 hours. To reheat without clumping, sprinkle 1 tbsp of water over the pearls and steam covered on lowest heat for 4 minutes.'
     },
     ingredients: [
-      { name: 'Medium Sabudana (Tapioca Pearls)', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Roasted Peanuts (Coarsely Crushed)', quantity: 0.5, unit: 'cup', category: 'Nuts & Seeds' },
-      { name: 'Potatoes (Boiled, Peeled & Cubed)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Pure Cow Desi Ghee', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Green Chilies (Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Curry Leaves (Kadi Patta)', quantity: 10, unit: 'leaves', category: 'Herbs' },
-      { name: 'Sendha Namak (Rock Salt)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Sugar', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Lemon Juice', quantity: 1, unit: 'tbsp', category: 'Condiments' },
-      { name: 'Fresh Coriander Leaves (Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Medium Sabudana (Tapioca Pearls)', name_hi: "मध्यम आकार का साबूदाना", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Roasted Peanuts (Coarsely Crushed)', name_hi: "भुनी मूंगफली (दरदरी कुटी हुई)", quantity: 0.5, unit: 'cup', category: 'Nuts & Seeds' },
+      { name: 'Potatoes (Boiled, Peeled & Cubed)', name_hi: "उबले आलू (छिले और टुकड़ों में कटे)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Pure Cow Desi Ghee', name_hi: "शुद्ध गाय का देसी घी", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Green Chilies (Finely Chopped)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Curry Leaves (Kadi Patta)', name_hi: "ताज़े करी पत्ते", quantity: 10, unit: 'leaves', category: 'Herbs' },
+      { name: 'Sendha Namak (Rock Salt)', name_hi: "सेंधा नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Lemon Juice', name_hi: "ताज़ा नींबू का रस", quantity: 1, unit: 'tbsp', category: 'Condiments' },
+      { name: 'Fresh Coriander Leaves (Chopped)', name_hi: "ताज़ा हरा धनिया पत्ता (कटा)", quantity: 2, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -3737,18 +3737,18 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Cooled dal makhani keeps in the refrigerator for up to 4 days and tastes even deeper the next day. Reheat slowly on low flame with a splash of warm milk, stirring gently.'
     },
     ingredients: [
-      { name: 'Whole Black Urad Dal (Sabut Urad)', quantity: 1, unit: 'cup', category: 'Lentils & Pulses' },
-      { name: 'Dark Red Kidney Beans (Rajma)', quantity: 0.25, unit: 'cup', category: 'Lentils & Pulses' },
-      { name: 'Fresh Tomatoes (Finely Pureed)', quantity: 4, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste (Freshly Ground)', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'White Butter (Makhan) or Unsalted Butter', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Pure Desi Ghee', quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Toasted & Hand-Crushed)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fresh Cream (Malai)', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Salt', quantity: 1.25, unit: 'tsp', category: 'Spices' },
-      { name: 'Water', quantity: 4.5, unit: 'cups', category: 'Pantry Staples' }
+      { name: 'Whole Black Urad Dal (Sabut Urad)', name_hi: "साबुत काली उड़द दाल", quantity: 1, unit: 'cup', category: 'Lentils & Pulses' },
+      { name: 'Dark Red Kidney Beans (Rajma)', name_hi: "लाल राजमा", quantity: 0.25, unit: 'cup', category: 'Lentils & Pulses' },
+      { name: 'Fresh Tomatoes (Finely Pureed)', name_hi: "ताज़े टमाटर (बारीक पिसे हुए)", quantity: 4, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly Ground)', name_hi: "अदरक-लहसुन का पेस्ट (ताज़ा पिसा हुआ)", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'White Butter (Makhan) or Unsalted Butter', name_hi: "सफ़ेद मक्खन या बिना नमक का मक्खन", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Pure Desi Ghee', name_hi: "शुद्ध देसी घी", quantity: 1.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Toasted & Hand-Crushed)', name_hi: "कसूरी मेथी (भुनी और हाथ से मसली)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fresh Cream (Malai)', name_hi: "ताज़ी क्रीम (मलाई)", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1.25, unit: 'tsp', category: 'Spices' },
+      { name: 'Water', name_hi: "पानी", quantity: 4.5, unit: 'cups', category: 'Pantry Staples' }
     ],
     steps: [
       {
@@ -3874,22 +3874,22 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Cooked rajma keeps fresh in an airtight container for up to 4 days and tastes even better the next day. Reheat on low heat with 2 tbsp of warm water.'
     },
     ingredients: [
-      { name: 'Red Kidney Beans (Jammu or Chitra Rajma)', quantity: 1.25, unit: 'cups', category: 'Lentils & Pulses' },
-      { name: 'Onions (Finely Grated or Pureed)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Freshly Pureed)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Green Chilies (Slit)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Mustard Oil or Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Bay Leaf (Tejpatta)', quantity: 1, unit: 'piece', category: 'Spices' },
-      { name: 'Coriander Powder (Dhaniya)', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Turmeric Powder (Haldi)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Salt', quantity: 1.25, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' },
-      { name: 'Steamed Basmati Rice', quantity: 4, unit: 'cups', category: 'Grains' }
+      { name: 'Red Kidney Beans (Jammu or Chitra Rajma)', name_hi: "जम्मू या चित्रा राजमा", quantity: 1.25, unit: 'cups', category: 'Lentils & Pulses' },
+      { name: 'Onions (Finely Grated or Pureed)', name_hi: "प्याज़ (बारीक कद्दूकस या पिसा हुआ)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Freshly Pureed)', name_hi: "ताज़े पिसे टमाटर की प्यूरी", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Green Chilies (Slit)', name_hi: "हरी मिर्च (चीरा लगी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Mustard Oil or Desi Ghee', name_hi: "सरसों का तेल या देसी घी", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Bay Leaf (Tejpatta)', name_hi: "तेजपत्ता", quantity: 1, unit: 'piece', category: 'Spices' },
+      { name: 'Coriander Powder (Dhaniya)', name_hi: "धनिया पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Turmeric Powder (Haldi)', name_hi: "हल्दी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi', name_hi: "कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1.25, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 2, unit: 'tbsp', category: 'Herbs' },
+      { name: 'Steamed Basmati Rice', name_hi: "पके हुए बासमती चावल", quantity: 4, unit: 'cups', category: 'Grains' }
     ],
     steps: [
       {
@@ -4015,17 +4015,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Store leftover jeera rice in an airtight container in the fridge for up to 3 days. Reheat with 2 tbsp water covered on low heat for 4 minutes.'
     },
     ingredients: [
-      { name: 'Aged Long-Grain Basmati Rice', quantity: 1.5, unit: 'cups', category: 'Grains' },
-      { name: 'Whole Cumin Seeds (Jeera or Shah Jeera)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Pure Desi Ghee', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Green Cardamom (Chhoti Elaichi)', quantity: 2, unit: 'piece', category: 'Spices' },
-      { name: 'Bay Leaf (Tejpatta)', quantity: 1, unit: 'piece', category: 'Spices' },
-      { name: 'Cloves (Laung)', quantity: 3, unit: 'piece', category: 'Spices' },
-      { name: 'Cinnamon Stick (Dalchini)', quantity: 1, unit: 'piece', category: 'Spices' },
-      { name: 'Fresh Lemon Juice', quantity: 0.5, unit: 'tsp', category: 'Condiments' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Boiling Water', quantity: 2.25, unit: 'cups', category: 'Pantry Staples' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Aged Long-Grain Basmati Rice', name_hi: "उम्रदार लंबे दाने वाला बासमती चावल", quantity: 1.5, unit: 'cups', category: 'Grains' },
+      { name: 'Whole Cumin Seeds (Jeera or Shah Jeera)', name_hi: "साबुत जीरा या शाही जीरा", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Pure Desi Ghee', name_hi: "शुद्ध देसी घी", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Green Cardamom (Chhoti Elaichi)', name_hi: "छोटी हरी इलायची", quantity: 2, unit: 'piece', category: 'Spices' },
+      { name: 'Bay Leaf (Tejpatta)', name_hi: "तेजपत्ता", quantity: 1, unit: 'piece', category: 'Spices' },
+      { name: 'Cloves (Laung)', name_hi: "लौंग", quantity: 3, unit: 'piece', category: 'Spices' },
+      { name: 'Cinnamon Stick (Dalchini)', name_hi: "दालचीनी का टुकड़ा", quantity: 1, unit: 'piece', category: 'Spices' },
+      { name: 'Fresh Lemon Juice', name_hi: "ताज़ा नींबू का रस", quantity: 0.5, unit: 'tsp', category: 'Condiments' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Boiling Water', name_hi: "उबलता पानी", quantity: 2.25, unit: 'cups', category: 'Pantry Staples' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 2, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -4151,21 +4151,21 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best enjoyed immediately. To reheat leftovers, sprinkle 1 tbsp water or milk and steam covered on low flame for 3 minutes to restore softness.'
     },
     ingredients: [
-      { name: 'Thick Flattened Rice (Jada Poha)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Raw Peanuts (Mungphali)', quantity: 0.25, unit: 'cup', category: 'Nuts & Seeds' },
-      { name: 'Potatoes (Finely Diced into 1/2 cm Cubes)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Red Onions (Finely Sliced or Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Black Mustard Seeds (Rai)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Green Chilies (Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Curry Leaves (Kadi Patta)', quantity: 10, unit: 'leaves', category: 'Herbs' },
-      { name: 'Turmeric Powder (Haldi)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Sugar', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Cooking Oil', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Fresh Lemon Juice', quantity: 1.5, unit: 'tbsp', category: 'Condiments' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 2, unit: 'tbsp', category: 'Herbs' },
-      { name: 'Nylon Sev or Ratlami Sev', quantity: 3, unit: 'tbsp', category: 'Nuts & Seeds' }
+      { name: 'Thick Flattened Rice (Jada Poha)', name_hi: "मोटा पोहा", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Raw Peanuts (Mungphali)', name_hi: "कच्ची मूंगफली", quantity: 0.25, unit: 'cup', category: 'Nuts & Seeds' },
+      { name: 'Potatoes (Finely Diced into 1/2 cm Cubes)', name_hi: "आलू (बारीक 1/2 सेमी टुकड़ों में कटे)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Red Onions (Finely Sliced or Chopped)', name_hi: "लाल प्याज़ (बारीक लंबा या छोटा कटा)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Black Mustard Seeds (Rai)', name_hi: "काली राई (सरसों दाना)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Green Chilies (Finely Chopped)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Curry Leaves (Kadi Patta)', name_hi: "ताज़े करी पत्ते", quantity: 10, unit: 'leaves', category: 'Herbs' },
+      { name: 'Turmeric Powder (Haldi)', name_hi: "हल्दी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Cooking Oil', name_hi: "खाना पकाने का तेल", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Fresh Lemon Juice', name_hi: "ताज़ा नींबू का रस", quantity: 1.5, unit: 'tbsp', category: 'Condiments' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 2, unit: 'tbsp', category: 'Herbs' },
+      { name: 'Nylon Sev or Ratlami Sev', name_hi: "नायलॉन सेव या रतलामी सेव", quantity: 3, unit: 'tbsp', category: 'Nuts & Seeds' }
     ],
     steps: [
       {
@@ -4291,19 +4291,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Store in an airtight box in the fridge for up to 2 days. Sprinkle 1 tbsp milk or water and reheat covered on low flame for 5 minutes to bring back the soft, separate grains.'
     },
     ingredients: [
-      { name: 'Aged Basmati Rice', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Paneer (1-inch Cubes)', quantity: 150, unit: 'g', category: 'Dairy' },
-      { name: 'Mixed Vegetables (Carrot, Beans, Peas)', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Onions (Thinly Sliced for Birista)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cashews & Raisins', quantity: 0.33, unit: 'cup', category: 'Nuts & Seeds' },
-      { name: 'Shahi Jeera (Caraway Seeds)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Spices (Cardamom, Cloves, Cinnamon, Bay Leaf)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Saffron Strands (soaked in warm milk)', quantity: 12, unit: 'strands', category: 'Spices' },
-      { name: 'Thick Yogurt (Whisked)', quantity: 0.25, unit: 'cup', category: 'Dairy' },
-      { name: 'Slit Green Chilies', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Fresh Mint & Coriander', quantity: 0.25, unit: 'cup', category: 'Herbs' },
-      { name: 'Salt', quantity: 1.5, unit: 'tsp', category: 'Spices' }
+      { name: 'Aged Basmati Rice', name_hi: "उम्रदार बासमती चावल", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Paneer (1-inch Cubes)', name_hi: "पनीर (1 इंच के टुकड़े)", quantity: 150, unit: 'g', category: 'Dairy' },
+      { name: 'Mixed Vegetables (Carrot, Beans, Peas)', name_hi: "मिली-जुली सब्ज़ियाँ (गाजर, बीन्स, मटर)", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Onions (Thinly Sliced for Birista)', name_hi: "प्याज़ (बिरिस्ता के लिए पतला कटा)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cashews & Raisins', name_hi: "काजू और किशमिश", quantity: 0.33, unit: 'cup', category: 'Nuts & Seeds' },
+      { name: 'Shahi Jeera (Caraway Seeds)', name_hi: "शाही जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Spices (Cardamom, Cloves, Cinnamon, Bay Leaf)', name_hi: "खड़े मसाले (इलायची, लौंग, दालचीनी, तेजपत्ता)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Saffron Strands (soaked in warm milk)', name_hi: "केसर के धागे (गुनगुने दूध में भीगे)", quantity: 12, unit: 'strands', category: 'Spices' },
+      { name: 'Thick Yogurt (Whisked)', name_hi: "गाढ़ा दही (फेंटा हुआ)", quantity: 0.25, unit: 'cup', category: 'Dairy' },
+      { name: 'Slit Green Chilies', name_hi: "चीरा लगी हरी मिर्च", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Fresh Mint & Coriander', name_hi: "ताज़ा पुदीना और हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1.5, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -4429,21 +4429,21 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container for up to 3 days. Sprinkle 2 tbsp milk over the rice and steam covered on low heat for 6 minutes before serving.'
     },
     ingredients: [
-      { name: 'Aged Basmati Rice', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Paneer (1.5-inch Cubes)', quantity: 400, unit: 'g', category: 'Dairy' },
-      { name: 'Hung Curd (Thick Yogurt)', quantity: 0.75, unit: 'cup', category: 'Dairy' },
-      { name: 'Roasted Besan', quantity: 2, unit: 'tbsp', category: 'Grains' },
-      { name: 'Ginger-Garlic Paste', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Crushed)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Mustard Oil', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Desi Ghee', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Onions (Sliced, for Birista & Base)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Saffron Strands (soaked in warm milk)', quantity: 12, unit: 'strands', category: 'Spices' },
-      { name: 'Fresh Mint & Coriander', quantity: 0.5, unit: 'cup', category: 'Herbs' },
-      { name: 'Whole Spices (Cardamom, Cloves, Bay Leaf, Star Anise)', quantity: 1, unit: 'tbsp', category: 'Spices' }
+      { name: 'Aged Basmati Rice', name_hi: "उम्रदार बासमती चावल", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Paneer (1.5-inch Cubes)', name_hi: "पनीर (1.5 इंच के टुकड़े)", quantity: 400, unit: 'g', category: 'Dairy' },
+      { name: 'Hung Curd (Thick Yogurt)', name_hi: "हंग कर्ड (गाढ़ा छना हुआ दही)", quantity: 0.75, unit: 'cup', category: 'Dairy' },
+      { name: 'Roasted Besan', name_hi: "भुना हुआ बेसन", quantity: 2, unit: 'tbsp', category: 'Grains' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Crushed)', name_hi: "कसूरी मेथी (मसली हुई)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Mustard Oil', name_hi: "सरसों का तेल", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Onions (Sliced, for Birista & Base)', name_hi: "प्याज़ (बिरिस्ता और ग्रेवी के लिए लंबा कटा)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Saffron Strands (soaked in warm milk)', name_hi: "केसर के धागे (गुनगुने दूध में भीगे)", quantity: 12, unit: 'strands', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander', name_hi: "ताज़ा पुदीना और हरा धनिया", quantity: 0.5, unit: 'cup', category: 'Herbs' },
+      { name: 'Whole Spices (Cardamom, Cloves, Bay Leaf, Star Anise)', name_hi: "खड़े मसाले (इलायची, लौंग, तेजपत्ता, चक्रफूल)", quantity: 1, unit: 'tbsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -4569,15 +4569,15 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Cool completely and store in a sterilised glass jar in the fridge for up to 3 weeks. Stir in a spoon of hot water if it thickens too much.'
     },
     ingredients: [
-      { name: 'Seedless Tamarind (Imli)', quantity: 100, unit: 'g', category: 'Condiments' },
-      { name: 'Jaggery (Gur), Grated', quantity: 80, unit: 'g', category: 'Condiments' },
-      { name: 'Hot Water', quantity: 1.5, unit: 'cups', category: 'Other' },
-      { name: 'Roasted Cumin Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Fennel Powder (Saunf)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Dry Ginger Powder (Saunth)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Black Salt (Kala Namak)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Regular Salt', quantity: 0.25, unit: 'tsp', category: 'Spices' }
+      { name: 'Seedless Tamarind (Imli)', name_hi: "बिना बीज की इमली", quantity: 100, unit: 'g', category: 'Condiments' },
+      { name: 'Jaggery (Gur), Grated', name_hi: "गुड़ (कद्दूकस किया हुआ)", quantity: 80, unit: 'g', category: 'Condiments' },
+      { name: 'Hot Water', name_hi: "गर्म पानी", quantity: 1.5, unit: 'cups', category: 'Other' },
+      { name: 'Roasted Cumin Powder', name_hi: "भुना जीरा पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fennel Powder (Saunf)', name_hi: "सौंफ पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Dry Ginger Powder (Saunth)', name_hi: "सोंठ पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Black Salt (Kala Namak)', name_hi: "काला नमक", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Regular Salt', name_hi: "सादा नमक", quantity: 0.25, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -4689,21 +4689,21 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Store gravy and koftas separately in the fridge for up to 2 days. Warm the gravy gently, then add koftas just before serving so they do not break.'
     },
     ingredients: [
-      { name: 'Fresh Paneer (Grated)', quantity: 250, unit: 'g', category: 'Dairy' },
-      { name: 'Boiled Potatoes (Mashed)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Cornflour', quantity: 2, unit: 'tbsp', category: 'Grains' },
-      { name: 'Cashews (for stuffing & gravy)', quantity: 0.5, unit: 'cup', category: 'Nuts & Seeds' },
-      { name: 'Raisins', quantity: 2, unit: 'tbsp', category: 'Nuts & Seeds' },
-      { name: 'Tomatoes (Roughly Chopped)', quantity: 4, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onion (Roughly Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fresh Cream', quantity: 0.33, unit: 'cup', category: 'Dairy' },
-      { name: 'Desi Ghee', quantity: 2, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Crushed)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Sugar', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Cooking Oil (for frying)', quantity: 1, unit: 'cup', category: 'Dairy' }
+      { name: 'Fresh Paneer (Grated)', name_hi: "ताज़ा पनीर (कद्दूकस किया हुआ)", quantity: 250, unit: 'g', category: 'Dairy' },
+      { name: 'Boiled Potatoes (Mashed)', name_hi: "उबले आलू (मैश किए हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Cornflour', name_hi: "कॉर्नफ्लोर", quantity: 2, unit: 'tbsp', category: 'Grains' },
+      { name: 'Cashews (for stuffing & gravy)', name_hi: "काजू (भरावन और ग्रेवी के लिए)", quantity: 0.5, unit: 'cup', category: 'Nuts & Seeds' },
+      { name: 'Raisins', name_hi: "किशमिश", quantity: 2, unit: 'tbsp', category: 'Nuts & Seeds' },
+      { name: 'Tomatoes (Roughly Chopped)', name_hi: "टमाटर (मोटे कटे हुए)", quantity: 4, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onion (Roughly Chopped)', name_hi: "प्याज़ (मोटा कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fresh Cream', name_hi: "ताज़ी क्रीम", quantity: 0.33, unit: 'cup', category: 'Dairy' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 2, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Crushed)', name_hi: "कसूरी मेथी (मसली हुई)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Cooking Oil (for frying)', name_hi: "तलने के लिए तेल", quantity: 1, unit: 'cup', category: 'Dairy' }
     ],
     steps: [
       {
@@ -8247,16 +8247,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container and reheat gently, covered, until hot through. Storage duration for this version has not been tested.'
     },
     ingredients: [
-      { name: 'Potatoes (Aloo - Cut into medium wedges)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Green Peas (Matar - Fresh or Frozen)', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1.5, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste (Freshly crushed)', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Mustard Oil or Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili & Turmeric Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala & Kasuri Methi', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Coriander (Dhaniya)', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+      { name: 'Potatoes (Aloo - Cut into medium wedges)', name_hi: "आलू (मध्यम टुकड़ों में कटे)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Green Peas (Matar - Fresh or Frozen)', name_hi: "हरी मटर (ताज़ी या फ्रोज़न)", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1.5, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste (Freshly crushed)', name_hi: "अदरक-लहसुन का पेस्ट (ताज़ा कुटा हुआ)", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Mustard Oil or Desi Ghee', name_hi: "सरसों का तेल या देसी घी", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili & Turmeric Powder', name_hi: "कश्मीरी लाल मिर्च और हल्दी पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala & Kasuri Methi', name_hi: "गरम मसाला और कसूरी मेथी", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander (Dhaniya)', name_hi: "ताज़ा हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -8378,15 +8378,15 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container and reheat covered until hot through. Storage duration for this version has not been tested.'
     },
     ingredients: [
-      { name: 'Aged Basmati Rice', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Mixed Vegetables (Carrot, Beans, Florets)', quantity: 1.5, unit: 'cups', category: 'Vegetables' },
-      { name: 'Sweet Green Peas (Matar)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Onion (Sliced)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Desi Ghee', quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Shahi Jeera (Caraway Seeds)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fresh Mint & Coriander', quantity: 0.25, unit: 'cup', category: 'Herbs' },
-      { name: 'Slit Green Chilies', quantity: 2, unit: 'piece', category: 'Vegetables' }
+      { name: 'Aged Basmati Rice', name_hi: "उम्रदार बासमती चावल", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Mixed Vegetables (Carrot, Beans, Florets)', name_hi: "मिली-जुली सब्ज़ियाँ (गाजर, बीन्स, गोभी)", quantity: 1.5, unit: 'cups', category: 'Vegetables' },
+      { name: 'Sweet Green Peas (Matar)', name_hi: "मीठी हरी मटर", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Onion (Sliced)', name_hi: "प्याज़ (लंबा कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 2.5, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Shahi Jeera (Caraway Seeds)', name_hi: "शाही जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon)', name_hi: "खड़े मसाले (इलायची, तेजपत्ता, चक्रफूल, दालचीनी)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander', name_hi: "ताज़ा पुदीना और हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' },
+      { name: 'Slit Green Chilies', name_hi: "चीरा लगी हरी मिर्च", quantity: 2, unit: 'piece', category: 'Vegetables' }
     ],
     steps: [
       {
@@ -8508,19 +8508,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Dal thickens as it cools, so reheat gently with a splash of hot water. Storage duration for this version has not been tested.'
     },
     ingredients: [
-      { name: 'Split Pigeon Peas (Toor / Arhar Dal)', quantity: 0.75, unit: 'cup', category: 'Grains' },
-      { name: 'Yellow Petite Lentils (Dhuli Moong Dal)', quantity: 0.25, unit: 'cup', category: 'Grains' },
-      { name: 'Garlic Cloves (Lahsun - Sliced Thin)', quantity: 8, unit: 'cloves', category: 'Vegetables' },
-      { name: 'Onion (Pyaz - Finely Chopped)', quantity: 1, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Tamatar - Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger & Green Chilies (Slit)', quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Desi Cow Ghee', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera) & Strong Hing', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Whole Dry Kashmiri Red Chilies', quantity: 2, unit: 'piece', category: 'Spices' },
-      { name: 'Turmeric & Kashmiri Red Chili Powder', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Coriander Powder & Kasuri Methi', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Water (For cooking & adjusting)', quantity: 3, unit: 'cups', category: 'Beverages' },
-      { name: 'Fresh Lemon Juice & Coriander', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Split Pigeon Peas (Toor / Arhar Dal)', name_hi: "अरहर / तुअर दाल", quantity: 0.75, unit: 'cup', category: 'Grains' },
+      { name: 'Yellow Petite Lentils (Dhuli Moong Dal)', name_hi: "धुली मूंग दाल", quantity: 0.25, unit: 'cup', category: 'Grains' },
+      { name: 'Garlic Cloves (Lahsun - Sliced Thin)', name_hi: "लहसुन की कलियाँ (पतली कटी हुई)", quantity: 8, unit: 'cloves', category: 'Vegetables' },
+      { name: 'Onion (Pyaz - Finely Chopped)', name_hi: "प्याज़ (बारीक कटा हुआ)", quantity: 1, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Tamatar - Finely Chopped)', name_hi: "टमाटर (बारीक कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger & Green Chilies (Slit)', name_hi: "अदरक और हरी मिर्च (चीरा लगी हुई)", quantity: 1.5, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Desi Cow Ghee', name_hi: "देसी गाय का घी", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera) & Strong Hing', name_hi: "जीरा और तेज़ हींग", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Whole Dry Kashmiri Red Chilies', name_hi: "साबुत सूखी कश्मीरी लाल मिर्च", quantity: 2, unit: 'piece', category: 'Spices' },
+      { name: 'Turmeric & Kashmiri Red Chili Powder', name_hi: "हल्दी और कश्मीरी लाल मिर्च पाउडर", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder & Kasuri Methi', name_hi: "धनिया पाउडर और कसूरी मेथी", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Water (For cooking & adjusting)', name_hi: "पानी (पकाने और ग्रेवी के लिए)", quantity: 3, unit: 'cups', category: 'Beverages' },
+      { name: 'Fresh Lemon Juice & Coriander', name_hi: "ताज़ा नींबू का रस और हरा धनिया", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -8642,11 +8642,11 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Keep in an airtight container in the fridge and eat within 2-3 days. Bring to room temperature for 15 minutes before serving so the texture softens.'
     },
     ingredients: [
-      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
-      { name: 'Sugar', quantity: 0.75, unit: 'cup', category: 'Spices' },
-      { name: 'Desi Ghee', quantity: 2, unit: 'tsp', category: 'Dairy' },
-      { name: 'Cardamom Powder (Elaichi)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Slivered Pistachios (Optional Garnish)', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Full Cream Milk', name_hi: "फुल क्रीम दूध", quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 2, unit: 'tsp', category: 'Dairy' },
+      { name: 'Cardamom Powder (Elaichi)', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Slivered Pistachios (Optional Garnish)', name_hi: "बारीक कटा पिस्ता (सजावट के लिए, वैकल्पिक)", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -8768,19 +8768,19 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Serve fresh. Bhallas in curd keep 1 day refrigerated in a covered bowl.'
     },
     ingredients: [
-      { name: 'Split Urad Dal (Dhuli, White)', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Potatoes (Boiled, Crumbled)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Green Chilies (Finely Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Chaat Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Thick Curd (Dahi, Whisked)', quantity: 2, unit: 'cups', category: 'Dairy' },
-      { name: 'Sugar', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Roasted Cumin Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Red Chili Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+      { name: 'Split Urad Dal (Dhuli, White)', name_hi: "धुली उड़द दाल", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Potatoes (Boiled, Crumbled)', name_hi: "उबले आलू (मैश/चूरा किए हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Green Chilies (Finely Chopped)', name_hi: "हरी मिर्च (बारीक कटी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Chaat Masala', name_hi: "चाट मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Thick Curd (Dahi, Whisked)', name_hi: "गाढ़ा दही (फेंटा हुआ)", quantity: 2, unit: 'cups', category: 'Dairy' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Roasted Cumin Powder', name_hi: "भुना जीरा पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Red Chili Powder', name_hi: "लाल मिर्च पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 0.25, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -8882,15 +8882,15 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Store mathri and feni separately in airtight jars at room temperature. Feni softens faster than mathri, so eat it first.'
     },
     ingredients: [
-      { name: 'Refined Flour (Maida)', quantity: 2, unit: 'cups', category: 'Grains' },
-      { name: 'Fine Semolina (Sooji)', quantity: 2, unit: 'tbsp', category: 'Grains' },
-      { name: 'Carom Seeds (Ajwain)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Black Cumin (Kalonji)', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Melted Ghee or Oil (Moyan)', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Powdered Sugar (For Feni)', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fennel Seeds (Saunf, Crushed)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Oil (For Deep Frying)', quantity: 500, unit: 'ml', category: 'Fats' }
+      { name: 'Refined Flour (Maida)', name_hi: "मैदा", quantity: 2, unit: 'cups', category: 'Grains' },
+      { name: 'Fine Semolina (Sooji)', name_hi: "बारीक सूजी", quantity: 2, unit: 'tbsp', category: 'Grains' },
+      { name: 'Carom Seeds (Ajwain)', name_hi: "अजवाइन", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Black Cumin (Kalonji)', name_hi: "कलौंजी", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Melted Ghee or Oil (Moyan)', name_hi: "पिघला घी या तेल (मोयन के लिए)", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Powdered Sugar (For Feni)', name_hi: "पिसी चीनी (फेनी के लिए)", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fennel Seeds (Saunf, Crushed)', name_hi: "सौंफ (कुटी हुई)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Oil (For Deep Frying)', name_hi: "तलने के लिए तेल", quantity: 500, unit: 'ml', category: 'Fats' }
     ],
     steps: [
       {
@@ -8992,21 +8992,21 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container and reheat gently covered with a splash of hot water. Storage duration for this version has not been tested.'
     },
     ingredients: [
-      { name: 'Baby Potatoes', quantity: 500, unit: 'g', category: 'Vegetables' },
-      { name: 'Onions (Sliced)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Tomatoes (Chopped)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 1.5, unit: 'tbsp', category: 'Spices' },
-      { name: 'Thick Curd', quantity: 0.5, unit: 'cup', category: 'Dairy' },
-      { name: 'Cashews (Soaked, for Paste)', quantity: 0.25, unit: 'cup', category: 'Vegetables' },
-      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon, Cloves)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Kashmiri Red Chili Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Turmeric Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Coriander Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Kasuri Methi (Crushed)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Ghee or Oil', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Fresh Coriander', quantity: 0.25, unit: 'cup', category: 'Herbs' }
+      { name: 'Baby Potatoes', name_hi: "छोटे आलू (बेबी पोटैटो)", quantity: 500, unit: 'g', category: 'Vegetables' },
+      { name: 'Onions (Sliced)', name_hi: "प्याज़ (लंबा कटा हुआ)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Tomatoes (Chopped)', name_hi: "टमाटर (कटे हुए)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 1.5, unit: 'tbsp', category: 'Spices' },
+      { name: 'Thick Curd', name_hi: "गाढ़ा दही", quantity: 0.5, unit: 'cup', category: 'Dairy' },
+      { name: 'Cashews (Soaked, for Paste)', name_hi: "काजू (पेस्ट के लिए भीगे हुए)", quantity: 0.25, unit: 'cup', category: 'Vegetables' },
+      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon, Cloves)', name_hi: "खड़े मसाले (इलायची, तेजपत्ता, चक्रफूल, दालचीनी, लौंग)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Kashmiri Red Chili Powder', name_hi: "कश्मीरी लाल मिर्च पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Turmeric Powder', name_hi: "हल्दी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder', name_hi: "धनिया पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Kasuri Methi (Crushed)', name_hi: "कसूरी मेथी (मसली हुई)", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Ghee or Oil', name_hi: "घी या तेल", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Fresh Coriander', name_hi: "ताज़ा हरा धनिया", quantity: 0.25, unit: 'cup', category: 'Herbs' }
     ],
     steps: [
       {
@@ -9108,13 +9108,13 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Keep covered in the fridge and serve within 2 days. Do not freeze; the rice texture turns grainy after thawing.'
     },
     ingredients: [
-      { name: 'Short-Grain Rice', quantity: 0.25, unit: 'cup', category: 'Grains' },
-      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
-      { name: 'Sugar', quantity: 0.75, unit: 'cup', category: 'Spices' },
-      { name: 'Saffron Strands', quantity: 1, unit: 'pinch', category: 'Spices' },
-      { name: 'Cardamom Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Slivered Almonds & Pistachios', quantity: 2, unit: 'tbsp', category: 'Herbs' },
-      { name: 'Rose Water (Optional)', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Short-Grain Rice', name_hi: "छोटे दाने वाला चावल", quantity: 0.25, unit: 'cup', category: 'Grains' },
+      { name: 'Full Cream Milk', name_hi: "फुल क्रीम दूध", quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Saffron Strands', name_hi: "केसर के धागे", quantity: 1, unit: 'pinch', category: 'Spices' },
+      { name: 'Cardamom Powder', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Slivered Almonds & Pistachios', name_hi: "बादाम और पिस्ता की कतरन", quantity: 2, unit: 'tbsp', category: 'Herbs' },
+      { name: 'Rose Water (Optional)', name_hi: "गुलाब जल (वैकल्पिक)", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -9216,16 +9216,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best eaten fresh. Reheat briefly in a hot oven or tawa to bring back the crunch; microwaving softens the crust.'
     },
     ingredients: [
-      { name: 'Potatoes (Thinly Sliced)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Onions (Thinly Sliced)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Gram Flour (Besan)', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Carom Seeds (Ajwain)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Turmeric Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Red Chili Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Coriander Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Salt', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Water (For Batter)', quantity: 0.5, unit: 'cup', category: 'Beverages' },
-      { name: 'Oil (For Deep Frying)', quantity: 500, unit: 'ml', category: 'Fats' }
+      { name: 'Potatoes (Thinly Sliced)', name_hi: "आलू (पतले कटे हुए)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Onions (Thinly Sliced)', name_hi: "प्याज़ (पतला कटा हुआ)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Gram Flour (Besan)', name_hi: "बेसन", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Carom Seeds (Ajwain)', name_hi: "अजवाइन", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Turmeric Powder', name_hi: "हल्दी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Red Chili Powder', name_hi: "लाल मिर्च पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Coriander Powder', name_hi: "धनिया पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Salt', name_hi: "नमक", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Water (For Batter)', name_hi: "पानी (घोल के लिए)", quantity: 0.5, unit: 'cup', category: 'Beverages' },
+      { name: 'Oil (For Deep Frying)', name_hi: "तलने के लिए तेल", quantity: 500, unit: 'ml', category: 'Fats' }
     ],
     steps: [
       {
@@ -9307,21 +9307,21 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container and reheat covered with a splash of water until hot through. Eat within 2 days.'
     },
     ingredients: [
-      { name: 'Mutton (Curry Cut, Bone-In)', quantity: 750, unit: 'g', category: 'Meat & Poultry' },
-      { name: 'Basmati Rice (Aged, Long-Grain)', quantity: 3, unit: 'cups', category: 'Grains' },
-      { name: 'Onions (Thinly Sliced, For Birista)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger-Garlic Paste', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Thick Curd (Whisked)', quantity: 1, unit: 'cup', category: 'Dairy' },
-      { name: 'Biryani Masala', quantity: 2, unit: 'tbsp', category: 'Spices' },
-      { name: 'Red Chili Powder', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Turmeric Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Garam Masala', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Saffron (Soaked in Warm Milk)', quantity: 1, unit: 'pinch', category: 'Spices' },
-      { name: 'Fresh Mint & Coriander', quantity: 0.5, unit: 'cup', category: 'Herbs' },
-      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon, Cloves)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Ghee or Oil', quantity: 4, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Salt', quantity: 2, unit: 'tsp', category: 'Spices' },
-      { name: 'Lemon Juice', quantity: 1, unit: 'tbsp', category: 'Spices' }
+      { name: 'Mutton (Curry Cut, Bone-In)', name_hi: "मटन (करी कट, हड्डी सहित)", quantity: 750, unit: 'g', category: 'Meat & Poultry' },
+      { name: 'Basmati Rice (Aged, Long-Grain)', name_hi: "बासमती चावल (उम्रदार, लंबे दाने)", quantity: 3, unit: 'cups', category: 'Grains' },
+      { name: 'Onions (Thinly Sliced, For Birista)', name_hi: "प्याज़ (बिरिस्ता के लिए पतला कटा)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger-Garlic Paste', name_hi: "अदरक-लहसुन का पेस्ट", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Thick Curd (Whisked)', name_hi: "गाढ़ा दही (फेंटा हुआ)", quantity: 1, unit: 'cup', category: 'Dairy' },
+      { name: 'Biryani Masala', name_hi: "बिरयानी मसाला", quantity: 2, unit: 'tbsp', category: 'Spices' },
+      { name: 'Red Chili Powder', name_hi: "लाल मिर्च पाउडर", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Turmeric Powder', name_hi: "हल्दी पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Garam Masala', name_hi: "गरम मसाला", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Saffron (Soaked in Warm Milk)', name_hi: "केसर (गुनगुने दूध में भीगा हुआ)", quantity: 1, unit: 'pinch', category: 'Spices' },
+      { name: 'Fresh Mint & Coriander', name_hi: "ताज़ा पुदीना और हरा धनिया", quantity: 0.5, unit: 'cup', category: 'Herbs' },
+      { name: 'Whole Spices (Cardamom, Bay Leaf, Star Anise, Cinnamon, Cloves)', name_hi: "खड़े मसाले (इलायची, तेजपत्ता, चक्रफूल, दालचीनी, लौंग)", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Ghee or Oil', name_hi: "घी या तेल", quantity: 4, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Salt', name_hi: "नमक", quantity: 2, unit: 'tsp', category: 'Spices' },
+      { name: 'Lemon Juice', name_hi: "नींबू का रस", quantity: 1, unit: 'tbsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -9423,16 +9423,16 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in an airtight container and serve cold, or reheat gently until hot through.'
     },
     ingredients: [
-      { name: 'Thin Vermicelli (Seviyan, Roasted)', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
-      { name: 'Sugar', quantity: 0.75, unit: 'cup', category: 'Spices' },
-      { name: 'Seedless Dates (Chopped)', quantity: 0.5, unit: 'cup', category: 'Vegetables' },
-      { name: 'Almonds (Slivered)', quantity: 10, unit: 'piece', category: 'Dry Fruits' },
-      { name: 'Cashews (Broken)', quantity: 10, unit: 'piece', category: 'Dry Fruits' },
-      { name: 'Pistachios (Slivered)', quantity: 1, unit: 'tbsp', category: 'Dry Fruits' },
-      { name: 'Cardamom Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Desi Ghee', quantity: 1, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Rose Water (Optional)', quantity: 1, unit: 'tsp', category: 'Spices' }
+      { name: 'Thin Vermicelli (Seviyan, Roasted)', name_hi: "पतली भुनी सेवइयाँ", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Full Cream Milk', name_hi: "फुल क्रीम दूध", quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Seedless Dates (Chopped)', name_hi: "बिना बीज के खजूर (कटे हुए)", quantity: 0.5, unit: 'cup', category: 'Vegetables' },
+      { name: 'Almonds (Slivered)', name_hi: "बादाम (बारीक कतरन)", quantity: 10, unit: 'piece', category: 'Dry Fruits' },
+      { name: 'Cashews (Broken)', name_hi: "काजू टुकड़ा", quantity: 10, unit: 'piece', category: 'Dry Fruits' },
+      { name: 'Pistachios (Slivered)', name_hi: "पिस्ता (बारीक कतरन)", quantity: 1, unit: 'tbsp', category: 'Dry Fruits' },
+      { name: 'Cardamom Powder', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 1, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Rose Water (Optional)', name_hi: "गुलाब जल (वैकल्पिक)", quantity: 1, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
@@ -9524,17 +9524,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Keep refrigerated in a covered jug and stir before pouring. Best within 2 days.'
     },
     ingredients: [
-      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
-      { name: 'Almonds (Soaked & Peeled)', quantity: 0.5, unit: 'cup', category: 'Dry Fruits' },
-      { name: 'Cashews', quantity: 2, unit: 'tbsp', category: 'Dry Fruits' },
-      { name: 'Pistachios', quantity: 2, unit: 'tbsp', category: 'Dry Fruits' },
-      { name: 'Poppy Seeds (Khus Khus)', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Fennel Seeds (Saunf)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Black Peppercorns', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Cardamom Powder', quantity: 0.75, unit: 'tsp', category: 'Spices' },
-      { name: 'Saffron Strands (Soaked)', quantity: 1, unit: 'pinch', category: 'Spices' },
-      { name: 'Sugar', quantity: 0.5, unit: 'cup', category: 'Spices' },
-      { name: 'Dried Rose Petals (Optional)', quantity: 1, unit: 'tbsp', category: 'Herbs' }
+      { name: 'Full Cream Milk', name_hi: "फुल क्रीम दूध", quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Almonds (Soaked & Peeled)', name_hi: "बादाम (भीगे और छिले हुए)", quantity: 0.5, unit: 'cup', category: 'Dry Fruits' },
+      { name: 'Cashews', name_hi: "काजू", quantity: 2, unit: 'tbsp', category: 'Dry Fruits' },
+      { name: 'Pistachios', name_hi: "पिस्ता", quantity: 2, unit: 'tbsp', category: 'Dry Fruits' },
+      { name: 'Poppy Seeds (Khus Khus)', name_hi: "खसखस", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Fennel Seeds (Saunf)', name_hi: "सौंफ", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Black Peppercorns', name_hi: "साबुत काली मिर्च", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Cardamom Powder', name_hi: "इलायची पाउडर", quantity: 0.75, unit: 'tsp', category: 'Spices' },
+      { name: 'Saffron Strands (Soaked)', name_hi: "केसर के धागे (भीगे हुए)", quantity: 1, unit: 'pinch', category: 'Spices' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.5, unit: 'cup', category: 'Spices' },
+      { name: 'Dried Rose Petals (Optional)', name_hi: "सूखी गुलाब की पंखुड़ियाँ (वैकल्पिक)", quantity: 1, unit: 'tbsp', category: 'Herbs' }
     ],
     steps: [
       {
@@ -9626,17 +9626,17 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Puris are best eaten fresh. Aloo sabzi keeps 1 day refrigerated; reheat covered until hot through.'
     },
     ingredients: [
-      { name: 'Buckwheat Flour (Kuttu Atta)', quantity: 1.5, unit: 'cups', category: 'Grains' },
-      { name: 'Potatoes (Cubed)', quantity: 3, unit: 'piece', category: 'Vegetables' },
-      { name: 'Rock Salt (Sendha Namak)', quantity: 1.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Ghee or Oil (For Tempering)', quantity: 3, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cumin Seeds (Jeera)', quantity: 1, unit: 'tsp', category: 'Spices' },
-      { name: 'Green Chilies (Slit)', quantity: 2, unit: 'piece', category: 'Vegetables' },
-      { name: 'Ginger (Grated)', quantity: 1, unit: 'tbsp', category: 'Vegetables' },
-      { name: 'Warm Water (For Dough)', quantity: 0.75, unit: 'cup', category: 'Beverages' },
-      { name: 'Fresh Coriander (Chopped)', quantity: 0.25, unit: 'cup', category: 'Herbs' },
-      { name: 'Lemon Juice', quantity: 1, unit: 'tbsp', category: 'Spices' },
-      { name: 'Oil (For Deep Frying Puris)', quantity: 500, unit: 'ml', category: 'Fats' }
+      { name: 'Buckwheat Flour (Kuttu Atta)', name_hi: "कुट्टू का आटा", quantity: 1.5, unit: 'cups', category: 'Grains' },
+      { name: 'Potatoes (Cubed)', name_hi: "आलू (चौकोर टुकड़ों में कटे)", quantity: 3, unit: 'piece', category: 'Vegetables' },
+      { name: 'Rock Salt (Sendha Namak)', name_hi: "सेंधा नमक", quantity: 1.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Ghee or Oil (For Tempering)', name_hi: "तड़के के लिए घी या तेल", quantity: 3, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cumin Seeds (Jeera)', name_hi: "जीरा", quantity: 1, unit: 'tsp', category: 'Spices' },
+      { name: 'Green Chilies (Slit)', name_hi: "हरी मिर्च (चीरा लगी हुई)", quantity: 2, unit: 'piece', category: 'Vegetables' },
+      { name: 'Ginger (Grated)', name_hi: "अदरक (कद्दूकस की हुई)", quantity: 1, unit: 'tbsp', category: 'Vegetables' },
+      { name: 'Warm Water (For Dough)', name_hi: "गुनगुना पानी (आटा गूँथने के लिए)", quantity: 0.75, unit: 'cup', category: 'Beverages' },
+      { name: 'Fresh Coriander (Chopped)', name_hi: "ताज़ा हरा धनिया (कटा हुआ)", quantity: 0.25, unit: 'cup', category: 'Herbs' },
+      { name: 'Lemon Juice', name_hi: "नींबू का रस", quantity: 1, unit: 'tbsp', category: 'Spices' },
+      { name: 'Oil (For Deep Frying Puris)', name_hi: "पूरियाँ तलने के लिए तेल", quantity: 500, unit: 'ml', category: 'Fats' }
     ],
     steps: [
       {
@@ -9728,14 +9728,14 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Refrigerate in a covered bowl for up to 2 days. Stir before serving; add a splash of warm milk if it thickens too much.'
     },
     ingredients: [
-      { name: 'Thin Vermicelli (Seviyan)', quantity: 0.75, unit: 'cup', category: 'Grains' },
-      { name: 'Full Cream Milk', quantity: 1, unit: 'litre', category: 'Dairy' },
-      { name: 'Sugar', quantity: 0.75, unit: 'cup', category: 'Spices' },
-      { name: 'Desi Ghee', quantity: 1, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Cardamom Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' },
-      { name: 'Mixed Nuts (Almonds, Cashews, Pistachios)', quantity: 3, unit: 'tbsp', category: 'Dry Fruits' },
-      { name: 'Raisins', quantity: 1, unit: 'tbsp', category: 'Dry Fruits' },
-      { name: 'Saffron Strands (Optional)', quantity: 1, unit: 'pinch', category: 'Spices' }
+      { name: 'Thin Vermicelli (Seviyan)', name_hi: "पतली सेवइयाँ", quantity: 0.75, unit: 'cup', category: 'Grains' },
+      { name: 'Full Cream Milk', name_hi: "फुल क्रीम दूध", quantity: 1, unit: 'litre', category: 'Dairy' },
+      { name: 'Sugar', name_hi: "चीनी", quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 1, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Cardamom Powder', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' },
+      { name: 'Mixed Nuts (Almonds, Cashews, Pistachios)', name_hi: "मिले-जुले सूखे मेवे (बादाम, काजू, पिस्ता)", quantity: 3, unit: 'tbsp', category: 'Dry Fruits' },
+      { name: 'Raisins', name_hi: "किशमिश", quantity: 1, unit: 'tbsp', category: 'Dry Fruits' },
+      { name: 'Saffron Strands (Optional)', name_hi: "केसर के धागे (वैकल्पिक)", quantity: 1, unit: 'pinch', category: 'Spices' }
     ],
     steps: [
       {
@@ -9827,14 +9827,14 @@ const RAW_RECIPES = [
       storage_and_reheating: 'Best fresh. Reheat in a steamer for 2-3 minutes until hot through; do not microwave in a sealed box.'
     },
     ingredients: [
-      { name: 'Rice Flour', quantity: 1, unit: 'cup', category: 'Grains' },
-      { name: 'Water', quantity: 1, unit: 'cup', category: 'Beverages' },
-      { name: 'Milk', quantity: 0.25, unit: 'cup', category: 'Dairy' },
-      { name: 'Desi Ghee', quantity: 1, unit: 'tbsp', category: 'Dairy' },
-      { name: 'Salt', quantity: 0.25, unit: 'tsp', category: 'Spices' },
-      { name: 'Jaggery (Grated)', quantity: 0.75, unit: 'cup', category: 'Spices' },
-      { name: 'Fresh Grated Coconut', quantity: 1, unit: 'cup', category: 'Vegetables' },
-      { name: 'Cardamom Powder', quantity: 0.5, unit: 'tsp', category: 'Spices' }
+      { name: 'Rice Flour', name_hi: "चावल का आटा", quantity: 1, unit: 'cup', category: 'Grains' },
+      { name: 'Water', name_hi: "पानी", quantity: 1, unit: 'cup', category: 'Beverages' },
+      { name: 'Milk', name_hi: "दूध", quantity: 0.25, unit: 'cup', category: 'Dairy' },
+      { name: 'Desi Ghee', name_hi: "देसी घी", quantity: 1, unit: 'tbsp', category: 'Dairy' },
+      { name: 'Salt', name_hi: "नमक", quantity: 0.25, unit: 'tsp', category: 'Spices' },
+      { name: 'Jaggery (Grated)', name_hi: "गुड़ (कद्दूकस किया हुआ)", quantity: 0.75, unit: 'cup', category: 'Spices' },
+      { name: 'Fresh Grated Coconut', name_hi: "ताज़ा कद्दूकस किया हुआ नारियल", quantity: 1, unit: 'cup', category: 'Vegetables' },
+      { name: 'Cardamom Powder', name_hi: "इलायची पाउडर", quantity: 0.5, unit: 'tsp', category: 'Spices' }
     ],
     steps: [
       {
