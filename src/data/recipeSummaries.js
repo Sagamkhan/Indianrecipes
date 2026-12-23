@@ -43,6 +43,7 @@ export const RECIPE_SUMMARIES = [
    "Diwali"
   ],
   "image_url": "/images/recipes/hyderabadi-dum-biryani.webp",
+  "og_image_url": "/images/recipes/hyderabadi-dum-biryani-og.webp",
   "substitution_tip": "For a vegetarian version, substitute chicken with 400g paneer cubes or pressed soya chaap."
  },
  {
@@ -80,6 +81,7 @@ export const RECIPE_SUMMARIES = [
    "Celebration"
   ],
   "image_url": "/images/recipes/butter-chicken.webp",
+  "og_image_url": "/images/recipes/butter-chicken-og.webp",
   "substitution_tip": "No fresh cream? Use 3 tbsp of fresh malai whisked with 1 tbsp warm milk, or cashew cream for a dairy-light touch."
  },
  {
@@ -118,6 +120,7 @@ export const RECIPE_SUMMARIES = [
    "Festive Vegetarian"
   ],
   "image_url": "/images/recipes/paneer-butter-masala.webp",
+  "og_image_url": "/images/recipes/paneer-butter-masala-og.webp",
   "substitution_tip": "For a dairy-free or vegan adaptation, substitute paneer with firm pressed tofu and cream with cashew milk."
  },
  {
@@ -199,6 +202,7 @@ export const RECIPE_SUMMARIES = [
    "Street Food"
   ],
   "image_url": "/images/recipes/crispy-samosa.webp",
+  "og_image_url": "/images/recipes/crispy-samosa-og.webp",
   "substitution_tip": "Air-fry at 180°C (360°F) for 18 minutes brushed with ghee for a light, extra-crisp texture."
  },
  {
@@ -279,6 +283,7 @@ export const RECIPE_SUMMARIES = [
    "Prasad"
   ],
   "image_url": "/images/recipes/besan-ladoo.webp",
+  "og_image_url": "/images/recipes/besan-ladoo-og.webp",
   "substitution_tip": "Use traditional boora or tagar sugar instead of powdered sugar for the quintessential grainy (danedar) texture."
  },
  {
@@ -315,6 +320,7 @@ export const RECIPE_SUMMARIES = [
    "Festive Mithai"
   ],
   "image_url": "/images/recipes/mawa-gujiya.webp",
+  "og_image_url": "/images/recipes/mawa-gujiya-og.webp",
   "substitution_tip": "Dip fried gujiyas in light saffron sugar syrup for an Awadhi Shahi Gujiya experience."
  },
  {
@@ -643,6 +649,7 @@ export const RECIPE_SUMMARIES = [
    "Onam Special"
   ],
   "image_url": "/images/recipes/mix-veg-sabzi.webp",
+  "og_image_url": "/images/recipes/mix-veg-sabzi-og.webp",
   "substitution_tip": "Add crunchy diced bell peppers (capsicum) towards the end of cooking so they retain their crisp texture and vibrant green color."
  },
  {

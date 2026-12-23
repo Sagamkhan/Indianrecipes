@@ -28,6 +28,7 @@ const RAW_RECIPES = [
     featured_today: true,
     festival_tags: ['Eid Special', 'Sunday Feast', 'Celebration', 'Diwali'],
     image_url: '/images/recipes/hyderabadi-dum-biryani.webp',
+    og_image_url: '/images/recipes/hyderabadi-dum-biryani-og.webp',
     substitution_tip: 'For a vegetarian version, substitute chicken with 400g paneer cubes or pressed soya chaap.',
     finishing_notes: {
       best_served_with: 'Chilled Burani Garlic Raita, spicy Mirchi ka Salan, and thinly sliced red onions with fresh lemon wedges.',
@@ -174,6 +175,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Family Dinner', 'Sunday Feast', 'Celebration'],
     image_url: '/images/recipes/butter-chicken.webp',
+    og_image_url: '/images/recipes/butter-chicken-og.webp',
     substitution_tip: 'No fresh cream? Use 3 tbsp of fresh malai whisked with 1 tbsp warm milk, or cashew cream for a dairy-light touch.',
     finishing_notes: {
       best_served_with: 'Crispy butter garlic naan, tandoori rotis, fragrant jeera rice, and pickled baby onions (sirka pyaz).',
@@ -319,6 +321,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Diwali', 'Holi', 'Family Dinner', 'Festive Vegetarian'],
     image_url: '/images/recipes/paneer-butter-masala.webp',
+    og_image_url: '/images/recipes/paneer-butter-masala-og.webp',
     substitution_tip: 'For a dairy-free or vegan adaptation, substitute paneer with firm pressed tofu and cream with cashew milk.',
     finishing_notes: {
       best_served_with: 'Butter naan, tandoori roti, steamed basmati rice, and fresh cucumber-tomato salad.',
@@ -598,6 +601,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Diwali', 'Holi', 'Monsoon & Chai', 'Street Food'],
     image_url: '/images/recipes/crispy-samosa.webp',
+    og_image_url: '/images/recipes/crispy-samosa-og.webp',
     substitution_tip: 'Air-fry at 180°C (360°F) for 18 minutes brushed with ghee for a light, extra-crisp texture.',
     finishing_notes: {
       best_served_with: 'Tangy tamarind-jaggery chutney (saunth), spicy mint-coriander green chutney, and fried salted green chilies.',
@@ -874,6 +878,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Diwali Special', 'Ganesh Chaturthi', 'Festive Mithai', 'Prasad'],
     image_url: '/images/recipes/besan-ladoo.webp',
+    og_image_url: '/images/recipes/besan-ladoo-og.webp',
     substitution_tip: 'Use traditional boora or tagar sugar instead of powdered sugar for the quintessential grainy (danedar) texture.',
     finishing_notes: {
       best_served_with: 'Served alongside savory snacks like mathri and mixture chivda during Diwali festivities.',
@@ -1001,6 +1006,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Holi Special', 'Diwali', 'Festive Mithai'],
     image_url: '/images/recipes/mawa-gujiya.webp',
+    og_image_url: '/images/recipes/mawa-gujiya-og.webp',
     substitution_tip: 'Dip fried gujiyas in light saffron sugar syrup for an Awadhi Shahi Gujiya experience.',
     finishing_notes: {
       best_served_with: 'Served alongside Thandai during Holi, or savored as a rich dessert after festive feasts.',
@@ -2078,6 +2084,7 @@ const RAW_RECIPES = [
     featured_today: false,
     festival_tags: ['Wedding Special', 'Festive Feast', 'Sunday Dinner', 'Onam Special'],
     image_url: '/images/recipes/mix-veg-sabzi.webp',
+    og_image_url: '/images/recipes/mix-veg-sabzi-og.webp',
     substitution_tip: 'Add crunchy diced bell peppers (capsicum) towards the end of cooking so they retain their crisp texture and vibrant green color.',
     finishing_notes: {
       best_served_with: 'Crispy butter naan, tandoori paratha, jeera rice, and chilled cucumber raita.',
