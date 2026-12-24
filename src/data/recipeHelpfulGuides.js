@@ -5157,6 +5157,741 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  'lucknowi-chicken-biryani': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for fragrant 70% par-boiled rice, tender chicken yakhni, dum sealing and reheating.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Boiling basmati rice past 70% before layering',
+            fix: 'Drain the rice at 7 minutes while the grain still has a firm white core—it finishes steaming on dum.'
+          },
+          {
+            mistake: 'Cooking dum directly over an open flame without a tawa',
+            fix: 'Place a heavy iron tawa under the sealed pot on the lowest flame so the bottom layer never scorches.'
+          },
+          {
+            mistake: 'Digging a spoon straight into the centre right after dum',
+            fix: 'Rest the pot 10 minutes off the heat, then fluff gently from the side edge to keep long grains intact.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Boneless chicken thighs',
+            swap: 'Instead of bone-in pieces',
+            impact: 'Part-cook for 10–12 minutes instead of 15 so thighs stay juicy.'
+          },
+          {
+            ingredient: 'Kewra water or rose water (1/2 tsp)',
+            swap: 'Optional Awadhi perfume',
+            impact: 'Sprinkle over the top rice layer with saffron milk for authentic Nawabi aroma.'
+          },
+          {
+            ingredient: 'Turmeric pinch in warm milk',
+            swap: 'If out of saffron strands',
+            impact: 'Adds gentle golden colour while cardamom and ghee carry the aroma.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Cool quickly and store in a sealed glass container; flavours deepen by day two.',
+        reheatingSteps: [
+          'Stovetop: sprinkle 1–2 tbsp water or milk, cover tightly, and warm on low flame for 6–8 minutes.',
+          'Microwave: cover with a damp paper towel and heat in 60-second bursts.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Lucknowi Chicken Biryani',
+        items: [
+          { pairing: 'Boondi or cucumber raita', why: 'Cool spiced yogurt balances the aromatic ghee and rice.' },
+          { pairing: 'Mirchi ka salan or shorba', why: 'Adds tangy peanut-sesame richness beside delicate biryani.' },
+          { pairing: 'Pickled onion rings & lemon wedges', why: 'Cuts through richness with crisp acidity.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Rice turns mushy or broken', cause: 'Over-boiled or stirred roughly', fix: 'Boil only 70% and fluff gently from the edge after resting.' },
+          { problem: 'Bottom layer burns on dum', cause: 'Direct flame or dry pot base', fix: 'Use a heavy tawa underneath and keep 2–3 tbsp gravy at the bottom.' },
+          { problem: 'Rice tastes under-seasoned', cause: 'Boiling water lacked enough salt', fix: 'Salt the rice boiling water generously—it should taste like mild seawater.' },
+          { problem: 'Chicken stays tough', cause: 'Skipped curd marinade or short dum', fix: 'Marinate at least 20 minutes and part-cook 15 minutes before layering.' },
+          { problem: 'Steam escapes during dum', cause: 'Loose lid', fix: 'Seal rim with foil or kneaded dough and weigh the lid down.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        '70% उबले खिले चावल, नरम चिकन यख़नी, दम लगाने और दोबारा गर्म करने के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'परत लगाने से पहले चावल को 70% से ज़्यादा उबाल देना',
+            fix: 'चावल को 7 मिनट में हल्की कनी रहते ही छान लें—बाकी भाप में दम पर पक जाएगा।'
+          },
+          {
+            mistake: 'सीधे तेज़ आँच पर बिना तवे के दम लगाना',
+            fix: 'हांडी के नीचे भारी तवा रखकर सबसे धीमी आँच पर दम दें ताकि तला बिल्कुल न जले।'
+          },
+          {
+            mistake: 'दम के तुरंत बाद बीच में करछी चला देना',
+            fix: 'गैस बंद कर 10 मिनट ढका रहने दें, फिर किनारे से हल्के हाथ से परोसें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'बोनलेस चिकन थाई',
+            swap: 'हड्डी वाले चिकन के बदले',
+            impact: '15 की जगह 10–12 मिनट अधपका करें ताकि टुकड़े रसीले रहें।'
+          },
+          {
+            ingredient: 'केवड़ा जल या गुलाब जल (1/2 छोटा चम्मच)',
+            swap: 'नवाबी खुशबू के लिए',
+            impact: 'केसरिया दूध के साथ ऊपर की परत पर छिड़कें।'
+          },
+          {
+            ingredient: 'गुनगुने दूध में चुटकी भर हल्दी',
+            swap: 'केसर न होने पर',
+            impact: 'हल्का सुनहरा रंग मिलता है और इलायची-घी से खुशबू आती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'ठंडा होते ही काँच के एयरटाइट डिब्बे में रखें; अगले दिन खुशबू और गहरी हो जाती है।',
+        reheatingSteps: [
+          'गैस पर: 1–2 बड़े चम्मच पानी या दूध छिड़ककर कसकर ढकें और धीमी आँच पर 6–8 मिनट गर्म करें।',
+          'माइक्रोवेव में: गीले टिश्यू पेपर से ढककर 60-60 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'लखनवी चिकन बिरयानी के साथ क्या परोसें',
+        items: [
+          { pairing: 'बूंदी या खीरे का रायता', why: 'ठंडा दही घी और मसालेदार चावल के साथ बेहतरीन लगता है।' },
+          { pairing: 'मिर्च का सालन या शोरबा', why: 'हल्की अवधी बिरयानी के साथ चटपटा स्वाद जोड़ता है।' },
+          { pairing: 'सिरके वाला प्याज़ और नींबू', why: 'हर निवाले में ताज़गी लाता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'चावल टूटें या चिपकें', cause: 'ज़्यादा उबलना या ज़ोर से चलाना', fix: 'केवल 70% उबालें और दम के 10 मिनट बाद किनारे से निकालें।' },
+          { problem: 'तले में बिरयानी जले', cause: 'तवा न रखना या ग्रेवी कम होना', fix: 'नीचे भारी तवा रखें और तले में 2–3 बड़े चम्मच ग्रेवी ज़रूर रखें।' },
+          { problem: 'चावल फीके लगें', cause: 'उबलते पानी में नमक कम होना', fix: 'चावल उबालते समय पानी में पर्याप्त नमक डालें।' },
+          { problem: 'चिकन सख़्त रह जाए', cause: 'दही मैरिनेशन छोड़ना', fix: '20 मिनट मैरिनेट कर 15 मिनट अधपका करके ही परत लगाएँ।' },
+          { problem: 'दम की भाप बाहर निकले', cause: 'ढक्कन ढीला होना', fix: 'किनारों को फ़ॉयल या आटे से सील कर ऊपर भारी बर्तन रखें।' }
+        ]
+      }
+    }
+  },
+
+  'malai-barfi': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for snowy-white milk reduction, sugar timing, firm setting and clean slicing.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding sugar right at the start while milk is still thin',
+            fix: 'Reduce the milk for 25 minutes first—early sugar caramelises and turns the barfi brown instead of ivory-white.'
+          },
+          {
+            mistake: 'Using a thin-bottomed pan or neglecting to scrape the sides',
+            fix: 'Use a wide heavy kadhai and scrape dried malai back into the milk continuously so nothing scorches.'
+          },
+          {
+            mistake: 'Cutting the barfi before it has cooled and set completely',
+            fix: 'Let the tray rest 1–2 hours until firm so every square holds clean, sharp edges.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Full-fat cow milk + 2 tbsp milk powder',
+            swap: 'If buffalo milk is unavailable',
+            impact: 'Restores thick, creamy body and cuts reduction time by 5 minutes.'
+          },
+          {
+            ingredient: 'Slivered almonds or rose petals',
+            swap: 'Instead of pistachios',
+            impact: 'Gives a festive garnish with gentle crunch.'
+          },
+          {
+            ingredient: 'Kewra or rose water (1/4 tsp)',
+            swap: 'Optional floral note',
+            impact: 'Pairs cleanly with green cardamom for mithai-shop aroma.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Serving & Fridge/Freezer Shelf Life',
+        fridgeDays: '5–7 days (airtight box)',
+        freezerDays: '1 month (wrapped tightly)',
+        storageNotes:
+          'Because malai barfi is fresh milk-based, always refrigerate after setting.',
+        reheatingSteps: [
+          'Do not reheat—take chilled pieces out of the fridge 10 minutes before serving.',
+          'Bring to cool room temperature for the softest, melt-in-mouth texture.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Malai Barfi',
+        items: [
+          { pairing: 'Festive Diwali or Rakhi mithai platter', why: 'Snowy white squares contrast beside besan ladoo and kaju katli.' },
+          { pairing: 'Salted roasted cashews or namkeen', why: 'Crisp savoury bite balances sweet dairy richness.' },
+          { pairing: 'Hot masala chai', why: 'Cardamom-scented barfi pairs naturally with spiced tea.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Barfi turns brown instead of white', cause: 'Sugar added too early or high flame', fix: 'Reduce milk first on medium heat, then add sugar at the end.' },
+          { problem: 'Mixture does not set firmly', cause: 'Under-cooked after adding sugar', fix: 'Return to pan and cook 3–4 minutes until it leaves the sides cleanly.' },
+          { problem: 'Burnt flecks at the bottom', cause: 'Thin pan or infrequent stirring', fix: 'Use a heavy kadhai and scrape the bottom with a flat spatula.' },
+          { problem: 'Barfi turns chewy or hard', cause: 'Over-reduced past soft-ball stage', fix: 'Warm gently with 2 tbsp milk and re-set in the tray.' },
+          { problem: 'Pieces stick to the tray', cause: 'Skipped greasing or cut too warm', fix: 'Grease tray with ghee or line with parchment and chill 1–2 hours.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'सफ़ेद रंग बनाए रखने, चीनी डालने के सही समय, बर्फी जमाने और साफ़ काटने के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'दूध गाढ़ा होने से पहले ही शुरुआत में चीनी डाल देना',
+            fix: 'पहले दूध को 25 मिनट गाढ़ा करें—जल्दी चीनी डालने से बर्फी सफ़ेद की जगह भूरी पड़ जाती है।'
+          },
+          {
+            mistake: 'पतले तले की कड़ाही लेना या किनारों की मलाई न खुरचना',
+            fix: 'चौड़ी भारी कड़ाही में लगातार चलाते हुए किनारों की मलाई दूध में मिलाते रहें।'
+          },
+          {
+            mistake: 'पूरी तरह सेट होने से पहले ही बर्फी काट देना',
+            fix: 'ट्रे को 1–2 घंटे ठंडा होकर सेट होने दें ताकि चौकोर टुकड़े साफ़ निकलें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'गाय का दूध + 2 बड़े चम्मच मिल्क पाउडर',
+            swap: 'भैंस का फ़ुल क्रीम दूध न मिलने पर',
+            impact: 'गाढ़ापन बढ़ता है और पकाने का समय भी थोड़ा बचता है।'
+          },
+          {
+            ingredient: 'कटे बादाम या सूखी गुलाब की पंखुड़ियाँ',
+            swap: 'पिस्ता के बदले',
+            impact: 'त्योहार के लिए सुंदर और स्वादिष्ट सजावट देता है।'
+          },
+          {
+            ingredient: 'गुलाब जल या केवड़ा (1/4 छोटा चम्मच)',
+            swap: 'हल्की मिठाई खुशबू के लिए',
+            impact: 'इलायची के साथ हलवाई जैसा स्वाद लाता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, परोसने का तरीका और शेल्फ़-लाइफ़',
+        fridgeDays: '5–7 दिन (एयरटाइट डिब्बे में)',
+        freezerDays: '1 महीना (अच्छी तरह बंद करके)',
+        storageNotes:
+          'ताज़े दूध की मिठाई होने के कारण सेट होने के बाद इसे हमेशा फ्रिज में रखें।',
+        reheatingSteps: [
+          'इसे गर्म नहीं किया जाता—परोसने से 10 मिनट पहले फ्रिज से बाहर निकाल लें।',
+          'सामान्य तापमान पर आने पर बर्फी फिर से नरम और मलाईदार हो जाती है।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'मलाई बर्फी के साथ क्या परोसें',
+        items: [
+          { pairing: 'दिवाली या राखी की मिठाई थाली', why: 'बेसन लड्डू और काजू कतली के साथ सफ़ेद बर्फी खूब जँचती है।' },
+          { pairing: 'भुने नमकीन काजू या नमकीन', why: 'मीठे स्वाद के साथ हल्का नमकीन संतुलन देता है।' },
+          { pairing: 'गरमा-गरम मसाला चाय', why: 'इलायची वाली मलाई बर्फी चाय के साथ लाजवाब लगती है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'बर्फी सफ़ेद के बजाय भूरी दिखे', cause: 'चीनी जल्दी डालना या तेज़ आँच', fix: 'दूध गाढ़ा होने के बाद ही मध्यम आँच पर चीनी मिलाएँ।' },
+          { problem: 'बर्फी ठीक से जमे नहीं', cause: 'चीनी के बाद कम पकाना', fix: 'कड़ाही में वापस डालकर किनारे छोड़ने तक 3–4 मिनट और पकाएँ।' },
+          { problem: 'तले में जले कण आएँ', cause: 'पतली कड़ाही या न चलाना', fix: 'भारी कड़ाही में चपटे कलछी से तला खुरचते हुए चलाएँ।' },
+          { problem: 'बर्फी खिंची या सख़्त बने', cause: 'ज़रूरत से ज़्यादा पक जाना', fix: '2 बड़े चम्मच दूध डालकर धीमी आँच पर गर्म करें और फिर जमाएँ।' },
+          { problem: 'टुकड़े ट्रे में चिपकें', cause: 'घी कम लगना या गरम काटना', fix: 'ट्रे में घी या बटर पेपर लगाएँ और 1–2 घंटे ठंडा होने दें।' }
+        ]
+      }
+    }
+  },
+
+  'karela-sabzi': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for taming bitterness, caramelised onion balance, pan-frying and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Cooking karela immediately without salting and resting',
+            fix: 'Rub sliced karela with 1 tbsp salt for 20 minutes and squeeze gently to remove bitter green juice.'
+          },
+          {
+            mistake: 'Covering the pan tightly while pan-frying karela',
+            fix: 'Fry open on medium heat for 12–15 minutes so moisture evaporates and edges turn crisp-tender.'
+          },
+          {
+            mistake: 'Skipping amchur or adding it before karela is cooked',
+            fix: 'Add amchur, garam masala, and optional jaggery at the end—tang and a touch of sweet balance bitterness.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Lemon juice (1 tsp) or raw mango grated',
+            swap: 'Instead of amchur powder',
+            impact: 'Brings the same bright tang; stir in lemon juice off the heat.'
+          },
+          {
+            ingredient: 'Fennel powder (1/2 tsp)',
+            swap: 'Optional stuffed-karela aroma',
+            impact: 'Adds sweet anise warmth that pairs wonderfully with bitter gourd.'
+          },
+          {
+            ingredient: '1/2 tsp sugar or dry dates',
+            swap: 'Instead of jaggery',
+            impact: 'Softens sharp bitterness without making the sabzi sweet.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '4–5 days',
+        freezerDays: 'Not recommended (onions turn soft)',
+        storageNotes:
+          'Low-moisture karela sabzi keeps well in an airtight box in the fridge and travels great for tiffins.',
+        reheatingSteps: [
+          'Stovetop: warm in a dry pan on low-medium heat for 2–3 minutes.',
+          'Microwave: heat uncovered 30–40 seconds so slices stay crisp-edged.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Karela Sabzi',
+        items: [
+          { pairing: 'Yellow dal tadka & phulkas', why: 'Classic comforting North Indian everyday thali.' },
+          { pairing: 'Plain dahi or boondi raita', why: 'Cool yogurt softens the bold spiced bitterness.' },
+          { pairing: 'Besan chilla or ajwain paratha', why: 'Crisp breads pair well with dry onion-karela masala.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Sabzi still tastes too bitter', cause: 'Short salt rest or skipped amchur', fix: 'Stir in 1/2 tsp extra amchur and 1/2 tsp jaggery, then simmer 2 minutes.' },
+          { problem: 'Karela turns soggy', cause: 'Steamed with lid on or high moisture', fix: 'Squeeze salted slices dry first and fry uncovered.' },
+          { problem: 'Sabzi turns too salty', cause: 'Salt from resting not rinsed/squeezed out', fix: 'Rinse salted karela briefly, squeeze well, and skip extra salt at the end.' },
+          { problem: 'Onions burn before karela cooks', cause: 'Onions fried together too early', fix: 'Pan-fry karela 12–15 minutes first, then sauté onions separately or alongside.' },
+          { problem: 'Slices remain tough', cause: 'Thick cuts or under-fried', fix: 'Slice evenly 3–4 mm thick and pan-fry until edges golden.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'कड़वाहट कम करने, प्याज़-अमचूर के संतुलन, सही भुनाई और भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'बिना नमक लगाकर रखे सीधे करेला पका देना',
+            fix: 'कटे करेले पर 1 बड़ा चम्मच नमक लगाकर 20 मिनट रखें और हल्का निचोड़कर कड़वा रस निकालें।'
+          },
+          {
+            mistake: 'भूनते समय कड़ाही को ढक्कन से ढक देना',
+            fix: 'बिना ढके मध्यम आँच पर 12–15 मिनट भूनें ताकि नमी सूख जाए और किनारे कुरकुरे बनें।'
+          },
+          {
+            mistake: 'अमचूर छोड़ देना या बहुत पहले डाल देना',
+            fix: 'अंत में अमचूर, गरम मसाला और वैकल्पिक गुड़ मिलाएँ—खट्टा-मीठा स्वाद कड़वाहट संतुलित करता है।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'नींबू का रस (1 छोटा चम्मच) या कसी कच्ची कैरी',
+            swap: 'अमचूर पाउडर के बदले',
+            impact: 'समान खटास मिलती है; नींबू रस गैस बंद कर मिलाएँ।'
+          },
+          {
+            ingredient: 'सौंफ़ पाउडर (1/2 छोटा चम्मच)',
+            swap: 'भरवाँ करेले जैसी खुशबू के लिए',
+            impact: 'हल्की मीठी खुशबू करेले के साथ बहुत अच्छी लगती है।'
+          },
+          {
+            ingredient: '1/2 छोटा चम्मच चीनी',
+            swap: 'गुड़ के बदले',
+            impact: 'सब्ज़ी को मीठा किए बिना तीखी कड़वाहट नरम करती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '4–5 दिन',
+        freezerDays: 'फ्रीज़ न करें (प्याज़ नरम पड़ जाता है)',
+        storageNotes:
+          'कम नमी के कारण करेला सब्ज़ी फ्रिज में एयरटाइट डिब्बे में कई दिन ताज़ा रहती है और टिफ़िन के लिए बढ़िया है।',
+        reheatingSteps: [
+          'गैस पर: सूखे पैन में धीमी-मध्यम आँच पर 2–3 मिनट गर्म करें।',
+          'माइक्रोवेव में: बिना ढके 30–40 सेकंड गर्म करें ताकि नरम न पड़े।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'करेला सब्ज़ी के साथ क्या परोसें',
+        items: [
+          { pairing: 'पीली दाल तड़का और फुल्के', why: 'रोज़ाना की सबसे संतुलित उत्तर भारतीय थाली।' },
+          { pairing: 'ताज़ा दही या बूंदी रायता', why: 'ठंडा दही करेले की कड़वाहट को शांत करता है।' },
+          { pairing: 'बेसन चीला या अजवाइन पराठा', why: 'सूखी प्याज़-करेला सब्ज़ी के साथ शानदार मेल।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'सब्ज़ी ज़्यादा कड़वी लगे', cause: 'नमक कम समय रखा या अमचूर कम', fix: '1/2 छोटा चम्मच अमचूर और थोड़ा गुड़ मिलाकर 2 मिनट पकाएँ।' },
+          { problem: 'करेला गीला व नरम रहे', cause: 'ढककर पकाना या न निचोड़ना', fix: 'नमक लगे करेले निचोड़ें और खुला रखकर भूनें।' },
+          { problem: 'नमक ज़्यादा हो जाए', cause: 'नमक लगाकर धोया न जाना', fix: 'नमक रखने के बाद हल्का धोकर निचोड़ें और ऊपर से नमक न डालें।' },
+          { problem: 'प्याज़ जल्दी जल जाए', cause: 'करेले से पहले प्याज़ डालना', fix: 'पहले करेला 12–15 मिनट भूनें, फिर प्याज़-मसाला भूनकर मिलाएँ।' },
+          { problem: 'टुकड़े कड़े रह जाएँ', cause: 'मोटे कटे होना', fix: '3–4 मिमी के एक बराबर पतले टुकड़े काटकर भूनें।' }
+        ]
+      }
+    }
+  },
+
+  'karela-fry': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for crisp spiced rings, debittering, oil control and tiffin storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the 20-minute salt rest and palm squeeze',
+            fix: 'Salting for 20 minutes draws out bitter liquid; squeezing gently keeps the thin rings crisp rather than soggy.'
+          },
+          {
+            mistake: 'Overcrowding the skillet or turning heat too high',
+            fix: 'Spread karela rings in a wide skillet on medium-low heat for 10 minutes so they crisp evenly without charring.'
+          },
+          {
+            mistake: 'Adding amchur or lemon juice too early',
+            fix: 'Acid slows softening—stir in amchur (or lemon juice) and garam masala only after the rings are crisp.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Besan (1 tbsp roasted)',
+            swap: 'Optional crunchy coating',
+            impact: 'Sprinkle in the last 2 minutes for crispy besan-coated karela rings.'
+          },
+          {
+            ingredient: 'Mustard oil',
+            swap: 'Instead of neutral oil',
+            impact: 'Adds traditional North Indian punch to dry pan-fried karela.'
+          },
+          {
+            ingredient: 'Chaat masala (1/2 tsp)',
+            swap: 'Instead of amchur',
+            impact: 'Gives tangy street-style zip; skip extra table salt if using chaat masala.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '5 days',
+        freezerDays: 'Not recommended',
+        storageNotes:
+          'Dry pan-fried karela keeps exceptionally well in an airtight box for up to 5 days.',
+        reheatingSteps: [
+          'Stovetop: toast in a dry skillet on low flame for 2 minutes to bring back crispness.',
+          'Air fryer: warm at 170°C for 2–3 minutes for ultra-crisp edges.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Karela Fry',
+        items: [
+          { pairing: 'Steamed rice & Punjabi kadhi', why: 'Crisp bitter-tangy rings balance creamy sour kadhi.' },
+          { pairing: 'Dal-chawal & mango pickle', why: 'Adds crunch to soft everyday dal and rice.' },
+          { pairing: 'Plain parathas & curd', why: 'Clean, fuss-free travel or office tiffin meal.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Rings turn limp after cooling', cause: 'Too much moisture left in slices', fix: 'Squeeze well after salting and pat dry on a clean towel before frying.' },
+          { problem: 'Too salty', cause: 'Extra salt added after salting step', fix: 'Rinse squeezed slices briefly and pat dry before pan-frying.' },
+          { problem: 'Spices burn in pan', cause: 'High flame on dry rings', fix: 'Keep heat medium-low and add spices after karela is half-cooked.' },
+          { problem: 'Rings taste very bitter', cause: 'Seeds left intact in mature karela', fix: 'Scoop out hard mature seeds before salting and finish with amchur.' },
+          { problem: 'Uneven browning', cause: 'Overlapping slices in small pan', fix: 'Use a wide skillet and toss every 2 minutes.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'कुरकुरे मसालेदार छल्ले, कड़वाहट हटाने, तेल नियंत्रण और टिफ़िन भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: '20 मिनट नमक लगाकर निचोड़ने का चरण छोड़ देना',
+            fix: 'नमक कड़वा रस बाहर निकालता है; हल्का निचोड़ने से छल्ले गीले नहीं होते और कुरकुरे सिकते हैं।'
+          },
+          {
+            mistake: 'छोटे पैन में भरकर या तेज़ आँच पर तलना',
+            fix: 'चौड़े पैन में मध्यम-धीमी आँच पर 10 मिनट पकाएँ ताकि बिना जले बराबर कुरकुरे बनें।'
+          },
+          {
+            mistake: 'अमचूर या नींबू रस शुरुआत में ही डाल देना',
+            fix: 'खटास से करेला देर से पकता है—छल्ले कुरकुरे होने के बाद ही अमचूर व गरम मसाला मिलाएँ।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: '1 बड़ा चम्मच बेसन',
+            swap: 'अतिरिक्त कुरकुरेपन के लिए',
+            impact: 'पकने के अंतिम 2 मिनट में छिड़कें—बेसन वाले कुरकुरे छल्ले बनेंगे।'
+          },
+          {
+            ingredient: 'सरसों का तेल',
+            swap: 'सामान्य तेल के बदले',
+            impact: 'सूखे करेले को पारंपरिक पंजाबी सोंधा स्वाद देता है।'
+          },
+          {
+            ingredient: 'चाट मसाला (1/2 छोटा चम्मच)',
+            swap: 'अमचूर के बदले',
+            impact: 'चटपटा स्वाद देता है; ऊपर से अतिरिक्त नमक कम डालें।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '5 दिन',
+        freezerDays: 'फ्रीज़ न करें',
+        storageNotes:
+          'सूखा तला करेला एयरटाइट डिब्बे में फ्रिज में 5 दिन तक ताज़ा और स्वादिष्ट रहता है।',
+        reheatingSteps: [
+          'गैस पर: सूखे तवे पर धीमी आँच पर 2 मिनट सेकें—फिर से कुरकुरा हो जाएगा।',
+          'एयर-फ्रायर में: 170°C पर 2–3 मिनट गरम करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'करेला फ़्राई के साथ क्या परोसें',
+        items: [
+          { pairing: 'पंजाबी कढ़ी और उबले चावल', why: 'खट्टी कढ़ी के साथ कुरकुरे करेले का स्वाद कमाल लगता है।' },
+          { pairing: 'दाल-चावल और आम का अचार', why: 'नरम दाल-चावल में करारापन जोड़ता है।' },
+          { pairing: 'सादा पराठा और दही', why: 'सफ़र और टिफ़िन के लिए सबसे आसान व टिकाऊ भोजन।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'ठंडा होने पर छल्ले नरम पड़ें', cause: 'टुकड़ों में नमी रह जाना', fix: 'निचोड़ने के बाद किचन टॉवल से थपथपाकर सुखाएँ और खुला भूनें।' },
+          { problem: 'नमक ज़्यादा लगे', cause: 'दो बार नमक पड़ जाना', fix: 'निचोड़े छल्लों को हल्का पानी से धोकर पोंछ लें और ऊपर नमक न डालें।' },
+          { problem: 'मसाले तले में जलें', cause: 'तेज़ आँच पर सूखे मसाले', fix: 'मध्यम-धीमी आँच रखें और करेला आधा पकने पर मसाले डालें।' },
+          { problem: 'बहुत कड़वा लगे', cause: 'पके सख़्त बीज न निकालना', fix: 'नमक लगाने से पहले सख़्त बीज निकाल दें और अंत में अमचूर डालें।' },
+          { problem: 'कहीं कच्चा कहीं काला', cause: 'छोटे पैन में भीड़भाड़', fix: 'चौड़े तवे पर फैलाएँ और हर 2 मिनट में पलटें।' }
+        ]
+      }
+    }
+  },
+
+  'chickpea-falafel-balls': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for raw-soaked chickpeas, coarse grinding, pan/air-fryer/oven cooking and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Using boiled or canned chickpeas instead of raw soaked chickpeas',
+            fix: 'Soak dried kabuli chana 8–12 hours and grind raw—cooked chickpeas turn mushy and disintegrate in oil.'
+          },
+          {
+            mistake: 'Grinding the mixture into a smooth wet paste',
+            fix: 'Pulse in short bursts until coarse like wet sand so air pockets form and falafel cooks light and crisp.'
+          },
+          {
+            mistake: 'Skipping the 15-minute resting time before shaping',
+            fix: 'Resting lets the spices hydrate and baking soda activate for a fluffy interior.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Whole wheat flour or oat flour',
+            swap: 'Instead of besan (gram flour)',
+            impact: 'Binds wet onion moisture cleanly with a neutral nutty finish.'
+          },
+          {
+            ingredient: 'Fresh mint leaves (10 g)',
+            swap: 'Instead of parsley',
+            impact: 'Adds refreshing green colour and cool herbal lift.'
+          },
+          {
+            ingredient: 'Sesame seeds (1 tbsp)',
+            swap: 'Optional outer crunch',
+            impact: 'Fold into the mixture or press lightly onto patties before air-frying.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days (cooked) / 2 days (raw mix)',
+        freezerDays: '1 month (shaped uncooked balls)',
+        storageNotes:
+          'Freeze uncooked falafel balls on a tray first, then bag them; cook straight from frozen with 2–3 extra minutes.',
+        reheatingSteps: [
+          'Air fryer / oven: heat at 180°C for 4–5 minutes to restore crisp crust.',
+          'Skillet: warm gently with a brush of oil for 2 minutes per side.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Chickpea Falafel Balls',
+        items: [
+          { pairing: 'Hummus & warm pita or soft rotis', why: 'Classic wrap with cucumber, tomatoes, and pickled onions.' },
+          { pairing: 'Mint-coriander green chutney or hung curd dip', why: 'Indian-style cool dip for crisp tea-time snacking.' },
+          { pairing: 'Kachumber salad & lemon wedges', why: 'Adds fresh crunch alongside spiced chickpea balls.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Falafel falls apart in pan', cause: 'Used boiled chickpeas or too wet', fix: 'Use raw soaked chana only and fold in 1–2 tbsp besan to bind.' },
+          { problem: 'Inside feels dense and heavy', cause: 'Ground to smooth paste or skipped soda', fix: 'Keep texture coarse/sandy and rest 15 minutes with baking soda.' },
+          { problem: 'Baked/air-fried falafel looks dry', cause: 'No oil brushed on exterior', fix: 'Brush or spray lightly with neutral oil before air-frying or baking.' },
+          { problem: 'Centres stay raw outside dark', cause: 'Pan oil too hot or balls too large', fix: 'Shape small 3 cm balls or slightly flattened patties and fry on medium heat.' },
+          { problem: 'Mixture will not hold shape', cause: 'Too coarse or dry', fix: 'Pulse 2–3 times more with 1 tsp lemon juice or water and press firmly.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'कच्चे भीगे छोले, दरदरी पिसाई, पैन/एयर-फ्रायर/ओवन में पकाने और भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'कच्चे भीगे चने की जगह उबले या डिब्बाबंद छोले लेना',
+            fix: 'सूखे काबुली चने 8–12 घंटे भिगोकर कच्चा ही पीसें—उबले छोले पैन में बिखर जाते हैं।'
+          },
+          {
+            mistake: 'मिश्रण को बारीक चटनी जैसा पेस्ट पीस देना',
+            fix: 'छोटे पल्स में दरदरा (रेत जैसा) पीसें ताकि अंदर से हल्का और बाहर से कुरकुरा बने।'
+          },
+          {
+            mistake: 'पीसने के बाद 15 मिनट रखे बिना तुरंत गोल करना',
+            fix: '15 मिनट रखने से मसाले रचते हैं और बेकिंग सोडा हल्कापन लाता है।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'गेहूँ का आटा या ओट्स पाउडर',
+            swap: 'बेसन के बदले',
+            impact: 'प्याज़ की नमी सोखकर मिश्रण को अच्छी तरह बांधता है।'
+          },
+          {
+            ingredient: 'ताज़ा पुदीना (10 ग्राम)',
+            swap: 'पार्सले के बदले',
+            impact: 'ताज़ा हरा रंग और ठंडी खुशबू जोड़ता है।'
+          },
+          {
+            ingredient: 'सफ़ेद तिल (1 बड़ा चम्मच)',
+            swap: 'अतिरिक्त कुरकुरेपन के लिए',
+            impact: 'मिश्रण में मिलाएँ या एयर-फ़्राई से पहले ऊपर हल्का दबाएँ।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन (पके) / 2 दिन (कच्चा मिश्रण)',
+        freezerDays: '1 महीना (कच्चे गोल बॉल्स)',
+        storageNotes:
+          'कच्चे बॉल्स को ट्रे में जमाकर ज़िप-लॉक बैग में रखें; बिना पिघलाए 2–3 मिनट अतिरिक्त पका लें।',
+        reheatingSteps: [
+          'एयर-फ्रायर / ओवन: 180°C पर 4–5 मिनट गरम करें—बाहरी परत फिर कुरकुरी होगी।',
+          'तवे पर: हल्का तेल लगाकर दोनों तरफ़ 2–2 मिनट सेकें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'छोले फ़लाफ़ल बॉल्स के साथ क्या परोसें',
+        items: [
+          { pairing: 'हमस और गरम पीटा ब्रेड या रोटी', why: 'खीरे, टमाटर और प्याज़ के साथ स्वादिष्ट रैप बनता है।' },
+          { pairing: 'हरी धनिया-पुदीना चटनी या हंग कर्ड डिप', why: 'शाम के नाश्ते के लिए देसी और ताज़गी भरा डिप।' },
+          { pairing: 'कचूमर सलाद और नींबू', why: 'मसालेदार फ़लाफ़ल के साथ हल्का कुरकुरा साथ।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'फ़लाफ़ल पैन में टूट जाएँ', cause: 'उबले छोले या ज़्यादा नमी', fix: 'केवल कच्चे भीगे चने लें और 1–2 बड़े चम्मच बेसन मिलाएँ।' },
+          { problem: 'अंदर से भारी और सख़्त लगे', cause: 'बहुत बारीक पिसाई या सोडा छोड़ना', fix: 'दरदरा पीसें और बेकिंग सोडा डालकर 15 मिनट रखें।' },
+          { problem: 'बेक/एयर-फ़्राई करने पर रूखे लगें', cause: 'बाहर तेल न लगाना', fix: 'पकाने से पहले ऊपर हल्का तेल ब्रश या स्प्रे करें।' },
+          { problem: 'बाहर काला पर अंदर कच्चा', cause: 'तेज़ आँच या बड़े गोले', fix: 'छोटे गोले या हल्की चपटी टिक्की बनाकर मध्यम आँच पर सेकें।' },
+          { problem: 'मिश्रण बंधे नहीं', cause: 'ज़्यादा सूखा या मोटा पिसा', fix: '1 छोटा चम्मच नींबू रस डालकर 2–3 बार और पल्स करें।' }
+        ]
+      }
+    }
   }
 };
 
