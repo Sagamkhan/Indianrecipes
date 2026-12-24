@@ -152,6 +152,7 @@ export default function CookingModePage({
   const [isListeningSpeech, setIsListeningSpeech] = useState(false);
   const [isSpeakingAudio, setIsSpeakingAudio] = useState(false);
   const [voiceTranscript, setVoiceTranscript] = useState('');
+  const [voiceNotice, setVoiceNotice] = useState('');
   const speechRecognitionRef = useRef(null);
 
   // 5. Print Modal State (Mock / Preview for Prompt #7)
@@ -296,7 +297,8 @@ export default function CookingModePage({
   // Web Speech API (Text-to-Speech)
   const handleListenToRecipe = () => {
     if (!('speechSynthesis' in window)) {
-      alert('Speech synthesis is not supported on this browser.');
+      setVoiceNotice('Voice playback is not supported in this browser.');
+      setTimeout(() => setVoiceNotice(''), 6000);
       return;
     }
 
@@ -328,7 +330,8 @@ export default function CookingModePage({
   const toggleVoiceRecognition = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert('Speech Recognition is not supported by your browser. Use the voice command chips to trigger actions!');
+      setVoiceNotice('Voice commands are not supported in this browser. Use the quick action buttons below.');
+      setTimeout(() => setVoiceNotice(''), 6000);
       return;
     }
 
@@ -599,6 +602,23 @@ export default function CookingModePage({
           </span>
           <span className="hidden sm:inline">Screen WakeLock: Enabled</span>
         </div>
+
+        {voiceNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-4 px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-medium flex items-center justify-between gap-3"
+          >
+            <span>{voiceNotice}</span>
+            <button
+              type="button"
+              onClick={() => setVoiceNotice('')}
+              className="text-amber-700 dark:text-amber-300 hover:underline font-bold shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
