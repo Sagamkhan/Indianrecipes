@@ -242,9 +242,9 @@ export default function GlassyInteractiveStudio({
                   ? (isHi ? 'चुन रहे हैं...' : 'Spinning Kitchen...')
                   : (isHi ? 'आज की सरप्राइज़ डिश' : "Chef's Surprise Pick")}
               </span>
-              <h3 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white truncate">
+              <p className="text-sm sm:text-base font-black text-[#1F2937] dark:text-white truncate">
                 {getCleanRecipeTitle(surpriseDish, currentLang)}
-              </h3>
+              </p>
               <p className="text-[11px] text-neutral-600 dark:text-neutral-300">
                 {getRegionBadge(surpriseDish, getCleanRecipeTitle(surpriseDish, currentLang), currentLang)} • {formatTimeDisplay(`${getTotalMins(surpriseDish)} min`, currentLang)}
               </p>
@@ -350,9 +350,9 @@ export default function GlassyInteractiveStudio({
               </div>
 
               <div className="p-3.5 space-y-2">
-                <h3 className="text-sm font-extrabold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] dark:group-hover:text-orange-400 transition-colors">
+                <p className="text-sm font-extrabold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] dark:group-hover:text-orange-400 transition-colors">
                   {recTitle}
-                </h3>
+                </p>
                 <div className="flex items-center justify-between text-[11px] font-bold text-[#C2410C] dark:text-orange-400 pt-1 border-t border-orange-200/40 dark:border-white/10">
                   <span>{isHi ? 'स्टेप-बाय-स्टेप देखें' : 'Open Recipe'}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

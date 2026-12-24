@@ -558,9 +558,9 @@ export default function HomeLowerSections({
                         </div>
 
                         <div className="p-4 space-y-2.5">
-                          <h3 className="text-sm font-black text-[#1F2937] dark:text-white leading-snug line-clamp-1 group-hover:text-[#C2410C] transition-colors">
+                          <p className="text-sm font-black text-[#1F2937] dark:text-white leading-snug line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                             {getCleanRecipeTitle(r, currentLang)}
-                          </h3>
+                          </p>
 
                           <div className="flex items-center gap-1 flex-wrap">
                             {item.matchedVeggies.map((v) => (
@@ -759,9 +759,9 @@ export default function HomeLowerSections({
 
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
+                    <p className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                       {getCleanRecipeTitle(liveRecipe, currentLang)}
-                    </h3>
+                    </p>
                     <div className="flex items-center gap-2 mt-1.5 text-xs text-neutral-600 dark:text-neutral-300">
                       <span className="flex items-center gap-1 font-medium">
                         <Clock className="w-3 h-3 text-[#C2410C]" />
@@ -875,9 +875,9 @@ export default function HomeLowerSections({
 
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
+                    <p className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-white line-clamp-1 group-hover:text-[#C2410C] transition-colors">
                       {getCleanRecipeTitle(card, currentLang)}
-                    </h3>
+                    </p>
                   </div>
 
                   <div className="pt-3 border-t border-orange-200/40 dark:border-white/10 text-[11px] text-neutral-600 dark:text-neutral-300 font-medium flex items-center justify-between">

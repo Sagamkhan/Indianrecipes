@@ -308,11 +308,9 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
           const label = forceHindiLink ? item.hiTitle : item.enTitle;
           const badge = forceHindiLink ? item.hiTag : item.enTag;
           return (
-            <a
+            <article
               key={`${activeTab}-${item.id}`}
-              href={href}
-              onClick={(e) => handleLinkClick(e, href)}
-              className="p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900/70 border border-[#F3E5D8] dark:border-neutral-800 hover:border-[#C2410C] hover:bg-[#FFF8F3] dark:hover:bg-neutral-800 transition flex flex-col justify-between gap-2 group"
+              className="relative p-3.5 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900/70 border border-[#F3E5D8] dark:border-neutral-800 hover:border-[#C2410C] hover:bg-[#FFF8F3] dark:hover:bg-neutral-800 transition flex flex-col justify-between gap-2 group"
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
@@ -324,15 +322,21 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
                     {item.mins} {forceHindiLink ? 'मि' : 'm'}
                   </span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-bold text-[#1F2937] dark:text-white group-hover:text-[#C2410C] transition leading-snug">
-                  {label}
-                </h3>
+                <p className="text-xs sm:text-sm font-bold text-[#1F2937] dark:text-white group-hover:text-[#C2410C] transition leading-snug">
+                  <a
+                    href={href}
+                    onClick={(e) => handleLinkClick(e, href)}
+                    className="after:absolute after:inset-0"
+                  >
+                    {label}
+                  </a>
+                </p>
               </div>
               <span className="text-[11px] font-bold text-[#C2410C] dark:text-orange-400 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                <span>{forceHindiLink ? 'पूरी विधि देखें' : 'View Recipe'}</span>
+                <span>{forceHindiLink ? 'पूरी विधि देखें' : 'Read Recipe'}</span>
                 <ArrowRight className="w-3 h-3" />
               </span>
-            </a>
+            </article>
           );
         })}
       </div>

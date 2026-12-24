@@ -204,21 +204,25 @@ function buildFooterHtml(isHi) {
 
   return `
 <footer class="bg-white dark:bg-[#1A1A1A] border-t border-[#F3E5D8] py-8 px-4 text-center text-xs text-neutral-600 dark:text-neutral-300">
-  <h2 class="sr-only">${isHi ? 'ज़ायका फुटर नेविगेशन एवं संपादकीय लिंक' : 'Zaayka Footer Navigation &amp; Editorial Links'}</h2>
+  <p class="sr-only">${isHi ? 'ज़ायका फुटर नेविगेशन एवं संपादकीय लिंक' : 'Zaayka Footer Navigation &amp; Editorial Links'}</p>
   <div class="max-w-3xl mx-auto space-y-3 text-center">
     <p class="font-black text-[#C2410C] text-sm sm:text-base">${tagline}</p>
     <p class="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">${isHi ? 'ज़ायका (zaayka.in) — शाहरोज़ खान का स्वतंत्र भारतीय घर-खाना प्रकाशन। zaykakatadka.com या अन्य समान नाम वाली साइटों/चैनलों से कोई संबंध नहीं।' : 'Zaayka (zaayka.in) — independent Indian home-cooking recipes, step timers and cost guides by Shahroz Khan. Not affiliated with zaykakatadka.com or similarly named sites.'}</p>
     <nav class="flex flex-wrap justify-center gap-4" aria-label="Footer navigation">
-      <a href="${homePath}" class="hover:underline">Home</a>
-      <a href="${allRecipesPath}" class="hover:underline">All Recipes</a>
-      <a href="${aboutPath}" class="hover:underline">About</a>
+      <a href="${homePath}" class="hover:underline">${isHi ? 'ज़ायका होम' : 'Zaayka Home'}</a>
+      <a href="${allRecipesPath}" class="hover:underline">${isHi ? 'सभी भारतीय रेसिपीज़' : 'All Indian Recipes'}</a>
+      <a href="${aboutPath}" class="hover:underline">${isHi ? 'ज़ायका परिचय' : 'About Zaayka'}</a>
       <a href="${methodologyPath}" class="hover:underline">${isHi ? 'कार्यप्रणाली' : 'Methodology'}</a>
-      <a href="${contactPath}" class="hover:underline">Contact</a>
+      <a href="${contactPath}" class="hover:underline">${isHi ? 'संपर्क सूत्र' : 'Contact Us'}</a>
       <a href="${privacyPath}" class="hover:underline">${isHi ? 'गोपनीयता नीति' : 'Privacy'}</a>
       <a href="${cookiePath}" class="hover:underline">${isHi ? 'कुकी नीति' : 'Cookies'}</a>
       <a href="${disclaimerPath}" class="hover:underline">${isHi ? 'अस्वीकरण' : 'Disclaimer'}</a>
       <a href="${termsPath}" class="hover:underline">${isHi ? 'नियम व शर्तें' : 'Terms'}</a>
     </nav>
+    <div class="flex flex-wrap justify-center gap-4 text-[11px] text-neutral-600 dark:text-neutral-400">
+      <a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:underline hover:text-[#C2410C]">${isHi ? 'एफएसएसएआई खाद्य सुरक्षा दिशानिर्देश' : 'FSSAI Food Safety Guidelines'}</a>
+      <a href="https://en.wikipedia.org/wiki/Indian_cuisine" target="_blank" rel="noopener noreferrer" class="hover:underline hover:text-[#C2410C]">${isHi ? 'भारतीय व्यंजन विश्वकोश' : 'Indian Cuisine (Wikipedia)'}</a>
+    </div>
     <p>© 2026 Zaayka. All rights reserved.</p>
     <p class="pt-1"><a href="${isHi ? '/' : '/hi'}" class="hover:underline font-semibold text-[#C2410C]">${languageLabel}</a></p>
   </div>
@@ -413,18 +417,18 @@ function buildHomepageRootHtml(lang = 'en') {
     const cardDesc = getCleanRecipeDescription(r, lang) || r.description;
     const totalMins = getTotalMins(r);
     return `
-        <article class="bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition">
-          <a href="${prefix}/recipe/${escapeHtml(r.slug)}" class="block group">
-            <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(getRegionBadge(r))}</span>
-            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-2">${escapeHtml(cardTitle)}</h3>
-            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">${escapeHtml(cardDesc)}</p>
-            <div class="flex items-center gap-3 text-xs font-medium text-neutral-600 dark:text-neutral-300">
-              <span>⏱️ ${totalMins} ${isHi ? 'मिनट' : 'min'}</span>
-              <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
-              <span>📊 ${escapeHtml(r.difficulty || 'Medium')}</span>
-            </div>
-            <span class="inline-block mt-3 text-xs font-bold text-[#C2410C] group-hover:underline">View Step-by-Step Recipe →</span>
-          </a>
+        <article class="relative bg-white dark:bg-[#1E1E1E] rounded-xl border border-[#F3E5D8] p-5 shadow-sm hover:shadow-md transition group">
+          <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-[#FCEEE3] text-[#9A3412] mb-2">${escapeHtml(getRegionBadge(r))}</span>
+          <p class="text-lg font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#C2410C] transition mb-2">
+            <a href="${prefix}/recipe/${escapeHtml(r.slug)}" class="after:absolute after:inset-0">${escapeHtml(cardTitle)}</a>
+          </p>
+          <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">${escapeHtml(cardDesc)}</p>
+          <div class="flex items-center gap-3 text-xs font-medium text-neutral-600 dark:text-neutral-300">
+            <span>⏱️ ${totalMins} ${isHi ? 'मिनट' : 'min'}</span>
+            <span>🍽️ ${r.servings || 4} ${isHi ? 'सर्विंग्स' : 'Servings'}</span>
+            <span>📊 ${escapeHtml(r.difficulty || 'Medium')}</span>
+          </div>
+          <span class="inline-block mt-3 text-xs font-bold text-[#C2410C] group-hover:underline">${isHi ? 'पूरी विधि पढ़ें →' : 'Read Recipe →'}</span>
         </article>`;
   };
 
@@ -432,11 +436,12 @@ function buildHomepageRootHtml(lang = 'en') {
   sectionDefs.forEach((def) => {
     const recipes = def.slugs.slice(0, 2).map(slug => INITIAL_RECIPES.find(r => r.slug === slug)).filter(Boolean);
     if (!recipes.length) return;
+    const shortCat = def.title.replace(/\s*\([^)]*\)/g, '').trim();
     categoriesHtml += `
     <section class="mb-10">
       <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2 mb-4">
         <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white">${escapeHtml(def.title)} <span class="text-sm font-semibold text-neutral-500">(${def.slugs.length})</span></h2>
-        <a href="${def.url}" class="text-xs font-bold text-[#C2410C] hover:underline">${isHi ? 'श्रेणी देखें →' : 'Explore Category →'}</a>
+        <a href="${def.url}" class="text-xs font-bold text-[#C2410C] hover:underline">${isHi ? `${escapeHtml(shortCat)} देखें →` : `Explore ${escapeHtml(shortCat)} →`}</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${recipes.map(renderCard).join('')}
@@ -512,7 +517,7 @@ function buildHomepageRootHtml(lang = 'en') {
         <a href="${isHi ? '/hi/recipe/hyderabadi-dum-biryani' : '/recipe/hyderabadi-dum-biryani'}" class="relative z-10 w-full aspect-[4/3] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 bg-[#1F2937] block">
           <img src="/images/recipes/hyderabadi-dum-biryani.webp" srcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" width="800" height="600" fetchpriority="high" loading="eager" decoding="sync" alt="${isHi ? 'हैदराबादी चिकन दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}" class="w-full h-full object-cover" />
           <div class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/80 border border-white/20 rounded-2xl p-3 sm:p-4 text-white space-y-2">
-            <h2 class="text-base sm:text-lg font-black leading-tight text-white">${isHi ? 'शाही हैदराबादी दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}</h2>
+            <p class="text-base sm:text-lg font-black leading-tight text-white">${isHi ? 'शाही हैदराबादी दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}</p>
           </div>
         </a>
       </div>

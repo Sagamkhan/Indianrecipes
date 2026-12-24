@@ -74,11 +74,11 @@ export default function Footer({ onNavigate }) {
   };
 
   const footerLinks = [
-    { label: currentLang === 'hi' ? 'होम' : 'Home', path: '/' },
-    { label: currentLang === 'hi' ? 'सभी रेसिपीज़' : 'All Recipes', path: '/recipes' },
-    { label: currentLang === 'hi' ? 'हमारे बारे में' : 'About', path: '/about' },
+    { label: currentLang === 'hi' ? 'ज़ायका होम' : 'Zaayka Home', path: '/' },
+    { label: currentLang === 'hi' ? 'सभी भारतीय रेसिपीज़' : 'All Indian Recipes', path: '/recipes' },
+    { label: currentLang === 'hi' ? 'ज़ायका परिचय' : 'About Zaayka', path: '/about' },
     { label: currentLang === 'hi' ? 'कार्यप्रणाली' : 'Methodology', path: '/methodology' },
-    { label: currentLang === 'hi' ? 'संपर्क करें' : 'Contact', path: '/contact-us' },
+    { label: currentLang === 'hi' ? 'संपर्क सूत्र' : 'Contact Us', path: '/contact-us' },
     { label: currentLang === 'hi' ? 'गोपनीयता नीति' : 'Privacy', path: '/privacy-policy' },
     { label: currentLang === 'hi' ? 'कुकी नीति' : 'Cookies', path: '/cookie-policy' },
     { label: currentLang === 'hi' ? 'अस्वीकरण' : 'Disclaimer', path: '/disclaimer' },
@@ -131,11 +131,17 @@ export default function Footer({ onNavigate }) {
           ))}
         </nav>
 
-        {/* Social links */}
-        <div className="flex items-center justify-center gap-4 text-xs font-semibold">
+        {/* Social & Reference external links */}
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
           <a href="https://www.youtube.com/@zaaykain" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">YouTube</a>
           <a href="https://www.instagram.com/zaayka.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Instagram</a>
           <a href="https://www.pinterest.com/zaaykain/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">Pinterest</a>
+          <a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">
+            {currentLang === 'hi' ? 'एफएसएसएआई खाद्य सुरक्षा दिशानिर्देश' : 'FSSAI Food Safety Guidelines'}
+          </a>
+          <a href="https://en.wikipedia.org/wiki/Indian_cuisine" target="_blank" rel="noopener noreferrer" className="hover:text-[#C2410C] transition-colors">
+            {currentLang === 'hi' ? 'भारतीय व्यंजन विश्वकोश' : 'Indian Cuisine (Wikipedia)'}
+          </a>
         </div>
 
         {/* Email save (honest, local only) */}

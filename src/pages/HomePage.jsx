@@ -533,9 +533,9 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           </div>
                         )}
 
-                        <h2 className="text-base sm:text-lg font-black leading-tight text-white line-clamp-1">
+                        <p className="text-base sm:text-lg font-black leading-tight text-white line-clamp-1">
                           {getCleanRecipeTitle(liveRecipe, currentLang)}
-                        </h2>
+                        </p>
 
                         <div className="flex items-center justify-between text-[11px] text-neutral-200 pt-0.5">
                           <span className="flex items-center gap-1 font-medium">
