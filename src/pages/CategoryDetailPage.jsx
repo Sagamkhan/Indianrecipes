@@ -255,7 +255,7 @@ export default function CategoryDetailPage({
               }}
               className="glass-card-interactive rounded-2xl overflow-hidden p-4 cursor-pointer hover:-translate-y-1 space-y-3 block"
             >
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-orange-50">
                 <RecipeImage
                   src={rec.image_url}
                   alt={getCleanRecipeTitle(rec, isHi ? 'hi' : 'en')}

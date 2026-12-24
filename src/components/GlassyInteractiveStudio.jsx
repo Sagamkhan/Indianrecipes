@@ -329,13 +329,13 @@ export default function GlassyInteractiveStudio({
               }}
               className="group glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 flex flex-col justify-between cursor-pointer"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                 <RecipeImage
                   src={rec.image_url}
                   slug={rec.slug}
                   alt={recTitle}
-                  width={360}
-                  height={225}
+                  width={400}
+                  height={300}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   containerClassName="w-full h-full"
                 />

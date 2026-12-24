@@ -11,10 +11,9 @@ import { formatTimeDisplay } from '../utils/localizationFormatters';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { getRegionBadge } from '../utils/recipeLabels';
 import { RECIPE_COUNT } from '../data/initialRecipes';
-import GlassyInteractiveStudio from '../components/GlassyInteractiveStudio';
 import lazyWithRetry from '../utils/lazyWithRetry';
 
-
+const GlassyInteractiveStudio = lazyWithRetry(() => import('../components/GlassyInteractiveStudio'));
 const HomeLowerSections = lazyWithRetry(() => import('../components/HomeLowerSections'));
 
 const HERO_TICKERS = [
@@ -153,7 +152,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
   const [searchInput, setSearchInput] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
-  const [festivalDisplayCount, setFestivalDisplayCount] = useState(8);
+  const [festivalDisplayCount, setFestivalDisplayCount] = useState(4);
 
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const [slidesReady, setSlidesReady] = useState(false);
@@ -425,7 +424,6 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                     key={f.path}
                     href={target}
                     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); onNavigate && onNavigate(target); }}
-                    data-reveal="up"
                     className="rounded-2xl glass-card-interactive p-3.5 space-y-1 hover:-translate-y-0.5 block"
                   >
                     <span className="flex items-center gap-1.5 text-[#9A3412] dark:text-orange-300">
@@ -471,7 +469,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
             <div className="absolute right-0 top-0 bottom-0 w-4/5 sm:w-3/4 bg-gradient-to-br from-[#EA580C]/85 to-[#9A3412]/85 rounded-3xl -rotate-3 transform translate-x-3 translate-y-3 opacity-85 hidden sm:block shadow-warm-lg pointer-events-none" />
 
             <div
-              className="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/85 dark:border-white/15 cursor-pointer group select-none bg-[#1F2937]"
+              className="relative z-10 w-full aspect-[4/3] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/85 dark:border-white/15 cursor-pointer group select-none bg-[#1F2937]"
               onMouseEnter={() => setIsSliderPaused(true)}
               onMouseLeave={() => setIsSliderPaused(false)}
               onTouchStart={handleTouchStart}
@@ -502,8 +500,8 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
                           alt={recipe.title}
                           slug={recipe.slug}
                           priority={index === 0}
-                          width={400}
-                          height={500}
+                          width={800}
+                          height={600}
                           className="w-full h-full object-cover"
                           containerClassName="w-full h-full"
                         />
@@ -597,7 +595,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
 
 
       {/* SECTION 1.5: INTERACTIVE MOOD, SURPRISE ROULETTE & GLASS AURA STUDIO (Modular & Removable) */}
-      <div data-reveal="up">
+      <Suspense fallback={<div className="min-h-[340px] w-full" aria-hidden="true" />}>
         <GlassyInteractiveStudio
           recipes={recipes}
           currentLang={currentLang}
@@ -605,7 +603,7 @@ export default function HomePage({ onSelectRecipe, onNavigate }) {
           onNavigate={onNavigate}
           onOpenCookingMode={openCookingMode}
         />
-      </div>
+      </Suspense>
 
       {/* BELOW-THE-FOLD CODE-SPLIT SECTIONS (Fridge Matcher, Festival Menu, Favorites, Discovery, Trust, About) */}
       <Suspense fallback={<div className="min-h-[1200px] w-full" aria-hidden="true" />}>

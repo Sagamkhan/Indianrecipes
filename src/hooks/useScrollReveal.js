@@ -19,13 +19,8 @@ export default function useScrollReveal(deps = []) {
     const root = document.documentElement;
     let ctx = null;
     let cancelled = false;
-    let safetyTimer = null;
-
-    root.classList.add('gsap-reveal');
-    safetyTimer = window.setTimeout(() => {
-      // If GSAP somehow never arrives, never leave the page invisible.
-      if (!ctx) root.classList.remove('gsap-reveal');
-    }, 6000);
+    let idleHandle = null;
+    let timerHandle = null;
 
     const run = async () => {
       try {
@@ -41,18 +36,21 @@ export default function useScrollReveal(deps = []) {
 
         ctx = gsap.context(() => {
           gsap.utils.toArray('[data-reveal]').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) return;
+
             const kind = el.getAttribute('data-reveal') || 'up';
             const delay = parseFloat(el.getAttribute('data-reveal-delay') || '0') || 0;
-            const from = { opacity: 0, y: 30, x: 0, scale: 1 };
+            const from = { opacity: 0, y: 24, x: 0, scale: 1 };
             if (kind === 'left') {
-              from.x = -34;
+              from.x = -28;
               from.y = 0;
             } else if (kind === 'right') {
-              from.x = 34;
+              from.x = 28;
               from.y = 0;
             } else if (kind === 'zoom') {
-              from.scale = 0.94;
-              from.y = 16;
+              from.scale = 0.96;
+              from.y = 14;
             }
 
             gsap.fromTo(
@@ -63,13 +61,13 @@ export default function useScrollReveal(deps = []) {
                 x: 0,
                 y: 0,
                 scale: 1,
-                duration: 0.85,
+                duration: 0.7,
                 delay,
                 ease: 'power3.out',
                 overwrite: 'auto',
                 scrollTrigger: {
                   trigger: el,
-                  start: 'top 90%',
+                  start: 'top 92%',
                   once: true,
                 },
               }
@@ -81,16 +79,21 @@ export default function useScrollReveal(deps = []) {
       } catch (error) {
         console.warn('Zaayka scroll reveal unavailable:', error);
         root.classList.remove('gsap-reveal');
-      } finally {
-        if (safetyTimer) window.clearTimeout(safetyTimer);
       }
     };
 
-    run();
+    if ('requestIdleCallback' in window) {
+      idleHandle = window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      timerHandle = window.setTimeout(run, 800);
+    }
 
     return () => {
       cancelled = true;
-      if (safetyTimer) window.clearTimeout(safetyTimer);
+      if (idleHandle !== null && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle !== null) window.clearTimeout(timerHandle);
       ctx?.revert?.();
       ctx = null;
       root.classList.remove('gsap-reveal');

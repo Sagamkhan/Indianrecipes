@@ -332,8 +332,8 @@ export function generateContactPageJsonLd(lang = 'en') {
     '@type': 'ContactPage',
     name: isHi ? 'ज़ायका से संपर्क करें — रसोई सहायता एवं सुझाव' : 'Contact Zaayka — Kitchen Support, Editorial & Recipe Inquiries',
     description: isHi 
-      ? 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
-      : 'Get in touch with Zaayka founder Shahroz Khan and culinary editorial team for recipe questions, suggestions, or support at hello@zaayka.in.',
+      ? 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें।'
+      : 'Get in touch with Zaayka founder Shahroz Khan and culinary editorial team for recipe questions, suggestions, or support via our contact desk.',
     url: isHi ? `${BASE_URL}/hi/contact-us` : `${BASE_URL}/contact-us`,
     inLanguage: isHi ? 'hi' : 'en',
     mainEntity: {
@@ -343,7 +343,7 @@ export function generateContactPageJsonLd(lang = 'en') {
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
-        email: 'hello@zaayka.in',
+        url: `${BASE_URL}/contact-us`,
         availableLanguage: ['English', 'Hindi'],
         areaServed: 'IN'
       }

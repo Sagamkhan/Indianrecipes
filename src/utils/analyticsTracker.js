@@ -358,15 +358,17 @@ export function initGoogleServices(settings = null) {
       }
     }
 
-    // 1. Google Analytics 4 (GA4) Injection (consent required)
-    if (consent && typeof config.ga4Id === 'string' && /^G-[A-Z0-9]+$/.test(config.ga4Id)) {
+    // 1. Google Analytics 4 (GA4) Injection (non-blocking async; uses VITE_GA_ID or admin setting)
+    const envGaId = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_ID) || 'G-XXXXXXXXXX';
+    const resolvedGaId = (typeof config.ga4Id === 'string' && config.ga4Id.trim()) ? config.ga4Id.trim() : envGaId;
+    if (resolvedGaId && /^G-[A-Z0-9]+$/.test(resolvedGaId) && resolvedGaId !== 'G-XXXXXXXXXX') {
       const scriptId = 'google-analytics-gtag';
       if (!document.getElementById(scriptId)) {
         const script = document.createElement('script');
         script.id = scriptId;
         script.async = true;
         script.referrerPolicy = 'strict-origin-when-cross-origin';
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${resolvedGaId}`;
         document.head.appendChild(script);
 
         const inlineScript = document.createElement('script');
@@ -375,7 +377,7 @@ export function initGoogleServices(settings = null) {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${config.ga4Id}');
+          gtag('config', '${resolvedGaId}', { send_page_view: true });
         `;
         document.head.appendChild(inlineScript);
       }

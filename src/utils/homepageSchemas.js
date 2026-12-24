@@ -38,11 +38,10 @@ export function generateOrganizationJsonLd() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'help@zaayka.in',
+      url: 'https://www.zaayka.in/contact-us',
       contactType: 'Customer Support',
       areaServed: 'IN'
     },
-    email: 'help@zaayka.in',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Ward No. 17, Near Majar Shareef, Kakrala',

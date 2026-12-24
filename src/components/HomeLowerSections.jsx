@@ -516,7 +516,7 @@ export default function HomeLowerSections({
                       className="glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 flex flex-col justify-between group block cursor-pointer"
                     >
                       <div>
-                        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+                        <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                           <RecipeImage
                             src={r.image_url}
                             alt={r.title}
@@ -726,7 +726,7 @@ export default function HomeLowerSections({
                 }}
                 className="group glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 cursor-pointer flex flex-col justify-between block"
               >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
                     src={liveRecipe.image_url || rec.image_url}
                     alt={rec.title}
@@ -845,7 +845,7 @@ export default function HomeLowerSections({
                 }}
                 className="group glass-card-interactive rounded-2xl overflow-hidden hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
               >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
                   <RecipeImage
                     src={card.image_url}
                     slug={card.slug}

@@ -95,12 +95,6 @@ const findRecipe = (list, slugOrId) => {
 };
 
 function AppContent() {
-  // Reveal the app after React's first commit. Until then #root is hidden by
-  // the inline boot guard in index.html so the prerendered shell cannot
-  // collapse and cause a large layout shift.
-  useEffect(() => {
-    document.documentElement.classList.remove('app-booting');
-  }, []);
   // Simple, rock-solid routing that responds to both hash and pathname
   const [currentRoute, setCurrentRoute] = useState(() => getActiveRoute());
 

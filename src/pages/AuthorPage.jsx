@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { RECIPE_SUMMARIES } from '../data/recipeSummaries';
 import { getTotalMins } from '../utils/recipeTime.js';
 import { getRegionBadge } from '../utils/recipeLabels';
+import ObfuscatedEmail from '../components/ObfuscatedEmail';
 
 export default function AuthorPage({ onNavigate, onSelectRecipe }) {
   const { currentLang } = useLanguage();
@@ -133,7 +134,7 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
                 <MapPin className="w-3.5 h-3.5 text-[#F97316]" />
                 <span>{isHi ? 'ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत' : 'Kakrala, District Budaun, Uttar Pradesh, India'}</span>
                 <span>•</span>
-                <span>hello@zaayka.in</span>
+                <ObfuscatedEmail user="hello" domain="zaayka.in" className="hover:underline" />
               </p>
             </div>
 
@@ -321,17 +322,15 @@ export default function AuthorPage({ onNavigate, onSelectRecipe }) {
         </h2>
         <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-3xl">
           {isHi
-            ? 'रेसिपी सुझाव, सुधार, साझेदारी या संपादकीय पूछताछ के लिए hello@zaayka.in पर लिखें। कृपया रेसिपी URL और अपना सवाल स्पष्ट लिखें।'
-            : 'For recipe feedback, corrections, partnerships, or editorial inquiries, email hello@zaayka.in. Please include the recipe URL and a clear description of your question.'}
+            ? 'रेसिपी सुझाव, सुधार, साझेदारी या संपादकीय पूछताछ के लिए नीचे दिए ईमेल पर लिखें। कृपया रेसिपी URL और अपना सवाल स्पष्ट लिखें।'
+            : 'For recipe feedback, corrections, partnerships, or editorial inquiries, please reach out via email below. Include the recipe URL and a clear description of your question.'}
         </p>
         <div className="pt-2 flex flex-wrap items-center gap-3">
-          <a
-            href="mailto:hello@zaayka.in"
+          <ObfuscatedEmail
+            user="hello"
+            domain="zaayka.in"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-bold transition shadow-warm cursor-pointer"
-          >
-            <Mail className="w-4 h-4" />
-            <span>hello@zaayka.in</span>
-          </a>
+          />
         </div>
       </section>
     </div>

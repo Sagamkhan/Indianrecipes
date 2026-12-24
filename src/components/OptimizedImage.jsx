@@ -11,7 +11,7 @@ export default function OptimizedImage({
   src,
   alt = 'Indian dish',
   className = '',
-  aspectRatio = 'aspect-[16/10]',
+  aspectRatio = 'aspect-[4/3]',
   priority = false,
   fallbackSrc = '/zaayka-logo.webp',
   objectFit = 'object-cover',
@@ -70,8 +70,8 @@ export default function OptimizedImage({
         srcSet={srcSet}
         sizes={sizes}
         alt={safeAlt}
-        width={width || (priority ? 750 : 480)}
-        height={height || (priority ? 469 : 300)}
+        width={width || (priority ? 800 : 400)}
+        height={height || (priority ? 600 : 300)}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         // eslint-disable-next-line react/no-unknown-property

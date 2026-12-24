@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ObfuscatedEmail from '../components/ObfuscatedEmail';
 import { 
   ShieldCheck, FileText, Mail, Info, AlertTriangle, 
   Cookie, Copyright, MapPin, Send, CheckCircle2, ChevronRight,
@@ -73,7 +74,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
     const mailtoSubject = encodeURIComponent(`[Zaayka] ${formData.subject}`);
     const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    const fallbackMailto = `mailto:hello@zaayka.in?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const fallbackMailto = `mailto:${['hello', 'zaayka.in'].join('@')}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     try {
       const response = await fetch('/api/contact', {
@@ -307,7 +308,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             <p><strong>{isHi ? 'प्लेटफॉर्म:' : 'Platform:'}</strong> Zaayka (zaayka.in)</p>
             <p><strong>{isHi ? 'संस्थापक एवं स्वामी:' : 'Founder & Proprietor:'}</strong> <a href={isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'} onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(isHi ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'); } }} className="text-[#C2410C] font-bold hover:underline">Shahroz Khan ({isHi ? 'लेखक प्रोफाइल देखें →' : 'View Author Profile →'})</a></p>
             <p><strong>{isHi ? 'पंजीकृत पता:' : 'Registered Address:'}</strong> {isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</p>
-            <p><strong>{isHi ? 'आधिकारिक संपर्क ईमेल:' : 'Official Inquiries:'}</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+            <p><strong>{isHi ? 'आधिकारिक संपर्क ईमेल:' : 'Official Inquiries:'}</strong> <ObfuscatedEmail user="hello" domain="zaayka.in" /></p>
           </div>
         </div>
 
@@ -391,7 +392,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       पारदर्शिता एवं पंजीकृत स्वामित्व सूचना
                     </span>
                     <p className="text-xs text-neutral-900 dark:text-neutral-200">
-                      <strong>ज़ायका (zaayka.in)</strong> का संचालन <a href="/hi/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/hi/author/shahroz-khan'); else window.location.hash = '/hi/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">शाहरोज खान</a> द्वारा एकल स्वामित्व (Proprietorship) के तहत किया जाता है। हमारा पंजीकृत कार्यालय <strong>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</strong> में स्थित है। किसी भी सहयोग, सुझाव या संपादकीय पूछताछ के लिए सीधे <strong>hello@zaayka.in</strong> पर लिखें।
+                      <strong>ज़ायका (zaayka.in)</strong> का संचालन <a href="/hi/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/hi/author/shahroz-khan'); else window.location.hash = '/hi/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">शाहरोज खान</a> द्वारा एकल स्वामित्व (Proprietorship) के तहत किया जाता है। हमारा पंजीकृत कार्यालय <strong>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</strong> में स्थित है। किसी भी सहयोग, सुझाव या संपादकीय पूछताछ के लिए सीधे <ObfuscatedEmail user="hello" domain="zaayka.in" /> पर लिखें।
                     </p>
                   </div>
                 </>
@@ -458,7 +459,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       Registered Business & Editorial Transparency
                     </span>
                     <p className="text-xs text-neutral-900 dark:text-neutral-200">
-                      <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">Shahroz Khan</a>. The registered headquarters is located at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For press inquiries, culinary collaborations, or editorial submissions, write to us directly at <strong>hello@zaayka.in</strong>.
+                      <strong>Zaayka (zaayka.in)</strong> is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate('/author/shahroz-khan'); else window.location.hash = '/author/shahroz-khan'; }} className="font-bold underline text-[#9A3412] dark:text-orange-400 hover:text-[#C2410C]">Shahroz Khan</a>. The registered headquarters is located at <strong>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</strong>. For press inquiries, culinary collaborations, or editorial submissions, write to us directly at <ObfuscatedEmail user="hello" domain="zaayka.in" />.
                     </p>
                   </div>
                 </>
@@ -537,7 +538,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">त्रुटि सुधार एवं पाठकों की प्रतिक्रिया</h3>
                   <p>
-                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <strong>hello@zaayka.in</strong> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे।
+                    हम पाठकों की प्रतिक्रिया को गंभीरता से लेते हैं। यदि किसी रेसिपी में माप, समय या विधि में कोई विसंगति मिले, तो कृपया <ObfuscatedEmail user="hello" domain="zaayka.in" /> पर लिखें। हम प्रतिक्रिया की समीक्षा करेंगे और आवश्यक सुधार पारदर्शी रूप से अपडेट करेंगे।
                   </p>
                 </>
               ) : (
@@ -624,7 +625,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-2">Corrections & Reader Feedback Transparency</h3>
                   <p>
-                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <strong>hello@zaayka.in</strong> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made.
+                    We welcome feedback from home cooks. If you notice an ambiguity in ingredients, timing, flame cues, or results, email <ObfuscatedEmail user="hello" domain="zaayka.in" /> with the recipe URL and details. We review feedback and update recipes with editorial transparency when changes are made.
                   </p>
                 </>
               )}
@@ -686,8 +687,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       <Mail className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-neutral-900 dark:text-white block">{isHi ? 'मुख्य ईमेल सहायता:' : 'Primary Support Email:'}</strong>
-                        <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a>
-                        <span className="block text-[11px] text-neutral-500 mt-0.5">({isHi ? 'सहायक ईमेल:' : 'Secondary:'} help@zaayka.in)</span>
+                        <ObfuscatedEmail user="hello" domain="zaayka.in" />
+                        <span className="block text-[11px] text-neutral-500 mt-0.5">({isHi ? 'सहायक ईमेल:' : 'Secondary:'} <ObfuscatedEmail user="help" domain="zaayka.in" className="underline" />)</span>
                       </div>
                     </div>
 
@@ -695,7 +696,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                       <Clock className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                       <div>
                         <strong className="text-neutral-900 dark:text-white block">{isHi ? 'संपर्क:' : 'Contact:'}</strong>
-                        <span>{isHi ? 'ईमेल: hello@zaayka.in' : 'Email: hello@zaayka.in'}</span>
+                        <span>{isHi ? 'ईमेल: '+['hello','zaayka.in'].join('@')+'' : 'Email: '+['hello','zaayka.in'].join('@')+''}</span>
                       </div>
                     </div>
                   </div>
@@ -729,7 +730,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C2410C] text-white font-bold hover:bg-[#9A3412] transition"
                             >
                               <Mail className="w-3.5 h-3.5" />
-                              <span>{isHi ? 'ईमेल ऐप में खोलें (hello@zaayka.in)' : 'Open in Email App (hello@zaayka.in)'}</span>
+                              <span>{isHi ? 'ईमेल ऐप में खोलें ('+['hello','zaayka.in'].join('@')+')' : 'Open in Email App ('+['hello','zaayka.in'].join('@')+')'}</span>
                             </a>
                           )}
                         </div>
@@ -869,7 +870,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>Google Analytics 4 (GA4):</strong> GA4 तभी लोड होता है जब साइट में GA4 Measurement ID कॉन्फ़िगर हो और आपने cookie consent में “Accept all” चुना हो।</li>
                     <li><strong>Signal analytics स्क्रिप्ट:</strong> Signal (Webotapp) ट्रैकर स्क्रिप्ट भी consent के बाद ही लोड की जाती है (जब consent “all” हो)।</li>
                     <li><strong>Google AdSense:</strong> AdSense स्क्रिप्ट/स्लॉट केवल तभी लोड होते हैं जब असली AdSense client ID कॉन्फ़िगर हो। कॉन्फ़िगर न होने पर कोई AdSense विज्ञापन स्क्रिप्ट/स्लॉट नहीं दिखता।</li>
-                    <li><strong>संपर्क:</strong> संपर्क फ़ॉर्म “Send Email” पर आपका ईमेल ऐप (mailto) खोलता है, जो <strong>hello@zaayka.in</strong> पर संदेश तैयार करता है।</li>
+                    <li><strong>संपर्क:</strong> संपर्क फ़ॉर्म “Send Email” पर आपका ईमेल ऐप (mailto) खोलता है, जो <ObfuscatedEmail user="hello" domain="zaayka.in" /> पर संदेश तैयार करता है।</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. कुकी/ट्रैकिंग और विज्ञापन</h3>
@@ -888,7 +889,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. बच्चों की गोपनीयता</h3>
                   <p>
-                    ज़ायका 13 वर्ष से कम उम्र के बच्चों से जानबूझकर व्यक्तिगत जानकारी लेने के लिए नहीं बनाया गया है। अगर आपको ऐसा लगे कि बच्चे ने जानकारी दी है, तो <strong>hello@zaayka.in</strong> पर लिखें।
+                    ज़ायका 13 वर्ष से कम उम्र के बच्चों से जानबूझकर व्यक्तिगत जानकारी लेने के लिए नहीं बनाया गया है। अगर आपको ऐसा लगे कि बच्चे ने जानकारी दी है, तो <ObfuscatedEmail user="hello" domain="zaayka.in" /> पर लिखें।
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">5. ज़ायका Android ऐप (Google Play)</h3>
@@ -900,14 +901,14 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>स्थानीय संग्रहण:</strong> भाषा, थीम, पसंदीदा, शॉपिंग लिस्ट और कुकिंग हिस्ट्री जैसे डेटा आपके फ़ोन के local storage में रह सकते हैं।</li>
                     <li><strong>विज्ञापन:</strong> Android ऐप में AdSense/AdMob विज्ञापन SDK शामिल नहीं है।</li>
                     <li><strong>शेयर शीट:</strong> रेसिपी शेयर करने पर Android सिस्टम शेयर शीट खुलती है।</li>
-                    <li><strong>डेटा हटाना:</strong> ऐप अनइंस्टॉल करने पर लोकल ऐप डेटा हट सकता है। अतिरिक्त अनुरोध के लिए <strong>hello@zaayka.in</strong> पर ईमेल करें।</li>
+                    <li><strong>डेटा हटाना:</strong> ऐप अनइंस्टॉल करने पर लोकल ऐप डेटा हट सकता है। अतिरिक्त अनुरोध के लिए <ObfuscatedEmail user="hello" domain="zaayka.in" /> पर ईमेल करें।</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">6. संपर्क</h3>
                   <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
                     <p><strong>नाम:</strong> शाहरोज खान</p>
                     <p><strong>पता:</strong> वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
-                    <p><strong>ईमेल:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+                    <p><strong>ईमेल:</strong> <ObfuscatedEmail user="hello" domain="zaayka.in" /></p>
                   </div>
                 </>
               ) : (
@@ -924,7 +925,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>Google Analytics 4 (GA4):</strong> GA4 is loaded only when a GA4 Measurement ID is configured and you choose “Accept all” in the cookie consent.</li>
                     <li><strong>Signal analytics script:</strong> The Signal (Webotapp) tracker script is also loaded only after analytics consent (“all”).</li>
                     <li><strong>Google AdSense:</strong> AdSense scripts/slots are loaded only when a real AdSense client ID is configured. When not configured, no AdSense ad scripts/slots are shown.</li>
-                    <li><strong>Contact:</strong> The contact form's “Send Email” action opens your email app (mailto) to <strong>hello@zaayka.in</strong>.</li>
+                    <li><strong>Contact:</strong> The contact form's “Send Email” action opens your email app (mailto) to <ObfuscatedEmail user="hello" domain="zaayka.in" />.</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">2. Cookies/tracking and ads</h3>
@@ -943,7 +944,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">4. Children’s privacy</h3>
                   <p>
-                    Zaayka is not intended to knowingly collect personal information from children under 13. If you believe a child provided information, contact <strong>hello@zaayka.in</strong>.
+                    Zaayka is not intended to knowingly collect personal information from children under 13. If you believe a child provided information, contact <ObfuscatedEmail user="hello" domain="zaayka.in" />.
                   </p>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">5. Zaayka Android App (Google Play)</h3>
@@ -955,14 +956,14 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                     <li><strong>On-device storage:</strong> Language, theme, favourites, shopping list and cooking history may be stored in local device storage.</li>
                     <li><strong>Advertising:</strong> The Android app does not include AdSense/AdMob ad SDKs.</li>
                     <li><strong>Share sheet:</strong> The Android share sheet opens when you tap Share on a recipe.</li>
-                    <li><strong>Data deletion:</strong> Uninstalling the app can remove local app data. For additional requests, email <strong>hello@zaayka.in</strong>.</li>
+                    <li><strong>Data deletion:</strong> Uninstalling the app can remove local app data. For additional requests, email <ObfuscatedEmail user="hello" domain="zaayka.in" />.</li>
                   </ul>
 
                   <h3 className="text-base font-bold text-[#C2410C] pt-1">6. Contact</h3>
                   <div className="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] dark:border-neutral-800 text-xs space-y-1">
                     <p><strong>Name:</strong> Shahroz Khan</p>
                     <p><strong>Address:</strong> Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
-                    <p><strong>Email:</strong> <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a></p>
+                    <p><strong>Email:</strong> <ObfuscatedEmail user="hello" domain="zaayka.in" /></p>
                   </div>
                 </>
               )}
@@ -1188,8 +1189,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               </h3>
               <p>
                 {isHi 
-                  ? 'यदि प्राप्त हुआ बर्तन या गैर-खाद्य उत्पाद क्षतिग्रस्त, टूटा हुआ या गलत आकार का है, तो डिलीवरी के 7 दिनों के भीतर unboxing वीडियो या तस्वीर के साथ hello@zaayka.in पर लिखें।'
-                  : 'Physical cookware or kitchen tools that arrive damaged, defective, or incorrect qualify for return or replacement within 7 calendar days of delivery with photo proof sent to hello@zaayka.in.'}
+                  ? 'यदि प्राप्त हुआ बर्तन या गैर-खाद्य उत्पाद क्षतिग्रस्त, टूटा हुआ या गलत आकार का है, तो डिलीवरी के 7 दिनों के भीतर unboxing वीडियो या तस्वीर के साथ '+['hello','zaayka.in'].join('@')+' पर लिखें।'
+                  : 'Physical cookware or kitchen tools that arrive damaged, defective, or incorrect qualify for return or replacement within 7 calendar days of delivery with photo proof sent to '+['hello','zaayka.in'].join('@')+'.'}
               </p>
 
               <h3 className="text-base font-bold text-[#C2410C] pt-1">
@@ -1246,8 +1247,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
             <div className="space-y-6">
               <p>
                 {isHi
-                  ? 'ज़ायका अपने रेसिपी और फ़ोटो प्रकाशित करता है। यदि आपको लगता है कि इस साइट की कोई सामग्री आपकी है और बिना अनुमति के प्रयोग हुई है, तो कृपया hello@zaayka.in पर पृष्ठ URL और विवरण के साथ ईमेल करें। हम समीक्षा करके जवाब देंगे।'
-                  : 'Zaayka publishes its own recipes and photos. If you believe content on this site is yours and was used without permission, email hello@zaayka.in with the page URL and details. We will review and respond.'}
+                  ? 'ज़ायका अपने रेसिपी और फ़ोटो प्रकाशित करता है। यदि आपको लगता है कि इस साइट की कोई सामग्री आपकी है और बिना अनुमति के प्रयोग हुई है, तो कृपया '+['hello','zaayka.in'].join('@')+' पर पृष्ठ URL और विवरण के साथ ईमेल करें। हम समीक्षा करके जवाब देंगे।'
+                  : 'Zaayka publishes its own recipes and photos. If you believe content on this site is yours and was used without permission, email '+['hello','zaayka.in'].join('@')+' with the page URL and details. We will review and respond.'}
               </p>
 
               <h3 className="text-base font-bold text-[#C2410C] pt-1">
@@ -1255,8 +1256,8 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
               </h3>
               <p>
                 {isHi
-                  ? 'यदि आपको लगता है कि आपकी किसी रचना या तस्वीर का उपयोग बिना अनुमति के हुआ है, तो कृपया निम्नलिखित विवरण के साथ hello@zaayka.in पर औपचारिक सूचना भेजें:'
-                  : 'If you hold a good-faith belief that your copyrighted material has been utilized on zaayka.in without authorization, email a formal notice to hello@zaayka.in containing:'}
+                  ? 'यदि आपको लगता है कि आपकी किसी रचना या तस्वीर का उपयोग बिना अनुमति के हुआ है, तो कृपया निम्नलिखित विवरण के साथ '+['hello','zaayka.in'].join('@')+' पर औपचारिक सूचना भेजें:'
+                  : 'If you hold a good-faith belief that your copyrighted material has been utilized on zaayka.in without authorization, email a formal notice to '+['hello','zaayka.in'].join('@')+' containing:'}
               </p>
               <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs">
                 <li>{isHi ? 'उल्लंघन की गई मूल कृति का स्पष्ट विवरण और प्रमाण।' : 'Specific identification of the copyrighted work claimed to have been infringed.'}</li>
@@ -1344,7 +1345,7 @@ export default function LegalPage({ pageType = 'privacy-policy', onNavigate }) {
                 <strong>{isHi ? 'वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637' : 'Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India'}</strong>
                 {', '}
                 {isHi ? 'या हमें ईमेल भेजें: ' : 'or email us at '}
-                <a href="mailto:hello@zaayka.in" className="text-[#C2410C] font-bold underline">hello@zaayka.in</a>.
+                <ObfuscatedEmail user="hello" domain="zaayka.in" />.
               </p>
             </div>
           </div>

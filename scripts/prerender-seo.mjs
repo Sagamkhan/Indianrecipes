@@ -395,12 +395,6 @@ function buildHomepageRootHtml(lang = 'en') {
       slugs: ['kaju-katli', 'besan-ladoo', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'gulab-jamun', 'mysore-pak', 'eggless-ice-cream-cake']
     },
     {
-      id: 'non-veg',
-      title: isHi ? 'नॉन-वेज करी, फिश और अंडा रेसिपी' : 'Non-Veg Curries, Fish & Egg Recipes',
-      url: `${prefix}/category/non-veg-curries-recipes`,
-      slugs: ['home-style-chicken-curry', 'anda-curry', 'mutton-curry', 'fish-curry', 'kashmiri-mutton-rogan-josh', 'easy-fish-curry']
-    },
-    {
       id: 'fusion',
       title: isHi ? 'ग्लोबल एवं फ्यूज़न स्नैक्स' : 'Global & Fusion Snacks',
       url: `${prefix}/category/street-food-chaat`,
@@ -434,18 +428,14 @@ function buildHomepageRootHtml(lang = 'en') {
         </article>`;
   };
 
-  const usedSlugs = new Set(sectionDefs.flatMap(def => def.slugs));
-  const leftoverSlugs = INITIAL_RECIPES.filter(r => !usedSlugs.has(r.slug)).map(r => r.slug);
-  if (leftoverSlugs.length) sectionDefs[sectionDefs.length - 1].slugs.push(...leftoverSlugs);
-
   let categoriesHtml = '';
   sectionDefs.forEach((def) => {
-    const recipes = def.slugs.map(slug => INITIAL_RECIPES.find(r => r.slug === slug)).filter(Boolean);
+    const recipes = def.slugs.slice(0, 2).map(slug => INITIAL_RECIPES.find(r => r.slug === slug)).filter(Boolean);
     if (!recipes.length) return;
     categoriesHtml += `
     <section class="mb-10">
       <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2 mb-4">
-        <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white">${escapeHtml(def.title)} <span class="text-sm font-semibold text-neutral-500">(${recipes.length})</span></h2>
+        <h2 class="text-2xl font-bold text-[#1F2937] dark:text-white">${escapeHtml(def.title)} <span class="text-sm font-semibold text-neutral-500">(${def.slugs.length})</span></h2>
         <a href="${def.url}" class="text-xs font-bold text-[#C2410C] hover:underline">${isHi ? 'श्रेणी देखें →' : 'Explore Category →'}</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -519,8 +509,8 @@ function buildHomepageRootHtml(lang = 'en') {
       </div>
 
       <div class="lg:col-span-5 relative flex items-center justify-center pt-2 sm:pt-4 lg:pt-0 w-full">
-        <a href="${isHi ? '/hi/recipe/hyderabadi-dum-biryani' : '/recipe/hyderabadi-dum-biryani'}" class="relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.5] lg:aspect-[4/5] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 bg-[#1F2937] block">
-          <img src="/images/recipes/hyderabadi-dum-biryani-card.webp" srcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" width="400" height="500" fetchpriority="high" loading="eager" decoding="sync" alt="${isHi ? 'हैदराबादी चिकन दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}" class="w-full h-full object-cover" />
+        <a href="${isHi ? '/hi/recipe/hyderabadi-dum-biryani' : '/recipe/hyderabadi-dum-biryani'}" class="relative z-10 w-full aspect-[4/3] max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/95 bg-[#1F2937] block">
+          <img src="/images/recipes/hyderabadi-dum-biryani.webp" srcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" width="800" height="600" fetchpriority="high" loading="eager" decoding="sync" alt="${isHi ? 'हैदराबादी चिकन दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}" class="w-full h-full object-cover" />
           <div class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 bg-black/80 border border-white/20 rounded-2xl p-3 sm:p-4 text-white space-y-2">
             <h2 class="text-base sm:text-lg font-black leading-tight text-white">${isHi ? 'शाही हैदराबादी दम बिरयानी' : 'Hyderabadi Chicken Dum Biryani'}</h2>
           </div>
@@ -715,7 +705,7 @@ const enHomeSchemas = {
       },
       'contactPoint': {
         '@type': 'ContactPoint',
-        'email': 'help@zaayka.in',
+        'url': 'https://www.zaayka.in/contact-us',
         'contactType': 'customer support',
         'areaServed': 'IN'
       }
@@ -1497,16 +1487,16 @@ const hubPages = [
   {
     path: 'contact-us',
     titleEn: 'Contact Us — Zaayka Kitchen Support & Editorial Desk',
-    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at hello@zaayka.in.',
+    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at zaayka.in/contact-us.',
     titleHi: 'हमसे संपर्क करें (Contact Us) — ज़ायका रसोई एवं पाठक सहायता',
-    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
+    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: zaayka.in/contact-us'
   },
   {
     path: 'contact',
     titleEn: 'Contact Us — Zaayka Kitchen Support & Editorial Desk',
-    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at hello@zaayka.in.',
+    descEn: 'Have recipe questions, spice measurement queries or suggestions? Reach out to founder Shahroz Khan and the Zaayka culinary desk at zaayka.in/contact-us.',
     titleHi: 'हमसे संपर्क करें (Contact Us) — ज़ायका रसोई एवं पाठक सहायता',
-    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: hello@zaayka.in'
+    descHi: 'रेसिपी संबंधी प्रश्न, सुझाव या सहायता के लिए ज़ायका टीम और संस्थापक शाहरोज खान से संपर्क करें: zaayka.in/contact-us'
   },
   {
     path: 'privacy-policy',
@@ -1638,7 +1628,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">संस्थापक एवं प्रधान पाक संपादक</span>
           <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">शहरोज़ खान (Shahroz Khan)</h2>
-          <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: hello@zaayka.in</p>
+          <p class="text-xs text-neutral-500">ककराला, जिला बदायूँ, उत्तर प्रदेश, भारत • संपर्क: zaayka.in/contact-us</p>
           <p>शहरोज़ खान भारतीय डिजिटल कुकिंग मंच <strong>ज़ायका (zaayka.in)</strong> के संस्थापक और मुख्य पाक संपादक हैं। पारंपरिक पारिवारिक व्यंजनों को घरेलू गैस चूल्हों, साधारण प्रेशर कुकर और भारतीय खाद्य संरचना तालिका (IFCT 2017) पोषण मानकों के अनुरूप मानकीकृत करना इनका प्रमुख कार्य है। ज़ायका (zaayka.in) एक स्वतंत्र भारतीय घर-खाना प्रकाशन है और zaykakatadka.com या समान नाम वाली वेबसाइट/चैनलों से संबंधित नहीं है।</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
@@ -1656,7 +1646,7 @@ function buildHubRootHtml(hub, lang = 'en') {
         <header class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FCEEE3] text-[#C2410C]">Founder & Head Culinary Editor</span>
           <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">Shahroz Khan</h2>
-          <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: hello@zaayka.in</p>
+          <p class="text-xs text-neutral-500">Kakrala, District Budaun, Uttar Pradesh, India • Direct Desk: zaayka.in/contact-us</p>
           <p>Shahroz Khan is the founder and culinary editor of <strong>Zaayka (zaayka.in)</strong>. Raised in Kakrala, District Budaun, Uttar Pradesh, Shahroz has dedicated his work to codifying heirloom Indian regional recipes into repeatable, foolproof home-kitchen formulas. His focus centers on heat guidance for domestic stoves, exact sensory aroma cues, and IFCT 2017-based nutritional estimates. Zaayka (zaayka.in) is an independent Indian home-cooking publication, unaffiliated with zaykakatadka.com or other similarly named food websites and channels.</p>
         </header>
         <section class="p-6 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-[#F3E5D8] dark:border-[#2E2E2E] space-y-3">
@@ -1685,7 +1675,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>"स्मार्ट फ्रिज" शून्य-बर्बादी कुकिंग:</strong> फ्रिज में बची हुई 2-3 सब्जियों और बुनियादी मसालों को चुनकर तुरंत बनने वाली प्रामाणिक भारतीय डिशेज खोजें।</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
-          <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: hello@zaayka.in
+          <strong>पंजीकृत स्वामित्व सूचना:</strong> ज़ायका (zaayka.in) का संचालन <a href="/hi/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">शाहरोज खान</a> द्वारा एकल स्वामित्व के तहत किया जाता है। पंजीकृत कार्यालय: वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत। आधिकारिक संपर्क: zaayka.in/contact-us
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">रेसिपीज़ कैसे लिखी और समीक्षा की जाती हैं</h3>
@@ -1707,7 +1697,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>Smart Pantry Zero-Waste Engine:</strong> "What’s in My Fridge" lets cooks select leftover vegetables and staple pantry spices to generate wholesome, authentic recipes instantly.</li>
         </ul>
         <div class="p-4 rounded-xl bg-[#FCEEE3] dark:bg-amber-950/40 border border-[#F5DDD0] text-xs">
-          <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: hello@zaayka.in
+          <strong>Registered Entity Notice:</strong> Zaayka (zaayka.in) is wholly owned and operated as a proprietary business by <a href="/author/shahroz-khan" class="font-bold underline text-[#9A3412] dark:text-orange-400">Shahroz Khan</a>. Registered Office: Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India. Official Desk: zaayka.in/contact-us
         </div>
 
         <h3 class="text-base font-bold text-[#C2410C] pt-2">How Recipes Are Written &amp; Reviewed</h3>
@@ -1752,14 +1742,14 @@ function buildHubRootHtml(hub, lang = 'en') {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
             <strong>आधिकारिक सहायता ईमेल:</strong>
-            <p><a href="mailto:hello@zaayka.in" class="text-[#C2410C] font-bold underline">hello@zaayka.in</a> (सहायक: help@zaayka.in)</p>
+            <p><a href="/contact-us">Contact Desk</a> (सहायक: zaayka.in/contact-us)</p>
           </div>
           <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
             <strong>पंजीकृत कार्यालय पता:</strong>
             <p>वार्ड नं. 17, मजार शरीफ के पास, ककराला, जिला बदायूँ, उत्तर प्रदेश – 243637, भारत</p>
           </div>
         </div>
-        <p><strong>संपर्क:</strong> ईमेल: hello@zaayka.in</p>
+        <p><strong>संपर्क:</strong> ईमेल: zaayka.in/contact-us</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1768,14 +1758,14 @@ function buildHubRootHtml(hub, lang = 'en') {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
             <strong>Official Support Email:</strong>
-            <p><a href="mailto:hello@zaayka.in" class="text-[#C2410C] font-bold underline">hello@zaayka.in</a> (Secondary: help@zaayka.in)</p>
+            <p><a href="/contact-us">Contact Desk</a> (Secondary: zaayka.in/contact-us)</p>
           </div>
           <div class="p-4 rounded-xl bg-[#FDF8F2] dark:bg-neutral-900 border border-[#F3E5D8] space-y-1">
             <strong>Registered Office Address:</strong>
             <p>Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, Uttar Pradesh – 243637, India</p>
           </div>
         </div>
-        <p><strong>Contact:</strong> Email: hello@zaayka.in</p>
+        <p><strong>Contact:</strong> Email: zaayka.in/contact-us</p>
       </section>
     `;
   } else if (isPrivacy) {
@@ -1789,7 +1779,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>गूगल ऐडसेंस:</strong> गूगल विज्ञापनों के लिए कुकीज़ का उपयोग करता है। आप <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" class="text-[#C2410C] underline font-bold">Google Ads Settings</a> पर जाकर इसे नियंत्रित कर सकते हैं।</li>
           <li><strong>शून्य बिक्री गारंटी:</strong> हम आपका डेटा किसी भी तीसरे पक्ष को कभी नहीं बेचते।</li>
         </ul>
-        <p><strong>शिकायत अधिकारी:</strong> शाहरोज खान, पता: वार्ड नं. 17, ककराला, बदायूँ, उत्तर प्रदेश – 243637। ईमेल: hello@zaayka.in</p>
+        <p><strong>शिकायत अधिकारी:</strong> शाहरोज खान, पता: वार्ड नं. 17, ककराला, बदायूँ, उत्तर प्रदेश – 243637। ईमेल: zaayka.in/contact-us</p>
       </section>
     ` : `
       <section class="space-y-4 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
@@ -1801,7 +1791,7 @@ function buildHubRootHtml(hub, lang = 'en') {
           <li><strong>Google AdSense:</strong> Third-party advertising cookies serve relevant ads. Opt out anytime via <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" class="text-[#C2410C] underline font-bold">Google Ads Settings</a>.</li>
           <li><strong>Absolute Zero-Data-Selling:</strong> We never sell, rent, or monetize your personal information.</li>
         </ul>
-        <p><strong>Grievance Officer:</strong> Shahroz Khan, Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, UP – 243637, India. Email: hello@zaayka.in</p>
+        <p><strong>Grievance Officer:</strong> Shahroz Khan, Ward No. 17, Near Majar Shareef, Kakrala, District Budaun, UP – 243637, India. Email: zaayka.in/contact-us</p>
       </section>
     `;
   } else if (isTerms) {
@@ -2284,7 +2274,7 @@ const hiHomeSchemas = {
       },
       'contactPoint': {
         '@type': 'ContactPoint',
-        'email': 'help@zaayka.in',
+        'url': 'https://www.zaayka.in/contact-us',
         'contactType': 'customer support',
         'areaServed': 'IN'
       }
@@ -3103,7 +3093,7 @@ function normalizePrerenderedHeadTags() {
     const lcpPreloads = [];
     if (enPath === '/') {
       lcpPreloads.push(
-        `<link rel="preload" as="image" href="/images/recipes/hyderabadi-dum-biryani-card.webp" imagesrcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" fetchpriority="high" />`
+        `<link rel="preload" as="image" href="/images/recipes/hyderabadi-dum-biryani.webp" imagesrcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w" imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px" fetchpriority="high" />`
       );
     } else if (enPath.startsWith('/recipe/')) {
       const rSlug = enPath.replace('/recipe/', '').split('/')[0];
@@ -3149,5 +3139,36 @@ function normalizePrerenderedHeadTags() {
 }
 
 normalizePrerenderedHeadTags();
+
+// Generate branded static 404.html for Vercel HTTP 404 responses
+const notFoundBody = `
+<main class="min-h-[75vh] flex flex-col items-center justify-center text-center px-4 py-12">
+  <div class="max-w-md w-full space-y-6 bg-white dark:bg-[#1E1E1E] border border-[#F3E5D8] dark:border-[#2E2E2E] rounded-3xl p-6 sm:p-8 shadow-warm">
+    <div class="mx-auto w-20 h-20 rounded-2xl bg-[#FCEEE3] text-[#C2410C] flex items-center justify-center text-3xl font-black">404</div>
+    <h1 class="text-2xl sm:text-3xl font-black text-[#1F2937] dark:text-white tracking-tight">Dish Not on Today&apos;s Menu!</h1>
+    <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">The recipe or page you requested could not be found. Search our 87 tested Indian recipes or jump straight to a popular dish below.</p>
+    <form action="/recipes" method="GET" class="flex items-center gap-2 p-1.5 rounded-full bg-[#FDF8F2] border border-[#F3E5D8]">
+      <input type="text" name="q" placeholder="Search biryani, paneer, dal..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm px-3 outline-none text-[#1F2937]" />
+      <button type="submit" class="px-4 py-2 rounded-full bg-[#C2410C] text-white text-xs font-bold">Search</button>
+    </form>
+    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+      <a href="/recipe/hyderabadi-dum-biryani" class="px-3 py-1.5 rounded-full bg-[#FCEEE3] text-[#9A3412]">Hyderabadi Biryani</a>
+      <a href="/recipe/paneer-butter-masala" class="px-3 py-1.5 rounded-full bg-[#FCEEE3] text-[#9A3412]">Paneer Butter Masala</a>
+      <a href="/recipes" class="px-3 py-1.5 rounded-full bg-[#FCEEE3] text-[#9A3412]">All Recipes</a>
+    </div>
+    <a href="/" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-warm">Back to Homepage</a>
+  </div>
+</main>`;
+let notFoundHtml = applyHtmlMetadata(baseHtml, {
+  lang: 'en',
+  title: 'Page Not Found (404) | Zaayka Authentic Indian Recipes',
+  description: 'The recipe or page you requested was not found on Zaayka.',
+  canonicalUrl: `${BASE_URL}/404`,
+});
+notFoundHtml = notFoundHtml
+  .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />')
+  .replace(/<div id="root"><\/div>/i, `<div id="root">${notFoundBody}</div>`);
+fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf8');
+console.log('✓ Generated branded dist/404.html for HTTP 404 responses');
 
 console.log('--- Zaayka Post-Build Pre-rendering Finished Successfully ---');

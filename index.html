@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- The prerendered shell exists for crawlers; React replaces it on boot.
-         Keeping it out of layout until React's first commit removes a ~0.49
-         layout shift on every direct page load. The timeout is a no-JS/react
-         failure fallback so the shell can never stay hidden forever. -->
-    <script>document.documentElement.classList.add('app-booting');setTimeout(function(){document.documentElement.classList.remove('app-booting')},3000);</script>
-    <style>html.app-booting #root{display:none}</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Zaayka — Indian Recipes & Dishes | Paneer, Biryani, Dal</title>
@@ -49,6 +43,16 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Zaayka" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/recipes/hyderabadi-dum-biryani.webp"
+      imagesrcset="/images/recipes/hyderabadi-dum-biryani-card.webp 400w, /images/recipes/hyderabadi-dum-biryani.webp 800w"
+      imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 480px"
+      fetchpriority="high"
+      data-zaayka-preload="hero"
+    />
 
     <!-- DNS Prefetch for optional external media -->
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
@@ -158,7 +162,7 @@
           },
           "contactPoint": {
             "@type": "ContactPoint",
-            "email": "help@zaayka.in",
+            "url": "https://www.zaayka.in/contact-us",
             "contactType": "customer support",
             "areaServed": "IN"
           }

@@ -11,7 +11,7 @@ export default function RecipeImage({
   alt = 'Indian dish',
   className = 'w-full h-full object-cover',
   containerClassName = '',
-  aspectRatio = 'aspect-[16/9]',
+  aspectRatio = 'aspect-[4/3]',
   showBadge = true,
   priority = false,
   width,
@@ -111,8 +111,8 @@ export default function RecipeImage({
         srcSet={useLocalFallback ? undefined : srcSet}
         sizes={useLocalFallback ? undefined : sizes}
         alt={alt}
-        width={width || (priority ? 480 : 400)}
-        height={height || (priority ? 600 : 250)}
+        width={width || (priority ? 800 : 400)}
+        height={height || (priority ? 600 : 300)}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         // eslint-disable-next-line react/no-unknown-property

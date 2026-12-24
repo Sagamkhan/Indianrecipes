@@ -200,7 +200,7 @@ export const COST_METHODOLOGY = {
           },
           {
             type: 'p',
-            text: 'Found an outdated price? Email hello@zaayka.in with the recipe URL and the price you observed, and the editorial team will review it.'
+            text: 'Found an outdated price? Email our Contact page (/contact-us) with the recipe URL and the price you observed, and the editorial team will review it.'
           }
         ]
       }
@@ -390,7 +390,7 @@ export const COST_METHODOLOGY = {
           },
           {
             type: 'p',
-            text: 'पुरानी दर मिली? रेसिपी का URL और देखी गई कीमत hello@zaayka.in पर भेजें; संपादकीय टीम समीक्षा करेगी।'
+            text: 'पुरानी दर मिली? रेसिपी का URL और देखी गई कीमत our Contact page (/contact-us) पर भेजें; संपादकीय टीम समीक्षा करेगी।'
           }
         ]
       }

@@ -204,7 +204,7 @@ export default function FestivalDetailPage({
                   className="bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden border border-[#F3E5D8] dark:border-[#2E2219] p-4 cursor-pointer hover:-translate-y-1 hover:shadow-lg transition flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
-                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-orange-50">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-orange-50">
                       <RecipeImage
                         src={recipe.image_url}
                         alt={recipeTitle}

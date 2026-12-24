@@ -226,12 +226,14 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
   const { currentLang } = useLanguage() || {};
   const isHi = currentLang === 'hi';
   const [activeTab, setActiveTab] = useState('all');
+  const [showAll, setShowAll] = useState(false);
 
-  const visibleItems = activeTab === 'all'
+  const filteredItems = activeTab === 'all'
     ? TRENDING_DISCOVERY_ITEMS
     : activeTab === 'hindi'
       ? TRENDING_DISCOVERY_ITEMS.slice(0, 12)
       : TRENDING_DISCOVERY_ITEMS.filter(item => item.tab === activeTab);
+  const visibleItems = showAll ? filteredItems : filteredItems.slice(0, 6);
 
   const handleLinkClick = (e, targetPath, targetLang) => {
     if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
@@ -334,6 +336,20 @@ export default function TrendingDiscoverySection({ onNavigate, className = '' })
           );
         })}
       </div>
+
+      {filteredItems.length > 6 && (
+        <div className="flex justify-center pt-1">
+          <button
+            type="button"
+            onClick={() => setShowAll(prev => !prev)}
+            className="px-4 py-2 rounded-full bg-[#FCEEE3] dark:bg-neutral-800 hover:bg-[#FBDCC4] text-[#9A3412] dark:text-orange-300 text-xs font-bold transition cursor-pointer"
+          >
+            {showAll
+              ? (isHi ? 'कम दिखाएँ' : 'Show Fewer Recipes')
+              : (isHi ? `और देखें (${filteredItems.length - 6})` : `Load More Trending (${filteredItems.length - 6})`)}
+          </button>
+        </div>
+      )}
 
       {/* Category Hubs Strip */}
       <div className="pt-3 border-t border-[#F3E5D8] dark:border-neutral-800 flex flex-wrap items-center gap-2">

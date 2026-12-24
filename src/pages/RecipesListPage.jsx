@@ -128,14 +128,14 @@ export default function RecipesListPage({ recipes = [], onSelectRecipe, onNaviga
               }}
               className="glass-card-interactive rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 p-4 flex flex-col justify-between group"
             >
-              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl mb-3 bg-[#FCEEE3] dark:bg-neutral-800">
+              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-xl mb-3 bg-[#FCEEE3] dark:bg-neutral-800">
                 <RecipeImage
                   src={rec.image_url}
                   alt={`${title} dish`}
                   slug={rec.slug}
                   priority={idx === 0}
                   width={400}
-                  height={250}
+                  height={300}
                   sizes="(max-width: 768px) 92vw, (max-width: 1280px) 32vw, 300px"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   containerClassName="w-full h-full"

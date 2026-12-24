@@ -517,14 +517,14 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
           
           {/* Dish Hero Image (Edge-to-Edge on mobile, full height cover on desktop) */}
           <div className="lg:col-span-6 flex flex-col">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
+            <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 min-h-[260px] sm:min-h-[360px] overflow-hidden bg-[#FCEEE3] dark:bg-neutral-800">
               <RecipeImage
                 src={recipe.image_url}
                 slug={recipe.slug}
                 alt={recipe.image_placeholder ? recipeImageAlt(recipe, currentLang) : heroAlt}
                 priority={true}
                 width={1200}
-                height={750}
+                height={900}
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 containerClassName="w-full h-full min-h-[260px] sm:min-h-[360px]"
               />
