@@ -5457,7 +5457,7 @@ const RAW_RECIPES = [
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
     title: 'Garlic Chili Edamame (Steamed Snack)',
-    title_hi: 'लहसुन मिर्च एडेमे (स्टीम्ड स्नैक)',
+    title_hi: 'लहसुन मिर्च एडामेमे (स्टीम्ड स्नैक)',
     cuisine_region: 'East Asian Inspired',
     dietary_type: 'veg',
     dietary_tags: ['Vegan', 'Gluten-Free Option', 'High Protein'],
@@ -5478,17 +5478,17 @@ const RAW_RECIPES = [
     image_url: '/images/recipes/edamame.webp',
     og_image_url: '/images/recipes/edamame-og.webp',
     image_alt: 'Steamed edamame pods sprinkled with sea salt and chili flakes in a small bowl',
-    image_alt_hi: 'छोटे कटोरे में नमक और मिर्च फ्लेक्स छिड़के भापे एडमामे',
+    image_alt_hi: 'छोटे कटोरे में नमक और मिर्च फ्लेक्स छिड़के भापे एडामेमे',
     image_placeholder: false,
     description: 'This is a quick steamed snack: edamame pods are boiled briefly, then tossed with garlic, chilli, soy and lemon while they are still warm. The key is to stop cooking as soon as the beans turn bright green and still feel firm, then season them right away so the garlic and chilli cling to the pods.',
-    description_hi: 'यह जल्दी बनने वाला स्टीम्ड स्नैक है: एडेमे की फली को थोड़ा उबालकर गरम रहते ही लहसुन, मिर्च, सोया और नींबू में मिलाया जाता है। मुख्य बात है उबालना तुरंत रोकना जैसे ही दाने चमकीले हरे और अभी कड़े लगें, और स्वाद तभी डालना जब तक लहसुन-मिर्च फली पर चिपके।',
+    description_hi: 'यह जल्दी बनने वाला स्टीम्ड स्नैक है: एडामेमे की फली को थोड़ा उबालकर गरम रहते ही लहसुन, मिर्च, सोया और नींबू में मिलाया जाता है। मुख्य बात है उबालना तुरंत रोकना जैसे ही दाने चमकीले हरे और अभी कड़े लगें, और स्वाद तभी डालना जब तक लहसुन-मिर्च फली पर चिपके।',
     substitution_tip: 'Use frozen edamame in pods; no need to thaw fully before steaming. For gluten-free, use tamari instead of soy sauce.',
     finishing_notes: {
       best_served_with: 'As a warm snack, with rice bowls, or alongside sushi-style meals.',
       storage_and_reheating: 'Refrigerator: 2 days in airtight container. Reheat by steaming for 2–3 minutes or microwaving with a splash of water, covered.'
     },
     ingredients: [
-      { name_en: 'Edamame in pods (frozen)', name_hi: 'पॉड में एडेमे (फ्रोज़न)', quantity: 250, unit: 'g', cost_name: 'edamame', cost_unit: 'cup', category: 'Frozen' },
+      { name_en: 'Edamame in pods (frozen)', name_hi: 'पॉड में एडामेमे (फ्रोज़न)', quantity: 250, unit: 'g', cost_name: 'edamame', cost_unit: 'cup', category: 'Frozen' },
       { name_en: 'Water (for steaming)', name_hi: 'पानी (स्टीम के लिए)', quantity: 1, unit: 'cup', cost_name: 'water', cost_unit: 'cup', category: 'Pantry' },
       { name_en: 'Salt', name_hi: 'नमक', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Oil (sesame or neutral)', name_hi: 'तेल (तिल या न्यूट्रल)', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
@@ -5498,10 +5498,10 @@ const RAW_RECIPES = [
       { name_en: 'Lemon juice', name_hi: 'नींबू का रस', quantity: 1, unit: 'tsp', cost_name: 'lemon', cost_unit: 'tbsp', category: 'Vegetables' }
     ],
     cost_estimate: 'Rough kitchen estimate for 2 servings (prices vary by city and brand): about ₹60–₹100 in many Indian cities as of December 2026. Frozen edamame is the main cost; oil, garlic and seasonings add very little. This is only an estimate, so use the cost calculator on this page with your local rates.',
-    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और ब्रांड पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹100। सबसे बड़ा खर्च जमी हुई एडेमे का है; तेल, लहसुन और मसालों का खर्च बहुत कम है। यह सिर्फ अनुमान है।',
+    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (दाम शहर और ब्रांड पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹100। सबसे बड़ा खर्च जमी हुई एडामेमे का है; तेल, लहसुन और मसालों का खर्च बहुत कम है। यह सिर्फ अनुमान है।',
     steps: [
-      { step_number: 1, title_en: 'Steam the edamame', title_hi: 'एडेमे स्टीम करें', time_display: '5–6 mins', heat_level: 'Medium flame', timer_seconds: 330, instruction_en: 'Bring 1 cup water to a boil in a pot with a steamer basket. Add frozen edamame pods, cover, and steam for 5–6 minutes until beans are tender when squeezed from the pod. Drain well.', instruction_hi: 'बर्तन में 1 कप पानी उबालें, स्टीमर बास्केट रखें। फ्रोज़न एडेमे डालकर ढकें और 5–6 मिनट स्टीम करें जब तक फलियों से दबाने पर नरम हों। अच्छी तरह छान लें।', tip_en: 'Do not over-steam; pods should stay bright green.', tip_hi: 'ज्यादा न भापें; पॉड हरे रंग के रहने चाहिए।' },
-      { step_number: 2, title_en: 'Toss with garlic chili oil', title_hi: 'लहसुन मिर्च तेल के साथ मिलाएं', time_display: '2–3 mins', heat_level: 'Low flame', timer_seconds: 150, instruction_en: 'Heat oil in a pan on low heat. Add chopped garlic and chili flakes; sauté for 30–60 seconds until garlic is fragrant but not browned. Turn off heat, add soy sauce and lemon juice, then toss in steamed edamame. Sprinkle salt if needed and toss to coat.', instruction_hi: 'पैन में तेल धीमी आंच पर गर्म करें। कटा लहसुन और मिर्च फ्लेक्स डालकर 30–60 सेकंड भूनें जब तक खुशबू आए पर भूरे न हों। गैस बंद कर सोया सॉस, नींबू रस मिलाएं, फिर स्टीम्ड एडेमे डालकर मिलाएं। जरूरत हो तो नमक छिड़कें।', tip_en: 'Keep garlic on low heat to avoid bitterness.', tip_hi: 'लहसुन को धीमी आंच पर रखें ताकि कड़वा न हो।' },
+      { step_number: 1, title_en: 'Steam the edamame', title_hi: 'एडामेमे स्टीम करें', time_display: '5–6 mins', heat_level: 'Medium flame', timer_seconds: 330, instruction_en: 'Bring 1 cup water to a boil in a pot with a steamer basket. Add frozen edamame pods, cover, and steam for 5–6 minutes until beans are tender when squeezed from the pod. Drain well.', instruction_hi: 'बर्तन में 1 कप पानी उबालें, स्टीमर बास्केट रखें। फ्रोज़न एडामेमे डालकर ढकें और 5–6 मिनट स्टीम करें जब तक फलियों से दबाने पर नरम हों। अच्छी तरह छान लें।', tip_en: 'Do not over-steam; pods should stay bright green.', tip_hi: 'ज्यादा न भापें; पॉड हरे रंग के रहने चाहिए।' },
+      { step_number: 2, title_en: 'Toss with garlic chili oil', title_hi: 'लहसुन मिर्च तेल के साथ मिलाएं', time_display: '2–3 mins', heat_level: 'Low flame', timer_seconds: 150, instruction_en: 'Heat oil in a pan on low heat. Add chopped garlic and chili flakes; sauté for 30–60 seconds until garlic is fragrant but not browned. Turn off heat, add soy sauce and lemon juice, then toss in steamed edamame. Sprinkle salt if needed and toss to coat.', instruction_hi: 'पैन में तेल धीमी आंच पर गर्म करें। कटा लहसुन और मिर्च फ्लेक्स डालकर 30–60 सेकंड भूनें जब तक खुशबू आए पर भूरे न हों। गैस बंद कर सोया सॉस, नींबू रस मिलाएं, फिर स्टीम्ड एडामेमे डालकर मिलाएं। जरूरत हो तो नमक छिड़कें।', tip_en: 'Keep garlic on low heat to avoid bitterness.', tip_hi: 'लहसुन को धीमी आंच पर रखें ताकि कड़वा न हो।' },
       { step_number: 3, title_en: 'Serve', title_hi: 'परोसें', time_display: '1 min', heat_level: 'No heat', timer_seconds: 60, instruction_en: 'Serve warm. To eat, squeeze beans out of pods with your teeth and discard pods. Adjust chili and salt to taste.', instruction_hi: 'गरम परोसें। खाने के लिए पॉड से दाने निकालें और पॉड फेंक दें। स्वाद अनुसार मिर्च-नमक समायोजित करें।', tip_en: 'Offer a small bowl for discarded pods.', tip_hi: 'फेंके गए पॉड के लिए छोटा कटोरा दें।' }
     ],
     helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegan', '⏱️ Quick Snack', '💪 High Protein'],
@@ -5529,8 +5529,8 @@ const RAW_RECIPES = [
     faqs_hi: [
       'क्या उबालकर बना सकते हैं? हां, नमक वाले पानी में 4–5 मिनट उबालें, छानकर सीजनिंग मिलाएं।',
       'पॉड खानी है? नहीं, दाने निकालकर खाएं, पॉड फेंक दें।',
-      'क्या बिना पॉड के एडेमे ले सकते हैं? हां, दाने 3–4 मिनट भाप/उबालकर वही सीजनिंग मिलाएं।',
-      'एडेमे और सोयाबीन में क्या फर्क है? एडेमे कच्ची (अपरिपक्व) सोयाबीन होती है जो स्नैक के रूप में खाई जाती है।',
+      'क्या बिना पॉड के एडामेमे ले सकते हैं? हां, दाने 3–4 मिनट भाप/उबालकर वही सीजनिंग मिलाएं।',
+      'एडामेमे और सोयाबीन में क्या फर्क है? एडामेमे कच्ची (अपरिपक्व) सोयाबीन होती है जो स्नैक के रूप में खाई जाती है।',
       'तीखा कैसे बढ़ाएं? और मिर्च फ्लेक्स या थोड़ा चिली ऑयल मिलाएं।'
     ],
   },
@@ -5764,7 +5764,7 @@ const RAW_RECIPES = [
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
     title: 'Masala Edamame (Spiced Soybeans, Indian Style)',
-    title_hi: 'मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन)',
+    title_hi: 'मसाला एडामेमे (भारतीय स्टाइल स्पाइसी सोयाबीन)',
     cuisine_region: 'Indo-Fusion',
     dietary_type: 'veg',
     dietary_tags: ['Vegan', 'Gluten-Free Option', 'High Protein'],
@@ -5785,17 +5785,17 @@ const RAW_RECIPES = [
     image_url: '/images/recipes/masala-edamame.webp',
     og_image_url: '/images/recipes/masala-edamame-og.webp',
     image_alt: 'Indian-spiced masala edamame pods tossed with onions and coriander',
-    image_alt_hi: 'प्याज़ और धनिया के साथ मसालेदार एडमामे',
+    image_alt_hi: 'प्याज़ और धनिया के साथ मसालेदार एडामेमे',
     image_placeholder: false,
     description: 'Shelled edamame boil briefly in salted water, then toss with cumin, chilli, chaat masala and lemon. The beans should stay bright green and firm, not soft. A quick warm snack with a clean, spicy aroma.',
-    description_hi: 'छिले एडामे नमकीन पानी में थोड़ा उबालकर जीरा, मिर्च, चाट मसाला और नींबू में चलाए जाते हैं। दाने चमकीले हरे और कड़े रहें, नरम नहीं। झटपट गरम स्नैक, साफ़ मसालेदार खुशबू के साथ।',
+    description_hi: 'बिना छिलके के एडामेमे नमकीन पानी में थोड़ा उबालकर जीरा, मिर्च, चाट मसाला और नींबू में चलाए जाते हैं। दाने चमकीले हरे और कड़े रहें, नरम नहीं। झटपट गरम स्नैक, साफ़ मसालेदार खुशबू के साथ।',
     substitution_tip: 'Use frozen shelled edamame straight from the freezer; no need to thaw fully. For gluten-free, check any added seasoning blends and use lemon instead of soy sauce if you prefer a simpler finish.',
     finishing_notes: {
       best_served_with: 'As a warm snack, alongside chai, or next to rice bowls and grilled vegetables.',
       storage_and_reheating: 'Refrigerator: up to 2 days in a sealed container. Reheat by steaming 1–2 minutes or microwaving covered with a teaspoon of water; stir once so spices stay evenly coated.'
     },
     ingredients: [
-      { name_en: 'Frozen shelled edamame', name_hi: 'फ्रोज़न छिलकेदार एडामे', quantity: 250, unit: 'g', cost_name: 'edamame', cost_unit: 'g', category: 'Frozen' },
+      { name_en: 'Frozen shelled edamame', name_hi: 'फ्रोज़न बिना छिलके के एडामेमे', quantity: 250, unit: 'g', cost_name: 'edamame', cost_unit: 'g', category: 'Frozen' },
       { name_en: 'Water for boiling', name_hi: 'उबालने के लिए पानी', quantity: 1, unit: 'litre', cost_name: 'water', cost_unit: 'litre', category: 'Pantry' },
       { name_en: 'Salt (for boiling water)', name_hi: 'नमक (उबालने के पानी के लिए)', quantity: 1, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' },
       { name_en: 'Neutral oil or mustard oil', name_hi: 'सामान्य तेल या सरसों का तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
@@ -5809,17 +5809,17 @@ const RAW_RECIPES = [
       { name_en: 'Salt, to taste (for tossing)', name_hi: 'नमक, स्वाद अनुसार (मिलाने के लिए)', quantity: 0.25, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
     ],
     cost_estimate: 'Rough kitchen estimate for 2 servings (home prices vary by city and store): about ₹60–₹120 in many Indian cities as of December 2026. This is an estimate only; frozen edamame brands and spice costs differ. Use the cost calculator on this page with your local rates for a closer figure.',
-    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (शहर और दुकान के अनुसार): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹120। यह सिर्फ अनुमान है; फ्रोज़न एडामे के ब्रांड और मसालों के दाम अलग होते हैं। सटीक के लिए पेज पर कॉस्ट कैलकुलेटर इस्तेमाल करें।',
+    cost_estimate_hi: '2 सर्विंग का मोटा घरेलू अनुमान (शहर और दुकान के अनुसार): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹60–₹120। यह सिर्फ अनुमान है; फ्रोज़न एडामेमे के ब्रांड और मसालों के दाम अलग होते हैं। सटीक के लिए पेज पर कॉस्ट कैलकुलेटर इस्तेमाल करें।',
     steps: [
       {
         step_number: 1,
         title_en: 'Salt the water and boil the edamame',
-        title_hi: 'पानी में नमक डालें और एडामे उबालें',
+        title_hi: 'पानी में नमक डालें और एडामेमे उबालें',
         time_display: '3–4 minutes boiling',
         heat_level: 'High flame, then check',
         timer_seconds: 240,
         instruction_en: 'Pour 1 litre water into a saucepan and bring it to a boil over high flame. Add 1 teaspoon salt to the boiling water. Add 250 g frozen shelled edamame and stir once. Boil for 3 to 4 minutes only. Start checking at 3 minutes: a bean should feel tender when bitten but still have a slight bite, not soft all the way through. Drain in a colander right away. Salting the water helps season the beans from the start; leaving them in boiling water longer turns them dull and soft.',
-        instruction_hi: 'एक पैन में 1 लीटर पानी डालकर तेज आंच पर उबालें। उबलते पानी में 1 चम्मच नमक डालें। 250 ग्राम फ्रोज़न छिलकेदार एडामे डालकर एक बार चलाएँ। सिर्फ 3 से 4 मिनट उबालें। 3 मिनट पर जाँचें: दाना काटने पर नरम लगे पर हल्का सा कड़क भी रहे, पूरी तरह मुलायम न हो। तुरंत छन्नी में छान लें। पानी में नमक डालने से दाने अंदर तक हल्का नमकीन होते हैं; ज्यादा देर उबालने से रंग फीका और बनावट मुलायम हो जाती है।',
+        instruction_hi: 'एक पैन में 1 लीटर पानी डालकर तेज आंच पर उबालें। उबलते पानी में 1 चम्मच नमक डालें। 250 ग्राम फ्रोज़न बिना छिलके के एडामेमे डालकर एक बार चलाएँ। सिर्फ 3 से 4 मिनट उबालें। 3 मिनट पर जाँचें: दाना काटने पर नरम लगे पर हल्का सा कड़क भी रहे, पूरी तरह मुलायम न हो। तुरंत छन्नी में छान लें। पानी में नमक डालने से दाने अंदर तक हल्का नमकीन होते हैं; ज्यादा देर उबालने से रंग फीका और बनावट मुलायम हो जाती है।',
         tip_en: 'Set a timer for 3 minutes so you do not forget them on the stove.',
         tip_hi: '3 मिनट का टाइमर लगाएँ ताकि भूलें नहीं।'
       },
@@ -5831,7 +5831,7 @@ const RAW_RECIPES = [
         heat_level: 'Low flame',
         timer_seconds: 180,
         instruction_en: 'Place a small pan on low flame and add 1 tablespoon neutral oil or mustard oil. When warm, add 0.5 teaspoon cumin seeds and let them sizzle for a few seconds. Add 2 finely chopped garlic cloves (and 1 finely chopped green chilli if using) and stir for about 30 seconds until the raw smell fades but the garlic does not brown. Turn off the flame. Add 0.25 teaspoon red chilli powder and 0.125 teaspoon turmeric, stir quickly, then add the drained hot edamame. Sprinkle 0.5 teaspoon chaat masala and 0.25 teaspoon salt (to taste), then toss well. Finish with 1 teaspoon lemon juice and toss again.',
-        instruction_hi: 'छोटे पैन में धीमी आंच पर 1 बड़ा चम्मच तेल डालें। गर्म होने पर 0.5 चम्मच जीरा डालकर कुछ सेकंड तड़के। 2 कटी लहसुन की कलियाँ (और चाहें तो 1 कटी हरी मिर्च) डालकर लगभग 30 सेकंड चलाएँ जब तक कच्ची गंध जाए पर लहसुन भूरे न हों। गैस बंद करें। 0.25 चम्मच लाल मिर्च और 0.125 चम्मच हल्दी डालकर जल्दी चलाएँ, फिर छने हुए गरम एडामे डालें। 0.5 चम्मच चाट मसाला और स्वाद अनुसार 0.25 चम्मच नमक छिड़ककर अच्छी तरह मिलाएँ। अंत में 1 चम्मच नींबू रस डालकर फिर मिलाएँ।',
+        instruction_hi: 'छोटे पैन में धीमी आंच पर 1 बड़ा चम्मच तेल डालें। गर्म होने पर 0.5 चम्मच जीरा डालकर कुछ सेकंड तड़के। 2 कटी लहसुन की कलियाँ (और चाहें तो 1 कटी हरी मिर्च) डालकर लगभग 30 सेकंड चलाएँ जब तक कच्ची गंध जाए पर लहसुन भूरे न हों। गैस बंद करें। 0.25 चम्मच लाल मिर्च और 0.125 चम्मच हल्दी डालकर जल्दी चलाएँ, फिर छने हुए गरम एडामेमे डालें। 0.5 चम्मच चाट मसाला और स्वाद अनुसार 0.25 चम्मच नमक छिड़ककर अच्छी तरह मिलाएँ। अंत में 1 चम्मच नींबू रस डालकर फिर मिलाएँ।',
         tip_en: 'Add powdered spices after turning the flame off to avoid burning them.',
         tip_hi: 'पाउडर मसाले गैस बंद करके डालें ताकि जलें नहीं।'
       }
@@ -5858,7 +5858,7 @@ const RAW_RECIPES = [
     ingredient_substitutions: [
       { item_en: 'Chaat masala', item_hi: 'चाट मसाला', substitute_en: 'A pinch of amchur with a little black salt', substitute_hi: 'थोड़ा आमचूर और चुटकी काला नमक', taste_impact_en: 'A similar tangy finish without a readymade blend', taste_impact_hi: 'मिलती-जुलती खट्टी समाप्ति, बिना तैयार मसाले' }
     ],
-    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Keep in an airtight container in the refrigerator for up to 2 days. Serve cold or at room temperature; if you prefer it warm, toss in a hot pan for a minute.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। ठंडा या कमरे के तापमान पर परोसें; गरम चाहें तो गरम पैन में एक मिनट चलाकर लेें।' },
+    storage_reheating: { fridge_days: 2, freezer_months: 0, reheating_instructions_en: 'Keep in an airtight container in the refrigerator for up to 2 days. Serve cold or at room temperature; if you prefer it warm, toss in a hot pan for a minute.', reheating_instructions_hi: 'एयरटाइट डिब्बे में 2 दिन तक फ्रिज में रखें। ठंडा या कमरे के तापमान पर परोसें; गरम चाहें तो गरम पैन में एक मिनट चलाकर लें।' },
     serving_suggestions_en: 'Serve warm as a snack with chai, or spoon over cooked rice with sliced onions and a wedge of lemon. They also sit well next to a simple dal and roti meal.',
     serving_suggestions_hi: 'चाय के साथ गरम स्नैक के रूप में परोसें, या पके चावल पर कटी प्याज और नींबू के साथ रखें। दाल-रोटी के साथ भी चल जाता है।',
     faqs_en: [
@@ -5869,7 +5869,7 @@ const RAW_RECIPES = [
       'Can I make it ahead? You can boil and drain the beans ahead, chill them, then reheat and toss with spices just before serving for the best texture.'
     ],
     faqs_hi: [
-      'क्या पॉड वाले एडामे ले सकते हैं? हाँ, नमकीन पानी में 4–5 मिनट उबालकर छील लें और वही मसाले मिलाएँ। स्टेप 1 का समय छिलकेदार बीन्स के लिए है।',
+      'क्या पॉड वाले एडामेमे ले सकते हैं? हाँ, नमकीन पानी में 4–5 मिनट उबालकर छील लें और वही मसाले मिलाएँ। स्टेप 1 का समय बिना छिलके के दानों के लिए है।',
       'पकने की पहचान कैसे करें? दाना आसानी से कट जाए पर हल्का सा कड़कपन रहे। पूरी तरह पिचक जाए तो ज्यादा पक गया।',
       'लहसुन या हरी मिर्च छोड़ सकते हैं? हाँ, जीरा, हल्दी, लाल मिर्च, चाट मसाला और नींबू से भी स्वाद बनता है, खुशबू हल्की होगी।',
       'क्या यह ग्लूटेन-फ्री है? चाट मसाला ग्लूटेन-फ्री लें या छोड़ दें और नींबू-नमक पर निर्भर रहें। पैकेज लेबल ज़रूर देखें।',
@@ -6737,7 +6737,7 @@ const RAW_RECIPES = [
     date_published: '2026-12-06',
     date_modified: '2026-12-06',
     title: 'Mysore Pak (Soft Ghee Sweet, Home Method)',
-    title_hi: 'मेसुरे पाख (नरम घी मीठा, घर का तरीका)',
+    title_hi: 'मैसूर पाक (नरम घी की मिठाई, घर का तरीका)',
     cuisine_region: 'South Indian',
     dietary_type: 'veg',
     dietary_tags: [],
@@ -6761,16 +6761,16 @@ const RAW_RECIPES = [
     image_alt_hi: 'प्लेट में घी से भरपूर नरम सुनहरा मैसूर पाक',
     image_placeholder: false,
     description: 'This Mysore pak is a soft sweet made from besan and sugar, cooked into a frothy mixture and finished with ghee. The key technique is cooking the besan and syrup to the right consistency, then adding ghee in stages while stirring, so the pak turns soft and porous instead of dense or greasy.',
-    description_hi: 'यह मेसुरे पाख बेसन और चीनी से बनी नरम मीठी है, जिसे घी के साथ फ्राइ करके बनाया जाता है। मुख्य तकनीक है बेसन और सिरप का सही अंतिम मिश्रण तय करना, और फिर हल्के हाथ से घी छिटकर मिलाना, ताकि पाख नरम और खुशबूदार बने, गाढ़ा या तेल वाला नहीं।',
+    description_hi: 'यह मैसूर पाक बेसन और चीनी से बनी नरम मिठाई है, जिसे झागदार होने तक पकाकर घी के साथ तैयार किया जाता है। मुख्य तकनीक है बेसन और चाशनी को सही गाढ़ेपन तक पकाना और चलाते हुए थोड़ा-थोड़ा घी डालना, ताकि पाक नरम और जालीदार बने, सख़्त या ज़्यादा चिकना नहीं।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
       best_served_with: 'Warm or at room temperature, garnished with chopped pistachios or almonds.',
       storage_and_reheating: 'Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.'
     },
     ingredients: [
-      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 200, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (चने का आटा)', quantity: 200, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
       { name_en: 'Sugar', name_hi: 'चीनी', quantity: 150, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
-      { name_en: 'Water (for syrup)', name_hi: 'पानी (सिरप के लिए)', quantity: 150, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Water (for syrup)', name_hi: 'पानी (चाशनी के लिए)', quantity: 150, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
       { name_en: 'Ghee', name_hi: 'घी', quantity: 2, unit: 'tbsp', cost_name: 'ghee', cost_unit: 'tbsp', category: 'Fats' },
       { name_en: 'Cardamom powder', name_hi: 'इलायची पाउडर', quantity: 0.25, unit: 'tsp', cost_name: 'cardamom', cost_unit: 'tsp', category: 'Spices' }
     ],
@@ -6780,50 +6780,50 @@ const RAW_RECIPES = [
       {
         step_number: 1,
         title_en: 'Prepare the pan and syrup',
-        title_hi: 'पैन और सिरप तैयार करें',
+        title_hi: 'पैन और चाशनी तैयार करें',
         time_display: '5 mins',
         heat_level: 'Medium flame',
         timer_seconds: 300,
         instruction_en: 'Grease a wide shallow pan or tray with a little ghee. In a heavy pan, combine 150 g sugar and 150 ml water and bring to a boil, stirring, then simmer until slightly thick. Keep the syrup ready.',
-        instruction_hi: 'चौड़े घी लगाए हुए पैन या ट्रे को ग्रीस करें। भारी पैन में 150 ग्राम चीनी और 150 मिलीलीटर पानी मिलाएं और उबालें, फिर थोड़ी गाढ़ी होने तक पकाएं। सिरप तैयार रखें।',
+        instruction_hi: 'चौड़े और उथले पैन या ट्रे पर थोड़ा घी लगाकर चिकना करें। भारी कड़ाही में 150 ग्राम चीनी और 150 मिलीलीटर पानी मिलाकर चलाते हुए उबालें, फिर हल्की गाढ़ी चाशनी बनने तक पकाएं। चाशनी तैयार रखें।',
         tip_en: 'Prepare the pan before the syrup so nothing is wasted.',
-        tip_hi: 'सिरप से पहले पैन तैयार करें ताकि समय बर्बाद न हो।'
+        tip_hi: 'चाशनी से पहले ट्रे तैयार रखें ताकि बाद में समय न बर्बाद हो।'
       },
       {
         step_number: 2,
         title_en: 'Cook besan and sugar syrup',
-        title_hi: 'बेसन और सिरप पकाएं',
+        title_hi: 'बेसन और चाशनी पकाएं',
         time_display: '10 mins',
         heat_level: 'Medium flame',
         timer_seconds: 600,
         instruction_en: 'Add 200 g besan to the syrup and stir continuously over medium heat for about 8 to 10 minutes. The mixture goes from grainy to smooth and turns frothy, and it should pull away from the sides of the pan cleanly.',
-        instruction_hi: '200 ग्राम बेसन को सिरप में डालकर मध्यम आंच पर लगभग 8–10 मिनट तक लगातार चलाते रहें। मिश्रण बारीक से चिकना होकर फ्राइ करने लगे और सिरप से अलग होकर तोड़ने लगे।',
+        instruction_hi: '200 ग्राम बेसन को चाशनी में डालकर मध्यम आंच पर लगभग 8–10 मिनट तक लगातार चलाते रहें। मिश्रण दानेदार से चिकना और झागदार होने लगेगा और कड़ाही के किनारे साफ़ छोड़ने लगेगा।',
         tip_en: 'Keep stirring so the besan cooks evenly.',
         tip_hi: 'बेसन समान रूप से पकाने के लिए लगातार चलाएं।'
       },
       {
         step_number: 3,
         title_en: 'Add ghee in stages',
-        title_hi: 'घी छिटकर डालें',
+        title_hi: 'चरणों में घी डालें',
         time_display: '3 mins',
         heat_level: 'Medium flame',
         timer_seconds: 180,
         instruction_en: 'Add the ghee in two or three stages, stirring well after each addition and letting the ghee melt in while the mixture aerates. Keep the heat medium and do not rush this stage.',
-        instruction_hi: 'घी दो या तीन भागों में छिटकर डालें, हर बार अच्छे से मिलाएं और घी गलने दें। मध्यम आंच पर रखें, इस مرحلة में जल्दबाजी न करें।',
+        instruction_hi: 'घी दो या तीन बार में थोड़ा-थोड़ा डालें, हर बार अच्छी तरह मिलाएं और मिश्रण में जाली बनते हुए घी को समाने दें। आंच मध्यम रखें और इस चरण में जल्दबाज़ी न करें।',
         tip_en: 'Stirring after each ghee addition keeps the texture even.',
-        tip_hi: 'हर घी डालने के बाद अच्छे से मिलाने से बनावट समान रहती है।'
+        tip_hi: 'हर बार घी डालने के बाद अच्छे से मिलाने से बनावट समान रहती है।'
       },
       {
         step_number: 4,
         title_en: 'Pour into tray and set',
-        title_hi: 'ट्रे में डालकर सैट करें',
+        title_hi: 'ट्रे में डालकर सेट करें',
         time_display: '1 min',
         heat_level: 'No heat',
         timer_seconds: 60,
         instruction_en: 'Spread the cooked mixture into the greased pan or tray evenly and set it aside to cool slightly before cutting.',
-        instruction_hi: 'पकी हुई मिश्रण को घी लगाए हुए पैन या ट्रे में समान रूप से फैलाएं और काटने से पहले थोड़ा ठंडा होने दें।',
+        instruction_hi: 'पके हुए मिश्रण को घी लगी ट्रे में एक बराबर फैलाएं और काटने से पहले हल्का ठंडा होकर सेट होने दें।',
         tip_en: 'Even spreading helps the pak set evenly.',
-        tip_hi: 'समान फैलाने से पाख समान रूप से सैट होता है।'
+        tip_hi: 'एक बराबर फैलाने से पाक समान रूप से सेट होता है।'
       },
       {
         step_number: 5,
@@ -6833,7 +6833,7 @@ const RAW_RECIPES = [
         heat_level: 'No heat',
         timer_seconds: 360,
         instruction_en: 'Cool the set pak completely, then cut into pieces. The texture should be soft and porous, not dense or oily.',
-        instruction_hi: 'पका हुआ पाख पूरी तरह ठंडा होने दें, फिर टुकड़े करें। बनावट नरम और खुशबूदार होनी चाहिए, गाढ़ी या तेल वाली नहीं।',
+        instruction_hi: 'सेट हुए पाक को पूरी तरह ठंडा होने दें, फिर टुकड़ों में काटें। बनावट नरम और जालीदार होनी चाहिए, सख़्त या तेल भरी नहीं।',
         tip_en: 'Cool before cutting so the pieces hold their shape.',
         tip_hi: 'टुकड़ों को काटने से पहले पूरी तरह ठंडा होने दें ताकि आकार बरकरार रहे।'
       }
@@ -6846,10 +6846,10 @@ const RAW_RECIPES = [
       { problem_en: 'Pak does not set properly', cause_en: 'Syrup was too thin', fix_en: 'Boil the syrup thicker before adding besan, or cook the besan mixture longer to reach the setting consistency.' }
     ],
     ingredient_substitutions: [
-      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Butter', substitute_hi: 'मक्खन', taste_impact_en: 'Milder flavour', taste_impact_hi: 'कम स्वादिष्ट' },
-      { item_en: 'Besan', item_hi: 'बेसन', substitute_en: 'Corn flour (slightly less)', substitute_hi: 'मका का आटा (थोड़ा कम)', taste_impact_en: 'Different texture', taste_impact_hi: 'अलग बनावट' }
+      { item_en: 'Ghee', item_hi: 'घी', substitute_en: 'Butter', substitute_hi: 'मक्खन', taste_impact_en: 'Milder flavour', taste_impact_hi: 'हल्का स्वाद' },
+      { item_en: 'Besan', item_hi: 'बेसन', substitute_en: 'Corn flour (slightly less)', substitute_hi: 'कॉर्नफ्लोर (थोड़ा कम)', taste_impact_en: 'Different texture', taste_impact_hi: 'अलग बनावट' }
     ],
-    storage_reheating: { fridge_days: 5, freezer_months: 0, reheating_instructions_en: 'Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.', reheating_instructions_hi: 'पाख टुकड़ों को एयरटाइट डिब्बे में 5 दिन तक रखें। परोसने से पहले कमरे के तापमान पर लाएं; ठंडी मीठी होने के कारण पुनः गर्म करने की जरूरत नहीं है।' },
+    storage_reheating: { fridge_days: 5, freezer_months: 0, reheating_instructions_en: 'Store pak pieces in an airtight container for up to 5 days. Bring to room temperature before serving; no reheating needed as it is a cold sweet.', reheating_instructions_hi: 'पाक के टुकड़ों को एयरटाइट डिब्बे में 5 दिन तक रखें। परोसने से पहले कमरे के तापमान पर लाएं; ठंडी मिठाई होने के कारण दोबारा गर्म करने की ज़रूरत नहीं है।' },
     serving_suggestions_en: 'Serve warm or at room temperature, garnished with chopped pistachios or almonds.',
     serving_suggestions_hi: 'गरम या कमरे के तापमान पर कटे पिस्ता, बादाम या चांदी के वर्क के साथ परोसें।',
     faqs_en: [
@@ -6858,9 +6858,9 @@ const RAW_RECIPES = [
       'Can I use butter instead of ghee? Yes, but ghee gives the traditional richness and softness.'
     ],
     faqs_hi: [
-      'बेसन और सिरप का मिश्रण सही नहीं बना तो कैसे पता करें? मिश्रण फ्राइ करने लगे और सिरप से अलग होकर तोड़ने लगे।',
-      'पाख नरम रखने के लिए कैसे करें? सही अंतिम मिश्रण तय करें और घी स्टेज में डालें।',
-      'क्या घी के बजाय मक्खन डाल सकते हैं? हां, पर घी पारंपरिक समृद्धि और नरमपन देता है।'
+      'बेसन और चाशनी सही पके हैं या नहीं, कैसे पहचानें? मिश्रण झागदार होकर कड़ाही के किनारे साफ़ छोड़ने लगता है।',
+      'पाक को नरम रखने के लिए क्या करें? बेसन व चाशनी को सही गाढ़ेपन तक पकाएं और घी एक साथ डालने के बजाय थोड़ा-थोड़ा करके मिलाएं।',
+      'क्या घी की जगह मक्खन डाल सकते हैं? हाँ, पर घी पारंपरिक स्वाद और नरमाहट देता है।'
     ],
   },
   {
@@ -7011,12 +7011,12 @@ const RAW_RECIPES = [
     ingredients: [
       { name_en: 'Cabbage, finely chopped', name_hi: 'पत्ता गोभी, बारीक कटी', quantity: 150, unit: 'g', cost_name: 'cabbage', cost_unit: 'g', category: 'Vegetables' },
       { name_en: 'Carrot, finely chopped', name_hi: 'गाजर, बारीक कटी', quantity: 50, unit: 'g', cost_name: 'carrot', cost_unit: 'g', category: 'Vegetables' },
-      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (चने का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
       { name_en: 'Ginger, chopped', name_hi: 'अदरक, कटा हुआ', quantity: 10, unit: 'g', cost_name: 'ginger', cost_unit: 'g', category: 'Spices' },
       { name_en: 'Garlic, chopped', name_hi: 'लहसुन, कटा हुआ', quantity: 10, unit: 'g', cost_name: 'garlic', cost_unit: 'g', category: 'Spices' },
       { name_en: 'Soy sauce', name_hi: 'सोया सॉस', quantity: 1, unit: 'tbsp', cost_name: 'soy sauce', cost_unit: 'tbsp', category: 'Sauces' },
       { name_en: 'Tomato ketchup', name_hi: 'टमाटर केचअप', quantity: 2, unit: 'tbsp', cost_name: 'ketchup', cost_unit: 'tbsp', category: 'Sauces' },
-      { name_en: 'Cornflour', name_hi: 'मका का आटा', quantity: 1, unit: 'tbsp', cost_name: 'cornflour', cost_unit: 'tbsp', category: 'Grains' },
+      { name_en: 'Cornflour', name_hi: 'कॉर्नफ्लोर (मक्के का आटा)', quantity: 1, unit: 'tbsp', cost_name: 'cornflour', cost_unit: 'tbsp', category: 'Grains' },
       { name_en: 'Water (for gravy)', name_hi: 'पानी (ग्रेवी के लिए)', quantity: 60, unit: 'ml', cost_name: 'water', cost_unit: 'ml', category: 'Pantry' },
       { name_en: 'Oil', name_hi: 'तेल', quantity: 1, unit: 'tbsp', cost_name: 'oil', cost_unit: 'tbsp', category: 'Fats' },
       { name_en: 'Salt', name_hi: 'नमक', quantity: 0.5, unit: 'tsp', cost_name: 'salt', cost_unit: 'tsp', category: 'Spices' }
@@ -7044,7 +7044,7 @@ const RAW_RECIPES = [
         heat_level: 'Medium flame',
         timer_seconds: 360,
         instruction_en: 'Shape the vegetable mixture into small balls. Heat oil in a pan and fry the balls on medium heat until they float and the shell sets, about 4 to 5 minutes.',
-        instruction_hi: 'मिश्रण से छोटे-छोटे बॉल बनाएं। तेल गरम करें और मध्यम आंच पर बॉल तलें जब तक वे सखल जाएँ और बाहर कड़के न लगें, लगभग 4–5 मिनट।',
+        instruction_hi: 'मिश्रण से छोटे-छोटे बॉल्स बनाएं। कड़ाही में तेल गरम करें और मध्यम आंच पर बॉल्स को लगभग 4–5 मिनट तलें जब तक वे हल्के ऊपर तैरने लगें और बाहरी परत सेट हो जाए।',
         tip_en: 'Do not crowd the pan; fry in batches.',
         tip_hi: 'पैन भीड़ न करें; बैच में तलें।'
       },
@@ -7139,22 +7139,22 @@ const RAW_RECIPES = [
     image_alt_hi: 'चॉकलेट सॉस बहती हुई एगलेस आइसक्रीम केक की स्लाइस',
     image_placeholder: false,
     description: 'This eggless ice cream cake is a no-oven dessert made by setting a soft eggless sponge layer and then assembling it with softened ice cream. The key technique is mixing the batter smoothly and cooling the sponge completely before assembling with softened ice cream, so the layers set without the ice cream melting unevenly.',
-    description_hi: 'यह एगलेस आइसक्रीम केक कोई ओवन नहीं चाहिए और घर के तरीके से बनता है, जिसमें एक नरम एगलेस स्पंग लेयर बनती है और फिर उसे नरम किया हुआ आइसक्रीम लगाया जाता है। मुख्य तकनीक है बैटर को चिकना मिलाना और स्पंग को पूरी तरह ठंडा करना, फिर नरम किया हुआ आइसक्रीम लगाना, ताकि परतें अनियमित रूप से पिघलें नहीं।',
+    description_hi: 'यह एगलेस आइसक्रीम केक बिना ओवन के घर के तरीके से बनता है, जिसमें एक नरम एगलेस स्पंज परत पकाकर ऊपर हल्की नरम की हुई आइसक्रीम लगाई जाती है। मुख्य तकनीक है बैटर को चिकना फेंटना और स्पंज को पूरी तरह ठंडा करने के बाद ही आइसक्रीम लगाना, ताकि परतें असमान रूप से पिघलें नहीं।',
     substitution_tip: 'If milk powder is unavailable, use khoya (mawa) as the base; adjust the flour slightly. Use jaggery only if desired for balance; add a little cardamom if preferred.',
     finishing_notes: {
       best_served_with: 'Fresh fruit, chocolate sauce, or crushed nuts.',
       storage_and_reheating: 'Keep the assembled cake in an airtight container in the freezer for up to 1 day; let it sit at room temperature for a few minutes before slicing.'
     },
     ingredients: [
-      { name_en: 'Maida (all-purpose flour)', name_hi: 'मैदा (ऑल-पर्पजेंस फ्लेवर)', quantity: 100, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
-      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (गेहूँ का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Maida (all-purpose flour)', name_hi: 'मैदा (ऑल-पर्पस फ्लोर)', quantity: 100, unit: 'g', cost_name: 'maida', cost_unit: 'g', category: 'Grains' },
+      { name_en: 'Besan (gram flour)', name_hi: 'बेसन (चने का आटा)', quantity: 30, unit: 'g', cost_name: 'besan', cost_unit: 'g', category: 'Grains' },
       { name_en: 'Sugar', name_hi: 'चीनी', quantity: 60, unit: 'g', cost_name: 'sugar', cost_unit: 'g', category: 'Pantry' },
       { name_en: 'Oil', name_hi: 'तेल', quantity: 15, unit: 'ml', cost_name: 'oil', cost_unit: 'ml', category: 'Fats' },
       { name_en: 'Milk', name_hi: 'दूध', quantity: 60, unit: 'ml', cost_name: 'milk', cost_unit: 'ml', category: 'Dairy' },
       { name_en: 'Baking soda', name_hi: 'बेकिंग सोडा', quantity: 2, unit: 'g', cost_name: 'baking soda', cost_unit: 'g', category: 'Spices' },
-      { name_en: 'Vanilla essence', name_hi: 'व्हैनिला एसेंस', quantity: 5, unit: 'ml', cost_name: 'vanilla', cost_unit: 'ml', category: 'Pantry' },
-      { name_en: 'Butter (for pan)', name_hi: 'घी/मक्खन (पैन के लिए)', quantity: 10, unit: 'g', cost_name: 'butter', cost_unit: 'g', category: 'Fats' },
-      { name_en: 'Ice cream (vanilla or flavoured)', name_hi: 'आइसक्रीम (व्हैनिला या स्वाद)', quantity: 200, unit: 'ml', cost_name: 'ice cream', cost_unit: 'ml', category: 'Desserts' }
+      { name_en: 'Vanilla essence', name_hi: 'वनिला एसेंस', quantity: 5, unit: 'ml', cost_name: 'vanilla', cost_unit: 'ml', category: 'Pantry' },
+      { name_en: 'Butter (for pan)', name_hi: 'मक्खन (पैन के लिए)', quantity: 10, unit: 'g', cost_name: 'butter', cost_unit: 'g', category: 'Fats' },
+      { name_en: 'Ice cream (vanilla or flavoured)', name_hi: 'आइसक्रीम (वनिला या मनपसंद फ्लेवर)', quantity: 200, unit: 'ml', cost_name: 'ice cream', cost_unit: 'ml', category: 'Desserts' }
     ],
     cost_estimate: 'Rough kitchen estimate for 4 servings (home prices vary by city and season): about ₹250–₹350 in many Indian cities as of December 2026. This is an estimate only; flour, milk, sugar, oil and ice cream prices differ by shop and brand. Use the cost calculator on this page with your local rates for a closer figure.',
     cost_estimate_hi: '4 सर्विंग का मोटा घरेलू अनुमान (शहर और मौसम पर निर्भर): दिसंबर 2026 के आसपास कई भारतीय शहरों में लगभग ₹250–₹350। यह सिर्फ अनुमान है; मैदा, दूध, चीनी, तेल और आइसक्रीम के दाम जगह व ब्रांड से बदलते हैं। अपनी दरों के लिए पेज पर कॉस्ट कैलकुलेटर देखें।',
@@ -7162,62 +7162,62 @@ const RAW_RECIPES = [
       {
         step_number: 1,
         title_en: 'Mix the eggless batter smoothly',
-        title_hi: 'एगलेस बैटर चिकना मिलाएं',
+        title_hi: 'एगलेस बैटर चिकना फेंटें',
         time_display: '3 mins',
         heat_level: 'No heat',
         timer_seconds: 180,
         instruction_en: 'Mix the maida, besan, sugar, oil, milk, baking soda and vanilla into one smooth batter. Mix well for about 2 to 3 minutes until there are no lumps and the batter is smooth.',
-        instruction_hi: 'मैदा, बेसन, चीनी, तेल, दूध, बेकिंग सोडा और व्हैनिला एसेंस मिलाकर एक चिकना बैटर बनाएं। लगभग 2–3 मिनट तक अच्छे से मिलाकर लप्स छोड़ें।',
+        instruction_hi: 'मैदा, बेसन, चीनी, तेल, दूध, बेकिंग सोडा और वनिला एसेंस को मिलाकर एक चिकना बैटर बनाएं। लगभग 2–3 मिनट तक अच्छी तरह फेंटें ताकि कोई गांठ न रहे।',
         tip_en: 'A smooth batter gives a soft sponge.',
-        tip_hi: 'चिकना बैटर नरम स्पंग देता है।'
+        tip_hi: 'चिकना बैटर नरम स्पंज देता है।'
       },
       {
         step_number: 2,
         title_en: 'Cook the cake layer on stovetop',
-        title_hi: 'स्टवे पर कैक बनाएं',
+        title_hi: 'गैस पर केक की परत पकाएं',
         time_display: '10 mins',
         heat_level: 'Medium flame',
         timer_seconds: 600,
         instruction_en: 'Grease a small pan or tray with butter, pour the batter in, and cook on a low to medium flame until a skewer or knife comes out clean, about 8 to 10 minutes. This replaces the oven for the no-oven version.',
-        instruction_hi: 'घी लगाए हुए पैन या ट्रे में बैटर डालें और धीमी-मध्यम आंच पर तब तक पकाएं जब तक कुचला या चम्मच साफ न निकले, लगभग 8–10 मिनट। यह ओवन की जगह इस्तेमाल करता है।',
+        instruction_hi: 'मक्खन लगे छोटे पैन या ट्रे में बैटर डालें और धीमी-मध्यम आंच पर लगभग 8–10 मिनट तक पकाएं जब तक सींक या चाकू बिल्कुल साफ़ न निकले। यह बिना ओवन के पकाने का तरीका है।',
         tip_en: 'Cook on low-medium heat so the cake sets without browning too fast.',
-        tip_hi: 'घी मध्यम-धीमी आंच पर पकाएं ताकि बाहर जल्दी भूर न जाए।'
+        tip_hi: 'धीमी-मध्यम आंच पर पकाएं ताकि केक अंदर से पके और बाहर से जल्दी भूरा न हो।'
       },
       {
         step_number: 3,
         title_en: 'Cool the cake completely',
-        title_hi: 'कैक पूरी तरह ठंडा करें',
+        title_hi: 'केक पूरी तरह ठंडा करें',
         time_display: '6 mins',
         heat_level: 'No heat',
         timer_seconds: 360,
         instruction_en: 'Cool the cooked cake layer completely on a rack or plate before assembling with the softened ice cream. Hot cake layers melt the ice cream unevenly.',
-        instruction_hi: 'आइसक्रीम लगाने से पहले पकी हुई कैक को पूरी तरह ठंडा करें। गरम कैक आइसक्रीम को अनियमित रूप से पिघला देगा।',
+        instruction_hi: 'आइसक्रीम लगाने से पहले पके हुए केक को रैक या प्लेट पर पूरी तरह ठंडा कर लें। गरम केक आइसक्रीम को असमान रूप से पिघला देगा।',
         tip_en: 'Do not assemble on a warm cake.',
-        tip_hi: 'गरम कैक पर एसेम्बल न करें।'
+        tip_hi: 'गरम केक पर आइसक्रीम कभी न लगाएं।'
       },
       {
         step_number: 4,
         title_en: 'Soften and assemble',
-        title_hi: 'नरम करें और एकमेल करें',
+        title_hi: 'आइसक्रीम नरम कर परतें सजाएं',
         time_display: '2 mins',
         heat_level: 'No heat',
         timer_seconds: 120,
         instruction_en: 'Soften the ice cream to a spreadable texture, then layer it over the cooled cake in a container or on a plate. Add the second layer and smooth the top, then freeze.',
-        instruction_hi: 'आइसक्रीम नरम करें, फिर ठंडे कैक के ऊपर लगाएं, बीच में लेयर करें, ऊपर से समान करें, और फ्रीज करें।',
+        instruction_hi: 'आइसक्रीम को फैलाने लायक हल्का नरम करें, फिर ठंडे केक के ऊपर एक डिब्बे या प्लेट में परत लगाएं। ऊपर से समतल करके फ्रीज़र में रखें।',
         tip_en: 'Soften ice cream slightly before spreading.',
-        tip_hi: 'फैलाने से पहले आइसक्रीम हल्का नरम करें।'
+        tip_hi: 'फैलाने से पहले आइसक्रीम को हल्का नरम होने दें।'
       },
       {
         step_number: 5,
         title_en: 'Freeze and slice',
-        title_hi: 'फ्रीज और टुकड़ा करें',
+        title_hi: 'फ्रीज़ करें और काटें',
         time_display: '60 mins',
         heat_level: 'No heat',
         timer_seconds: 3600,
         instruction_en: 'Freeze the assembled cake for at least 60 minutes so it sets firmly, then slice and serve.',
-        instruction_hi: 'एसेम्बल्ड कैक को कम से कम 60 मिनट फ्रीज करें, फिर टुकड़े करके परोसें।',
+        instruction_hi: 'सजाए हुए केक को कम से कम 60 मिनट फ्रीज़ करें ताकि वह अच्छी तरह जम जाए, फिर टुकड़ों में काटकर परोसें।',
         tip_en: 'Slice with a warm knife for clean cuts.',
-        tip_hi: 'साफ टुकड़े करने के लिए गरम चाक से काटें।'
+        tip_hi: 'साफ़ टुकड़े काटने के लिए हल्के गरम चाकू का इस्तेमाल करें।'
       }
     ],
     helpful_tags: ['✅ Turned Out Perfect', '🌱 Vegetarian', '🎉 Celebration', '🍨 Dessert'],
@@ -7228,9 +7228,9 @@ const RAW_RECIPES = [
       { problem_en: 'Ice cream melts unevenly while assembling', cause_en: 'Cake layer was warm when ice cream was added', fix_en: 'Cool the cake completely before adding softened ice cream.' }
     ],
     ingredient_substitutions: [
-      { item_en: 'Ice cream', item_hi: 'आइसक्रीम', substitute_en: 'Frozen yogurt or coconut whipped cream', substitute_hi: 'फ्रीज योग्य दही या कोको शवाउ', taste_impact_en: 'Different flavour', taste_impact_hi: 'अलग स्वाद' }
+      { item_en: 'Ice cream', item_hi: 'आइसक्रीम', substitute_en: 'Frozen yogurt or coconut whipped cream', substitute_hi: 'फ्रोज़न योगर्ट या कोकोनट व्हिप्ड क्रीम', taste_impact_en: 'Different flavour', taste_impact_hi: 'अलग स्वाद' }
     ],
-    storage_reheating: { fridge_days: 1, freezer_months: 0, reheating_instructions_en: 'Keep assembled cake in an airtight container in the freezer for up to 1 day; let it sit at room temperature for a few minutes before slicing.', reheating_instructions_hi: 'एसेम्बल्ड कैक को एयरटाइट डिब्बे में फ्रीज करें, 1 दिन तक; टुकड़ा करने से पहले कुछ मिनट कमरे के तापमान पर आने दें।' },
+    storage_reheating: { fridge_days: 1, freezer_months: 0, reheating_instructions_en: 'Keep assembled cake in an airtight container in the freezer for up to 1 day; let it sit at room temperature for a few minutes before slicing.', reheating_instructions_hi: 'तैयार केक को एयरटाइट डिब्बे में 1 दिन तक फ्रीज़र में रखें; टुकड़े काटने से पहले कुछ मिनट कमरे के तापमान पर आने दें।' },
     serving_suggestions_en: 'Serve with warm chocolate sauce, fresh fruit, or crushed nuts.',
     serving_suggestions_hi: 'गरम चॉकलेट सॉस, ताजा फल या कुचले हुए मेवे के साथ परोसें।',
     faqs_en: [
@@ -7239,9 +7239,9 @@ const RAW_RECIPES = [
       'Can I use homemade ice cream? Yes, use a good vanilla or fruit flavoured homemade ice cream.'
     ],
     faqs_hi: [
-      'कैक लेयर तय करने के लिए कैसे पता करें? कुचला या चम्मच डालें, साफ निकलना चाहिए।',
-      'फ्रीज करने के बाद टुकड़े करने के लिए कैसे करें? आइसक्रीम हल्का नरम करें और गरम चाक से काटें।',
-      'क्या घर का आइसक्रीम उपयोग कर सकते हैं? हां, अच्छा व्हैनिला या फलों वाला घर का आइसक्रीम उपयोग करें।'
+      'केक की परत पक गई है या नहीं, कैसे पता करें? बीच में सींक या चाकू डालकर देखें, वह बिल्कुल साफ़ निकलना चाहिए।',
+      'फ्रीज़ करने के बाद साफ़ टुकड़े कैसे काटें? केक को हल्का नरम होने दें और गरम चाकू से काटें।',
+      'क्या घर की बनी आइसक्रीम इस्तेमाल कर सकते हैं? हाँ, अच्छी वनिला या फलों वाली घर की आइसक्रीम इस्तेमाल करें।'
     ],
   },
 

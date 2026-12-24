@@ -4063,7 +4063,7 @@ A: Refrigerator: up to 3 days in an airtight container. Uncooked shaped balls ca
 <a id="recipe-edamame"></a>
 ## 40. Garlic Chili Edamame (Steamed Snack)
 - **Canonical URL**: https://www.zaayka.in/recipe/edamame
-- **Hindi Title**: लहसुन मिर्च एडेमे (स्टीम्ड स्नैक)
+- **Hindi Title**: लहसुन मिर्च एडामेमे (स्टीम्ड स्नैक)
 - **Cuisine Region**: East Asian Inspired
 - **Category**: Healthy Snacks
 - **Dietary Type**: Vegetarian
@@ -4259,7 +4259,7 @@ A: Refrigerate in a sealed box for up to 2 days. Reheat in a pan on low heat wit
 <a id="recipe-masala-edamame"></a>
 ## 43. Masala Edamame (Spiced Soybeans, Indian Style)
 - **Canonical URL**: https://www.zaayka.in/recipe/masala-edamame
-- **Hindi Title**: मसाला एडामे (भारतीय स्टाइल स्पाइसी सोयाबीन)
+- **Hindi Title**: मसाला एडामेमे (भारतीय स्टाइल स्पाइसी सोयाबीन)
 - **Cuisine Region**: Indo-Fusion
 - **Category**: Healthy Snacks
 - **Dietary Type**: Vegetarian
@@ -4796,7 +4796,7 @@ A: Refrigerator: 1–2 days. Reheat gently on low heat; fish can break if stirre
 <a id="recipe-mysore-pak"></a>
 ## 50. Mysore Pak (Soft Ghee Sweet, Home Method)
 - **Canonical URL**: https://www.zaayka.in/recipe/mysore-pak
-- **Hindi Title**: मेसुरे पाख (नरम घी मीठा, घर का तरीका)
+- **Hindi Title**: मैसूर पाक (नरम घी की मिठाई, घर का तरीका)
 - **Cuisine Region**: South Indian
 - **Category**: Festive Sweets
 - **Dietary Type**: Vegetarian
