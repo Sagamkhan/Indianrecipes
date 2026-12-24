@@ -1497,6 +1497,736 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+  'palak-paneer': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks to keep palak paneer bright emerald green, prevent rubbery paneer and handle storage cleanly.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Boiling spinach too long or skipping the ice bath',
+            fix: 'Blanch spinach leaves for only 2 minutes, then plunge into ice-cold water immediately so the bright green chlorophyll stays locked.'
+          },
+          {
+            mistake: 'Cooking the puree covered for too long',
+            fix: 'Simmer the spinach puree uncovered on medium-low heat for 5–6 minutes; trapping steam dulls the vibrant green colour to olive-brown.'
+          },
+          {
+            mistake: 'Simmering paneer cubes for 10+ minutes',
+            fix: 'Add fresh or soaked paneer cubes only in the last 2–3 minutes so they stay pillowy soft instead of turning chewy.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Tofu (firm, pressed)',
+            swap: 'Instead of paneer',
+            impact: 'Lighter, dairy-free protein; pan-sear lightly first so it holds shape in the spinach gravy.'
+          },
+          {
+            ingredient: 'Fresh malai or cashew cream',
+            swap: 'Instead of heavy dairy cream',
+            impact: 'Gives natural richness with 2 tbsp whisked malai or soaked cashew paste at the finish.'
+          },
+          {
+            ingredient: 'No-onion-garlic (Jain/Satvik)',
+            swap: 'Omit garlic and onion',
+            impact: 'Use a pinch of hing and extra ginger with green chilli in ghee for a clean, aromatic spinach gravy.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '2–3 days',
+        freezerDays: 'Up to 1 month (gravy base only)',
+        storageNotes:
+          'Cool completely and store in an airtight glass container. For freezing, freeze only the spiced spinach puree and add fresh paneer after thawing.',
+        reheatingSteps: [
+          'Stovetop: warm in a pan over low heat with 2 tbsp warm water, stirring gently so paneer does not break.',
+          'Microwave: heat covered in 45-second bursts, stirring once halfway through.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Palak Paneer',
+        items: [
+          { pairing: 'Garlic butter naan or tandoori roti', why: 'Charred flatbread scoops up the velvety spinach puree without tearing.' },
+          { pairing: 'Makki ki roti or whole wheat phulka', why: 'Earthy rotis balance the rich garlic-ghee tempering.' },
+          { pairing: 'Steamed jeera rice and kachumber', why: 'Fluffy cumin rice and crisp cucumber-onion salad lighten the meal.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Gravy turned dark olive or brown', cause: 'Spinach over-boiled or simmered covered', fix: 'Blanch for 2 minutes only, shock in ice water, and cook uncovered.' },
+          { problem: 'Spinach tastes slightly bitter', cause: 'Thick stems left on or undercooked puree', fix: 'Remove tough stems before blanching and simmer with a pinch of sugar and cream.' },
+          { problem: 'Paneer feels rubbery', cause: 'Boiled too long in gravy', fix: 'Soak cubed paneer in warm salted water for 10 minutes and add only at the end.' },
+          { problem: 'Gravy is too watery', cause: 'Extra blanching water blended in', fix: 'Squeeze blanched leaves lightly before grinding and simmer uncovered for 3–4 minutes.' },
+          { problem: 'Raw garlic sharpness', cause: 'Garlic not sautéed long enough', fix: 'Sauté finely chopped garlic in ghee on low heat until golden-fragrant before pouring.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'चमकदार हरा रंग बनाए रखने, पनीर को नरम रखने और सही भंडारण के पाँच उपयोगी संदर्भ बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'पालक को ज़्यादा उबालना या बर्फ़ के पानी में न डालना',
+            fix: 'पालक को उबलते पानी में सिर्फ़ 2 मिनट रखें और तुरंत बर्फ़ के ठंडे पानी में डालें ताकि गहरा हरा रंग बना रहे।'
+          },
+          {
+            mistake: 'प्यूरी को ढककर देर तक पकाना',
+            fix: 'पालक प्यूरी को बिना ढके मध्यम-धीमी आँच पर 5–6 मिनट ही पकाएँ; ढकने से भाप के कारण रंग फीका या काला पड़ जाता है।'
+          },
+          {
+            mistake: 'पनीर को ग्रेवी में ज़्यादा देर उबालना',
+            fix: 'ताज़ा या गुनगुने पानी में भीगा पनीर सबसे अंत में डालें और सिर्फ़ 2–3 मिनट पकाएँ ताकि वह रबर जैसा न हो।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'फ़र्म टोफू',
+            swap: 'पनीर के स्थान पर',
+            impact: 'हल्का और डेयरी-रहित विकल्प; ग्रेवी में डालने से पहले तवे पर हल्का सुनहरा सेंक लें।'
+          },
+          {
+            ingredient: 'ताज़ी मलाई या काजू पेस्ट',
+            swap: 'हैवी क्रीम के स्थान पर',
+            impact: 'अंत में 2 बड़े चम्मच फेंटी मलाई या भीगे काजू का पेस्ट डालने से वही मखमली स्वाद आता है।'
+          },
+          {
+            ingredient: 'सात्विक / बिना लहसुन-प्याज़',
+            swap: 'लहसुन व प्याज़ हटाकर',
+            impact: 'देसी घी में चुटकी भर हींग, अदरक और हरी मिर्च के तड़के से भी साफ़ व सुगंधित ग्रेवी बनती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '2–3 दिन',
+        freezerDays: '1 महीने तक (केवल ग्रेवी)',
+        storageNotes:
+          'पूरी तरह ठंडा करके एयरटाइट काँच के डिब्बे में रखें। फ्रीज़ करने के लिए केवल मसालेदार पालक ग्रेवी रखें और खाते समय ताज़ा पनीर मिलाएँ।',
+        reheatingSteps: [
+          'गैस पर: कड़ाही में 2 बड़े चम्मच गुनगुना पानी डालकर धीमी आँच पर हल्के हाथ से चलाते हुए गर्म करें।',
+          'माइक्रोवेव में: ढककर 45-45 सेकंड के अंतराल में गर्म करें और बीच में एक बार चला दें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'पालक पनीर के साथ क्या परोसें',
+        items: [
+          { pairing: 'गार्लिक बटर नान या तंदूरी रोटी', why: 'हल्की कुरकुरी रोटी मखमली पालक ग्रेवी के साथ बेहतरीन लगती है।' },
+          { pairing: 'मक्के की रोटी या घी लगा फुल्का', why: 'सौंधी रोटी लहसुन-घी के तड़के को संतुलित करती है।' },
+          { pairing: 'जीरा राइस और कचूमर सलाद', why: 'खिले चावल और ताज़ा सलाद पूरे भोजन को हल्का व संतुलित बनाते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'ग्रेवी का रंग काला या भूरा पड़ जाए', cause: 'पालक ज़्यादा उबलना या ढककर पकाना', fix: 'सिर्फ़ 2 मिनट ब्लांच कर बर्फ़ के पानी में डालें और खुला रखकर पकाएँ।' },
+          { problem: 'पालक में हल्का कड़वापन लगे', cause: 'मोटे डंठल रह जाना या अधपकी प्यूरी', fix: 'सख़्त डंठल हटाएँ और अंत में चुटकी भर चीनी व मलाई मिलाएँ।' },
+          { problem: 'पनीर चिमड़ा या रबर जैसा हो', cause: 'तेज़ या लंबी उबाल', fix: 'पनीर को पहले 10 मिनट गुनगुने नमकीन पानी में भिगोएँ और अंत में डालें।' },
+          { problem: 'ग्रेवी ज़्यादा पतली लगे', cause: 'पीसते वक्त अतिरिक्त पानी रह जाना', fix: 'ब्लांच पत्ते हल्के निचोड़कर पीसें और बिना ढके 3–4 मिनट पकाएँ।' },
+          { problem: 'लहसुन की कच्ची गंध आए', cause: 'तड़का पर्याप्त न भुनना', fix: 'बारीक लहसुन को घी में धीमी आँच पर हल्का सुनहरा होने तक भूनें।' }
+        ]
+      }
+    }
+  },
+  'matar-paneer': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five tested reference blocks for sweet green peas, rich onion-tomato bhunai, swaps, storage and serving.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Under-browning the onions before adding tomatoes',
+            fix: 'Cook chopped onions on medium heat for 7–8 minutes until golden-brown; pale onions leave the gravy raw and overly sweet.'
+          },
+          {
+            mistake: 'Adding paneer at the same time as raw peas',
+            fix: 'Simmer green peas until tender first, then fold in paneer cubes for the final 3–4 minutes so paneer stays soft.'
+          },
+          {
+            mistake: 'Adding cold curd directly to hot masala',
+            fix: 'Lower the flame, whisk room-temperature curd smooth, and stir continuously for 2 minutes so the gravy never curdles.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Frozen green peas',
+            swap: 'Instead of fresh winter peas',
+            impact: 'Soak frozen peas in warm water for 2 minutes and add after the masala is cooked; they need half the simmer time.'
+          },
+          {
+            ingredient: 'Cashew paste (1 tbsp)',
+            swap: 'Instead of curd or cream',
+            impact: 'Creates a nuttier, dairy-free richness without adding tanginess.'
+          },
+          {
+            ingredient: 'Lightly pan-seared paneer',
+            swap: 'Instead of raw paneer cubes',
+            impact: 'Adds nutty edges and prevents crumbling; soak seared cubes in warm water for 10 minutes so they stay tender.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Up to 1 month (gravy + peas)',
+        storageNotes:
+          'Store cooled curry in an airtight container. Freeze only the pea-masala gravy and add fresh paneer when reheating.',
+        reheatingSteps: [
+          'Stovetop: simmer gently on low heat with 2–3 tbsp hot water until heated through.',
+          'Microwave: heat in a covered bowl for 1.5–2 minutes, stirring once midway.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Matar Paneer',
+        items: [
+          { pairing: 'Hot ghee phulkas or flaky parathas', why: 'Soft flatbreads soak up the home-style onion-tomato gravy.' },
+          { pairing: 'Jeera rice or veg pulao', why: 'Fluffy basmati rice pairs naturally with the spiced tomato curry.' },
+          { pairing: 'Crispy pooris and boondi raita', why: 'A classic festive North Indian lunch combination.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Gravy tastes sour or raw', cause: 'Tomatoes not cooked until oil separates', fix: 'Bhunao the tomato-spice masala on medium-low heat until oil glistens at the edges.' },
+          { problem: 'Peas stay hard or wrinkled', cause: 'Old fresh peas or boiled with too much salt early', fix: 'Cover and simmer peas in warm water for 8–10 minutes before adding paneer.' },
+          { problem: 'Gravy splits or looks grainy', cause: 'Cold curd added on high flame', fix: 'Always lower heat before adding whisked room-temperature curd and stir steadily.' },
+          { problem: 'Paneer crumbles in the pan', cause: 'Very soft fresh paneer stirred vigorously', fix: 'Fold gently with a silicone spatula from the sides and simmer only 3 minutes.' },
+          { problem: 'Too spicy for kids', cause: 'Excess red chilli or green chilli', fix: 'Stir in 1–2 tbsp fresh malai or milk and a pinch of sugar to soften the heat.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'मीठी हरी मटर, संतुलित प्याज़-टमाटर भुनाई और नरम पनीर के पाँच व्यावहारिक संदर्भ बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'प्याज़ को सुनहरा होने से पहले ही टमाटर डाल देना',
+            fix: 'प्याज़ को मध्यम आँच पर 7–8 मिनट सुनहरा भूरा होने तक भूनें; अधभुने प्याज़ से ग्रेवी कच्ची और मीठी लगती है।'
+          },
+          {
+            mistake: 'कच्ची मटर के साथ ही पनीर डाल देना',
+            fix: 'पहले मटर को नरम पकने दें, फिर पनीर के टुकड़े अंत में डालकर सिर्फ़ 3–4 मिनट धीमी आँच पर उबालें।'
+          },
+          {
+            mistake: 'तेज़ आँच पर ठंडा दही डाल देना',
+            fix: 'आँच धीमी करके सामान्य तापमान का फेंटा दही डालें और 2 मिनट लगातार चलाएँ ताकि ग्रेवी फटे नहीं।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'फ्रोज़न हरी मटर',
+            swap: 'ताज़ी मटर के स्थान पर',
+            impact: 'इस्तेमाल से पहले 2 मिनट गर्म पानी में भिगोएँ; मसाला भुनने के बाद इन्हें पकने में आधा समय लगता है।'
+          },
+          {
+            ingredient: 'काजू पेस्ट (1 बड़ा चम्मच)',
+            swap: 'दही या क्रीम के स्थान पर',
+            impact: 'बिना खटास बढ़ाए ग्रेवी को गाढ़ा और मलाईदार बनाता है।'
+          },
+          {
+            ingredient: 'हल्का तला/सेंका पनीर',
+            swap: 'कच्चे पनीर के स्थान पर',
+            impact: 'अच्छा सुनहरा स्वाद देता है और टूटता नहीं; तलने के बाद 10 मिनट गुनगुने पानी में भिगो दें।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीने तक (मटर और ग्रेवी)',
+        storageNotes:
+          'ठंडी सब्ज़ी को एयरटाइट डिब्बे में रखें। फ्रीज़ करने के लिए केवल मटर-ग्रेवी रखें और गर्म करते समय ताज़ा पनीर मिलाएँ।',
+        reheatingSteps: [
+          'गैस पर: 2–3 बड़े चम्मच गर्म पानी मिलाकर धीमी आँच पर हल्के उबाल तक गर्म करें।',
+          'माइक्रोवेव में: ढके कटोरे में 1.5–2 मिनट गर्म करें और बीच में एक बार चला दें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'मटर पनीर के साथ क्या परोसें',
+        items: [
+          { pairing: 'घी लगे तवा फुल्के या पराठे', why: 'मुलायम रोटियाँ घर-स्टाइल प्याज़-टमाटर ग्रेवी के साथ बेहतरीन लगती हैं।' },
+          { pairing: 'जीरा राइस या वेज पुलाव', why: 'खिले बासमती चावल मसालेदार तरी को संतुलित करते हैं।' },
+          { pairing: 'फूली पूरियाँ और बूंदी रायता', why: 'त्योहार या रविवार की दोपहर की पारंपरिक थाली बनती है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'ग्रेवी खट्टी या कच्ची लगे', cause: 'टमाटर-मसाला पूरा न भुनना', fix: 'मध्यम-धीमी आँच पर किनारों से तेल अलग दिखने तक भूनें।' },
+          { problem: 'मटर सख़्त या सिकुड़ी रहे', cause: 'पुरानी मटर या पर्याप्त न उबलना', fix: 'पनीर डालने से पहले ढककर 8–10 मिनट धीमी आँच पर पकाएँ।' },
+          { problem: 'ग्रेवी फटी-फटी दिखे', cause: 'तेज़ आँच पर ठंडा दही डालना', fix: 'गैस धीमी कर सामान्य तापमान का फेंटा दही डालें और लगातार चलाएँ।' },
+          { problem: 'पनीर कड़ाही में टूट जाए', cause: 'तेज़ी से कलछी चलाना', fix: 'किनारों से हल्के हाथ से पलटें और पनीर डालने के बाद 3 मिनट ही उबालें।' },
+          { problem: 'बच्चों के लिए ज़्यादा तीखी लगे', cause: 'मिर्च की मात्रा अधिक होना', fix: 'अंत में 1–2 बड़े चम्मच ताज़ी मलाई या दूध और चुटकी भर चीनी मिलाएँ।' }
+        ]
+      }
+    }
+  },
+  'aloo-gobhi-matar': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick blocks for dry dhaba-style aloo gobhi matar — keeping florets intact, avoiding mushiness and storing leftovers.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding water to the dry sabzi',
+            fix: 'Cook on low flame covered so the vegetables steam in their own moisture; adding water turns cauliflower mushy and dilutes spices.'
+          },
+          {
+            mistake: 'Cutting potatoes larger than cauliflower florets',
+            fix: 'Dice potatoes smaller than the florets so both turn fork-tender at the exact same time.'
+          },
+          {
+            mistake: 'Putting raw cauliflower straight into the masala without searing',
+            fix: 'Sauté florets and potatoes in hot oil for 3–4 minutes first to lock structure and give roasted dhaba edges.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Frozen peas',
+            swap: 'Instead of fresh peas',
+            impact: 'Rinse in warm water and fold in during the final 3 minutes so they stay bright green.'
+          },
+          {
+            ingredient: 'Amchur (1/2 tsp)',
+            swap: 'Instead of fresh lemon juice',
+            impact: 'Gives a drier, earthy tang ideal for tiffins without adding extra moisture.'
+          },
+          {
+            ingredient: 'Mustard oil (sarson ka tel)',
+            swap: 'Instead of neutral oil',
+            impact: 'Adds classic Punjabi dhaba aroma once heated to smoking point and cooled slightly.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '2–3 days',
+        freezerDays: 'Not recommended (potatoes turn grainy)',
+        storageNotes:
+          'Spread cooled sabzi in a shallow airtight container; avoid sealing while hot or trapped steam will soften the florets.',
+        reheatingSteps: [
+          'Stovetop: warm uncovered in a wide pan on low heat for 3–4 minutes, tossing gently.',
+          'Tiffin tip: pack only after cooling to room temperature so rotis and sabzi stay dry.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Aloo Gobhi Matar',
+        items: [
+          { pairing: 'Whole wheat phulka or ajwain paratha', why: 'Dry spiced vegetables wrap neatly into soft flatbreads.' },
+          { pairing: 'Yellow dal tadka and steamed rice', why: 'Adds comforting protein and gravy alongside the dry sabzi.' },
+          { pairing: 'Cucumber raita and green chilli pickle', why: 'Cooling curd balances the warm ginger-garam masala finish.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Cauliflower broke into mash', cause: 'Excess water or rough stirring', fix: 'Stir gently from the edges with a flat spatula and cook without added water.' },
+          { problem: 'Sabzi sticks to the bottom', cause: 'Flame too high or thin pan', fix: 'Use a heavy kadhai on lowest flame and stir every 3 minutes.' },
+          { problem: 'Potatoes stay hard inside', cause: 'Cut too thick or cooked uncovered', fix: 'Cut 1.5 cm cubes and cover tightly for 8–10 minutes on low heat.' },
+          { problem: 'Tastes flat or chalky', cause: 'Missing acidity or ginger-kasuri methi', fix: 'Finish with amchur or lemon juice, julienned ginger, and crushed kasuri methi.' },
+          { problem: 'Too oily at the bottom', cause: 'Excess oil during searing', fix: 'Tilt the pan slightly for 1 minute before serving or use 2 tbsp oil next time.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'बिना घुटी हुई खिली-खिली ढाबा स्टाइल आलू गोभी मटर बनाने और सही भंडारण के पाँच मुख्य बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'सूखी सब्ज़ी में पानी डाल देना',
+            fix: 'सब्ज़ी को सबसे धीमी आँच पर ढककर उसकी अपनी भाप में पकाएँ; पानी डालने से गोभी गलकर लेई जैसी हो जाती है।'
+          },
+          {
+            mistake: 'आलू के टुकड़े गोभी से बड़े काटना',
+            fix: 'आलू को गोभी के फूलों से छोटा काटें ताकि दोनों एक साथ बराबर नरम पकें।'
+          },
+          {
+            mistake: 'गोभी को हल्का भूनने के बजाय सीधे मसाले में उबालना',
+            fix: 'पहले गरम तेल में गोभी-आलू को 3–4 मिनट सेंक लें ताकि किनारों पर सुनहरापन आए और फूल टूटें नहीं।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'फ्रोज़न हरी मटर',
+            swap: 'ताज़ी मटर के स्थान पर',
+            impact: 'गुनगुने पानी से धोकर अंतिम 3 मिनट में मिलाएँ ताकि रंग हरा और दाना साबुत रहे।'
+          },
+          {
+            ingredient: 'अमचूर पाउडर (1/2 छोटा चम्मच)',
+            swap: 'नींबू रस के स्थान पर',
+            impact: 'टिफ़िन के लिए सूखी व सौंधी खटास देता है और सब्ज़ी में नमी नहीं बढ़ाता।'
+          },
+          {
+            ingredient: 'सरसों का तेल',
+            swap: 'सामान्य तेल के स्थान पर',
+            impact: 'धुआँ उठने तक गर्म कर थोड़ा ठंडा करने के बाद तड़का लगाने से असली पंजाबी ढाबा स्वाद आता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '2–3 दिन',
+        freezerDays: 'फ्रीज़ न करें (आलू दानेदार हो जाते हैं)',
+        storageNotes:
+          'पूरी तरह ठंडी होने के बाद ही एयरटाइट डिब्बे में रखें; गरम बंद करने पर भाप से गोभी नरम पड़ जाती है।',
+        reheatingSteps: [
+          'गैस पर: चौड़े तवे या कड़ाही में बिना ढके धीमी आँच पर 3–4 मिनट हल्के हाथ से चलाते हुए गर्म करें।',
+          'टिफ़िन टिप: कमरे के तापमान पर आने के बाद ही पैक करें ताकि सब्ज़ी सूखी और खिली रहे।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'आलू गोभी मटर के साथ क्या परोसें',
+        items: [
+          { pairing: 'फुल्का या अजवाइन पराठा', why: 'सूखी मसालेदार सब्ज़ी नरम रोटियों और पराठों के साथ सबसे अच्छी लगती है।' },
+          { pairing: 'दाल तड़का और सादा चावल', why: 'सूखी सब्ज़ी के साथ पतली दाल पूरा घरेलू भोजन बनाती है।' },
+          { pairing: 'खीरे का रायता और हरी मिर्च अचार', why: 'ठंडा रायता अदरक व गरम मसाले की गर्माहट को संतुलित करता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'गोभी के फूल टूटकर भुरता बन गए', cause: 'ज़्यादा पानी या तेज़ी से चलाना', fix: 'चपटे चम्मच से किनारों से हल्का पलटें और बिना पानी के पकाएँ।' },
+          { problem: 'सब्ज़ी तले में चिपक रही है', cause: 'आँच तेज़ या पतला बर्तन', fix: 'भारी तले की कड़ाही में सबसे धीमी आँच रखें और हर 3 मिनट में चलाएँ।' },
+          { problem: 'आलू अंदर से कच्चे रह गए', cause: 'टुकड़े मोटे होना या ढककर न पकाना', fix: 'आलू छोटे काटें और 8–10 मिनट कड़ा ढक्कन लगाकर भाप में पकाएँ।' },
+          { problem: 'स्वाद फीका लगे', cause: 'खटास या कसूरी मेथी की कमी', fix: 'अंत में अमचूर/नींबू, अदरक के लच्छे और भुनी कसूरी मेथी मिलाएँ।' },
+          { problem: 'नीचे ज़्यादा तेल दिखे', cause: 'शुरुआत में अधिक तेल', fix: 'परोसने से पहले कड़ाही 1 मिनट तिरछी रखें ताकि अतिरिक्त तेल अलग हो जाए।' }
+        ]
+      }
+    }
+  },
+  'baingan-bharta': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for smoky flame-roasted baingan bharta — picking eggplants, peeling cleanly, swaps and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Picking a heavy, seedy eggplant',
+            fix: 'Choose a glossy purple bharta eggplant that feels noticeably light for its size; heavy ones are packed with bitter seeds.'
+          },
+          {
+            mistake: 'Pureeing the roasted pulp in a mixer',
+            fix: 'Mash roughly with a fork or potato masher so the bharta keeps its rustic, chunky dhaba texture.'
+          },
+          {
+            mistake: 'Under-roasting the eggplant skin',
+            fix: 'Char over direct flame until the entire skin is black, papery and the eggplant collapses soft all the way to the core.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Neutral oil + 1 tsp ghee',
+            swap: 'Instead of mustard oil',
+            impact: 'Milder flavour if mustard oil is unavailable, though mustard oil gives the signature Punjabi bite.'
+          },
+          {
+            ingredient: 'Broiler / oven roast at 230°C',
+            swap: 'Instead of direct gas flame',
+            impact: 'Roast halved, oiled eggplants cut-side down for 30–35 minutes; finish with dhungar (hot charcoal smoke) for authentic aroma.'
+          },
+          {
+            ingredient: 'Green peas (1/4 cup)',
+            swap: 'Optional winter add-in',
+            impact: 'Adds pops of natural sweetness to the smoky onion-tomato masala.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Up to 1 month',
+        storageNotes:
+          'Store in a glass airtight container; smoky flavour deepens by day two. Thaw frozen bharta overnight in the fridge.',
+        reheatingSteps: [
+          'Stovetop: sauté in a hot skillet with 1 tsp ghee or butter for 3–4 minutes until steaming.',
+          'Microwave: heat covered for 90 seconds, stir well, and top with fresh coriander.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Baingan Bharta',
+        items: [
+          { pairing: 'Thick tandoori roti or makki ki roti', why: 'Hearty flatbreads stand up to the chunky roasted eggplant.' },
+          { pairing: 'Hot phulkas and sliced onion rings', why: 'Crisp raw onion and lemon cut through the smoky richness.' },
+          { pairing: 'Dal fry and sweet lassi', why: 'Makes a complete rustic Punjabi dhaba thali.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Hard raw lumps inside bharta', cause: 'Eggplant not roasted long enough', fix: 'Sauté the mashed bharta covered on low flame for 6–8 minutes to soften any firm bits.' },
+          { problem: 'Bitter taste', cause: 'Over-mature seedy eggplant or burnt garlic', fix: 'Pick light eggplants next time and stir in 1 tbsp fresh tomato puree + butter.' },
+          { problem: 'No smoky dhaba aroma', cause: 'Baked without charring', fix: 'Roast directly over gas flame or give a quick 2-minute charcoal dhungar at the end.' },
+          { problem: 'Too watery', cause: 'Peeled by soaking in water', fix: 'Steam covered for 5 minutes after roasting and peel dry with damp fingers instead of soaking.' },
+          { problem: 'Pungent raw mustard oil smell', cause: 'Oil not heated to smoking point', fix: 'Heat mustard oil until faint smoke rises, cool 30 seconds, then add cumin and onions.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'धुएँदार ढाबा स्टाइल बैंगन भरता के लिए सही बैंगन चुनने, छिलका उतारने और भंडारण के पाँच मुख्य बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'भारी और ज़्यादा बीजों वाला बैंगन चुन लेना',
+            fix: 'चमकदार बैंगनी और आकार के हिसाब से हल्का लगने वाला बैंगन चुनें; भारी बैंगन में कड़वे बीज ज़्यादा होते हैं।'
+          },
+          {
+            mistake: 'भुने बैंगन को मिक्सी में पीस देना',
+            fix: 'काँटे या मैशर से दरदरा मसलें ताकि भरते का असली ढाबा जैसा मोटा टेक्सचर बना रहे।'
+          },
+          {
+            mistake: 'बैंगन को अधकच्चा भूनना',
+            fix: 'सीधी आँच पर घुमाते हुए तब तक भूनें जब तक पूरा छिलका काला होकर छाले न पड़ जाएँ और बैंगन भीतर तक नरम न दबे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'सामान्य तेल + 1 छोटा चम्मच घी',
+            swap: 'सरसों के तेल के स्थान पर',
+            impact: 'स्वाद हल्का रहता है; पारंपरिक पंजाबी महक के लिए सरसों का तेल ही सबसे अच्छा है।'
+          },
+          {
+            ingredient: 'ओवन/एयर-फ्रायर रोस्टिंग (230°C)',
+            swap: 'सीधी गैस लौ के स्थान पर',
+            impact: 'तेल लगाकर 30–35 मिनट भूनें और अंत में गरम कोयले का धुँगार दें ताकि धुएँदार खुशबू आ जाए।'
+          },
+          {
+            ingredient: 'हरी मटर (1/4 कप)',
+            swap: 'सर्दियों में वैकल्पिक जोड़',
+            impact: 'भुने बैंगन और प्याज़-टमाटर के मसाले में हल्की मीठी ताज़गी जोड़ती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीने तक',
+        storageNotes:
+          'काँच के एयरटाइट डिब्बे में रखें; अगले दिन धुएँदार स्वाद और निखर जाता है। फ्रीज़ किया भरता रात भर फ्रिज में पिघलाएँ।',
+        reheatingSteps: [
+          'गैस पर: कड़ाही में 1 छोटा चम्मच घी या मक्खन डालकर 3–4 मिनट अच्छी तरह भूनते हुए गर्म करें।',
+          'माइक्रोवेव में: ढककर 90 सेकंड गर्म करें, बीच में चलाएँ और ऊपर से ताज़ा हरा धनिया डालें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'बैंगन भरता के साथ क्या परोसें',
+        items: [
+          { pairing: 'मोटी तंदूरी रोटी या मक्के की रोटी', why: 'सौंधी रोटियाँ भुने बैंगन के गाढ़े मसाले के साथ बेहतरीन जमती हैं।' },
+          { pairing: 'गरम फुल्का और नींबू वाले प्याज़', why: 'कच्चा प्याज़ धुएँदार स्वाद में कुरकुरापन जोड़ता है।' },
+          { pairing: 'दाल फ्राई और मीठी लस्सी', why: 'पूरा देसी पंजाबी ढाबा भोजन तैयार हो जाता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'भरते में कच्ची गांठें लगें', cause: 'बैंगन अंदर तक न भुनना', fix: 'मसले हुए भरते को ढककर धीमी आँच पर 6–8 मिनट और पकाएँ।' },
+          { problem: 'स्वाद हल्का कड़वा लगे', cause: 'बीजदार बैंगन या लहसुन जल जाना', fix: 'हल्का बैंगन चुनें और थोड़ा टमाटर प्यूरी व मक्खन मिलाकर पकाएँ।' },
+          { problem: 'धुएँदार खुशबू कम आए', cause: 'सीधी आँच पर न भुनना', fix: 'गैस पर सीधा भूनें या अंत में 2 मिनट कोयले का धुँगार दें।' },
+          { problem: 'भरता पानीदार हो जाए', cause: 'पानी में डुबोकर छीलना', fix: 'भूनने के बाद 5 मिनट ढककर रखें और पानी में डुबोए बिना सूखा छीलें।' },
+          { problem: 'सरसों तेल की कच्ची झार आए', cause: 'तेल धुआँ उठने तक गर्म न होना', fix: 'तेल से हल्का धुआँ उठने दें, 30 सेकंड ठंडा करें, फिर जीरा-प्याज़ डालें।' }
+        ]
+      }
+    }
+  },
+  'indori-kanda-poha-10-min-breakfast': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick blocks for fluffy, non-sticky Indori kanda poha — soaking control, swaps, reheating and classic toppings.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Soaking poha in a bowl of standing water',
+            fix: 'Rinse thick poha in a colander under running water for 20–30 seconds and drain for 5 minutes; standing water turns it into mush.'
+          },
+          {
+            mistake: 'Browning the onions like a curry base',
+            fix: 'Sauté sliced onions for only 2 minutes until soft and translucent so they keep their sweet crunch.'
+          },
+          {
+            mistake: 'Skipping the final 2-minute covered steam',
+            fix: 'Sprinkle 1 tbsp water on top, cover tightly and steam on lowest flame for 2 minutes so every flake stays pillowy soft.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Red poha (thick)',
+            swap: 'Instead of white jada poha',
+            impact: 'Nuttier flavour and extra fibre; rinse 10 seconds longer and drain 7–8 minutes before tossing.'
+          },
+          {
+            ingredient: 'Roasted cashews or chana dal',
+            swap: 'Instead of peanuts',
+            impact: 'Great nut-free or festive crunch; add right at the end before serving.'
+          },
+          {
+            ingredient: 'Jaggery powder (1/2 tsp)',
+            swap: 'Instead of white sugar',
+            impact: 'Gives the same gentle Indori sweet-tangy balance with a warmer caramel note.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '1 day (24 hours)',
+        freezerDays: 'Not recommended',
+        storageNotes:
+          'Store plain poha without sev or fresh coriander in an airtight container; add crispy sev and lemon only right before eating.',
+        reheatingSteps: [
+          'Stovetop: sprinkle 2 tsp water or milk, cover tightly, and steam on lowest flame for 3 minutes.',
+          'Microwave: sprinkle 1 tsp water, cover with a damp paper towel, and heat for 45–60 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Indori Kanda Poha',
+        items: [
+          { pairing: 'Ratlami or nylon sev & Jeeravan masala', why: 'Adds signature crisp spice and authentic Indore street flavour.' },
+          { pairing: 'Adrak-elaichi chai and hot jalebi', why: 'The classic Malwa breakfast pairing balancing savoury and sweet.' },
+          { pairing: 'Pomegranate seeds and fresh lime', why: 'Juicy bursts brighten every warm forkful.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Poha turned sticky and lumpy', cause: 'Thin (patla) poha used or soaked too long', fix: 'Always buy thick (jada) poha and only rinse in a strainer.' },
+          { problem: 'Flakes feel dry or chewy', cause: 'Not drained long enough or skipped steam', fix: 'Sprinkle 1–2 tbsp water, cover tightly, and steam on lowest heat for 2 minutes.' },
+          { problem: 'Peanuts lost their crunch', cause: 'Fried with wet onions or steamed too long', fix: 'Fry peanuts first, set aside, and fold in just before serving.' },
+          { problem: 'Turmeric looks patchy', cause: 'Added directly to dry pan spots', fix: 'Toss turmeric, salt and sugar with the damp poha in the colander beforehand.' },
+          { problem: 'Potatoes stayed raw', cause: 'Cut too big for a 10-minute cook', fix: 'Dice potatoes into tiny 0.5 cm cubes or use boiled diced potatoes.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'खिले-खिले और रुई जैसे मुलायम इंदौरी कांदा पोहा बनाने, परोसने व दोबारा गर्म करने के पाँच उपयोगी बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'पोहे को कटोरे भर पानी में भिगोकर छोड़ देना',
+            fix: 'मोटे पोहे को छलनी में 20–30 सेकंड बहते पानी से धोकर 5 मिनट निथरने दें; पानी में भिगोने से पोहा टूटकर लेई बन जाता है।'
+          },
+          {
+            mistake: 'प्याज़ को सब्ज़ी की तरह भूरा भून देना',
+            fix: 'कटे प्याज़ को सिर्फ़ 2 मिनट हल्का पारदर्शी होने तक पकाएँ ताकि उसकी मिठास और हल्का कुरकुरापन बना रहे।'
+          },
+          {
+            mistake: 'अंत में 2 मिनट ढककर भाप देना भूल जाना',
+            fix: 'ऊपर 1 बड़ा चम्मच पानी छिड़ककर कड़ा ढक्कन लगाएँ और सबसे धीमी आँच पर 2 मिनट भाप दें ताकि हर दाना मुलायम रहे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'मोटा लाल पोहा',
+            swap: 'सफ़ेद जाड़ा पोहा के स्थान पर',
+            impact: 'ज़्यादा फ़ाइबर और सौंधा स्वाद देता है; धोने के बाद 7–8 मिनट निथरने दें।'
+          },
+          {
+            ingredient: 'भुने काजू या रोस्टेड चना दाल',
+            swap: 'मूंगफली के स्थान पर',
+            impact: 'मूंगफली से एलर्जी होने पर भी वही कुरकुरापन मिलता है; परोसते समय मिलाएँ।'
+          },
+          {
+            ingredient: 'गुड़ का पाउडर (1/2 छोटा चम्मच)',
+            swap: 'चीनी के स्थान पर',
+            impact: 'वही खट्टा-मीठा इंदौरी संतुलन और हल्की सौंधी मिठास देता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '1 दिन (24 घंटे)',
+        freezerDays: 'फ्रीज़ न करें',
+        storageNotes:
+          'सेव और हरा धनिया डाले बिना पोहा एयरटाइट डिब्बे में रखें; कुरकुरी सेव और नींबू हमेशा खाते समय ऊपर से डालें।',
+        reheatingSteps: [
+          'गैस पर: 2 छोटे चम्मच पानी या दूध छिड़ककर ढकें और सबसे धीमी आँच पर 3 मिनट भाप दें।',
+          'माइक्रोवेव में: 1 छोटा चम्मच पानी छिड़कें, गीले नैपकिन से ढककर 45–60 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'इंदौरी कांदा पोहा के साथ क्या परोसें',
+        items: [
+          { pairing: 'रतलामी या नायलॉन सेव और जीरावन मसाला', why: 'असली इंदौरी स्ट्रीट कुरकुरापन और चटपटा स्वाद लाता है।' },
+          { pairing: 'अदरक-इलायची चाय और गरम जलेबी', why: 'मालवा का मशहूर सुबह का नमकीन-मीठा नाश्ता जोड़।' },
+          { pairing: 'ताज़े अनार के दाने और नींबू', why: 'हर निवाले में ताज़गी और हल्की खटास भरते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'पोहा चिपचिपा या गुच्छा बन गया', cause: 'पतला पोहा लेना या ज़्यादा देर भिगोना', fix: 'हमेशा मोटा (जाड़ा) पोहा लें और सिर्फ़ छलनी में धोकर तुरंत पानी छानें।' },
+          { problem: 'दाने सूखे या सख़्त लगें', cause: 'कम नमी या भाप न देना', fix: 'ऊपर 1–2 बड़े चम्मच पानी छिड़ककर ढक्कन लगाकर 2 मिनट धीमी भाप दें।' },
+          { problem: 'मूंगफली नरम पड़ गई', cause: 'गीले प्याज़ के साथ भुनना या भाप लगना', fix: 'मूंगफली पहले तलकर अलग निकालें और सबसे अंत में मिलाएँ।' },
+          { problem: 'हल्दी का रंग कहीं गहरा कहीं हल्का', cause: 'सूखे पैन में सीधे हल्दी डालना', fix: 'भीगे पोहे में छलनी में ही नमक, चीनी और आधी हल्दी पहले मिला लें।' },
+          { problem: 'आलू कच्चे रह गए', cause: 'टुकड़े बड़े कटे होना', fix: 'आलू आधे सेंटीमीटर के छोटे टुकड़ों में काटें या उबले आलू इस्तेमाल करें।' }
+        ]
+      }
+    }
   }
 };
 

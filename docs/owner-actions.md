@@ -116,11 +116,11 @@ Current verified coverage (**87 recipes**):
 - Step cautions (`caution_hi`): **213/213**
 - Direct `name_hi`/`hindi_name` on ingredient objects: **1,058/1,058** (completed across all 87 recipes).
 - Detailed articles (`RECIPE_ARTICLES` EN + `RECIPE_HI_ARTICLES` HI): **35/87** are now bilingual (**35/35** existing English articles have pure-Hindi Devanagari versions; 52 recipes have no detailed article in either language yet).
-- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **9/87** (`hyderabadi-dum-biryani`, `butter-chicken`, `paneer-butter-masala`, `chole-bhature`, `crispy-samosa`, `restaurant-style-dal-makhani-cooker`, `dhaba-style-rajma-chawal-cooker`, `veg-pulao`, `kaju-katli`).
+- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **14/87** (`hyderabadi-dum-biryani`, `butter-chicken`, `paneer-butter-masala`, `chole-bhature`, `crispy-samosa`, `restaurant-style-dal-makhani-cooker`, `dhaba-style-rajma-chawal-cooker`, `veg-pulao`, `kaju-katli`, `palak-paneer`, `matar-paneer`, `aloo-gobhi-matar`, `baingan-bharta`, `indori-kanda-poha-10-min-breakfast`).
 
 **Exact next editorial priorities**
 1. Draft bilingual detailed articles (EN + HI) for the remaining 52 recipes.
-2. Add `helpfulGuide` entries (mistakes, substitutions, storage, troubleshooting) for high-traffic recipes (78 remaining).
+2. Add `helpfulGuide` entries (mistakes, substitutions, storage, troubleshooting) for high-traffic recipes (73 remaining).
 
 ## 4. Photo reviews backend — code wired, owner must apply SQL + env vars
 
