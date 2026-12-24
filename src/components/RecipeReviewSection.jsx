@@ -194,11 +194,11 @@ export default function RecipeReviewSection({ recipeSlug, locale = 'en', recipeT
           </p>
         ) : (
           approvedReviews.map((r) => (
-            <article key={r.id || `${r.name}-${r.createdAt}`} className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFCF8] dark:bg-neutral-900/30">
+            <article key={r.id || `${r.userName || r.name}-${r.createdAt}`} className="p-4 rounded-xl border border-[#F3E5D8] dark:border-neutral-800 bg-[#FFFCF8] dark:bg-neutral-900/30">
               <div className="flex items-center justify-between gap-2">
-                <div className="font-semibold text-sm text-[#1F2937] dark:text-white">{r.name || (isHi ? 'होम कुक' : 'Home Cook')}</div>
-                <div className="flex items-center gap-0.5" aria-label={`${r.rating} out of 5`}>
-                  {[1,2,3,4,5].map((s) => <Star key={s} className={`w-3.5 h-3.5 ${Number(r.rating) >= s ? 'fill-amber-400 text-amber-400' : 'text-neutral-300'}`} />)}
+                <div className="font-semibold text-sm text-[#1F2937] dark:text-white">{r.userName || r.name || (isHi ? 'होम कुक' : 'Home Cook')}</div>
+                <div className="flex items-center gap-0.5" aria-label={`${Math.min(5, Math.max(1, Number(r.rating) || 5))} out of 5`}>
+                  {[1,2,3,4,5].map((s) => <Star key={s} className={`w-3.5 h-3.5 ${Math.min(5, Math.max(1, Number(r.rating) || 5)) >= s ? 'fill-amber-400 text-amber-400' : 'text-neutral-300'}`} />)}
                 </div>
               </div>
               {r.comment && <p className="text-sm text-neutral-700 dark:text-neutral-300 mt-1.5 leading-relaxed">{r.comment}</p>}

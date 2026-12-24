@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import EmailOtpLoginCard from '../components/EmailOtpLoginCard';
+import SEOHead from '../components/SEOHead';
 import { 
   Sparkles, ChefHat, CheckCircle2, Heart, Star, 
   ArrowLeft, ArrowRight, ShieldCheck, LogOut 
@@ -25,8 +26,20 @@ export default function LoginPage({ onNavigate }) {
     }
   };
 
+  const initials = (user?.full_name || user?.email || 'Z')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'Z';
+
   return (
     <div className="py-6 sm:py-10 max-w-5xl mx-auto px-4">
+      <SEOHead
+        title="Sign In — Zaayka"
+        description="Sign in to your Zaayka account with a passwordless Email OTP."
+        noindex={true}
+      />
       
       {/* Top Back navigation */}
       <div className="mb-6 flex items-center justify-between">
@@ -53,11 +66,18 @@ export default function LoginPage({ onNavigate }) {
           {user ? (
             <div className="bg-white dark:bg-[#1E1E1E] rounded-[16px] border border-[#F2E8DC] dark:border-neutral-800 shadow-md p-6 sm:p-8 space-y-6">
               <div className="flex items-center gap-4">
-                <img
-                  src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
-                  alt={user.full_name || 'User'}
-                  className="w-16 h-16 rounded-full object-cover border-2 border-[#F97316] shadow-sm"
-                />
+                {user.avatar_url && /^https:\/\//i.test(user.avatar_url) ? (
+                  <img
+                    src={user.avatar_url}
+                    alt={user.full_name || 'User'}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-[#F97316] shadow-sm"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded-full bg-[#FCEEE3] dark:bg-orange-950/50 text-[#C2410C] dark:text-orange-300 border-2 border-[#F97316] flex items-center justify-center text-xl font-black shadow-sm">
+                    {initials}
+                  </div>
+                )}
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg font-black text-neutral-900 dark:text-white">

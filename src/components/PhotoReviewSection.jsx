@@ -10,6 +10,15 @@ import { supabase, isConfigured } from '../lib/supabase';
 import { getApprovedReviews, submitPhotoReview, uploadReviewPhoto } from '../services/reviewService';
 
 
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif']);
+const MAX_RAW_IMAGE_BYTES = 8 * 1024 * 1024; // 8 MB
+
+function isSafePhotoUrl(url) {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  return /^https:\/\//i.test(trimmed) || /^\/[^/]/.test(trimmed) || /^data:image\/(webp|jpeg|png);base64,/i.test(trimmed);
+}
+
 export default function PhotoReviewSection({
   recipeId = 'biryani',
   recipeTitle = 'Hyderabadi Dum Biryani',
@@ -22,6 +31,7 @@ export default function PhotoReviewSection({
   // Empty until Supabase is configured and a review is approved.
   const [remoteReviews, setRemoteReviews] = useState([]);
   const [toastText, setToastText] = useState('');
+  const [photoError, setPhotoError] = useState('');
 
   useEffect(() => {
     if (!isConfigured || !slug) return;
@@ -30,21 +40,21 @@ export default function PhotoReviewSection({
       .then((rows) => {
         if (!mounted) return;
         const mapped = (Array.isArray(rows) ? rows : [])
-          .filter((r) => r.photoUrl)
+          .filter((r) => isSafePhotoUrl(r?.photoUrl))
           .map((r) => ({
             id: r.id,
             remoteId: r.id,
             source: 'remote',
             userName: r.userName || 'Home Cook',
             city: 'Verified Cook',
-            rating: Number(r.rating) || 5,
+            rating: Math.min(5, Math.max(1, Number(r.rating) || 5)),
             date: r.createdAt
               ? new Date(r.createdAt).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
               : '',
             outcomeTags: [],
             comment: r.comment || '',
             kitchenTip: '',
-            photoUrl: r.photoUrl,
+            photoUrl: r.photoUrl.trim(),
             helpfulCount: r.helpfulCount || 0
           }));
         setRemoteReviews(mapped);
@@ -59,7 +69,12 @@ export default function PhotoReviewSection({
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed)
+          ? parsed.map((r) => ({
+              ...r,
+              photoUrl: isSafePhotoUrl(r?.photoUrl) ? r.photoUrl : null,
+            }))
+          : [];
       } catch (e) { return []; }
     }
     return [];
@@ -89,7 +104,11 @@ export default function PhotoReviewSection({
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    localStorage.setItem(`zaayka_reviews_${recipeId}`, JSON.stringify(reviews));
+    try {
+      localStorage.setItem(`zaayka_reviews_${recipeId}`, JSON.stringify(reviews));
+    } catch {
+      // Ignore storage quota exceeded errors
+    }
   }, [reviews, recipeId]);
 
   // Dynamic Rating Labels
@@ -123,16 +142,28 @@ export default function PhotoReviewSection({
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setPhotoError('');
+
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      setPhotoError(locale === 'hi' ? 'कृपया केवल JPG, PNG या WebP फ़ोटो चुनें।' : 'Please choose a JPG, PNG, or WebP photo.');
+      if (e.target) e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_RAW_IMAGE_BYTES) {
+      setPhotoError(locale === 'hi' ? 'फ़ोटो 8 MB से कम होनी चाहिए।' : 'Photo must be smaller than 8 MB.');
+      if (e.target) e.target.value = '';
+      return;
+    }
 
     try {
       const res = await compressImageToWebP(file, { maxWidth: 1000, quality: 0.72 });
+      if (!isSafePhotoUrl(res?.dataUrl)) {
+        throw new Error('Invalid compressed image');
+      }
       setPhotoPreview(res.dataUrl);
     } catch (err) {
       console.error('Photo review compression error:', err);
-      // Fallback
-      const reader = new FileReader();
-      reader.onload = (event) => setPhotoPreview(event.target.result);
-      reader.readAsDataURL(file);
+      setPhotoError(locale === 'hi' ? 'यह फ़ोटो प्रोसेस नहीं हो सकी। कृपया दूसरी JPG/PNG फ़ोटो आज़माएँ।' : 'Could not process this photo. Please try another JPG/PNG image.');
     }
   };
 
@@ -340,11 +371,17 @@ export default function PhotoReviewSection({
             <input 
               ref={fileInputRef}
               type="file" 
-              accept="image/*" 
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif" 
               capture="environment" 
               onChange={handlePhotoUpload}
               className="hidden" 
             />
+            {photoError && (
+              <p className="text-xs text-red-600 dark:text-red-400 font-medium flex items-center gap-1.5 pt-1" role="alert">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{photoError}</span>
+              </p>
+            )}
           </div>
 
           {/* 2. Interactive 5-Star Rating Selector */}

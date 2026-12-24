@@ -349,28 +349,30 @@ export default function EmailOtpLoginCard({ onLoginSuccess, className = '' }) {
               )}
             </button>
 
-            {/* Quick Demo Fill Pills for Testing */}
-            <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-2">
-                Quick Test Email:
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { label: 'Chef Priya', email: 'priya@zaayka.in' },
-                  { label: 'Admin Vikram', email: 'admin@zaayka.in' },
-                  { label: 'Foodie User', email: 'ananya@gmail.com' }
-                ].map((demo) => (
-                  <button
-                    key={demo.email}
-                    type="button"
-                    onClick={() => fillDemoEmail(demo.email)}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-[#FCEEE3] hover:text-[#F97316] text-neutral-600 dark:text-neutral-300 transition font-medium"
-                  >
-                    {demo.label}
-                  </button>
-                ))}
+            {/* Quick Demo Fill Pills for local DEV testing only */}
+            {import.meta.env.DEV && (
+              <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-2">
+                  Quick Test Email (Dev):
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { label: 'Chef Priya', email: 'priya@zaayka.in' },
+                    { label: 'Admin Vikram', email: 'admin@zaayka.in' },
+                    { label: 'Foodie User', email: 'ananya@gmail.com' }
+                  ].map((demo) => (
+                    <button
+                      key={demo.email}
+                      type="button"
+                      onClick={() => fillDemoEmail(demo.email)}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-[#FCEEE3] hover:text-[#F97316] text-neutral-600 dark:text-neutral-300 transition font-medium"
+                    >
+                      {demo.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
           </form>
         )}

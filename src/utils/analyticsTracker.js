@@ -277,15 +277,23 @@ export function deleteSubscriber(id) {
   return filtered;
 }
 
+function sanitizeCsvCell(value) {
+  let str = String(value ?? '').replace(/\r?\n/g, ' ');
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
 export function exportSubscribersCSV() {
   const list = getSubscribers();
   const header = ['ID', 'Email Address', 'Subscription Date', 'Source Page', 'Status'];
   const rows = list.map(s => [
-    `"${s.id}"`,
-    `"${s.email}"`,
-    `"${s.date}"`,
-    `"${s.source || 'Website'}"`,
-    `"${s.status || 'Active'}"`
+    sanitizeCsvCell(s.id),
+    sanitizeCsvCell(s.email),
+    sanitizeCsvCell(s.date),
+    sanitizeCsvCell(s.source || 'Website'),
+    sanitizeCsvCell(s.status || 'Active')
   ]);
 
   const csvContent = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -297,6 +305,7 @@ export function exportSubscribersCSV() {
   document.body.appendChild(link);
   link.click();
   link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // ============================================================================
@@ -343,6 +352,7 @@ export function initGoogleServices(settings = null) {
         s.id = signalId;
         s.src = 'https://signal.webotapp.com/tracker.js';
         s.async = true;
+        s.referrerPolicy = 'strict-origin-when-cross-origin';
         s.setAttribute('data-site-id', 'zaayka.in');
         document.head.appendChild(s);
       }
@@ -355,6 +365,7 @@ export function initGoogleServices(settings = null) {
         const script = document.createElement('script');
         script.id = scriptId;
         script.async = true;
+        script.referrerPolicy = 'strict-origin-when-cross-origin';
         script.src = `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`;
         document.head.appendChild(script);
 
@@ -371,18 +382,20 @@ export function initGoogleServices(settings = null) {
     }
 
     // 2. Google Search Console Verification Meta Tag
-    if (config.gscVerificationTag) {
+    if (typeof config.gscVerificationTag === 'string' && config.gscVerificationTag.trim()) {
       let tagValue = config.gscVerificationTag.trim();
       const match = tagValue.match(/content=["']([^"']+)["']/i);
-      if (match) tagValue = match[1];
+      if (match) tagValue = match[1].trim();
 
-      let meta = document.querySelector('meta[name="google-site-verification"]');
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.name = 'google-site-verification';
-        document.head.appendChild(meta);
+      if (/^[A-Za-z0-9_-]{10,128}$/.test(tagValue)) {
+        let meta = document.querySelector('meta[name="google-site-verification"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.name = 'google-site-verification';
+          document.head.appendChild(meta);
+        }
+        meta.content = tagValue;
       }
-      meta.content = tagValue;
     }
   };
 

@@ -130,7 +130,7 @@ export async function verifyEmailOtp(email, token) {
           id: 'usr-' + Date.now(),
           email,
           full_name: email.split('@')[0],
-          role: email.includes('admin') ? 'admin' : 'user',
+          role: 'user',
           avatar_initial: email[0].toUpperCase(),
           created_at: new Date().toISOString()
         };

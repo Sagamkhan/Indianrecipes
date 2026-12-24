@@ -5,6 +5,26 @@ const AuthContext = createContext();
 
 const DEMO_USER_IDS = new Set(['demo-user-1', 'admin-1', 'chef-1', 'user-1']);
 
+function isSafeHttpsUrl(url) {
+  return typeof url === 'string' && /^https:\/\//i.test(url.trim());
+}
+
+function buildUserProfile(supaUser) {
+  if (!supaUser || !supaUser.id) return null;
+  const email = typeof supaUser.email === 'string' ? supaUser.email : '';
+  const meta = supaUser.user_metadata || {};
+  const appMeta = supaUser.app_metadata || {};
+  return {
+    id: supaUser.id,
+    email,
+    full_name: meta.full_name || (email ? email.split('@')[0] : 'Zaayka Member'),
+    // Never trust user_metadata or email substrings for privilege elevation
+    role: appMeta.role === 'admin' ? 'admin' : 'user',
+    avatar_url: isSafeHttpsUrl(meta.avatar_url) ? meta.avatar_url.trim() : null,
+    dietary_preferences: Array.isArray(meta.dietary_preferences) ? meta.dietary_preferences : ['veg'],
+  };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('zaayka_user');
@@ -12,8 +32,14 @@ export function AuthProvider({ children }) {
       try {
         const parsed = JSON.parse(saved);
         // Never auto-restore fake demo/admin profiles; require real login.
-        if (parsed && DEMO_USER_IDS.has(parsed.id)) return null;
-        return parsed;
+        if (!parsed || DEMO_USER_IDS.has(parsed.id)) return null;
+        // Never trust client-stored admin role in production without Supabase app_metadata verification
+        if (isConfigured) return null;
+        return {
+          ...parsed,
+          role: 'user',
+          avatar_url: isSafeHttpsUrl(parsed.avatar_url) ? parsed.avatar_url : null,
+        };
       } catch (e) {
         return null;
       }
@@ -25,21 +51,59 @@ export function AuthProvider({ children }) {
   const [loginHistory, setLoginHistory] = useState(() => {
     const saved = localStorage.getItem('zaayka_login_history');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return []; }
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed.slice(0, 20) : [];
+      } catch (e) { return []; }
     }
     return [];
   });
 
+  // Sync with real Supabase Auth session when configured
   useEffect(() => {
-    if (user) {
-      localStorage.setItem('zaayka_user', JSON.stringify(user));
-    } else {
-      localStorage.removeItem('zaayka_user');
+    if (!isConfigured) return;
+    let mounted = true;
+    let subscription = null;
+
+    import('../lib/supabase').then(({ supabase }) => {
+      if (!mounted) return;
+      supabase.auth.getSession().then(({ data }) => {
+        if (!mounted) return;
+        const sessionUser = data?.session?.user || null;
+        setUser(sessionUser ? buildUserProfile(sessionUser) : null);
+      }).catch(() => {});
+
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (!mounted) return;
+        setUser(session?.user ? buildUserProfile(session.user) : null);
+      });
+      subscription = data?.subscription || null;
+    }).catch(() => {});
+
+    return () => {
+      mounted = false;
+      subscription?.unsubscribe?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (user) {
+        localStorage.setItem('zaayka_user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('zaayka_user');
+      }
+    } catch {
+      // Ignore storage quota errors
     }
   }, [user]);
 
   useEffect(() => {
-    localStorage.setItem('zaayka_login_history', JSON.stringify(loginHistory));
+    try {
+      localStorage.setItem('zaayka_login_history', JSON.stringify(loginHistory));
+    } catch {
+      // Ignore storage quota errors
+    }
   }, [loginHistory]);
 
   const recordLogin = () => {
@@ -65,7 +129,7 @@ export function AuthProvider({ children }) {
         email: 'admin@zaayka.in',
         full_name: 'Vikramaditya Roy (Platform Admin)',
         role: 'admin',
-        avatar_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+        avatar_url: null,
         dietary_preferences: ['veg', 'non_veg']
       };
     } else if (role === 'chef') {
@@ -74,7 +138,7 @@ export function AuthProvider({ children }) {
         email: 'sanjeev.cooks@zaayka.in',
         full_name: 'Master Chef Sanjeev Rao',
         role: 'chef',
-        avatar_url: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=150&auto=format&fit=crop&q=80',
+        avatar_url: null,
         dietary_preferences: ['veg']
       };
     } else {
@@ -83,12 +147,13 @@ export function AuthProvider({ children }) {
         email: 'ananya.p@gmail.com',
         full_name: 'Ananya Patel',
         role: 'user',
-        avatar_url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+        avatar_url: null,
         dietary_preferences: ['jain']
       };
     }
     setUser(demoProfile);
     recordLogin(demoProfile);
+    return { success: true };
   };
 
   const login = async (email, password) => {
@@ -97,33 +162,28 @@ export function AuthProvider({ children }) {
         const { supabase } = await import('../lib/supabase');
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        const profile = {
-          id: data.user.id,
-          email: data.user.email,
-          full_name: data.user.user_metadata?.full_name || email.split('@')[0],
-          role: data.user.user_metadata?.role || 'user',
-          avatar_url: data.user.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
-        };
+        const profile = buildUserProfile(data.user);
         setUser(profile);
         recordLogin(profile);
         return { success: true };
       } catch (err) {
         return { success: false, error: err.message };
       }
-    } else {
-      // Mock login for offline / quick test
+    }
+    if (import.meta.env.DEV) {
       const profile = {
         id: 'user-' + Date.now(),
         email,
         full_name: email.split('@')[0],
-        role: email.includes('admin') ? 'admin' : 'user',
-        avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+        role: 'user',
+        avatar_url: null,
         dietary_preferences: ['veg']
       };
       setUser(profile);
       recordLogin(profile);
       return { success: true };
     }
+    return { success: false, error: 'Login is not available right now. Please try again later.' };
   };
 
   const sendOtp = async (email) => {
@@ -135,21 +195,25 @@ export function AuthProvider({ children }) {
     const { verifyEmailOtp } = await import('../lib/supabase');
     const res = await verifyEmailOtp(email, token);
     if (res.success) {
-      const profile = res.user ? {
-        id: res.user.id || ('usr-' + Date.now()),
-        email: res.user.email || email,
-        full_name: res.user.user_metadata?.full_name || email.split('@')[0],
-        role: res.user.user_metadata?.role || (email.toLowerCase().includes('admin') ? 'admin' : 'user'),
-        avatar_url: res.user.user_metadata?.avatar_url || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(email)}`,
-        dietary_preferences: ['veg']
-      } : {
-        id: 'usr-' + Date.now(),
-        email,
-        full_name: email.split('@')[0],
-        role: email.toLowerCase().includes('admin') ? 'admin' : 'user',
-        avatar_url: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(email)}`,
-        dietary_preferences: ['veg']
-      };
+      const profile = res.user && res.user.id
+        ? (isConfigured
+            ? buildUserProfile(res.user)
+            : {
+                id: res.user.id,
+                email: res.user.email || email,
+                full_name: res.user.full_name || email.split('@')[0],
+                role: 'user',
+                avatar_url: null,
+                dietary_preferences: ['veg'],
+              })
+        : {
+            id: 'usr-' + Date.now(),
+            email,
+            full_name: email.split('@')[0],
+            role: 'user',
+            avatar_url: null,
+            dietary_preferences: ['veg'],
+          };
       setUser(profile);
       recordLogin(profile);
       return { success: true, user: profile };
@@ -165,7 +229,10 @@ export function AuthProvider({ children }) {
   };
 
   const updateProfile = (data) => {
-    setUser(prev => ({ ...prev, ...data }));
+    if (!data || typeof data !== 'object') return;
+    // Prevent client-side privilege escalation via updateProfile({ role: 'admin' })
+    const { role: _ignoredRole, id: _ignoredId, ...safeData } = data;
+    setUser(prev => (prev ? { ...prev, ...safeData } : prev));
   };
 
   return (
