@@ -2957,6 +2957,736 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+  'punjabi-kadhi-pakora': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for lump-free kadhi, tender pakoras, tadka timing, swaps and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding dry besan straight into hot water or boiling curd',
+            fix: 'Whisk besan with room-temperature curd and half the water until silky smooth before it touches heat, and strain if needed.'
+          },
+          {
+            mistake: 'Simmering kadhi for only 2–3 minutes',
+            fix: 'Simmer gently on low flame for 10–12 minutes, stirring every couple of minutes so raw besan cooks out and the gravy thickens.'
+          },
+          {
+            mistake: 'Dropping pakoras in at the very start',
+            fix: 'Add fried pakoras only in the last 3 minutes so they soak up flavour without turning mushy or breaking.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Buttermilk (chaas, 2.5 cups)',
+            swap: 'Instead of curd + part of the water',
+            impact: 'Whisks even faster with besan; use sour buttermilk and reduce added water proportionally.'
+          },
+          {
+            ingredient: 'Spinach or potato pakoras',
+            swap: 'Instead of onion pakoras',
+            impact: 'Great for no-onion days or variety; keep pakoras bite-sized so they stay tender.'
+          },
+          {
+            ingredient: 'Desi ghee (1.5 tbsp)',
+            swap: 'Instead of oil for the final tadka',
+            impact: 'Adds rich dhaba-style aroma to the cumin, hing, and curry leaf tempering.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Not recommended (curd gravy separates)',
+        storageNotes:
+          'Cool within 2 hours and refrigerate in an airtight glass container; kadhi thickens as it chills.',
+        reheatingSteps: [
+          'Stovetop: warm in a saucepan on low heat with 2–3 tbsp water, stirring gently so pakoras stay intact.',
+          'Microwave: cover and heat in 45-second bursts, stirring once halfway through.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Punjabi Kadhi Pakora',
+        items: [
+          { pairing: 'Steamed basmati rice or jeera rice', why: 'The classic comfort pairing that soaks up the tangy besan curry.' },
+          { pairing: 'Roasted urad papad & pickled onions', why: 'Adds crisp crunch and sharp contrast to the creamy gravy.' },
+          { pairing: 'Makki ki roti or plain phulka', why: 'Traditional winter Punjabi meal alongside a bowl of hot kadhi.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Lumps in the kadhi', cause: 'Besan not whisked smooth before heating', fix: 'Blend briefly with an immersion blender or pass through a fine strainer.' },
+          { problem: 'Kadhi is too thick', cause: 'Besan continued thickening on cooling', fix: 'Whisk in 1/4 cup hot water and simmer 2 minutes on low flame.' },
+          { problem: 'Pakoras feel hard inside', cause: 'Thick batter or fried on high heat', fix: 'Add 1 tbsp water to batter next time and simmer pakoras 3–4 minutes in kadhi.' },
+          { problem: 'Kadhi tastes raw or bland', cause: 'Under-simmered or sweet fresh curd', fix: 'Simmer 5 minutes longer and stir in 1/2 tsp amchur or lemon juice at the end.' },
+          { problem: 'Curd separated', cause: 'Boiled rapidly on high flame', fix: 'Always pour slurry into low-flame water and stir steadily.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'बिना गुठली चिकनी कढ़ी, नरम पकौड़े, तड़का और भंडारण के पाँच व्यावहारिक बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'गरम पानी में सीधे सूखा बेसन या बिना फेंटा घोल डालना',
+            fix: 'गैस पर रखने से पहले ही बेसन को सामान्य तापमान की दही व आधे पानी में चिकना फेंट लें और ज़रूरत हो तो छान लें।'
+          },
+          {
+            mistake: 'कढ़ी को सिर्फ़ 2–3 मिनट उबालकर बंद कर देना',
+            fix: 'धीमी आँच पर 10–12 मिनट बीच-बीच में चलाते हुए पकाएँ ताकि बेसन का कच्चापन निकल जाए।'
+          },
+          {
+            mistake: 'पकौड़ों को शुरुआत में ही कढ़ी में डाल देना',
+            fix: 'तले पकौड़े अंत के 3 मिनट में ही डालें ताकि वे ग्रेवी सोख लें पर टूटें नहीं।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'खट्टी छाछ (2.5 कप)',
+            swap: 'दही और थोड़े पानी के स्थान पर',
+            impact: 'बेसन के साथ जल्दी फेंटती है; पानी की मात्रा उसी हिसाब से कम रखें।'
+          },
+          {
+            ingredient: 'पालक या आलू के पकौड़े',
+            swap: 'प्याज़ के पकौड़ों के स्थान पर',
+            impact: 'बिना प्याज़ वाले दिनों के लिए बढ़िया विकल्प; पकौड़े छोटे आकार के बनाएँ।'
+          },
+          {
+            ingredient: 'देसी घी (1.5 बड़ा चम्मच)',
+            swap: 'तड़के में तेल के स्थान पर',
+            impact: 'जीरा, हींग और करी पत्ते के तड़के में असली पंजाबी खुशबू लाता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: 'फ्रीज़ न करें (दही ग्रेवी फट जाती है)',
+        storageNotes:
+          'ठंडी होने पर एयरटाइट काँच के डिब्बे में रखें; ठंडी होने पर कढ़ी थोड़ी गाढ़ी हो जाती है।',
+        reheatingSteps: [
+          'गैस पर: 2–3 बड़े चम्मच पानी डालकर धीमी आँच पर हल्के हाथ से चलाते हुए गर्म करें।',
+          'माइक्रोवेव में: ढककर 45-45 सेकंड गर्म करें और बीच में एक बार चला दें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'पंजाबी कढ़ी पकौड़ा के साथ क्या परोसें',
+        items: [
+          { pairing: 'उबले बासमती चावल या जीरा राइस', why: 'खट्टी-मसालेदार कढ़ी के साथ सादे चावल सबसे ज़्यादा पसंद किए जाते हैं।' },
+          { pairing: 'भुना पापड़ और सिरका प्याज़', why: 'मुलायम कढ़ी-चावल के साथ कुरकुरापन और ताज़गी देते हैं।' },
+          { pairing: 'मक्के की रोटी या फुल्का', why: 'सर्दियों में गरमा-गरम कढ़ी के साथ पारंपरिक देसी भोजन।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'कढ़ी में गुठलियाँ बन जाएँ', cause: 'घोल ठीक से न फेंटना', fix: 'छलनी से छान लें या हैंड ब्लेंडर से हल्का चलाकर उबालें।' },
+          { problem: 'कढ़ी बहुत गाढ़ी हो जाए', cause: 'ठंडी होने पर बेसन फूलना', fix: '1/4 कप गरम पानी मिलाकर धीमी आँच पर 2 मिनट उबालें।' },
+          { problem: 'पकौड़े अंदर से सख़्त लगें', cause: 'गाढ़ा घोल या तेज़ आँच पर तलना', fix: 'पकौड़ों को कढ़ी में 3–4 मिनट धीमी आँच पर ढककर पकाएँ।' },
+          { problem: 'खटास कम लगे', cause: 'मीठी ताज़ी दही का उपयोग', fix: 'अंत में 1/2 छोटा चम्मच अमचूर या नींबू का रस मिलाएँ।' },
+          { problem: 'दही फट जाए', cause: 'तेज़ आँच पर घोल डालना', fix: 'हमेशा धीमी आँच पर ही घोल डालें और लगातार चलाते रहें।' }
+        ]
+      }
+    }
+  },
+  'crispy-masala-dosa': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for golden dosa batter fermentation, tawa heat control, potato filling and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Spreading batter onto a dry, overheated tawa',
+            fix: 'Sprinkle water on the hot tawa and wipe with a cloth right before pouring; an overly hot pan tears the batter.'
+          },
+          {
+            mistake: 'Skipping chana dal and methi seeds',
+            fix: 'Include 20 g chana dal and 2 g fenugreek seeds in the soak for golden caramelisation and lacy crispness.'
+          },
+          {
+            mistake: 'Salting the entire batch of fermented batter before storing',
+            fix: 'Only salt the portion you will cook today; salt speeds up souring in the refrigerator.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Poha (2 tbsp, soaked)',
+            swap: 'Add while grinding rice',
+            impact: 'Makes the dosa extra crisp outside while keeping the inner side soft.'
+          },
+          {
+            ingredient: 'Desi ghee (1 tsp per dosa)',
+            swap: 'Instead of oil on the tawa',
+            impact: 'Creates rich South Indian hotel-style aroma and crunch.'
+          },
+          {
+            ingredient: 'Paneer bhurji or grated cheese',
+            swap: 'Instead of potato masala',
+            impact: 'Quick high-protein filling variation using the exact same crisp dosa shell.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '4 days (unsalted batter); 3 days (potato masala)',
+        freezerDays: 'Not recommended for crisp dosas',
+        storageNotes:
+          'Keep fermented batter in a tall airtight container with headroom in the fridge; bring a portion to room temperature 20 minutes before cooking.',
+        reheatingSteps: [
+          'Dosa: always cook fresh off the tawa; warm leftover potato masala covered on low flame with 1 tbsp water.',
+          'Crisping tip: if a cooked dosa softens, reheat flat on a dry tawa for 45 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Crispy Masala Dosa',
+        items: [
+          { pairing: 'Fresh coconut-roasted chana dal chutney', why: 'Cool, creamy contrast to the crisp, hot masala dosa.' },
+          { pairing: 'Hot vegetable sambar', why: 'Tangy lentil-tamarind broth completes the classic South Indian plate.' },
+          { pairing: 'Tomato-onion kara chutney or gunpowder podi', why: 'Adds fiery red spice for street-style flavour.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Dosa sticks to the tawa', cause: 'Tawa too cold, too hot, or unseasoned', fix: 'Rub half an onion dipped in oil over the hot tawa, wipe, and pour batter.' },
+          { problem: 'Dosa turns soft instead of crisp', cause: 'Batter too thick or low heat', fix: 'Thin batter slightly with water and cook on medium heat with oil around edges.' },
+          { problem: 'Batter did not ferment', cause: 'Cold kitchen weather', fix: 'Keep covered inside a turned-off oven with the light on for 10–12 hours.' },
+          { problem: 'Dosa stays pale white', cause: 'Omitted chana dal or methi seeds', fix: 'Spread thinner and drizzle a little ghee or oil while roasting.' },
+          { problem: 'Potato masala is too dry', cause: 'Potatoes mashed without moisture', fix: 'Splash 2 tbsp water into the tempered masala and mix gently.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'सुनहरा कुरकुरा डोसा, तवे के तापमान का संतुलन, आलू मसाला और बैटर भंडारण के पाँच व्यावहारिक बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'बहुत तेज़ गरम सूखे तवे पर सीधे बैटर फैलाना',
+            fix: 'घोल डालने से ठीक पहले गरम तवे पर पानी के छींटे मारकर कपड़े से पोंछें, वरना घोल चिपककर फटने लगता है।'
+          },
+          {
+            mistake: 'चना दाल और मेथी दाना न डालना',
+            fix: 'भिगोते समय 20 ग्राम चना दाल और 2 ग्राम मेथी दाना ज़रूर डालें — यही सुनहरा रंग और कुरकुरापन देते हैं।'
+          },
+          {
+            mistake: 'पूरे बैटर में एक साथ नमक मिलाकर फ्रिज में रखना',
+            fix: 'सिर्फ़ जितना बैटर तुरंत बनाना हो उतने में ही नमक मिलाएँ; नमक से फ्रिज में बैटर जल्दी खट्टा हो जाता है।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'भीगा पोहा (2 बड़े चम्मच)',
+            swap: 'पीसते समय चावल के साथ मिलाएँ',
+            impact: 'डोसे को बाहर से और ज़्यादा कुरकुरा और भीतर से मुलायम बनाता है।'
+          },
+          {
+            ingredient: 'देसी घी (1 छोटा चम्मच प्रति डोसा)',
+            swap: 'तेल के स्थान पर',
+            impact: 'होटल जैसा सुनहरा रंग और शानदार खुशबू देता है।'
+          },
+          {
+            ingredient: 'पनीर भुर्जी या कद्दूकस चीज़',
+            swap: 'आलू मसाले के स्थान पर',
+            impact: 'बच्चों और प्रोटीन पसंद करने वालों के लिए झटपट स्वादिष्ट भरावन विकल्प।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '4 दिन (बिना नमक वाला बैटर); 3 दिन (आलू मसाला)',
+        freezerDays: 'पके डोसे फ्रीज़ न करें',
+        storageNotes:
+          'खमीर उठा बैटर ऊँचे एयरटाइट डिब्बे में फ्रिज में रखें; बनाने से 20 मिनट पहले ज़रूरत भर बैटर बाहर निकालें।',
+        reheatingSteps: [
+          'आलू मसाला: पैन में 1 बड़ा चम्मच पानी डालकर ढकें और धीमी आँच पर गर्म करें।',
+          'डोसा: हमेशा ताज़ा सेकें; ठंडे डोसे को सूखे तवे पर 45 सेकंड सेककर हल्का कुरकुरा कर सकते हैं।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'क्रिस्पी मसाला डोसा के साथ क्या परोसें',
+        items: [
+          { pairing: 'ताज़ी नारियल-भुनी चना दाल चटनी', why: 'गरम कुरकुरे डोसे के साथ ठंडी मलाईदार चटनी का परफेक्ट मेल।' },
+          { pairing: 'गरम वेजिटेबल सांभर', why: 'खट्टी-मसालेदार दाल डोसे के हर निवाले को पूरा करती है।' },
+          { pairing: 'टमाटर की लाल कारा चटनी या पोडी', why: 'दक्षिण भारतीय स्ट्रीट स्टाइल तीखापन जोड़ती है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'डोसा तवे पर चिपक जाए', cause: 'तवा ठंडा, ज़्यादा गरम या चिकना न होना', fix: 'गरम तवे पर तेल में डूबा आधा प्याज़ रगड़ें, पोंछें और फिर घोल फैलाएँ।' },
+          { problem: 'डोसा नरम पड़ जाए', cause: 'गाढ़ा घोल या धीमी आँच', fix: 'घोल में थोड़ा पानी मिलाएँ और मध्यम आँच पर किनारों पर तेल डालकर सेकें।' },
+          { problem: 'खमीर न उठे', cause: 'मौसम ठंडा होना', fix: 'ढके बर्तन को बंद ओवन या गरम जगह पर 10–12 घंटे रखें।' },
+          { problem: 'डोसा सफ़ेद रहे', cause: 'चना दाल/मेथी न होना या कम सिकना', fix: 'घोल पतला फैलाएँ और सेकते समय थोड़ा घी या तेल लगाएँ।' },
+          { problem: 'आलू मसाला बहुत सूखा लगे', cause: 'नमी कम होना', fix: 'तड़के के बाद 2 बड़े चम्मच पानी छिड़ककर हल्के हाथ से मिलाएँ।' }
+        ]
+      }
+    }
+  },
+  'gujarati-khaman-dhokla': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for spongy steamed khaman dhokla, Eno timing, tempering syrup and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding Eno fruit salt before the steamer is boiling',
+            fix: 'Bring the steamer to a rolling boil and grease the tray first; once Eno hits lemon batter, pour and steam immediately.'
+          },
+          {
+            mistake: 'Over-mixing after adding fruit salt',
+            fix: 'Stir gently in one direction for 10–12 seconds until frothy; vigorous whisking knocks out the air bubbles.'
+          },
+          {
+            mistake: 'Skipping the sweet-tangy tempering water',
+            fix: 'Pour the 180 ml mustard-curry leaf sugar syrup over warm cut squares so the khaman turns juicy instead of dry.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Citric acid (nimbu phool, 1 tsp)',
+            swap: 'Instead of fresh lemon juice',
+            impact: 'Classic Gujarati farsan shop tang and even stronger rise with Eno.'
+          },
+          {
+            ingredient: 'Baking soda (1/2 tsp)',
+            swap: 'Instead of Eno fruit salt',
+            impact: 'Works with the 2 tbsp lemon juice in the batter; mix swiftly and steam at once.'
+          },
+          {
+            ingredient: 'Fine sooji (1 tbsp)',
+            swap: 'Optional batter add-in',
+            impact: 'Gives a slightly firmer, clean-slicing crumb if your besan is very fine.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Not recommended',
+        storageNotes:
+          'Store tempered khaman squares in an airtight box in the fridge so they retain moisture.',
+        reheatingSteps: [
+          'Microwave: cover with a damp paper towel and heat for 20–30 seconds.',
+          'Steamer: place squares in a heatproof plate over simmering water for 2–3 minutes.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Gujarati Khaman Dhokla',
+        items: [
+          { pairing: 'Green coriander-mint chutney', why: 'Fresh herb heat balances the sweet-savoury tempering syrup.' },
+          { pairing: 'Tamarind-jaggery chutney & nylon sev', why: 'Turns teatime squares into a festive Gujarati farsan platter.' },
+          { pairing: 'Masala chai or fried green chillies', why: 'Classic morning or evening snack accompaniment.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Dhokla turns dense and flat', cause: 'Old Eno, cold steamer, or over-mixed batter', fix: 'Use fresh Eno, stir gently in one direction, and steam over boiling water immediately.' },
+          { problem: 'Reddish spots on top', cause: 'Turmeric reacting with excess soda', fix: 'Keep turmeric to 1/4 tsp and use lemon juice alongside Eno.' },
+          { problem: 'Dhokla feels dry and chokes', cause: 'Skipped oil in batter or too little tempering water', fix: 'Add 1 tbsp oil to batter and spoon all 180 ml tempering liquid over warm squares.' },
+          { problem: 'Sinks in the centre', cause: 'Lid opened too early or condensation dripped', fix: 'Keep lid closed for 12–15 minutes and wipe lid or use a cloth wrap.' },
+          { problem: 'Soggy bottom', cause: 'Tray placed directly in water', fix: 'Use a steamer stand so the tray sits well above boiling water.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'जालीदार स्पंजी खमण ढोकला, ईनो का सही समय, तड़के का पानी और भंडारण के पाँच व्यावहारिक बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'स्टीमर उबलने से पहले ही बैटर में ईनो डाल देना',
+            fix: 'पहले स्टीमर में पानी उबाल लें और थाली चिकनी कर लें; ईनो डालने के तुरंत बाद बिना रुके भाप में रखें।'
+          },
+          {
+            mistake: 'ईनो डालने के बाद बैटर को ज़ोर से फेंटना',
+            fix: 'सिर्फ़ एक ही दिशा में 10–12 सेकंड हल्के हाथ से मिलाएँ ताकि हवा के बुलबुले बने रहें।'
+          },
+          {
+            mistake: 'मीठा-नमकीन तड़के का पानी कम डालना या छोड़ देना',
+            fix: 'कटे गुनगुने ढोकले पर 180 मिलीलीटर राई-करी पत्ता-चीनी वाला तड़का पानी डालें ताकि हर टुकड़ा रसीला रहे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'नींबू के फूल / साइट्रिक एसिड (1 छोटा चम्मच)',
+            swap: 'ताज़े नींबू रस के स्थान पर',
+            impact: 'गुजराती फ़रसाण दुकान जैसा तीखा स्वाद और ईनो के साथ बढ़िया फुलाव देता है।'
+          },
+          {
+            ingredient: 'बेकिंग सोडा (1/2 छोटा चम्मच)',
+            swap: 'ईनो फ्रूट सॉल्ट के स्थान पर',
+            impact: 'बैटर में मौजूद 2 बड़े चम्मच नींबू रस के साथ मिलकर तुरंत झाग बनाता है।'
+          },
+          {
+            ingredient: 'बारीक सूजी (1 बड़ा चम्मच)',
+            swap: 'वैकल्पिक जोड़',
+            impact: 'बहुत बारीक बेसन होने पर टुकड़ों को साफ़ कटने वाली बनावट देती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: 'फ्रीज़ न करें',
+        storageNotes:
+          'तड़का पानी सहित एयरटाइट डिब्बे में फ्रिज में रखें ताकि नमी बनी रहे।',
+        reheatingSteps: [
+          'माइक्रोवेव में: गीले नैपकिन से ढककर 20–30 सेकंड गर्म करें।',
+          'स्टीमर में: उबलते पानी के ऊपर प्लेट में रखकर 2–3 मिनट भाप दें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'गुजराती खमण ढोकला के साथ क्या परोसें',
+        items: [
+          { pairing: 'हरी धनिया-पुदीना चटनी', why: 'तीखी ताज़ी चटनी मीठे-खट्टे ढोकले के स्वाद को निखारती है।' },
+          { pairing: 'इमली की मीठी चटनी और नायलॉन सेव', why: 'चाय के नाश्ते को गुजराती फ़रसाण थाली में बदल देती है।' },
+          { pairing: 'मसाला चाय और तली हरी मिर्च', why: 'सुबह या शाम के नाश्ते का पारंपरिक साथ।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'ढोकला फूला नहीं, सख़्त रहा', cause: 'पुराना ईनो, ठंडा स्टीमर या ज़्यादा फेंटना', fix: 'ताज़ा ईनो हल्के से एक दिशा में मिलाएँ और उबलते स्टीमर में तुरंत रखें।' },
+          { problem: 'ऊपर लाल धब्बे दिखें', cause: 'हल्दी और ज़्यादा सोडा की प्रतिक्रिया', fix: 'हल्दी सिर्फ़ 1/4 छोटा चम्मच रखें और नींबू रस ज़रूर डालें।' },
+          { problem: 'गले में सूखा लगे', cause: 'तेल या तड़के का पानी कम होना', fix: 'बैटर में 1 बड़ा चम्मच तेल और ऊपर से पूरा 180 मिलीलीटर तड़का पानी डालें।' },
+          { problem: 'बीच से दब जाए', cause: 'जल्दी ढक्कन खोलना या भाप का पानी गिरना', fix: '12–15 मिनट ढक्कन न खोलें और ढक्कन पर सूती कपड़ा लपेटें।' },
+          { problem: 'नीचे से गीला हो जाए', cause: 'थाली पानी को छू रही होना', fix: 'स्टीमर स्टैंड ऊँचा रखें ताकि पानी थाली में न घुसे।' }
+        ]
+      }
+    }
+  },
+  'dahi-bhalla': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for feather-light whipped urad dal bhallas, soaking, sweet curd and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding too much water while grinding urad dal',
+            fix: 'Grind soaked dhuli urad with only 1–2 tbsp ice-cold water at a time; watery batter drinks oil and makes flat vadas.'
+          },
+          {
+            mistake: 'Skipping the 3–4 minute hand whipping step',
+            fix: 'Whip the thick batter briskly until a drop floats on water; trapped air is what keeps bhallas spongy without baking soda.'
+          },
+          {
+            mistake: 'Squeezing soaked bhallas hard with a fist',
+            fix: 'Press gently between flat palms so excess water drains without crushing the soft crumb.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Urad dal + yellow moong dal (3:1)',
+            swap: 'Instead of 100% urad dal',
+            impact: 'Lighter on digestion while keeping the classic spongy bhalla bounce.'
+          },
+          {
+            ingredient: 'Powdered jaggery (2 tbsp)',
+            swap: 'Instead of white sugar in dahi',
+            impact: 'Gives a warm caramelised sweetness; whisk until dissolved and chill well.'
+          },
+          {
+            ingredient: 'Appe pan bhallas',
+            swap: 'Instead of deep frying',
+            impact: 'Cook in lightly greased appe moulds on low heat, then soak in warm water as usual.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days (unsoaked bhallas); 1–2 days (assembled)',
+        freezerDays: 'Up to 1 month (unsoaked fried bhallas)',
+        storageNotes:
+          'Freeze dry fried bhallas in zip bags; soak directly in lukewarm salted water for 20 minutes before serving.',
+        reheatingSteps: [
+          'Always serve chilled: soak dry fried bhallas in lukewarm water for 15–20 minutes, squeeze gently, and top with cold dahi.',
+          'Never microwave assembled dahi bhalla or the curd will split.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Dahi Bhalla',
+        items: [
+          { pairing: 'Imli-khajoor chutney & green mint chutney', why: 'Sweet-tangy and spicy chutneys create classic Delhi chaat balance.' },
+          { pairing: 'Pomegranate seeds & nylon sev', why: 'Adds juicy crunch and vibrant colour over the white curd.' },
+          { pairing: 'Papdi crisps or aloo tikki', why: 'Turns a simple bowl into a full wedding-style chaat platter.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Hard centre inside bhalla', cause: 'Batter under-whipped or fried on high heat', fix: 'Whip until a drop floats in water and fry on medium heat for 4–5 minutes.' },
+          { problem: 'Bhallas break in soaking water', cause: 'Soaked in boiling water or squeezed too hard', fix: 'Use lukewarm water only and press gently between flat palms.' },
+          { problem: 'Dahi turns watery', cause: 'Thin curd or not drained', fix: 'Use thick hung curd or whisk chilled dahi without extra water.' },
+          { problem: 'Oily taste', cause: 'Oil not hot enough or watery batter', fix: 'Keep batter thick and fry in medium-hot oil.' },
+          { problem: 'Bland inside', cause: 'Skipped soaking salt or ginger-chilli', fix: 'Add 1/2 tsp salt and a pinch of hing to the lukewarm soaking water.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'स्पंजी दही भल्ले, दाल फेंटने का तरीका, पानी में भिगोने और मीठी दही के पाँच व्यावहारिक बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'उड़द दाल पीसते समय ज़्यादा पानी डाल देना',
+            fix: 'दाल को एक-एक चम्मच ठंडे पानी के साथ गाढ़ा पीसें; पतला घोल तेल सोखता है और भल्ले चपटे बनते हैं।'
+          },
+          {
+            mistake: 'पिसी दाल को हाथ से 3–4 मिनट न फेंटना',
+            fix: 'घोल को तब तक फेंटें जब तक कटोरी के पानी में डालने पर बूंद तैरने न लगे — इसी हवा से भल्ले मुलायम बनते हैं।'
+          },
+          {
+            mistake: 'भीगे भल्लों को मुट्ठी से ज़ोर से निचोड़ना',
+            fix: 'दोनों सीधी हथेलियों के बीच हल्का दबाकर पानी निकालें ताकि भल्ले टूटें नहीं।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'उड़द दाल + पीली मूंग दाल (3:1)',
+            swap: 'केवल उड़द दाल के स्थान पर',
+            impact: 'पचने में हल्का रहता है और भल्लों में स्पंजी बनावट बनी रहती है।'
+          },
+          {
+            ingredient: 'पिसा गुड़ (2 बड़े चम्मच)',
+            swap: 'दही में चीनी के स्थान पर',
+            impact: 'हल्की सौंधी मिठास देता है; घुलने तक फेंटकर ठंडा करें।'
+          },
+          {
+            ingredient: 'अप्पे पैन में कम तेल के भल्ले',
+            swap: 'डीप फ्राई के स्थान पर',
+            impact: 'कम घी/तेल में सेककर सामान्य गुनगुने पानी में भिगोकर इस्तेमाल करें।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, परोसना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन (बिना भिगोए भल्ले); 1–2 दिन (तैयार)',
+        freezerDays: '1 महीने तक (तले सूखे भल्ले)',
+        storageNotes:
+          'सूखे तले भल्लों को ज़िप बैग में फ्रीज़ करें; परोसने से 20 मिनट पहले गुनगुने नमक वाले पानी में भिगोएँ।',
+        reheatingSteps: [
+          'हमेशा ठंडा परोसें: सूखे भल्लों को 15–20 मिनट गुनगुने पानी में भिगोकर निचोड़ें और ऊपर ठंडी दही डालें।',
+          'तैयार दही भल्ले को माइक्रोवेव न करें, वरना दही फट जाएगा।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'दही भल्ला के साथ क्या परोसें',
+        items: [
+          { pairing: 'इमली-खजूर और हरी पुदीना चटनी', why: 'मीठी, खट्टी और तीखी चटनियों से असली चाट स्वाद बनता है।' },
+          { pairing: 'ताज़े अनार के दाने और नायलॉन सेव', why: 'ठंडी दही के ऊपर सुंदर रंग और कुरकुरापन देते हैं।' },
+          { pairing: 'कुरकुरी पापड़ी या आलू टिक्की', why: 'पार्टी के लिए पूरी दिल्ली-स्टाइल चाट थाली बनाती है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'भल्ले के बीच सख़्त गांठ रहे', cause: 'दाल कम फेंटना या तेज़ आँच पर तलना', fix: 'पानी में बूंद तैरने तक फेंटें और मध्यम आँच पर 4–5 मिनट तलें।' },
+          { problem: 'भिगोते समय भल्ले टूट जाएँ', cause: 'बहुत गरम पानी या ज़ोर से निचोड़ना', fix: 'सिर्फ़ गुनगुना पानी लें और सीधी हथेलियों से हल्का दबाएँ।' },
+          { problem: 'दही पानीदार दिखे', cause: 'पतली दही का उपयोग', fix: 'गाढ़ी ताज़ी दही फेंटें और उसमें अतिरिक्त पानी न डालें।' },
+          { problem: 'भल्ले ज़्यादा तेल पिएँ', cause: 'ठंडा तेल या पतला घोल', fix: 'घोल गाढ़ा रखें और मध्यम-तेज़ तेल में तलें।' },
+          { problem: 'अंदर से फीका लगे', cause: 'भिगोने के पानी में नमक न डालना', fix: 'गुनगुने पानी में 1/2 छोटा चम्मच नमक और चुटकी हींग मिलाएँ।' }
+        ]
+      }
+    }
+  },
+  'shahi-dum-aloo': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for golden baby potatoes, silky cashew-curd gravy, dum simmering and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Boiling baby potatoes until soft and splitting',
+            fix: 'Par-boil only 75–80% so the skins peel cleanly without breaking, then prick with a fork and shallow-fry golden.'
+          },
+          {
+            mistake: 'Pouring cold curd into boiling tomato-cashew gravy',
+            fix: 'Lower the flame completely and whisk in room-temperature curd slowly, stirring steadily so the gravy stays silky.'
+          },
+          {
+            mistake: 'Skipping the fork-pricking step',
+            fix: 'Pricking every fried baby potato lets the royal cardamom-cashew gravy seep deep inside during dum cooking.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Halved medium potatoes',
+            swap: 'Instead of baby potatoes',
+            impact: 'Cut into uniform 3 cm chunks, par-boil, prick, and shallow-fry until golden.'
+          },
+          {
+            ingredient: 'Melon seeds (magaz) or blanched almonds',
+            swap: 'Instead of cashews',
+            impact: 'Soak in warm water for 15 minutes and blend smooth for the same rich body.'
+          },
+          {
+            ingredient: 'No-onion-garlic version',
+            swap: 'Omit onions and garlic',
+            impact: 'Use a pinch of hing with whole spices, ginger, tomatoes, cashew paste, and curd.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Not recommended (potatoes turn grainy)',
+        storageNotes:
+          'Cool completely and store in an airtight glass container; flavours deepen by day two.',
+        reheatingSteps: [
+          'Stovetop: warm in a pan on low flame with 2 tbsp warm water or milk, stirring gently.',
+          'Microwave: cover and heat in 45-second bursts, stirring once midway.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Shahi Dum Aloo',
+        items: [
+          { pairing: 'Butter naan or lachha paratha', why: 'Flaky, layered breads scoop up the thick cashew-curd gravy.' },
+          { pairing: 'Fluffy jeera rice or veg pulao', why: 'Fragrant basmati rice pairs with the warm whole-spice aroma.' },
+          { pairing: 'Cucumber raita & pickled onions', why: 'Adds crisp freshness beside the rich royal curry.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Curd curdled in gravy', cause: 'Added cold or on high heat', fix: 'Turn flame low, blend briefly if needed, and simmer gently.' },
+          { problem: 'Potatoes bland inside', cause: 'Not pricked or skipped dum simmer', fix: 'Prick deeply with a fork and simmer covered on low heat for 10–12 minutes.' },
+          { problem: 'Gravy sticks to bottom', cause: 'Cashew paste scorches on high heat', fix: 'Stir often on medium-low heat once cashew paste is added.' },
+          { problem: 'Potatoes broke in pan', cause: 'Over-boiled before frying', fix: 'Par-boil just until a knife meets slight resistance.' },
+          { problem: 'Gravy too thick', cause: 'Cashews thickened on standing', fix: 'Whisk in 2–3 tbsp hot water or milk and warm gently.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'सुनहरे बेबी आलू, मखमली काजू-दही ग्रेवी, धीमे दम और भंडारण के पाँच व्यावहारिक बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने का तरीका',
+        items: [
+          {
+            mistake: 'बेबी आलू को पूरी तरह गलाकर उबाल देना',
+            fix: 'आलू को सिर्फ़ 75–80% उबालें ताकि छिलका साफ़ उतरे और तलते समय टूटें नहीं।'
+          },
+          {
+            mistake: 'तेज़ आँच पर ठंडा दही डाल देना',
+            fix: 'आँच बिल्कुल धीमी कर सामान्य तापमान का फेंटा दही धीरे-धीरे मिलाएँ ताकि ग्रेवी फटे नहीं।'
+          },
+          {
+            mistake: 'आलुओं को काँटे से गोदना (प्रिक करना) भूल जाना',
+            fix: 'हर छोटे आलू में काँटे से छेद करें ताकि दम पर पकते समय मसाले और ग्रेवी अंदर तक रच-बस जाएँ।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के आसान विकल्प',
+        items: [
+          {
+            ingredient: 'मध्यम आलू (मोटे टुकड़ों में कटे)',
+            swap: 'बेबी आलू के स्थान पर',
+            impact: 'एक बराबर टुकड़ों में काटकर अध-उबालें, गोदें और सुनहरा शैलो-फ्राई करें।'
+          },
+          {
+            ingredient: 'खरबूजे के बीज (मगज़) या छिले बादाम',
+            swap: 'काजू के स्थान पर',
+            impact: '15 मिनट गुनगुने पानी में भिगोकर चिकना पीस लें — ग्रेवी वैसी ही रेशमी बनेगी।'
+          },
+          {
+            ingredient: 'बिना प्याज़-लहसुन (सात्विक)',
+            swap: 'प्याज़ व लहसुन हटाकर',
+            impact: 'घी में चुटकी हींग, खड़े मसाले, अदरक, टमाटर, काजू पेस्ट और दही से शानदार ग्रेवी बनती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़ लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: 'फ्रीज़ न करें (आलू दानेदार हो जाते हैं)',
+        storageNotes:
+          'ठंडा करके एयरटाइट काँच के डिब्बे में रखें; अगले दिन मसालों का स्वाद और गहरा हो जाता है।',
+        reheatingSteps: [
+          'गैस पर: 2 बड़े चम्मच गुनगुना पानी या दूध डालकर धीमी आँच पर हल्के हाथ से चलाते हुए गर्म करें।',
+          'माइक्रोवेव में: ढककर 45-45 सेकंड गर्म करें और बीच में एक बार चला दें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'शाही दम आलू के साथ क्या परोसें',
+        items: [
+          { pairing: 'बटर नान या लच्छा पराठा', why: 'परतदार रोटियाँ गाढ़ी काजू-दही ग्रेवी के साथ बेहतरीन लगती हैं।' },
+          { pairing: 'खिले जीरा राइस या वेज पुलाव', why: 'खड़े मसालों की खुशबू के साथ बासमती चावल का शानदार मेल।' },
+          { pairing: 'खीरे का रायता और नींबू वाला प्याज़', why: 'शाही गाढ़ी सब्ज़ी के साथ ताज़गी जोड़ते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'ग्रेवी में दही फट जाए', cause: 'तेज़ आँच पर ठंडा दही डालना', fix: 'गैस धीमी करें, ज़रूरत हो तो हल्का ब्लेंड कर धीमी आँच पर पकाएँ।' },
+          { problem: 'आलू अंदर से फीके लगें', cause: 'काँटे से छेद न करना या दम न देना', fix: 'गहराई से छेद करें और ढककर 10–12 मिनट धीमे दम पर पकाएँ।' },
+          { problem: 'ग्रेवी तले में चिपके', cause: 'काजू पेस्ट का तेज़ आँच पर लगना', fix: 'काजू पेस्ट डालने के बाद मध्यम-धीमी आँच पर लगातार चलाएँ।' },
+          { problem: 'आलू कड़ाही में टूट जाएँ', cause: 'ज़्यादा उबल जाना', fix: 'आलू तभी उतारें जब चाकू हल्की कनी के साथ अंदर जाए।' },
+          { problem: 'ग्रेवी बहुत गाढ़ी हो जाए', cause: 'ठंडी होने पर काजू गाढ़ा होना', fix: '2–3 बड़े चम्मच गरम पानी या दूध मिलाकर धीमी आँच पर गर्म करें।' }
+        ]
+      }
+    }
   }
 };
 
