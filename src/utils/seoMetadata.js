@@ -877,6 +877,106 @@ export const RECIPE_SEO_OVERRIDES = {
       title: 'उकड़ीचे मोदक रेसिपी (चावल आटे व नारियल से पके) | ज़ायका',
       description: 'नारियल-गुड़ भरावन वाले चावल आटे के भापे मोदक, गणेश चतुर्थी के लिए बनाए जाते हैं, घी के साथ गरम परोसें।'
     }
+  },
+  'chickpea-falafel-balls': {
+    en: {
+      title: 'Crispy Chickpea Falafel Balls (50m) | Zaayka',
+      description: 'Make crisp chickpea falafel balls from soaked dried kabuli chana, herbs, garlic and cumin—no canned beans. Step timers, tips and cost estimate.'
+    },
+    hi: {
+      title: 'क्रिस्पी चना फलाफेल बॉल्स रेसिपी (50 मिनट) | ज़ायका',
+      description: 'भीगे सूखे काबुली चने, हरा धनिया, लहसुन और जीरे से कुरकुरे फलाफेल बॉल्स बनाएं—अंदर से नरम, बाहर से सुनहरे। स्टेप टाइमर और टिप्स के साथ।'
+    }
+  },
+  'edamame': {
+    en: {
+      title: 'Garlic Chili Edamame Recipe (15m Steamed Snack) | Zaayka',
+      description: 'Quick 15-minute garlic chili edamame pods steamed bright green and tossed with sesame oil, chili flakes, soy sauce and fresh lemon juice.'
+    },
+    hi: {
+      title: 'लहसुन मिर्च एडामेमे रेसिपी (15 मिनट स्नैक) | ज़ायका',
+      description: 'सिर्फ़ 15 मिनट में भाप में पके हरे एडामेमे पॉड, लहसुन, चिली फ्लेक्स, सोया सॉस और नींबू के चटपटे स्वाद में। स्टेप टाइमर और टिप्स के साथ।'
+    }
+  },
+  'karela-sabzi': {
+    en: {
+      title: 'Less-Bitter Karela Sabzi Recipe (45m) | Zaayka',
+      description: 'Make milder bharwa-style karela sabzi: salt the slices to draw out bitterness, wipe dry, pan-fry crisp, then toss with onion and home spices.'
+    },
+    hi: {
+      title: 'कम कड़वी करेला सब्ज़ी रेसिपी (45 मिनट) | ज़ायका',
+      description: 'नमक लगाकर कड़वाहट कम करें, फिर सुनहरा सेंककर प्याज़ व घरेलू मसालों के साथ बनाएं कम कड़वी भरवां-स्टाइल करेले की सब्ज़ी। टाइमर और टिप्स सहित।'
+    }
+  },
+  'masala-edamame': {
+    en: {
+      title: 'Masala Edamame Recipe (15m Spiced Snack) | Zaayka',
+      description: 'Shell-free spiced Indian masala edamame boiled crisp in 15 minutes and tossed with cumin, garlic, chili, tangy chaat masala and lemon juice.'
+    },
+    hi: {
+      title: 'मसाला एडामेमे रेसिपी (15 मिनट चटाकेदार स्नैक) | ज़ायका',
+      description: 'बिना छिलके के एडामेमे 15 मिनट में उबालकर जीरा, लहसुन, मिर्च, चाट मसाला और नींबू के तड़के से बनाएं झटपट चटपटा स्नैक। स्टेप टाइमर के साथ।'
+    }
+  },
+  'mysore-pak': {
+    en: {
+      title: 'Soft Ghee Mysore Pak Recipe (40m, 5 Ingredients) | Zaayka',
+      description: 'Make soft, porous Mysore pak at home with besan, sugar syrup, cardamom and ghee added in stages for an airy melt-in-mouth South Indian sweet.'
+    },
+    hi: {
+      title: 'नरम घी मैसूर पाक रेसिपी (40 मिनट, घर की विधि) | ज़ायका',
+      description: 'बेसन, हल्की गाढ़ी चीनी की चाशनी, इलायची और चरणों में डाले घी से बनाएं नरम, जालीदार घर-स्टाइल मैसूर पाक मिठाई। स्टेप टाइमर और टिप्स सहित।'
+    }
+  },
+  'veg-manchurian': {
+    en: {
+      title: 'Veg Manchurian Recipe: Dry & Gravy (35m) | Zaayka',
+      description: 'Crispy twice-fried veg manchurian balls from one batch—toss dry with soy sauce and oil or simmer in thick glossy Indo-Chinese gravy in 35 min.'
+    },
+    hi: {
+      title: 'वेज मंचूरियन रेसिपी: सूखा और ग्रेवी (35 मिनट) | ज़ायका',
+      description: 'एक ही बैच के दो बार तले कुरकुरे वेज बॉल्स से बनाएं सूखा और गाढ़ी ग्रेवी वाला वेज मंचूरियन—अंदर से नरम, बाहर से क्रिस्पी। टाइमर के साथ।'
+    }
+  },
+  'eggless-ice-cream-cake': {
+    en: {
+      title: 'Eggless Ice Cream Cake Recipe (No Oven) | Zaayka',
+      description: 'No-oven eggless ice cream cake layered with a soft cooled sponge and softened ice cream. Clear assembly steps, timers and setting tips.'
+    },
+    hi: {
+      title: 'एगलेस आइसक्रीम केक रेसिपी (बिना ओवन) | ज़ायका',
+      description: 'बिना ओवन घर पर बनाएं एगलेस आइसक्रीम केक—नरम ठंडे स्पंज केक और मलाईदार आइसक्रीम की जमी हुई परतें। आसान स्टेप टाइमर और सेट करने के टिप्स।'
+    }
+  },
+  'kashmiri-mutton-rogan-josh': {
+    en: {
+      title: 'Kashmiri Mutton Rogan Josh Recipe (Home Method) | Zaayka',
+      description: 'Slow-cooked Kashmiri mutton rogan josh with browned bone-in mutton, ground spices and whisked yogurt simmered gently to a rich red-orange gravy.'
+    },
+    hi: {
+      title: 'कश्मीरी मटन रोगन जोश रेसिपी (घर की विधि) | ज़ायका',
+      description: 'धीमी आँच पर पका कश्मीरी मटन रोगन जोश—भुना हड्डी वाला मटन, सुगंधित पिसे मसाले और फेंटे दही से बनी गाढ़ी लाल-नारंगी ग्रेवी। टाइमर के साथ।'
+    }
+  },
+  'lucknowi-chicken-biryani': {
+    en: {
+      title: 'Lucknowi Chicken Dum Biryani Recipe (80m) | Zaayka',
+      description: 'Layered Lucknowi chicken dum biryani with marinated chicken, firm parboiled rice, fried onions, saffron milk and whole spices sealed on low dum.'
+    },
+    hi: {
+      title: 'लखनवी चिकन दम बिरयानी रेसिपी (80 मिनट) | ज़ायका',
+      description: 'मैरिनेट किया चिकन, खिले अधपके चावल, तली प्याज़, केसरिया दूध और खड़े मसालों की परतों में धीमे दम पर पकी लखनवी चिकन बिरयानी। टाइमर के साथ।'
+    }
+  },
+  'punjabi-kadhi-pakora': {
+    en: {
+      title: 'Punjabi Kadhi Pakora Recipe (60m Smooth Gravy) | Zaayka',
+      description: 'Lump-free Punjabi kadhi pakora: whisk besan with curd and water before heating, simmer gently, and finish with golden fried pakoras at the end.'
+    },
+    hi: {
+      title: 'पंजाबी कढ़ी पकौड़ा रेसिपी (60 मिनट, बिना गुठली) | ज़ायका',
+      description: 'बेसन और दही को पहले फेंटकर धीमी आँच पर पकी चिकनी पंजाबी कढ़ी और अंत में डाले गए सुनहरे तले पकौड़े। स्टेप टाइमर और टिप्स के साथ।'
+    }
   }
 };
 
