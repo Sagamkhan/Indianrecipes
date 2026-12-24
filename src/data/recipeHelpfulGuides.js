@@ -3687,6 +3687,741 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  'veg-fried-rice': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for non-sticky grains, smoky wok-hei flavour, crisp veggies and reheating.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Using freshly cooked steaming-hot rice',
+            fix: 'Spread cooked rice on a wide tray to cool and dry completely—day-old chilled rice fries into separate grains.'
+          },
+          {
+            mistake: 'Cooking on low heat or overcrowding the pan',
+            fix: 'Use a wide wok or kadhai on high flame so vegetables sear crisp instead of releasing water.'
+          },
+          {
+            mistake: 'Pouring too much soy sauce directly onto one spot',
+            fix: 'Drizzle soy sauce and vinegar around the hot rim and toss briskly from the bottom up.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Sona masoori or jasmine rice',
+            swap: 'Instead of basmati rice',
+            impact: 'Cook slightly al dente and chill before tossing for clean, non-mushy grains.'
+          },
+          {
+            ingredient: 'Sweet corn, broccoli, or snow peas',
+            swap: 'Instead of cabbage or beans',
+            impact: 'Finely dice or blanch briefly so everything cooks in 3–4 minutes.'
+          },
+          {
+            ingredient: 'White pepper or chilli flakes',
+            swap: 'Instead of black pepper',
+            impact: 'White pepper gives classic Indo-Chinese restaurant heat without dark specks.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Cool quickly and refrigerate in an airtight box; never leave cooked rice at room temperature.',
+        reheatingSteps: [
+          'Stovetop wok: toss in a hot, lightly oiled pan for 2–3 minutes until steaming.',
+          'Microwave: sprinkle 1 tsp water, cover loosely, and heat 60–90 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Veg Fried Rice',
+        items: [
+          { pairing: 'Veg Manchurian gravy', why: 'Tangy-savory Manchurian balls balance the smoky rice.' },
+          { pairing: 'Chilli paneer or chilli gobhi', why: 'Adds crisp protein and bold Indo-Chinese spice.' },
+          { pairing: 'Hot and sour soup & pickled green chillies', why: 'Completes a classic street-style combo.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Rice turns sticky or mushy', cause: 'Warm rice or low-flame steaming', fix: 'Use chilled, dried rice and toss fast on high heat.' },
+          { problem: 'Vegetables turn limp and watery', cause: 'Pan too small or flame too low', fix: 'Cook in a wide wok on high heat for only 3–4 minutes.' },
+          { problem: 'Flavour tastes flat', cause: 'Under-seasoned or missing vinegar', fix: 'Add a splash of vinegar, black pepper, and fresh spring onion greens.' },
+          { problem: 'Rice sticks to pan bottom', cause: 'Pan not hot enough before adding oil', fix: 'Heat the wok smoking-hot first, swirl oil, then add aromatics.' },
+          { problem: 'Too dark or overly salty', cause: 'Too much dark soy sauce', fix: 'Fold in extra plain cooked rice and shredded cabbage to balance.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'खिले-खिले चावल, सोंधे स्वाद, कुरकुरी सब्ज़ियों और दोबारा गर्म करने के पाँच ज़रूरी नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'ताज़े बने गरम भाप वाले चावल इस्तेमाल करना',
+            fix: 'पके चावल को चौड़ी थाली में पूरी तरह ठंडा व सूखा करें—एक दिन पुराना फ्रिज का चावल सबसे अच्छा बनता है।'
+          },
+          {
+            mistake: 'धीमी आँच पर या छोटे पैन में भूनना',
+            fix: 'चौड़ी कड़ाही में तेज़ आँच पर भूनें ताकि सब्ज़ियाँ पानी न छोड़ें और कुरकुरी रहें।'
+          },
+          {
+            mistake: 'सोया सॉस एक ही जगह ज़्यादा डाल देना',
+            fix: 'गरम कड़ाही के किनारों से सोया सॉस व सिरका डालें और नीचे से ऊपर तेज़ी से टॉस करें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'सोना मसूरी या जैस्मिन चावल',
+            swap: 'बासमती चावल के बदले',
+            impact: 'हल्का कड़ा पकाकर ठंडा करें ताकि दाने अलग रहें।'
+          },
+          {
+            ingredient: 'स्वीट कॉर्न या ब्रोकोली',
+            swap: 'पत्ता गोभी या बीन्स के बदले',
+            impact: 'बारीक काटें ताकि 3–4 मिनट में बराबर पक जाएँ।'
+          },
+          {
+            ingredient: 'सफ़ेद मिर्च पाउडर',
+            swap: 'काली मिर्च के बदले',
+            impact: 'रेस्टोरेंट जैसा तीखापन बिना काले धब्बों के मिलता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'पके चावल को कमरे के तापमान पर न छोड़ें; ठंडा होते ही एयरटाइट डिब्बे में फ्रिज में रखें।',
+        reheatingSteps: [
+          'कड़ाही में: हल्के तेल वाले तेज़ गरम पैन में 2–3 मिनट टॉस करें।',
+          'माइक्रोवेव में: 1 छोटा चम्मच पानी छिड़ककर ढकें और 60–90 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'वेज फ्राइड राइस के साथ क्या परोसें',
+        items: [
+          { pairing: 'वेज मंचूरियन ग्रेवी', why: 'चटपटी ग्रेवी सोंधे चावल के साथ लाजवाब लगती है।' },
+          { pairing: 'चिली पनीर या चिली गोभी', why: 'तीखापन और कुरकुरापन जोड़ता है।' },
+          { pairing: 'हॉट एंड सॉर सूप और सिरके वाली मिर्च', why: 'पूरा इंडो-चाइनीज़ कॉम्बो बनाता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'चावल चिपचिपे हो जाएँ', cause: 'गरम चावल या धीमी आँच', fix: 'ठंडे व अलग चावल लेकर तेज़ आँच पर जल्दी टॉस करें।' },
+          { problem: 'सब्ज़ियाँ नरम व गीली हो जाएँ', cause: 'धीमी आँच या भीड़भाड़', fix: 'चौड़े वॉक में तेज़ आँच पर केवल 3–4 मिनट भूनें।' },
+          { problem: 'स्वाद फीका लगे', cause: 'सिरका या काली मिर्च कम होना', fix: 'थोड़ा सिरका, काली मिर्च और हरा स्प्रिंग अनियन मिलाएँ।' },
+          { problem: 'चावल तले में चिपकें', cause: 'कड़ाही पर्याप्त गरम न होना', fix: 'पहले कड़ाही तेज़ गरम करें, फिर तेल घुमाकर लहसुन-सब्ज़ी डालें।' },
+          { problem: 'रंग बहुत गहरा या ज़्यादा नमकीन', cause: 'सोया सॉस ज़्यादा गिरना', fix: 'थोड़े सादे ठंडे चावल और कटी पत्ता गोभी मिलाकर संतुलित करें।' }
+        ]
+      }
+    }
+  },
+
+  'anda-curry': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for clean-peeling boiled eggs, rich onion-tomato gravy, and safe storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding whole unscored boiled eggs to the gravy',
+            fix: 'Make 3–4 shallow vertical slits on each peeled egg so the spiced gravy coats and flavours the inside.'
+          },
+          {
+            mistake: 'Rushing the onion-tomato bhunai',
+            fix: 'Brown onions patiently and cook tomatoes with spices until oil separates cleanly—otherwise the curry tastes raw.'
+          },
+          {
+            mistake: 'Boiling hard-boiled eggs too violently or too long',
+            fix: 'Simmer gently for 10 minutes and plunge immediately into cold water for easy peeling without grey yolks.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Mustard oil or desi ghee',
+            swap: 'Instead of neutral cooking oil',
+            impact: 'Mustard oil adds dhaba-style pungency; ghee adds homestyle warmth.'
+          },
+          {
+            ingredient: 'Pureed tomatoes',
+            swap: 'Instead of finely chopped tomatoes',
+            impact: 'Creates a smoother, restaurant-style gravy; cook an extra 2 minutes until thick.'
+          },
+          {
+            ingredient: 'Roasted baby potatoes',
+            swap: 'Alongside or instead of half the eggs',
+            impact: 'Makes a hearty Bengali-style egg-potato curry without changing the masala.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '2 days',
+        freezerDays: 'Not recommended (boiled egg whites turn rubbery)',
+        storageNotes:
+          'Cool within 1 hour and store in an airtight glass container in the refrigerator.',
+        reheatingSteps: [
+          'Stovetop: warm gently on low flame with 2 tbsp water until steaming.',
+          'Microwave: slice eggs in half or prick slightly, cover, and heat in 30-second bursts.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Anda Curry',
+        items: [
+          { pairing: 'Steamed basmati rice or jeera rice', why: 'Soaks up the spiced onion-tomato shorba effortlessly.' },
+          { pairing: 'Soft phulkas or tawa parathas', why: 'Perfect for scooping up thick masala and egg halves.' },
+          { pairing: 'Sliced onion rings & lemon wedges', why: 'Adds crisp brightness to the comforting curry.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Eggs stick while peeling', cause: 'Very fresh eggs or skipped cold shock', fix: 'Plunge hot boiled eggs into ice-cold water for 5 minutes before peeling.' },
+          { problem: 'Gravy tastes raw or watery', cause: 'Tomatoes undercooked before adding water', fix: 'Simmer uncovered for 5–6 minutes until oil separates at the edges.' },
+          { problem: 'Eggs stay bland inside', cause: 'Not scored or simmered too briefly', fix: 'Make 3–4 slits and simmer eggs in gravy for 5 minutes, then rest covered.' },
+          { problem: 'Gravy too spicy', cause: 'Extra red chilli powder', fix: 'Stir in 1–2 tbsp whisked curd or a small knob of butter on low flame.' },
+          { problem: 'Masala burns while frying', cause: 'Heat too high without moisture', fix: 'Lower heat and add a 1 tbsp splash of warm water to deglaze.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'साफ़ छिलने वाले उबले अंडे, गाढ़ी प्याज़-टमाटर ग्रेवी और सुरक्षित भंडारण के पाँच मुख्य बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'बिना चीरा लगाए साबुत उबले अंडे तरी में डालना',
+            fix: 'हर छिले अंडे पर 3–4 हल्के लंबे चीरे लगाएँ ताकि मसाला अंदर तक समा सके।'
+          },
+          {
+            mistake: 'प्याज़-टमाटर की भुनाई में जल्दबाज़ी करना',
+            fix: 'प्याज़ सुनहरा होने और टमाटर-मसालों से तेल अलग होने तक भूनें, वरना कच्चा स्वाद आएगा।'
+          },
+          {
+            mistake: 'अंडों को बहुत तेज़ आँच पर ज़्यादा देर उबालना',
+            fix: 'मध्यम उबाल पर 10 मिनट पकाएँ और तुरंत ठंडे पानी में डालें ताकि छिलका आसानी से उतरे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'सरसों का तेल या देसी घी',
+            swap: 'सामान्य तेल के बदले',
+            impact: 'सरसों के तेल से ढाबे जैसा तीखा-सोंधा स्वाद आता है।'
+          },
+          {
+            ingredient: 'टमाटर प्यूरी',
+            swap: 'बारीक कटे टमाटर के बदले',
+            impact: 'ग्रेवी ज़्यादा चिकनी बनती है; बस 2 मिनट अतिरिक्त भूनें।'
+          },
+          {
+            ingredient: 'तले हुए उबले आलू',
+            swap: 'आधे अंडों के साथ',
+            impact: 'इसी मसाले में लाजवाब अंडा-आलू करी तैयार हो जाती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '2 दिन',
+        freezerDays: 'फ्रीज़ न करें (उबले अंडे रबड़ जैसे हो जाते हैं)',
+        storageNotes:
+          'ठंडा होने के बाद काँच के एयरटाइट डिब्बे में फ्रिज में रखें।',
+        reheatingSteps: [
+          'गैस पर: 2 बड़े चम्मच पानी डालकर धीमी आँच पर गरम होने तक पकाएँ।',
+          'माइक्रोवेव में: अंडों को आधा काटकर या ढककर 30-30 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'अंडा करी के साथ क्या परोसें',
+        items: [
+          { pairing: 'उबले बासमती चावल या जीरा राइस', why: 'प्याज़-टमाटर की तरी के साथ सबसे आरामदायक मेल।' },
+          { pairing: 'नरम फुल्के या तवा पराठा', why: 'मसाले और अंडे के साथ खाने के लिए बेहतरीन।' },
+          { pairing: 'कटे प्याज़ के छल्ले और नींबू', why: 'ग्रेवी में ताज़गी और कुरकुरापन जोड़ते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'अंडे का छिलका चिपके', cause: 'ठंडे पानी में न डालना', fix: 'उबालने के तुरंत बाद 5 मिनट बर्फ के ठंडे पानी में रखें।' },
+          { problem: 'ग्रेवी पतली या कच्ची लगे', cause: 'टमाटर अच्छी तरह न भुनना', fix: 'बिना ढके 5–6 मिनट धीमी आँच पर तेल अलग होने तक पकाएँ।' },
+          { problem: 'अंडे अंदर से फीके लगें', cause: 'चीरा न लगाना या कम पकाना', fix: '3–4 चीरे लगाकर तरी में 5 मिनट उबालें और 2 मिनट ढकें।' },
+          { problem: 'करी बहुत तीखी हो जाए', cause: 'लाल मिर्च ज़्यादा पड़ना', fix: 'धीमी आँच पर 1–2 बड़े चम्मच फेंटी दही या थोड़ा मक्खन मिलाएँ।' },
+          { problem: 'मसाला कड़ाही में लगे', cause: 'आँच बहुत तेज़ होना', fix: 'आँच धीमी करें और 1 बड़ा चम्मच गुनगुना पानी छिड़ककर चलाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'mutton-curry': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for tender bone-in mutton, deep onion bhunai, curd balance and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the curd marinade or rushing the searing step',
+            fix: 'Marinate for at least 20–30 minutes and sear the mutton for 8–10 minutes until lightly browned before adding water.'
+          },
+          {
+            mistake: 'Adding cold water to hot seared mutton',
+            fix: 'Always pour hot water (2.5 cups) so the meat fibres do not seize and turn chewy.'
+          },
+          {
+            mistake: 'Boiling furiously on high heat during the 50-minute simmer',
+            fix: 'Keep a tight lid on low flame so connective tissue melts slowly into a rich, tender shorba.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Pressure cooker method',
+            swap: 'Instead of 45–55 min pot simmer',
+            impact: 'Cook 4–5 whistles on medium-low heat after searing, then release pressure naturally.'
+          },
+          {
+            ingredient: 'Mustard oil',
+            swap: 'Instead of neutral oil or ghee',
+            impact: 'Smoke mustard oil briefly first for classic Bihari or Bengali mutton depth.'
+          },
+          {
+            ingredient: 'Whole spices + ginger-garlic paste',
+            swap: 'If out of garam masala powder',
+            impact: 'Increase green cardamom, cloves, and cinnamon slightly and simmer covered.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Mutton curry tastes even richer on day two; cool quickly before sealing and refrigerating.',
+        reheatingSteps: [
+          'Stovetop: reheat covered on low flame for 6–8 minutes with 2 tbsp water until piping hot.',
+          'Microwave: cover and heat in 60-second bursts, stirring once halfway.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Mutton Curry',
+        items: [
+          { pairing: 'Steamed basmati rice or jeera rice', why: 'Soaks up the slow-simmered bone-marrow shorba.' },
+          { pairing: 'Tandoori roti, khameeri roti, or bhakri', why: 'Sturdy breads hold up to rich, spiced meat gravy.' },
+          { pairing: 'Sliced onions, green chillies & lemon', why: 'Cuts through the richness with bright crunch.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Mutton turns out tough', cause: 'Cold water added or under-simmered', fix: 'Cover tightly and simmer another 15–20 minutes on low heat with hot water.' },
+          { problem: 'Gravy is too thin', cause: 'Too much water or under-browned onions', fix: 'Remove meat briefly, boil gravy uncovered for 5–6 minutes to reduce, then return meat.' },
+          { problem: 'Curd splits in the pot', cause: 'Added on high heat without whisking', fix: 'Whisk curd smooth first and sear on medium heat while stirring.' },
+          { problem: 'Raw onion sweetness lingers', cause: 'Onions not browned deeply enough', fix: 'Fry onions 10–12 minutes until deep golden before adding tomatoes.' },
+          { problem: 'Too oily on top', cause: 'Natural fat rendered from goat cuts', fix: 'Skim excess oil with a spoon after resting 5 minutes off the heat.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'नरम-रसीले मटन, गहरी प्याज़ भुनाई, दही के संतुलन और भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'मैरिनेशन छोड़ देना या मटन को बिना कसे पानी डालना',
+            fix: 'कम से कम 20–30 मिनट मैरिनेट करें और पानी डालने से पहले 8–10 मिनट मसाले में अच्छी तरह कसें।'
+          },
+          {
+            mistake: 'गरम मटन में ठंडा पानी डाल देना',
+            fix: 'हमेशा गरम पानी (2.5 कटोरी) डालें ताकि मांस के रेशे सख़्त न पड़ें।'
+          },
+          {
+            mistake: 'धीमी आँच की जगह तेज़ आँच पर उबालना',
+            fix: 'ढककर धीमी आँच पर 45–55 मिनट पकाएँ ताकि मटन हड्डी छोड़ दे और शोरबा गाढ़ा बने।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'प्रेशर कुकर विधि',
+            swap: '45–55 मिनट कड़ाही में पकाने के बदले',
+            impact: 'भूनने के बाद मध्यम-धीमी आँच पर 4–5 सीटी लगाएँ और भाप अपने आप निकलने दें।'
+          },
+          {
+            ingredient: 'सरसों का तेल',
+            swap: 'घी या सामान्य तेल के बदले',
+            impact: 'धुआँ उठने तक गरम कर ठंडा करें—देसी मटन जैसा गहरा स्वाद आएगा।'
+          },
+          {
+            ingredient: 'ताज़ा कुटा खड़ा गरम मसाला',
+            swap: 'गरम मसाला पाउडर न होने पर',
+            impact: 'इलायची, लौंग और दालचीनी हल्का कूटकर तड़के में डालें।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'मटन करी का स्वाद अगले दिन और गहरा हो जाता है; ठंडा कर एयरटाइट डिब्बे में रखें।',
+        reheatingSteps: [
+          'गैस पर: 2 बड़े चम्मच पानी डालकर ढकें और धीमी आँच पर 6–8 मिनट अच्छी तरह गर्म करें।',
+          'माइक्रोवेव में: ढककर 60-60 सेकंड गर्म करें और बीच में चलाएँ।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'मटन करी के साथ क्या परोसें',
+        items: [
+          { pairing: 'उबले बासमती चावल या जीरा राइस', why: 'धीमे पके मटन के खुशबूदार शोरबे के साथ बेहतरीन।' },
+          { pairing: 'तंदूरी रोटी, खमीरी रोटी या भाखरी', why: 'गाढ़ी मसालेदार तरी के साथ शानदार लगती हैं।' },
+          { pairing: 'कटे प्याज़, हरी मिर्च और नींबू', why: 'तीखापन और ताज़गी संतुलित करते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'मटन सख़्त रह जाए', cause: 'कम देर पकना या ठंडा पानी', fix: 'थोड़ा गरम पानी डालकर ढकें और 15–20 मिनट धीमी आँच पर और पकाएँ।' },
+          { problem: 'तरी बहुत पतली रहे', cause: 'पानी ज़्यादा या प्याज़ कम भुनना', fix: 'मटन निकालकर तरी को 5–6 मिनट बिना ढके उबालकर गाढ़ा करें।' },
+          { problem: 'दही फटा हुआ दिखे', cause: 'तेज़ आँच पर बिना फेंटे डालना', fix: 'दही को पहले चिकना फेंटें और मध्यम आँच पर लगातार चलाते हुए कसें।' },
+          { problem: 'प्याज़ की कच्ची मिठास लगे', cause: 'प्याज़ गहरा सुनहरा न भुनना', fix: 'टमाटर डालने से पहले प्याज़ को 10–12 मिनट गहरा भूरा भूनें।' },
+          { problem: 'ऊपर बहुत तेल तैरता दिखे', cause: 'मटन की चर्बी पिघलना', fix: 'गैस बंद कर 5 मिनट बाद चम्मच से अतिरिक्त तेल निकाल दें।' }
+        ]
+      }
+    }
+  },
+
+  'fish-curry': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for intact flaky fish, cooked-through gravy, odour control and safe storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Stirring the pan aggressively with a ladle after adding fish',
+            fix: 'Gently swirl the pan by its handles or nudge pieces softly so the delicate fish fillets stay whole.'
+          },
+          {
+            mistake: 'Dropping fish into raw, un-simmered masala',
+            fix: 'Simmer the onion-tomato gravy with water for 4–5 minutes first so the fish only needs 6–8 minutes.'
+          },
+          {
+            mistake: 'Overcooking fish on high rolling boil',
+            fix: 'Simmer gently covered on low-medium heat just until the flesh turns opaque and flakes cleanly.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Rohu, katla, surmai, or pomfret',
+            swap: 'Any firm white fish cut',
+            impact: 'Bone-in steaks add sweeter stock; boneless cubes cook 1–2 minutes faster.'
+          },
+          {
+            ingredient: 'Mustard oil (kachi ghani)',
+            swap: 'Instead of neutral cooking oil',
+            impact: 'Smoke briefly until pale before cooling slightly for authentic coastal/eastern punch.'
+          },
+          {
+            ingredient: 'Lemon juice or tamarind splash',
+            swap: 'If tomatoes lack tang',
+            impact: 'Add 1 tsp lemon juice off the heat to brighten the fish gravy.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '1 day (24 hours)',
+        freezerDays: 'Not recommended (cooked fish turns watery and flaky-dry)',
+        storageNotes:
+          'Fish curry is best fresh; refrigerate leftovers promptly in a sealed glass container.',
+        reheatingSteps: [
+          'Stovetop: warm gently in a wide pan on low flame for 3–4 minutes without boiling.',
+          'Microwave: cover and heat in 30-second bursts to avoid rubbery texture.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Fish Curry',
+        items: [
+          { pairing: 'Hot steamed white rice', why: 'Classic pairing that lets the light onion-tomato gravy shine.' },
+          { pairing: 'Sliced red onions, lime & green chilli', why: 'Adds sharp freshness beside the savoury curry.' },
+          { pairing: 'Crisp roasted papad or simple aloo bhaja', why: 'Provides crunch alongside tender fish.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Fish pieces break in gravy', cause: 'Stirred with a spoon or boiled too hard', fix: 'Swirl pan by handles only and simmer gently on low-medium flame.' },
+          { problem: 'Fishy odour lingers', cause: 'Skipped turmeric-salt rub or raw oil', fix: 'Rub fish with turmeric-salt for 10 minutes and finish with fresh coriander.' },
+          { problem: 'Gravy tastes watery', cause: 'Did not simmer gravy before adding fish', fix: 'Carefully lift fish out, reduce gravy 3–4 minutes, then return fish.' },
+          { problem: 'Fish feels dry or chalky', cause: 'Cooked past 8–10 minutes', fix: 'Turn off flame as soon as flesh turns opaque and rest covered 2 minutes.' },
+          { problem: 'Mustard oil tastes harsh', cause: 'Oil not heated to smoking point first', fix: 'Heat mustard oil until smoking, cool 1 minute, then add cumin and onions.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'साबुत नरम मछली के टुकड़े, पकी हुई तरी, गंध नियंत्रण और सुरक्षित भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'मछली डालने के बाद करछी से बार-बार चलाना',
+            fix: 'चम्मच चलाने के बजाय पैन के हैंडल पकड़कर हल्का घुमाएँ ताकि मछली के टुकड़े न टूटें।'
+          },
+          {
+            mistake: 'कच्ची या बिना उबली तरी में मछली डाल देना',
+            fix: 'पहले पानी डालकर तरी को 4–5 मिनट उबाल लें ताकि मछली को केवल 6–8 मिनट पकाना पड़े।'
+          },
+          {
+            mistake: 'तेज़ उबाल पर मछली को ज़्यादा पका देना',
+            fix: 'ढककर धीमी-मध्यम आँच पर केवल तब तक पकाएँ जब तक टुकड़े अपारदर्शी और नरम न हो जाएँ।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'रोहू, कतला, सुरमई या पॉमफ्रेट',
+            swap: 'किसी भी कड़े सफ़ेद मछली के टुकड़े',
+            impact: 'हड्डी वाले टुकड़े तरी को अधिक स्वादिष्ट बनाते हैं; बोनलेस 1–2 मिनट जल्दी पकते हैं।'
+          },
+          {
+            ingredient: 'सरसों का तेल',
+            swap: 'सामान्य तेल के बदले',
+            impact: 'धुआँ उठने तक गरम कर हल्का ठंडा करें—पारंपरिक तीखा स्वाद मिलेगा।'
+          },
+          {
+            ingredient: 'नींबू का रस',
+            swap: 'टमाटर कम खट्टे होने पर',
+            impact: 'गैस बंद कर 1 छोटा चम्मच नींबू रस डालें—स्वाद खिल उठेगा।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '1 दिन (24 घंटे)',
+        freezerDays: 'फ्रीज़ न करें (पकी मछली पानी छोड़ देती है)',
+        storageNotes:
+          'फिश करी ताज़ी ही सबसे अच्छी लगती है; बची करी को तुरंत काँच के एयरटाइट डिब्बे में फ्रिज में रखें।',
+        reheatingSteps: [
+          'गैस पर: चौड़े पैन में धीमी आँच पर बिना तेज़ उबाले 3–4 मिनट धीरे गर्म करें।',
+          'माइक्रोवेव में: ढककर 30-30 सेकंड गर्म करें ताकि मछली सख़्त न हो।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'फिश करी के साथ क्या परोसें',
+        items: [
+          { pairing: 'गरमा-गरम उबले सफ़ेद चावल', why: 'हल्की प्याज़-टमाटर तरी के साथ सबसे पारंपरिक मेल।' },
+          { pairing: 'कटा लाल प्याज़, नींबू और हरी मिर्च', why: 'हर निवाले में ताज़गी और तीखापन जोड़ते हैं।' },
+          { pairing: 'भुना पापड़ या सादा आलू भाजा', why: 'नरम मछली के साथ कुरकुरापन देता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'मछली के टुकड़े टूट जाएँ', cause: 'चम्मच से चलाना या तेज़ उबाल', fix: 'पैन के हैंडल से हिलाएँ और धीमी-मध्यम आँच पर पकाएँ।' },
+          { problem: 'कच्ची गंध आए', cause: 'हल्दी-नमक मैरिनेड छोड़ना', fix: 'मछली पर 10 मिनट हल्दी-नमक लगाएँ और अंत में हरा धनिया डालें।' },
+          { problem: 'तरी बहुत पतली लगे', cause: 'मछली डालने से पहले तरी न उबालना', fix: 'मछली धीरे निकालकर तरी 3–4 मिनट उबालें, फिर वापस रखें।' },
+          { problem: 'मछली रूखी या सख़्त लगे', cause: '10 मिनट से ज़्यादा पकना', fix: 'रंग बदलते ही गैस बंद करें और 2 मिनट ढककर रख दें।' },
+          { problem: 'सरसों के तेल की कड़वाहट', cause: 'तेल धुआँ उठने तक गरम न होना', fix: 'सरसों का तेल धुआँ उठने तक गरम करें, हल्का ठंडा कर जीरा डालें।' }
+        ]
+      }
+    }
+  },
+
+  'mysore-pak': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for porous soft texture, syrup timing, stage-by-stage ghee folding and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping sifting or using high flame while cooking besan',
+            fix: 'Sift the besan first and stir continuously on medium flame so zero lumps form and the flour never scorches.'
+          },
+          {
+            mistake: 'Dumping all the ghee in at once',
+            fix: 'Fold ghee in 2–3 stages so the mixture aerates into a frothy, porous honeycomb texture.'
+          },
+          {
+            mistake: 'Waiting to grease the tray after cooking finishes',
+            fix: 'Grease your wide shallow tray before starting the sugar syrup—hot Mysore Pak sets fast.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'A2 or cow ghee',
+            swap: 'Instead of regular buffalo ghee',
+            impact: 'Gives a rich golden hue and delicate nutty aroma.'
+          },
+          {
+            ingredient: 'Half ghee + half neutral oil',
+            swap: 'If looking for lighter texture',
+            impact: 'Stays slightly softer once cooled while keeping clean flavour.'
+          },
+          {
+            ingredient: 'Nutmeg pinch or rose water drop',
+            swap: 'If out of cardamom powder',
+            impact: 'Adds subtle festive sweetness without overpowering besan.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '14 days (in airtight box)',
+        freezerDays: '1 month (wrapped tightly)',
+        storageNotes:
+          'Keeps 7–10 days at cool room temperature in an airtight tin; bring chilled pieces to room temperature before serving.',
+        reheatingSteps: [
+          'Room temperature: best enjoyed without heating once set.',
+          'Microwave (optional): warm 1–2 pieces for 8–10 seconds for a melt-in-mouth feel.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Mysore Pak',
+        items: [
+          { pairing: 'South Indian filter coffee', why: 'Bitter-roasted coffee balances the sweet ghee richness.' },
+          { pairing: 'Festive Diwali mithai platter', why: 'Pairs beautifully beside kaju katli and besan ladoo.' },
+          { pairing: 'Salted cashew or mixture namkeen', why: 'Crisp savoury contrast after a rich sweet bite.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Mixture turns hard and brittle', cause: 'Sugar syrup over-boiled or cooked too long', fix: 'Stop as soon as mixture froths and pulls cleanly from pan sides.' },
+          { problem: 'Raw besan taste remains', cause: 'Cooked under 8 minutes on too-low heat', fix: 'Stir steadily on medium heat 8–10 minutes until nutty and frothy.' },
+          { problem: 'Pieces crumble when cutting', cause: 'Cut while piping hot or too cool', fix: 'Let set slightly to warm-firm, score lines, then finish cooling.' },
+          { problem: 'Lumps in the pak', cause: 'Unsifted besan or slow stirring', fix: 'Sift besan twice and whisk briskly as soon as it meets syrup.' },
+          { problem: 'Dense and greasy instead of porous', cause: 'Ghee added all at once', fix: 'Add ghee in 2–3 stages, letting each batch aerate before the next.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'जालीदार नरम बनावट, चाशनी का सही समय, चरणबद्ध घी मिलाने और भंडारण के पाँच मुख्य बिंदु।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'बिना छाने बेसन लेना या तेज़ आँच पर पकाना',
+            fix: 'बेसन को पहले छान लें और मध्यम आँच पर लगातार चलाते हुए पकाएँ ताकि गांठें न पड़ें और तले में न लगे।'
+          },
+          {
+            mistake: 'सारा घी एक साथ डाल देना',
+            fix: 'घी को 2–3 बार में थोड़ा-थोड़ा डालें ताकि मिश्रण में हवा भरे और जालीदार बनावट बने।'
+          },
+          {
+            mistake: 'पकने के बाद ट्रे चिकनी करने की तैयारी करना',
+            fix: 'चाशनी शुरू करने से पहले ही ट्रे पर घी लगा लें—गरम मैसूर पाक बहुत जल्दी जमने लगता है।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'गाय का देसी घी',
+            swap: 'सामान्य घी के बदले',
+            impact: 'प्राकृतिक सुनहरा रंग और सौंधी खुशबू देता है।'
+          },
+          {
+            ingredient: 'आधा घी + आधा सादा तेल',
+            swap: 'हल्की बनावट के लिए',
+            impact: 'ठंडा होने के बाद भी टुकड़े नरम बने रहते हैं।'
+          },
+          {
+            ingredient: 'चुटकी भर जायफल या गुलाब जल',
+            swap: 'इलायची पाउडर न होने पर',
+            impact: 'मिठाई को हल्की पारंपरिक खुशबू देता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '14 दिन (एयरटाइट डिब्बे में)',
+        freezerDays: '1 महीना (अच्छी तरह लपेटकर)',
+        storageNotes:
+          'ठंडी सूखी जगह पर एयरटाइट डिब्बे में 7–10 दिन ठीक रहता है; फ्रिज से निकालकर सामान्य तापमान पर परोसें।',
+        reheatingSteps: [
+          'सामान्य तापमान: सेट होने के बाद बिना गर्म किए ही स्वादिष्ट लगता है।',
+          'माइक्रोवेव (वैकल्पिक): 1–2 टुकड़ों को 8–10 सेकंड हल्का गुनगुना करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'मैसूर पाक के साथ क्या परोसें',
+        items: [
+          { pairing: 'दक्षिण भारतीय फ़िल्टर कॉफ़ी', why: 'कड़क कॉफ़ी के साथ घी की मिठास का संतुलन लाजवाब लगता है।' },
+          { pairing: 'दिवाली की मिठाई थाली', why: 'काजू कतली और बेसन लड्डू के साथ खूब जँचता है।' },
+          { pairing: 'नमकीन काजू या मिक्सचर', why: 'मीठे के बाद हल्का नमकीन स्वाद संतुलन देता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'पाक सख़्त या कड़ा बन जाए', cause: 'चाशनी ज़्यादा पकना', fix: 'झागदार होकर कड़ाही के किनारे छोड़ते ही तुरंत ट्रे में निकाल लें।' },
+          { problem: 'बेसन का कच्चा स्वाद आए', cause: '8 मिनट से कम पकना', fix: 'मध्यम आँच पर 8–10 मिनट लगातार चलाते हुए सौंधी खुशबू आने तक पकाएँ।' },
+          { problem: 'काटते समय टुकड़े बिखरें', cause: 'बहुत गरम या बहुत ठंडा काटना', fix: 'हल्का गुनगुना सेट होने पर निशान लगाएँ, फिर ठंडा कर अलग करें।' },
+          { problem: 'मिश्रण में गांठें रह जाएँ', cause: 'बिना छना बेसन या धीरे चलाना', fix: 'बेसन दो बार छानें और चाशनी में डालते ही तेज़ी से मिलाएँ।' },
+          { problem: 'जाली न बने और घी अलग दिखे', cause: 'सारा घी एक बार में डालना', fix: 'घी 2–3 चरणों में डालकर हर बार झाग उठने तक चलाएँ।' }
+        ]
+      }
+    }
   }
 };
 
