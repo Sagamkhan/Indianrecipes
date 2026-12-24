@@ -5892,6 +5892,741 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  'edamame': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for crisp-tender steamed pods, fragrant garlic-chilli oil, and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Boiling edamame pods for 10+ minutes until waterlogged',
+            fix: 'Steam for just 5–6 minutes so the beans stay vibrant emerald and crisp-tender.'
+          },
+          {
+            mistake: 'Burning chopped garlic in smoking-hot oil',
+            fix: 'Warm sesame or neutral oil on low heat for 30 seconds so garlic stays sweet and golden.'
+          },
+          {
+            mistake: 'Tossing wet, undrained pods into the garlic oil',
+            fix: 'Drain steamed pods thoroughly for 1 minute so the soy-chilli glaze clings cleanly.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Toasted sesame oil',
+            swap: 'Instead of neutral cooking oil',
+            impact: 'Adds nutty Asian bistro aroma; use half-and-half if it feels too strong.'
+          },
+          {
+            ingredient: 'Tamari or gluten-free soy sauce',
+            swap: 'Instead of regular soy sauce',
+            impact: 'Keeps the snack gluten-free with the same umami depth.'
+          },
+          {
+            ingredient: 'Togarashi or crushed black pepper',
+            swap: 'Instead of red chilli flakes',
+            impact: 'Changes heat from sharp chilli to warm, citrusy spice.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Not recommended once cooked',
+        storageNotes:
+          'Store cooled leftover pods in an airtight box; they also taste great chilled straight from the fridge.',
+        reheatingSteps: [
+          'Skillet: toss on medium-low heat for 2 minutes until warmed through.',
+          'Microwave: heat uncovered 30–40 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Edamame',
+        items: [
+          { pairing: 'Indo-Chinese veg fried rice', why: 'High-protein starter before a comforting rice bowl.' },
+          { pairing: 'Veg manchurian or chilli paneer', why: 'Balances saucy Indo-Chinese mains with light crunch.' },
+          { pairing: 'Iced lemon tea or sparkling lime', why: 'Refreshing pairing for salty-spicy pods.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Pods look dull olive-green', cause: 'Steamed too long', fix: 'Steam only 5–6 minutes and drain immediately.' },
+          { problem: 'Garlic tastes bitter', cause: 'Oil was too hot', fix: 'Lower heat and sauté garlic gently for 30 seconds.' },
+          { problem: 'Seasoning slides off pods', cause: 'Pods still dripping wet', fix: 'Drain well in a colander before tossing in garlic oil.' },
+          { problem: 'Beans inside taste plain', cause: 'Skipped salt in steaming water', fix: 'Add 0.5 tsp salt while steaming and toss with soy sauce.' },
+          { problem: 'Pods feel tough to pop', cause: 'Under-steamed from frozen', fix: 'Steam covered 1–2 minutes longer until pods give gently.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'चमकीली हरी फलियों, खुशबूदार लहसुन-मिर्च तेल, स्वाद संतुलन और भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'फलियों को 10+ मिनट उबालकर ज़्यादा नरम कर देना',
+            fix: 'केवल 5–6 मिनट भाप में पकाएँ ताकि दाने चमकीले हरे और हल्के कुरकुरे रहें।'
+          },
+          {
+            mistake: 'तेज़ गरम तेल में लहसुन जला देना',
+            fix: 'धीमी आँच पर केवल 30 सेकंड भूनें ताकि लहसुन सुनहरा व खुशबूदार रहे।'
+          },
+          {
+            mistake: 'बिना पानी निथारे गीली फलियों को तेल में डालना',
+            fix: 'छलनी में 1 मिनट अच्छी तरह पानी निकालें ताकि सोया-मिर्च का स्वाद छिलकों पर चिपके।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'रोस्टेड तिल का तेल',
+            swap: 'सामान्य तेल के बदले',
+            impact: 'रेस्टोरेंट जैसी सोंधी खुशबू देता है; हल्का रखने के लिए आधा सादा तेल मिलाएँ।'
+          },
+          {
+            ingredient: 'तमारी या ग्लूटेन-फ़्री सोया सॉस',
+            swap: 'सामान्य सोया सॉस के बदले',
+            impact: 'समान स्वाद के साथ ग्लूटेन-फ़्री विकल्प।'
+          },
+          {
+            ingredient: 'कुटी काली मिर्च',
+            swap: 'चिली फ़्लेक्स के बदले',
+            impact: 'हल्का और सुगंधित तीखापन देती है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: 'पकने के बाद फ़्रीज़ न करें',
+        storageNotes:
+          'ठंडी होने पर एयरटाइट डिब्बे में फ्रिज में रखें; इन्हें ठंडा खाना भी बहुत अच्छा लगता है।',
+        reheatingSteps: [
+          'पैन में: मध्यम-धीमी आँच पर 2 मिनट टॉस करें।',
+          'माइक्रोवेव में: बिना ढके 30–40 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'एडामे के साथ क्या परोसें',
+        items: [
+          { pairing: 'वेज फ्राइड राइस', why: 'प्रोटीन से भरपूर हल्का स्टार्टर।' },
+          { pairing: 'वेज मंचूरियन या चिली पनीर', why: 'मसालेदार मुख्य व्यंजन के साथ ताज़गी भरा साथ।' },
+          { pairing: 'आइस्ड लेमन टी या नींबू सोडा', why: 'नमकीन-तीखी फलियों के साथ ठंडा पेय।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'फलियाँ फीके हरे रंग की दिखें', cause: 'ज़्यादा देर भाप लगना', fix: 'केवल 5–6 मिनट भाप दें और तुरंत निकाल लें।' },
+          { problem: 'लहसुन कड़वा लगे', cause: 'तेल बहुत गरम होना', fix: 'धीमी आँच पर केवल 30 सेकंड हल्का भूनें।' },
+          { problem: 'मसाला छिलके से फिसल जाए', cause: 'फलियों में पानी रहना', fix: 'छलनी में अच्छी तरह सुखाकर ही तेल में डालें।' },
+          { problem: 'दाने अंदर से फीके लगें', cause: 'भाप के पानी में नमक न डालना', fix: 'भाप देते समय 0.5 छोटा चम्मच नमक ज़रूर डालें।' },
+          { problem: 'दाने कड़े लगें', cause: 'फ्रोज़न फलियों को कम भाप मिलना', fix: 'ढककर 1–2 मिनट अतिरिक्त भाप दें।' }
+        ]
+      }
+    }
+  },
+
+  'masala-edamame': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for seasoned shelled beans, dry spice coating, chaat balance and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Boiling shelled edamame in unsalted water',
+            fix: 'Add 1 tsp salt to the 1 litre boiling water so the beans are seasoned from the inside out.'
+          },
+          {
+            mistake: 'Adding chaat masala and chilli powder into wet beans',
+            fix: 'Drain boiled edamame thoroughly in a colander first so dry spices coat every bean evenly.'
+          },
+          {
+            mistake: 'Squeezing lemon juice while the pan is still sizzling hot',
+            fix: 'Turn off the flame before tossing in lemon juice so its bright citrus tang stays fresh.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Amchur + black salt (kala namak)',
+            swap: 'If out of chaat masala',
+            impact: 'Creates the same zesty Indian street-snack tang.'
+          },
+          {
+            ingredient: 'Fresh boiled green peas or sweet corn',
+            swap: 'To stretch or mix with edamame',
+            impact: 'Tosses cleanly in the exact same cumin-garlic-chaat tadka.'
+          },
+          {
+            ingredient: 'Mustard oil',
+            swap: 'Instead of neutral oil',
+            impact: 'Adds pungent North Indian street-chaat warmth.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: 'Not recommended once boiled',
+        storageNotes:
+          'Refrigerate in an airtight box; great as a chilled protein snack or warm tiffin side.',
+        reheatingSteps: [
+          'Stovetop: warm in a dry skillet for 1–2 minutes until heated through.',
+          'Microwave: heat uncovered 20–30 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Masala Edamame',
+        items: [
+          { pairing: 'Evening masala chai', why: 'Crunchy-tender spiced beans make a smart teatime snack.' },
+          { pairing: 'Kachumber salad or sprout bowl', why: 'Boosts protein and zesty chaat flavour.' },
+          { pairing: 'Mint-coriander chutney', why: 'Optional cool dip for extra freshness.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Beans taste bland inside', cause: 'Skipped salt in boiling water', fix: 'Boil in 1 litre water with 1 tsp salt for 3–4 minutes.' },
+          { problem: 'Spices clump in one spot', cause: 'Beans not drained dry', fix: 'Drain 1 minute in a colander before tossing in oil.' },
+          { problem: 'Turmeric tastes raw', cause: 'Added off the heat', fix: 'Toss beans with spices on medium-low heat for 2–3 minutes.' },
+          { problem: 'Beans turn mushy', cause: 'Boiled longer than 4 minutes', fix: 'Drain at 3–4 minutes while beans still hold a crisp bite.' },
+          { problem: 'Too salty', cause: 'Chaat masala + extra table salt', fix: 'Taste first before adding the final 1/4 tsp salt, and add more lemon.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'नमकीन उबाल, मसालेदार कोटिंग, चाट संतुलन और भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'बिना नमक वाले पानी में एडामे उबालना',
+            fix: '1 लीटर पानी में 1 छोटा चम्मच नमक डालकर उबालें ताकि दाने अंदर तक नमकीन बनें।'
+          },
+          {
+            mistake: 'गीले दानों पर चाट मसाला व मिर्च डाल देना',
+            fix: 'छलनी में पानी अच्छी तरह निथारें ताकि सूखे मसाले हर दाने पर बराबर चिपकें।'
+          },
+          {
+            mistake: 'तेज़ आँच पर ही नींबू का रस डाल देना',
+            fix: 'गैस बंद करने के बाद नींबू रस मिलाएँ ताकि ताज़ी खटास बनी रहे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'अमचूर + काला नमक',
+            swap: 'चाट मसाला न होने पर',
+            impact: 'बिल्कुल वही चटपटा भारतीय चाट स्वाद देता है।'
+          },
+          {
+            ingredient: 'उबले स्वीट कॉर्न या हरी मटर',
+            swap: 'एडामे के साथ मिलाने के लिए',
+            impact: 'इसी जीरा-लहसुन तड़के में शानदार लगते हैं।'
+          },
+          {
+            ingredient: 'सरसों का तेल',
+            swap: 'सामान्य तेल के बदले',
+            impact: 'देसी स्ट्रीट-चाट जैसा तीखा सोंधापन जोड़ता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: 'उबलने के बाद फ़्रीज़ न करें',
+        storageNotes:
+          'एयरटाइट डिब्बे में फ्रिज में रखें; ठंडा प्रोटीन स्नैक या गरम टिफ़िन दोनों रूप में बढ़िया लगता है।',
+        reheatingSteps: [
+          'पैन में: सूखे पैन में 1–2 मिनट चलाते हुए गर्म करें।',
+          'माइक्रोवेव में: बिना ढके 20–30 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'मसाला एडामे के साथ क्या परोसें',
+        items: [
+          { pairing: 'शाम की मसाला चाय', why: 'हल्का, कुरकुरा और प्रोटीन से भरपूर नाश्ता।' },
+          { pairing: 'कचूमर सलाद या स्प्राउट्स', why: 'सलाद में स्वाद और प्रोटीन बढ़ाता है।' },
+          { pairing: 'हरी धनिया-पुदीना चटनी', why: 'अतिरिक्त ताज़गी के लिए बढ़िया डिप।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'दाने अंदर से फीके लगें', cause: 'उबालते समय नमक न डालना', fix: '1 लीटर पानी में 1 छोटा चम्मच नमक डालकर 3–4 मिनट उबालें।' },
+          { problem: 'मसाला एक जगह चिपके', cause: 'दाने ठीक से न छानना', fix: 'छलनी में 1 मिनट सुखाकर ही तेल में डालें।' },
+          { problem: 'हल्दी का कच्चा स्वाद आए', cause: 'गैस बंद कर मसाले डालना', fix: 'धीमी आँच पर 2–3 मिनट टॉस करें ताकि मसाले भुन जाएँ।' },
+          { problem: 'दाने ज़्यादा गल जाएँ', cause: '4 मिनट से ज़्यादा उबालना', fix: '3–4 मिनट में हल्का कुरकुरा रहते ही छान लें।' },
+          { problem: 'नमक ज़्यादा हो जाए', cause: 'चाट मसाला व सादा नमक दोनों पड़ना', fix: 'चखकर ही अतिरिक्त नमक डालें और थोड़ा नींबू रस बढ़ाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'induction-aloo-matar-sabzi': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for induction wattage control, tender potato wedges, masala bhunai and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Leaving the induction cooktop at high wattage during covered steaming',
+            fix: 'Drop induction heat to low (300–500 W) as soon as you cover the pan so potatoes steam tender without scorching.'
+          },
+          {
+            mistake: 'Cutting potato wedges into uneven sizes',
+            fix: 'Cut all 3 potatoes into uniform medium wedges so every piece turns tender at the 8–10 minute mark.'
+          },
+          {
+            mistake: 'Adding peas and potatoes before tomatoes release oil',
+            fix: 'Cook ginger-garlic and tomatoes 5–6 minutes until glossy so the masala tastes rich, not raw.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Frozen green peas',
+            swap: 'Instead of fresh winter matar',
+            impact: 'Rinse in warm water and fold in during the last 5 minutes so they stay bright green.'
+          },
+          {
+            ingredient: 'Desi ghee',
+            swap: 'Instead of mustard oil',
+            impact: 'Skip the smoking step and bloom cumin directly for a mellow homestyle taste.'
+          },
+          {
+            ingredient: '1/2 cup hot water',
+            swap: 'If you prefer semi-gravy over dry sabzi',
+            impact: 'Add before the covered steam stage for a thicker rasedar potato-pea curry.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3–4 days',
+        freezerDays: 'Not recommended (potatoes turn grainy)',
+        storageNotes:
+          'Cool completely and store in an airtight glass container in the fridge.',
+        reheatingSteps: [
+          'Induction/stovetop: warm covered on low heat with 1–2 tbsp water for 3–4 minutes.',
+          'Microwave: cover loosely and heat in 45-second bursts, stirring once.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Induction Aloo Matar Sabzi',
+        items: [
+          { pairing: 'Soft phulkas or crisp pooris', why: 'Classic everyday North Indian sabzi-roti meal.' },
+          { pairing: 'Jeera rice & yellow dal tadka', why: 'Turns a simple thali into a comforting lunch.' },
+          { pairing: 'Plain dahi or cucumber raita', why: 'Cool contrast beside warm kasuri-methi masala.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Masala sticks to centre of pan', cause: 'Induction wattage too high', fix: 'Lower to 300–500 W, stir, and add a 1 tbsp splash of warm water.' },
+          { problem: 'Potatoes stay hard after 10 mins', cause: 'Thick wedges or loose lid', fix: 'Sprinkle 2 tbsp hot water, seal lid tight, and steam 4–5 minutes more.' },
+          { problem: 'Peas turn wrinkled and dull', cause: 'Frozen peas added too early', fix: 'Add thawed peas only for the final 5 minutes of steaming.' },
+          { problem: 'Tomatoes taste raw', cause: 'Rushed ginger-garlic-tomato bhunai', fix: 'Sauté uncovered 5–6 minutes until oil separates at edges.' },
+          { problem: 'Induction pan does not heat', cause: 'Non-magnetic cookware base', fix: 'Use a flat-bottomed stainless steel or tri-ply induction-ready kadhai.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'इंडक्शन तापमान नियंत्रण, एकसमान आलू के टुकड़े, मसाला भुनाई और भंडारण के पाँच नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'ढककर पकाते समय भी इंडक्शन को हाई वॉट पर रखना',
+            fix: 'ढक्कन लगाते ही इंडक्शन को लो (300–500 W) कर दें ताकि बिना जले आलू अपनी भाप में नरम पकें।'
+          },
+          {
+            mistake: 'आलू को छोटे-बड़े असमान टुकड़ों में काटना',
+            fix: 'तीनों आलुओं को एक बराबर मध्यम टुकड़ों में काटें ताकि सब एक साथ 8–10 मिनट में पकें।'
+          },
+          {
+            mistake: 'टमाटर से तेल अलग हुए बिना ही आलू-मटर डाल देना',
+            fix: 'अदरक-लहसुन व टमाटर को 5–6 मिनट तेल छोड़ने तक भूनें ताकि कच्चापन न रहे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'फ्रोज़न हरी मटर',
+            swap: 'ताज़ी मटर के बदले',
+            impact: 'गुनगुने पानी से धोकर अंतिम 5 मिनट में डालें ताकि हरा रंग बना रहे।'
+          },
+          {
+            ingredient: 'देसी घी',
+            swap: 'सरसों के तेल के बदले',
+            impact: 'सीधे जीरा चटकाएँ—हल्का और सुगंधित घर जैसा स्वाद आएगा।'
+          },
+          {
+            ingredient: '1/2 कटोरी गरम पानी',
+            swap: 'रसेदार सब्ज़ी के लिए',
+            impact: 'ढकने से पहले मिलाएँ—हल्की तरी वाली आलू-मटर बन जाएगी।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3–4 दिन',
+        freezerDays: 'फ़्रीज़ न करें (आलू दानेदार हो जाते हैं)',
+        storageNotes:
+          'ठंडी होने पर काँच के एयरटाइट डिब्बे में फ्रिज में रखें।',
+        reheatingSteps: [
+          'इंडक्शन/गैस पर: 1–2 बड़े चम्मच पानी डालकर ढकें और धीमी आँच पर 3–4 मिनट गर्म करें।',
+          'माइक्रोवेव में: ढककर 45-45 सेकंड गर्म करें और बीच में चलाएँ।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'आलू मटर सब्ज़ी के साथ क्या परोसें',
+        items: [
+          { pairing: 'नरम फुल्के या गरम पूरी', why: 'रोज़ाना की सबसे पसंदीदा सब्ज़ी-रोटी जोड़ी।' },
+          { pairing: 'जीरा राइस और पीली दाल तड़का', why: 'संपूर्ण और संतोषजनक दोपहर का भोजन।' },
+          { pairing: 'ताज़ा दही या खीरे का रायता', why: 'मसालेदार कसूरी मेथी सब्ज़ी के साथ ठंडक देता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'पैन के बीच में मसाला चिपके', cause: 'इंडक्शन वॉट बहुत ज़्यादा होना', fix: '300–500 W पर लाएँ और 1 बड़ा चम्मच गरम पानी छिड़कें।' },
+          { problem: '10 मिनट बाद भी आलू कड़े रहें', cause: 'मोटे टुकड़े या ढीला ढक्कन', fix: '2 बड़े चम्मच गरम पानी डालकर कसकर ढकें और 4–5 मिनट और पकाएँ।' },
+          { problem: 'मटर का रंग फीका पड़े', cause: 'फ्रोज़न मटर बहुत पहले डालना', fix: 'धुली फ्रोज़न मटर केवल अंतिम 5 मिनट में मिलाएँ।' },
+          { problem: 'टमाटर कच्चा लगे', cause: 'कम भुनाई', fix: 'बिना ढके 5–6 मिनट तेल अलग होने तक भूनें।' },
+          { problem: 'इंडक्शन पर बर्तन न चले', cause: 'सामान्य एल्युमीनियम पैन', fix: 'फ़्लैट इंडक्शन-बेस स्टील या ट्राई-प्लाई कड़ाही इस्तेमाल करें।' }
+        ]
+      }
+    }
+  },
+
+  'induction-veg-pulao': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for non-sticky basmati grains, induction heat stepping, dum timing and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the 20-minute soak or stirring hard after adding water',
+            fix: 'Soak aged basmati 20 minutes, coat gently in ghee for 2 minutes, and never stir once boiling starts.'
+          },
+          {
+            mistake: 'Using cold tap water or leaving induction on high after boiling',
+            fix: 'Pour hot water, boil 5 minutes, then step down to low simmer (8 mins) and lowest dum heat (5 mins).'
+          },
+          {
+            mistake: 'Fluffing immediately before resting',
+            fix: 'Let the pot rest 5 minutes off the induction coil so fragile long grains firm up without breaking.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Sella (parboiled) basmati rice',
+            swap: 'Instead of raw aged basmati',
+            impact: 'Soak 30 minutes and add 1/4 cup extra water—nearly impossible to overcook.'
+          },
+          {
+            ingredient: 'Paneer cubes or soya chunks',
+            swap: 'For added protein',
+            impact: 'Lightly pan-sear paneer cubes first and fold on top before the 5-minute dum.'
+          },
+          {
+            ingredient: 'Regular cumin seeds (jeera)',
+            swap: 'If out of shahi jeera',
+            impact: 'Gives classic homestyle aroma with bay leaf, cardamom, and cinnamon.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Cool quickly on a wide plate or shallow box before sealing and refrigerating.',
+        reheatingSteps: [
+          'Induction/stovetop: sprinkle 1–2 tbsp water, cover tightly, and warm on lowest heat 4–5 minutes.',
+          'Microwave: cover with a damp paper towel and heat 60 seconds.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Induction Veg Pulao',
+        items: [
+          { pairing: 'Boondi or cucumber raita', why: 'Cool yogurt complements whole-spice ghee rice.' },
+          { pairing: 'Roasted papad & mango pickle', why: 'Adds crisp crunch and tangy spice.' },
+          { pairing: 'Dal tadka or paneer butter masala', why: 'Turns pulao into a rich festive dinner.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Bottom layer scorches on induction', cause: 'High wattage during simmer/dum', fix: 'Use a thick tri-ply pot and drop to the lowest heat setting for dum.' },
+          { problem: 'Rice turns mushy', cause: 'Too much water or stirred while simmering', fix: 'Measure water carefully and keep lid closed without stirring.' },
+          { problem: 'Grains stay slightly undercooked', cause: 'Skipped soaking or steam escaped', fix: 'Sprinkle 2 tbsp hot water, cover tight, and steam 3–4 minutes on lowest heat.' },
+          { problem: 'Vegetables turn colourless', cause: 'Over-sautéed before adding rice', fix: 'Sauté mixed veggies only 4 minutes so they stay vibrant.' },
+          { problem: 'Broken rice grains', cause: 'Rough stirring after ghee coating', fix: 'Lift gently from the side with a fork only after 5 minutes resting.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'खिले-खिले बासमती दाने, इंडक्शन तापमान चरण, दम लगाने और भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'चावल 20 मिनट भिगोए बिना पकाना या उबाल के बाद बार-बार चलाना',
+            fix: 'पुराना बासमती 20 मिनट भिगोएँ, 2 मिनट घी में कोट करें और पानी उबलने के बाद चम्मच न चलाएँ।'
+          },
+          {
+            mistake: 'उबाल आने के बाद भी इंडक्शन की आँच कम न करना',
+            fix: '5 मिनट उबालने के बाद 8 मिनट धीमी आँच और अंत में सबसे कम आँच पर 5 मिनट दम दें।'
+          },
+          {
+            mistake: 'गैस/इंडक्शन बंद करते ही तुरंत चावल पलटना',
+            fix: '5 मिनट ढका रहने दें ताकि भाप से दाने मज़बूत हो जाएँ और टूटें नहीं।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'सेला बासमती चावल',
+            swap: 'कच्चे बासमती के बदले',
+            impact: '30 मिनट भिगोएँ और 1/4 कटोरी अतिरिक्त पानी डालें—दाने बिल्कुल नहीं टूटेंगे।'
+          },
+          {
+            ingredient: 'पनीर के टुकड़े या सोया चंक्स',
+            swap: 'अधिक प्रोटीन के लिए',
+            impact: 'पनीर हल्का सेककर दम से पहले ऊपर रखें।'
+          },
+          {
+            ingredient: 'सामान्य जीरा',
+            swap: 'शाही जीरा न होने पर',
+            impact: 'तेजपत्ता, इलायची और दालचीनी के साथ घर जैसा स्वाद देता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'ठंडा होने पर एयरटाइट डिब्बे में फ्रिज में रखें; कमरे के तापमान पर न छोड़ें।',
+        reheatingSteps: [
+          'इंडक्शन/गैस पर: 1–2 बड़े चम्मच पानी छिड़ककर ढकें और सबसे धीमी आँच पर 4–5 मिनट गर्म करें।',
+          'माइक्रोवेव में: गीले टिश्यू पेपर से ढककर 60 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'इंडक्शन वेज पुलाव के साथ क्या परोसें',
+        items: [
+          { pairing: 'बूंदी या खीरे का रायता', why: 'खड़े मसालों वाले घी पुलाव के साथ ठंडा व हल्का साथ।' },
+          { pairing: 'भुना पापड़ और आम का अचार', why: 'कुरकुरापन और चटपटा स्वाद जोड़ता है।' },
+          { pairing: 'दाल तड़का या पनीर बटर मसाला', why: 'त्योहार या दावत की थाली पूरी करता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'तले में चावल चिपकें', cause: 'इंडक्शन वॉट तेज़ रहना', fix: 'ट्राई-प्लाई भारी बर्तन लें और दम के समय सबसे कम वॉट रखें।' },
+          { problem: 'चावल गीले व चिपचिपे बनें', cause: 'पानी ज़्यादा या बीच में चलाना', fix: 'सही नाप से गरम पानी डालें और ढक्कन बंद रखें।' },
+          { problem: 'चावल में कनी रह जाए', cause: 'भिगोया न जाना या भाप निकलना', fix: '2 बड़े चम्मच गरम पानी छिड़ककर कसकर ढकें और 3–4 मिनट दम दें।' },
+          { problem: 'सब्ज़ियाँ फीकी दिखें', cause: 'ज़्यादा देर भुनना', fix: 'चावल डालने से पहले सब्ज़ियाँ केवल 4 मिनट भूनें।' },
+          { problem: 'दाने टूट जाएँ', cause: 'गरम-गरम में ज़ोर से चलाना', fix: '5 मिनट रेस्ट के बाद काँटे से किनारे से हल्के हाथ से चलाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'induction-dal-tadka-pan': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for pan-simmered lentils without a cooker, creamy whisking, garlic tadka and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the 30-minute lentil soak before pan cooking',
+            fix: 'Soaking toor and moong dal 30 minutes cuts open-pan simmering to 18 minutes and cooks lentils evenly.'
+          },
+          {
+            mistake: 'Boiling furiously on high induction wattage so foam overflows',
+            fix: 'Bring to a boil for 8 minutes, skim foam, then drop to low simmer covered slightly ajar for 18 minutes.'
+          },
+          {
+            mistake: 'Burning thin garlic slices in the final desi ghee tadka',
+            fix: 'Keep ghee on low-medium heat for 2 minutes until garlic turns pale golden, then pour immediately.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Masoor dal (red lentils)',
+            swap: 'Instead of dhuli moong dal',
+            impact: 'Cooks even faster in a pan and gives a slightly sweeter, silky base.'
+          },
+          {
+            ingredient: 'Oil + butter mix',
+            swap: 'Instead of desi cow ghee',
+            impact: 'Gives rich restaurant finish while keeping costs light.'
+          },
+          {
+            ingredient: 'Extra cumin + black pepper',
+            swap: 'If out of strong hing',
+            impact: 'Keeps the tadka aromatic and gentle on digestion.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3–4 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Dal thickens naturally in the fridge; thin with hot water when reheating.',
+        reheatingSteps: [
+          'Induction/stovetop: whisk in 2–4 tbsp hot water and simmer on low heat 3–4 minutes.',
+          'Microwave: stir in 2 tbsp water, cover, and heat in 45-second bursts.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Induction Dal Tadka',
+        items: [
+          { pairing: 'Steamed basmati or jeera rice', why: 'Classic comforting dal-chawal bowl.' },
+          { pairing: 'Hot phulkas, tandoori roti, or paratha', why: 'Scoops up creamy garlic-ghee dal effortlessly.' },
+          { pairing: 'Aloo gobhi, bhindi, or roasted papad', why: 'Adds crisp texture beside velvety lentils.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Dal stays grainy after 20 mins', cause: 'Old lentils or skipped soak', fix: 'Add 1/2 cup hot water and simmer 8–10 minutes more, then whisk smooth.' },
+          { problem: 'Dal overflows on induction', cause: 'High wattage with closed lid', fix: 'Drop to low wattage after boiling and leave the lid slightly cracked.' },
+          { problem: 'Garlic tadka tastes bitter', cause: 'Garlic browned past golden', fix: 'Pull pan off the coil as soon as garlic edges turn light golden.' },
+          { problem: 'Dal turns too thick on standing', cause: 'Lentil starch sets as it cools', fix: 'Whisk in hot water 2 tbsp at a time until pouring consistency.' },
+          { problem: 'Lacks restaurant tang', cause: 'Skipped lemon juice at the end', fix: 'Squeeze fresh lemon juice off the heat right before serving.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'बिना कुकर पैन में दाल गलाने, क्रीमी मथने, लहसुन तड़का और भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'पैन में पकाने से पहले दाल को 30 मिनट न भिगोना',
+            fix: 'तूर और मूंग दाल 30 मिनट भिगोने से बिना कुकर के भी 18 मिनट में मखमली पक जाती है।'
+          },
+          {
+            mistake: 'इंडक्शन को तेज़ रखकर झाग बाहर उफनने देना',
+            fix: '8 मिनट उबालकर झाग हटाएँ, फिर ढक्कन हल्का खुला रखकर धीमी आँच पर 18 मिनट पकाएँ।'
+          },
+          {
+            mistake: 'देसी घी के तड़के में पतले कटे लहसुन को जला देना',
+            fix: 'धीमी-मध्यम आँच पर केवल हल्का सुनहरा होने तक (2 मिनट) भूनें और तुरंत दाल पर डालें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'लाल मसूर दाल',
+            swap: 'धुली मूंग दाल के बदले',
+            impact: 'पैन में और जल्दी गलती है तथा हल्की मीठी क्रीमी बनावट देती है।'
+          },
+          {
+            ingredient: 'तेल + मक्खन',
+            swap: 'देसी गाय के घी के बदले',
+            impact: 'रेस्टोरेंट जैसा मखमली स्वाद बिना भारीपन के देता है।'
+          },
+          {
+            ingredient: 'अतिरिक्त जीरा + काली मिर्च',
+            swap: 'हींग न होने पर',
+            impact: 'तड़के की खुशबू और पाचन दोनों बेहतर रहते हैं।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3–4 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'फ्रिज में रखने पर दाल गाढ़ी हो जाती है; गर्म करते समय थोड़ा गरम पानी मिलाएँ।',
+        reheatingSteps: [
+          'इंडक्शन/गैस पर: 2–4 बड़े चम्मच गरम पानी मिलाकर धीमी आँच पर 3–4 मिनट चलाएँ।',
+          'माइक्रोवेव में: 2 बड़े चम्मच पानी डालकर ढकें और 45-45 सेकंड गर्म करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'इंडक्शन दाल तड़का के साथ क्या परोसें',
+        items: [
+          { pairing: 'उबले बासमती चावल या जीरा राइस', why: 'सबसे आरामदायक और लोकप्रिय दाल-चावल।' },
+          { pairing: 'गरम फुल्के, तंदूरी रोटी या पराठा', why: 'लहसुनी घी तड़के वाली दाल के साथ बेहतरीन।' },
+          { pairing: 'आलू गोभी, भिंडी या भुना पापड़', why: 'क्रीमी दाल के साथ कुरकुरापन जोड़ता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: '20 मिनट बाद भी दाल दानेदार रहे', cause: 'पुरानी दाल या कम भिगोना', fix: '1/2 कप गरम पानी डालकर 8–10 मिनट और पकाएँ, फिर मथ लें।' },
+          { problem: 'इंडक्शन पर दाल उफन जाए', cause: 'तेज़ वॉट और बंद ढक्कन', fix: 'उबाल के बाद आँच धीमी करें और ढक्कन हल्का सा खुला रखें।' },
+          { problem: 'लहसुन तड़का कड़वा लगे', cause: 'लहसुन ज़्यादा भूरा होना', fix: 'किनारे हल्के सुनहरे होते ही पैन इंडक्शन से हटा लें।' },
+          { problem: 'दाल बहुत गाढ़ी हो जाए', cause: 'ठंडी होने पर दाल जमना', fix: 'गर्म करते समय 2–2 बड़े चम्मच गरम पानी मिलाएँ।' },
+          { problem: 'ढाबे जैसा चटपटापन कम लगे', cause: 'अंत में नींबू रस न डालना', fix: 'गैस बंद करके ताज़ा नींबू रस और हरा धनिया मिलाएँ।' }
+        ]
+      }
+    }
   }
 };
 
