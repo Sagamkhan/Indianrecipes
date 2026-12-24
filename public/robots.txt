@@ -1,57 +1,6 @@
-# Explicit allow for AI and search crawlers
-User-agent: GPTBot
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: Meta-ExternalAgent
-Allow: /
-Disallow: /zaayka-control-786
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /zaayka-control-786
-
-# Default rules for all other crawlers
 User-agent: *
 Allow: /
-Allow: /recipe/
-Allow: /hi/
-Allow: /category/
-Allow: /festival/
-Allow: /recipes
-Allow: /pantry/
-Allow: /assets/
-Allow: /images/
-Allow: /*.js$
-Allow: /*.css$
+Disallow: /admin
 Disallow: /zaayka-control-786
 
-# Query-string URLs (e.g. ?q=) are noindexed via the X-Robots-Tag response
-# header configured in vercel.json, NOT via robots.txt: a robots.txt block
-# stops crawlers from fetching the URL, so they could never see the noindex
-# (Google guidance: use noindex, not robots.txt, to drop a URL from search).
-
-# Sitemaps & AI Knowledge Files
 Sitemap: https://www.zaayka.in/sitemap.xml
-LLMs-Txt: https://www.zaayka.in/llms.txt
-LLMs-Full-Txt: https://www.zaayka.in/llms-full.txt
