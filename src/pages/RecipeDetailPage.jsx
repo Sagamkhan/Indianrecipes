@@ -27,7 +27,6 @@ import { getApprovedReviews } from '../services/reviewService';
 import RecipeVideoEmbed from '../components/RecipeVideoEmbed';
 import OptimizedImage from '../components/OptimizedImage';
 import RecipeHelpfulGuides from '../components/RecipeHelpfulGuides';
-import { getRecipeHelpfulGuide } from '../data/recipeHelpfulGuides';
 import { 
   formatUnit, 
   formatFlame, 
@@ -227,8 +226,24 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   }, [recipe?.steps]);
 
   // Optional practical guide blocks (mistakes, swaps, storage, serving, troubleshooting)
-  const helpfulGuide = useMemo(() => {
-    return getRecipeHelpfulGuide(recipe, currentLang);
+  // Loaded dynamically so the growing guide dataset stays out of the initial RecipeDetailPage chunk.
+  const [helpfulGuide, setHelpfulGuide] = useState(null);
+  useEffect(() => {
+    let active = true;
+    const inlineGuide = recipe?.helpfulGuide;
+    if (inlineGuide && (inlineGuide[currentLang] || inlineGuide.en)) {
+      setHelpfulGuide(inlineGuide[currentLang] || inlineGuide.en);
+      return () => { active = false; };
+    }
+    import('../data/recipeHelpfulGuides')
+      .then(({ getRecipeHelpfulGuide }) => {
+        if (!active) return;
+        setHelpfulGuide(getRecipeHelpfulGuide(recipe, currentLang));
+      })
+      .catch(() => {
+        if (active) setHelpfulGuide(null);
+      });
+    return () => { active = false; };
   }, [recipe, currentLang]);
 
   // Find 4 related recipes for smart internal linking (prioritizing category and curated topic clusters)
