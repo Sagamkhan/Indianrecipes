@@ -115,12 +115,11 @@ Current verified coverage (**87 recipes**):
 - Step tips (`tip_hi`): **213/213**
 - Step cautions (`caution_hi`): **213/213**
 - Direct `name_hi`/`hindi_name` on ingredient objects: **1,058/1,058** (completed across all 87 recipes).
-- Detailed articles (`RECIPE_ARTICLES` EN + `RECIPE_HI_ARTICLES` HI): **80/87** are now bilingual (**80/80** existing English articles have pure-Hindi Devanagari versions; 7 recipes have no detailed article in either language yet).
-- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **54/87** (`hyderabadi-dum-biryani`, `butter-chicken`, `paneer-butter-masala`, `chole-bhature`, `crispy-samosa`, `restaurant-style-dal-makhani-cooker`, `dhaba-style-rajma-chawal-cooker`, `veg-pulao`, `kaju-katli`, `palak-paneer`, `matar-paneer`, `aloo-gobhi-matar`, `baingan-bharta`, `indori-kanda-poha-10-min-breakfast`, `veg-dum-biryani`, `gulab-jamun`, `mumbai-vada-pav`, `pav-bhaji`, `home-style-chicken-curry`, `punjabi-kadhi-pakora`, `crispy-masala-dosa`, `gujarati-khaman-dhokla`, `dahi-bhalla`, `shahi-dum-aloo`, `veg-fried-rice`, `anda-curry`, `mutton-curry`, `fish-curry`, `mysore-pak`, `homemade-garam-masala`, `veg-manchurian`, `eggless-ice-cream-cake`, `kashmiri-mutton-rogan-josh`, `easy-fish-curry`, `lucknowi-chicken-biryani`, `malai-barfi`, `karela-sabzi`, `karela-fry`, `chickpea-falafel-balls`, `edamame`, `masala-edamame`, `induction-aloo-matar-sabzi`, `induction-veg-pulao`, `induction-dal-tadka-pan`, `mathri-meethi-feni`, `kesari-phirni`, `aloo-pyaaz-pakora`, `mutton-dum-biryani`, `sheer-khurma`, `kesari-thandai`, `kuttu-puri-aloo`, `seviyan-kheer`, `ukadiche-modak`, `masoor-dal-tadka`).
+- Detailed articles (`RECIPE_ARTICLES` EN + `RECIPE_HI_ARTICLES` HI): **87/87** are now bilingual (**87/87** English articles have pure-Hindi Devanagari versions; 0 remaining).
+- Helpful guides (`RECIPE_HELPFUL_GUIDES`): **87/87** (all 87 recipes now have bilingual EN + HI practical kitchen guides; 0 remaining).
 
 **Exact next editorial priorities**
-1. Draft bilingual detailed articles (EN + HI) for the remaining 7 recipes.
-2. Add `helpfulGuide` entries (mistakes, substitutions, storage, troubleshooting) for high-traffic recipes (33 remaining).
+- All code/content editorial items are complete (**87/87**). Only owner-only items remain above (real dish photos, Lighthouse, Supabase env vars, AdSense IDs).
 
 ## 4. Photo reviews backend — code wired, owner must apply SQL + env vars
 
