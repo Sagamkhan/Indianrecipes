@@ -4422,6 +4422,741 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  'homemade-garam-masala': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for gentle dry-roasting, cool grinding, aroma retention and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Roasting whole spices on medium-high flame until they smoke',
+            fix: 'Toast on the lowest flame for 6 minutes until warm and nutty—smoking burns volatile oils and turns the blend bitter.'
+          },
+          {
+            mistake: 'Grinding spices while still hot from the pan',
+            fix: 'Spread toasted spices on a plate for 3 minutes until completely cool so steam does not clump the powder.'
+          },
+          {
+            mistake: 'Running the mixer continuously until the jar heats up',
+            fix: 'Pulse in 2–3 short bursts so the blades stay cool and preserve delicate cardamom aroma.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Black cardamom (badi elaichi) + bay leaf',
+            swap: 'Optional smoky depth',
+            impact: 'Add 1 black cardamom pod or 1 bay leaf for richer meat and biryani curries.'
+          },
+          {
+            ingredient: 'Mace (javitri) or nutmeg pinch',
+            swap: 'Festive Mughlai touch',
+            impact: 'Adds floral warmth to paneer makhani, korma, and festive pulao.'
+          },
+          {
+            ingredient: 'Mortar and pestle',
+            swap: 'Instead of an electric spice grinder',
+            impact: 'Coarsely crushed spices work well for tadkas and slow-simmered dals.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: 'Up to 6 months (sealed jar)',
+        freezerDays: 'Up to 9 months (airtight pouch)',
+        storageNotes:
+          'Store in a cool, dark cupboard in an airtight glass jar for 3–4 months; keep away from stove steam.',
+        reheatingSteps: [
+          'Never reheat the ground powder directly in dry hot oil—it burns in seconds.',
+          'Sprinkle 1/4–1/2 tsp into curries during the final 2 minutes of simmering.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'Where to Use Homemade Garam Masala',
+        items: [
+          { pairing: 'Everyday dals, rajma, and chole', why: 'A final pinch lifts the whole pot right before serving.' },
+          { pairing: 'Paneer curries and dry aloo sabzis', why: 'Adds balanced warmth without overpowering tomatoes.' },
+          { pairing: 'Biryani, pulao, and stuffed parathas', why: 'Floral cardamom-clove notes shine in rice and dough.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Blend tastes bitter', cause: 'Spices scorched while roasting', fix: 'Stir in 1/2 tsp extra ground coriander and fennel to soften the bite.' },
+          { problem: 'Powder turns clumpy', cause: 'Ground while warm or damp jar', fix: 'Spread on dry paper for 10 minutes, then sift and store in a bone-dry jar.' },
+          { problem: 'Aroma feels weak', cause: 'Old whole spices or long continuous grinding', fix: 'Use fresh whole spices and pulse briefly in small batches.' },
+          { problem: 'Coarse cardamom husks remain', cause: 'Short pulsing left fibrous pods', fix: 'Sift through a fine mesh sieve and re-pulse only the coarse bits.' },
+          { problem: 'Too pungent in light dals', cause: 'Added too much at the start', fix: 'Reduce to 1/4 tsp and add only in the last 2 minutes of cooking.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'धीमी भुनाई, ठंडा पीसने, खुशबू बनाए रखने और सुरक्षित भंडारण के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'तेज़ आँच पर मसालों को धुआँ उठने तक भूनना',
+            fix: 'सबसे धीमी आँच पर 6 मिनट हल्का गरम होने तक भूनें—ज़्यादा भूनने से मसाला कड़वा हो जाता है।'
+          },
+          {
+            mistake: 'गरम मसालों को तुरंत मिक्सी में पीस देना',
+            fix: 'प्लेट में फैलाकर 3 मिनट पूरी तरह ठंडा करें ताकि भाप से पाउडर में गांठें न पड़ें।'
+          },
+          {
+            mistake: 'ग्राइंडर को लगातार चलाकर जार गरम कर देना',
+            fix: '2–3 छोटे पल्स में चलाएँ ताकि ब्लेड ठंडे रहें और इलायची की खुशबू बनी रहे।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'बड़ी इलायची और तेजपत्ता',
+            swap: 'गहरे धुआँदार स्वाद के लिए',
+            impact: 'बिरयानी व मटन करी के लिए 1 बड़ी इलायची या 1 तेजपत्ता मिला सकते हैं।'
+          },
+          {
+            ingredient: 'जावित्री या जायफल',
+            swap: 'शाही मुगलई खुशबू के लिए',
+            impact: 'पनीर मखनी और शाही पुलाव में हल्की मीठी सुगंध जोड़ता है।'
+          },
+          {
+            ingredient: 'सिलबट्टा या खलबट्टा',
+            swap: 'इलेक्ट्रिक ग्राइंडर के बदले',
+            impact: 'दरदरा कुटा मसाला तड़के और धीमी दालों में बहुत अच्छा लगता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, उपयोग और शेल्फ़-लाइफ़',
+        fridgeDays: '6 महीने तक (एयरटाइट जार में)',
+        freezerDays: '9 महीने तक (सीलबंद पाउच में)',
+        storageNotes:
+          'धूप और चूल्हे की भाप से दूर सूखे, अंधेरे स्थान पर काँच के एयरटाइट जार में 3–4 महीने ताज़ा रहता है।',
+        reheatingSteps: [
+          'पिसे गरम मसाले को कभी सूखे तेज़ गरम तेल में न डालें—यह सेकंडों में जल जाता है।',
+          'सब्ज़ी या करी पकने के अंतिम 2 मिनट में 1/4–1/2 छोटा चम्मच छिड़कें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'घर के गरम मसाले का उपयोग कहाँ करें',
+        items: [
+          { pairing: 'दाल तड़का, राजमा और छोले', why: 'अंत में चुटकी भर डालने से स्वाद और खुशबू खिल उठती है।' },
+          { pairing: 'पनीर की सब्ज़ी और सूखे आलू', why: 'बिना तीखेपन के संतुलित गर्माहट देता है।' },
+          { pairing: 'बिरयानी, पुलाव और भरवाँ पराठे', why: 'इलायची और लौंग की खुशबू चावल व आटे में खूब जँचती है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'मसाला कड़वा लगे', cause: 'भुनाई ज़्यादा हो जाना', fix: '1/2 छोटा चम्मच अतिरिक्त भुना धनिया व सौंफ़ पाउडर मिलाएँ।' },
+          { problem: 'पाउडर में गांठें बनें', cause: 'गरम पीसना या जार में नमी', fix: 'सूखे कागज़ पर 10 मिनट फैलाएँ, छानकर सूखे जार में रखें।' },
+          { problem: 'खुशबू कम लगे', cause: 'पुराने साबुत मसाले', fix: 'ताज़े साबुत मसाले लेकर छोटे बैच में पल्स करें।' },
+          { problem: 'इलायची के छिलके मोटे बचें', cause: 'कम पल्स चलना', fix: 'बारीक छलनी से छानकर मोटे हिस्से को दोबारा पीस लें।' },
+          { problem: 'हल्की दाल में स्वाद तेज़ लगे', cause: 'शुरुआत में ज़्यादा डालना', fix: 'केवल 1/4 छोटा चम्मच अंत के 2 मिनट में डालें।' }
+        ]
+      }
+    }
+  },
+
+  'veg-manchurian': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for crisp double-fried balls, moisture control, dry vs gravy coating and reheating.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding extra water when binding chopped cabbage and carrots',
+            fix: 'Mix vegetables with besan and salt first—natural vegetable juice binds the dough without turning it wet.'
+          },
+          {
+            mistake: 'Single-frying only or dropping balls into cool oil',
+            fix: 'Fry 6 minutes on medium heat, drain, then double-fry 3 minutes on high heat for lasting crunch.'
+          },
+          {
+            mistake: 'Simmering balls inside gravy long before serving',
+            fix: 'Keep the cornflour gravy ready and toss in the crisp balls only right before plating.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Maida + cornflour (2:1)',
+            swap: 'Instead of besan (gram flour)',
+            impact: 'Gives a lighter, classic street-cart Indo-Chinese crust.'
+          },
+          {
+            ingredient: 'Finely grated cauliflower or French beans',
+            swap: 'Alongside cabbage and carrot',
+            impact: 'Adds sweet crunch; squeeze out any excess water before shaping.'
+          },
+          {
+            ingredient: 'Red chilli sauce or schezwan paste',
+            swap: 'For extra spicy Manchurian',
+            impact: 'Stir 1 tsp into the garlic-soy glaze to balance sweet tomato ketchup.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '2 days (unsauced fried balls)',
+        freezerDays: '1 month (unsauced fried balls)',
+        storageNotes:
+          'Store crisp fried balls and sauce separately in airtight boxes; sauced Manchurian turns soft quickly.',
+        reheatingSteps: [
+          'Crisp balls: air-fry or bake at 190°C for 4–5 minutes, or flash-fry 45 seconds.',
+          'Sauce: warm in a pan with 1–2 tbsp water, then toss hot balls just before serving.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Veg Manchurian',
+        items: [
+          { pairing: 'Indo-Chinese veg fried rice', why: 'Classic street-style pairing for gravy Manchurian.' },
+          { pairing: 'Veg hakka noodles', why: 'Silky garlicky sauce coats stir-fried noodles cleanly.' },
+          { pairing: 'Chilli-vinegar & spring onion greens', why: 'Adds sharp tang over dry Manchurian starters.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Mixture feels too wet to roll', cause: 'Salted cabbage released water', fix: 'Squeeze out excess moisture and fold in 1 tbsp extra besan or cornflour.' },
+          { problem: 'Balls break in hot oil', cause: 'Loose binding or oil too cool', fix: 'Press balls firmly, test oil with a small crumb, and do not stir for 1 minute.' },
+          { problem: 'Balls turn soggy in gravy', cause: 'Skipped second fry or boiled too long', fix: 'Double-fry until crisp and toss into hot gravy right before serving.' },
+          { problem: 'Gravy turns lumpy', cause: 'Dry cornflour added to hot pan', fix: 'Whisk cornflour smoothly with cold water first, then pour while stirring.' },
+          { problem: 'Centres stay raw outside dark', cause: 'First fry oil was smoking-hot', fix: 'Cook first fry 6 minutes on medium heat, then crisp on high heat.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'दो बार तलकर कुरकुरे बॉल्स, नमी नियंत्रण, ड्राई व ग्रेवी वर्ज़न और दोबारा गर्म करने के पाँच नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'पत्ता गोभी और गाजर बांधते समय ऊपर से पानी डालना',
+            fix: 'पहले सब्ज़ियों को बेसन व नमक के साथ मसलें—सब्ज़ियों की प्राकृतिक नमी से ही बॉल्स बंध जाएँगे।'
+          },
+          {
+            mistake: 'केवल एक बार तलना या ठंडे तेल में डालना',
+            fix: 'मध्यम तेल में 6 मिनट तलकर निकालें, फिर तेज़ आँच पर 3 मिनट दोबारा तलें ताकि करारापन बना रहे।'
+          },
+          {
+            mistake: 'परोसने से बहुत पहले बॉल्स को ग्रेवी में उबाल देना',
+            fix: 'ग्रेवी तैयार रखें और परोसने से ठीक पहले कुरकुरे बॉल्स उसमें मिलाएँ।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'मैदा + कॉर्नफ्लोर (2:1)',
+            swap: 'बेसन के बदले',
+            impact: 'ठेले जैसा हल्का और अधिक कुरकुरा बाहरी आवरण बनता है।'
+          },
+          {
+            ingredient: 'बारीक कसी फूलगोभी या बीन्स',
+            swap: 'पत्ता गोभी व गाजर के साथ',
+            impact: 'अतिरिक्त नमी निचोड़कर मिलाएँ—स्वाद और बढ़िया होगा।'
+          },
+          {
+            ingredient: 'रेड चिली सॉस या शेज़वान सॉस',
+            swap: 'तीखे स्वाद के लिए',
+            impact: 'टोमैटो केचप की मिठास संतुलित करने के लिए 1 छोटा चम्मच डालें।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '2 दिन (बिना सॉस के बॉल्स)',
+        freezerDays: '1 महीना (बिना सॉस के बॉल्स)',
+        storageNotes:
+          'तले हुए बॉल्स और सॉस को अलग-अलग एयरटाइट डिब्बों में रखें; सॉस में डूबे बॉल्स जल्दी नरम पड़ते हैं।',
+        reheatingSteps: [
+          'बॉल्स: एयर-फ्रायर या ओवन में 190°C पर 4–5 मिनट गरम करें, या 45 सेकंड तेज़ तेल में तलें।',
+          'सॉस: पैन में 1–2 बड़े चम्मच पानी के साथ गरम करें और परोसते समय बॉल्स टॉस करें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'वेज मंचूरियन के साथ क्या परोसें',
+        items: [
+          { pairing: 'इंडो-चाइनीज़ वेज फ्राइड राइस', why: 'ग्रेवी मंचूरियन के साथ सबसे लोकप्रिय संयोजन।' },
+          { pairing: 'वेज हक्का नूडल्स', why: 'लहसुनी सॉस नूडल्स के साथ शानदार लगती है।' },
+          { pairing: 'सिरके वाली मिर्च और हरा प्याज़', why: 'ड्राई मंचूरियन स्टार्टर में चटपटापन जोड़ता है।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'मिश्रण बहुत गीला हो जाए', cause: 'नमक से पत्ता गोभी ने पानी छोड़ा', fix: 'अतिरिक्त पानी निचोड़ें और 1 बड़ा चम्मच बेसन या कॉर्नफ्लोर मिलाएँ।' },
+          { problem: 'तेल में बॉल्स टूट जाएँ', cause: 'ढीला मिश्रण या ठंडा तेल', fix: 'बॉल्स कसकर गोल करें और तेल में डालने के बाद 1 मिनट न चलाएँ।' },
+          { problem: 'ग्रेवी में बॉल्स नरम पड़ें', cause: 'दोबारा न तलना या ज़्यादा उबालना', fix: 'दो बार कुरकुरा तलें और परोसने से ठीक पहले ग्रेवी में डालें।' },
+          { problem: 'ग्रेवी में गांठें पड़ें', cause: 'सूखा कॉर्नफ्लोर गरम पैन में डालना', fix: 'ठंडे पानी में घोल बनाकर चलाते हुए धीरे डालें।' },
+          { problem: 'बाहर से काला पर अंदर कच्चा', cause: 'पहली बार तेल बहुत तेज़ होना', fix: 'पहली बार मध्यम आँच पर 6 मिनट पकाएँ, फिर तेज़ आँच पर कुरकुरा करें।' }
+        ]
+      }
+    }
+  },
+
+  'eggless-ice-cream-cake': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for stovetop eggless sponge, clean layering, freezing and neat slicing.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Spreading ice cream over a warm cake layer',
+            fix: 'Cool the stovetop sponge completely for at least 6 minutes so the ice cream stays creamy instead of soaking in.'
+          },
+          {
+            mistake: 'Cooking the batter on medium-high flame',
+            fix: 'Keep the flame on its lowest setting with a tight lid for 10 minutes so the bottom never scorches.'
+          },
+          {
+            mistake: 'Over-melting the ice cream before assembling',
+            fix: 'Soften at room temperature for just 2 minutes until spreadable—never liquid.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Mango, chocolate, or butterscotch ice cream',
+            swap: 'Instead of vanilla ice cream',
+            impact: 'Pairs cleanly with the mild vanilla-besan sponge base.'
+          },
+          {
+            ingredient: 'Whole wheat flour (atta)',
+            swap: 'Instead of half the maida',
+            impact: 'Add 1 tbsp extra milk for a soft, wholesome crumb.'
+          },
+          {
+            ingredient: 'Eno fruit salt (1/2 tsp)',
+            swap: 'Instead of baking soda',
+            impact: 'Fold in gently right before pouring into the buttered pan.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Serving & Freezer Shelf Life',
+        fridgeDays: 'Not recommended (ice cream will melt)',
+        freezerDays: '5–7 days (wrapped tightly)',
+        storageNotes:
+          'Wrap the assembled cake tray tightly with cling wrap or foil to prevent freezer ice crystals.',
+        reheatingSteps: [
+          'Do not heat—remove from the freezer 3–4 minutes before slicing.',
+          'Dip a sharp knife in warm water and wipe dry between every slice for clean edges.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Eggless Ice Cream Cake',
+        items: [
+          { pairing: 'Warm chocolate fudge or caramel drizzle', why: 'Melts slightly over the chilled vanilla ice cream layer.' },
+          { pairing: 'Toasted chopped almonds or cashews', why: 'Adds crisp nutty crunch to every soft bite.' },
+          { pairing: 'Fresh sliced strawberries or mango cubes', why: 'Brightens the rich dessert for summer birthdays.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Cake bottom burns in pan', cause: 'Flame too high or thin pan', fix: 'Place a flat tawa under the pan and cook on lowest flame.' },
+          { problem: 'Ice cream melts into sponge', cause: 'Cake was still warm', fix: 'Cool sponge completely before layering, then freeze immediately.' },
+          { problem: 'Sponge turns dense', cause: 'Over-mixed batter or expired baking soda', fix: 'Fold dry ingredients gently and check baking soda freshness.' },
+          { problem: 'Cake cracks when slicing', cause: 'Frozen rock-hard', fix: 'Let stand 3–4 minutes at room temperature and use a warm wiped knife.' },
+          { problem: 'Ice crystals form on top', cause: 'Uncovered in freezer', fix: 'Cover surface tightly with parchment and cling film before freezing.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'गैस पर नरम एगलेस स्पंज, साफ़ आइसक्रीम परत, जमाने और स्लाइस काटने के पाँच व्यावहारिक नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'गुनगुने या गरम केक पर ही आइसक्रीम फैला देना',
+            fix: 'केक को कम से कम 6 मिनट पूरी तरह ठंडा होने दें वरना आइसक्रीम पिघलकर स्पंज में समा जाएगी।'
+          },
+          {
+            mistake: 'मध्यम या तेज़ आँच पर केक पकाना',
+            fix: 'कसकर ढक्कन लगाकर सबसे धीमी आँच पर 10 मिनट पकाएँ ताकि तला बिल्कुल न जले।'
+          },
+          {
+            mistake: 'आइसक्रीम को बहुत ज़्यादा पिघला देना',
+            fix: 'केवल 2 मिनट बाहर रखकर हल्का नरम करें ताकि आसानी से फैले, पानी जैसी न हो।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'चॉकलेट, मैंगो या बटरस्कॉच आइसक्रीम',
+            swap: 'वनीला आइसक्रीम के बदले',
+            impact: 'हल्के वनीला स्पंज के साथ हर फ़्लेवर खूब जँचता है।'
+          },
+          {
+            ingredient: 'गेहूँ का आटा',
+            swap: 'आधे मैदे के बदले',
+            impact: 'बस 1 बड़ा चम्मच अतिरिक्त दूध मिलाएँ ताकि केक नरम रहे।'
+          },
+          {
+            ingredient: 'ईनो फ्रूट सॉल्ट (1/2 छोटा चम्मच)',
+            swap: 'बेकिंग सोडा के बदले',
+            impact: 'पैन में डालने से ठीक पहले हल्के हाथ से मिलाएँ।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, परोसने का तरीका और शेल्फ़-लाइफ़',
+        fridgeDays: 'फ्रिज में न रखें (आइसक्रीम पिघल जाएगी)',
+        freezerDays: '5–7 दिन (कसकर ढककर)',
+        storageNotes:
+          'फ़्रीज़र में बर्फ़ की परत जमने से बचाने के लिए केक को फ़ॉयल या एयरटाइट ढक्कन से अच्छी तरह बंद रखें।',
+        reheatingSteps: [
+          'इसे गर्म नहीं किया जाता—काटने से 3–4 मिनट पहले फ़्रीज़र से बाहर निकालें।',
+          'साफ़ स्लाइस के लिए तेज़ चाकू को गुनगुने पानी में डुबोकर पोंछें और फिर काटें।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'एगलेस आइसक्रीम केक के साथ क्या परोसें',
+        items: [
+          { pairing: 'गरम चॉकलेट सॉस या कैरामेल ड्रिज़ल', why: 'ठंडी आइसक्रीम के ऊपर शानदार स्वाद देता है।' },
+          { pairing: 'भुने कटे बादाम या काजू', why: 'मुलायम केक में हल्का कुरकुरापन जोड़ते हैं।' },
+          { pairing: 'ताज़ा कटे आम या स्ट्रॉबेरी', why: 'गर्मियों की पार्टी के लिए ताज़गी भरा मेल।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'केक नीचे से जल जाए', cause: 'आँच तेज़ या पतला पैन', fix: 'पैन के नीचे तवा रखकर सबसे धीमी आँच पर पकाएँ।' },
+          { problem: 'आइसक्रीम स्पंज में बह जाए', cause: 'केक पूरी तरह ठंडा न होना', fix: 'केक ठंडा होने के बाद ही आइसक्रीम फैलाकर तुरंत फ़्रीज़ करें।' },
+          { problem: 'स्पंज सख़्त बने', cause: 'घोल ज़्यादा फेंटना या पुराना सोडा', fix: 'सूखी सामग्री हल्के हाथ से मिलाएँ और ताज़ा बेकिंग सोडा लें।' },
+          { problem: 'काटते समय केक टूटे', cause: 'बहुत ज़्यादा जमा होना', fix: '3–4 मिनट बाहर रखकर गुनगुने पोंछे हुए चाकू से काटें।' },
+          { problem: 'ऊपर बर्फ़ के कण जमें', cause: 'खुला रखकर फ़्रीज़ करना', fix: 'अच्छी तरह क्लिंग रैप या एयरटाइट डिब्बे में बंद रखें।' }
+        ]
+      }
+    }
+  },
+
+  'kashmiri-mutton-rogan-josh': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for deep crimson colour, curd emulsification, tender slow-braising and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Skipping the initial mutton searing step in ghee and oil',
+            fix: 'Brown the mutton for 12 minutes first so juices lock inside and the final rogan turns deep and glossy.'
+          },
+          {
+            mistake: 'Adding cold curd onto high heat',
+            fix: 'Drop the flame to its lowest setting and whisk in room-temperature smooth curd over 4 minutes so it never splits.'
+          },
+          {
+            mistake: 'Using spicy regular chilli powder instead of Kashmiri chilli',
+            fix: 'Kashmiri red chilli powder gives iconic ruby-red colour with gentle warmth—do not substitute hot cayenne 1:1.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Paprika + mild red chilli (3:1)',
+            swap: 'If out of Kashmiri chilli powder',
+            impact: 'Recreates the vibrant crimson rogan without excessive heat.'
+          },
+          {
+            ingredient: 'Pressure cooker finish',
+            swap: 'Instead of 60 min slow pot simmer',
+            impact: 'Cook 4–5 whistles on medium-low heat, then simmer uncovered 8 minutes to reduce.'
+          },
+          {
+            ingredient: 'Asafoetida (hing) & dry ginger (saunth)',
+            swap: 'Traditional Kashmiri pandit touch',
+            impact: 'Use a pinch of hing and 1/2 tsp saunf/saunth if skipping onions.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '3 days',
+        freezerDays: '1 month (in airtight portions)',
+        storageNotes:
+          'Rogan Josh matures overnight in the fridge; cool quickly and store in an airtight glass dish.',
+        reheatingSteps: [
+          'Stovetop: warm covered on low flame for 6–8 minutes with 2 tbsp water.',
+          'Microwave: cover loosely and heat in 60-second intervals, stirring once.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Kashmiri Mutton Rogan Josh',
+        items: [
+          { pairing: 'Steamed basmati or saffron pulao', why: 'Long fragrant grains soak up the rich ruby rogan.' },
+          { pairing: 'Crisp tandoori roti or butter naan', why: 'Sturdy breads pair with slow-braised mutton.' },
+          { pairing: 'Mint-coriander raita & sliced onions', why: 'Cools the palate alongside fennel-spiced gravy.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Curd splits into grainy flecks', cause: 'Added on high heat or unwhisked', fix: 'Turn flame off, stir briskly, and simmer on lowest heat 5 minutes.' },
+          { problem: 'Meat is still chewy after 60 mins', cause: 'Tough cut or fast boiling', fix: 'Add 1/4 cup hot water, seal lid tight, and simmer 15–20 minutes longer.' },
+          { problem: 'Gravy looks brown instead of red', cause: 'Too little Kashmiri chilli or burnt onions', fix: 'Bloom 1 tsp Kashmiri chilli in 1 tsp warm ghee and swirl on top.' },
+          { problem: 'Too much oil floating on top', cause: 'Natural fat rendered during braise', fix: 'Rest 8 minutes off heat and spoon off excess rogan if preferred.' },
+          { problem: 'Gravy too thin', cause: 'Skipped final uncovered reduction', fix: 'Simmer uncovered for 8 minutes while stirring gently until glossy.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'सुर्ख लाल रंग, दही मिलाने की सही विधि, धीमी आँच पर पकाने और भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'शुरुआत में मटन को घी-तेल में भूने बिना मसाले डालना',
+            fix: 'पहले 12 मिनट मटन को अच्छी तरह सुनहरा भूनें ताकि रस भीतर रहे और रोगन चमकदार बने।'
+          },
+          {
+            mistake: 'तेज़ आँच पर ठंडी दही डाल देना',
+            fix: 'आँच सबसे धीमी करें और सामान्य तापमान की चिकनी फेंटी दही 4 मिनट चलाते हुए मिलाएँ।'
+          },
+          {
+            mistake: 'कश्मीरी मिर्च की जगह तीखी लाल मिर्च बराबर डालना',
+            fix: 'कश्मीरी लाल मिर्च कम तीखी होकर गहरा सुर्ख रंग देती है; तीखी मिर्च कम मात्रा में लें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'मीठी पैप्रिका + हल्की लाल मिर्च (3:1)',
+            swap: 'कश्मीरी मिर्च न होने पर',
+            impact: 'ज़्यादा तीखेपन के बिना सुंदर लाल रंग मिल जाता है।'
+          },
+          {
+            ingredient: 'प्रेशर कुकर विधि',
+            swap: '60 मिनट धीमी कड़ाही के बदले',
+            impact: 'मध्यम-धीमी आँच पर 4–5 सीटी लगाएँ, फिर 8 मिनट खुला पकाकर गाढ़ा करें।'
+          },
+          {
+            ingredient: 'हींग और सोंठ (सूखी अदरक)',
+            swap: 'पारंपरिक कश्मीरी अंदाज़ के लिए',
+            impact: 'प्याज़ के बिना भी सौंफ़ व सोंठ से असली स्वाद आता है।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '3 दिन',
+        freezerDays: '1 महीना (एयरटाइट डिब्बे में)',
+        storageNotes:
+          'रोगन जोश अगले दिन और स्वादिष्ट लगता है; ठंडा कर काँच के एयरटाइट डिब्बे में रखें।',
+        reheatingSteps: [
+          'गैस पर: 2 बड़े चम्मच पानी डालकर ढकें और धीमी आँच पर 6–8 मिनट गर्म करें।',
+          'माइक्रोवेव में: ढीला ढककर 60-60 सेकंड गर्म करें और बीच में चलाएँ।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'कश्मीरी मटन रोगन जोश के साथ क्या परोसें',
+        items: [
+          { pairing: 'उबले बासमती चावल या केसरिया पुलाव', why: 'खुशबूदार चावल के साथ सुर्ख रोगन लाजवाब लगता है।' },
+          { pairing: 'तंदूरी रोटी या बटर नान', why: 'धीमे पके मटन और गाढ़ी ग्रेवी के लिए बढ़िया।' },
+          { pairing: 'पुदीना रायता और कटे प्याज़', why: 'मसालों की गर्माहट के साथ ठंडक देते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'दही ग्रेवी में फट जाए', cause: 'तेज़ आँच या बिना फेंटे डालना', fix: 'गैस बंद कर तेज़ी से चलाएँ, फिर सबसे धीमी आँच पर 5 मिनट पकाएँ।' },
+          { problem: '60 मिनट बाद भी मटन कड़ा रहे', cause: 'तेज़ उबाल या सख़्त टुकड़े', fix: '1/4 कप गरम पानी डालकर कसकर ढकें और 15–20 मिनट और पकाएँ।' },
+          { problem: 'रंग लाल के बजाय भूरा दिखे', cause: 'प्याज़ ज़्यादा भुना या मिर्च कम', fix: '1 छोटे चम्मच गुनगुने घी में 1 छोटा चम्मच कश्मीरी मिर्च घोलकर ऊपर डालें।' },
+          { problem: 'ऊपर बहुत ज़्यादा तेल दिखे', cause: 'मटन की चर्बी पिघलना', fix: 'गैस बंद कर 8 मिनट बाद अतिरिक्त रोगन चम्मच से अलग कर सकते हैं।' },
+          { problem: 'ग्रेवी बहुत पतली रहे', cause: 'अंत में खुला न पकाना', fix: 'ढक्कन हटाकर 8 मिनट धीमी आँच पर गाढ़ा होने तक पकाएँ।' }
+        ]
+      }
+    }
+  },
+
+  'easy-fish-curry': {
+    en: {
+      eyebrow: 'Practical Kitchen Guide',
+      intro:
+        'Five quick reference blocks for choosing tomato vs coconut base, gentle poaching, intact fillets and storage.',
+      commonMistakes: {
+        heading: '3 Common Mistakes and How to Avoid Them',
+        items: [
+          {
+            mistake: 'Adding wet, un-wiped fish straight into the gravy',
+            fix: 'Pat fish steaks dry with kitchen paper first so they hold their shape and do not water down the curry.'
+          },
+          {
+            mistake: 'Boiling coconut milk violently or stirring fish with a spoon',
+            fix: 'Simmer coconut base gently on low-medium heat and swirl the pan by its handles instead of stirring.'
+          },
+          {
+            mistake: 'Overcooking delicate white fish past 8–10 minutes',
+            fix: 'Poach covered just 8 minutes until opaque and flaky, then turn off heat and rest 3 minutes.'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'Ingredient Substitutions',
+        items: [
+          {
+            ingredient: 'Firm white fish (surmai, rohu, pomfret, cod)',
+            swap: 'Bone-in steaks or boneless fillets',
+            impact: 'Boneless fillets cook in 6–7 minutes; bone-in steaks take 8–9 minutes.'
+          },
+          {
+            ingredient: 'Tomato base OR coconut milk base',
+            swap: 'Pick one or blend half-and-half',
+            impact: 'Tomato gives tangy North-style gravy; coconut gives mellow coastal richness.'
+          },
+          {
+            ingredient: 'Curry leaves & mustard seeds',
+            swap: 'Optional coastal tempering',
+            impact: 'Pop in 30 ml oil before onions when making the coconut milk version.'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'Storage, Reheating & Fridge/Freezer Shelf Life',
+        fridgeDays: '1 day (24 hours)',
+        freezerDays: 'Not recommended (poached fish turns watery)',
+        storageNotes:
+          'Enjoy fresh on the day it is cooked; refrigerate leftovers promptly in a sealed glass container.',
+        reheatingSteps: [
+          'Stovetop: warm gently in a wide pan on low heat for 3–4 minutes without boiling.',
+          'Microwave: cover loosely and heat in 30-second bursts so fish stays tender.'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'What to Serve With Easy Fish Curry',
+        items: [
+          { pairing: 'Steamed white or brown rice', why: 'Absorbs both tangy tomato and creamy coconut sauces.' },
+          { pairing: 'Neer dosa, appam, or soft rotis', why: 'Light breads pair effortlessly with coastal coconut curry.' },
+          { pairing: 'Lime wedges & sliced red onions', why: 'Brightens the curry right at the table.' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'Quick Troubleshooting',
+        columns: ['Problem', 'Cause', 'Fix'],
+        rows: [
+          { problem: 'Fish breaks into flakes in gravy', cause: 'Stirred with a ladle or boiled hard', fix: 'Swirl pan gently by handles and poach on low heat.' },
+          { problem: 'Coconut curry splits', cause: 'Boiled too fast after adding coconut milk', fix: 'Lower flame immediately and swirl gently off heat.' },
+          { problem: 'Sauce feels watery', cause: 'Wet fish or short base simmer', fix: 'Lift fish onto a plate, simmer sauce 3 minutes, then return fish.' },
+          { problem: 'Fish tastes bland', cause: 'Under-seasoned base or short rest', fix: 'Rest covered 3 minutes off heat and finish with lemon and coriander.' },
+          { problem: 'Fish turns dry or rubbery', cause: 'Poached longer than 10 minutes', fix: 'Remove from heat as soon as flesh turns opaque.' }
+        ]
+      }
+    },
+    hi: {
+      eyebrow: 'व्यावहारिक रसोई गाइड',
+      intro:
+        'टमाटर व नारियल बेस चुनने, धीमी आँच पर पकाने, साबुत टुकड़ों और भंडारण के पाँच मुख्य नियम।',
+      commonMistakes: {
+        heading: '3 आम गलतियाँ और उनसे बचने के तरीके',
+        items: [
+          {
+            mistake: 'गीली मछली को बिना पोंछे सीधे तरी में डालना',
+            fix: 'मछली के टुकड़ों को किचन पेपर से अच्छी तरह पोंछ लें ताकि तरी पतली न हो और टुकड़े साबुत रहें।'
+          },
+          {
+            mistake: 'नारियल का दूध तेज़ उबालना या चम्मच से चलाना',
+            fix: 'धीमी आँच पर उबालें और मछली डालने के बाद चम्मच की जगह पैन के हैंडल से हल्का हिलाएँ।'
+          },
+          {
+            mistake: 'नरम सफ़ेद मछली को 10 मिनट से ज़्यादा पकाना',
+            fix: 'ढककर केवल 8 मिनट धीमी आँच पर पकाएँ, फिर गैस बंद कर 3 मिनट ढका रहने दें।'
+          }
+        ]
+      },
+      substitutions: {
+        heading: 'सामग्री के विकल्प',
+        items: [
+          {
+            ingredient: 'सुरमई, रोहू या पॉमफ्रेट',
+            swap: 'बोनलेस या हड्डी वाले टुकड़े',
+            impact: 'बोनलेस टुकड़े 6–7 मिनट और हड्डी वाले 8–9 मिनट में पक जाते हैं।'
+          },
+          {
+            ingredient: 'टमाटर बेस या नारियल दूध बेस',
+            swap: 'अपनी पसंद का एक चुनें',
+            impact: 'टमाटर से चटपटा स्वाद और नारियल दूध से मलाईदार तटीय स्वाद मिलता है।'
+          },
+          {
+            ingredient: 'राई और करी पत्ता',
+            swap: 'तटीय तड़के के लिए',
+            impact: 'नारियल दूध वाली करी बनाते समय प्याज़ से पहले तेल में चटकाएँ।'
+          }
+        ]
+      },
+      storageAndReheating: {
+        heading: 'भंडारण, दोबारा गर्म करना और शेल्फ़-लाइफ़',
+        fridgeDays: '1 दिन (24 घंटे)',
+        freezerDays: 'फ्रीज़ न करें (मछली पानी छोड़ देती है)',
+        storageNotes:
+          'ताज़ी खाने में सबसे स्वादिष्ट लगती है; बची करी तुरंत काँच के एयरटाइट डिब्बे में फ्रिज में रखें।',
+        reheatingSteps: [
+          'गैस पर: चौड़े पैन में धीमी आँच पर बिना उबाले 3–4 मिनट धीरे गर्म करें।',
+          'माइक्रोवेव में: ढककर 30-30 सेकंड गर्म करें ताकि मछली नरम रहे।'
+        ]
+      },
+      servingSuggestions: {
+        heading: 'आसान फिश करी के साथ क्या परोसें',
+        items: [
+          { pairing: 'गरमा-गरम उबले चावल', why: 'टमाटर और नारियल दोनों तरह की तरी के साथ लाजवाब।' },
+          { pairing: 'नीर डोसा, अप्पम या नरम रोटी', why: 'तटीय नारियल करी के साथ हल्का और स्वादिष्ट मेल।' },
+          { pairing: 'नींबू के टुकड़े और कटा लाल प्याज़', why: 'परोसते समय स्वाद में ताज़गी लाते हैं।' }
+        ]
+      },
+      troubleshooting: {
+        heading: 'त्वरित समस्या-समाधान',
+        columns: ['समस्या', 'कारण', 'समाधान'],
+        rows: [
+          { problem: 'मछली तरी में टूट जाए', cause: 'चम्मच से चलाना या तेज़ उबाल', fix: 'पैन को हैंडल से हिलाएँ और धीमी आँच पर पकाएँ।' },
+          { problem: 'नारियल की ग्रेवी फट जाए', cause: 'तेज़ आँच पर उबालना', fix: 'आँच तुरंत धीमी करें और गैस बंद कर हल्के से घुमाएँ।' },
+          { problem: 'तरी पतली लगे', cause: 'गीली मछली या कम उबाल', fix: 'मछली निकालकर तरी 3 मिनट पकाएँ, फिर वापस रखें।' },
+          { problem: 'स्वाद हल्का लगे', cause: 'कम नमक या रेस्ट न देना', fix: 'गैस बंद कर 3 मिनट ढकें, ऊपर से नींबू व धनिया डालें।' },
+          { problem: 'मछली रूखी हो जाए', cause: '10 मिनट से ज़्यादा पकना', fix: 'मछली सफ़ेद-अपारदर्शी होते ही तुरंत गैस बंद कर दें।' }
+        ]
+      }
+    }
   }
 };
 
