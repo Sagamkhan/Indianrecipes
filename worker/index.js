@@ -4,6 +4,14 @@ import { handleGemini } from './handlers/gemini.js';
 
 const CANONICAL_ORIGIN = 'https://www.zaayka.in';
 const ADMIN_PREFIX = '/zaayka-control-786';
+const STATIC_ASSET_PREFIXES = ['/assets/', '/images/', '/icons/', '/draco/', '/fonts/', '/.well-known/'];
+const STATIC_ASSET_EXT_RE = /\.(?:css|js|mjs|map|webp|png|jpe?g|svg|ico|avif|gif|woff2?|ttf|otf|wasm|txt|xml|json|webmanifest)$/i;
+
+function isStaticAssetPath(pathname) {
+  if (pathname === '/sw.js' || pathname === '/manifest.json') return true;
+  if (STATIC_ASSET_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return true;
+  return STATIC_ASSET_EXT_RE.test(pathname);
+}
 
 function apiNotFoundResponse() {
   return Response.json(
@@ -88,6 +96,10 @@ export default {
     try {
       const pathname = url.pathname;
       const hostname = url.hostname.toLowerCase();
+
+      if (isStaticAssetPath(pathname) && (request.method === 'GET' || request.method === 'HEAD')) {
+        return await env.ASSETS.fetch(request);
+      }
 
       if (hostname === 'zaayka.in' && (request.method === 'GET' || request.method === 'HEAD')) {
         return await handleApexHostRedirect(request, env, url);

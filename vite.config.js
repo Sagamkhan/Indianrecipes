@@ -44,6 +44,7 @@ function serveSeoAssetsMiddleware(server) {
 }
 
 export default defineConfig({
+  base: '/',
   plugins: [
     react(),
     /* Enables importing .glsl / .vert / .frag shader files for custom 3D materials */
