@@ -61,6 +61,7 @@ function expectedPairTarget(source, target) {
 for (const r of rules.filter(is301)) {
   if (r.source.includes('://')) continue; // protocol/host canonicalization, not a page pair
   if (r.source.startsWith('/hi/hi')) continue; // double-prefix correction rule
+  if (/\.[a-z0-9]+$/i.test(r.source)) continue; // language-neutral file redirects (/sitemap-pages.xml etc.)
   const pair = bySource.get(counterpart(r.source));
   if (!pair) {
     console.error(`REDIRECT_UNPAIRED: ${r.source} (${r.code}) has no EN/HI counterpart`);

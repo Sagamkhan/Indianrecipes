@@ -110,3 +110,27 @@
 # /profile (account + cooking history). Canonical account page is /profile.
 /dashboard /profile 301
 /hi/dashboard /hi/profile 301
+
+# Additional vercel.json redirects synced for Cloudflare Workers
+/editorial /editorial-policy 301
+/hi/editorial /hi/editorial-policy 301
+/sitemap-pages.xml /sitemap.xml 301
+/sitemap-posts.xml /sitemap.xml 301
+/all-recipes /recipes 301
+/hi/all-recipes /hi/recipes 301
+/festivals-calendar /festivals 301
+/hi/festivals-calendar /hi/festivals 301
+/category/gujarati-recipes /recipes 301
+/hi/category/gujarati-recipes /hi/recipes 301
+/category/bengali-recipes /recipes 301
+/hi/category/bengali-recipes /hi/recipes 301
+/category/jain-satvik-recipes /recipes 301
+/hi/category/jain-satvik-recipes /hi/recipes 301
+/festival/karwa-chauth-special-recipes /festivals 301
+/hi/festival/karwa-chauth-special-recipes /hi/festivals 301
+/festival/sunday-feast-special-recipes /festivals 301
+/hi/festival/sunday-feast-special-recipes /hi/festivals 301
+/festival/monsoon-chai-special-recipes /festivals 301
+/hi/festival/monsoon-chai-special-recipes /hi/festivals 301
+/festival/kids-tiffin-special-recipes /festivals 301
+/hi/festival/kids-tiffin-special-recipes /hi/festivals 301
