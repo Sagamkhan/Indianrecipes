@@ -332,11 +332,9 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
   }
 
   return (
-    <article 
+    <article
       dir={currentLang === 'ur' ? 'rtl' : 'ltr'}
       className={`space-y-6 sm:space-y-8 pb-16 sm:pb-20 max-w-5xl mx-auto font-sans text-[#1F2937] dark:text-neutral-100 selection:bg-[#F97316] selection:text-white pt-2 sm:pt-4 w-full max-w-full overflow-x-clip box-border ${currentLang === 'ur' ? 'text-right' : ''}`}
-      itemScope 
-      itemType="https://schema.org/Recipe"
     >
       {/* 100% Google Rich Results SEO Head Manager (CTR-optimized & <58 chars) */}
       <SEOHead
@@ -648,7 +646,7 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
 
               {/* Author Byline & Visible Published / Updated Dates (E-E-A-T) */}
               <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 pt-0.5 flex-wrap">
-                <span className="inline-flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Person">
+                <span className="inline-flex items-center gap-1">
                   <span>{currentLang === 'hi' ? 'द्वारा:' : 'By'}</span>
                   <a
                     href={currentLang === 'hi' ? '/hi/author/shahroz-khan' : '/author/shahroz-khan'}
@@ -660,9 +658,8 @@ export default function RecipeDetailPage({ recipe: initialRecipe, recipes: propR
                     }}
                     className="font-semibold text-[#C2410C] dark:text-orange-400 hover:underline inline-flex items-center gap-1"
                     rel="author"
-                    itemProp="url"
                   >
-                    <span itemProp="name">{currentLang === 'hi' ? 'शहरोज़ खान • ज़ायका पाक कला डेस्क' : 'Shahroz Khan • Zaayka Culinary Desk'}</span>
+                    <span>{currentLang === 'hi' ? 'शहरोज़ खान • ज़ायका पाक कला डेस्क' : 'Shahroz Khan • Zaayka Culinary Desk'}</span>
                   </a>
                 </span>
                 <span>•</span>
