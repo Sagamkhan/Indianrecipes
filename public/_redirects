@@ -2,18 +2,9 @@
 # Zaayka Production Redirect Rules (Standardize to https://www.zaayka.in)
 # =========================================================================
 
-# 1. Permanent 301 Redirect non-www & http to primary https://www.zaayka.in
-http://zaayka.in/*       https://www.zaayka.in/:splat 301!
-https://zaayka.in/*      https://www.zaayka.in/:splat 301!
-http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
-
-# 2. Static Root Assets (Direct 200 Bypass)
-/favicon.ico              /favicon.ico                200
-/robots.txt              /robots.txt                 200
-/sitemap.xml             /sitemap.xml                200
-/manifest.json           /manifest.json              200
-/sw.js                   /sw.js                      200
-/ads.txt                 /ads.txt                    200
+# Note: Non-www / HTTP -> https://www.zaayka.in redirects are handled at the
+# platform/edge level (vercel.json for Vercel; SSL/Redirect Rules for Cloudflare).
+# Cloudflare Workers _redirects only supports relative paths and standard codes.
 
 # 2.5 Permanent 301 Redirect duplicate, alias & retired routes
 /fridge                  /pantry/recipes-by-ingredients 301
@@ -115,37 +106,6 @@ http://www.zaayka.in/*   https://www.zaayka.in/:splat 301!
 /recipe/mini-veg-uttapam  /recipe/instant-suji-rava-uttapam-without-curd 301
 /hi/recipe/mini-veg-uttapam /hi/recipe/instant-suji-rava-uttapam-without-curd 301
 
-# 3. Static Pre-rendered SSG Routes
-/recipe/:slug            /recipe/:slug/index.html    200
-/recipes                 /recipes/index.html         200
-/pantry/recipes-by-ingredients /pantry/recipes-by-ingredients/index.html 200
-/festivals               /festivals/index.html       200
-/festival/:slug          /festival/:slug/index.html  200
-/category/:slug          /category/:slug/index.html  200
-/about                   /about/index.html           200
-/about-us                /about/index.html           200
-/contact-us              /contact-us/index.html      200
-/editorial-policy        /editorial-policy/index.html 200
-/privacy-policy          /privacy-policy/index.html  200
-/terms-and-conditions    /terms-and-conditions/index.html 200
-/disclaimer              /disclaimer/index.html      200
-/hi/recipe/:slug         /hi/recipe/:slug/index.html 200
-/hi/recipes              /hi/recipes/index.html      200
-/hi/pantry/recipes-by-ingredients /hi/pantry/recipes-by-ingredients/index.html 200
-/hi/festivals            /hi/festivals/index.html    200
-/hi/festival/:slug       /hi/festival/:slug/index.html 200
-/hi/category/:slug       /hi/category/:slug/index.html 200
-/hi/about                /hi/about/index.html        200
-/hi/about-us             /hi/about/index.html        200
-/hi/contact-us           /hi/contact-us/index.html   200
-/hi/editorial-policy     /hi/editorial-policy/index.html 200
-/hi/privacy-policy       /hi/privacy-policy/index.html 200
-/hi/terms-and-conditions /hi/terms-and-conditions/index.html 200
-/hi/disclaimer           /hi/disclaimer/index.html   200
-/hi                      /hi/index.html              200
-
-# 4. Universal SPA Fallback
-/*                       /index.html                 200
 # Retired 2026-12-09 (Kami #9): /dashboard was an unlinked duplicate of
 # /profile (account + cooking history). Canonical account page is /profile.
 /dashboard /profile 301
