@@ -358,6 +358,106 @@ export const RECIPE_SENSORY_GUIDES = {
     visual_hi: 'हल्के नारंगी रंग की चमकदार ग्रेवी में सुनहरे कोफ्ते, ऊपर मलाई और हरा धनिया',
     doneness: 'Koftas hold their shape when nudged and the gravy coats the spoon without separating',
     doneness_hi: 'कोफ्ते छूने पर अपनी आकृति बनाए रखें और ग्रेवी चम्मच पर चढ़े, पानी अलग न छोड़े'
+  },
+  'panchamrit-recipe': {
+    "aroma": "Pure cow ghee, floral wild honey, cardamom & fresh sacred tulsi leaves",
+    "aroma_hi": "शुद्ध गाय के घी, शहद, इलायची और ताज़ी तुलसी की पावन सुगंध",
+    "texture": "Silky, lump-free chilled nectar punctuated by crisp slivered almonds and plump raisins",
+    "texture_hi": "चिकना, बिना गांठ वाला ठंडा अमृत और बीच में कुरकुरे बादाम व किशमिश",
+    "visual": "Ivory creamy bowl dotted with golden saffron streaks, pistachios, and green tulsi",
+    "visual_hi": "सफेद मलाईदार कटोरी में केसर की सुनहरी लकीरें, पिस्ता और हरी तुलसी",
+    "doneness": "Completely smooth curd-milk emulsion with zero sourness or curdled flecks",
+    "doneness_hi": "दही और दूध पूरी तरह एकसार मिल जाएं और कोई सफेद दाना अलग न दिखे"
+  },
+  'ragi-ambali-recipe': {
+    "aroma": "Earthy roasted finger millet, tangy buttermilk, fresh curry leaves & toasted cumin",
+    "aroma_hi": "सोंधी भुनी रागी, ताज़ी छाछ, करी पत्ते और भुने जीरे की ठंडी खुशबू",
+    "texture": "Velvety, pourable probiotic drink with crisp crunch of finely diced shallots",
+    "texture_hi": "मखमली चिकना पेय और हर घूंट में बारीक कटे प्याज का हल्का क्रंच",
+    "visual": "Warm mauve-brown earthen cup garnished with green chili rings and curry leaves",
+    "visual_hi": "मिट्टी के कुल्हड़ में हल्का गुलाबी-भूरा रागी पेय, ऊपर हरी मिर्च और करी पत्ता",
+    "doneness": "Ragi porridge turns dark, glossy, and coats a spoon smoothly before cooling",
+    "doneness_hi": "पकाते समय रागी का घोल गहरा चमकदार हो जाए और कच्चापन पूरी तरह निकल जाए"
+  },
+  'parsi-akuri-recipe': {
+    "aroma": "Warm melted butter, sweet sautéed onions, toasted cumin & fresh coriander",
+    "aroma_hi": "पिघले मक्खन, मीठे भुने प्याज, जीरा और ताज़े धनिये की मनभावन महक",
+    "texture": "Soft, velvety, custard-like egg curds that spread effortlessly on buttered pav",
+    "texture_hi": "बेहद नरम और मलाईदार कस्टर्ड जैसे अंडे जो मक्खन लगे पाव पर आसानी से फैलें",
+    "visual": "Golden turmeric-tinted glossy ribbons flecked with red tomato and green herbs",
+    "visual_hi": "सुनहरे पीले चमकदार अंडे, जिनमें लाल टमाटर और हरी धनिया साफ दिखे",
+    "doneness": "Eggs look glossy and slightly soft off the flame; residual heat sets them without drying",
+    "doneness_hi": "हल्के चमकदार और नरम रहते ही आंच बंद करें ताकि अंडे सूखे न हों"
+  },
+  'dhaniya-panjiri-recipe': {
+    "aroma": "Warm toasted coriander seeds, pure cow ghee, green cardamom & tulsi",
+    "aroma_hi": "घी में भुने ताज़े धनिये, इलायची और तुलसी की सौंधी खुशबू",
+    "texture": "Light, sandy-fluffy roasted spice blend studded with crisp makhana and nuts",
+    "texture_hi": "हल्का, दानेदार व भुरभुरा मिश्रण जिसमें कुरकुरे मखाने और मेवे हों",
+    "visual": "Warm earthy-brown panjiri crowned with golden lotus seeds and slivered pistachios",
+    "visual_hi": "हल्के भूरे रंग की पंजीरी, ऊपर सुनहरे मखाने, पिस्ता और तुलसी के पत्ते",
+    "doneness": "Coriander turns a shade darker with nutty aroma and zero bitter burnt notes",
+    "doneness_hi": "धनिया हल्का गहरा रंग ले ले और सोंधी महक आए, बिल्कुल जले नहीं"
+  },
+  'kolkata-jhalmuri-recipe': {
+    "aroma": "Sharp pungent kachi ghani mustard oil, roasted bhaja masala & fresh lime",
+    "aroma_hi": "कच्ची घानी सरसों के तेल की झन्नाटेदार महक, भाजा मसाला और नींबू",
+    "texture": "Ultra-crisp puffed rice and crunchy peanuts contrasted with soft boiled potato",
+    "texture_hi": "बेहद कुरकुरा मुरमुरा और मूंगफली, साथ में नरम उबले आलू के टुकड़े",
+    "visual": "Golden-speckled muri in a paper cone studded with red onion, sev, and green chili",
+    "visual_hi": "कागज़ के कोन में मसालेदार मुरमुरा, ऊपर चनाचूर, धनिया और नींबू की फांक",
+    "doneness": "Every puff of muri is evenly coated in spice and oil while remaining crisp",
+    "doneness_hi": "हर दाने पर मसाला और तेल बराबर लगे और मुरमुरा बिल्कुल कुरकुरा रहे"
+  },
+  'chakali-bhajani-recipe': {
+    "aroma": "Toasted rice and lentils, carom seeds (ajwain) & nutty sesame seeds",
+    "aroma_hi": "भुने चावल-दाल, अजवाइन और तले हुए तिल की सौंधी महक",
+    "texture": "Light, airy, crisp spiral with hollow ridged crunch and zero greasiness",
+    "texture_hi": "बेहद खस्ता, हल्की और अंदर से खोखली कुरकुरी चकली बिना किसी चिपचिपाहट के",
+    "visual": "Uniform golden-brown pinwheel spirals dotted with white sesame seeds",
+    "visual_hi": "एकसार सुनहरे-भूरे रंग की गोल स्पाइरल चकलियां जिन पर सफेद तिल चमकें",
+    "doneness": "Oil bubbling subsides almost completely and chakli turns crisp golden-brown",
+    "doneness_hi": "तेल में बुलबुले लगभग शांत हो जाएं और चकली एकसार सुनहरी हो जाए"
+  },
+  'peri-peri-aloo-paratha': {
+    "aroma": "Smoky peri-peri paprika, roasted cumin, toasted whole wheat & melting butter",
+    "aroma_hi": "स्मोकी पेरी-पेरी मसाला, भुना जीरा और तवे पर पिघलते मक्खन की महक",
+    "texture": "Flaky, crisp blistered wheat crust giving way to soft, spicy potato filling",
+    "texture_hi": "ऊपर से कुरकुरी सुनहरी परत और अंदर नरम व चटपटा पेरी-पेरी आलू भरावन",
+    "visual": "Golden-spotted flatbread brushed with butter showing vibrant orange-red stuffing",
+    "visual_hi": "मक्खन से चमकता सुनहरा पराठा जिसके अंदर लाल-नारंगी मसालेदार आलू दिखें",
+    "doneness": "Both sides have crisp golden-brown spots and edges cook through without raw dough",
+    "doneness_hi": "दोनों तरफ कुरकुरे सुनहरे चकत्ते आ जाएं और किनारे भी अच्छी तरह सिक जाएं"
+  },
+  'makhan-mishri-recipe': {
+    "aroma": "Sweet fresh dairy cream, delicate saffron & crisp holy basil (tulsi)",
+    "aroma_hi": "ताज़ी मलाई, केसर और पवित्र तुलसी दल की कोमल खुशबू",
+    "texture": "Cloud-soft, airy whipped white butter contrasted with crunchy rock sugar crystals",
+    "texture_hi": "रुई जैसा हल्का सफेद मक्खन और मुंह में घुलती कुरकुरी मिश्री के दाने",
+    "visual": "Snow-white fluffy mound in an earthen matki topped with glistening mishri & pistachios",
+    "visual_hi": "मिट्टी की मटकी में बर्फ जैसा सफेद मक्खन, ऊपर चमकती मिश्री और पिस्ता",
+    "doneness": "Butter clumps separate cleanly from milky buttermilk with zero greasy melt",
+    "doneness_hi": "सफेद मक्खन के गोले छाछ से पूरी तरह अलग हो जाएं और पिघलें नहीं"
+  },
+  'rajasthani-churma-ladoo': {
+    "aroma": "Slow-fried whole wheat in cow ghee, warm jaggery, cardamom & nutmeg",
+    "aroma_hi": "देसी घी में सिके गेहूं, गुड़, इलायची और जायफल की शाही खुशबू",
+    "texture": "Coarse, sandy-grainy melt-in-mouth ladoo with crisp poppy seed coating",
+    "texture_hi": "दानेदार, मुंह में घुल जाने वाला लड्डू और बाहर से खसखस का हल्का क्रंच",
+    "visual": "Warm golden-brown spheres rolled in white khus khus and garnished with pistachios",
+    "visual_hi": "सफेद खसखस में लिपटे सुनहरे गोल लड्डू, ऊपर पिस्ता और गुलाब की पंखुड़ियां",
+    "doneness": "Ladoos bind firmly while warm without crumbling or turning hard when cool",
+    "doneness_hi": "गुनगुने में आसानी से गोल बंध जाएं और ठंडा होने पर सख्त न हों"
+  },
+  'bihari-thekua-recipe': {
+    "aroma": "Caramelized jaggery, sweet fennel seeds (saunf), dry coconut & desi ghee",
+    "aroma_hi": "गुड़, मीठी सौंफ, सूखे नारियल और देसी घी की पारंपरिक सुगंध",
+    "texture": "Crunchy, flaky biscuit-like exterior with a tender, crumbly wheat core",
+    "texture_hi": "बाहर से खस्ता कुरकुरा और अंदर से बिस्किट जैसा भुरभुरा व नरम",
+    "visual": "Deep golden-brown leaf and floral moulded discs with crisp edges",
+    "visual_hi": "लकड़ी के सांचे की पत्ती व फूल की छाप वाले गहरे सुनहरे खस्ता ठेकुआ",
+    "doneness": "Rich golden-brown in oil; turns crisp and snappy after 30 minutes of cooling",
+    "doneness_hi": "धीमी आंच पर गहरा सुनहरा तला जाए और 30 मिनट ठंडा होने पर कुरकुरा हो जाए"
   }
 };
 

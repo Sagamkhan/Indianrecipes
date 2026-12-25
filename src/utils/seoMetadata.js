@@ -103,7 +103,17 @@ export const KNOWN_RECIPE_NAMES = {
   'restaurant-style-dal-makhani-cooker': 'Creamy Dal Makhani Recipe in Cooker',
   'dhaba-style-rajma-chawal-cooker': 'Dhaba Punjabi Rajma Chawal in Cooker',
   'restaurant-style-jeera-rice-fluffy': 'Fluffy Jeera Rice Recipe (Basmati)',
-  'indori-kanda-poha-10-min-breakfast': 'Indori Kanda Poha (15-Min Breakfast)'
+  'indori-kanda-poha-10-min-breakfast': 'Indori Kanda Poha (15-Min Breakfast)',
+  'panchamrit-recipe': "Panchamrit Recipe (5-Min Puja Prasad)",
+  'ragi-ambali-recipe': "Ragi Ambali (Fermented Millet Drink)",
+  'parsi-akuri-recipe': "Parsi Akuri (Spiced Scrambled Eggs)",
+  'dhaniya-panjiri-recipe': "Dhaniya Panjiri (Janmashtami Bhog)",
+  'kolkata-jhalmuri-recipe': "Kolkata Jhalmuri (5-Min Street Chaat)",
+  'chakali-bhajani-recipe': "Chakali Bhajani & Crispy Diwali Chakli",
+  'peri-peri-aloo-paratha': "Peri Peri Aloo Paratha (Spicy Fusion)",
+  'makhan-mishri-recipe': "Makhan Mishri (White Butter Prasad)",
+  'rajasthani-churma-ladoo': "Rajasthani Churma Ladoo (Jaggery Ghee)",
+  'bihari-thekua-recipe': "Bihari Thekua (Chhath Puja Cookies)"
 };
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
@@ -976,6 +986,106 @@ export const RECIPE_SEO_OVERRIDES = {
     hi: {
       title: 'पंजाबी कढ़ी पकौड़ा रेसिपी (60 मिनट, बिना गुठली) | ज़ायका',
       description: 'बेसन और दही को पहले फेंटकर धीमी आँच पर पकी चिकनी पंजाबी कढ़ी और अंत में डाले गए सुनहरे तले पकौड़े। स्टेप टाइमर और टिप्स के साथ।'
+    }
+  },
+  'panchamrit-recipe': {
+    "en": {
+      "title": "Panchamrit Recipe (5 Min) | Puja Prasad | Zaayka",
+      "description": "Make authentic 5-ingredient Panchamrit prasad at home in 5 minutes using raw cow milk, curd, desi ghee, honey, mishri, and tulsi leaves with exact ratios."
+    },
+    "hi": {
+      "title": "पंचामृत रेसिपी (5 मिनट) | पूजा प्रसाद | ज़ायका",
+      "description": "घर पर 5 मिनट में बनाएं पवित्र पंचामृत प्रसाद—कच्चा गाय का दूध, ताज़ा दही, देसी घी, शहद, मिश्री और तुलसी दल के सटीक माप व टिप्स के साथ।"
+    }
+  },
+  'ragi-ambali-recipe': {
+    "en": {
+      "title": "Ragi Ambali Recipe (22m) | Millet Buttermilk | Zaayka",
+      "description": "Cool South Indian Ragi Ambali (Koozh) with fermented finger millet porridge, spiced buttermilk, shallots, curry leaves, and roasted cumin. Step timers!"
+    },
+    "hi": {
+      "title": "रागी अंबली रेसिपी (22 मिनट) | नाचनी छाछ | ज़ायका",
+      "description": "गर्मियों के लिए ठंडी और पौष्टिक रागी अंबली बनाएं—फर्मेंटेड रागी आटा, ताज़ी छाछ, प्याज, करी पत्ता और भुना जीरा पाउडर के साथ स्टेप-बाय-स्टेप विधि।"
+    }
+  },
+  'parsi-akuri-recipe': {
+    "en": {
+      "title": "Parsi Akuri Recipe (22m) | Spiced Eggs | Zaayka",
+      "description": "Cook Irani cafe-style Parsi Akuri—silky, custard-soft spiced scrambled eggs with sweet onions, tomatoes, cumin, butter, and coriander. Serve with hot pav!"
+    },
+    "hi": {
+      "title": "पारसी अकुरी रेसिपी (22 मिनट) | मसाला अंडे | ज़ायका",
+      "description": "मुंबई ईरानी कैफे जैसी नरम और मलाईदार पारसी अकुरी बनाएं—मक्खन में भुने प्याज, टमाटर, जीरा और धनिया के साथ क्रीमी स्क्रैम्बल्ड एग्स। बटर पाव संग परोसें।"
+    }
+  },
+  'dhaniya-panjiri-recipe': {
+    "en": {
+      "title": "Dhaniya Panjiri Recipe (25m) | Bhog Prasad | Zaayka",
+      "description": "Make fragrant Janmashtami Dhaniya Panjiri at home with ghee-roasted coriander powder, crisp makhana, melon seeds, almonds, coconut, and boora sugar."
+    },
+    "hi": {
+      "title": "धनिया पंजीरी रेसिपी (25 मिनट) | प्रसाद | ज़ायका",
+      "description": "जन्माष्टमी के लिए शुद्ध देसी घी में भुनी खुशबूदार धनिया पंजीरी बनाएं—कुरकुरे मखाने, मगज, बादाम, काजू, नारियल और बूरा के साथ व्रत-अनुकूल भोग।"
+    }
+  },
+  'kolkata-jhalmuri-recipe': {
+    "en": {
+      "title": "Kolkata Jhalmuri Recipe (5m) | Street Chaat | Zaayka",
+      "description": "Toss authentic Kolkata street-style Jhalmuri in 5 minutes with crisp puffed rice, pungent mustard oil, bhaja masala, peanuts, chanachur, potato, and lime."
+    },
+    "hi": {
+      "title": "कोलकाता झालमुड़ी रेसिपी (5 मिनट) | चाट | ज़ायका",
+      "description": "5 मिनट में बनाएं कोलकाता स्ट्रीट स्टाइल तीखी झालमुड़ी—कुरमुरा मुरमुरा, कच्चा सरसों का तेल, भाजा मसाला, मूंगफली, चनाचूर, उबले आलू और नींबू के साथ।"
+    }
+  },
+  'chakali-bhajani-recipe': {
+    "en": {
+      "title": "Chakali Bhajani Recipe (60m) | Diwali Chakli | Zaayka",
+      "description": "Make authentic Maharashtrian Chakali Bhajani flour and crisp, hollow, non-oily spiral Diwali chaklis with roasted rice, dals, sesame seeds, and ajwain."
+    },
+    "hi": {
+      "title": "चकली भाजनी रेसिपी (60 मिनट) | दिवाली चकली | ज़ायका",
+      "description": "चावल, चना, उड़द और मूंग दाल को भूनकर बनाएं असली महाराष्ट्रीयन चकली भाजनी और बिना तेल सोखे बनने वाली कुरकुरी स्पाइरल दिवाली चकली।"
+    }
+  },
+  'peri-peri-aloo-paratha': {
+    "en": {
+      "title": "Peri Peri Aloo Paratha (35m) | Spicy Fusion | Zaayka",
+      "description": "Make crispy whole-wheat Peri Peri Aloo Paratha stuffed with zesty peri-peri spiced potatoes, cumin, amchur, and coriander—roasted golden with white butter."
+    },
+    "hi": {
+      "title": "पेरी पेरी आलू पराठा (35 मिनट) | तीखा पराठा | ज़ायका",
+      "description": "घर पर बनाएं कुरकुरा पेरी पेरी आलू पराठा—चटपटे पेरी-पेरी मसाले, भुने जीरे और अमचूर वाली आलू स्टफिंग से भरा, तवे पर घी व मक्खन से सुनहरा सिंका हुआ।"
+    }
+  },
+  'makhan-mishri-recipe': {
+    "en": {
+      "title": "Makhan Mishri Recipe (10m) | White Butter | Zaayka",
+      "description": "Churn fresh, snow-white homemade Makhan in 10 minutes from chilled malai or cream with ice cubes, topped with crunchy mishri crystals, pistachios & tulsi."
+    },
+    "hi": {
+      "title": "माखन मिश्री रेसिपी (10 मिनट) | सफेद मक्खन | ज़ायका",
+      "description": "ठंडी मलाई या क्रीम से 10 मिनट में निकालें रुई जैसा ताज़ा सफेद मक्खन और सजाएं धागे वाली मिश्री, केसर, पिस्ता व तुलसी दल से—जन्माष्टमी का पारंपरिक भोग।"
+    }
+  },
+  'rajasthani-churma-ladoo': {
+    "en": {
+      "title": "Rajasthani Churma Ladoo (45m) | Jaggery Ghee | Zaayka",
+      "description": "Make authentic Rajasthani Churma Ladoo with coarse wheat muthiyas fried in desi ghee, pulsed to crumbs & bound with melted jaggery, cardamom & khus khus."
+    },
+    "hi": {
+      "title": "राजस्थानी चूरमा लड्डू (45 मिनट) | गुड़ घी | ज़ायका",
+      "description": "दरदरे गेहूं के आटे, शुद्ध देसी घी, पिघले गुड़, इलायची और सफेद खसखस से बनाएं असली राजस्थानी चूरमा लड्डू—गणेश चतुर्थी और दाल-बाटी के लिए खास।"
+    }
+  },
+  'bihari-thekua-recipe': {
+    "en": {
+      "title": "Bihari Thekua Recipe (40m) | Chhath Prasad | Zaayka",
+      "description": "Make crispy Chhath Puja Bihari Thekua with whole-wheat atta, melted jaggery, desi ghee mohan, fennel seeds, and dry coconut—shelf-stable for 3–4 weeks."
+    },
+    "hi": {
+      "title": "बिहारी ठेकुआ रेसिपी (40 मिनट) | छठ प्रसाद | ज़ायका",
+      "description": "गेहूं के आटे, गुड़, शुद्ध देसी घी, सौंफ और सूखे नारियल से बनाएं छठ पूजा का पारंपरिक खस्ता बिहारी ठेकुआ—3 से 4 सप्ताह तक ताज़ा रहने वाला प्रसाद।"
     }
   }
 };

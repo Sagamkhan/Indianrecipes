@@ -11397,6 +11397,1986 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+  'panchamrit-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Panchamrit Recipe (Authentic 5-Ingredient Puja Prasad) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Use fresh, non-sour curd so the milk does not curdle.",
+            "fix": "Whisking the curd with mishri before adding milk prevents tiny white curd flecks from floating."
+          },
+          {
+            "mistake": "Never boil or warm panchamrit; raw milk and honey should remain unheated.",
+            "fix": "Chilled milk keeps the panchamrit refreshing and prevents souring during long pujas."
+          },
+          {
+            "mistake": "Tear tulsi leaves gently by hand rather than cutting with a knife.",
+            "fix": "Add dry fruits right before serving so they keep a pleasant crunch."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Raw cow milk, chilled",
+            "swap": "Use grated organic jaggery instead of rock sugar (mishri) for a caramel note",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Fresh thick curd / dahi",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "Same day (up to 24 hrs chilled)",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Panchamrit is best consumed fresh on the same day. Refrigerate leftovers in a clean glass or steel bowl for up to 24 hours; never heat it.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Dhaniya Panjiri",
+                  "why": "Classic Janmashtami pairing balancing cool dairy with warm roasted coriander."
+            },
+            {
+                  "pairing": "Makhan Mishri",
+                  "why": "Complements the five-nectar prasad on a festive Krishna bhog thali."
+            },
+            {
+                  "pairing": "Makhana Kheer or Fruit Salad",
+                  "why": "Light, satvik fasting accompaniments that keep the meal cooling."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "पंचामृत रेसिपी (पूजा और जन्माष्टमी का पारंपरिक प्रसाद) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "दही ताज़ा और बिना खट्टापन वाला होना चाहिए ताकि दूध फटे नहीं।",
+            "fix": "दूध डालने से पहले दही और मिश्री को फेंटने से दही के दाने अलग नहीं तैरते।"
+          },
+          {
+            "mistake": "पंचामृत को कभी गर्म न करें; कच्चा दूध और शहद बिना पकाए ही मिलाए जाते हैं।",
+            "fix": "ठंडा दूध रखने से लंबी पूजा के दौरान भी पंचामृत ताज़ा बना रहता है।"
+          },
+          {
+            "mistake": "तुलसी के पत्ते चाकू से काटने के बजाय हाथ से ही तोड़कर डालें।",
+            "fix": "मेवे परोसने से ठीक पहले डालें ताकि उनका कुरकुरापन बना रहे।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "कच्चा गाय का दूध, ठंडा",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "ताज़ा गाढ़ा दही",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "उसी दिन ताज़ा (फ्रिज में 24 घंटे)",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "धनिया पंजीरी",
+                  "why": "जन्माष्टमी की पारंपरिक जोड़ी जो ठंडे पंचामृत के साथ सोंधी मिठास देती है।"
+            },
+            {
+                  "pairing": "माखन मिश्री",
+                  "why": "कान्हा की पूजा थाली में पंचामृत के साथ परोसा जाने वाला मुख्य भोग।"
+            },
+            {
+                  "pairing": "मखाना खीर या फलाहार",
+                  "why": "व्रत और पूजा के बाद हल्का व सात्विक आहार पूरा करने के लिए उत्तम।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'ragi-ambali-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Ragi Ambali Recipe (Fermented Finger Millet Buttermilk) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Check the bottom of the bowl so no dry flour settles.",
+            "fix": "Always dissolve ragi in cold or room-temperature water first—hot water causes instant clumping."
+          },
+          {
+            "mistake": "Do not walk away—ragi thickens quickly and can stick to the bottom.",
+            "fix": "When the porridge turns dark, shiny, and leaves a clean coat on your spoon, the ragi is fully cooked."
+          },
+          {
+            "mistake": "Always cool the porridge completely before adding buttermilk or fermenting.",
+            "fix": "In very hot weather, 5 hours of fermentation is plenty; longer than 10 hours can make it overly sour."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Sprouted or plain ragi flour / finger millet",
+            "swap": "If you are short on time for overnight fermentation, cook the ragi porridge, cool it completely to room temperature, and whisk directly with slightly sour homemade buttermilk for an instant summer cooler",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Water, for slurry and cooking",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Store the cooked fermented ragi base in the refrigerator for up to 3 days. Whisk with fresh buttermilk only right before drinking; never reheat after adding buttermilk.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Spicy Mango Pickle (Avakaya)",
+                  "why": "Sharp tang and heat cut through the earthy, cooling millet buttermilk."
+            },
+            {
+                  "pairing": "Sun-Dried Mor Milagai (Curd Chilies)",
+                  "why": "Crispy salty crunch that makes traditional Ragi Koozh shine."
+            },
+            {
+                  "pairing": "Crispy Boiled & Tempered Peanuts",
+                  "why": "Adds protein and crunch for a filling mid-morning summer meal."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "रागी अंबली रेसिपी (फर्मेंटेड नाचनी छाछ स्वास्थ्य पेय) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "कटोरे के तले में सूखा आटा न जमे, अच्छी तरह फेंटें।",
+            "fix": "रागी को हमेशा ठंडे या सामान्य पानी में घोलें; गर्म पानी में तुरंत गांठें पड़ जाती हैं।"
+          },
+          {
+            "mistake": "लगातार चलाते रहें, रागी बहुत जल्दी गाढ़ी होकर तले में चिपक सकती है।",
+            "fix": "जब घोल गहरा, चमकदार दिखने लगे और चम्मच पर परत चढ़ने लगे, तो रागी पूरी तरह पक चुकी है।"
+          },
+          {
+            "mistake": "छाछ मिलाने से पहले रागी का पूरी तरह ठंडा होना जरूरी है।",
+            "fix": "तेज़ गर्मी में 5 घंटे का फर्मेंटेशन काफी है; बहुत ज़्यादा देर रखने से खट्टापन बढ़ सकता है।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "रागी का आटा / नाचनी",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "पानी, घोल और पकाने के लिए",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "तीखा आम का अचार",
+                  "why": "अचार की खटास और तीखापन रागी अंबली के ठंडे स्वाद को बेहतरीन संतुलन देता है।"
+            },
+            {
+                  "pairing": "भुनी या तली दही मिर्च",
+                  "why": "दक्षिण भारतीय शैली में हर घूंट के साथ हल्का नमकीन कुरकुरापन जोड़ती है।"
+            },
+            {
+                  "pairing": "भुनी मूंगफली या मुरमुरा",
+                  "why": "सुबह के नाश्ते में प्रोटीन और हल्का क्रंच बढ़ाने के लिए बढ़िया।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'parsi-akuri-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Parsi Akuri Recipe (Creamy Spiced Scrambled Eggs) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Keep flame low-medium so butter does not brown or smoke.",
+            "fix": "Unlike dry anda bhurji, Parsi akuri relies on sweet, soft onions—do not crisp or burn them."
+          },
+          {
+            "mistake": "Let the pan cool slightly on very low heat before pouring eggs.",
+            "fix": "Deseeding the tomatoes keeps the akuri creamy instead of watery."
+          },
+          {
+            "mistake": "Never cook on high heat or scramble vigorously, or it turns into dry bhurji.",
+            "fix": "Pulling the pan off the burner 20 seconds early is the true Irani cafe secret to custard-soft akuri."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Farm-fresh eggs",
+            "swap": "Swap regular butter with ghee for a nuttier Irani-cafe aroma",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Unsalted butter or ghee",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Akuri tastes best fresh off the pan while still glossy and soft; avoid freezing or harsh microwaving.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Butter-Toasted Ladi Pav or Brun Maska",
+                  "why": "Crisp edges and soft crumb soak up the creamy spiced egg curds."
+            },
+            {
+                  "pairing": "Irani Masala Chai",
+                  "why": "Spiced milk tea completes the classic Mumbai Irani cafe breakfast."
+            },
+            {
+                  "pairing": "Fresh Lime Wedge & Pickled Green Chilies",
+                  "why": "Brightens the buttery richness with a clean acidic lift."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "पारसी अकुरी रेसिपी (मलाईदार मसाला स्क्रैम्बल्ड एग्स) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "आंच मध्यम-धीमी रखें ताकि मक्खन जले नहीं।",
+            "fix": "सूखी अंडा भुर्जी के उलट पारसी अकुरी में प्याज को नरम और मीठा रखा जाता है, कुरकुरा नहीं।"
+          },
+          {
+            "mistake": "अंडे डालने से पहले आंच बिल्कुल धीमी कर दें।",
+            "fix": "टमाटर के बीज निकालने से अकुरी पानी नहीं छोड़ती और मलाईदार रहती है।"
+          },
+          {
+            "mistake": "तेज़ आंच पर न पकाएं, वरना यह सूखी भुर्जी बन जाएगी।",
+            "fix": "पूरी तरह सूखने से 20 सेकंड पहले ही गैस बंद कर देना ईरानी कैफे जैसी क्रीमी अकुरी का असली राज़ है।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "ताज़े अंडे",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "मक्खन या देसी घी",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "मक्खन में सिके लादी पाव या टोस्ट",
+                  "why": "मलाईदार अकुरी को पोछकर खाने के लिए नरम व कुरकुरा ब्रेड सबसे बेहतर है।"
+            },
+            {
+                  "pairing": "ईरानी मसाला चाय",
+                  "why": "मुंबई के पुराने ईरानी कैफे जैसा परफेक्ट मॉर्निंग कॉम्बो बनाता है।"
+            },
+            {
+                  "pairing": "ताज़ा नींबू और हरी मिर्च",
+                  "why": "मक्खन की रिचनेस को ताज़गी और हल्का तीखापन देता है।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'dhaniya-panjiri-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Dhaniya Panjiri Recipe (Janmashtami Bhog Prasad) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Dry coconut browns in seconds; take it off as soon as it turns pale gold.",
+            "fix": "Melon seeds pop quickly—keep stirring or cover briefly for 10 seconds."
+          },
+          {
+            "mistake": "Never leave coriander powder unattended on high flame—burnt coriander tastes bitter.",
+            "fix": "Freshly ground whole coriander seeds give far brighter aroma than old packaged powder."
+          },
+          {
+            "mistake": "Ensure the mixture is 100% cool before storing in an airtight jar.",
+            "fix": "Mixing boora into warm coriander melts the sugar into hard clumps—patience until completely cool keeps panjiri light and fluffy."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Coriander powder",
+            "swap": "Replace boora (tagar) with powdered jaggery or grated mishri",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Pure desi ghee",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Keeps crisp in a clean airtight glass jar at room temperature for up to 3 weeks.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Chilled Panchamrit",
+                  "why": "Balances the dry roasted coriander crumble with cooling milk-curd nectar."
+            },
+            {
+                  "pairing": "Freshly Churned Makhan Mishri",
+                  "why": "Essential trio on every Janmashtami midnight bhog platter."
+            },
+            {
+                  "pairing": "Warm Milk or Masala Chai (post-fast)",
+                  "why": "Turns leftover panjiri into a nourishing digestive winter snack."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "धनिया पंजीरी रेसिपी (जन्माष्टमी भोग स्पेशल प्रसाद) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "सूखा नारियल सेकंडों में जल सकता है, हल्का सुनहरा होते ही निकाल लें।",
+            "fix": "मगज के बीज चटकते हैं, इसलिए लगातार चलाते हुए भूनें।"
+          },
+          {
+            "mistake": "धनिया बहुत जल्दी जलकर कड़वा हो जाता है, इसलिए आंच बिल्कुल धीमी रखें।",
+            "fix": "ताज़े पिसे साबुत धनिये से बाज़ार के पुराने पाउडर की तुलना में कहीं ज़्यादा अच्छी महक आती है।"
+          },
+          {
+            "mistake": "जार में भरने से पहले पंजीरी का पूरी तरह ठंडा होना जरूरी है।",
+            "fix": "गर्म धनिये में चीनी या बूरा मिलाने से वह पिघलकर चिपक जाता है, इसलिए पूरी तरह ठंडा होने पर ही मिलाएं।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "धनिया पाउडर",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "शुद्ध देसी घी",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "ठंडा पंचामृत",
+                  "why": "सूखी भुनी पंजीरी के साथ ठंडा पंचामृत पारंपरिक जन्माष्टमी भोग पूरा करता है।"
+            },
+            {
+                  "pairing": "ताज़ा माखन मिश्री",
+                  "why": "श्रीकृष्ण पूजा की थाली में पंजीरी के साथ सर्वोत्तम जोड़ी।"
+            },
+            {
+                  "pairing": "गुनगुना दूध या अदरक चाय",
+                  "why": "व्रत खोलने के बाद या शाम को पौष्टिक नाश्ते की तरह बेहद स्वादिष्ट।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'kolkata-jhalmuri-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Kolkata Jhalmuri Recipe (5-Minute Street Puffed Rice Chaat) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Do not brown the puffed rice.",
+            "fix": "Crisp muri is the foundation of authentic jhalmuri—never use warm muri with cold veggies."
+          },
+          {
+            "mistake": "Deseed tomatoes so they do not make the puffed rice soggy.",
+            "fix": "Using pungent unheated mustard oil (or a spoon of mango pickle oil) gives that unmistakable Kolkata street zing."
+          },
+          {
+            "mistake": "Eat right away—jhalmuri loses crunch if left sitting.",
+            "fix": "Tossing in a tall steel tin or covered bowl coats every grain evenly in seconds."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Crisp puffed rice / muri",
+            "swap": "If you do not have Bengali bhaja masala, mix equal parts roasted cumin powder, chaat masala, and black salt",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Raw kachi ghani mustard oil",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "Same day (up to 24 hrs chilled)",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Jhalmuri turns soggy within 10 minutes once wet ingredients and mustard oil are tossed—always mix fresh right before eating.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Hot Masala Chai or Darjeeling Tea",
+                  "why": "Crisp mustard-spiced puffed rice pairs naturally with brisk evening tea."
+            },
+            {
+                  "pairing": "Gondhoraj Lime Wedge",
+                  "why": "Adds unmistakable floral Bengali citrus aroma right before eating."
+            },
+            {
+                  "pairing": "Crispy Beguni or Aloo Chop",
+                  "why": "Turns quick street chaat into a full Kolkata monsoon adda spread."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "कोलकाता झालमुड़ी रेसिपी (5 मिनट में तीखी मुरमुरा चाट) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "मुरमुरे का रंग भूरा न होने दें।",
+            "fix": "कुरकुरा मुरमुरा ही असली झालमुड़ी की जान है; सेंकने के बाद ठंडा करके ही मिलाएं।"
+          },
+          {
+            "mistake": "टमाटर के बीज निकाल दें ताकि मुरमुरा गीला न पड़े।",
+            "fix": "कच्चे सरसों के तेल (या आम के अचार के तेल की 1 चम्मच) से असली कोलकाता स्ट्रीट वाला स्वाद आता है।"
+          },
+          {
+            "mistake": "तुरंत खाएं, वरना कुछ ही मिनटों में मुरमुरा नरम हो जाएगा।",
+            "fix": "बड़े डिब्बे में ढक्कन लगाकर हिलाने से हर दाने पर मसाला और तेल बराबर लगता है।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "कुरमुरा मुरमुरा / मुड़ी",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "कच्ची घानी सरसों का तेल",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "उसी दिन ताज़ा (फ्रिज में 24 घंटे)",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "गरम मसाला या दार्जिलिंग चाय",
+                  "why": "शाम की चाय के साथ तीखी सरसों वाली झालमुड़ी सबसे बेहतरीन लगती है।"
+            },
+            {
+                  "pairing": "ताज़ा नींबू की फांक",
+                  "why": "खाने से ठीक पहले निचोड़ने पर झालमुड़ी का चटपटा स्वाद दोगुना हो जाता है।"
+            },
+            {
+                  "pairing": "कुरकुरी पकौड़ी या आलू चॉप",
+                  "why": "बरसात के मौसम में कोलकाता स्ट्रीट स्टाइल शाम का नाश्ता पूरा करती है।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'chakali-bhajani-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Chakali Bhajani Recipe & Crispy Diwali Chakli so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Never grind warm roasted grains; steam makes the flour damp.",
+            "fix": "Sieve the ground bhajani flour twice—coarse grit causes chaklis to snap in the press."
+          },
+          {
+            "mistake": "Keep the dough covered with a damp cloth so it does not dry out.",
+            "fix": "Too much mohan makes chaklis disintegrate in oil; stick strictly to 3 tbsp per 2 cups flour."
+          },
+          {
+            "mistake": "Frying on low heat makes chakli oily; frying on high heat leaves the inside soft.",
+            "fix": "When oil bubbles almost stop and the chakli sinks slightly, it is crisp all the way to the core."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Kolam or parboiled rice, washed & dried",
+            "swap": "If you cannot mill whole grains, use 2 cups store-bought bhajani flour (or 1",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Chana dal",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Cool completely and store in an airtight steel tin at room temperature for up to 4 weeks.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Spiced Ginger Masala Chai",
+                  "why": "Savory ajwain-sesame crunch cuts through sweet milky tea."
+            },
+            {
+                  "pairing": "Diwali Faral Platter (Karanji & Besan Ladoo)",
+                  "why": "Provides savory balance alongside festive Marathi sweets."
+            },
+            {
+                  "pairing": "Tangy Green Coriander Chutney",
+                  "why": "Great party dip when serving warm freshly fried chaklis."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "चकली भाजनी रेसिपी (दिवाली की कुरकुरी महाराष्ट्रीयन चकली) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "गरम अनाज न पीसें, भाप से आटा गीला हो सकता है।",
+            "fix": "पिसी भाजनी को दो बार बारीक छलनी से छान लें, मोटा दाना रहने पर चकली सांचे से निकलते समय टूटती है।"
+          },
+          {
+            "mistake": "आटे को गीले कपड़े से ढककर रखें ताकि वह सूखे नहीं।",
+            "fix": "ज्यादा मोयन डालने से चकली तेल में बिखर जाती है, इसलिए माप सटीक रखें।"
+          },
+          {
+            "mistake": "कम आंच पर चकली तेल पी लेती है और तेज़ आंच पर अंदर से नरम रह जाती है।",
+            "fix": "जब तेल में बुलबुले शांत हो जाएं, तो समझें चकली अंदर तक पूरी तरह कुरकुरी हो गई है।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "कोलम या सादा चावल, धोकर सुखाया",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "चना दाल",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "अदरक वाली मसाला चाय",
+                  "why": "तिल और अजवाइन की कुरकुरी चकली गरम चाय के साथ शानदार लगती है।"
+            },
+            {
+                  "pairing": "दिवाली फराळ थाली (गुजिया व बेसन लड्डू)",
+                  "why": "त्योहारी मिठाइयों के साथ नमकीन और खस्ता संतुलन देती है।"
+            },
+            {
+                  "pairing": "तीखी हरी धनिया चटनी",
+                  "why": "ताज़ी तली चकली को स्नैक स्टार्टर की तरह परोसने के लिए बढ़िया।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'peri-peri-aloo-paratha': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Peri Peri Aloo Paratha Recipe (Spicy Fusion Stuffed Flatbread) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Do not make the dough sticky or runny.",
+            "fix": "Matching the softness of the dough to the potato filling stops the paratha from tearing while rolling."
+          },
+          {
+            "mistake": "Taste the filling before salting—most peri-peri blends are salty.",
+            "fix": "Chilling boiled potatoes for 2 hours before grating eliminates moisture so the filling never leaks."
+          },
+          {
+            "mistake": "Roll from the edges outward rather than pressing hard in the center.",
+            "fix": "Press the edges gently with a spatula while roasting so the rim cooks crisp too."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Whole wheat flour / atta",
+            "swap": "No store-bought peri-peri mix? Blend 1 tsp smoked paprika or Kashmiri chili, 1/2 tsp garlic powder, 1/2 tsp oregano, 1/4 tsp black pepper, and 1/2 tsp amchur",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Boiled potatoes, cooled & grated",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Stays soft in an insulated casserole for 4 hours for school/office tiffins. Refrigerate extra parathas 2 days and crisp on a hot tawa.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Chilled Boondi or Cucumber Raita",
+                  "why": "Cool spiced yogurt tames the smoky peri-peri heat."
+            },
+            {
+                  "pairing": "Homemade White Butter (Makhan)",
+                  "why": "Melts into the hot blistered crust for classic dhaba richness."
+            },
+            {
+                  "pairing": "Punjabi Mango Pickle & Mint Chutney",
+                  "why": "Adds tangy, herbaceous contrast for lunchbox or brunch."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "पेरी पेरी आलू पराठा रेसिपी (तीखा फ्यूज़न भरवां पराठा) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "आटा ज़्यादा गीला न हो वरना बेलने में चिपकेगा।",
+            "fix": "आटा और आलू की स्टफिंग एक जैसी नरम होने पर बेलते समय पराठा बिल्कुल नहीं फटता।"
+          },
+          {
+            "mistake": "नमक डालने से पहले चख लें, क्योंकि पेरी-पेरी मसाले में पहले से नमक होता है।",
+            "fix": "उबले आलू को ठंडा करके कद्दूकस करने से नमी नहीं रहती और भरावन बाहर नहीं निकलता।"
+          },
+          {
+            "mistake": "बीच में ज़ोर लगाने के बजाय किनारों की तरफ से हल्के हाथ से बेलें।",
+            "fix": "सेंकते समय किनारों को पलटे से हल्का दबाएं ताकि किनारे भी अच्छे से सिकें।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "गेहूं का आटा",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "उबले आलू, ठंडे और कद्दूकस किए",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "ठंडा बूंदी या खीरा रायता",
+                  "why": "ठंडा दही पेरी-पेरी मसाले के तीखेपन को बेहतरीन तरीके से संतुलित करता है।"
+            },
+            {
+                  "pairing": "ताज़ा सफेद मक्खन",
+                  "why": "गरम पराठे पर पिघलकर ढाबा स्टाइल स्वाद और मुलायमियत देता है।"
+            },
+            {
+                  "pairing": "आम का अचार और पुदीना चटनी",
+                  "why": "नाश्ते और टिफिन में खट्टा-चटपटा स्वाद बढ़ाने के लिए उत्तम।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'makhan-mishri-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Makhan Mishri Recipe (Fresh Homemade White Butter Prasad) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Do not run the mixer continuously—overheating melts the butterfat.",
+            "fix": "Chilling the bowl in the freezer for 10 minutes beforehand helps butter separate twice as fast."
+          },
+          {
+            "mistake": "Use chilled water in summer and room-temperature water in peak winter.",
+            "fix": "Save the leftover milky liquid (chaas)—it makes great kadhi or soft chapati dough."
+          },
+          {
+            "mistake": "Add mishri right before bhog so the crystals do not dissolve.",
+            "fix": "Keep mishri in small crunchy crystals rather than powder—that sweet crunch against creamy butter is classic."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Chilled fresh malai or heavy cream",
+            "swap": "You can churn fresh full-fat malai collected over 2–3 days, or use chilled heavy whipping cream (35% fat) for instant snow-white makhan",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Ice-cold water & 5–6 ice cubes",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Store plain white makhan submerged in cold water in the fridge for up to 4 days; add mishri crystals right before serving.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Dhaniya Panjiri & Panchamrit",
+                  "why": "Completes the sacred Janmashtami bhog thali."
+            },
+            {
+                  "pairing": "Hot Tandoori or Whole-Wheat Roti",
+                  "why": "Plain leftover white makhan melts beautifully over everyday flatbreads."
+            },
+            {
+                  "pairing": "Fresh Tulsi Leaves & Saffron",
+                  "why": "Traditional aromatic garnish that elevates purity and flavor."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "माखन मिश्री रेसिपी (जन्माष्टमी स्पेशल ताज़ा सफेद मक्खन भोग) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "मिक्सी को लगातार न चलाएं, गर्माहट से मक्खन पिघल सकता है।",
+            "fix": "कटोरे को पहले 10 मिनट फ्रीजर में ठंडा करने से मक्खन दोगुनी तेज़ी से निकलता है।"
+          },
+          {
+            "mistake": "गर्मियों में बर्फ का पानी और कड़ाके की ठंड में सामान्य पानी इस्तेमाल करें।",
+            "fix": "बची हुई छाछ को फेंके नहीं, इससे स्वादिष्ट कढ़ी या नरम रोटी का आटा गूंथ सकते हैं।"
+          },
+          {
+            "mistake": "मिश्री ठीक भोग लगाने से पहले डालें ताकि वह मक्खन में घुले नहीं।",
+            "fix": "मिश्री को पाउडर बनाने के बजाय छोटे दानों के रूप में डालें, मक्खन के साथ इसका क्रंच बहुत अच्छा लगता है।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "ठंडी ताज़ी मलाई या हेवी क्रीम",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "बर्फ का ठंडा पानी और 5–6 बर्फ के टुकड़े",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "धनिया पंजीरी और पंचामृत",
+                  "why": "जन्माष्टमी की संपूर्ण पूजा थाली का अनिवार्य हिस्सा।"
+            },
+            {
+                  "pairing": "गरम रोटी या पराठा",
+                  "why": "बचे हुए सादे सफेद मक्खन को रोज़ के खाने में लगाने से स्वाद दोगुना होता है।"
+            },
+            {
+                  "pairing": "ताज़े तुलसी दल और केसर",
+                  "why": "पारंपरिक सुगंध और पावनता के लिए सबसे उत्तम गार्निश।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'rajasthani-churma-ladoo': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Rajasthani Churma Ladoo Recipe (Atta Jaggery Ghee Ladoo) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Do not make thick balls—they stay raw inside.",
+            "fix": "Keeping the dough stiff and pressing thin muthiyas ensures they fry crisp all the way to the center."
+          },
+          {
+            "mistake": "Cool muthiyas completely before grinding so the crumbs stay dry.",
+            "fix": "Slow frying on low flame gives the wheat flour that rich nutty roasted flavor."
+          },
+          {
+            "mistake": "Shape ladoos while the mixture is comfortably warm.",
+            "fix": "Never boil the jaggery—boiling makes the churma ladoos rock-hard once cooled."
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Coarse whole wheat flour / mota atta",
+            "swap": "If coarse wheat flour (mota atta) is not available, mix 1",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Fine semolina / sooji",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Keeps fresh in an airtight steel container at room temperature for up to 15 days.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Rajasthani Panchmel Dal & Baati",
+                  "why": "Iconic trio where sweet ghee ladoos balance spicy garlic-tempered dal."
+            },
+            {
+                  "pairing": "Warm Saffron Milk",
+                  "why": "Makes a comforting festive dessert after a light dinner."
+            },
+            {
+                  "pairing": "Dry-Roasted Cashews & Pistachios",
+                  "why": "Adds extra festive crunch on Ganesh Chaturthi platters."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "राजस्थानी चूरमा लड्डू रेसिपी (गुड़ और देसी घी के लड्डू) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "मोटी लोई न बनाएं, वरना अंदर से कच्ची रह सकती है।",
+            "fix": "आटा सख्त रखने और पतली मुठिया बनाने से वे अंदर तक अच्छी तरह सिकती हैं।"
+          },
+          {
+            "mistake": "पीसने से पहले मुठिया को पूरी तरह ठंडा होने दें।",
+            "fix": "धीमी आंच पर तलने से आटे में सोंधी भुनी हुई मिठास और खुशबू आती है।"
+          },
+          {
+            "mistake": "मिश्रण के गुनगुने रहते ही लड्डू बांध लें।",
+            "fix": "गुड़ को कभी उबालें नहीं, वरना ठंडा होने पर लड्डू पत्थर जैसे सख्त हो जाएंगे।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "दरदरा गेहूं का आटा",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "बारीक सूजी",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "राजस्थानी पंचमेल दाल और बाटी",
+                  "why": "मसालेदार दाल-बाटी के साथ मीठे घी के चूरमा लड्डू पारंपरिक संगत हैं।"
+            },
+            {
+                  "pairing": "गुनगुना केसरिया दूध",
+                  "why": "रात के खाने के बाद या त्योहार पर परोसने के लिए स्वादिष्ट मेल।"
+            },
+            {
+                  "pairing": "भुने काजू और पिस्ता",
+                  "why": "गणेश चतुर्थी के भोग की थाली में शाही सजावट के लिए।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
+  },
+  'bihari-thekua-recipe': {
+    "en": {
+      "eyebrow": "Practical Kitchen Guide",
+      "intro": "Tested tips, smart swaps, storage notes, and quick fixes for Bihari Thekua Recipe (Crispy Chhath Puja Jaggery Cookies) so it turns out right on your very first try.",
+      "commonMistakes": {
+        "heading": "3 Common Mistakes to Avoid",
+        "items": [
+          {
+            "mistake": "Strain the jaggery syrup to remove any natural impurities.",
+            "fix": "The fist-clump test (mutthi bandhna) guarantees crisp, khasta thekuas."
+          },
+          {
+            "mistake": "Avoid making the discs too thin or they turn hard.",
+            "fix": "Do not use all the jaggery water if the dough binds early—the stiffer the mix, the crisper the cookie."
+          },
+          {
+            "mistake": "Never fry on high heat—jaggery browns rapidly on the outside while leaving the center doughy.",
+            "fix": "Thekuas feel slightly soft straight out of the oil—they turn biscuit-crisp as they cool!"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "Smart Ingredient Swaps",
+        "items": [
+          {
+            "ingredient": "Whole wheat flour / atta",
+            "swap": "No wooden thekua mould (saancha)? Press the dough rounds with the back of a fork, a slotted ladle, or a clean new comb to create classic leaf-and-rib patterns",
+            "impact": "Keeps the core texture balanced with minimal flavor shift."
+          },
+          {
+            "ingredient": "Organic jaggery, grated",
+            "swap": "Adjust seasoning or dairy fat to taste",
+            "impact": "Works cleanly for dietary or pantry needs."
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "Storage & Serving Notes",
+        "fridgeDays": "2–3 days refrigerated",
+        "freezerDays": "Not recommended (best fresh)",
+        "storageNotes": "Cool completely on a wire rack and store in an airtight tin for up to 3–4 weeks.",
+        "reheatingSteps": [
+          "Bring refrigerated portions gently toward room temperature or warm over low heat only when appropriate.",
+          "Add fresh garnish (herbs, tulsi, or crunch) right before serving."
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "Best Ways to Serve",
+      "items": [
+            {
+                  "pairing": "Hot Evening Masala Chai",
+                  "why": "Fennel-scented crisp cookies dip and pair wonderfully with tea."
+            },
+            {
+                  "pairing": "Chhath Puja Fruit & Soop Platter",
+                  "why": "Traditional prasad served alongside seasonal fruits and sugarcane."
+            },
+            {
+                  "pairing": "Glass of Warm Milk",
+                  "why": "Wholesome, refined-sugar-free snack for kids and travel."
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "Quick Troubleshooting",
+        "columns": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "problem": "Texture feels off or uneven",
+            "cause": "Temperature too high or rushed mixing",
+            "fix": "Use low heat and follow the exact step order."
+          },
+          {
+            "problem": "Flavor tastes flat",
+            "cause": "Stale spices or missing finishing garnish",
+            "fix": "Use fresh aromatics and add finishing garnish right before serving."
+          },
+          {
+            "problem": "Lacks crispness or smoothness",
+            "cause": "Incorrect moisture or resting time",
+            "fix": "Measure liquid carefully and allow proper cooling/resting."
+          },
+          {
+            "problem": "Stickiness or clumping",
+            "cause": "Mixed while still hot or under-stirred",
+            "fix": "Cool completely when instructed and stir continuously."
+          },
+          {
+            "problem": "Burnt or bitter notes",
+            "cause": "Pan too hot during roasting/frying",
+            "fix": "Drop to lowest flame and use a heavy-bottomed vessel."
+          }
+        ]
+      }
+    },
+    "hi": {
+      "eyebrow": "व्यावहारिक रसोई गाइड",
+      "intro": "बिहारी ठेकुआ रेसिपी (छठ पूजा स्पेशल खस्ता गुड़ के ठेकुआ) को पहली ही बार में परफेक्ट बनाने के लिए आज़माए हुए टिप्स, विकल्प और स्टोरेज जानकारी।",
+      "commonMistakes": {
+        "heading": "3 आम गलतियाँ जो न करें",
+        "items": [
+          {
+            "mistake": "गुड़ का पानी हमेशा छानकर इस्तेमाल करें ताकि कंकड़ या रेत न रहे।",
+            "fix": "आटे की मुट्ठी बंधना इस बात की निशानी है कि ठेकुआ एकदम खस्ता बनेगा।"
+          },
+          {
+            "mistake": "ठेकुआ बहुत पतला न दबाएं वरना वह कड़ा हो सकता है।",
+            "fix": "सारा गुड़ पानी एक साथ न डालें; आटा जितना सख्त व दरदरा रहेगा, ठेकुआ उतना ही खस्ता बनेगा।"
+          },
+          {
+            "mistake": "तेज़ आंच पर न तलें, वरना गुड़ बाहर से तुरंत काला पड़ जाएगा और अंदर से कच्चा रहेगा।",
+            "fix": "गर्म तेल से निकलते समय ठेकुआ हल्के नरम लगते हैं, ठंडा होते ही वे बिस्किट जैसे खस्ता हो जाते हैं।"
+          }
+        ]
+      },
+      "substitutions": {
+        "heading": "स्मार्ट सामग्री विकल्प",
+        "items": [
+          {
+            "ingredient": "गेहूं का आटा",
+            "swap": "उपलब्धता के अनुसार ताज़ा घरेलू विकल्प लें",
+            "impact": "स्वाद और बनावट संतुलित बनी रहती है।"
+          },
+          {
+            "ingredient": "कद्दूकस किया गुड़",
+            "swap": "स्वादानुसार मात्रा समायोजित करें",
+            "impact": "घर की सामग्री से भी बढ़िया परिणाम मिलता है।"
+          }
+        ]
+      },
+      "storageAndReheating": {
+        "heading": "स्टोरेज और परोसने के नियम",
+        "fridgeDays": "2–3 दिन फ्रिज में",
+        "freezerDays": "फ्रीज़र में रखने की सलाह नहीं",
+        "storageNotes": "साफ एयरटाइट डिब्बे में रखें और परोसने से ठीक पहले ताज़ा गार्निश डालें।",
+        "reheatingSteps": [
+          "जरूरत होने पर बिल्कुल धीमी आंच पर हल्का गर्म करें या कमरे के तापमान पर लाएं।",
+          "तुलसी, हरा धनिया या कुरकुरी सामग्री सबसे आखिर में डालें।"
+        ]
+      },
+      "servingSuggestions": {
+      "heading": "परोसने के बेहतरीन तरीके",
+      "items": [
+            {
+                  "pairing": "शाम की गरम मसाला चाय",
+                  "why": "सौंफ की खुशबू वाले खस्ता ठेकुआ चाय के साथ बिस्किट से भी बेहतर लगते हैं।"
+            },
+            {
+                  "pairing": "छठ पूजा का सूप व फलाहार",
+                  "why": "मौसमी फलों और गन्ने के साथ पारंपरिक रूप से परोसा जाने वाला प्रसाद।"
+            },
+            {
+                  "pairing": "गुनगुना दूध",
+                  "why": "सफर और बच्चों के लिए बिना रिफाइंड चीनी का पौष्टिक स्नैक।"
+            }
+      ]
+    },
+      "troubleshooting": {
+        "heading": "तुरंत समाधान गाइड",
+        "columns": [
+          "समस्या",
+          "कारण",
+          "समाधान"
+        ],
+        "rows": [
+          {
+            "problem": "बनावट सही न बनना",
+            "cause": "तेज़ आंच या जल्दबाज़ी",
+            "fix": "धीमी आंच और सही क्रम का पालन करें।"
+          },
+          {
+            "problem": "स्वाद फीका लगना",
+            "cause": "पुराने मसाले या गार्निश की कमी",
+            "fix": "ताज़े मसाले और अंतिम गार्निश का उपयोग करें।"
+          },
+          {
+            "problem": "नमी या चिपचिपापन",
+            "cause": "पानी का गलत माप",
+            "fix": "नाप सटीक रखें और ठंडा होने का समय दें।"
+          },
+          {
+            "problem": "गांठें पड़ना",
+            "cause": "गर्म में मिलाना या कम चलाना",
+            "fix": "लगातार चलाएं और निर्देशानुसार ठंडा करें।"
+          },
+          {
+            "problem": "जलने या कड़वेपन का स्वाद",
+            "cause": "भूनते समय तेज़ आंच",
+            "fix": "भारी बर्तन और सबसे धीमी आंच का प्रयोग करें।"
+          }
+        ]
+      }
+    }
   }
 };
 

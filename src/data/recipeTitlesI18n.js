@@ -82,7 +82,17 @@ export const SLUG_TO_EN_TITLE = {
   'royal-shahi-pulao': 'Shahi Vegetable Pulao (Nawabi Saffron Rice)',
   'tikka-dum-biryani': 'Paneer Tikka Dum Biryani Recipe (Smoky & Layered)',
   'imli-ki-chutney': 'Imli Ki Chutney Recipe (Sweet & Tangy Saunth)',
-  'malai-kofta-curry': 'Malai Kofta Curry Recipe (Restaurant Style)'
+  'malai-kofta-curry': 'Malai Kofta Curry Recipe (Restaurant Style)',
+  'panchamrit-recipe': "Panchamrit Recipe (Authentic 5-Ingredient Puja Prasad)",
+  'ragi-ambali-recipe': "Ragi Ambali Recipe (Fermented Finger Millet Buttermilk)",
+  'parsi-akuri-recipe': "Parsi Akuri Recipe (Creamy Spiced Scrambled Eggs)",
+  'dhaniya-panjiri-recipe': "Dhaniya Panjiri Recipe (Janmashtami Bhog Prasad)",
+  'kolkata-jhalmuri-recipe': "Kolkata Jhalmuri Recipe (5-Minute Street Puffed Rice Chaat)",
+  'chakali-bhajani-recipe': "Chakali Bhajani Recipe & Crispy Diwali Chakli",
+  'peri-peri-aloo-paratha': "Peri Peri Aloo Paratha Recipe (Spicy Fusion Stuffed Flatbread)",
+  'makhan-mishri-recipe': "Makhan Mishri Recipe (Fresh Homemade White Butter Prasad)",
+  'rajasthani-churma-ladoo': "Rajasthani Churma Ladoo Recipe (Atta Jaggery Ghee Ladoo)",
+  'bihari-thekua-recipe': "Bihari Thekua Recipe (Crispy Chhath Puja Jaggery Cookies)"
 };
 
 export const SLUG_TO_HI_TITLE = {
@@ -155,7 +165,17 @@ export const SLUG_TO_HI_TITLE = {
   'royal-shahi-pulao': 'शाही वेज पुलाव (नवाबी केसरिया चावल)',
   'tikka-dum-biryani': 'पनीर टिक्का दम बिरयानी (स्मोकी लेयर्ड राइस)',
   'imli-ki-chutney': 'इमली की चटनी (खट्टी-मीठी सोंठ)',
-  'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)'
+  'malai-kofta-curry': 'मलाई कोफ्ता करी (रेस्टोरेंट स्टाइल)',
+  'panchamrit-recipe': "पंचामृत रेसिपी (पूजा और जन्माष्टमी का पारंपरिक प्रसाद)",
+  'ragi-ambali-recipe': "रागी अंबली रेसिपी (फर्मेंटेड नाचनी छाछ स्वास्थ्य पेय)",
+  'parsi-akuri-recipe': "पारसी अकुरी रेसिपी (मलाईदार मसाला स्क्रैम्बल्ड एग्स)",
+  'dhaniya-panjiri-recipe': "धनिया पंजीरी रेसिपी (जन्माष्टमी भोग स्पेशल प्रसाद)",
+  'kolkata-jhalmuri-recipe': "कोलकाता झालमुड़ी रेसिपी (5 मिनट में तीखी मुरमुरा चाट)",
+  'chakali-bhajani-recipe': "चकली भाजनी रेसिपी (दिवाली की कुरकुरी महाराष्ट्रीयन चकली)",
+  'peri-peri-aloo-paratha': "पेरी पेरी आलू पराठा रेसिपी (तीखा फ्यूज़न भरवां पराठा)",
+  'makhan-mishri-recipe': "माखन मिश्री रेसिपी (जन्माष्टमी स्पेशल ताज़ा सफेद मक्खन भोग)",
+  'rajasthani-churma-ladoo': "राजस्थानी चूरमा लड्डू रेसिपी (गुड़ और देसी घी के लड्डू)",
+  'bihari-thekua-recipe': "बिहारी ठेकुआ रेसिपी (छठ पूजा स्पेशल खस्ता गुड़ के ठेकुआ)"
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
@@ -228,7 +248,17 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'royal-shahi-pulao': 'नवाबी दावतों जैसा शाही वेज पुलाव। पुराने बासमती चावल की परतों में केसरिया दूध, देसी घी में तली बरिस्ता, कुरकुरे काजू-किशमिश, मुलायम पनीर और रंग-बिरंगी सब्जियों की शाही खुशबू।',
   'tikka-dum-biryani': 'रेस्टोरेंट स्टाइल पनीर टिक्का दम बिरयानी घर पर। तवे पर सेके स्मोकी मसाला पनीर, 70% उबले केसरिया बासमती चावल, तली प्याज और पुदीने की परतें, फिर धीमी दम आंच पर सीलबंद पकाई गई।',
   'imli-ki-chutney': 'समोसा, कचौरी, आलू टिक्की और दही भल्ले का स्वाद दोगुना करने वाली चमकदार खट्टी-मीठी इमली की चटनी। इमली, गुड़, भुना जीरा, सौंफ और सोंठ से बनी बाज़ार जैसी सोंठ चटनी।',
-  'malai-kofta-curry': 'शादियों और रेस्टोरेंट जैसी मलाई कोफ्ता करी। काजू-किशमिश भरी मुलायम पनीर-आलू की कोफ्तियां, मखमली टमाटर-काजू की मखनी ग्रेवी, ताज़ी मलाई और कसूरी मेथी की भीनी खुशबू।'
+  'malai-kofta-curry': 'शादियों और रेस्टोरेंट जैसी मलाई कोफ्ता करी। काजू-किशमिश भरी मुलायम पनीर-आलू की कोफ्तियां, मखमली टमाटर-काजू की मखनी ग्रेवी, ताज़ी मलाई और कसूरी मेथी की भीनी खुशबू।',
+  'panchamrit-recipe': "पंचामृत पूजा, सत्यनारायण कथा और जन्माष्टमी का सबसे पवित्र पांच-अमृत प्रसाद है। कच्चे गाय के दूध, ताज़े दही, शुद्ध देसी घी, शहद और मिश्री से बिना गैस जलाए सिर्फ 5 मिनट में तैयार होता है, जिसे तुलसी दल और सूखे मेवों से सजाया जाता है।",
+  'ragi-ambali-recipe': "रागी अंबली (जिसे रागी कूज़ या नाचनी अंबली भी कहते हैं) दक्षिण भारत का बेहद पौष्टिक और पेट को ठंडा रखने वाला प्रोबायोटिक पेय है। रागी के आटे को पकाकर रात भर फर्मेंट किया जाता है और फिर ठंडी छाछ, छोटे प्याज, करी पत्ते और भुने जीरे के साथ परोसा जाता है।",
+  'parsi-akuri-recipe': "मुंबई के मशहूर ईरानी कैफे स्टाइल पारसी अकुरी—मक्खन में भुने मीठे प्याज, जीरा, अदरक-लहसुन, टमाटर और ताज़ा धनिये के साथ धीमी आंच पर बने बेहद नरम और मलाईदार मसाला अंडे। मक्खन लगे गरम पाव के साथ परोसें।",
+  'dhaniya-panjiri-recipe': "जन्माष्टमी का पारंपरिक धनिया पंजीरी प्रसाद—शुद्ध देसी घी में धीमी आंच पर भुना ताज़ा धनिया पाउडर, कुरकुरे मखाने, खरबूजे के बीज, बादाम, काजू, सूखा नारियल और बूरा चीनी से बना खुशबूदार व व्रत-अनुकूल भोग।",
+  'kolkata-jhalmuri-recipe': "कोलकाता के स्ट्रीट स्टाइल जैसी तीखी और चटपटी झालमुड़ी घर पर 5 मिनट में बनाएं—कुरमुरा मुरमुरा, कच्ची घानी सरसों के तेल की झन्नाटेदार महक, भुना भाजा मसाला, मूंगफली, चनाचूर, उबले आलू, प्याज और नींबू का लाजवाब मेल।",
+  'chakali-bhajani-recipe': "असली महाराष्ट्रीयन चकली भाजनी रेसिपी—चावल, चना दाल, उड़द दाल, मूंग दाल, जीरा और साबुत धनिये को भूनकर पिसे आटे से बनी दिवाली स्पेशल कुरकुरी, खस्ता और बिना तेल सोखे बनने वाली स्पाइरल चकली।",
+  'peri-peri-aloo-paratha': "गेहूं के आटे से बना कुरकुरा पेरी पेरी आलू पराठा, जिसमें भरी है चटपटे पेरी-पेरी मसाले, भुने जीरे, अमचूर और ताज़े हरे धनिये वाली आलू की स्टफिंग। तवे पर मक्खन या घी के साथ सुनहरा सेंककर दही व अचार के साथ परोसें।",
+  'makhan-mishri-recipe': "मथुरा-वृंदावन और जन्माष्टमी का पारंपरिक माखन मिश्री भोग—ठंडी मलाई या क्रीम को बर्फ के टुकड़ों के साथ 10 मिनट फेंटकर निकाले गए रुई जैसे सफेद मक्खन में धागे वाली मिश्री, केसर, पिस्ता और तुलसी दल का दिव्य प्रसाद।",
+  'rajasthani-churma-ladoo': "असली राजस्थानी चूरमा लड्डू—दरदरे गेहूं के आटे और सूजी की मुठिया को शुद्ध देसी घी में सुनहरा तलकर दरदरा पीसा जाता है, फिर पिघले गुड़, इलायची, जायफल और सफेद खसखस के साथ गोल लड्डू बांधे जाते हैं।",
+  'bihari-thekua-recipe': "छठ पूजा का पारंपरिक बिहारी ठेकुआ—बाहर से खस्ता और अंदर से बिस्किट जैसा मुलायम। गेहूं के आटे, शुद्ध गुड़, सौंफ, सूखे नारियल, इलायची और देसी घी के मोयन से बना यह प्रसाद सफर के लिए भी महीनों ताज़ा रहता है।"
 };
 
 export function getCleanRecipeTitle(recipe, lang = 'en') {

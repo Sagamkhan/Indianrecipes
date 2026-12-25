@@ -11669,6 +11669,1818 @@ const RAW_RECIPES = [
       'पायसम कितने दिन चलता है? बंद डिब्बे में फ्रिज में 2 दिन। गरम दूध के साथ धीरे गर्म करें; नारियल दूध के बाद उबालें नहीं।'
     ]
   },
+  {
+    "id": "rec-panchamrit-recipe",
+    "slug": "panchamrit-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Panchamrit Recipe (Authentic 5-Ingredient Puja Prasad)",
+    "title_hi": "पंचामृत रेसिपी (पूजा और जन्माष्टमी का पारंपरिक प्रसाद)",
+    "cuisine_region": "Pan-Indian",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten-Free",
+      "Satvik",
+      "No-Cook"
+    ],
+    "category_label": "Festive Prasad & Drinks",
+    "difficulty": "Easy",
+    "prep_time_mins": 3,
+    "cook_time_mins": 2,
+    "cook_time_display": "2 min",
+    "total_time_mins": 5,
+    "servings": 4,
+    "calories": 145,
+    "protein_g": 3,
+    "carbs_g": 18,
+    "fat_g": 7,
+    "fiber_g": 1,
+    "featured_today": true,
+    "festival_tags": [
+      "Janmashtami",
+      "Satyanarayan Puja",
+      "Navratri",
+      "Celebration"
+    ],
+    "image_url": "/images/recipes/panchamrit-recipe.webp",
+    "og_image_url": "/images/recipes/panchamrit-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Panchamrit is the sacred five-nectar Indian puja prasad made in 5 minutes with raw cow milk, fresh curd, pure desi ghee, wild honey, and mishri or jaggery, finished with aromatic tulsi leaves and dry fruits. No cooking needed—just gentle whisking for a silky, balanced prasad.",
+    "description_hi": "पंचामृत पूजा, सत्यनारायण कथा और जन्माष्टमी का सबसे पवित्र पांच-अमृत प्रसाद है। कच्चे गाय के दूध, ताज़े दही, शुद्ध देसी घी, शहद और मिश्री से बिना गैस जलाए सिर्फ 5 मिनट में तैयार होता है, जिसे तुलसी दल और सूखे मेवों से सजाया जाता है।",
+    "substitution_tip": "Use grated organic jaggery instead of rock sugar (mishri) for a caramel note. For a dairy-free offering, swap cow milk and curd with thick almond milk and coconut yogurt, though traditional temple panchamrit always uses fresh cow dairy.",
+    "finishing_notes": {
+      "best_served_with": "Freshly torn tulsi (holy basil) leaves placed on top right before bhog offering, alongside Dhaniya Panjiri or Makhana Kheer.",
+      "storage_and_reheating": "Panchamrit is best consumed fresh on the same day. Refrigerate leftovers in a clean glass or steel bowl for up to 24 hours; never heat it."
+    },
+    "ingredients": [
+      {
+        "name_en": "Raw cow milk, chilled (1/2 cup, 120 ml)",
+        "name_hi": "कच्चा गाय का दूध, ठंडा (1/2 कप, 120 मिली)",
+        "quantity": 120,
+        "unit": "ml",
+        "cost_name": "milk",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Fresh thick curd / dahi (2 tbsp, 30 g)",
+        "name_hi": "ताज़ा गाढ़ा दही (2 बड़े चम्मच, 30 ग्राम)",
+        "quantity": 30,
+        "unit": "g",
+        "cost_name": "curd",
+        "cost_unit": "g",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Pure cow desi ghee (1 tsp, 5 ml)",
+        "name_hi": "शुद्ध गाय का देसी घी (1 छोटा चम्मच, 5 मिली)",
+        "quantity": 5,
+        "unit": "ml",
+        "cost_name": "ghee",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Raw honey (1 tbsp, 15 ml)",
+        "name_hi": "शुद्ध शहद (1 बड़ा चम्मच, 15 मिली)",
+        "quantity": 15,
+        "unit": "ml",
+        "cost_name": "honey",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Powdered mishri / rock sugar (2 tbsp, 25 g)",
+        "name_hi": "पिसी हुई मिश्री (2 बड़े चम्मच, 25 ग्राम)",
+        "quantity": 25,
+        "unit": "g",
+        "cost_name": "sugar",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Slivered almonds, cashews & raisins (2 tbsp, 20 g)",
+        "name_hi": "कटे बादाम, काजू और किशमिश (2 बड़े चम्मच, 20 ग्राम)",
+        "quantity": 20,
+        "unit": "g",
+        "cost_name": "almonds",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Fresh tulsi (holy basil) leaves (6–8 leaves)",
+        "name_hi": "ताज़े तुलसी के पत्ते (6–8 पत्ते)",
+        "quantity": 8,
+        "unit": "piece",
+        "cost_name": "tulsi",
+        "cost_unit": "piece",
+        "category": "Herbs"
+      },
+      {
+        "name_en": "Saffron strands & green cardamom pinch (optional)",
+        "name_hi": "केसर के धागे और चुटकी इलायची पाउडर",
+        "quantity": 1,
+        "unit": "tsp",
+        "cost_name": "cardamom",
+        "cost_unit": "tsp",
+        "category": "Spices"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 4 servings in India as of December 2026: about ₹45–₹75. Pure cow ghee, honey, and slivered nuts make up most of the cost.",
+    "cost_estimate_hi": "4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹45–₹75। मुख्य खर्च शुद्ध देसी घी, शहद और मेवों का है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Whisk curd, mishri and honey smooth",
+        "title_hi": "दही, मिश्री और शहद को चिकना फेंटें",
+        "time_display": "2 mins prep",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "In a clean silver, brass, or glass bowl, whisk the fresh thick curd with powdered mishri and raw honey until completely lump-free and glossy.",
+        "instruction_hi": "एक साफ चांदी, पीतल या कांच के बर्तन में ताज़ा दही, पिसी मिश्री और शहद डालकर बिना किसी गांठ के चिकना होने तक फेंटें।",
+        "tip_en": "Whisking the curd with mishri before adding milk prevents tiny white curd flecks from floating.",
+        "tip_hi": "दूध डालने से पहले दही और मिश्री को फेंटने से दही के दाने अलग नहीं तैरते।",
+        "caution_en": "Use fresh, non-sour curd so the milk does not curdle.",
+        "caution_hi": "दही ताज़ा और बिना खट्टापन वाला होना चाहिए ताकि दूध फटे नहीं।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Pour chilled milk and desi ghee",
+        "title_hi": "कच्चा दूध और देसी घी मिलाएं",
+        "time_display": "2 mins mixing",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "Slowly pour in the chilled raw cow milk while stirring gently. Add pure desi ghee and cardamom powder, mixing until the five nectars blend smoothly.",
+        "instruction_hi": "धीरे-धीरे ठंडा कच्चा गाय का दूध डालते हुए हल्के हाथ से चलाएं। अब शुद्ध देसी घी और चुटकी भर इलायची पाउडर मिलाएं।",
+        "tip_en": "Chilled milk keeps the panchamrit refreshing and prevents souring during long pujas.",
+        "tip_hi": "ठंडा दूध रखने से लंबी पूजा के दौरान भी पंचामृत ताज़ा बना रहता है।",
+        "caution_en": "Never boil or warm panchamrit; raw milk and honey should remain unheated.",
+        "caution_hi": "पंचामृत को कभी गर्म न करें; कच्चा दूध और शहद बिना पकाए ही मिलाए जाते हैं।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Garnish with nuts, saffron and tulsi",
+        "title_hi": "मेवे, केसर और तुलसी दल से सजाएं",
+        "time_display": "1 min finishing",
+        "heat_level": "No Heat",
+        "timer_seconds": 60,
+        "instruction_en": "Fold in slivered almonds, cashews, raisins, and saffron strands. Place fresh washed tulsi leaves on top just before offering bhog.",
+        "instruction_hi": "कटे बादाम, काजू, किशमिश और केसर के धागे मिलाएं। भोग लगाने से ठीक पहले ऊपर से ताज़े धुले तुलसी के पत्ते रखें।",
+        "tip_en": "Add dry fruits right before serving so they keep a pleasant crunch.",
+        "tip_hi": "मेवे परोसने से ठीक पहले डालें ताकि उनका कुरकुरापन बना रहे।",
+        "caution_en": "Tear tulsi leaves gently by hand rather than cutting with a knife.",
+        "caution_hi": "तुलसी के पत्ते चाकू से काटने के बजाय हाथ से ही तोड़कर डालें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "⏱️ 5-Min Prasad"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "What are the 5 ingredients in Panchamrit? The five traditional nectars are raw cow milk (doodh), fresh curd (dahi), pure desi ghee, raw honey (shahad), and rock sugar (mishri) or jaggery.",
+      "Why is raw milk used in Panchamrit? In traditional puja rituals, unboiled raw cow milk symbolizes purity and natural nourishment; if raw milk is unavailable, use chilled boiled milk cooled completely.",
+      "Can we add tulsi leaves to Panchamrit? Yes, fresh tulsi leaves are considered essential in Satyanarayan Puja and Janmashtami Panchamrit offerings.",
+      "How long can Panchamrit be kept? It is best served fresh within 2 to 4 hours; if refrigerated in a clean glass bowl, consume within 24 hours."
+    ],
+    "faqs_hi": [
+      "पंचामृत में कौन सी 5 चीजें पड़ती हैं? इसमें कच्चा गाय का दूध, ताज़ा दही, शुद्ध देसी घी, शहद और मिश्री (या गुड़) ये पांच अमृत डाले जाते हैं।",
+      "पंचामृत में कच्चा दूध क्यों इस्तेमाल होता है? पूजा शास्त्रों में बिना उबले गाय के दूध को शुद्ध माना जाता है; यदि कच्चा दूध न मिले तो उबालकर पूरी तरह ठंडा किया दूध लें।",
+      "क्या पंचामृत में तुलसी डालना जरूरी है? जी हाँ, सत्यनारायण पूजा और जन्माष्टमी के भोग में तुलसी दल डालना शुभ माना जाता है।",
+      "पंचामृत कितने समय तक रख सकते हैं? इसे ताज़ा 2–4 घंटे में ग्रहण करना सबसे उत्तम है; फ्रिज में कांच के बर्तन में 24 घंटे तक रखा जा सकता है।"
+    ]
+  },
+  {
+    "id": "rec-ragi-ambali-recipe",
+    "slug": "ragi-ambali-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Ragi Ambali Recipe (Fermented Finger Millet Buttermilk)",
+    "title_hi": "रागी अंबली रेसिपी (फर्मेंटेड नाचनी छाछ स्वास्थ्य पेय)",
+    "cuisine_region": "Karnataka & South India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten-Free",
+      "Probiotic",
+      "Gut-Healthy"
+    ],
+    "category_label": "Healthy Breakfast & Drinks",
+    "difficulty": "Easy",
+    "prep_time_mins": 10,
+    "cook_time_mins": 12,
+    "cook_time_display": "12 min",
+    "total_time_mins": 22,
+    "servings": 2,
+    "calories": 135,
+    "protein_g": 5,
+    "carbs_g": 24,
+    "fat_g": 2,
+    "fiber_g": 4,
+    "featured_today": true,
+    "festival_tags": [
+      "Summer Cooler",
+      "Everyday Healthy",
+      "Morning Breakfast"
+    ],
+    "image_url": "/images/recipes/ragi-ambali-recipe.webp",
+    "og_image_url": "/images/recipes/ragi-ambali-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Ragi Ambali (also called Ragi Koozh or Nachni Ambali) is a cooling South Indian probiotic drink made by cooking finger millet flour into a smooth porridge, fermenting it overnight, and whisking it with chilled spiced buttermilk, shallots, curry leaves, and roasted cumin.",
+    "description_hi": "रागी अंबली (जिसे रागी कूज़ या नाचनी अंबली भी कहते हैं) दक्षिण भारत का बेहद पौष्टिक और पेट को ठंडा रखने वाला प्रोबायोटिक पेय है। रागी के आटे को पकाकर रात भर फर्मेंट किया जाता है और फिर ठंडी छाछ, छोटे प्याज, करी पत्ते और भुने जीरे के साथ परोसा जाता है।",
+    "substitution_tip": "If you are short on time for overnight fermentation, cook the ragi porridge, cool it completely to room temperature, and whisk directly with slightly sour homemade buttermilk for an instant summer cooler.",
+    "finishing_notes": {
+      "best_served_with": "Chilled or at room temperature in an earthen clay cup with a side of spicy mango pickle or crispy sun-dried mor milagai.",
+      "storage_and_reheating": "Store the cooked fermented ragi base in the refrigerator for up to 3 days. Whisk with fresh buttermilk only right before drinking; never reheat after adding buttermilk."
+    },
+    "ingredients": [
+      {
+        "name_en": "Sprouted or plain ragi flour / finger millet (1/3 cup, 45 g)",
+        "name_hi": "रागी का आटा / नाचनी (1/3 कप, 45 ग्राम)",
+        "quantity": 45,
+        "unit": "g",
+        "cost_name": "ragi flour",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Water, for slurry and cooking (2 cups, 480 ml)",
+        "name_hi": "पानी, घोल और पकाने के लिए (2 कप, 480 मिली)",
+        "quantity": 480,
+        "unit": "ml",
+        "cost_name": "water",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Thick fresh buttermilk / chaas (1.5 cups, 360 ml)",
+        "name_hi": "ताज़ी छाछ / मट्ठा (1.5 कप, 360 मिली)",
+        "quantity": 360,
+        "unit": "ml",
+        "cost_name": "buttermilk",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Finely chopped shallots or red onion (2 tbsp, 25 g)",
+        "name_hi": "बारीक कटे छोटे प्याज (2 बड़े चम्मच, 25 ग्राम)",
+        "quantity": 25,
+        "unit": "g",
+        "cost_name": "onion",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Green chili, finely minced (1 small)",
+        "name_hi": "हरी मिर्च, बारीक कटी (1 छोटी)",
+        "quantity": 1,
+        "unit": "piece",
+        "cost_name": "green chili",
+        "cost_unit": "piece",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Roasted cumin powder (1/2 tsp, 2 g)",
+        "name_hi": "भुना जीरा पाउडर (1/2 छोटा चम्मच, 2 ग्राम)",
+        "quantity": 2,
+        "unit": "g",
+        "cost_name": "cumin",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Curry leaves & fresh coriander, chopped (1 tbsp)",
+        "name_hi": "करी पत्ता और हरा धनिया, बारीक कटा (1 बड़ा चम्मच)",
+        "quantity": 1,
+        "unit": "tbsp",
+        "cost_name": "coriander",
+        "cost_unit": "tbsp",
+        "category": "Herbs"
+      },
+      {
+        "name_en": "Rock salt or sea salt (to taste, 1/2 tsp)",
+        "name_hi": "सेंधा नमक या सादा नमक (स्वादानुसार, 1/2 छोटा चम्मच)",
+        "quantity": 3,
+        "unit": "g",
+        "cost_name": "salt",
+        "cost_unit": "g",
+        "category": "Spices"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 2 tall glasses in India as of December 2026: about ₹25–₹40. Ragi flour and homemade buttermilk keep this super affordable.",
+    "cost_estimate_hi": "2 गिलास का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹25–₹40। रागी आटा और घर की छाछ से यह बेहद किफायती बनता है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Whisk lump-free ragi slurry",
+        "title_hi": "रागी आटे का बिना गांठ घोल बनाएं",
+        "time_display": "2 mins prep",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "Mix 45 g ragi flour with 1/2 cup (120 ml) room-temperature water in a bowl until completely smooth and free of lumps.",
+        "instruction_hi": "एक कटोरे में 45 ग्राम रागी का आटा और 1/2 कप (120 मिली) सामान्य पानी मिलाकर एकदम चिकना और बिना गांठ वाला घोल तैयार करें।",
+        "tip_en": "Always dissolve ragi in cold or room-temperature water first—hot water causes instant clumping.",
+        "tip_hi": "रागी को हमेशा ठंडे या सामान्य पानी में घोलें; गर्म पानी में तुरंत गांठें पड़ जाती हैं।",
+        "caution_en": "Check the bottom of the bowl so no dry flour settles.",
+        "caution_hi": "कटोरे के तले में सूखा आटा न जमे, अच्छी तरह फेंटें।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Simmer ragi porridge until glossy",
+        "title_hi": "रागी को चमकदार होने तक धीमी आंच पर पकाएं",
+        "time_display": "10 mins cooking",
+        "heat_level": "Low-Medium flame",
+        "timer_seconds": 600,
+        "instruction_en": "Bring the remaining 1.5 cups (360 ml) water to a boil in a heavy pot. Lower the flame, pour in the ragi slurry while whisking continuously, and simmer 8–10 minutes until thick, glossy, and cooked through without any raw smell.",
+        "instruction_hi": "भारी तले के बर्तन में बचा हुआ 1.5 कप (360 मिली) पानी उबालें। आंच धीमी करें, लगातार चलाते हुए रागी का घोल डालें और 8–10 मिनट गाढ़ा, चमकदार होने और कच्ची महक जाने तक पकाएं।",
+        "tip_en": "When the porridge turns dark, shiny, and leaves a clean coat on your spoon, the ragi is fully cooked.",
+        "tip_hi": "जब घोल गहरा, चमकदार दिखने लगे और चम्मच पर परत चढ़ने लगे, तो रागी पूरी तरह पक चुकी है।",
+        "caution_en": "Do not walk away—ragi thickens quickly and can stick to the bottom.",
+        "caution_hi": "लगातार चलाते रहें, रागी बहुत जल्दी गाढ़ी होकर तले में चिपक सकती है।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Cool, ferment & whisk with spiced buttermilk",
+        "title_hi": "ठंडा कर फर्मेंट करें और मसाला छाछ में मिलाएं",
+        "time_display": "2 mins assembly",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "Cool the cooked ragi porridge completely, cover loosely, and ferment overnight (6–8 hours) at room temperature. Next morning, whisk the fermented ragi with chilled buttermilk, salt, roasted cumin, chopped shallots, green chili, curry leaves, and coriander. Serve immediately.",
+        "instruction_hi": "पकी रागी को पूरी तरह ठंडा कर ढक दें और रात भर (6–8 घंटे) कमरे के तापमान पर फर्मेंट होने दें। सुबह इसमें ठंडी छाछ, नमक, भुना जीरा, कटा प्याज, हरी मिर्च, करी पत्ता और धनिया मिलाकर तुरंत परोसें।",
+        "tip_en": "In very hot weather, 5 hours of fermentation is plenty; longer than 10 hours can make it overly sour.",
+        "tip_hi": "तेज़ गर्मी में 5 घंटे का फर्मेंटेशन काफी है; बहुत ज़्यादा देर रखने से खट्टापन बढ़ सकता है।",
+        "caution_en": "Always cool the porridge completely before adding buttermilk or fermenting.",
+        "caution_hi": "छाछ मिलाने से पहले रागी का पूरी तरह ठंडा होना जरूरी है।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "💪 Gut-Healthy"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Can I drink Ragi Ambali without overnight fermentation? Yes. Cool the cooked ragi porridge completely to room temperature and whisk it with naturally tangy buttermilk—you still get calcium, fiber, and cooling benefits.",
+      "Is Ragi Ambali good for weight loss and diabetes? Yes, finger millet is rich in dietary fiber and slow-digesting complex carbs, while buttermilk adds probiotics with minimal calories.",
+      "Why did my Ragi Ambali get lumps? Lumps happen when ragi flour is added directly to boiling water or not stirred while simmering. Always make a cold-water slurry first.",
+      "What is the best time to drink Ragi Ambali? Mid-morning (around 10–11 AM) or as a light breakfast in summer to stay hydrated and energized."
+    ],
+    "faqs_hi": [
+      "क्या रागी अंबली बिना रात भर फर्मेंट किए बना सकते हैं? जी हाँ, पकी रागी को पूरी तरह ठंडा करके हल्की खट्टी छाछ में फेंटकर तुरंत भी पी सकते हैं।",
+      "क्या रागी अंबली वजन घटाने और शुगर के लिए अच्छी है? हाँ, रागी में फाइबर भरपूर होता है जो धीरे पचता है और पेट लंबे समय तक भरा रखता है।",
+      "रागी पकाते समय गांठें क्यों पड़ती हैं? सीधे गर्म पानी में आटा डालने या न चलाने से गांठ बनती है। हमेशा पहले ठंडे पानी में चिकना घोल बनाएं।",
+      "रागी अंबली पीने का सबसे सही समय क्या है? सुबह के नाश्ते में या दोपहर से पहले (10–11 बजे) पीने से दिनभर ठंडक और ऊर्जा मिलती है।"
+    ]
+  },
+  {
+    "id": "rec-parsi-akuri-recipe",
+    "slug": "parsi-akuri-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Parsi Akuri Recipe (Creamy Spiced Scrambled Eggs)",
+    "title_hi": "पारसी अकुरी रेसिपी (मलाईदार मसाला स्क्रैम्बल्ड एग्स)",
+    "cuisine_region": "Mumbai Parsi",
+    "dietary_type": "non_veg",
+    "dietary_tags": [
+      "High Protein",
+      "Gluten-Free",
+      "Keto-Friendly"
+    ],
+    "category_label": "Breakfast & Brunch",
+    "difficulty": "Easy",
+    "prep_time_mins": 10,
+    "cook_time_mins": 12,
+    "cook_time_display": "12 min",
+    "total_time_mins": 22,
+    "servings": 2,
+    "calories": 320,
+    "protein_g": 18,
+    "carbs_g": 9,
+    "fat_g": 23,
+    "fiber_g": 2,
+    "featured_today": true,
+    "festival_tags": [
+      "Sunday Brunch",
+      "Morning Breakfast",
+      "Irani Cafe Classic"
+    ],
+    "image_url": "/images/recipes/parsi-akuri-recipe.webp",
+    "og_image_url": "/images/recipes/parsi-akuri-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Authentic Mumbai Irani-cafe style Parsi Akuri—silky, soft, custard-like spiced scrambled eggs cooked slowly in butter with sweet caramelized onions, cumin, ginger-garlic, tomatoes, and fresh coriander. Served warm with buttered toasted pav.",
+    "description_hi": "मुंबई के मशहूर ईरानी कैफे स्टाइल पारसी अकुरी—मक्खन में भुने मीठे प्याज, जीरा, अदरक-लहसुन, टमाटर और ताज़ा धनिये के साथ धीमी आंच पर बने बेहद नरम और मलाईदार मसाला अंडे। मक्खन लगे गरम पाव के साथ परोसें।",
+    "substitution_tip": "Swap regular butter with ghee for a nuttier Irani-cafe aroma. For a richer texture, whisk 1 tbsp fresh cream or milk into the eggs before pouring into the pan.",
+    "finishing_notes": {
+      "best_served_with": "Hot butter-toasted ladi pav or crusty sourdough toast, a wedge of lime, and Irani masala chai.",
+      "storage_and_reheating": "Akuri tastes best fresh off the pan while still glossy and soft; avoid freezing or harsh microwaving."
+    },
+    "ingredients": [
+      {
+        "name_en": "Farm-fresh eggs (4 large)",
+        "name_hi": "ताज़े अंडे (4 बड़े)",
+        "quantity": 4,
+        "unit": "piece",
+        "cost_name": "eggs",
+        "cost_unit": "piece",
+        "category": "Meat & Poultry"
+      },
+      {
+        "name_en": "Unsalted butter or ghee (2 tbsp, 30 g)",
+        "name_hi": "मक्खन या देसी घी (2 बड़े चम्मच, 30 ग्राम)",
+        "quantity": 30,
+        "unit": "g",
+        "cost_name": "butter",
+        "cost_unit": "g",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Onions, finely chopped (1 cup, 120 g)",
+        "name_hi": "प्याज, बारीक कटा (1 कप, 120 ग्राम)",
+        "quantity": 120,
+        "unit": "g",
+        "cost_name": "onion",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Ripe tomato, deseeded & finely diced (1/2 cup, 75 g)",
+        "name_hi": "पका टमाटर, बीज निकालकर बारीक कटा (1/2 कप, 75 ग्राम)",
+        "quantity": 75,
+        "unit": "g",
+        "cost_name": "tomato",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Milk or fresh cream (2 tbsp, 30 ml)",
+        "name_hi": "दूध या ताज़ी क्रीम (2 बड़े चम्मच, 30 मिली)",
+        "quantity": 30,
+        "unit": "ml",
+        "cost_name": "milk",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Cumin seeds (1/2 tsp, 2 g)",
+        "name_hi": "साबुत जीरा (1/2 छोटा चम्मच, 2 ग्राम)",
+        "quantity": 2,
+        "unit": "g",
+        "cost_name": "cumin",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Ginger-garlic paste (1 tsp, 5 g)",
+        "name_hi": "अदरक-लहसुन पेस्ट (1 छोटा चम्मच, 5 ग्राम)",
+        "quantity": 5,
+        "unit": "g",
+        "cost_name": "ginger garlic",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Turmeric (1/4 tsp) & Kashmiri red chili powder (1/2 tsp)",
+        "name_hi": "हल्दी (1/4 छोटा चम्मच) और कश्मीरी लाल मिर्च (1/2 छोटा चम्मच)",
+        "quantity": 3,
+        "unit": "g",
+        "cost_name": "turmeric",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Green chili (1 minced) & fresh coriander leaves (3 tbsp)",
+        "name_hi": "हरी मिर्च (1 बारीक कटी) और ताज़ा हरा धनिया (3 बड़े चम्मच)",
+        "quantity": 15,
+        "unit": "g",
+        "cost_name": "coriander",
+        "cost_unit": "g",
+        "category": "Herbs"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 2 servings in India as of December 2026: about ₹70–₹110. Eggs and butter are the main ingredients.",
+    "cost_estimate_hi": "2 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹70–₹110। मुख्य खर्च अंडे और मक्खन का है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Sauté onions slowly until soft and sweet",
+        "title_hi": "प्याज को धीमी आंच पर नरम और मीठा भूनें",
+        "time_display": "6 mins cooking",
+        "heat_level": "Low-Medium flame",
+        "timer_seconds": 360,
+        "instruction_en": "Melt butter in a heavy skillet over low-medium heat. Add cumin seeds; once they crackle, add finely chopped onions with a pinch of salt and sauté 5–6 minutes until soft, translucent, and lightly golden.",
+        "instruction_hi": "भारी पैन में धीमी-मध्यम आंच पर मक्खन पिघलाएं। जीरा चटकाएं, फिर बारीक कटा प्याज और चुटकी नमक डालकर 5–6 मिनट नरम और हल्का सुनहरा होने तक भूनें।",
+        "tip_en": "Unlike dry anda bhurji, Parsi akuri relies on sweet, soft onions—do not crisp or burn them.",
+        "tip_hi": "सूखी अंडा भुर्जी के उलट पारसी अकुरी में प्याज को नरम और मीठा रखा जाता है, कुरकुरा नहीं।",
+        "caution_en": "Keep flame low-medium so butter does not brown or smoke.",
+        "caution_hi": "आंच मध्यम-धीमी रखें ताकि मक्खन जले नहीं।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Bloom ginger-garlic, tomatoes and spices",
+        "title_hi": "अदरक-लहसुन, टमाटर और मसाले भूनें",
+        "time_display": "3 mins cooking",
+        "heat_level": "Low flame",
+        "timer_seconds": 180,
+        "instruction_en": "Stir in ginger-garlic paste and green chili for 30 seconds. Add diced tomatoes, turmeric, and Kashmiri chili powder; cook 2–3 minutes until tomatoes soften into a jammy base.",
+        "instruction_hi": "अदरक-लहसुन पेस्ट और हरी मिर्च डालकर 30 सेकंड भूनें। कटे टमाटर, हल्दी और कश्मीरी मिर्च डालकर टमाटर नरम होने तक 2–3 मिनट पकाएं।",
+        "tip_en": "Deseeding the tomatoes keeps the akuri creamy instead of watery.",
+        "tip_hi": "टमाटर के बीज निकालने से अकुरी पानी नहीं छोड़ती और मलाईदार रहती है।",
+        "caution_en": "Let the pan cool slightly on very low heat before pouring eggs.",
+        "caution_hi": "अंडे डालने से पहले आंच बिल्कुल धीमी कर दें।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Fold eggs gently on low heat until creamy",
+        "title_hi": "धीमी आंच पर अंडे धीरे-धीरे मिलाकर मलाईदार पकाएं",
+        "time_display": "3 mins cooking",
+        "heat_level": "Lowest flame",
+        "timer_seconds": 180,
+        "instruction_en": "Whisk eggs with milk/cream, salt, and half the coriander. Pour into the pan on lowest heat and stir gently with a silicone spatula in slow figure-eights for 2–3 minutes. Turn off heat while eggs still look slightly glossy and soft; residual heat finishes them. Top with coriander and serve with buttered pav.",
+        "instruction_hi": "अंडों को दूध/क्रीम, नमक और आधे धनिये के साथ फेंटें। बिल्कुल धीमी आंच पर पैन में डालें और स्पैचुला से धीरे-धीरे चलाएं। जब अंडे हल्के चमकदार और नरम दिखें तभी गैस बंद कर दें; बाकी बची गर्मी से वे परफेक्ट सेट हो जाएंगे।",
+        "tip_en": "Pulling the pan off the burner 20 seconds early is the true Irani cafe secret to custard-soft akuri.",
+        "tip_hi": "पूरी तरह सूखने से 20 सेकंड पहले ही गैस बंद कर देना ईरानी कैफे जैसी क्रीमी अकुरी का असली राज़ है।",
+        "caution_en": "Never cook on high heat or scramble vigorously, or it turns into dry bhurji.",
+        "caution_hi": "तेज़ आंच पर न पकाएं, वरना यह सूखी भुर्जी बन जाएगी।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "💪 High Protein",
+      "⏱️ 20-Min Brunch"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "💪 High Protein"
+    ],
+    "faqs_en": [
+      "How is Parsi Akuri different from Indian Anda Bhurji? Anda Bhurji is cooked on medium-high heat into dry, crumbly curds, whereas Parsi Akuri is cooked slowly on low heat with butter and milk/cream until soft, wet, and custard-like.",
+      "Can I make Parsi Akuri without milk or cream? Yes, though 2 tablespoons of milk or cream help keep the curds velvety and prevent overcooking.",
+      "What bread pairs best with Parsi Akuri? Soft Mumbai ladi pav, brun maska, or buttered brioche toast are classic choices."
+    ],
+    "faqs_hi": [
+      "पारसी अकुरी और अंडा भुर्जी में क्या अंतर है? अंडा भुर्जी तेज़ आंच पर सूखी और दानेदार बनती है, जबकि पारसी अकुरी धीमी आंच पर मक्खन और दूध/क्रीम के साथ बेहद नरम और मलाईदार बनती है।",
+      "क्या बिना दूध या क्रीम के पारसी अकुरी बन सकती है? जी हाँ, लेकिन 2 चम्मच दूध डालने से अंडे ज़्यादा देर तक नरम और मखमली रहते हैं।",
+      "पारसी अकुरी किसके साथ सबसे अच्छी लगती है? मक्खन में सिके गरम लादी पाव, ब्रन मस्का या टोस्ट और ईरानी चाय के साथ।"
+    ]
+  },
+  {
+    "id": "rec-dhaniya-panjiri-recipe",
+    "slug": "dhaniya-panjiri-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Dhaniya Panjiri Recipe (Janmashtami Bhog Prasad)",
+    "title_hi": "धनिया पंजीरी रेसिपी (जन्माष्टमी भोग स्पेशल प्रसाद)",
+    "cuisine_region": "North India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten-Free",
+      "Vrat-Friendly",
+      "Satvik"
+    ],
+    "category_label": "Festive Sweets",
+    "difficulty": "Easy",
+    "prep_time_mins": 10,
+    "cook_time_mins": 15,
+    "cook_time_display": "15 min",
+    "total_time_mins": 25,
+    "servings": 6,
+    "calories": 195,
+    "protein_g": 4,
+    "carbs_g": 19,
+    "fat_g": 12,
+    "fiber_g": 3,
+    "featured_today": true,
+    "festival_tags": [
+      "Janmashtami",
+      "Vrat & Fasting",
+      "Puja Bhog"
+    ],
+    "image_url": "/images/recipes/dhaniya-panjiri-recipe.webp",
+    "og_image_url": "/images/recipes/dhaniya-panjiri-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Traditional Janmashtami Dhaniya Panjiri made with freshly roasted coriander seed powder in pure desi ghee, crisp lotus seeds (makhana), melon seeds, almonds, cashews, desiccated coconut, and boora sugar—fragrant, nutty, and naturally vrat-friendly.",
+    "description_hi": "जन्माष्टमी का पारंपरिक धनिया पंजीरी प्रसाद—शुद्ध देसी घी में धीमी आंच पर भुना ताज़ा धनिया पाउडर, कुरकुरे मखाने, खरबूजे के बीज, बादाम, काजू, सूखा नारियल और बूरा चीनी से बना खुशबूदार व व्रत-अनुकूल भोग।",
+    "substitution_tip": "Replace boora (tagar) with powdered jaggery or grated mishri. If whole coriander seeds are unavailable, use fresh store-bought dhaniya powder roasted gently for just 3–4 minutes.",
+    "finishing_notes": {
+      "best_served_with": "Offered as Krishna Janmashtami bhog alongside Panchamrit and Makhan Mishri with fresh tulsi leaves.",
+      "storage_and_reheating": "Keeps crisp in a clean airtight glass jar at room temperature for up to 3 weeks."
+    },
+    "ingredients": [
+      {
+        "name_en": "Coriander powder (freshly ground preferred, 1 cup, 90 g)",
+        "name_hi": "धनिया पाउडर (ताज़ा पिसा, 1 कप, 90 ग्राम)",
+        "quantity": 90,
+        "unit": "g",
+        "cost_name": "coriander powder",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Pure desi ghee (3 tbsp, 45 ml)",
+        "name_hi": "शुद्ध देसी घी (3 बड़े चम्मच, 45 मिली)",
+        "quantity": 45,
+        "unit": "ml",
+        "cost_name": "ghee",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Fox nuts / makhana (1 cup, 25 g)",
+        "name_hi": "मखाने (1 कप, 25 ग्राम)",
+        "quantity": 25,
+        "unit": "g",
+        "cost_name": "makhana",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Almonds, cashews & pistachios, chopped (1/3 cup, 45 g)",
+        "name_hi": "कटे बादाम, काजू और पिस्ता (1/3 कप, 45 ग्राम)",
+        "quantity": 45,
+        "unit": "g",
+        "cost_name": "almonds",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Desiccated or grated dry coconut (1/3 cup, 30 g)",
+        "name_hi": "कसा हुआ सूखा नारियल (1/3 कप, 30 ग्राम)",
+        "quantity": 30,
+        "unit": "g",
+        "cost_name": "coconut",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Melon seeds / magaj (2 tbsp, 20 g)",
+        "name_hi": "खरबूजे के बीज / मगज (2 बड़े चम्मच, 20 ग्राम)",
+        "quantity": 20,
+        "unit": "g",
+        "cost_name": "melon seeds",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Boora / powdered sugar or mishri (1/2 cup, 75 g)",
+        "name_hi": "बूरा या पिसी मिश्री (1/2 कप, 75 ग्राम)",
+        "quantity": 75,
+        "unit": "g",
+        "cost_name": "sugar",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Green cardamom powder (1/2 tsp) & tulsi leaves",
+        "name_hi": "हरी इलायची पाउडर (1/2 छोटा चम्मच) और तुलसी पत्ते",
+        "quantity": 2,
+        "unit": "g",
+        "cost_name": "cardamom",
+        "cost_unit": "g",
+        "category": "Spices"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 6 servings in India as of December 2026: about ₹130–₹190. Dry fruits, makhana, and desi ghee are the primary costs.",
+    "cost_estimate_hi": "6 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹130–₹190। मुख्य खर्च सूखे मेवे, मखाने और देसी घी का है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Roast makhana and dry fruits in ghee",
+        "title_hi": "घी में मखाने और सूखे मेवे सुनहरा भूनें",
+        "time_display": "5 mins roasting",
+        "heat_level": "Low flame",
+        "timer_seconds": 300,
+        "instruction_en": "Heat 1 tbsp ghee in a heavy kadhai on low flame. Roast makhana 3–4 minutes until crisp when crushed, then remove. In the same pan, lightly toast almonds, cashews, melon seeds, and coconut for 2 minutes until fragrant.",
+        "instruction_hi": "कड़ाही में धीमी आंच पर 1 बड़ा चम्मच घी गर्म करें। मखाने 3–4 मिनट कुरकुरे होने तक भूनकर निकाल लें। फिर बादाम, काजू, मगज के बीज और सूखा नारियल 2 मिनट खुशबू आने तक भूनें।",
+        "tip_en": "Melon seeds pop quickly—keep stirring or cover briefly for 10 seconds.",
+        "tip_hi": "मगज के बीज चटकते हैं, इसलिए लगातार चलाते हुए भूनें।",
+        "caution_en": "Dry coconut browns in seconds; take it off as soon as it turns pale gold.",
+        "caution_hi": "सूखा नारियल सेकंडों में जल सकता है, हल्का सुनहरा होते ही निकाल लें।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Slow-roast coriander powder in ghee",
+        "title_hi": "धीमी आंच पर धनिया पाउडर भूनें",
+        "time_display": "6 mins roasting",
+        "heat_level": "Lowest flame",
+        "timer_seconds": 360,
+        "instruction_en": "Add remaining 2 tbsp ghee to the kadhai on lowest heat. Add coriander powder and stir continuously for 5–6 minutes until it turns a shade darker and fills the kitchen with a warm, nutty aroma.",
+        "instruction_hi": "बचा हुआ 2 बड़ा चम्मच घी कड़ाही में डालें और बिल्कुल धीमी आंच पर धनिया पाउडर को लगातार चलाते हुए 5–6 मिनट तक सौंधी खुशबू आने तक भूनें।",
+        "tip_en": "Freshly ground whole coriander seeds give far brighter aroma than old packaged powder.",
+        "tip_hi": "ताज़े पिसे साबुत धनिये से बाज़ार के पुराने पाउडर की तुलना में कहीं ज़्यादा अच्छी महक आती है।",
+        "caution_en": "Never leave coriander powder unattended on high flame—burnt coriander tastes bitter.",
+        "caution_hi": "धनिया बहुत जल्दी जलकर कड़वा हो जाता है, इसलिए आंच बिल्कुल धीमी रखें।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Cool completely and fold in boora and nuts",
+        "title_hi": "ठंडा करके बूरा, इलायची और मेवे मिलाएं",
+        "time_display": "4 mins mixing",
+        "heat_level": "No Heat",
+        "timer_seconds": 240,
+        "instruction_en": "Transfer roasted coriander to a wide plate and let it cool completely to room temperature. Crush half the roasted makhana coarsely, then mix all nuts, coconut, cardamom powder, and boora sugar evenly. Top with tulsi leaves before offering.",
+        "instruction_hi": "भुने धनिये को थाली में निकालकर पूरी तरह ठंडा होने दें। आधे मखाने दरदरे तोड़ लें और सभी मेवे, नारियल, इलायची पाउडर तथा बूरा अच्छी तरह मिलाएं। भोग से पहले तुलसी दल रखें।",
+        "tip_en": "Mixing boora into warm coriander melts the sugar into hard clumps—patience until completely cool keeps panjiri light and fluffy.",
+        "tip_hi": "गर्म धनिये में चीनी या बूरा मिलाने से वह पिघलकर चिपक जाता है, इसलिए पूरी तरह ठंडा होने पर ही मिलाएं।",
+        "caution_en": "Ensure the mixture is 100% cool before storing in an airtight jar.",
+        "caution_hi": "जार में भरने से पहले पंजीरी का पूरी तरह ठंडा होना जरूरी है।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🙏 Vrat Special"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Why is Dhaniya Panjiri offered on Janmashtami instead of Atta Panjiri? Janmashtami falls during the humid monsoon season when grains are avoided during fasting; coriander seeds aid digestion and cool the body.",
+      "Why did my Dhaniya Panjiri taste bitter? Coriander powder burns very quickly on medium or high heat. Roasting on the lowest flame for 5–6 minutes keeps it sweet and nutty.",
+      "Can I use jaggery instead of boora sugar? Yes, finely grated or powdered jaggery works well—just mix it only after the roasted coriander cools completely."
+    ],
+    "faqs_hi": [
+      "जन्माष्टमी पर आटे की जगह धनिया पंजीरी क्यों बनाई जाती है? जन्माष्टमी व्रत में अनाज नहीं खाया जाता और बारिश के मौसम में धनिया पाचन और ठंडक के लिए उत्तम माना जाता है।",
+      "धनिया पंजीरी कड़वी क्यों हो जाती है? तेज़ आंच पर भूनने से धनिया जल जाता है। हमेशा बिल्कुल धीमी आंच पर 5–6 मिनट ही भूनें।",
+      "क्या बूरा की जगह गुड़ या मिश्री इस्तेमाल कर सकते हैं? जी हाँ, बारीक कसा गुड़ या पिसी मिश्री ठंडे मिश्रण में मिलाकर बना सकते हैं।"
+    ]
+  },
+  {
+    "id": "rec-kolkata-jhalmuri-recipe",
+    "slug": "kolkata-jhalmuri-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Kolkata Jhalmuri Recipe (5-Minute Street Puffed Rice Chaat)",
+    "title_hi": "कोलकाता झालमुड़ी रेसिपी (5 मिनट में तीखी मुरमुरा चाट)",
+    "cuisine_region": "Kolkata",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegan",
+      "Dairy-Free",
+      "Street Food",
+      "Low-Calorie"
+    ],
+    "category_label": "Street Food & Snacks",
+    "difficulty": "Easy",
+    "prep_time_mins": 3,
+    "cook_time_mins": 2,
+    "cook_time_display": "2 min",
+    "total_time_mins": 5,
+    "servings": 2,
+    "calories": 185,
+    "protein_g": 5,
+    "carbs_g": 28,
+    "fat_g": 6,
+    "fiber_g": 3,
+    "featured_today": true,
+    "festival_tags": [
+      "Evening Chai Snack",
+      "Monsoon Special",
+      "Street Food"
+    ],
+    "image_url": "/images/recipes/kolkata-jhalmuri-recipe.webp",
+    "og_image_url": "/images/recipes/kolkata-jhalmuri-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Authentic Kolkata street-style Jhalmuri tossed in 5 minutes—crisp puffed rice (muri) coated in pungent kachi ghani mustard oil, roasted bhaja masala, crunchy peanuts, chanachur sev, boiled potato cubes, onion, green chili, and fresh lime.",
+    "description_hi": "कोलकाता के स्ट्रीट स्टाइल जैसी तीखी और चटपटी झालमुड़ी घर पर 5 मिनट में बनाएं—कुरमुरा मुरमुरा, कच्ची घानी सरसों के तेल की झन्नाटेदार महक, भुना भाजा मसाला, मूंगफली, चनाचूर, उबले आलू, प्याज और नींबू का लाजवाब मेल।",
+    "substitution_tip": "If you do not have Bengali bhaja masala, mix equal parts roasted cumin powder, chaat masala, and black salt. For milder spice, skip the raw green chili and use a touch of tamarind chutney.",
+    "finishing_notes": {
+      "best_served_with": "Served immediately in paper cones (thonga) or small bowls alongside hot evening masala chai.",
+      "storage_and_reheating": "Jhalmuri turns soggy within 10 minutes once wet ingredients and mustard oil are tossed—always mix fresh right before eating."
+    },
+    "ingredients": [
+      {
+        "name_en": "Crisp puffed rice / muri (3 cups, 75 g)",
+        "name_hi": "कुरमुरा मुरमुरा / मुड़ी (3 कप, 75 ग्राम)",
+        "quantity": 75,
+        "unit": "g",
+        "cost_name": "puffed rice",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Raw kachi ghani mustard oil (1.5 tbsp, 22 ml)",
+        "name_hi": "कच्ची घानी सरसों का तेल (1.5 बड़े चम्मच, 22 मिली)",
+        "quantity": 22,
+        "unit": "ml",
+        "cost_name": "mustard oil",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Roasted peanuts & Bengali chanachur sev (1/2 cup, 60 g)",
+        "name_hi": "भुनी मूंगफली और चनाचूर सेव (1/2 कप, 60 ग्राम)",
+        "quantity": 60,
+        "unit": "g",
+        "cost_name": "peanuts",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Boiled potato, peeled & diced small (1 medium, 80 g)",
+        "name_hi": "उबला आलू, छोटे टुकड़ों में कटा (1 मध्यम, 80 ग्राम)",
+        "quantity": 80,
+        "unit": "g",
+        "cost_name": "potato",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Red onion & tomato, finely chopped (1/2 cup, 70 g)",
+        "name_hi": "बारीक कटा प्याज और टमाटर (1/2 कप, 70 ग्राम)",
+        "quantity": 70,
+        "unit": "g",
+        "cost_name": "onion",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Bhaja masala / roasted cumin + chaat masala (1.5 tsp, 6 g)",
+        "name_hi": "भाजा मसाला (भुना जीरा + चाट मसाला, 1.5 छोटा चम्मच)",
+        "quantity": 6,
+        "unit": "g",
+        "cost_name": "chaat masala",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Black salt (1/2 tsp) & green chilies (1–2 minced)",
+        "name_hi": "काला नमक (1/2 छोटा चम्मच) और बारीक कटी हरी मिर्च (1–2)",
+        "quantity": 4,
+        "unit": "g",
+        "cost_name": "black salt",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Fresh coriander leaves & lime juice (1 tbsp)",
+        "name_hi": "ताज़ा हरा धनिया और नींबू का रस (1 बड़ा चम्मच)",
+        "quantity": 15,
+        "unit": "ml",
+        "cost_name": "lemon",
+        "cost_unit": "ml",
+        "category": "Herbs"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 2 generous bowls in India as of December 2026: about ₹30–₹50. Puffed rice and pantry spices make it an ultra-budget street snack.",
+    "cost_estimate_hi": "2 बड़े बाउल का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹30–₹50। मुरमुरा और घरेलू मसालों से यह बेहद सस्ता नाश्ता है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Crisp the muri if humid",
+        "title_hi": "नमी हो तो मुरमुरे को हल्का कुरकुरा करें",
+        "time_display": "2 mins prep",
+        "heat_level": "No Heat (or Dry Pan)",
+        "timer_seconds": 120,
+        "instruction_en": "Check your puffed rice; if it feels slightly soft from humidity, dry-roast in a wide kadhai for 2 minutes on low flame and cool completely before mixing.",
+        "instruction_hi": "मुरमुरे को दबाकर देखें; यदि नमी से हल्का नरम लगे तो सूखी कड़ाही में 2 मिनट धीमी आंच पर सेककर ठंडा कर लें।",
+        "tip_en": "Crisp muri is the foundation of authentic jhalmuri—never use warm muri with cold veggies.",
+        "tip_hi": "कुरकुरा मुरमुरा ही असली झालमुड़ी की जान है; सेंकने के बाद ठंडा करके ही मिलाएं।",
+        "caution_en": "Do not brown the puffed rice.",
+        "caution_hi": "मुरमुरे का रंग भूरा न होने दें।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Toss veggies with bhaja masala and mustard oil",
+        "title_hi": "सब्जियों में भाजा मसाला और सरसों का तेल मिलाएं",
+        "time_display": "2 mins mixing",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "In a large mixing steel bowl, combine diced boiled potato, chopped onion, tomato (discard watery seeds), green chilies, coriander, black salt, bhaja masala, and raw mustard oil. Toss well so spices coat the veggies.",
+        "instruction_hi": "एक बड़े स्टील के बर्तन में कटे उबले आलू, प्याज, बिना बीज का टमाटर, हरी मिर्च, धनिया, काला नमक, भाजा मसाला और कच्चा सरसों का तेल डालकर अच्छे से मिलाएं।",
+        "tip_en": "Using pungent unheated mustard oil (or a spoon of mango pickle oil) gives that unmistakable Kolkata street zing.",
+        "tip_hi": "कच्चे सरसों के तेल (या आम के अचार के तेल की 1 चम्मच) से असली कोलकाता स्ट्रीट वाला स्वाद आता है।",
+        "caution_en": "Deseed tomatoes so they do not make the puffed rice soggy.",
+        "caution_hi": "टमाटर के बीज निकाल दें ताकि मुरमुरा गीला न पड़े।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Fold in muri, peanuts, sev and lime",
+        "title_hi": "मुरमुरा, मूंगफली, सेव और नींबू मिलाकर तुरंत परोसें",
+        "time_display": "1 min tossing",
+        "heat_level": "No Heat",
+        "timer_seconds": 60,
+        "instruction_en": "Add puffed rice, roasted peanuts, and chanachur sev. Squeeze fresh lime juice (Gondhoraj lime if available), toss briskly for 15 seconds, and serve immediately.",
+        "instruction_hi": "अब मुरमुरा, भुनी मूंगफली और चनाचूर डालें। ऊपर से ताज़ा नींबू निचोड़ें, 15 सेकंड तेज़ी से उछालकर मिलाएं और तुरंत परोसें।",
+        "tip_en": "Tossing in a tall steel tin or covered bowl coats every grain evenly in seconds.",
+        "tip_hi": "बड़े डिब्बे में ढक्कन लगाकर हिलाने से हर दाने पर मसाला और तेल बराबर लगता है।",
+        "caution_en": "Eat right away—jhalmuri loses crunch if left sitting.",
+        "caution_hi": "तुरंत खाएं, वरना कुछ ही मिनटों में मुरमुरा नरम हो जाएगा।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan",
+      "⏱️ 5-Min Chaat"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan"
+    ],
+    "faqs_en": [
+      "Why is raw mustard oil used in Kolkata Jhalmuri? Unheated kachi ghani mustard oil gives jhalmuri its signature sharp, nasal-tingling aroma that defines Bengali street chaat.",
+      "What is Bengali Bhaja Masala? It is a dry-roasted spice blend of cumin, coriander, fennel, and dried red chilies ground coarsely; you can substitute roasted cumin + chaat masala.",
+      "How do I keep Jhalmuri from getting soggy? Remove watery tomato seeds, keep muri crisp, and add puffed rice and lime juice only at the final second before eating."
+    ],
+    "faqs_hi": [
+      "कोलकाता झालमुड़ी में कच्चा सरसों का तेल क्यों डालते हैं? कच्चे सरसों के तेल की तीखी खुशबू ही बंगाली झालमुड़ी को बाकी भेल और चाट से अलग पहचान देती है।",
+      "भाजा मसाला क्या होता है? यह भुने जीरे, धनिया, सौंफ और सूखी लाल मिर्च का दरदरा मसाला है; इसकी जगह भुना जीरा और चाट मसाला भी ले सकते हैं।",
+      "झालमुड़ी को सीलने (गीला होने) से कैसे बचाएं? टमाटर के बीज निकाल दें और मुरमुरा व नींबू सबसे आखिर में खाने से ठीक पहले मिलाएं।"
+    ]
+  },
+  {
+    "id": "rec-chakali-bhajani-recipe",
+    "slug": "chakali-bhajani-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Chakali Bhajani Recipe & Crispy Diwali Chakli",
+    "title_hi": "चकली भाजनी रेसिपी (दिवाली की कुरकुरी महाराष्ट्रीयन चकली)",
+    "cuisine_region": "Maharashtra",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Vegan",
+      "Festive Faral"
+    ],
+    "category_label": "Festive Snacks",
+    "difficulty": "Medium",
+    "prep_time_mins": 25,
+    "cook_time_mins": 35,
+    "cook_time_display": "35 min",
+    "total_time_mins": 60,
+    "servings": 6,
+    "calories": 240,
+    "protein_g": 6,
+    "carbs_g": 32,
+    "fat_g": 10,
+    "fiber_g": 4,
+    "featured_today": false,
+    "festival_tags": [
+      "Diwali",
+      "Ganesh Chaturthi",
+      "Tea-Time Snack"
+    ],
+    "image_url": "/images/recipes/chakali-bhajani-recipe.webp",
+    "og_image_url": "/images/recipes/chakali-bhajani-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Authentic Maharashtrian Chakali Bhajani recipe—a fragrant roasted multigrain flour of rice, chana dal, urad dal, moong dal, cumin, and coriander seeds, kneaded with hot oil mohan and sesame seeds into crisp, hollow, non-oily spiral Diwali chaklis.",
+    "description_hi": "असली महाराष्ट्रीयन चकली भाजनी रेसिपी—चावल, चना दाल, उड़द दाल, मूंग दाल, जीरा और साबुत धनिये को भूनकर पिसे आटे से बनी दिवाली स्पेशल कुरकुरी, खस्ता और बिना तेल सोखे बनने वाली स्पाइरल चकली।",
+    "substitution_tip": "If you cannot mill whole grains, use 2 cups store-bought bhajani flour (or 1.5 cups rice flour + 1/2 cup besan) with the same hot oil mohan, sesame seeds, and warm water kneading method.",
+    "finishing_notes": {
+      "best_served_with": "Hot masala chai as part of a Diwali Faral platter alongside Karanji and Besan Ladoo.",
+      "storage_and_reheating": "Cool completely and store in an airtight steel tin at room temperature for up to 4 weeks."
+    },
+    "ingredients": [
+      {
+        "name_en": "Kolam or parboiled rice, washed & dried (1 cup, 180 g)",
+        "name_hi": "कोलम या सादा चावल, धोकर सुखाया (1 कप, 180 ग्राम)",
+        "quantity": 180,
+        "unit": "g",
+        "cost_name": "rice",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Chana dal (1/2 cup, 95 g)",
+        "name_hi": "चना दाल (1/2 कप, 95 ग्राम)",
+        "quantity": 95,
+        "unit": "g",
+        "cost_name": "chana dal",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Urad dal (1/4 cup, 50 g) & Moong dal (1/4 cup, 50 g)",
+        "name_hi": "उड़द दाल (50 ग्राम) और मूंग दाल (50 ग्राम)",
+        "quantity": 100,
+        "unit": "g",
+        "cost_name": "urad dal",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Coriander seeds (2 tbsp) & Cumin seeds (1 tbsp)",
+        "name_hi": "साबुत धनिया (2 बड़े चम्मच) और जीरा (1 बड़ा चम्मच)",
+        "quantity": 20,
+        "unit": "g",
+        "cost_name": "coriander seeds",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "White sesame seeds / til (2 tbsp, 20 g)",
+        "name_hi": "सफेद तिल (2 बड़े चम्मच, 20 ग्राम)",
+        "quantity": 20,
+        "unit": "g",
+        "cost_name": "sesame seeds",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Carom seeds / ajwain (1 tsp) & Red chili powder (1.5 tsp)",
+        "name_hi": "अजवाइन (1 छोटा चम्मच) और लाल मिर्च पाउडर (1.5 छोटा चम्मच)",
+        "quantity": 10,
+        "unit": "g",
+        "cost_name": "ajwain",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Hot oil or melted butter for mohan (3 tbsp, 45 ml)",
+        "name_hi": "मोयन के लिए गर्म तेल या पिघला मक्खन (3 बड़े चम्मच, 45 मिली)",
+        "quantity": 45,
+        "unit": "ml",
+        "cost_name": "oil",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Oil for deep frying & salt to taste",
+        "name_hi": "तलने के लिए तेल और स्वादानुसार नमक",
+        "quantity": 350,
+        "unit": "ml",
+        "cost_name": "oil",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for ~28–30 chaklis in India as of December 2026: about ₹120–₹180 including frying oil.",
+    "cost_estimate_hi": "28–30 चकलियों का मोटा अनुमान (दिसंबर 2026, भारत): तलने के तेल सहित लगभग ₹120–₹180।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Dry-roast grains & grind bhajani flour",
+        "title_hi": "चावल, दालें और मसाले भूनकर भाजनी आटा पीसें",
+        "time_display": "15 mins roasting",
+        "heat_level": "Low-Medium flame",
+        "timer_seconds": 900,
+        "instruction_en": "Dry-roast washed-and-dried rice, chana dal, urad dal, and moong dal separately on low-medium heat until fragrant and crisp without browning. Toast coriander and cumin seeds 1 minute. Cool completely and grind into a fine, smooth flour.",
+        "instruction_hi": "धोकर सुखाए चावल, चना दाल, उड़द दाल और मूंग दाल को अलग-अलग धीमी-मध्यम आंच पर बिना रंग बदले खुशबू आने तक भूनें। धनिया-जीरा 1 मिनट सेकें। ठंडा करके बारीक आटा पीस लें।",
+        "tip_en": "Sieve the ground bhajani flour twice—coarse grit causes chaklis to snap in the press.",
+        "tip_hi": "पिसी भाजनी को दो बार बारीक छलनी से छान लें, मोटा दाना रहने पर चकली सांचे से निकलते समय टूटती है।",
+        "caution_en": "Never grind warm roasted grains; steam makes the flour damp.",
+        "caution_hi": "गरम अनाज न पीसें, भाप से आटा गीला हो सकता है।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Knead pliable dough with hot mohan & warm water",
+        "title_hi": "गर्म मोयन और गुनगुने पानी से लचीला आटा गूंथें",
+        "time_display": "10 mins kneading",
+        "heat_level": "No Heat",
+        "timer_seconds": 600,
+        "instruction_en": "Mix 2 cups sieved bhajani flour with sesame seeds, ajwain, chili powder, turmeric, and salt. Pour in 3 tbsp smoking-hot oil (mohan) and rub well. Knead with warm water gradually into a smooth, pliable, non-sticky dough (neither too stiff nor soft).",
+        "instruction_hi": "2 कप छनी भाजनी में तिल, अजवाइन, लाल मिर्च, हल्दी और नमक मिलाएं। ऊपर 3 बड़े चम्मच तेज़ गर्म तेल (मोयन) डालकर मसलें। फिर गुनगुने पानी से नरम, चिकना और लचीला आटा गूंथ लें।",
+        "tip_en": "Too much mohan makes chaklis disintegrate in oil; stick strictly to 3 tbsp per 2 cups flour.",
+        "tip_hi": "ज्यादा मोयन डालने से चकली तेल में बिखर जाती है, इसलिए माप सटीक रखें।",
+        "caution_en": "Keep the dough covered with a damp cloth so it does not dry out.",
+        "caution_hi": "आटे को गीले कपड़े से ढककर रखें ताकि वह सूखे नहीं।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Press spirals and fry crisp on medium heat",
+        "title_hi": "सांचे से गोल चकली बनाएं और मध्यम आंच पर तलें",
+        "time_display": "20 mins frying",
+        "heat_level": "Medium flame",
+        "timer_seconds": 1200,
+        "instruction_en": "Fill a star-nozzle chakli press, pipe 3–4 ring spirals onto greased foil or parchment, and pinch the ends closed. Slide gently into medium-hot oil; do not touch for 30 seconds, then flip and fry 3–4 minutes until golden and bubbling subsides.",
+        "instruction_hi": "स्टार नोजल वाले चकली मेकर में आटा भरें और चिकने बटर पेपर पर 3–4 गोल छल्लों की चकली बनाकर सिरे चिपका दें। मध्यम गर्म तेल में डालें, 30 सेकंड न छुएं, फिर पलटकर सुनहरा और बुलबुले शांत होने तक तलें।",
+        "tip_en": "When oil bubbles almost stop and the chakli sinks slightly, it is crisp all the way to the core.",
+        "tip_hi": "जब तेल में बुलबुले शांत हो जाएं, तो समझें चकली अंदर तक पूरी तरह कुरकुरी हो गई है।",
+        "caution_en": "Frying on low heat makes chakli oily; frying on high heat leaves the inside soft.",
+        "caution_hi": "कम आंच पर चकली तेल पी लेती है और तेज़ आंच पर अंदर से नरम रह जाती है।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan",
+      "🪔 Diwali Faral"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan"
+    ],
+    "faqs_en": [
+      "Why does my Chakli break while piping from the press? Either the dough is too stiff (add 1–2 tbsp warm water and knead again) or the bhajani flour was not sieved fine enough.",
+      "Why did my Chakli absorb oil or turn soft? Too much oil/butter mohan in the dough or frying in oil that was not hot enough causes oil absorption.",
+      "How long does homemade Chakali Bhajani flour last? Stored in a dry airtight container, roasted bhajani flour stays fresh for 3 to 4 months."
+    ],
+    "faqs_hi": [
+      "सांचे से निकालते समय चकली क्यों टूटती है? आटा ज़्यादा सख्त होने या भाजनी ठीक से न छानने पर चकली टूटती है; आटे में 1–2 चम्मच गुनगुना पानी मिलाकर फिर मसलें।",
+      "चकली तेल क्यों सोखती है या नरम क्यों पड़ती है? मोयन ज़्यादा होने या ठंडे तेल में तलने से चकली तेल पी लेती है।",
+      "घर की बनी चकली भाजनी आटा कितने दिन चलता है? एयरटाइट डिब्बे में सूखी जगह पर भाजनी आटा 3 से 4 महीने तक ताज़ा रहता है।"
+    ]
+  },
+  {
+    "id": "rec-peri-peri-aloo-paratha",
+    "slug": "peri-peri-aloo-paratha",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Peri Peri Aloo Paratha Recipe (Spicy Fusion Stuffed Flatbread)",
+    "title_hi": "पेरी पेरी आलू पराठा रेसिपी (तीखा फ्यूज़न भरवां पराठा)",
+    "cuisine_region": "North India Fusion",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Kid-Friendly",
+      "Tiffin Favorite"
+    ],
+    "category_label": "Breakfast & Tiffin",
+    "difficulty": "Easy",
+    "prep_time_mins": 15,
+    "cook_time_mins": 20,
+    "cook_time_display": "20 min",
+    "total_time_mins": 35,
+    "servings": 4,
+    "calories": 310,
+    "protein_g": 7,
+    "carbs_g": 46,
+    "fat_g": 11,
+    "fiber_g": 5,
+    "featured_today": false,
+    "festival_tags": [
+      "Weekend Breakfast",
+      "Lunchbox",
+      "Trending Fusion"
+    ],
+    "image_url": "/images/recipes/peri-peri-aloo-paratha.webp",
+    "og_image_url": "/images/recipes/peri-peri-aloo-paratha-og.webp",
+    "image_is_ai": true,
+    "description": "Crispy, flaky whole-wheat Peri Peri Aloo Paratha stuffed with zesty, smoky peri-peri spiced mashed potatoes, fresh coriander, roasted cumin, and a touch of tangy amchur—cooked golden on a hot tawa with white butter or ghee.",
+    "description_hi": "गेहूं के आटे से बना कुरकुरा पेरी पेरी आलू पराठा, जिसमें भरी है चटपटे पेरी-पेरी मसाले, भुने जीरे, अमचूर और ताज़े हरे धनिये वाली आलू की स्टफिंग। तवे पर मक्खन या घी के साथ सुनहरा सेंककर दही व अचार के साथ परोसें।",
+    "substitution_tip": "No store-bought peri-peri mix? Blend 1 tsp smoked paprika or Kashmiri chili, 1/2 tsp garlic powder, 1/2 tsp oregano, 1/4 tsp black pepper, and 1/2 tsp amchur. Add 2 tbsp grated mozzarella for a cheesy kids version.",
+    "finishing_notes": {
+      "best_served_with": "Chilled boondi raita, a pat of homemade white makhan, and tangy Punjabi mango pickle.",
+      "storage_and_reheating": "Stays soft in an insulated casserole for 4 hours for school/office tiffins. Refrigerate extra parathas 2 days and crisp on a hot tawa."
+    },
+    "ingredients": [
+      {
+        "name_en": "Whole wheat flour / atta (2 cups, 240 g)",
+        "name_hi": "गेहूं का आटा (2 कप, 240 ग्राम)",
+        "quantity": 240,
+        "unit": "g",
+        "cost_name": "wheat flour",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Boiled potatoes, cooled & grated (3 medium, 300 g)",
+        "name_hi": "उबले आलू, ठंडे और कद्दूकस किए (3 मध्यम, 300 ग्राम)",
+        "quantity": 300,
+        "unit": "g",
+        "cost_name": "potato",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Peri-peri spice mix (2 tbsp, 16 g)",
+        "name_hi": "पेरी-पेरी मसाला (2 बड़े चम्मच, 16 ग्राम)",
+        "quantity": 16,
+        "unit": "g",
+        "cost_name": "peri peri masala",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Red onion, finely minced (1/4 cup, 35 g)",
+        "name_hi": "बारीक कटा प्याज (1/4 कप, 35 ग्राम)",
+        "quantity": 35,
+        "unit": "g",
+        "cost_name": "onion",
+        "cost_unit": "g",
+        "category": "Vegetables"
+      },
+      {
+        "name_en": "Fresh coriander leaves, chopped (3 tbsp)",
+        "name_hi": "ताज़ा हरा धनिया, बारीक कटा (3 बड़े चम्मच)",
+        "quantity": 15,
+        "unit": "g",
+        "cost_name": "coriander",
+        "cost_unit": "g",
+        "category": "Herbs"
+      },
+      {
+        "name_en": "Roasted cumin powder (1/2 tsp) & amchur (1/2 tsp)",
+        "name_hi": "भुना जीरा पाउडर (1/2 छोटा चम्मच) और अमचूर (1/2 छोटा चम्मच)",
+        "quantity": 4,
+        "unit": "g",
+        "cost_name": "cumin",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Ghee or butter for roasting (3 tbsp, 45 g)",
+        "name_hi": "सेंकने के लिए घी या मक्खन (3 बड़े चम्मच, 45 ग्राम)",
+        "quantity": 45,
+        "unit": "g",
+        "cost_name": "ghee",
+        "cost_unit": "g",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Salt to taste & water for kneading",
+        "name_hi": "स्वादानुसार नमक और आटा गूंथने के लिए पानी",
+        "quantity": 160,
+        "unit": "ml",
+        "cost_name": "water",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 4 large parathas in India as of December 2026: about ₹65–₹95. Pantry potatoes, atta, and peri-peri seasoning keep costs low.",
+    "cost_estimate_hi": "4 बड़े पराठों का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹65–₹95। आलू, आटा और पेरी-पेरी मसाला मुख्य सामग्री हैं।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Knead soft rested atta dough",
+        "title_hi": "नरम गेहूं का आटा गूंथकर 15 मिनट रखें",
+        "time_display": "5 mins kneading",
+        "heat_level": "No Heat",
+        "timer_seconds": 300,
+        "instruction_en": "Mix whole wheat flour with 1/2 tsp salt and 1 tsp oil. Knead with water into a soft, supple dough (softer than roti dough) and rest covered for 15 minutes.",
+        "instruction_hi": "गेहूं के आटे में 1/2 छोटा चम्मच नमक और 1 छोटा चम्मच तेल मिलाएं। पानी डालकर रोटी से थोड़ा नरम आटा गूंथें और ढककर 15 मिनट आराम दें।",
+        "tip_en": "Matching the softness of the dough to the potato filling stops the paratha from tearing while rolling.",
+        "tip_hi": "आटा और आलू की स्टफिंग एक जैसी नरम होने पर बेलते समय पराठा बिल्कुल नहीं फटता।",
+        "caution_en": "Do not make the dough sticky or runny.",
+        "caution_hi": "आटा ज़्यादा गीला न हो वरना बेलने में चिपकेगा।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Mix dry, zesty peri-peri potato stuffing",
+        "title_hi": "चटपटी पेरी-पेरी आलू स्टफिंग तैयार करें",
+        "time_display": "5 mins mixing",
+        "heat_level": "No Heat",
+        "timer_seconds": 300,
+        "instruction_en": "Grate completely cooled boiled potatoes (never mash warm potatoes). Fold in peri-peri spice mix, finely minced onion, coriander, roasted cumin, amchur, and a pinch of salt (remember peri-peri mix already has salt).",
+        "instruction_hi": "पूरी तरह ठंडे उबले आलू कद्दूकस करें। इसमें पेरी-पेरी मसाला, बारीक कटा प्याज, हरा धनिया, भुना जीरा, अमचूर और हल्का नमक मिलाकर हल्के हाथ से मिलाएं।",
+        "tip_en": "Chilling boiled potatoes for 2 hours before grating eliminates moisture so the filling never leaks.",
+        "tip_hi": "उबले आलू को ठंडा करके कद्दूकस करने से नमी नहीं रहती और भरावन बाहर नहीं निकलता।",
+        "caution_en": "Taste the filling before salting—most peri-peri blends are salty.",
+        "caution_hi": "नमक डालने से पहले चख लें, क्योंकि पेरी-पेरी मसाले में पहले से नमक होता है।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Stuff, roll gently and roast crisp on tawa",
+        "title_hi": "लोई में भरकर बेलें और तवे पर सुनहरा सेंकें",
+        "time_display": "15 mins roasting",
+        "heat_level": "Medium-High flame",
+        "timer_seconds": 900,
+        "instruction_en": "Flatten a dough ball into a cup, place a generous ball of peri-peri potato inside, pleat and seal. Dust with dry atta, roll gently to 7 inches, and roast on a hot tawa for 2 minutes per side, brushing with ghee or butter until crisp golden spots appear.",
+        "instruction_hi": "आटे की लोई को कटोरी जैसा फैलाएं, बीच में पेरी-पेरी आलू का गोला रखकर बंद करें। सूखा आटा लगाकर हल्के हाथ से बेलें और गर्म तवे पर दोनों तरफ घी या मक्खन लगाकर सुनहरा व कुरकुरा होने तक सेंकें।",
+        "tip_en": "Press the edges gently with a spatula while roasting so the rim cooks crisp too.",
+        "tip_hi": "सेंकते समय किनारों को पलटे से हल्का दबाएं ताकि किनारे भी अच्छे से सिकें।",
+        "caution_en": "Roll from the edges outward rather than pressing hard in the center.",
+        "caution_hi": "बीच में ज़ोर लगाने के बजाय किनारों की तरफ से हल्के हाथ से बेलें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🌶️ Spicy Fusion"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Why does my Aloo Paratha tear while rolling? Usually because the potatoes were warm/watery or the dough was stiffer than the filling. Always cool potatoes completely and keep the dough soft.",
+      "Can I make Peri Peri Aloo Paratha without onion? Yes, skip the onion and add extra chopped coriander or a pinch of dry ginger powder.",
+      "Is Peri Peri Aloo Paratha good for kids tiffin? Yes! Reduce the peri-peri seasoning slightly or add 1 tbsp grated cheese to mellow the heat for kids."
+    ],
+    "faqs_hi": [
+      "आलू पराठा बेलते समय क्यों फट जाता है? जब आलू गर्म या गीला हो, या आटा भरावन से ज़्यादा सख्त हो तब पराठा फटता है। हमेशा ठंडे आलू कद्दूकस करें और आटा नरम रखें।",
+      "क्या बिना प्याज के पेरी पेरी आलू पराठा बना सकते हैं? जी हाँ, प्याज छोड़कर थोड़ा अधिक हरा धनिया डाल सकते हैं।",
+      "क्या यह बच्चों के टिफिन के लिए अच्छा है? बिल्कुल! बच्चों के लिए पेरी-पेरी मसाला थोड़ा कम रखें या 1 चम्मच कसा चीज़ मिला दें।"
+    ]
+  },
+  {
+    "id": "rec-makhan-mishri-recipe",
+    "slug": "makhan-mishri-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Makhan Mishri Recipe (Fresh Homemade White Butter Prasad)",
+    "title_hi": "माखन मिश्री रेसिपी (जन्माष्टमी स्पेशल ताज़ा सफेद मक्खन भोग)",
+    "cuisine_region": "Braj & Mathura",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten-Free",
+      "Satvik",
+      "No-Cook"
+    ],
+    "category_label": "Festive Sweets",
+    "difficulty": "Easy",
+    "prep_time_mins": 2,
+    "cook_time_mins": 8,
+    "cook_time_display": "8 min",
+    "total_time_mins": 10,
+    "servings": 4,
+    "calories": 210,
+    "protein_g": 1,
+    "carbs_g": 8,
+    "fat_g": 20,
+    "fiber_g": 0,
+    "featured_today": false,
+    "festival_tags": [
+      "Janmashtami",
+      "Puja Bhog",
+      "Braj Tradition"
+    ],
+    "image_url": "/images/recipes/makhan-mishri-recipe.webp",
+    "og_image_url": "/images/recipes/makhan-mishri-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Traditional Mathura-Vrindavan style Makhan Mishri—fluffy, snow-white homemade butter churned in 10 minutes from chilled heavy cream or malai with ice cubes, lightly sweetened with crunchy rock sugar crystals (dhage wali mishri) and tulsi.",
+    "description_hi": "मथुरा-वृंदावन और जन्माष्टमी का पारंपरिक माखन मिश्री भोग—ठंडी मलाई या क्रीम को बर्फ के टुकड़ों के साथ 10 मिनट फेंटकर निकाले गए रुई जैसे सफेद मक्खन में धागे वाली मिश्री, केसर, पिस्ता और तुलसी दल का दिव्य प्रसाद।",
+    "substitution_tip": "You can churn fresh full-fat malai collected over 2–3 days, or use chilled heavy whipping cream (35% fat) for instant snow-white makhan.",
+    "finishing_notes": {
+      "best_served_with": "Served chilled in an earthen clay matki topped with mishri crystals, saffron strands, and fresh tulsi leaves.",
+      "storage_and_reheating": "Store plain white makhan submerged in cold water in the fridge for up to 4 days; add mishri crystals right before serving."
+    },
+    "ingredients": [
+      {
+        "name_en": "Chilled fresh malai or heavy cream (1.5 cups, 350 ml)",
+        "name_hi": "ठंडी ताज़ी मलाई या हेवी क्रीम (1.5 कप, 350 मिली)",
+        "quantity": 350,
+        "unit": "ml",
+        "cost_name": "cream",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Ice-cold water & 5–6 ice cubes",
+        "name_hi": "बर्फ का ठंडा पानी और 5–6 बर्फ के टुकड़े",
+        "quantity": 100,
+        "unit": "ml",
+        "cost_name": "water",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Rock sugar / dhage wali mishri crystals (3 tbsp, 35 g)",
+        "name_hi": "धागे वाली मिश्री के छोटे टुकड़े (3 बड़े चम्मच, 35 ग्राम)",
+        "quantity": 35,
+        "unit": "g",
+        "cost_name": "sugar",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Slivered pistachios (1 tbsp, 10 g)",
+        "name_hi": "कटे हुए पिस्ते (1 बड़ा चम्मच, 10 ग्राम)",
+        "quantity": 10,
+        "unit": "g",
+        "cost_name": "pistachios",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Saffron strands (pinch) & fresh tulsi leaves (4–5)",
+        "name_hi": "केसर के धागे (चुटकी) और ताज़े तुलसी पत्ते (4–5)",
+        "quantity": 5,
+        "unit": "piece",
+        "cost_name": "tulsi",
+        "cost_unit": "piece",
+        "category": "Herbs"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 4 servings in India as of December 2026: about ₹90–₹140 (even lower if using home-saved milk malai).",
+    "cost_estimate_hi": "4 सर्विंग का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹90–₹140 (घर की मलाई से बनाने पर खर्च और कम)।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Whip chilled malai or cream until stiff",
+        "title_hi": "ठंडी मलाई या क्रीम को गाढ़ा होने तक फेंटें",
+        "time_display": "4 mins whisking",
+        "heat_level": "No Heat",
+        "timer_seconds": 240,
+        "instruction_en": "Place chilled malai or heavy cream in a chilled mixing bowl or blender jar. Whip with a hand mixer or pulse in short bursts for 3–4 minutes until thick, airy, and grainy.",
+        "instruction_hi": "ठंडी मलाई या क्रीम को ठंडे बर्तन या मिक्सर जार में लें। हैंड मिक्सर या मिक्सी में पल्स मोड पर 3–4 मिनट फेंटें जब तक वह गाढ़ी और दानेदार न हो जाए।",
+        "tip_en": "Chilling the bowl in the freezer for 10 minutes beforehand helps butter separate twice as fast.",
+        "tip_hi": "कटोरे को पहले 10 मिनट फ्रीजर में ठंडा करने से मक्खन दोगुनी तेज़ी से निकलता है।",
+        "caution_en": "Do not run the mixer continuously—overheating melts the butterfat.",
+        "caution_hi": "मिक्सी को लगातार न चलाएं, गर्माहट से मक्खन पिघल सकता है।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Add ice cubes to separate white makhan",
+        "title_hi": "बर्फ डालकर सफेद मक्खन अलग करें",
+        "time_display": "4 mins churning",
+        "heat_level": "No Heat",
+        "timer_seconds": 240,
+        "instruction_en": "Drop in 5–6 ice cubes and a splash of ice-cold water. Whip or pulse again for 2–3 minutes until snow-white butter clumps separate cleanly from the milky buttermilk.",
+        "instruction_hi": "अब 5–6 बर्फ के टुकड़े और थोड़ा बर्फ का ठंडा पानी डालें। 2–3 मिनट फिर फेंटें जब तक सफेद मक्खन के गोले छाछ से पूरी तरह अलग न हो जाएं।",
+        "tip_en": "Save the leftover milky liquid (chaas)—it makes great kadhi or soft chapati dough.",
+        "tip_hi": "बची हुई छाछ को फेंके नहीं, इससे स्वादिष्ट कढ़ी या नरम रोटी का आटा गूंथ सकते हैं।",
+        "caution_en": "Use chilled water in summer and room-temperature water in peak winter.",
+        "caution_hi": "गर्मियों में बर्फ का पानी और कड़ाके की ठंड में सामान्य पानी इस्तेमाल करें।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Rinse makhan & fold in mishri crystals",
+        "title_hi": "मक्खन धोकर मिश्री, पिस्ता और तुलसी सजाएं",
+        "time_display": "2 mins finishing",
+        "heat_level": "No Heat",
+        "timer_seconds": 120,
+        "instruction_en": "Gather the white butter gently, rinse once in ice-cold water to remove sourness, and drain well. Scoop into an earthen matki or bowl, top with crunchy mishri crystals, pistachios, saffron, and fresh tulsi leaves.",
+        "instruction_hi": "सफेद मक्खन को इकट्ठा करके एक बार ठंडे पानी से धो लें ताकि खट्टापन निकल जाए। इसे मिट्टी की मटकी या कटोरी में निकालकर ऊपर मिश्री के दाने, पिस्ता, केसर और तुलसी दल सजाएं।",
+        "tip_en": "Keep mishri in small crunchy crystals rather than powder—that sweet crunch against creamy butter is classic.",
+        "tip_hi": "मिश्री को पाउडर बनाने के बजाय छोटे दानों के रूप में डालें, मक्खन के साथ इसका क्रंच बहुत अच्छा लगता है।",
+        "caution_en": "Add mishri right before bhog so the crystals do not dissolve.",
+        "caution_hi": "मिश्री ठीक भोग लगाने से पहले डालें ताकि वह मक्खन में घुले नहीं।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🙏 Janmashtami Bhog"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Why is my butter not separating from malai? Usually the malai or cream is too warm. Add 4–5 ice cubes and chill for 10 minutes before whipping again.",
+      "Can I use store-bought salted butter? Traditional Makhan Mishri is always made with unsalted freshly churned white butter, which is light, airy, and sweet-tasting.",
+      "Why use dhage wali mishri? Thread rock sugar (dhage wali mishri) is unrefined, naturally cooling, and gives authentic crunchy sweetness to temple prasad."
+    ],
+    "faqs_hi": [
+      "मलाई से मक्खन अलग क्यों नहीं हो रहा? जब मलाई या क्रीम गर्म हो तो मक्खन नहीं निकलता। इसमें 4–5 बर्फ के टुकड़े डालें और 10 मिनट फ्रिज में रखकर फिर फेंटें।",
+      "क्या बाज़ार के नमकीन मक्खन से बना सकते हैं? नहीं, पारंपरिक माखन मिश्री बिना नमक वाले ताज़े सफेद मक्खन से ही बनती है।",
+      "धागे वाली मिश्री क्यों इस्तेमाल करते हैं? धागे वाली मिश्री बिना रिफाइन की हुई शुद्ध और ठंडक देने वाली होती है, जो पूजा प्रसाद के लिए श्रेष्ठ मानी जाती है।"
+    ]
+  },
+  {
+    "id": "rec-rajasthani-churma-ladoo",
+    "slug": "rajasthani-churma-ladoo",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Rajasthani Churma Ladoo Recipe (Atta Jaggery Ghee Ladoo)",
+    "title_hi": "राजस्थानी चूरमा लड्डू रेसिपी (गुड़ और देसी घी के लड्डू)",
+    "cuisine_region": "Rajasthan",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Refined-Sugar-Free",
+      "Festive Mithai"
+    ],
+    "category_label": "Festive Sweets",
+    "difficulty": "Medium",
+    "prep_time_mins": 15,
+    "cook_time_mins": 30,
+    "cook_time_display": "30 min",
+    "total_time_mins": 45,
+    "servings": 6,
+    "calories": 285,
+    "protein_g": 5,
+    "carbs_g": 38,
+    "fat_g": 13,
+    "fiber_g": 3,
+    "featured_today": false,
+    "festival_tags": [
+      "Ganesh Chaturthi",
+      "Diwali",
+      "Rajasthani Feast"
+    ],
+    "image_url": "/images/recipes/rajasthani-churma-ladoo.webp",
+    "og_image_url": "/images/recipes/rajasthani-churma-ladoo-og.webp",
+    "image_is_ai": true,
+    "description": "Authentic Rajasthani Churma Ladoo made with coarse whole-wheat flour (mota atta) and semolina muthiyas fried golden in pure desi ghee, pulsed into nutty crumbs, and bound with warm melted jaggery, cardamom, nutmeg, and white poppy seeds.",
+    "description_hi": "असली राजस्थानी चूरमा लड्डू—दरदरे गेहूं के आटे और सूजी की मुठिया को शुद्ध देसी घी में सुनहरा तलकर दरदरा पीसा जाता है, फिर पिघले गुड़, इलायची, जायफल और सफेद खसखस के साथ गोल लड्डू बांधे जाते हैं।",
+    "substitution_tip": "If coarse wheat flour (mota atta) is not available, mix 1.5 cups regular chapati atta with 1/2 cup fine semolina (sooji) for the exact grainy texture. You can also bake the muthiyas at 180°C for 25 minutes instead of deep frying.",
+    "finishing_notes": {
+      "best_served_with": "Served as Ganesh Chaturthi prasad or alongside Dal Baati on festive family lunches.",
+      "storage_and_reheating": "Keeps fresh in an airtight steel container at room temperature for up to 15 days."
+    },
+    "ingredients": [
+      {
+        "name_en": "Coarse whole wheat flour / mota atta (1.5 cups, 190 g)",
+        "name_hi": "दरदरा गेहूं का आटा (1.5 कप, 190 ग्राम)",
+        "quantity": 190,
+        "unit": "g",
+        "cost_name": "wheat flour",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Fine semolina / sooji (1/2 cup, 85 g)",
+        "name_hi": "बारीक सूजी (1/2 कप, 85 ग्राम)",
+        "quantity": 85,
+        "unit": "g",
+        "cost_name": "sooji",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Pure desi ghee for dough, frying & binding (1/2 cup, 110 ml)",
+        "name_hi": "शुद्ध देसी घी (1/2 कप, 110 मिली)",
+        "quantity": 110,
+        "unit": "ml",
+        "cost_name": "ghee",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Organic jaggery, finely grated (3/4 cup, 140 g)",
+        "name_hi": "कद्दूकस किया गुड़ (3/4 कप, 140 ग्राम)",
+        "quantity": 140,
+        "unit": "g",
+        "cost_name": "jaggery",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "White poppy seeds / khus khus (1.5 tbsp, 15 g)",
+        "name_hi": "सफेद खसखस के दाने (1.5 बड़े चम्मच, 15 ग्राम)",
+        "quantity": 15,
+        "unit": "g",
+        "cost_name": "poppy seeds",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Chopped almonds, cashews & pistachios (1/4 cup, 35 g)",
+        "name_hi": "कटे बादाम, काजू और पिस्ता (1/4 कप, 35 ग्राम)",
+        "quantity": 35,
+        "unit": "g",
+        "cost_name": "almonds",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Cardamom powder (1/2 tsp) & grated nutmeg (pinch)",
+        "name_hi": "इलायची पाउडर (1/2 छोटा चम्मच) और चुटकी जायफल",
+        "quantity": 3,
+        "unit": "g",
+        "cost_name": "cardamom",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Warm milk or water for stiff dough (1/2 cup, 120 ml)",
+        "name_hi": "सख्त आटा गूंथने के लिए गुनगुना दूध/पानी (120 मिली)",
+        "quantity": 120,
+        "unit": "ml",
+        "cost_name": "milk",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for 12 ladoos in India as of December 2026: about ₹140–₹210. Desi ghee and dry fruits make up the bulk of the cost.",
+    "cost_estimate_hi": "12 लड्डुओं का मोटा अनुमान (दिसंबर 2026, भारत): लगभग ₹140–₹210। मुख्य खर्च देसी घी और मेवों का है।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Knead stiff dough and shape muthiyas",
+        "title_hi": "सख्त आटा गूंथकर मुठिया बनाएं",
+        "time_display": "8 mins prep",
+        "heat_level": "No Heat",
+        "timer_seconds": 480,
+        "instruction_en": "Combine coarse atta, sooji, and 3 tbsp warm ghee; rub until crumbly. Knead with warm milk/water into a very stiff dough. Pinch small portions and press lightly in your fist to form finger-imprinted muthiyas.",
+        "instruction_hi": "दरदरे आटे और सूजी में 3 बड़े चम्मच गर्म घी का मोयन मसलें। गुनगुने दूध या पानी से बहुत सख्त आटा गूंथें। छोटे हिस्से लेकर मुट्ठी में दबाते हुए मुठिया आकार दें।",
+        "tip_en": "Keeping the dough stiff and pressing thin muthiyas ensures they fry crisp all the way to the center.",
+        "tip_hi": "आटा सख्त रखने और पतली मुठिया बनाने से वे अंदर तक अच्छी तरह सिकती हैं।",
+        "caution_en": "Do not make thick balls—they stay raw inside.",
+        "caution_hi": "मोटी लोई न बनाएं, वरना अंदर से कच्ची रह सकती है।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Slow-fry muthiyas in ghee & pulse to crumbs",
+        "title_hi": "घी में धीमी आंच पर तलकर दरदरा चूरमा पीसें",
+        "time_display": "18 mins cooking",
+        "heat_level": "Low flame",
+        "timer_seconds": 1080,
+        "instruction_en": "Fry muthiyas in warm ghee on low flame for 12–15 minutes until deep golden and crisp. Cool completely, break into pieces, and pulse in a grinder in short bursts into coarse, sandy crumbs. Sieve any large chunks.",
+        "instruction_hi": "धीमी आंच पर घी में मुठिया को 12–15 मिनट गहरा सुनहरा और कुरकुरा होने तक तलें। पूरी तरह ठंडा कर टुकड़े तोड़ें और मिक्सी में पल्स मोड पर दरदरा चूरमा पीस लें।",
+        "tip_en": "Slow frying on low flame gives the wheat flour that rich nutty roasted flavor.",
+        "tip_hi": "धीमी आंच पर तलने से आटे में सोंधी भुनी हुई मिठास और खुशबू आती है।",
+        "caution_en": "Cool muthiyas completely before grinding so the crumbs stay dry.",
+        "caution_hi": "पीसने से पहले मुठिया को पूरी तरह ठंडा होने दें।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Melt jaggery in ghee and shape ladoos",
+        "title_hi": "घी में गुड़ पिघलाकर चूरमा लड्डू बांधें",
+        "time_display": "6 mins shaping",
+        "heat_level": "Low flame",
+        "timer_seconds": 360,
+        "instruction_en": "Warm 3 tbsp ghee in a pan, add grated jaggery, and stir on low heat just until melted (do not boil!). Pour warm jaggery-ghee over the churma crumbs with nuts, cardamom, and nutmeg. Mix well and shape into round ladoos while warm; roll in poppy seeds.",
+        "instruction_hi": "पैन में 3 बड़े चम्मच घी गर्म कर कसा गुड़ डालें और धीमी आंच पर सिर्फ पिघलने तक चलाएं (उबालें नहीं)। इसे मेवे, इलायची, जायफल के साथ चूरमे में मिलाएं और गुनगुने में ही गोल लड्डू बांधकर खसखस में लपेटें।",
+        "tip_en": "Never boil the jaggery—boiling makes the churma ladoos rock-hard once cooled.",
+        "tip_hi": "गुड़ को कभी उबालें नहीं, वरना ठंडा होने पर लड्डू पत्थर जैसे सख्त हो जाएंगे।",
+        "caution_en": "Shape ladoos while the mixture is comfortably warm.",
+        "caution_hi": "मिश्रण के गुनगुने रहते ही लड्डू बांध लें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🪔 Festive Mithai"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Why did my Churma Ladoo turn hard? Boiling the jaggery syrup instead of just melting it gently in ghee makes the ladoos hard once cool.",
+      "Why are my Churma Ladoos crumbling and not binding? Add 1–2 tbsp warm melted ghee into the mixture and press firmly between your palms while still warm.",
+      "Can I make Churma Ladoo without deep frying? Yes! Bake the shaped muthiyas in a preheated oven or air fryer at 180°C for 22–25 minutes, brushing with ghee."
+    ],
+    "faqs_hi": [
+      "चूरमा लड्डू सख्त क्यों हो जाते हैं? घी में गुड़ को सिर्फ पिघलाने के बजाय उबाल देने से ठंडे होने पर लड्डू कड़े हो जाते हैं।",
+      "अगर चूरमा लड्डू बंध न रहे हों तो क्या करें? मिश्रण में 1–2 बड़े चम्मच गुनगुना देसी घी मिलाएं और हल्के गर्म रहते ही दबाकर बांधें।",
+      "क्या बिना तले चूरमा लड्डू बना सकते हैं? जी हाँ, मुठिया को घी लगाकर 180°C पर ओवन या एयर फ्रायर में 22–25 मिनट बेक भी कर सकते हैं।"
+    ]
+  },
+  {
+    "id": "rec-bihari-thekua-recipe",
+    "slug": "bihari-thekua-recipe",
+    "date_published": "2026-12-25",
+    "date_modified": "2026-12-25",
+    "title": "Bihari Thekua Recipe (Crispy Chhath Puja Jaggery Cookies)",
+    "title_hi": "बिहारी ठेकुआ रेसिपी (छठ पूजा स्पेशल खस्ता गुड़ के ठेकुआ)",
+    "cuisine_region": "Bihar",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Refined-Sugar-Free",
+      "Travel-Friendly"
+    ],
+    "category_label": "Festive Sweets",
+    "difficulty": "Medium",
+    "prep_time_mins": 15,
+    "cook_time_mins": 25,
+    "cook_time_display": "25 min",
+    "total_time_mins": 40,
+    "servings": 6,
+    "calories": 230,
+    "protein_g": 4,
+    "carbs_g": 34,
+    "fat_g": 9,
+    "fiber_g": 3,
+    "featured_today": false,
+    "festival_tags": [
+      "Chhath Puja",
+      "Travel Snack",
+      "Festive Prasad"
+    ],
+    "image_url": "/images/recipes/bihari-thekua-recipe.webp",
+    "og_image_url": "/images/recipes/bihari-thekua-recipe-og.webp",
+    "image_is_ai": true,
+    "description": "Authentic Chhath Puja Bihari Thekua—crisp outside, biscuit-tender inside whole-wheat jaggery cookies flavored with aromatic fennel seeds, dry coconut, green cardamom, and pure desi ghee, pressed on a traditional saancha or fork.",
+    "description_hi": "छठ पूजा का पारंपरिक बिहारी ठेकुआ—बाहर से खस्ता और अंदर से बिस्किट जैसा मुलायम। गेहूं के आटे, शुद्ध गुड़, सौंफ, सूखे नारियल, इलायची और देसी घी के मोयन से बना यह प्रसाद सफर के लिए भी महीनों ताज़ा रहता है।",
+    "substitution_tip": "No wooden thekua mould (saancha)? Press the dough rounds with the back of a fork, a slotted ladle, or a clean new comb to create classic leaf-and-rib patterns.",
+    "finishing_notes": {
+      "best_served_with": "Enjoyed as sacred Chhath Puja prasad or as a wholesome, shelf-stable tea-time and train-travel cookie.",
+      "storage_and_reheating": "Cool completely on a wire rack and store in an airtight tin for up to 3–4 weeks."
+    },
+    "ingredients": [
+      {
+        "name_en": "Whole wheat flour / atta (2 cups, 250 g)",
+        "name_hi": "गेहूं का आटा (2 कप, 250 ग्राम)",
+        "quantity": 250,
+        "unit": "g",
+        "cost_name": "wheat flour",
+        "cost_unit": "g",
+        "category": "Grains"
+      },
+      {
+        "name_en": "Organic jaggery, grated (3/4 cup, 140 g)",
+        "name_hi": "कद्दूकस किया गुड़ (3/4 कप, 140 ग्राम)",
+        "quantity": 140,
+        "unit": "g",
+        "cost_name": "jaggery",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Desi ghee for mohan (4 tbsp, 60 ml)",
+        "name_hi": "मोयन के लिए देसी घी (4 बड़े चम्मच, 60 मिली)",
+        "quantity": 60,
+        "unit": "ml",
+        "cost_name": "ghee",
+        "cost_unit": "ml",
+        "category": "Dairy"
+      },
+      {
+        "name_en": "Dry coconut, finely chopped or grated (1/3 cup, 30 g)",
+        "name_hi": "बारीक कटा या कसा सूखा नारियल (1/3 कप, 30 ग्राम)",
+        "quantity": 30,
+        "unit": "g",
+        "cost_name": "coconut",
+        "cost_unit": "g",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Fennel seeds / saunf (1.5 tsp, 6 g)",
+        "name_hi": "सौंफ (1.5 छोटा चम्मच, 6 ग्राम)",
+        "quantity": 6,
+        "unit": "g",
+        "cost_name": "fennel",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Green cardamom powder (1/2 tsp, 2 g)",
+        "name_hi": "हरी इलायची पाउडर (1/2 छोटा चम्मच, 2 ग्राम)",
+        "quantity": 2,
+        "unit": "g",
+        "cost_name": "cardamom",
+        "cost_unit": "g",
+        "category": "Spices"
+      },
+      {
+        "name_en": "Warm water to melt jaggery (1/3 cup, 80 ml)",
+        "name_hi": "गुड़ घोलने के लिए गुनगुना पानी (1/3 कप, 80 मिली)",
+        "quantity": 80,
+        "unit": "ml",
+        "cost_name": "water",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      },
+      {
+        "name_en": "Ghee or oil for deep frying",
+        "name_hi": "तलने के लिए घी या तेल",
+        "quantity": 350,
+        "unit": "ml",
+        "cost_name": "oil",
+        "cost_unit": "ml",
+        "category": "Pantry"
+      }
+    ],
+    "cost_estimate": "Rough kitchen estimate for ~18–20 thekuas in India as of December 2026: about ₹110–₹170 including frying ghee/oil.",
+    "cost_estimate_hi": "18–20 ठेकुआ का मोटा अनुमान (दिसंबर 2026, भारत): तलने के घी/तेल सहित लगभग ₹110–₹170।",
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Dissolve jaggery and rub ghee mohan into atta",
+        "title_hi": "गुड़ घोलें और आटे में घी का मोयन मिलाएं",
+        "time_display": "8 mins prep",
+        "heat_level": "Low flame",
+        "timer_seconds": 480,
+        "instruction_en": "Warm grated jaggery with 80 ml water just until dissolved, strain through a fine sieve, and cool to lukewarm. Rub 4 tbsp melted ghee into whole wheat flour until it holds shape when squeezed in your fist, then stir in fennel seeds, dry coconut, and cardamom.",
+        "instruction_hi": "कसे गुड़ को 80 मिली पानी में हल्का गर्म कर घोलें, छानकर गुनगुना होने दें। आटे में 4 बड़े चम्मच पिघला घी इतना मसलें कि मुट्ठी बांधने पर लड्डू बने। अब सौंफ, सूखा नारियल और इलायची मिलाएं।",
+        "tip_en": "The fist-clump test (mutthi bandhna) guarantees crisp, khasta thekuas.",
+        "tip_hi": "आटे की मुट्ठी बंधना इस बात की निशानी है कि ठेकुआ एकदम खस्ता बनेगा।",
+        "caution_en": "Strain the jaggery syrup to remove any natural impurities.",
+        "caution_hi": "गुड़ का पानी हमेशा छानकर इस्तेमाल करें ताकि कंकड़ या रेत न रहे।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Bind crumbly stiff dough & press patterns",
+        "title_hi": "दरदरा सख्त आटा बांधकर सांचे से आकार दें",
+        "time_display": "7 mins shaping",
+        "heat_level": "No Heat",
+        "timer_seconds": 420,
+        "instruction_en": "Add the cooled jaggery water spoon by spoon to bring the flour together into a tight, crumbly dough (do not knead smooth like roti!). Roll lemon-sized balls and press onto a greased wooden saancha or with a fork into 1/2-inch thick discs.",
+        "instruction_hi": "गुनगुना गुड़ पानी चम्मच-चम्मच डालकर आटे को सिर्फ इकट्ठा करें (रोटी जैसा चिकना न गूंथें)। नींबू बराबर गोले बनाकर चिकने सांचे या कांटे से दबाकर 1/2 इंच मोटे ठेकुआ का आकार दें।",
+        "tip_en": "Do not use all the jaggery water if the dough binds early—the stiffer the mix, the crisper the cookie.",
+        "tip_hi": "सारा गुड़ पानी एक साथ न डालें; आटा जितना सख्त व दरदरा रहेगा, ठेकुआ उतना ही खस्ता बनेगा।",
+        "caution_en": "Avoid making the discs too thin or they turn hard.",
+        "caution_hi": "ठेकुआ बहुत पतला न दबाएं वरना वह कड़ा हो सकता है।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Slow-fry on low heat until deep golden",
+        "title_hi": "धीमी आंच पर गहरा सुनहरा होने तक तलें",
+        "time_display": "18 mins frying",
+        "heat_level": "Low flame",
+        "timer_seconds": 1080,
+        "instruction_en": "Heat ghee or oil until moderately warm (not smoking). Slide 4–5 thekuas in, wait 1 minute before gently turning, and fry slowly on low flame for 7–8 minutes per batch until rich golden-brown. Drain and cool completely.",
+        "instruction_hi": "घी या तेल को हल्का मध्यम गर्म करें। 4–5 ठेकुआ डालें, 1 मिनट बाद हल्के से पलटें और धीमी आंच पर 7–8 मिनट गहरा सुनहरा होने तक तलें। निकालकर पूरी तरह ठंडा होने दें।",
+        "tip_en": "Thekuas feel slightly soft straight out of the oil—they turn biscuit-crisp as they cool!",
+        "tip_hi": "गर्म तेल से निकलते समय ठेकुआ हल्के नरम लगते हैं, ठंडा होते ही वे बिस्किट जैसे खस्ता हो जाते हैं।",
+        "caution_en": "Never fry on high heat—jaggery browns rapidly on the outside while leaving the center doughy.",
+        "caution_hi": "तेज़ आंच पर न तलें, वरना गुड़ बाहर से तुरंत काला पड़ जाएगा और अंदर से कच्चा रहेगा।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🙏 Chhath Puja"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ],
+    "faqs_en": [
+      "Why did my Thekua break in the oil? Either too much ghee mohan was added, or the oil was too cold and the thekuas were flipped before setting for 1 minute.",
+      "Can I make Bihari Thekua with sugar instead of jaggery? Yes, substitute 3/4 cup powdered sugar or coarse sugar, though jaggery gives the classic Chhath Puja color and caramelized taste.",
+      "Why are my Thekuas soft after frying? Warm thekuas always feel soft; let them cool completely for 30 minutes on a rack so they set crisp."
+    ],
+    "faqs_hi": [
+      "तलते समय ठेकुआ तेल में क्यों टूट जाता है? मोयन ज़्यादा होने या बहुत ठंडे तेल में डालकर तुरंत पलटने से ठेकुआ बिखर सकता है।",
+      "क्या गुड़ की जगह चीनी से ठेकुआ बना सकते हैं? जी हाँ, 3/4 कप पिसी या दानेदार चीनी से भी बनता है, पर गुड़ से असली छठ पूजा वाला रंग और स्वाद आता है।",
+      "तलने के बाद ठेकुआ नरम क्यों लग रहा है? गरम ठेकुआ हमेशा नरम होता है; जाली पर 30 मिनट ठंडा होने दें, यह अपने आप कुरकुरा हो जाएगा।"
+    ]
+  }
 
 ];
 

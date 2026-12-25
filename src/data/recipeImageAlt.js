@@ -569,6 +569,166 @@ const RECIPE_IMAGE_SPECS = {
       texture: 'मखमली टमाटर-क्रीम ग्रेवी में मुलायम पनीर कोफ्ते',
       pairing: 'बटर नान और पुलाव'
     }
+  },
+  'panchamrit-recipe': {
+    "en": {
+      "dish": "Panchamrit puja prasad",
+      "vessel": "a polished silver katori bowl",
+      "garnish": "tulsi leaves, saffron and slivered almonds",
+      "texture": "creamy milk-curd nectar with raisins and nuts",
+      "pairing": "Dhaniya Panjiri"
+    },
+    "hi": {
+      "dish": "पंचामृत पूजा प्रसाद",
+      "vessel": "चांदी की कटोरी",
+      "garnish": "तुलसी दल, केसर और कटे बादाम",
+      "texture": "क्रीमी दूध-दही का अमृत और मेवे",
+      "pairing": "धनिया पंजीरी"
+    }
+  },
+  'ragi-ambali-recipe': {
+    "en": {
+      "dish": "South Indian Ragi Ambali",
+      "vessel": "an earthen clay cup",
+      "garnish": "chopped shallots, curry leaves and roasted cumin",
+      "texture": "smooth fermented finger millet buttermilk",
+      "pairing": "mango pickle"
+    },
+    "hi": {
+      "dish": "दक्षिण भारतीय रागी अंबली",
+      "vessel": "मिट्टी के कुल्हड़",
+      "garnish": "कटा प्याज, करी पत्ता और भुना जीरा",
+      "texture": "फर्मेंटेड रागी और ठंडी छाछ",
+      "pairing": "आम का अचार"
+    }
+  },
+  'parsi-akuri-recipe': {
+    "en": {
+      "dish": "Parsi Akuri scrambled eggs",
+      "vessel": "a cast-iron skillet",
+      "garnish": "fresh coriander and green chili",
+      "texture": "soft creamy spiced egg ribbons",
+      "pairing": "buttered toasted pav"
+    },
+    "hi": {
+      "dish": "पारसी अकुरी",
+      "vessel": "कास्ट-आयरन पैन",
+      "garnish": "ताज़ा हरा धनिया और हरी मिर्च",
+      "texture": "मलाईदार मसाला स्क्रैम्बल्ड एग्स",
+      "pairing": "बटर पाव"
+    }
+  },
+  'dhaniya-panjiri-recipe': {
+    "en": {
+      "dish": "Janmashtami Dhaniya Panjiri",
+      "vessel": "an ornate brass bowl",
+      "garnish": "roasted makhana, pistachios and tulsi",
+      "texture": "fragrant roasted coriander powder with dry fruits",
+      "pairing": "Panchamrit"
+    },
+    "hi": {
+      "dish": "जन्माष्टमी धनिया पंजीरी",
+      "vessel": "पीतल के कटोरे",
+      "garnish": "भुने मखाने, पिस्ता और तुलसी",
+      "texture": "घी में भुना धनिया और सूखे मेवे",
+      "pairing": "पंचामृत"
+    }
+  },
+  'kolkata-jhalmuri-recipe': {
+    "en": {
+      "dish": "Kolkata street-style Jhalmuri",
+      "vessel": "a folded paper cone",
+      "garnish": "lime wedge, coriander and peanuts",
+      "texture": "crisp puffed rice tossed with chanachur and potato",
+      "pairing": "masala chai"
+    },
+    "hi": {
+      "dish": "कोलकाता स्ट्रीट झालमुड़ी",
+      "vessel": "कागज़ के कोन",
+      "garnish": "नींबू, हरा धनिया और मूंगफली",
+      "texture": "कुरमुरा मुरमुरा, चनाचूर और आलू",
+      "pairing": "मसाला चाय"
+    }
+  },
+  'chakali-bhajani-recipe': {
+    "en": {
+      "dish": "Maharashtrian Bhajani Chakli",
+      "vessel": "a traditional brass plate",
+      "garnish": "white sesame seeds",
+      "texture": "crisp spiral pinwheels with sharp ridges",
+      "pairing": "Diwali masala chai"
+    },
+    "hi": {
+      "dish": "महाराष्ट्रीयन भाजनी चकली",
+      "vessel": "पीतल की थाली",
+      "garnish": "सफेद तिल",
+      "texture": "कुरकुरी स्पाइरल चकली",
+      "pairing": "दिवाली मसाला चाय"
+    }
+  },
+  'peri-peri-aloo-paratha': {
+    "en": {
+      "dish": "Peri Peri Aloo Paratha",
+      "vessel": "a rustic ceramic plate",
+      "garnish": "melting white butter and coriander",
+      "texture": "crisp blistered wheat flatbread with spicy red potato stuffing",
+      "pairing": "boondi raita and pickle"
+    },
+    "hi": {
+      "dish": "पेरी पेरी आलू पराठा",
+      "vessel": "सिरेमिक प्लेट",
+      "garnish": "सफेद मक्खन और हरा धनिया",
+      "texture": "सुनहरा कुरकुरा पराठा और तीखा आलू भरावन",
+      "pairing": "बूंदी रायता और अचार"
+    }
+  },
+  'makhan-mishri-recipe': {
+    "en": {
+      "dish": "Janmashtami Makhan Mishri",
+      "vessel": "an earthen clay matki pot",
+      "garnish": "rock sugar crystals, pistachios and tulsi",
+      "texture": "fluffy snow-white homemade butter",
+      "pairing": "Panchamrit bhog"
+    },
+    "hi": {
+      "dish": "जन्माष्टमी माखन मिश्री",
+      "vessel": "मिट्टी की मटकी",
+      "garnish": "मिश्री के दाने, पिस्ता और तुलसी",
+      "texture": "रुई जैसा ताज़ा सफेद मक्खन",
+      "pairing": "पंचामृत भोग"
+    }
+  },
+  'rajasthani-churma-ladoo': {
+    "en": {
+      "dish": "Rajasthani Churma Ladoo",
+      "vessel": "a hammered brass platter",
+      "garnish": "white poppy seeds, pistachios and rose petals",
+      "texture": "coarse golden wheat-jaggery ladoos",
+      "pairing": "Dal Baati"
+    },
+    "hi": {
+      "dish": "राजस्थानी चूरमा लड्डू",
+      "vessel": "पीतल की थाली",
+      "garnish": "सफेद खसखस, पिस्ता और गुलाब की पंखुड़ियां",
+      "texture": "दरदरे गेहूं-गुड़ के लड्डू",
+      "pairing": "दाल बाटी"
+    }
+  },
+  'bihari-thekua-recipe': {
+    "en": {
+      "dish": "Bihari Chhath Puja Thekua",
+      "vessel": "a woven bamboo basket",
+      "garnish": "traditional leaf mould impressions",
+      "texture": "crisp deep-golden wheat-jaggery cookies",
+      "pairing": "evening tea"
+    },
+    "hi": {
+      "dish": "बिहारी छठ पूजा ठेकुआ",
+      "vessel": "बांस की टोकरी",
+      "garnish": "पारंपरिक सांचे की डिज़ाइन",
+      "texture": "खस्ता सुनहरे गुड़ के ठेकुआ",
+      "pairing": "शाम की चाय"
+    }
   }
 };
 
