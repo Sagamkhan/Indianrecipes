@@ -1061,7 +1061,7 @@ export const RECIPE_SEO_OVERRIDES = {
   'makhan-mishri-recipe': {
     "en": {
       "title": "Makhan Mishri Recipe (10m) | White Butter | Zaayka",
-      "description": "Churn fresh, snow-white homemade Makhan in 10 minutes from chilled malai or cream with ice cubes, topped with crunchy mishri crystals, pistachios & tulsi."
+      "description": "Churn fresh, snow-white homemade Makhan in 10 minutes from chilled malai with ice cubes, topped with mishri crystals, pistachios, and tulsi."
     },
     "hi": {
       "title": "माखन मिश्री रेसिपी (10 मिनट) | सफेद मक्खन | ज़ायका",
@@ -1071,7 +1071,7 @@ export const RECIPE_SEO_OVERRIDES = {
   'rajasthani-churma-ladoo': {
     "en": {
       "title": "Rajasthani Churma Ladoo (45m) | Jaggery Ghee | Zaayka",
-      "description": "Make authentic Rajasthani Churma Ladoo with coarse wheat muthiyas fried in desi ghee, pulsed to crumbs & bound with melted jaggery, cardamom & khus khus."
+      "description": "Make authentic Rajasthani Churma Ladoo with coarse wheat muthiyas fried in desi ghee, bound with melted jaggery, cardamom, and khus khus."
     },
     "hi": {
       "title": "राजस्थानी चूरमा लड्डू (45 मिनट) | गुड़ घी | ज़ायका",
