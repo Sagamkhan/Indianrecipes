@@ -113,7 +113,17 @@ export const KNOWN_RECIPE_NAMES = {
   'peri-peri-aloo-paratha': "Peri Peri Aloo Paratha (Spicy Fusion)",
   'makhan-mishri-recipe': "Makhan Mishri (White Butter Prasad)",
   'rajasthani-churma-ladoo': "Rajasthani Churma Ladoo (Jaggery Ghee)",
-  'bihari-thekua-recipe': "Bihari Thekua (Chhath Puja Cookies)"
+  'bihari-thekua-recipe': "Bihari Thekua (Chhath Puja Cookies)",
+  'gajar-ka-halwa-recipe': "Gajar Ka Halwa Recipe (Halwai Style)",
+  'sarson-ka-saag-makki-roti': "Sarson Ka Saag & Makki Ki Roti",
+  'til-gud-ladoo-recipe': "Til Gud Ladoo Recipe (Sesame Ladoo)",
+  'kadai-paneer-recipe': "Kadai Paneer Recipe (Fresh Masala)",
+  'indian-masala-chai-recipe': "Authentic Indian Masala Chai",
+  'garlic-butter-naan-tawa': "Garlic Butter Naan on Tawa",
+  'soft-idli-coconut-chutney': "Soft Idli & Coconut Chutney",
+  'tandoori-chicken-without-oven': "Tandoori Chicken (Without Oven)",
+  'chawal-ki-kheer-recipe': "Chawal Ki Kheer (Rice Kheer)",
+  'masala-moong-dal-khichdi': "Masala Dal Khichdi Tadka",
 };
 
 // High-CTR, strict-length SEO overrides for all recipes (<=59 title, 150–160 desc)
@@ -1087,6 +1097,106 @@ export const RECIPE_SEO_OVERRIDES = {
       "title": "बिहारी ठेकुआ रेसिपी (40 मिनट) | छठ प्रसाद | ज़ायका",
       "description": "गेहूं के आटे, गुड़, शुद्ध देसी घी, सौंफ और सूखे नारियल से बनाएं छठ पूजा का पारंपरिक खस्ता बिहारी ठेकुआ—3 से 4 सप्ताह तक ताज़ा रहने वाला प्रसाद।"
     }
+  },
+  "gajar-ka-halwa-recipe": {
+      "en": {
+          "title": "Gajar Ka Halwa Recipe (No Khoya) | Winter Special | Zaayka",
+          "description": "Make halwai-style Gajar Ka Halwa at home without khoya using red winter carrots, full-cream milk, desi ghee, cardamom & nuts. Step timers!"
+      },
+      "hi": {
+          "title": "गाजर का हलवा रेसिपी (बिना खोया हलवाई स्टाइल) | ज़ायका",
+          "description": "बिना खोया के लाल गाजर, फुल-क्रीम दूध, शुद्ध देसी घी, इलायची और भुने मेवों से बनाएं असली हलवाई जैसा गाजर का हलवा। आसान विधि व टिप्स।"
+      }
+  },
+  "sarson-ka-saag-makki-roti": {
+      "en": {
+          "title": "Sarson Ka Saag & Makki Ki Roti (Punjabi Style) | Zaayka",
+          "description": "Authentic Punjabi Sarson Ka Saag with bathua, palak, makki atta aalan & garlic ghee tadka, plus crack-free Makki Ki Roti on tawa. Step timers included!"
+      },
+      "hi": {
+          "title": "सरसों का साग मक्की की रोटी रेसिपी (पंजाबी स्टाइल) | ज़ायका",
+          "description": "सरसों, पालक और बथुआ से बनाएं असली पंजाबी सरसों का साग और गरम पानी से बिना फटे बनने वाली कुरकुरी मक्की की रोटी। आसान स्टेप-बाय-स्टेप विधि।"
+      }
+  },
+  "til-gud-ladoo-recipe": {
+      "en": {
+          "title": "Til Gud Ladoo Recipe (20m) | Soft Makar Sankranti | Zaayka",
+          "description": "Make soft Makar Sankranti Til Gud Ladoo in 20 minutes with roasted sesame seeds, peanuts, desi ghee & melted jaggery. Easy soft-ball check & tips!"
+      },
+      "hi": {
+          "title": "तिल गुड़ के लड्डू रेसिपी (20 मिनट) | मकर संक्रांति | ज़ायका",
+          "description": "सफेद तिल, भुनी मूंगफली, देसी घी और नरम गुड़ से 20 मिनट में बनाएं मुंह में घुल जाने वाले मकर संक्रांति स्पेशल तिल गुड़ के लड्डू।"
+      }
+  },
+  "kadai-paneer-recipe": {
+      "en": {
+          "title": "Kadai Paneer Recipe (40m) | Restaurant Style | Zaayka",
+          "description": "Cook smoky restaurant-style Kadai Paneer at home in 40 mins with freshly pounded coriander-chili kadai masala, crisp capsicum & soft paneer."
+      },
+      "hi": {
+          "title": "कढ़ाई पनीर रेसिपी (40 मिनट) | रेस्टोरेंट स्टाइल | ज़ायका",
+          "description": "ताज़े कुटे धनिया-लाल मिर्च कढ़ाई मसाले, कुरकुरी शिमला मिर्च और नरम पनीर से घर पर 40 मिनट में बनाएं रेस्टोरेंट स्टाइल कढ़ाई पनीर।"
+      }
+  },
+  "indian-masala-chai-recipe": {
+      "en": {
+          "title": "Masala Chai Recipe (12m) | Tapri Style Chai | Zaayka",
+          "description": "Brew frothy Indian Masala Chai in 12 minutes with fresh crushed ginger, cardamom, cinnamon, cloves, Assam CTC tea & milk. Zero curdling tips!"
+      },
+      "hi": {
+          "title": "मसाला चाय रेसिपी (12 मिनट) | टपरी स्टाइल अदरक चाय | ज़ायका",
+          "description": "ताज़ा अदरक, हरी इलायची, दालचीनी, लौंग और असम कड़क चाय पत्ती से 12 मिनट में बनाएं टपरी जैसी झागदार मसाला चाय। बिना दूध फटे सही तरीका।"
+      }
+  },
+  "garlic-butter-naan-tawa": {
+      "en": {
+          "title": "Garlic Butter Naan on Tawa (No Oven) | Easy | Zaayka",
+          "description": "Make restaurant-style Garlic Butter Naan on an iron tawa in 40 mins without yeast or tandoor—soft curd dough, minced garlic & melted butter!"
+      },
+      "hi": {
+          "title": "तवा गार्लिक बटर नान रेसिपी (बिना ओवन व यीस्ट) | ज़ायका",
+          "description": "बिना तंदूर और बिना यीस्ट के घर के लोहे के तवे पर बनाएं होटल जैसा नरम, फूला हुआ गार्लिक बटर नान। दही, लहसुन और मक्खन के साथ आसान विधि।"
+      }
+  },
+  "soft-idli-coconut-chutney": {
+      "en": {
+          "title": "Soft Idli Recipe & Coconut Chutney (Hotel Style) | Zaayka",
+          "description": "Make feather-light soft Idlis at home with exact 4:1 rice-to-urad dal batter, poha & methi, plus hotel-style tempered coconut chutney!"
+      },
+      "hi": {
+          "title": "सॉफ्ट इडली और नारियल चटनी रेसिपी (होटल स्टाइल) | ज़ायका",
+          "description": "4:1 इडली चावल व उड़द दाल, पोहा और मेथी से बनाएं रुई सी नरम सफेद इडली और राई-करी पत्ते वाली होटल जैसी ताज़ा नारियल चटनी।"
+      }
+  },
+  "tandoori-chicken-without-oven": {
+      "en": {
+          "title": "Tandoori Chicken Without Oven (Gas & Tawa) | Zaayka",
+          "description": "Make juicy, smoky Tandoori Chicken on a gas tawa without oven or food color using hung curd, Kashmiri chili, butter basting & coal smoke."
+      },
+      "hi": {
+          "title": "तंदूरी चिकन रेसिपी बिना ओवन (तवे पर स्मोकी) | ज़ायका",
+          "description": "बिना ओवन व बिना फूड कलर के गैस तवे पर बनाएं जूसी व स्मोकी तंदूरी चिकन—हंग कर्ड, कश्मीरी मिर्च, मक्खन और कोयले के धुएं की आसान विधि।"
+      }
+  },
+  "chawal-ki-kheer-recipe": {
+      "en": {
+          "title": "Chawal Ki Kheer Recipe (Creamy Halwai Style) | Zaayka",
+          "description": "Make creamy rabri-style Chawal Ki Kheer in 55 mins using soaked short-grain rice, full-cream milk, saffron, cardamom & ghee-fried nuts."
+      },
+      "hi": {
+          "title": "चावल की खीर रेसिपी (गाढ़ी रबड़ीदार हलवाई स्टाइल) | ज़ायका",
+          "description": "भीगे छोटे चावल, फुल-क्रीम दूध, केसर, इलायची और देसी घी में भुने मेवों से 55 मिनट में बनाएं रबड़ी जैसी गाढ़ी चावल की खीर। आसान विधि।"
+      }
+  },
+  "masala-moong-dal-khichdi": {
+      "en": {
+          "title": "Masala Dal Khichdi Recipe (Restaurant Tadka) | Zaayka",
+          "description": "Cook comforting restaurant-style Masala Moong Dal Khichdi in a pressure cooker in 30 mins with veggies & sizzling garlic-cumin desi ghee tadka!"
+      },
+      "hi": {
+          "title": "मसाला दाल खिचड़ी रेसिपी (30 मिनट घी तड़का) | ज़ायका",
+          "description": "मूंग दाल, चावल, मटर-गाजर व मसालों को कुकर में मखमली पकाकर लहसुन-जीरा व देसी घी के तड़के से बनाएं होटल जैसी मसाला दाल खिचड़ी।"
+      }
   }
 };
 

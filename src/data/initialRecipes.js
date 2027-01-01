@@ -13480,6 +13480,1519 @@ const RAW_RECIPES = [
       "क्या गुड़ की जगह चीनी से ठेकुआ बना सकते हैं? जी हाँ, 3/4 कप पिसी या दानेदार चीनी से भी बनता है, पर गुड़ से असली छठ पूजा वाला रंग और स्वाद आता है।",
       "तलने के बाद ठेकुआ नरम क्यों लग रहा है? गरम ठेकुआ हमेशा नरम होता है; जाली पर 30 मिनट ठंडा होने दें, यह अपने आप कुरकुरा हो जाएगा।"
     ]
+  },
+  {
+    "id": "rec-gajar-ka-halwa-recipe",
+    "slug": "gajar-ka-halwa-recipe",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Gajar Ka Halwa Recipe (Halwai Style, No Khoya Needed)",
+    "title_hi": "गाजर का हलवा रेसिपी (हलवाई स्टाइल बिना खोया)",
+    "title_ur": "گاجر کا حلوہ",
+    "cuisine_region": "North India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Winter Special"
+    ],
+    "category_label": "Winter & Festive Sweets",
+    "difficulty": "Medium",
+    "prep_time_mins": 15,
+    "cook_time_mins": 45,
+    "cook_time_display": "45 min",
+    "total_time_mins": 60,
+    "servings": 6,
+    "calories": 325,
+    "protein_g": 7,
+    "carbs_g": 42,
+    "fat_g": 15,
+    "fiber_g": 3,
+    "featured_today": true,
+    "festival_tags": [
+      "diwali",
+      "holi",
+      "pongal-makar-sankranti"
+    ],
+    "image_url": "/images/recipes/gajar-ka-halwa-recipe.webp",
+    "og_image_url": "/images/recipes/gajar-ka-halwa-recipe-og.webp",
+    "image_alt": "Hammered copper kadhai of glossy red Gajar Ka Halwa topped with roasted cashews, almonds, pistachios, and delicate khoya crumbs",
+    "image_alt_hi": "तांबे की कढ़ाई में भुने काजू, बादाम और पिस्ता से सजा गरमा-गरम लाल गाजर का हलवा",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Slow-simmered red winter carrots cooked in full-fat milk, pure desi ghee, green cardamom, and roasted nuts for a rich halwai-style Gajar Ka Halwa without mawa.",
+    "description_hi": "लाल सर्दियों की गाजर को फुल-क्रीम दूध, शुद्ध देसी घी, हरी इलायची और भुने मेवों में धीमी आँच पर पकाकर बिना खोया के बनाएं असली हलवाई जैसा गाजर का हलवा।",
+    "substitution_tip": "If red Delhi carrots are out of season, use orange carrots and reduce sugar by 2 tbsp since orange varieties taste milder and release less juice.",
+    "finishing_notes": {
+      "best_served_with": "Vanilla Ice Cream Scoop, Fresh Malai or Rabri, Roasted Pistachios & Silver Vark",
+      "storage_and_reheating": "5–6 days in airtight container. Cool completely to room temperature before sealing so condensation does not dilute the ghee gloss."
+    },
+    "ingredients": [
+      {
+        "name_en": "Red Delhi carrots (grated)",
+        "name_hi": "लाल गाजर (कद्दूकस की हुई)",
+        "quantity": 1000,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 60
+      },
+      {
+        "name_en": "Full-cream whole milk",
+        "name_hi": "फुल-क्रीम ताज़ा दूध",
+        "quantity": 750,
+        "unit": "ml",
+        "unit_hi": "मिलीलीटर",
+        "estimated_price_inr": 52
+      },
+      {
+        "name_en": "Pure desi ghee",
+        "name_hi": "शुद्ध देसी घी",
+        "quantity": 4,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 55
+      },
+      {
+        "name_en": "Granulated sugar",
+        "name_hi": "चीनी",
+        "quantity": 140,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 8
+      },
+      {
+        "name_en": "Roasted cashews & almonds (chopped)",
+        "name_hi": "भुने काजू और बादाम (कटे हुए)",
+        "quantity": 40,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 45
+      },
+      {
+        "name_en": "Golden raisins",
+        "name_hi": "किशमिश",
+        "quantity": 20,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Freshly pounded green cardamom powder",
+        "name_hi": "हरी इलायची पाउडर",
+        "quantity": 1,
+        "unit": "tsp",
+        "unit_hi": "छोटा चम्मच",
+        "estimated_price_inr": 10
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Sauté grated carrots in desi ghee",
+        "title_hi": "कद्दूकस गाजर को देसी घी में भूनें",
+        "time_display": "10 mins sautéing",
+        "heat_level": "Medium flame",
+        "timer_seconds": 600,
+        "instruction_en": "Heat 3 tbsp desi ghee in a wide heavy-bottomed kadhai over medium heat. Add coarsely grated red carrots and stir continuously for 8 to 10 minutes until the raw crunch softens, the bright crimson color deepens, and sweet carrot aroma rises.",
+        "instruction_hi": "भारी तले की चौड़ी कढ़ाई में 3 बड़े चम्मच देसी घी गर्म करें। इसमें मोटी कद्दूकस की हुई लाल गाजर डालकर मध्यम आंच पर 8–10 मिनट तक लगातार चलाते हुए भूनें जब तक गाजर हल्की नरम और चमकदार न हो जाए।",
+        "tip_en": "Use the medium-coarse side of your box grater so the finished halwa keeps a rich granular bite rather than turning mushy.",
+        "tip_hi": "गाजर को मध्यम-मोटे छेद से कद्दूकस करें ताकि पकने पर हलवा हलवाई जैसा दानेदार दिखे, लेई न बने।",
+        "caution_en": "Stir frequently from the bottom edges so natural carrot sugars do not scorch.",
+        "caution_hi": "कढ़ाई के तले से लगातार चलाएं ताकि गाजर नीचे चिपके नहीं।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Simmer slowly in full-fat milk until reduced",
+        "title_hi": "फुल-क्रीम दूध में गाढ़ा होने तक धीमे पकाएं",
+        "time_display": "25 mins reducing",
+        "heat_level": "Medium-low flame",
+        "timer_seconds": 1500,
+        "instruction_en": "Pour in 750 ml full-cream milk, bring to a gentle simmer, and cook uncovered for 22 to 25 minutes, stirring every 3 minutes and scraping milk solids (malai) off the sides back into the carrots until almost all liquid evaporates and natural milk-khoya granules coat the carrots.",
+        "instruction_hi": "अब कढ़ाई में 750 मिलीलीटर फुल-क्रीम दूध डालें। उबाल आने के बाद आंच धीमी-मध्यम कर दें और बिना ढके 22–25 मिनट पकाएं। बीच-बीच में किनारों पर जमी मलाई खुरचकर मिलाते रहें जब तक दूध पूरी तरह सूखकर दानेदार मावा जैसा न बन जाए।",
+        "tip_en": "Cooking milk directly with the carrots builds authentic natural khoya flavor without buying store mawa.",
+        "tip_hi": "दूध को गाजर के साथ सीधे पकाने से अपने आप असली खोया जैसा गाढ़ा स्वाद आता है।",
+        "caution_en": "Do not cover the pot with a lid during reduction or steam drips back and slows down evaporation.",
+        "caution_hi": "दूध सुखाते समय कढ़ाई पर ढक्कन न लगाएं, वरना भाप से समय दोगुना लगेगा।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Caramelize with sugar, cardamom & ghee-fried nuts",
+        "title_hi": "चीनी, इलायची और घी में भुने मेवों संग भूनें",
+        "time_display": "10 mins bhunai",
+        "heat_level": "Medium flame",
+        "timer_seconds": 600,
+        "instruction_en": "Stir in 140 g sugar; the halwa turns glossy and loosens briefly as sugar melts. Bhuno on medium heat for 7 to 8 minutes until moisture evaporates and ghee glistens at the sides. Roast cashews, almonds, and raisins in the remaining 1 tbsp ghee in a small pan until puffed and golden, then fold them in with cardamom powder.",
+        "instruction_hi": "अब 140 ग्राम चीनी मिलाएं; चीनी पिघलने पर हलवा थोड़ा पतला और चमकदार होगा। मध्यम आंच पर 7–8 मिनट भूनें जब तक किनारों पर घी न चमकने लगे। छोटे पैन में बचे 1 बड़े चम्मच घी में काजू, बादाम और किशमिश सुनहरा भूनकर इलायची पाउडर के साथ मिलाएं।",
+        "tip_en": "Adding sugar strictly after milk dries prevents chewy, undercooked carrot strands.",
+        "tip_hi": "चीनी हमेशा दूध सूखने के बाद ही डालें, पहले डालने से गाजर के रेशे सख्त रह जाते हैं।",
+        "caution_en": "Fry nuts on low flame—raisins plump up and burn in seconds once butter/ghee gets hot.",
+        "caution_hi": "किशमिश और मेवे बिल्कुल धीमी आंच पर भूनें वरना तुरंत जल सकते हैं।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "❄️ Winter Special"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-sarson-ka-saag-makki-roti",
+    "slug": "sarson-ka-saag-makki-roti",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Sarson Ka Saag & Makki Ki Roti (Authentic Punjabi Recipe)",
+    "title_hi": "सरसों का साग और मक्की की रोटी (असली पंजाबी रेसिपी)",
+    "title_ur": "سرسوں کا ساگ اور مکی کی روٹی",
+    "cuisine_region": "Punjab",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Winter & Lohri Special"
+    ],
+    "category_label": "Punjabi Winter Classic",
+    "difficulty": "Medium",
+    "prep_time_mins": 25,
+    "cook_time_mins": 50,
+    "cook_time_display": "50 min",
+    "total_time_mins": 75,
+    "servings": 4,
+    "calories": 380,
+    "protein_g": 11,
+    "carbs_g": 46,
+    "fat_g": 17,
+    "fiber_g": 8,
+    "featured_today": true,
+    "festival_tags": [
+      "pongal-makar-sankranti"
+    ],
+    "image_url": "/images/recipes/sarson-ka-saag-makki-roti.webp",
+    "og_image_url": "/images/recipes/sarson-ka-saag-makki-roti-og.webp",
+    "image_alt": "Clay handi of Punjabi Sarson Ka Saag topped with white butter and red chili tadka beside two golden Makki Ki Rotis and jaggery on a brass thali",
+    "image_alt_hi": "मिट्टी की हांडी में सफेद मक्खन और तड़के वाला सरसों का साग तथा मक्की की रोटी व गुड़ की थाली",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Velvety mustard greens, spinach, and bathua slow-simmered with makki atta thickening and double garlic-red chili ghee tadka, served alongside crisp golden Makki Ki Roti.",
+    "description_hi": "सरसों, पालक और बथुआ के पत्तों को धीमी आंच पर पकाकर मक्की के आटे का आलन और लहसुन-लाल मिर्च का देसी घी तड़का लगाएं, साथ में कुरकुरी मक्की की रोटी।",
+    "substitution_tip": "If bathua leaves are unavailable, use a 2:1 mix of mustard greens and spinach with 1/2 cup chopped radish leaves (mooli patta) for authentic winter sharpness.",
+    "finishing_notes": {
+      "best_served_with": "Jaggery (Gur) & Salted Chaas, Pickled Red Onions & Green Chilies, Sizzling Garlic Red Chili Tadka",
+      "storage_and_reheating": "4–5 days (saag without tadka lasts longest). Store untempered saag base in airtight glass jars and temper only each day’s portion fresh in ghee."
+    },
+    "ingredients": [
+      {
+        "name_en": "Fresh mustard greens (Sarson), washed & chopped",
+        "name_hi": "ताज़ा सरसों का साग (कटा हुआ)",
+        "quantity": 500,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 40
+      },
+      {
+        "name_en": "Spinach (Palak) leaves",
+        "name_hi": "ताज़ा पालक",
+        "quantity": 250,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 25
+      },
+      {
+        "name_en": "Bathua (chenopodium) greens",
+        "name_hi": "बथुआ के पत्ते",
+        "quantity": 150,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 20
+      },
+      {
+        "name_en": "Maize flour (Makki atta — for roti & saag thickening)",
+        "name_hi": "मक्की का आटा (रोटी और आलन के लिए)",
+        "quantity": 300,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 30
+      },
+      {
+        "name_en": "Fresh ginger & green chilies (roughly chopped)",
+        "name_hi": "ताज़ा अदरक और हरी मिर्च",
+        "quantity": 35,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 15
+      },
+      {
+        "name_en": "Garlic cloves (peeled & chopped)",
+        "name_hi": "लहसुन की कलियाँ (कटी हुई)",
+        "quantity": 10,
+        "unit": "pcs",
+        "unit_hi": "कलियाँ",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Red onion (finely chopped)",
+        "name_hi": "प्याज (बारीक कटा)",
+        "quantity": 100,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 8
+      },
+      {
+        "name_en": "Pure desi ghee & white butter (Makhan)",
+        "name_hi": "शुद्ध देसी घी और सफेद मक्खन",
+        "quantity": 4,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 50
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Simmer greens with ginger, garlic & chilies",
+        "title_hi": "सरसों, पालक और बथुआ को अदरक-लहसुन संग गलाएं",
+        "time_display": "25 mins boiling",
+        "heat_level": "Medium-low flame",
+        "timer_seconds": 1500,
+        "instruction_en": "Wash sarson, palak, and bathua thoroughly to remove grit. Simmer chopped greens in a pressure cooker or deep handi with 1 cup water, half the chopped ginger, 4 garlic cloves, 2 green chilies, and 1 tsp salt for 20 to 25 minutes (4 whistles in cooker) until tender.",
+        "instruction_hi": "सरसों, पालक और बथुआ को 3–4 बार साफ पानी में धोकर मोटा काट लें। कुकर या गहरी हांडी में कटा साग, 1 कप पानी, आधा अदरक, 4 लहसुन कलियाँ, 2 हरी मिर्च और 1 छोटा चम्मच नमक डालकर 20–25 मिनट (कुकर में 4 सीटी) बिल्कुल नरम होने तक पकाएं।",
+        "tip_en": "Peeling the tough outer skin of thick mustard stems lets you cook tender sweet stalks that add creamy body.",
+        "tip_hi": "सरसों के मोटे डंठलों का बाहरी रेशा छीलकर डालने से साग बेहद मीठा और मखमली बनता है।",
+        "caution_en": "Never skip washing greens in a wide basin of water so hidden soil settles completely.",
+        "caution_hi": "पत्तेदार साग को खुले पानी में डुबोकर धोएं ताकि मिट्टी पूरी तरह नीचे बैठ जाए।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Churn with makki atta (Aalan) & slow-bhuno",
+        "title_hi": "मक्की के आटे का आलन लगाकर घोंटें",
+        "time_display": "15 mins churning",
+        "heat_level": "Low flame",
+        "timer_seconds": 900,
+        "instruction_en": "Mash the boiled greens coarsely with a wooden madhani or short blender pulses (keep mild grain, not baby-food puree). Whisk 2 tbsp makki atta into 1/4 cup warm water, stir into the saag, and simmer on low heat for 10 to 12 minutes while stirring so raw cornmeal cooks cleanly.",
+        "instruction_hi": "उबले साग को लकड़ी की मथनी (घोंटने) से दरदरा मैश करें (एकदम पतली पेस्ट न बनाएं)। 2 बड़े चम्मच मक्की का आटा थोड़े गुनगुने पानी में घोलकर साग में मिलाएं और बिल्कुल धीमी आंच पर 10–12 मिनट पकाएं ताकि आलन का कच्चापन निकल जाए।",
+        "tip_en": "Traditional rustic saag keeps tiny visible flecks of greens rather than an ultra-smooth blender puree.",
+        "tip_hi": "असली पंजाबी साग हल्का दरदरा घोंटा जाता है, मिक्सी में पूरा महीन करने से स्वाद दब जाता है।",
+        "caution_en": "Saag thickens fast after adding makki atta—stir constantly so splashes do not burn or stick.",
+        "caution_hi": "आलन डालने के बाद साग बहुत गाढ़ा होता है व छींटे उछलते हैं, इसलिए धीमी आंच पर ढककर पकाएं।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Add double ghee tadka & roast Makki Ki Roti",
+        "title_hi": "देसी घी का तड़का लगाएं और मक्की की रोटी सेकें",
+        "time_display": "15 mins tadka & roti",
+        "heat_level": "Medium flame",
+        "timer_seconds": 900,
+        "instruction_en": "Sauté finely chopped onion, remaining garlic, ginger, and 2 whole dried red chilies in 2 tbsp desi ghee until deep golden, and fold into the hot saag. For roti, knead 250 g makki atta with warm boiling water and pinch of salt for 5 minutes until pliable. Pat 1/4-inch discs between damp parchment sheets and roast on hot tawa with ghee until crisp and golden-spotted.",
+        "instruction_hi": "कढ़ाई में 2 बड़े चम्मच घी गर्म कर कटा प्याज, बचा लहसुन, अदरक और 2 सूखी लाल मिर्च सुनहरा भूनकर साग में तड़का लगाएं। रोटी के लिए मक्की के आटे को हल्के खौलते गरम पानी से 5 मिनट मसलकर नरम गूंथें, पॉलिथीन या बटर पेपर के बीच थपथपाकर बेलें और तवे पर घी लगाकर सुनहरा कुरकुरा सेकें।",
+        "tip_en": "Kneading makki flour with hot water releases natural starch elasticity so rotis never crack at edges.",
+        "tip_hi": "मक्की के आटे को गरम पानी से गूंथने पर रोटी किनारे से फटती नहीं और आसानी से बनती है।",
+        "caution_en": "Cook makki roti over medium heat so the thick center bakes fully before spots turn black.",
+        "caution_hi": "मक्की की रोटी मध्यम आंच पर सेकें ताकि अंदर से भी अच्छी तरह पक जाए।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🌾 Gluten-Free"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-til-gud-ladoo-recipe",
+    "slug": "til-gud-ladoo-recipe",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Til Gud Ladoo Recipe (Soft Makar Sankranti Sesame Ladoo)",
+    "title_hi": "तिल गुड़ के लड्डू रेसिपी (मकर संक्रांति स्पेशल मुलायम लड्डू)",
+    "title_ur": "تل گڑ کے لڈو",
+    "cuisine_region": "North & West India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Makar Sankranti Special",
+      "Vrat Friendly"
+    ],
+    "category_label": "Winter & Sankranti Sweets",
+    "difficulty": "Easy",
+    "prep_time_mins": 5,
+    "cook_time_mins": 15,
+    "cook_time_display": "15 min",
+    "total_time_mins": 20,
+    "servings": 16,
+    "calories": 145,
+    "protein_g": 4,
+    "carbs_g": 15,
+    "fat_g": 8,
+    "fiber_g": 2,
+    "featured_today": true,
+    "festival_tags": [
+      "pongal-makar-sankranti",
+      "diwali"
+    ],
+    "image_url": "/images/recipes/til-gud-ladoo-recipe.webp",
+    "og_image_url": "/images/recipes/til-gud-ladoo-recipe-og.webp",
+    "image_alt": "Brass platter filled with golden-brown Til Gud Ladoo made with toasted sesame seeds and jaggery beside small brass bowls of sesame and gur",
+    "image_alt_hi": "पीतल की थाली में सजे मकर संक्रांति के सुनहरे तिल गुड़ के लड्डू और कटोरी में तिल व गुड़",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Melt-in-mouth Makar Sankranti Til Gud Ladoo crafted in 20 minutes from dry-roasted white sesame seeds, crushed roasted peanuts, soft melted jaggery, ghee, and cardamom.",
+    "description_hi": "सफेद तिल, भुनी मूंगफली, नरम पिघले गुड़, घी और इलायची से 20 मिनट में बनाएं मकर संक्रांति स्पेशल मुंह में घुल जाने वाले खस्ता और मुलायम तिल गुड़ के लड्डू।",
+    "substitution_tip": "Use soft chikki-grade sticky jaggery (chikni gud) for pliable ladoos that stay soft for weeks rather than hard dark kolhapuri gur.",
+    "finishing_notes": {
+      "best_served_with": "Hot Masala Chai, Makar Sankranti Festive Platter, Warm Milk at Night",
+      "storage_and_reheating": "Not needed (keeps well outside). Never pack warm; cool 30 minutes on a plate before transferring to a dry steel or glass jar."
+    },
+    "ingredients": [
+      {
+        "name_en": "Unpolished white sesame seeds (Safed til)",
+        "name_hi": "सफेद तिल",
+        "quantity": 250,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 65
+      },
+      {
+        "name_en": "Soft sticky jaggery (finely chopped or grated)",
+        "name_hi": "नरम चिकना गुड़ (बारीक कटा/कसा हुआ)",
+        "quantity": 225,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 30
+      },
+      {
+        "name_en": "Roasted skinless peanuts (coarsely crushed)",
+        "name_hi": "भुनी मूंगफली (दरदरी कुटी हुई)",
+        "quantity": 60,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 15
+      },
+      {
+        "name_en": "Pure desi ghee",
+        "name_hi": "शुद्ध देसी घी",
+        "quantity": 1,
+        "unit": "tbsp",
+        "unit_hi": "बड़ा चम्मच",
+        "estimated_price_inr": 15
+      },
+      {
+        "name_en": "Green cardamom powder",
+        "name_hi": "हरी इलायची पाउडर",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "unit_hi": "छोटा चम्मच",
+        "estimated_price_inr": 6
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Dry-roast sesame seeds until puffed & nutty",
+        "title_hi": "तिल को धीमी आंच पर चटकने और फूलने तक भूनें",
+        "time_display": "6 mins roasting",
+        "heat_level": "Low flame",
+        "timer_seconds": 360,
+        "instruction_en": "Dry-roast 250 g white sesame seeds in a heavy wide pan on low flame for 5 to 6 minutes, stirring continuously until the seeds plump up, crackle lightly, and turn warm ivory-golden. Transfer immediately onto a cool plate so residual pan heat does not scorch or turn them bitter.",
+        "instruction_hi": "भारी कढ़ाई में 250 ग्राम सफेद तिल को बिल्कुल धीमी आंच पर लगातार चलाते हुए 5–6 मिनट भूनें जब तक तिल हल्के फूल न जाएं और चटकने की आवाज न आए। तुरंत बड़ी प्लेट में निकाल लें ताकि गरम पैन से तिल जलकर कड़वे न हों।",
+        "tip_en": "Taste 3–4 toasted seeds; they should taste warm and nutty with zero raw chalkiness.",
+        "tip_hi": "भुने हुए तिल के 2–3 दाने चखकर देखें—सोंधी खुशबू आते ही उतार लें, ज़्यादा लाल करने पर कड़वाहट आती है।",
+        "caution_en": "Never roast sesame on medium or high heat; tiny seeds char in seconds.",
+        "caution_hi": "तिल कभी तेज़ आंच पर न भूनें वरना नीचे के दाने तुरंत काले पड़ जाएंगे।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Melt jaggery cleanly to soft-ball stage",
+        "title_hi": "घी में गुड़ को झागदार होने तक पिघलाएं",
+        "time_display": "5 mins melting",
+        "heat_level": "Low flame",
+        "timer_seconds": 300,
+        "instruction_en": "Melt 1 tbsp desi ghee in the same pan on low heat, add finely chopped jaggery with just 2 tsp water, and stir gently for 3 to 4 minutes until completely smooth, bubbly, and frothy. Test 1 drop in cool water: it should form a soft, pliable ball (never hard brittle crack) for soft ladoos.",
+        "instruction_hi": "उसी कढ़ाई में 1 बड़ा चम्मच देसी घी गर्म कर कसा हुआ गुड़ और मात्र 2 छोटे चम्मच पानी डालें। धीमी आंच पर 3–4 मिनट लगातार चलाते हुए पकाएं जब तक गुड़ पूरा पिघलकर झागदार न दिखे। ठंडे पानी में 1 बूंद डालकर जांचें—नरम गोली बनते ही आंच बंद कर दें।",
+        "tip_en": "Using sticky light-brown chikki jaggery keeps ladoos tender without overcooking syrup.",
+        "tip_hi": "चिक्की वाला सुनहरा गुड़ लेने से लड्डू मुलायम और आसानी से बंधने वाले बनते हैं।",
+        "caution_en": "Overboiling jaggery past the soft-ball stage turns cooled ladoos tooth-cracking hard.",
+        "caution_hi": "गुड़ को बहुत देर तक न उबालें वरना ठंडे होने पर लड्डू पत्थर जैसे कड़े हो जाएंगे।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Fold sesame & peanuts, roll with wet palms",
+        "title_hi": "तिल-मूंगफली मिलाकर गुनगुने में लड्डू बांधें",
+        "time_display": "5 mins shaping",
+        "heat_level": "Gas off",
+        "timer_seconds": 300,
+        "instruction_en": "Turn the stove off. Quickly stir in roasted sesame seeds, coarsely crushed peanuts, and cardamom powder until every seed is evenly coated. While comfortably warm, rub a drop of cool water (or ghee) onto your palms and briskly roll into 16 round Til Gud Ladoos.",
+        "instruction_hi": "गैस बंद कर तुरंत भुने तिल, दरदरी मूंगफली और इलायची पाउडर डालकर तेजी से मिलाएं। मिश्रण जब छूने लायक गुनगुना रहे, तभी हथेलियों पर हल्का सा पानी या घी लगाकर झटपट गोल-गोल 16 तिल के लड्डू बांध लें।",
+        "tip_en": "Moistening your palms lightly with clean water keeps hot jaggery from sticking to your skin while shaping.",
+        "tip_hi": "हथेली पर हल्का सा पानी लगाने से गर्म गुड़ हाथ में चिपकता नहीं और लड्डू चिकने बनते हैं।",
+        "caution_en": "If the last batch cools and stiffens in the pan, warm the pan for just 15 seconds on lowest heat to soften.",
+        "caution_hi": "अगर आखिरी मिश्रण ठंडा होकर जम जाए, तो कढ़ाई को सिर्फ 15 सेकंड धीमी आंच पर हल्का गर्म कर लें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🪁 Makar Sankranti"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-kadai-paneer-recipe",
+    "slug": "kadai-paneer-recipe",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Kadai Paneer Recipe (Restaurant Style Fresh Kadai Masala)",
+    "title_hi": "कढ़ाई पनीर रेसिपी (रेस्टोरेंट स्टाइल ताज़ा कढ़ाई मसाला)",
+    "title_ur": "کڑاہی پنیر",
+    "cuisine_region": "North India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "High Protein"
+    ],
+    "category_label": "Restaurant Paneer Specials",
+    "difficulty": "Medium",
+    "prep_time_mins": 15,
+    "cook_time_mins": 25,
+    "cook_time_display": "25 min",
+    "total_time_mins": 40,
+    "servings": 4,
+    "calories": 360,
+    "protein_g": 16,
+    "carbs_g": 16,
+    "fat_g": 26,
+    "fiber_g": 3,
+    "featured_today": true,
+    "festival_tags": [
+      "diwali",
+      "holi"
+    ],
+    "image_url": "/images/recipes/kadai-paneer-recipe.webp",
+    "og_image_url": "/images/recipes/kadai-paneer-recipe-og.webp",
+    "image_alt": "Black iron kadhai of restaurant-style Kadai Paneer with seared paneer cubes, green capsicum squares, red onion petals, and ginger juliennes next to butter naan",
+    "image_alt_hi": "लोहे की कढ़ाई में भुने पनीर, शिमला मिर्च, प्याज और अदरक के लच्छों से सजा कढ़ाई पनीर और बटर नान",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Smoky restaurant-style Kadai Paneer tossed in freshly pounded coriander-red chili kadai masala with crisp bell peppers, onion petals, ginger juliennes, and soft paneer.",
+    "description_hi": "ताज़े कुटे साबुत धनिया-लाल मिर्च कढ़ाई मसाले, कुरकुरी शिमला मिर्च, प्याज और भुने पनीर से घर पर बनाएं असली रेस्टोरेंट स्टाइल कढ़ाई पनीर।",
+    "substitution_tip": "Do not use fine store-bought coriander powder in place of coarsely pounded roasted coriander seeds—the crushed seeds give Kadai Paneer its signature dhaba crunch and aroma.",
+    "finishing_notes": {
+      "best_served_with": "Tawa Garlic Butter Naan, Fluffy Jeera Rice & Boondi Raita, Pickled Onion Rings (Sirka Pyaz)",
+      "storage_and_reheating": "2–3 days refrigerated. Store in a sealed glass box; paneer absorbs moisture overnight so keep 2 tbsp water handy when warming."
+    },
+    "ingredients": [
+      {
+        "name_en": "Fresh paneer (cut into cubes)",
+        "name_hi": "ताज़ा पनीर (क्यूब्स में कटा)",
+        "quantity": 300,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 120
+      },
+      {
+        "name_en": "Green capsicum & red onion (diced in 1-inch squares)",
+        "name_hi": "शिमला मिर्च और प्याज (चौकोर टुकड़ों में)",
+        "quantity": 180,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 22
+      },
+      {
+        "name_en": "Ripe red tomatoes (pureed)",
+        "name_hi": "पके लाल टमाटर (प्यूरी किए हुए)",
+        "quantity": 250,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 20
+      },
+      {
+        "name_en": "Coriander seeds, cumin & 3 whole Kashmiri red chilies (for kadai masala)",
+        "name_hi": "साबुत धनिया, जीरा और कश्मीरी लाल मिर्च",
+        "quantity": 20,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Finely chopped onions + ginger-garlic paste",
+        "name_hi": "बारीक कटा प्याज व अदरक-लहसुन पेस्ट",
+        "quantity": 120,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 18
+      },
+      {
+        "name_en": "Oil + butter & kasuri methi",
+        "name_hi": "तेल, मक्खन और कसूरी मेथी",
+        "quantity": 3,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 35
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Dry-roast & coarsely crush fresh Kadai Masala",
+        "title_hi": "ताज़ा कढ़ाई मसाला भूनकर दरदरा कूटें",
+        "time_display": "4 mins masala",
+        "heat_level": "Low flame",
+        "timer_seconds": 240,
+        "instruction_en": "Dry-roast 2 tbsp coriander seeds, 1 tsp cumin seeds, 1/2 tsp black peppercorns, 1/2 tsp fennel seeds, and 3 Kashmiri red chilies on low heat for 2 to 3 minutes until fragrant. Cool slightly and pulse/pound coarsely so crunchy spice specks remain.",
+        "instruction_hi": "2 बड़े चम्मच साबुत धनिया, 1 छोटा चम्मच जीरा, 1/2 छोटा चम्मच काली मिर्च, 1/2 छोटा चम्मच सौंफ और 3 कश्मीरी लाल मिर्च धीमी आंच पर 2–3 मिनट खुशबू आने तक भूनें। ठंडा होने पर खलबत्ते या मिक्सी में दरदरा कूट लें।",
+        "tip_en": "Freshly toasted coarse kadai masala transforms ordinary onion-tomato masala into real restaurant flavor.",
+        "tip_hi": "साबुत धनिया-मिर्च का यह दरदरा मसाला ही कढ़ाई पनीर को असली ढाबा-रेस्टोरेंट जैसा स्वाद देता है।",
+        "caution_en": "Do not grind the roasted spices into fine powder or the vibrant rustic bite disappears.",
+        "caution_hi": "मसाले को बिल्कुल बारीक पाउडर न बनाएं, हल्का दरदरा ही रखें।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "High-heat sear paneer, capsicum & onion petals",
+        "title_hi": "पनीर, शिमला मिर्च और प्याज को तेज़ आंच पर भूनें",
+        "time_display": "6 mins tossing",
+        "heat_level": "High flame",
+        "timer_seconds": 360,
+        "instruction_en": "Heat 1 tbsp oil + 1 tsp butter in an iron kadhai on high flame. Sear paneer cubes for 2 minutes until golden edges form, remove; then flash-toss 1-inch capsicum squares and onion petals with a pinch of the fresh kadai masala for 90 seconds so they stay crisp-tender with subtle char. Set aside.",
+        "instruction_hi": "लोहे की कढ़ाई में 1 बड़ा चम्मच तेल व 1 छोटा चम्मच मक्खन तेज़ गर्म करें। पनीर के टुकड़े हल्के सुनहरे होने तक 2 मिनट भूनकर निकाल लें। उसी गरम कढ़ाई में चौकोर शिमला मिर्च और प्याज की कलियाँ चुटकी भर कढ़ाई मसाले के साथ 90 सेकंड तेज़ आंच पर भूनकर अलग निकालें।",
+        "tip_en": "Soaking seared paneer in lukewarm water is optional here—just keep tossing brief (2 mins) so paneer stays pillowy.",
+        "tip_hi": "शिमला मिर्च को तेज़ आंच पर सिर्फ डेढ़ मिनट भूनने से उसका हरा रंग और कुरकुरापन बना रहता है।",
+        "caution_en": "Do not cover the capsicum; steaming makes it limp and dull.",
+        "caution_hi": "सब्ज़ियों को ढकें नहीं वरना वे गलकर नरम और बेरंग हो जाएंगी।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Simmer spiced tomato-onion masala & toss together",
+        "title_hi": "टमाटर-प्याज की मसालेदार ग्रेवी भूनकर सब मिलाएं",
+        "time_display": "15 mins simmering",
+        "heat_level": "Medium flame",
+        "timer_seconds": 900,
+        "instruction_en": "In 1.5 tbsp oil/butter, brown finely chopped onions (6 mins), add ginger-garlic paste (1 min), then pour in tomato puree, 1/2 tsp turmeric, 1 tsp Kashmiri chili powder, and salt. Cook 7 to 8 minutes until oil separates cleanly. Stir in 2 tbsp fresh kadai masala, 1/2 cup hot water, seared paneer, crisp veggies, roasted kasuri methi, and ginger juliennes; simmer 2 minutes and serve hot.",
+        "instruction_hi": "कढ़ाई में 1.5 बड़े चम्मच तेल/मक्खन गर्म कर बारीक कटा प्याज सुनहरा भूनें, फिर अदरक-लहसुन पेस्ट और टमाटर प्यूरी डालें। हल्दी, कश्मीरी मिर्च और नमक डालकर 7–8 मिनट तेल छूटने तक भूनें। अब 2 बड़े चम्मच तैयार कढ़ाई मसाला, 1/2 कप गरम पानी, भुना पनीर, शिमला मिर्च-प्याज, कसूरी मेथी और अदरक के लच्छे मिलाकर 2 मिनट दम पर पकाकर परोसें।",
+        "tip_en": "Adding 2 tbsp fresh cream is optional—true Punjabi Kadai Paneer shines on spicy roasted coriander masala rather than heavy sweetness.",
+        "tip_hi": "असली कढ़ाई पनीर तीखे भुने मसाले से चमकता है—क्रीम डालना वैकल्पिक है।",
+        "caution_en": "Simmer only 2 minutes after returning capsicum and paneer so vegetables stay vibrant.",
+        "caution_hi": "पनीर और शिमला मिर्च डालने के बाद 2 मिनट से ज़्यादा न पकाएं।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "💪 High Protein"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-indian-masala-chai-recipe",
+    "slug": "indian-masala-chai-recipe",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Authentic Masala Chai Recipe (Tapri Style Adrak Elaichi Chai)",
+    "title_hi": "मसाला चाय रेसिपी (टपरी स्टाइल अदरक इलायची चाय)",
+    "title_ur": "مصالحہ چائے",
+    "cuisine_region": "Pan-India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Everyday Essential"
+    ],
+    "category_label": "Indian Chai & Drinks",
+    "difficulty": "Easy",
+    "prep_time_mins": 3,
+    "cook_time_mins": 9,
+    "cook_time_display": "9 min",
+    "total_time_mins": 12,
+    "servings": 2,
+    "calories": 110,
+    "protein_g": 4,
+    "carbs_g": 14,
+    "fat_g": 4,
+    "fiber_g": 0,
+    "featured_today": false,
+    "festival_tags": [
+      "diwali",
+      "pongal-makar-sankranti"
+    ],
+    "image_url": "/images/recipes/indian-masala-chai-recipe.webp",
+    "og_image_url": "/images/recipes/indian-masala-chai-recipe-og.webp",
+    "image_alt": "Two terracotta kulhad cups of frothy steaming Indian Masala Chai garnished with saffron beside fresh ginger root, green cardamom, cinnamon, and cloves on a wooden tray",
+    "image_alt_hi": "मिट्टी के कुल्हड़ में गरमा-गरम झागदार मसाला चाय, पास में अदरक, हरी इलायची, दालचीनी और लौंग",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Frothy, aromatic Indian tapri-style Masala Chai brewed with freshly crushed ginger, green cardamom, cinnamon, cloves, strong Assam CTC tea leaves, and rich whole milk.",
+    "description_hi": "ताज़ा कुटा अदरक, हरी इलायची, दालचीनी, लौंग, कड़क असम चाय पत्ती और फुल-क्रीम दूध से उबालकर बनाएं टपरी जैसी झागदार और खुशबूदार मसाला चाय।",
+    "substitution_tip": "Crush spices fresh in a mortar-and-pestle right before boiling—pre-ground spice powders turn the chai muddy and lose volatile aromatic oils.",
+    "finishing_notes": {
+      "best_served_with": "Aloo Pyaaz Pakora or Samosa, Toasted Bun Maska / Khari Biscuits, Til Gud Ladoo or Mathri",
+      "storage_and_reheating": "Not recommended (always brew fresh). Pre-toast cardamom, cloves, and cinnamon to grind a dry jar mix, then add fresh grated ginger daily."
+    },
+    "ingredients": [
+      {
+        "name_en": "Filtered water",
+        "name_hi": "साफ पानी",
+        "quantity": 200,
+        "unit": "ml",
+        "unit_hi": "मिलीलीटर",
+        "estimated_price_inr": 1
+      },
+      {
+        "name_en": "Whole full-cream milk",
+        "name_hi": "ताज़ा फुल-क्रीम दूध",
+        "quantity": 220,
+        "unit": "ml",
+        "unit_hi": "मिलीलीटर",
+        "estimated_price_inr": 16
+      },
+      {
+        "name_en": "Assam CTC black tea leaves",
+        "name_hi": "असम कड़क चाय पत्ती (CTC)",
+        "quantity": 2.5,
+        "unit": "tsp",
+        "unit_hi": "छोटे चम्मच",
+        "estimated_price_inr": 5
+      },
+      {
+        "name_en": "Fresh ginger root (pounded)",
+        "name_hi": "ताज़ा अदरक (कुटा हुआ)",
+        "quantity": 15,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 4
+      },
+      {
+        "name_en": "Whole green cardamom, 2 cloves & tiny cinnamon piece",
+        "name_hi": "हरी इलायची, 2 लौंग और छोटा दालचीनी टुकड़ा",
+        "quantity": 5,
+        "unit": "pcs",
+        "unit_hi": "नग",
+        "estimated_price_inr": 6
+      },
+      {
+        "name_en": "Sugar or jaggery powder (to taste)",
+        "name_hi": "चीनी या गुड़ पाउडर (स्वादानुसार)",
+        "quantity": 3,
+        "unit": "tsp",
+        "unit_hi": "छोटे चम्मच",
+        "estimated_price_inr": 3
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Steep fresh crushed ginger & spices in boiling water",
+        "title_hi": "कुटे अदरक और साबुत मसालों को पानी में उबालें",
+        "time_display": "3 mins infusing",
+        "heat_level": "Medium-high flame",
+        "timer_seconds": 180,
+        "instruction_en": "Lightly pound ginger, 3 green cardamom pods, 2 cloves, and a 1/2-inch cinnamon piece in a mortar. Bring 200 ml water to a boil in a saucepan, add crushed spices, and simmer 2 to 3 minutes until the water turns pale amber and fragrant.",
+        "instruction_hi": "अदरक, 3 हरी इलायची, 2 लौंग और 1/2 इंच दालचीनी को खलबत्ते में ताज़ा कूटें। चाय के पैन में 200 मिली पानी उबालें, कुटे हुए मसाले डालें और 2–3 मिनट उबालें ताकि सारा अर्क व खुशबू पानी में उतर जाए।",
+        "tip_en": "Always boil ginger in plain water BEFORE adding milk—direct boiling with milk can occasionally split fresh dairy.",
+        "tip_hi": "दूध डालने से पहले अदरक को सादे पानी में उबालने से दूध कभी फटता नहीं और स्वाद दोगुना निखरता है।",
+        "caution_en": "Do not use more than 2 cloves for 2 cups or clove oil overpowers cardamom sweetness.",
+        "caution_hi": "2 कप में 2 से ज़्यादा लौंग न डालें वरना चाय में तीखापन हावी हो जाएगा।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Brew Assam CTC tea & sugar for rich color",
+        "title_hi": "असम चाय पत्ती और चीनी पकाएं",
+        "time_display": "2 mins brewing",
+        "heat_level": "Medium flame",
+        "timer_seconds": 120,
+        "instruction_en": "Add 2.5 tsp Assam CTC tea leaves and sugar into the spiced water and simmer 90 seconds to 2 minutes until deep reddish-brown tea liquor develops.",
+        "instruction_hi": "मसाले वाले पानी में 2.5 छोटे चम्मच असम सीटीसी चाय पत्ती और चीनी डालकर डेढ़ से 2 मिनट पकाएं जब तक गहरा लाल-भूरा रंग न आ जाए।",
+        "tip_en": "CTC granules release rich malty color and briskness fast without turning bitter if timed under 2 minutes before milk.",
+        "tip_hi": "दूध डालने से पहले पत्ती को डेढ़-दो मिनट उबालने से चाय का रंग गहरा और कड़क बनता है।",
+        "caution_en": "Never over-boil tea leaves for 5+ minutes before milk or tannin bitterness builds up.",
+        "caution_hi": "पत्ती को बहुत देर न उबालें वरना चाय में कसैलापन आ जाएगा।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Simmer with milk & aerate tapri-style",
+        "title_hi": "दूध डालकर उफान दें और झागदार फेंटें",
+        "time_display": "4 mins simmering",
+        "heat_level": "Medium-low flame",
+        "timer_seconds": 240,
+        "instruction_en": "Pour in 220 ml whole milk (room temperature or warm). Bring to a gentle rise on medium flame, lower heat, and simmer 3 minutes while ladling tea up and pouring back from a slight height to build frothy tapri-style foam. Strain into warmed cups or clay kulhads.",
+        "instruction_hi": "अब 220 मिली फुल-क्रीम दूध डालें। मध्यम आंच पर उबाल आने दें, फिर आंच धीमी कर 3 मिनट पकाएं। बीच में कड़छी से चाय को ऊपर उठाकर वापस पैन में गिराएं—इससे टपरी जैसा झाग व मलाईदार गाढ़ापन आता है। छानकर गरम कप या कुल्हड़ में परोसें।",
+        "tip_en": "Aeration with a ladle softens astringency and boosts aroma just like street chaiwalas.",
+        "tip_hi": "कड़छी से ऊपर-नीचे फेंटने से चाय में हवा घुलती है और टपरी जैसी मखमली चाय तैयार होती है।",
+        "caution_en": "Watch closely as milk rises cleanly so the chai does not boil over the rim.",
+        "caution_hi": "दूध में उफान बहुत तेज़ी से आता है, इसलिए पैन के पास ही रहें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "☕ Tapri Favorite"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-garlic-butter-naan-tawa",
+    "slug": "garlic-butter-naan-tawa",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Garlic Butter Naan on Tawa (No Oven, No Yeast Restaurant Style)",
+    "title_hi": "तवा गार्लिक बटर नान रेसिपी (बिना तंदूर और बिना यीस्ट)",
+    "title_ur": "گارلک بٹر نان",
+    "cuisine_region": "North India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "No Yeast",
+      "No Oven"
+    ],
+    "category_label": "Tandoori Breads & Naan",
+    "difficulty": "Medium",
+    "prep_time_mins": 25,
+    "cook_time_mins": 15,
+    "cook_time_display": "15 min",
+    "total_time_mins": 40,
+    "servings": 6,
+    "calories": 245,
+    "protein_g": 6,
+    "carbs_g": 39,
+    "fat_g": 7,
+    "fiber_g": 2,
+    "featured_today": false,
+    "festival_tags": [
+      "diwali",
+      "eid"
+    ],
+    "image_url": "/images/recipes/garlic-butter-naan-tawa.webp",
+    "og_image_url": "/images/recipes/garlic-butter-naan-tawa-og.webp",
+    "image_alt": "Stacked blistered Garlic Butter Naan flatbreads brushed with glistening melted butter, minced garlic, and fresh cilantro on a wooden board beside dal makhani",
+    "image_alt_hi": "लकड़ी के बोर्ड पर मक्खन, बारीक कटे लहसुन और हरे धनिये से सजा तवे पर बना नरम गार्लिक बटर नान",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Pillow-soft, smoky blistered Garlic Butter Naan baked on an ordinary iron tawa without yeast or tandoor, using curd, baking powder, minced garlic, and melted butter.",
+    "description_hi": "बिना ओवन, बिना तंदूर और बिना यीस्ट के घर के सादे लोहे के तवे पर बनाएं रेस्टोरेंट जैसा नरम व फूला हुआ गार्लिक बटर नान—दही, लहसुन और मक्खन के साथ।",
+    "substitution_tip": "You can replace half of the all-purpose flour (maida) with fine whole-wheat atta for a healthier home-style naan; add 1 extra tbsp yogurt to keep the crumb supple.",
+    "finishing_notes": {
+      "best_served_with": "Kadai Paneer or Paneer Butter Masala, Creamy Dal Makhani, Butter Chicken & Pickled Onions",
+      "storage_and_reheating": "2 days wrapped airtight. Brush lightly with melted butter before storing so surface never dries out."
+    },
+    "ingredients": [
+      {
+        "name_en": "All-purpose flour (Maida)",
+        "name_hi": "मैदा",
+        "quantity": 300,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 20
+      },
+      {
+        "name_en": "Fresh sour-free yogurt (Dahi)",
+        "name_hi": "ताज़ा दही",
+        "quantity": 80,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Baking powder & baking soda (for instant no-yeast rise)",
+        "name_hi": "बेकिंग पाउडर और बेकिंग सोडा",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "unit_hi": "छोटे चम्मच",
+        "estimated_price_inr": 5
+      },
+      {
+        "name_en": "Sugar, salt & warm milk",
+        "name_hi": "चीनी, नमक और गुनगुना दूध",
+        "quantity": 100,
+        "unit": "ml",
+        "unit_hi": "मिलीलीटर",
+        "estimated_price_inr": 10
+      },
+      {
+        "name_en": "Finely minced garlic & chopped fresh coriander",
+        "name_hi": "बारीक कटा लहसुन व ताज़ा हरा धनिया",
+        "quantity": 30,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Melted salted butter (for brushing)",
+        "name_hi": "पिघला हुआ मक्खन (ब्रश करने के लिए)",
+        "quantity": 40,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 32
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Knead soft curd dough & rest 20 minutes",
+        "title_hi": "दही-बेकिंग पाउडर से नरम आटा गूंथकर 20 मिनट रखें",
+        "time_display": "22 mins prep & rest",
+        "heat_level": "No Heat",
+        "timer_seconds": 1320,
+        "instruction_en": "Whisk 300 g maida with 1 tsp baking powder, 1/4 tsp baking soda, 1 tsp sugar, and 1/2 tsp salt. Add 80 g yogurt and 1 tbsp oil, then knead with warm milk/water for 5 minutes until silky and smooth (never stiff). Coat lightly with oil, cover tightly with a damp cloth, and rest 20 to 30 minutes.",
+        "instruction_hi": "300 ग्राम मैदा में 1 छोटा चम्मच बेकिंग पाउडर, 1/4 छोटा चम्मच बेकिंग सोडा, 1 छोटा चम्मच चीनी और 1/2 छोटा चम्मच नमक मिलाएं। 80 ग्राम ताज़ा दही व 1 बड़ा चम्मच तेल डालें और गुनगुने दूध या पानी से 5 मिनट मसलकर बेहद नरम व चिकना आटा गूंथें। गीले कपड़े से ढककर 20–30 मिनट आराम दें।",
+        "tip_en": "Kneading until dough springs back lightly traps air bubbles from curd + baking soda so naans puff dramatically.",
+        "tip_hi": "आटा जितना नरम व अच्छी तरह मसला होगा, नान तवे पर उतना ही गुब्बारे जैसा फूलेगा।",
+        "caution_en": "Do not knead stiff like puri dough or naans turn leathery upon cooling.",
+        "caution_hi": "पूरी जैसा सख्त आटा न गूंथें, वरना ठंडा होते ही नान कड़ा और रबड़ जैसा हो जाएगा।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Roll oval naan & press garlic + coriander",
+        "title_hi": "अंडाकार नान बेलकर ऊपर लहसुन-धनिया चिपकाएं",
+        "time_display": "5 mins rolling",
+        "heat_level": "No Heat",
+        "timer_seconds": 300,
+        "instruction_en": "Divide into 6 balls. Roll each into a 7-inch oval/teardrop sheet (1/4-inch thick). Sprinkle finely minced garlic and chopped coriander on top and gently press once with the rolling pin so toppings embed. Flip over and wet the plain underside evenly with plain water.",
+        "instruction_hi": "आटे की 6 लोइयाँ बनाएं। प्रत्येक को 7 इंच लंबा अंडाकार बेलें। ऊपर बारीक कटा लहसुन व हरा धनिया फैलाकर बेलन से हल्का दबा दें ताकि वे आटे में चिपक जाएं। अब नान को पलटें और सादे निचले हिस्से पर अच्छी तरह सादा पानी लगाएं।",
+        "tip_en": "Wetting the underside evenly acts like natural glue so the naan stays stuck to your inverted iron tawa.",
+        "tip_hi": "निचली सतह पर पानी अच्छी तरह लगाने से तवे को उल्टा करने पर भी नान नीचे नहीं गिरेगा।",
+        "caution_en": "Use an ordinary iron tawa—never use non-stick cookware because water-glued dough slides right off Teflon.",
+        "caution_hi": "हमेशा लोहे का तवा ही इस्तेमाल करें; नॉन-स्टिक तवे पर नान नहीं चिपकता और उल्टा करने पर गिर जाता है।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Cook on iron tawa, invert over flame & brush butter",
+        "title_hi": "तवे पर चिपकाएं, आंच पर उल्टा सेकें और बटर लगाएं",
+        "time_display": "10 mins roasting",
+        "heat_level": "Medium-high flame",
+        "timer_seconds": 600,
+        "instruction_en": "Place wet side down on a smoking-hot iron tawa (medium flame). Within 45 seconds large bubbles rise on top. Flip the tawa upside down 3 inches above direct flame and rotate steadily for 35 to 45 seconds until charred brown spots appear. Scrape off cleanly with a sharp spatula, brush generously with melted garlic butter, and serve warm.",
+        "instruction_hi": "गरम लोहे के तवे पर पानी वाला हिस्सा नीचे रखकर चिपकाएं। 45 सेकंड में ऊपर बड़े-बड़े बुलबुले दिखेंगे। अब तवे को उल्टा कर आंच से 3 इंच ऊपर घुमाते हुए 35–45 सेकंड सुनहरे-काले तंदूरी चकत्ते आने तक सेकें। पलटे से निकालकर पिघला मक्खन लगाएं व गरम परोसें।",
+        "tip_en": "Keep finished naans tucked inside a cotton kitchen towel if cooking a family batch so steam keeps them soft.",
+        "tip_hi": "सारे नान सेकते समय सूती कपड़े में लपेटकर रखें ताकि भाप से वे एकदम नरम बने रहें।",
+        "caution_en": "Keep rotating the inverted tawa smoothly so garlic chars lightly without turning black.",
+        "caution_hi": "उल्टा तवा घुमाते रहें ताकि कटा लहसुन जले नहीं और सुनहरा सोंधा रहे।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🔥 No Tandoor"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-soft-idli-coconut-chutney",
+    "slug": "soft-idli-coconut-chutney",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Soft Idli & Coconut Chutney Recipe (Hotel Style Proportions)",
+    "title_hi": "सॉफ्ट स्पंजी इडली और नारियल चटनी रेसिपी (होटल स्टाइल)",
+    "title_ur": "نرم اڈلی اور ناریل چٹنی",
+    "cuisine_region": "South India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Vegan",
+      "Gluten Free",
+      "Dairy Free",
+      "Steamed"
+    ],
+    "category_label": "South Indian Breakfast",
+    "difficulty": "Medium",
+    "prep_time_mins": 35,
+    "cook_time_mins": 15,
+    "cook_time_display": "15 min",
+    "total_time_mins": 50,
+    "servings": 6,
+    "calories": 215,
+    "protein_g": 7,
+    "carbs_g": 38,
+    "fat_g": 4,
+    "fiber_g": 3,
+    "featured_today": false,
+    "festival_tags": [
+      "onam",
+      "pongal-makar-sankranti"
+    ],
+    "image_url": "/images/recipes/soft-idli-coconut-chutney.webp",
+    "og_image_url": "/images/recipes/soft-idli-coconut-chutney-og.webp",
+    "image_alt": "Snow-white fluffy steamed Idlis on a green banana leaf in a steel thali with coconut chutney, tomato chutney, and steaming hot sambar",
+    "image_alt_hi": "केले के पत्ते पर सजी रुई जैसी नरम सफेद इडली, तड़के वाली नारियल चटनी, लाल चटनी और गरम सांभर",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Feather-light, cloud-soft South Indian steamed Idlis using the exact 4:1 idli rice-to-urad dal ratio with poha and fenugreek, paired with tempered fresh coconut chutney.",
+    "description_hi": "4:1 इडली चावल व उड़द दाल, पोहा और मेथी दाने के सटीक माप से बनाएं होटल जैसी रुई सी नरम, स्पंजी इडली और सरसों-करी पत्ते वाली ताज़ा नारियल चटनी।",
+    "substitution_tip": "Do not substitute long-grain basmati rice for idli rice—parboiled idli rice (or regular short-grain sona masoori) gives the characteristic non-sticky spongy bounce.",
+    "finishing_notes": {
+      "best_served_with": "Homestyle Vegetable Sambar, Spicy Kara (Tomato-Onion) Chutney, Gunpowder Podi & Ghee",
+      "storage_and_reheating": "Batter: 4–5 days; Steamed idlis: 3 days. Store un-salted batter if keeping beyond 3 days to prevent over-souring."
+    },
+    "ingredients": [
+      {
+        "name_en": "Parboiled idli rice",
+        "name_hi": "इडली चावल (उबला/पार्बॉयल्ड)",
+        "quantity": 400,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 32
+      },
+      {
+        "name_en": "Whole white split/skinless urad dal (gota)",
+        "name_hi": "साबुत सफेद उड़द दाल",
+        "quantity": 100,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 18
+      },
+      {
+        "name_en": "Thick poha (flattened rice) & 1 tsp fenugreek (methi) seeds",
+        "name_hi": "मोटा पोहा और 1 छोटा चम्मच मेथी दाना",
+        "quantity": 45,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 6
+      },
+      {
+        "name_en": "Fresh grated coconut (for chutney)",
+        "name_hi": "ताज़ा कसा हुआ नारियल (चटनी के लिए)",
+        "quantity": 120,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 25
+      },
+      {
+        "name_en": "Roasted chana dal (dalia) & green chilies (for chutney)",
+        "name_hi": "भुना चना दाल (दलिया) व हरी मिर्च",
+        "quantity": 30,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 8
+      },
+      {
+        "name_en": "Mustard seeds, curry leaves, hing & oil (for tadka)",
+        "name_hi": "राई, करी पत्ता, हींग और तेल (तड़का)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 10
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Soak & grind airy urad dal and coarse rice batter",
+        "title_hi": "दाल-चावल भिगोकर हल्का व दानेदार बैटर पीसें",
+        "time_display": "20 mins grinding",
+        "heat_level": "No Heat",
+        "timer_seconds": 1200,
+        "instruction_en": "Soak washed idli rice separately and urad dal + 1 tsp methi seeds separately for 5 hours; soak poha 20 minutes before grinding. Grind urad dal with ice-cold water until frothy, white, and fluffy like whipped cream (10 mins); a drop should float on water. Grind rice + poha to a slightly coarse rava-like consistency, fold both together with 1.5 tsp non-iodized/rock salt by clean hand, and ferment 8 to 10 hours until doubled and bubbly.",
+        "instruction_hi": "धुले इडली चावल अलग और उड़द दाल + 1 छोटा चम्मच मेथी दाना अलग 5 घंटे भिगोएं; पीसने से 20 मिनट पहले पोहा भिगोएं। उड़द दाल को ठंडे पानी संग 10 मिनट बिल्कुल हल्का व झागदार पीसें (पानी की कटोरी में 1 बूंद डालें तो तैरना चाहिए)। चावल व पोहा हल्का सूजी जैसा दरदरा पीसें। दोनों को नमक संग साफ हाथ से मिलाकर ढककर 8–10 घंटे दोगुना फूलने तक फर्मेंट करें।",
+        "tip_en": "Using ice-cold water stops blender heat from killing natural fermentation yeast while whipping urad dal airy.",
+        "tip_hi": "दाल पीसते वक्त ठंडा पानी डालने से मिक्सी गरम नहीं होती और बैटर में भरपूर हवा भरती है।",
+        "caution_en": "Never stir fermented batter vigorously—it deflates tiny air pockets needed for spongy idlis.",
+        "caution_hi": "फर्मेंट हुए बैटर को तेज़ी से न फेंटें, वरना अंदर की हवा निकल जाएगी और इडली चपटी बनेगी।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Steam fluffy idlis for 10 minutes",
+        "title_hi": "इडली सांचे में 10 मिनट भाप पर पकाएं",
+        "time_display": "10 mins steaming",
+        "heat_level": "Medium-high flame",
+        "timer_seconds": 600,
+        "instruction_en": "Bring 1.5 inches water to a rolling boil in your idli steamer. Lightly grease idli moulds with oil/ghee, gently ladle fermented batter 3/4 full without deflating foam, and steam covered on medium-high heat for 10 minutes until a toothpick comes out clean. Rest 2 minutes before unmoulding with a wet spoon.",
+        "instruction_hi": "स्टीमर में पानी तेज़ उबालें। इडली स्टैंड को हल्का तेल लगाकर चिकना करें और ऊपर की झागदार परत को बिना तोड़े कड़छी से 3/4 सांचा भरें। ढककर तेज़-मध्यम आंच पर पूरे 10 मिनट भाप में पकाएं। गैस बंद कर 2 मिनट बाद गीले चम्मच से नरम इडली निकालें।",
+        "tip_en": "Wait 2 minutes after turning off steam and use a wet spoon rim—idlis pop out cleanly with zero sticking.",
+        "tip_hi": "गैस बंद करने के 2 मिनट बाद गीले चम्मच से इडली निकालने से वह बिल्कुल टूटती नहीं।",
+        "caution_en": "Do not over-steam beyond 12 minutes or condensation drops turn edges soggy and dense.",
+        "caution_hi": "12 मिनट से ज़्यादा न पकाएं वरना भाप का पानी गिरकर इडली सख्त हो सकती है।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Blend & temper fresh hotel-style Coconut Chutney",
+        "title_hi": "ताज़ी नारियल चटनी पीसकर राई-करी पत्ते का तड़का लगाएं",
+        "time_display": "5 mins chutney",
+        "heat_level": "Medium flame",
+        "timer_seconds": 300,
+        "instruction_en": "Blend grated fresh coconut, roasted chana dal (dalia), 2 green chilies, 1/2-inch ginger, salt, and little cold water into a creamy dip. Sizzle 1 tsp oil with 1 tsp mustard seeds, 1/2 tsp urad dal, 1 broken dry red chili, a pinch of hing, and 8 curry leaves; pour crisp tempering straight over chutney.",
+        "instruction_hi": "ताज़ा कसा नारियल, भुना चना दाल, 2 हरी मिर्च, 1/2 इंच अदरक, नमक और थोड़ा पानी डालकर मलाईदार चटनी पीस लें। 1 बड़े चम्मच तेल में राई, थोड़ा उड़द दाल, सूखी लाल मिर्च, चुटकी हींग व करी पत्ता चटकाकर चटनी पर तड़का लगाएं।",
+        "tip_en": "Adding roasted chana dal keeps coconut chutney creamy, unified, and restaurant-thick without water separation.",
+        "tip_hi": "भुनी चना दाल (दलिया) डालने से नारियल चटनी में पानी अलग नहीं होता और होटल जैसा गाढ़ापन आता है।",
+        "caution_en": "Blend chutney briefly with chilled water so coconut oils stay sweet and snowy white.",
+        "caution_hi": "चटनी पीसते समय हल्का ठंडा पानी लें ताकि नारियल गर्म होकर तेल न छोड़े।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan",
+      "🌾 Gluten-Free"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegan"
+    ]
+  },
+  {
+    "id": "rec-tandoori-chicken-without-oven",
+    "slug": "tandoori-chicken-without-oven",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Tandoori Chicken Recipe Without Oven (Smoky Gas & Tawa)",
+    "title_hi": "तंदूरी चिकन रेसिपी बिना ओवन (गैस और तवे पर स्मोकी विधि)",
+    "title_ur": "تندوری چکن بغیر اوون",
+    "cuisine_region": "Punjab & Mughlai",
+    "dietary_type": "non_veg",
+    "dietary_tags": [
+      "Non-Veg",
+      "High Protein",
+      "Gluten Free",
+      "Keto Friendly"
+    ],
+    "category_label": "Tandoori Non-Veg Starters",
+    "difficulty": "Medium",
+    "prep_time_mins": 25,
+    "cook_time_mins": 25,
+    "cook_time_display": "25 min",
+    "total_time_mins": 50,
+    "servings": 4,
+    "calories": 315,
+    "protein_g": 34,
+    "carbs_g": 5,
+    "fat_g": 17,
+    "fiber_g": 1,
+    "featured_today": true,
+    "festival_tags": [
+      "eid",
+      "diwali"
+    ],
+    "image_url": "/images/recipes/tandoori-chicken-without-oven.webp",
+    "og_image_url": "/images/recipes/tandoori-chicken-without-oven-og.webp",
+    "image_alt": "Sizzling cast-iron platter of smoky charred Tandoori Chicken leg quarters garnished with lemon wedges, red onion rings, and green mint chutney",
+    "image_alt_hi": "सिज़लिंग प्लेट पर नींबू, प्याज के छल्लों और हरी पुदीना चटनी के साथ भुना हुआ स्मोकी तंदूरी चिकन",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Juicy, smoky restaurant-style Tandoori Chicken cooked cleanly on a tawa/pan without oven or food color, using double hung-curd Kashmiri chili marinade and coal dhungar.",
+    "description_hi": "बिना ओवन, बिना तंदूर और बिना फूड कलर के गैस तवे पर बनाएं बेहद जूसी और स्मोकी तंदूरी चिकन—हंग कर्ड मैरिनेशन, कश्मीरी मिर्च और धूंगार स्मोकी फ्लेवर के साथ।",
+    "substitution_tip": "Use Kashmiri red chili powder with 1 tbsp hot mustard oil for deep tandoori red color naturally—never use synthetic red food dye.",
+    "finishing_notes": {
+      "best_served_with": "Green Mint-Coriander Chutney, Lachedaar Masala Onion Rings & Lemon, Garlic Butter Naan & Dal Makhani",
+      "storage_and_reheating": "3 days cooked; 24 hrs raw marinated. Never refreeze thawed raw meat; marinate fresh for best tenderness."
+    },
+    "ingredients": [
+      {
+        "name_en": "Chicken leg quarters (skinless, deep gashes cut)",
+        "name_hi": "चिकन लेग पीस (गहरे कट लगे हुए)",
+        "quantity": 750,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 240
+      },
+      {
+        "name_en": "Thick hung yogurt (Chakka dahi)",
+        "name_hi": "गाढ़ा टंगा हुआ दही (हंग कर्ड)",
+        "quantity": 120,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 25
+      },
+      {
+        "name_en": "Ginger-garlic paste + fresh lemon juice",
+        "name_hi": "अदरक-लहसुन पेस्ट और नींबू का रस",
+        "quantity": 3,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 18
+      },
+      {
+        "name_en": "Kashmiri red chili powder (for vibrant natural red hue)",
+        "name_hi": "कश्मीरी लाल मिर्च पाउडर",
+        "quantity": 2,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 16
+      },
+      {
+        "name_en": "Mustard oil + melted butter (for basting)",
+        "name_hi": "सरसों का तेल व पिघला मक्खन",
+        "quantity": 3,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 32
+      },
+      {
+        "name_en": "Garam masala, roasted cumin, chaat masala, kasuri methi & black salt",
+        "name_hi": "गरम मसाला, भुना जीरा, चाट मसाला व कसूरी मेथी",
+        "quantity": 2.5,
+        "unit": "tsp",
+        "unit_hi": "छोटे चम्मच",
+        "estimated_price_inr": 14
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Apply 1st lemon-garlic rub & 2nd hung-curd marinade",
+        "title_hi": "नींबू-नमक का पहला और हंग कर्ड का दूसरा मैरिनेशन लगाएं",
+        "time_display": "15 mins marinating",
+        "heat_level": "No Heat",
+        "timer_seconds": 900,
+        "instruction_en": "Cut 3 deep slits down to the bone on pat-dried chicken legs. Rub with 1.5 tbsp lemon juice, 1 tbsp ginger-garlic paste, and 1 tsp salt; rest 20 minutes. Whisk hung curd with mustard oil, Kashmiri chili powder, turmeric, cumin, garam masala, crushed kasuri methi, and black salt until glossy crimson. Coat chicken into every slit and refrigerate 2 to 6 hours.",
+        "instruction_hi": "चिकन लेग पर हड्डी तक 3 गहरे कट लगाएं। पहले नींबू रस, आधा अदरक-लहसुन पेस्ट व नमक लगाकर 20 मिनट रखें। फिर गाढ़े हंग कर्ड में सरसों तेल, कश्मीरी लाल मिर्च, हल्दी, भुना जीरा, गरम मसाला, कसूरी मेथी और काला नमक फेंटें। मसाला कट के अंदर तक अच्छी तरह भरकर 2–6 घंटे फ्रिज में रखें।",
+        "tip_en": "Double marination tenderizes protein deeply and locks thick spice paste onto the meat so it never drips off.",
+        "tip_hi": "हंग कर्ड (टंगा दही) व सरसों तेल से मसाला चिकन पर पूरी तरह चिपकता है और बिल्कुल पानी नहीं छोड़ता।",
+        "caution_en": "Pat chicken totally dry and drain whey completely from yogurt or marinade runs watery in the pan.",
+        "caution_hi": "दही का पानी पूरी तरह निचोड़ लें वरना पैन में मसाला बह जाएगा।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Pan-roast covered on medium-low heat until juicy",
+        "title_hi": "तवे या भारी पैन पर ढककर अंदर तक पकाएं",
+        "time_display": "18 mins roasting",
+        "heat_level": "Medium-low flame",
+        "timer_seconds": 1080,
+        "instruction_en": "Heat 1 tbsp butter + oil in a wide heavy skillet or tawa. Lay chicken pieces down cleanly (shake off excess loose drips), sear 3 minutes each side on medium, then cover tightly and cook 12 to 14 minutes on low-medium flame, flipping halfway and basting with melted butter until meat reaches 74°C (165°F) cleanly at bone.",
+        "instruction_hi": "चौड़े भारी पैन या तवे पर 1 बड़ा चम्मच तेल-मक्खन गरम करें। चिकन पीस रखकर मध्यम आंच पर 3–3 मिनट दोनों तरफ सेकें, फिर ढक्कन लगाकर धीमी-मध्यम आंच पर 12–14 मिनट (बीच में पलटते हुए) पकाएं जब तक चिकन अंदर हड्डी तक जूसी और पूरा पक न जाए।",
+        "tip_en": "Cooking covered for 12 minutes keeps chicken remarkably moist inside while pan heat sets crisp spice crust.",
+        "tip_hi": "ढककर पकाने से अंदर की नमी बनी रहती है और चिकन सूखा या कड़ा नहीं होता।",
+        "caution_en": "Do not crowd pieces touching each other so trapped liquid evaporates rather than stewing the meat.",
+        "caution_hi": "पैन में पीस एक-दूसरे से सटाकर न रखें वरना चिकन भुनने के बजाय उबलने लगेगा।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Direct flame char, butter baste & serve hot",
+        "title_hi": "सीधी आंच पर तंदूरी स्मोकी चार और मक्खन लगाएं",
+        "time_display": "5 mins charring",
+        "heat_level": "High flame",
+        "timer_seconds": 300,
+        "instruction_en": "Hold each cooked chicken leg with metal tongs over an open gas flame (or resting on a wire jali roaster) for 45 to 60 seconds per side while brushing lightly with melted butter until smoky restaurant-style char marks blister the edges. Dust with chaat masala and serve with mint chutney and onion rings.",
+        "instruction_hi": "पके हुए चिकन पीस को चिमटे या जाली की मदद से सीधी गैस की आंच पर 45–60 सेकंड दोनों तरफ घुमाते हुए पकाएं व हल्का मक्खन ब्रश करें जब तक बढ़िया स्मोकी तंदूरी निशान न आ जाएं। ऊपर से चाट मसाला छिड़ककर पुदीना चटनी व प्याज-नींबू के साथ परोसें।",
+        "tip_en": "Want extra tandoor smoke? Place a glowing piece of charcoal in a tiny steel bowl inside the pan, drop 1/2 tsp ghee, and cover 2 minutes (dhungar).",
+        "tip_hi": "अतिरिक्त तंदूरी खुशबू के लिए कोयले की धूंगार (गर्म कोयले पर घी डालकर 2 मिनट ढकना) लगा सकते हैं।",
+        "caution_en": "Always finish open-flame charring AFTER chicken is fully cooked through inside.",
+        "caution_hi": "सीधी आंच पर सेकना हमेशा चिकन अंदर से पूरा पकने के बाद ही करें।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🍗 Non-Veg",
+      "💪 High Protein"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🍗 Non-Veg"
+    ]
+  },
+  {
+    "id": "rec-chawal-ki-kheer-recipe",
+    "slug": "chawal-ki-kheer-recipe",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Chawal Ki Kheer Recipe (Creamy Halwai Style Indian Rice Pudding)",
+    "title_hi": "चावल की खीर रेसिपी (गाढ़ी रबड़ीदार हलवाई स्टाइल खीर)",
+    "title_ur": "چاول کی کھیر",
+    "cuisine_region": "Pan-India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Festival Bhog"
+    ],
+    "category_label": "Traditional Rice Kheer & Bhog",
+    "difficulty": "Easy",
+    "prep_time_mins": 15,
+    "cook_time_mins": 40,
+    "cook_time_display": "40 min",
+    "total_time_mins": 55,
+    "servings": 6,
+    "calories": 275,
+    "protein_g": 8,
+    "carbs_g": 39,
+    "fat_g": 10,
+    "fiber_g": 1,
+    "featured_today": false,
+    "festival_tags": [
+      "diwali",
+      "eid",
+      "navratri-durga-puja",
+      "pongal-makar-sankranti"
+    ],
+    "image_url": "/images/recipes/chawal-ki-kheer-recipe.webp",
+    "og_image_url": "/images/recipes/chawal-ki-kheer-recipe-og.webp",
+    "image_alt": "Ornate silver bowl of creamy saffron Chawal Ki Kheer topped with slivered pistachios, almonds, raisins, and dried rose petals",
+    "image_alt_hi": "चांदी के कटोरे में केसर, पिस्ता, बादाम, किशमिश और गुलाब की पंखुड़ियों से सजी रबड़ीदार चावल की खीर",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Velvety rabri-like Chawal Ki Kheer slow-simmered on low flame from soaked short-grain rice, full-cream milk, saffron strands, green cardamom, and ghee-toasted nuts.",
+    "description_hi": "भीगे हुए चावल, फुल-क्रीम दूध, केसर, इलायची और घी में भुने काजू-बादाम-पिस्ता से धीमी आंच पर पकाकर बनाएं रबड़ी जैसी गाढ़ी हलवाई स्टाइल चावल की खीर।",
+    "substitution_tip": "Use broken basmati (basmati tukda) or short-grain gobindobhog/sona masoori rice—short starchy grains release natural amylopectin that thickens milk like rabri.",
+    "finishing_notes": {
+      "best_served_with": "Hot Crisp Bedmi Poori & Aloo Sabzi, Fresh Rose Petals & Silver Vark, Garam Mango Slices (Summer)",
+      "storage_and_reheating": "3–4 days covered. Cover cleanly in glass bowls once cool; kheer tastes richer on day 2 once cardamom and saffron infuse overnight."
+    },
+    "ingredients": [
+      {
+        "name_en": "Short-grain or broken basmati rice (washed & soaked 30 mins)",
+        "name_hi": "छोटे या टूटे बासमती चावल (30 मिनट भीगे)",
+        "quantity": 75,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Full-cream whole milk",
+        "name_hi": "फुल-क्रीम दूध",
+        "quantity": 1250,
+        "unit": "ml",
+        "unit_hi": "मिलीलीटर",
+        "estimated_price_inr": 88
+      },
+      {
+        "name_en": "Sugar (or condensed milk)",
+        "name_hi": "चीनी",
+        "quantity": 100,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 6
+      },
+      {
+        "name_en": "Saffron strands + freshly crushed green cardamom powder",
+        "name_hi": "केसर के रेशे व हरी इलायची पाउडर",
+        "quantity": 1,
+        "unit": "tsp",
+        "unit_hi": "छोटा चम्मच",
+        "estimated_price_inr": 25
+      },
+      {
+        "name_en": "Slivered almonds, pistachios, cashews & raisins",
+        "name_hi": "कटे बादाम, पिस्ता, काजू व किशमिश",
+        "quantity": 40,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 45
+      },
+      {
+        "name_en": "Pure desi ghee",
+        "name_hi": "शुद्ध देसी घी",
+        "quantity": 1,
+        "unit": "tbsp",
+        "unit_hi": "बड़ा चम्मच",
+        "estimated_price_inr": 15
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Coat soaked rice in ghee & boil full-fat milk",
+        "title_hi": "भीगे चावल को घी में हल्का चलाकर दूध में उबालें",
+        "time_display": "10 mins boiling",
+        "heat_level": "Medium flame",
+        "timer_seconds": 600,
+        "instruction_en": "Soak 75 g washed short-grain rice for 30 minutes, drain, and lightly crush half the grains between clean fingers. Rinse a heavy-bottomed pot with 2 tbsp cold water (prevents milk scorching), bring 1.25 liters full-cream milk to a gentle boil, stir in soaked rice, and reduce flame to low.",
+        "instruction_hi": "75 ग्राम छोटे चावल धोकर 30 मिनट भिगो दें, फिर उंगलियों से हल्का सा मसल लें। भारी पतीले में पहले 2 चम्मच पानी घुमाएं ताकि दूध तले में न चिपके। अब 1.25 लीटर फुल-क्रीम दूध में उबाल आने पर भीगे चावल डालें और आंच धीमी कर दें।",
+        "tip_en": "Crushing soaked rice grains gently exposes inner starch, turning milk velvety rich without adding cornstarch or khoya.",
+        "tip_hi": "भीगे चावल को हल्का मसलकर डालने से बिना मिल्क पाउडर या खोया के खीर एकदम रबड़ीदार बनती है।",
+        "caution_en": "Always rinse the heavy steel vessel with cold water before pouring milk so dairy proteins never stick.",
+        "caution_hi": "दूध उबालने से पहले पतीले में थोड़ा पानी ज़रूर घुमा लें वरना दूध नीचे लग सकता है।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Slow-simmer until rabri-creamy & grains melt softly",
+        "title_hi": "धीमी आंच पर रबड़ीदार गाढ़ा होने तक पकाएं",
+        "time_display": "25 mins simmering",
+        "heat_level": "Low flame",
+        "timer_seconds": 1500,
+        "instruction_en": "Simmer uncovered on low flame for 22 to 25 minutes, stirring every 3 minutes and scraping rich malai back into the milk, until rice grains mash effortlessly between thumb and finger and milk reduces by roughly one-third to a glossy custard-thick consistency.",
+        "instruction_hi": "धीमी आंच पर बिना ढके 22–25 मिनट पकाएं। हर 3 मिनट में तले से चलाएं और किनारों पर जमी मलाई दूध में मिलाते रहें जब तक चावल उंगलियों से दबाने पर पूरी तरह गल जाएं और दूध एक-तिहाई कम होकर गाढ़ा क्रीमी न हो जाए।",
+        "tip_en": "Keep kheer slightly looser than final pudding thickness because rice absorbs milk eagerly as it cools.",
+        "tip_hi": "खीर को थोड़ा पतला ही उतारें क्योंकि ठंडी होने पर चावल दूध सोखकर इसे और गाढ़ा बना देते हैं।",
+        "caution_en": "Wait until rice is 100% soft before adding sugar—sweetness hardens undercooked rice kernels.",
+        "caution_hi": "चावल पूरी तरह गलने के बाद ही चीनी डालें, पहले डालने से चावल कड़े रह जाते हैं।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Sweeten with sugar, saffron & ghee-toasted nuts",
+        "title_hi": "चीनी, केसर और घी में भुने मेवे डालकर तैयार करें",
+        "time_display": "6 mins finishing",
+        "heat_level": "Low flame",
+        "timer_seconds": 360,
+        "instruction_en": "Stir in 100 g sugar and warm-milk-soaked saffron strands; simmer 4 minutes until sugar dissolves cleanly and sheen returns. Fry cashews, almonds, pistachios, and raisins in 1 tbsp desi ghee for 2 minutes until golden, fold three-quarters into the pot with crushed cardamom, and reserve the rest for garnish.",
+        "instruction_hi": "अब 100 ग्राम चीनी और गरम दूध में भीगा केसर डालकर 4 मिनट पकाएं। छोटे पैन में 1 बड़े चम्मच देसी घी में काजू, बादाम, पिस्ता व किशमिश सुनहरा तल लें। इलायची पाउडर व अधिकांश मेवे खीर में मिलाकर गैस बंद करें और ऊपर से बचे मेवे सजाएं।",
+        "tip_en": "Two drops of edible rose water (gulab jal) added off heat give temple-prasad fragrance.",
+        "tip_hi": "गैस बंद करने के बाद 2 बूंद गुलाब जल डालने से मंदिर प्रसाद जैसी शाही खुशबू आती है।",
+        "caution_en": "Keep flame low when adding raisins so milk never curdles from fruit acidity.",
+        "caution_hi": "किशमिश अंत में धीमी आंच पर या उतारकर डालें ताकि दूध फटने का डर न रहे।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🙏 Puja & Festival"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
+  },
+  {
+    "id": "rec-masala-moong-dal-khichdi",
+    "slug": "masala-moong-dal-khichdi",
+    "date_published": "2027-01-01",
+    "date_modified": "2027-01-01",
+    "title": "Masala Dal Khichdi Recipe (Restaurant Style Ghee Tadka in Cooker)",
+    "title_hi": "मसाला दाल खिचड़ी रेसिपी (कुकर में होटल स्टाइल घी तड़का)",
+    "title_ur": "مصالحہ دال کھچڑی",
+    "cuisine_region": "North & West India",
+    "dietary_type": "veg",
+    "dietary_tags": [
+      "Vegetarian",
+      "Gluten Free",
+      "Comfort Food",
+      "Makar Sankranti"
+    ],
+    "category_label": "Dal, Khichdi & Comfort Bowls",
+    "difficulty": "Easy",
+    "prep_time_mins": 15,
+    "cook_time_mins": 15,
+    "cook_time_display": "15 min",
+    "total_time_mins": 30,
+    "servings": 4,
+    "calories": 320,
+    "protein_g": 12,
+    "carbs_g": 49,
+    "fat_g": 8,
+    "fiber_g": 5,
+    "featured_today": false,
+    "festival_tags": [
+      "pongal-makar-sankranti",
+      "navratri-durga-puja"
+    ],
+    "image_url": "/images/recipes/masala-moong-dal-khichdi.webp",
+    "og_image_url": "/images/recipes/masala-moong-dal-khichdi-og.webp",
+    "image_alt": "Brass-lined bowl of golden Masala Moong Dal Khichdi crowned with sizzling garlic-cumin ghee tadka, roasted papad, yogurt, and mango pickle",
+    "image_alt_hi": "पीतल के कटोरे में लहसुन-जीरा घी तड़के वाली गरमा-गरम मसाला दाल खिचड़ी, भुने पापड़, दही और आम के अचार के साथ",
+    "image_placeholder": false,
+    "image_is_ai": true,
+    "description": "Velvety, comforting restaurant-style Masala Moong Dal Khichdi pressure-cooked with ginger, peas, and carrots, finished with sizzling garlic-cumin desi ghee tadka.",
+    "description_hi": "मूंग दाल, चावल, मटर-गाजर और हल्के मसालों को कुकर में मखमली पकाकर ऊपर से लहसुन-जीरा और देसी घी का तड़का लगाकर बनाएं होटल जैसी मसाला दाल खिचड़ी।",
+    "substitution_tip": "Adjust water ratio easily: use 3.5 cups water per 1 cup combined dal+rice for loose restaurant-style flowing khichdi, or 3 cups for thicker home-style.",
+    "finishing_notes": {
+      "best_served_with": "Roasted Papad, Curd & Mango Pickle, Kadhi Pakora (Gujarati/Punjabi), Baingan Bhaja or Aloo Chokha",
+      "storage_and_reheating": "2 days refrigerated cleanly. Starch thickens rapidly as khichdi cools—always stir in hot water while reheating."
+    },
+    "ingredients": [
+      {
+        "name_en": "Split yellow moong dal + basmati/sona masoori rice (1:1 ratio, soaked 20 mins)",
+        "name_hi": "पीली मूंग दाल और चावल (बराबर मात्रा, 20 मिनट भीगे)",
+        "quantity": 200,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 28
+      },
+      {
+        "name_en": "Green peas, finely diced carrot & chopped tomato",
+        "name_hi": "हरी मटर, कटी गाजर और टमाटर",
+        "quantity": 150,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 20
+      },
+      {
+        "name_en": "Onion (finely chopped) + ginger-garlic paste",
+        "name_hi": "बारीक कटा प्याज व अदरक-लहसुन पेस्ट",
+        "quantity": 90,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 12
+      },
+      {
+        "name_en": "Pure desi ghee (divided for cooking + sizzling tadka)",
+        "name_hi": "शुद्ध देसी घी (पकाने और तड़के के लिए)",
+        "quantity": 3,
+        "unit": "tbsp",
+        "unit_hi": "बड़े चम्मच",
+        "estimated_price_inr": 42
+      },
+      {
+        "name_en": "Cumin seeds, sliced garlic cloves, whole red chilies & hing",
+        "name_hi": "जीरा, कटी लहसुन कलियाँ, सूखी लाल मिर्च और हींग",
+        "quantity": 15,
+        "unit": "g",
+        "unit_hi": "ग्राम",
+        "estimated_price_inr": 8
+      },
+      {
+        "name_en": "Turmeric, red chili powder, garam masala & fresh coriander",
+        "name_hi": "हल्दी, लाल मिर्च, गरम मसाला और हरा धनिया",
+        "quantity": 2,
+        "unit": "tsp",
+        "unit_hi": "छोटे चम्मच",
+        "estimated_price_inr": 8
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title_en": "Sauté spiced onion-tomato vegetable base in ghee",
+        "title_hi": "कुकर में घी गर्म कर प्याज, टमाटर और सब्ज़ियाँ भूनें",
+        "time_display": "7 mins sautéing",
+        "heat_level": "Medium flame",
+        "timer_seconds": 420,
+        "instruction_en": "Wash and soak 100 g moong dal and 100 g rice together for 20 minutes; drain cleanly. Heat 1.5 tbsp desi ghee in a pressure cooker, crackle 1 tsp cumin seeds and a pinch of hing, sauté onions 3 minutes, add ginger-garlic paste, tomatoes, peas, carrot, 1/2 tsp turmeric, 1/2 tsp red chili, and 1 tsp salt; cook 3 minutes until tomatoes soften.",
+        "instruction_hi": "100 ग्राम मूंग दाल और 100 ग्राम चावल धोकर 20 मिनट भिगो दें। कुकर में 1.5 बड़े चम्मच घी गर्म करें, जीरा व चुटकी हींग चटकाएं, फिर प्याज 3 मिनट भूनें। अदरक-लहसुन, टमाटर, मटर, गाजर, हल्दी, लाल मिर्च और नमक डालकर 3 मिनट टमाटर नरम होने तक भूनें।",
+        "tip_en": "Equal 1:1 moong dal and rice makes khichdi luxuriously creamy and balanced in protein without feeling heavy.",
+        "tip_hi": "1:1 के अनुपात में मूंग दाल व चावल लेने से खिचड़ी बेहद मलाईदार, हल्की व प्रोटीन-भरपूर बनती है।",
+        "caution_en": "Toast soaked dal and rice in the spiced masala for just 60 seconds so grains coat smoothly in ghee.",
+        "caution_hi": "दाल-चावल को मसाले में सिर्फ 1 मिनट हल्का भूनें।"
+      },
+      {
+        "step_number": 2,
+        "title_en": "Pressure-cook 3 whistles with 3.5x hot water",
+        "title_hi": "3.5 गुना गरम पानी डालकर 3 सीटी पकाएं",
+        "time_display": "8 mins cooking",
+        "heat_level": "Medium flame",
+        "timer_seconds": 480,
+        "instruction_en": "Stir drained dal-rice gently into the cooker with 3.5 cups (about 850 ml) hot water and 1/4 tsp garam masala. Seal lid and pressure cook on medium flame for 3 whistles. Let pressure release naturally, open lid, and mash gently with the back of a ladle; loosen with a splash of boiling water if preferred softer.",
+        "instruction_hi": "अब छने हुए दाल-चावल, 1/4 छोटा चम्मच गरम मसाला और साढ़े तीन कप (करीब 850 मिली) गरम पानी कुकर में मिलाएं। ढक्कन लगाकर मध्यम आंच पर 3 सीटी आने तक पकाएं। भाप अपने आप निकलने दें, फिर कड़छी से हल्का घोंट लें (पतली चाहें तो थोड़ा खौलता पानी मिलाएं)।",
+        "tip_en": "Adding hot water instead of cold after opening prevents starch clumping and keeps the hotel-style velvety glide.",
+        "tip_hi": "खीर या खिचड़ी को पतला करने के लिए हमेशा गरम पानी डालें, ठंडे पानी से स्वाद व टेक्सचर अलग दिखने लगता है।",
+        "caution_en": "Never overfill small cookers—leave at least one-third headspace so starchy dal water doesn’t spit through the whistle.",
+        "caution_hi": "कुकर को ऊपर तक न भरें, कम से कम एक-तिहाई जगह खाली रखें वरना सीटी से दाल उफनेगी।"
+      },
+      {
+        "step_number": 3,
+        "title_en": "Finish with golden garlic-chili desi ghee tadka",
+        "title_hi": "सुनहरे लहसुन व सूखी लाल मिर्च के घी तड़के से सजाएं",
+        "time_display": "3 mins tadka",
+        "heat_level": "Low-medium flame",
+        "timer_seconds": 180,
+        "instruction_en": "Heat remaining 1.5 tbsp pure desi ghee in a small tadka pan. Crackle 1/2 tsp cumin seeds, thinly sliced garlic cloves until crisp golden, 2 whole dried red chilies, and a pinch of Kashmiri chili powder off flame. Pour sizzling tadka directly over bowls of hot khichdi with chopped coriander, crisp papad, curd, and mango pickle.",
+        "instruction_hi": "छोटे तड़का पैन में बचा 1.5 बड़ा चम्मच शुद्ध देसी घी गर्म करें। इसमें जीरा, पतली कटी लहसुन कलियाँ (सुनहरी कुरकुरी होने तक) और 2 सूखी लाल मिर्च भूनें; आंच बंद करके चुटकी कश्मीरी मिर्च डालें। गरमा-गरम खिचड़ी पर यह तड़का व हरा धनिया डालकर दही, पापड़ व अचार संग परोसें।",
+        "tip_en": "Adding Kashmiri red chili powder ONLY after turning the tadka burner off locks vibrant ruby color without burning.",
+        "tip_hi": "तड़के की गैस बंद करके ही कश्मीरी मिर्च पाउडर डालें, इससे लाल रंग चमकदार रहता है और मिर्च जलती नहीं।",
+        "caution_en": "Sliced garlic turns from golden to bitter black fast—pour tadka immediately once edges turn light amber.",
+        "caution_hi": "कटा लहसुन सुनहरा होते ही तुरंत तड़का डाल दें, वरना कड़वा हो सकता है।"
+      }
+    ],
+    "helpful_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian",
+      "🌾 Comfort Meal"
+    ],
+    "outcome_tags": [
+      "✅ Turned Out Perfect",
+      "🌱 Vegetarian"
+    ]
   }
 
 ];

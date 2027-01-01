@@ -13377,6 +13377,2096 @@ export const RECIPE_HELPFUL_GUIDES = {
         ]
       }
     }
+  },
+
+  "gajar-ka-halwa-recipe": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Essential tips for grain, natural khoya reduction, sugar timing, and storage so your winter Gajar Ka Halwa rivals classic sweet shops.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Adding sugar together with milk",
+                      "fix": "Reduce milk completely first; adding sugar early toughens carrot fibers and prevents caramel sheen."
+                  },
+                  {
+                      "mistake": "Grating carrots on the finest blade",
+                      "fix": "Use the medium-coarse grater holes so finished halwa retains a rich, chewy halwai texture."
+                  },
+                  {
+                      "mistake": "Simmering on very high flame unattended",
+                      "fix": "Use medium-low heat and scrape the pot bottom every 3 minutes to stop milk solids from scorching."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Full-cream milk",
+                      "swap": "500 ml milk + 150 g fresh khoya",
+                      "impact": "Cuts milk-reduction simmering time almost in half while keeping rich dairy body."
+                  },
+                  {
+                      "ingredient": "White sugar",
+                      "swap": "Grated organic jaggery (gur)",
+                      "impact": "Turn flame off before stirring in jaggery so the milk solids never curdle."
+                  },
+                  {
+                      "ingredient": "Red Delhi carrots",
+                      "swap": "Sweet orange carrots",
+                      "impact": "Use slightly less sugar (120 g) and simmer 5 mins longer for deep golden color."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "5–6 days in airtight container",
+              "freezerDays": "Up to 1 month in freezer-safe box",
+              "storageNotes": "Cool completely to room temperature before sealing so condensation does not dilute the ghee gloss.",
+              "reheatingSteps": [
+                  "Place desired portion in a heavy pan over low flame with 1 tsp desi ghee or 1 tbsp warm milk.",
+                  "Stir gently for 3–4 minutes until heated through and glossy; microwave in 30-second bursts if in a hurry."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Vanilla Ice Cream Scoop",
+                      "why": "Warm spiced halwa melting into chilled vanilla cream is a classic wedding-buffet favorite."
+                  },
+                  {
+                      "pairing": "Fresh Malai or Rabri",
+                      "why": "Unsweetened chilled rabri balances the caramelized sweetness beautifully."
+                  },
+                  {
+                      "pairing": "Roasted Pistachios & Silver Vark",
+                      "why": "Adds festive crunch and royal presentation for Diwali or winter guests."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Halwa looks watery after adding sugar",
+                      "cause": "Sugar draws moisture out of carrots",
+                      "fix": "Cook uncovered on medium heat 6–8 minutes until moisture dries and ghee glistens."
+                  },
+                  {
+                      "problem": "Carrots feel tough or rubbery",
+                      "cause": "Sugar added before carrots softened in milk",
+                      "fix": "Add 1/4 cup warm milk and simmer covered for 5 minutes to tenderize."
+                  },
+                  {
+                      "problem": "Mushy paste-like texture",
+                      "cause": "Carrots grated too finely or cooked in pressure cooker",
+                      "fix": "Bhuno uncovered with 1 tbsp ghee to evaporate excess water and firm texture."
+                  },
+                  {
+                      "problem": "Faint burnt smell at bottom",
+                      "cause": "Milk solids stuck under high heat",
+                      "fix": "Stop scraping bottom; transfer unburnt top layer to a clean kadhai and finish."
+                  },
+                  {
+                      "problem": "Lacks sweet-shop shine",
+                      "cause": "Not enough ghee during final bhunai",
+                      "fix": "Stir in 1 tbsp melted desi ghee at the very end for instant gloss and aroma."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "सही दाना, बिना खोया गाढ़ापन, चीनी डालने का सही समय और स्टोर करने के आसान तरीके।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "दूध और चीनी एक साथ डाल देना",
+                      "fix": "पहले दूध को पूरी तरह सूखने दें, तभी चीनी डालें वरना गाजर के लच्छे सख्त रह जाते हैं।"
+                  },
+                  {
+                      "mistake": "गाजर को बहुत बारीक कद्दूकस करना",
+                      "fix": "मध्यम-मोटे ग्रेटर का उपयोग करें ताकि हलवा हलवाई जैसा दानेदार बने, लेई न बने।"
+                  },
+                  {
+                      "mistake": "तेज़ आंच पर बिना चलाए छोड़ना",
+                      "fix": "धीमी-मध्यम आंच रखें और हर 3 मिनट में तले से चलाएं ताकि दूध जले नहीं।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "750 मिली दूध",
+                      "swap": "400 मिली दूध + 150 ग्राम ताज़ा खोया",
+                      "impact": "पकने का समय आधा हो जाता है और स्वाद उतना ही शाही रहता है।"
+                  },
+                  {
+                      "ingredient": "सफेद चीनी",
+                      "swap": "कसा हुआ गुड़",
+                      "impact": "आंच बंद करके गुड़ मिलाएं ताकि दूध के दाने फटें नहीं।"
+                  },
+                  {
+                      "ingredient": "लाल देसी गाजर",
+                      "swap": "नारंगी गाजर",
+                      "impact": "चीनी 2 चम्मच कम रखें और 5 मिनट अधिक भूनें।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज और गर्म करने की विधि",
+              "fridgeDays": "फ्रिज में 5 से 6 दिन",
+              "freezerDays": "फ्रीज़र में 1 महीना",
+              "storageNotes": "पूरी तरह ठंडा होने पर ही एयरटाइट डिब्बे में रखें ताकि भाप का पानी न बने।",
+              "reheatingSteps": [
+                  "पैन में 1 छोटा चम्मच देसी घी या 1 बड़ा चम्मच दूध डालकर धीमी आंच पर 3–4 मिनट गर्म करें।",
+                  "माइक्रोवेव में 30-30 सेकंड के अंतराल में चलाकर भी गर्म कर सकते हैं।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "वनीला आइसक्रीम",
+                      "why": "गरमा-गरम हलवे के साथ ठंडी आइसक्रीम शादी-दावत जैसा मज़ा देती है।"
+                  },
+                  {
+                      "pairing": "ताज़ी मलाई या रबड़ी",
+                      "why": "हल्की मीठी रबड़ी हलवे की मिठास को संतुलित करती है।"
+                  },
+                  {
+                      "pairing": "भुने पिस्ता और काजू",
+                      "why": "हर कटोरी को कुरकुरा स्वाद और शाही लुक देते हैं।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "चीनी के बाद हलवा पतला लग रहा है",
+                      "cause": "चीनी पिघलकर पानी छोड़ती है",
+                      "fix": "मध्यम आंच पर बिना ढके 7–8 मिनट घी चमकने तक भूनें।"
+                  },
+                  {
+                      "problem": "गाजर के लच्छे कड़े रह गए",
+                      "cause": "दूध सूखने से पहले चीनी डाल दी गई",
+                      "fix": "1/4 कप गरम दूध डालकर ढककर 5 मिनट धीमे पकाएं।"
+                  },
+                  {
+                      "problem": "हलवा बहुत चिपचिपा या लेई जैसा बना",
+                      "cause": "गाजर बहुत बारीक घिसी गई थी",
+                      "fix": "1 बड़ा चम्मच घी डालकर खुली आंच पर अच्छी तरह सुखाएं।"
+                  },
+                  {
+                      "problem": "तले से हल्की जलने की गंध",
+                      "cause": "दूध नीचे बैठ गया",
+                      "fix": "नीचे खुरचें नहीं, ऊपर का साफ हलवा दूसरे पैन में निकाल लें।"
+                  },
+                  {
+                      "problem": "चमक और खुशबू कम लग रही है",
+                      "cause": "अंत में भुनाई व घी कम रह गया",
+                      "fix": "आखिर में 1 बड़ा चम्मच शुद्ध घी डालकर 2 मिनट भून लें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "sarson-ka-saag-makki-roti": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Master the ratio of three winter greens, silky aalan thickening, and crack-free Makki Ki Roti on a standard kitchen tawa.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using only mustard greens without palak or bathua",
+                      "fix": "Always blend 2 parts sarson with 1 part palak and bathua to remove bitterness and add smoothness."
+                  },
+                  {
+                      "mistake": "Kneading makki flour with cold tap water",
+                      "fix": "Use hot water so cornmeal starches gelatinize and bind into pliable, crack-free rotis."
+                  },
+                  {
+                      "mistake": "Pureeing greens totally smooth in a high-speed mixer",
+                      "fix": "Pulse briefly 2–3 times or mash by hand with a madhani for rustic dhaba grain."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Fresh bathua leaves",
+                      "swap": "Radish greens (mooli patta) or extra palak",
+                      "impact": "Keeps the triple-green earthy sharpness with year-round availability."
+                  },
+                  {
+                      "ingredient": "White homemade butter (makhan)",
+                      "swap": "Salted table butter + 1 tsp desi ghee",
+                      "impact": "Provides creamy richness; reduce salt in tadka slightly."
+                  },
+                  {
+                      "ingredient": "Pure makki roti",
+                      "swap": "3 parts makki + 1 part wheat atta",
+                      "impact": "Makes rolling easy for beginners while holding corn flavor."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "4–5 days (saag without tadka lasts longest)",
+              "freezerDays": "Up to 1 month (boiled base)",
+              "storageNotes": "Store untempered saag base in airtight glass jars and temper only each day’s portion fresh in ghee.",
+              "reheatingSteps": [
+                  "Warm 2 tbsp desi ghee in a pan with fresh chopped garlic, onion, and red chili.",
+                  "Stir in chilled saag with 2 tbsp hot water and simmer 4–5 minutes until bubbling."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Jaggery (Gur) & Salted Chaas",
+                      "why": "Sweet gur cuts mustard bitterness and aides winter digestion after ghee-rich saag."
+                  },
+                  {
+                      "pairing": "Pickled Red Onions & Green Chilies",
+                      "why": "Crisp acidity brightens every rich bite of saag and roti."
+                  },
+                  {
+                      "pairing": "Sizzling Garlic Red Chili Tadka",
+                      "why": "Poured straight onto each serving bowl for dramatic smoky aroma."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Saag tastes slightly bitter",
+                      "cause": "Old sarson leaves or missing palak/aalan",
+                      "fix": "Stir in 1 tsp sugar or tiny pinch of jaggery plus 1 tbsp white butter."
+                  },
+                  {
+                      "problem": "Water separates from greens",
+                      "cause": "Raw makki atta not simmered long enough",
+                      "fix": "Mix 1 tbsp makki atta in warm water and simmer saag 8 minutes more."
+                  },
+                  {
+                      "problem": "Makki roti tears while lifting",
+                      "cause": "Dough too dry or rolled on dry board",
+                      "fix": "Press between two damp parchment/cloth sheets and flip onto tawa directly."
+                  },
+                  {
+                      "problem": "Roti tastes dry and crumbly",
+                      "cause": "Cooked too long on low flame without ghee",
+                      "fix": "Keep dough moist and brush both sides generously with ghee on tawa."
+                  },
+                  {
+                      "problem": "Stems remain stringy",
+                      "cause": "Tough outer peel left on thick sarson stalks",
+                      "fix": "Pulse 3 seconds briefly with immersion blender and simmer 5 minutes."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "सरसों, पालक और बथुआ का सही अनुपात, मखमली आलन और बिना फटे मक्की की रोटी बनाने के आसान नुस्खे।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "केवल सरसों का साग पकाना",
+                      "fix": "सरसों में पालक और बथुआ ज़रूर मिलाएं, इससे कड़वाहट खत्म होती है और मखमली स्वाद आता है।"
+                  },
+                  {
+                      "mistake": "ठंडे पानी से मक्की का आटा गूंथना",
+                      "fix": "खौलते गुनगुने पानी से गूंथें ताकि आटा बंधे और रोटी किनारों से टूटे नहीं।"
+                  },
+                  {
+                      "mistake": "मिक्सी में पूरा बारीक पीस देना",
+                      "fix": "मथनी से घोंटें या मिक्सी सिर्फ 2 सेकंड पल्स पर चलाएं ताकि हल्का दाना बना रहे।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "ताज़ा बथुआ",
+                      "swap": "नरम मूली के पत्ते या थोड़ा अधिक पालक",
+                      "impact": "साग में सर्दियों का पारंपरिक देसी स्वाद बरकरार रहता है।"
+                  },
+                  {
+                      "ingredient": "सफेद मक्खन",
+                      "swap": "पीला मक्खन + 1 चम्मच देसी घी",
+                      "impact": "स्वाद बढ़िया रहता है, बस तड़के में नमक थोड़ा कम डालें।"
+                  },
+                  {
+                      "ingredient": "सादा मक्की आटा",
+                      "swap": "3 कप मक्की + 1/2 कप गेहूं आटा",
+                      "impact": "शुरुआत करने वालों के लिए रोटी बेलना बहुत आसान हो जाता है।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज और गर्म करने की विधि",
+              "fridgeDays": "फ्रिज में 4 से 5 दिन",
+              "freezerDays": "फ्रीज़र में 1 महीना (बिना तड़के के)",
+              "storageNotes": "बिना तड़के वाला उबला साग एयरटाइट जार में रखें और हर बार ताज़ा तड़का लगाएं।",
+              "reheatingSteps": [
+                  "पैन में 2 बड़े चम्मच घी, लहसुन व प्याज भूनें और ठंडा साग डालें।",
+                  "2 चम्मच गरम पानी मिलाकर 4–5 मिनट धीमे उबालें।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "गुड़ और मसाला छाछ",
+                      "why": "गुड़ साग के स्वाद को निखारता है और पाचन में मदद करता है।"
+                  },
+                  {
+                      "pairing": "सिरके वाला प्याज व हरी मिर्च",
+                      "why": "कुरकुरा खट्टापन घी-मक्खन के स्वाद को संतुलित करता है।"
+                  },
+                  {
+                      "pairing": "ऊपर से लाल मिर्च का तड़का",
+                      "why": "हर प्लेट पर ढाबे जैसा ज़ायका और सुगंध लाता है।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "साग में हल्का कड़वापन है",
+                      "cause": "पत्ते पके हुए थे या पालक कम था",
+                      "fix": "1/2 छोटा चम्मच गुड़ व 1 बड़ा चम्मच सफेद मक्खन मिलाएं।"
+                  },
+                  {
+                      "problem": "पानी और साग अलग दिख रहे हैं",
+                      "cause": "आलन कम पका या आटा कम था",
+                      "fix": "1 बड़ा चम्मच मक्की आटा घोलकर 8 मिनट धीमे पकाएं।"
+                  },
+                  {
+                      "problem": "मक्की की रोटी तवे पर डालते वक्त टूटी",
+                      "cause": "आटा ठंडा या सूखा गूंथा था",
+                      "fix": "गीले कपड़े या बटर पेपर पर बेलकर सीधे हाथ से तवे पर पलटें।"
+                  },
+                  {
+                      "problem": "रोटी सूखी व कड़ी हो गई",
+                      "cause": "बहुत कम घी व ज़्यादा देर सूखी सिकाई",
+                      "fix": "मध्यम आंच पर पकाएं और दोनों तरफ भरपूर घी लगाएं।"
+                  },
+                  {
+                      "problem": "साग में रेशे महसूस हो रहे हैं",
+                      "cause": "डंठल ठीक से नहीं छिले थे",
+                      "fix": "हैंड ब्लेंडर से 3 सेकंड हल्का घुमाकर 5 मिनट उबालें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "til-gud-ladoo-recipe": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Get the exact sesame-to-jaggery ratio and soft-ball syrup check so your Makar Sankranti Til Ladoos stay soft to bite.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Roasting sesame on high heat until brown",
+                      "fix": "Roast strictly on low flame 5–6 mins until puffed and lightly ivory, or seeds turn bitter."
+                  },
+                  {
+                      "mistake": "Boiling jaggery until brittle crack stage",
+                      "fix": "Turn stove off right at frothy soft-ball stage so ladoos stay soft to chew."
+                  },
+                  {
+                      "mistake": "Letting mix cool completely before shaping",
+                      "fix": "Shape while warm using lightly water-moistened palms; warm pan 15 sec if batch stiffens."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Crushed peanuts",
+                      "swap": "Roasted cashews or almonds",
+                      "impact": "Adds rich festive nuttiness and crunch."
+                  },
+                  {
+                      "ingredient": "White sesame seeds",
+                      "swap": "Half white + half black sesame",
+                      "impact": "Deeper earthy flavor prized in UP/Bihar winter recipes."
+                  },
+                  {
+                      "ingredient": "Cardamom powder",
+                      "swap": "1/4 tsp dry ginger powder (sonth)",
+                      "impact": "Extra winter warmth and classic Punjabi/Rajasthani aroma."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Freshness",
+              "fridgeDays": "Not needed (keeps well outside)",
+              "freezerDays": "Up to 2 months sealed",
+              "storageNotes": "Never pack warm; cool 30 minutes on a plate before transferring to a dry steel or glass jar.",
+              "reheatingSteps": [
+                  "Serve straight at room temperature; no reheating required.",
+                  "If winter cold firms them slightly, leave near kitchen stove warmth 5 mins before serving."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Hot Masala Chai",
+                      "why": "Toasted sesame and spiced ginger chai make an unbeatable January afternoon snack."
+                  },
+                  {
+                      "pairing": "Makar Sankranti Festive Platter",
+                      "why": "Serve alongside moong dal khichdi and peanut chikki for traditional Uttarayan feasts."
+                  },
+                  {
+                      "pairing": "Warm Milk at Night",
+                      "why": "Traditional winter calcium-and-iron bedtime energy boost."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Ladoos are too hard to bite",
+                      "cause": "Jaggery cooked too long into hard candy stage",
+                      "fix": "Break and pulse lightly in mixer with 1 tbsp warm ghee to form soft ladoos or eat as gajak."
+                  },
+                  {
+                      "problem": "Sesame mix will not stick",
+                      "cause": "Too little jaggery or mixture cooled down",
+                      "fix": "Warm gently 15 sec with 1 tbsp melted jaggery and bind immediately."
+                  },
+                  {
+                      "problem": "Bitter aftertaste",
+                      "cause": "Til roasted too dark",
+                      "fix": "Always cool roasted til immediately on a flat plate off hot kadhai."
+                  },
+                  {
+                      "problem": "Palms burning while rolling",
+                      "cause": "Rolled immediately off boiling heat",
+                      "fix": "Wait 60 seconds and dip fingertips lightly in cool water before rolling each ladoo."
+                  },
+                  {
+                      "problem": "Ladoos flatten on plate",
+                      "cause": "Shaped while syrup was still too hot and runny",
+                      "fix": "Re-roll once lightly after 2 minutes as they begin setting."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "सही तिल-गुड़ अनुपात, नरम चाशनी जांच और बिना हाथ जलाए फटाफट लड्डू बांधने का तरीका।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "तिल को तेज़ आंच पर लाल भूनना",
+                      "fix": "धीमी आंच पर सिर्फ 5–6 मिनट चटकने व फूलने तक भूनें वरना कड़वापन आएगा।"
+                  },
+                  {
+                      "mistake": "गुड़ को बहुत ज़्यादा उबाल देना",
+                      "fix": "पिघलते ही झाग आने पर नरम गोली जांचें और तुरंत आंच बंद करें।"
+                  },
+                  {
+                      "mistake": "ठंडा होने का इंतजार करना",
+                      "fix": "हल्का गुनगुना रहते ही हाथों में थोड़ा पानी लगाकर झटपट लड्डू बांधें।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "भुनी मूंगफली",
+                      "swap": "कटे भुने बादाम या काजू",
+                      "impact": "शाही स्वाद और कुरकुरापन मिलता है।"
+                  },
+                  {
+                      "ingredient": "सफेद तिल",
+                      "swap": "आधा सफेद + आधा काला तिल",
+                      "impact": "पारंपरिक सोंधा स्वाद और अधिक आयरन।"
+                  },
+                  {
+                      "ingredient": "इलायची पाउडर",
+                      "swap": "1/4 छोटा चम्मच सोंठ पाउडर",
+                      "impact": "सर्दियों के लिए शरीर को अतिरिक्त गर्माहट देता है।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व ताज़गी",
+              "fridgeDays": "फ्रिज की ज़रूरत नहीं",
+              "freezerDays": "2 महीने (सील डिब्बे में)",
+              "storageNotes": "लड्डुओं को 30 मिनट प्लेट में पूरी तरह ठंडा होने दें, फिर सूखे डिब्बे में भरें।",
+              "reheatingSteps": [
+                  "सामान्य तापमान पर ही परोसें; गर्म करने की ज़रूरत नहीं होती।",
+                  "यदि ठंड से हल्के सख्त लगें तो 10 मिनट गुनगुनी रसोई में रखें।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "गरमा-गरम मसाला चाय",
+                      "why": "जनवरी की शाम में चाय और तिल के लड्डू सबसे बेहतरीन जोड़ी हैं।"
+                  },
+                  {
+                      "pairing": "मकर संक्रांति खिचड़ी थाली",
+                      "why": "सकराती खिचड़ी और मूंगफली चिक्की के साथ पारंपरिक भोग।"
+                  },
+                  {
+                      "pairing": "सर्दियों में गुनगुना दूध",
+                      "why": "कैल्शियम व आयरन से भरपूर सुबह-शाम का पौष्टिक स्नैक।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "लड्डू पत्थर जैसे सख्त हो गए",
+                      "cause": "गुड़ ज़्यादा पककर कड़क हो गया",
+                      "fix": "हल्का तोड़कर 1 चम्मच घी संग नरम कर लें या गजक की तरह खाएं।"
+                  },
+                  {
+                      "problem": "मिश्रण बिखर रहा है, बंध नहीं रहा",
+                      "cause": "मिश्रण ठंडा हो गया या गुड़ कम था",
+                      "fix": "15 सेकंड धीमे गर्म करें या 1 बड़ा चम्मच पिघला गुड़ मिलाएं।"
+                  },
+                  {
+                      "problem": "हल्का कड़वा स्वाद",
+                      "cause": "तिल ज़्यादा भुन गए",
+                      "fix": "अगली बार चटकते ही गरम कढ़ाई से तुरंत थाली में निकालें।"
+                  },
+                  {
+                      "problem": "हाथ बहुत जल रहे हैं",
+                      "cause": "बिल्कुल गरम मिश्रण छू लिया",
+                      "fix": "60 सेकंड रुकें और उंगलियों पर हल्का ठंडा पानी लगाएं।"
+                  },
+                  {
+                      "problem": "लड्डू गोल नहीं टिकते, चपटे होते हैं",
+                      "cause": "चाशनी अभी बहुत पतली गर्म थी",
+                      "fix": "2 मिनट बाद हल्का ठंडा होने पर दोबारा हाथ से गोल कर दें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "kadai-paneer-recipe": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Three fast kitchen principles for smoky kadai aroma, crunchy bell peppers, and soft paneer every time.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using store-bought fine coriander powder",
+                      "fix": "Dry-toast whole dhania seeds and pound coarsely so citrusy spice oils burst in hot butter."
+                  },
+                  {
+                      "mistake": "Simmering capsicum from start with tomatoes",
+                      "fix": "Flash-sear veggies separately on high heat and fold in only for the final 2 minutes."
+                  },
+                  {
+                      "mistake": "Over-frying paneer until rubbery",
+                      "fix": "Toss paneer in hot oil/butter just 2 mins until golden edges appear, then remove immediately."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Fresh paneer",
+                      "swap": "Firm pressed tofu (extra-firm)",
+                      "impact": "Vegan-friendly protein swap that sears cleanly with crisp edges."
+                  },
+                  {
+                      "ingredient": "Green capsicum",
+                      "swap": "Mixed red, yellow & green bell peppers",
+                      "impact": "Adds colorful restaurant presentation and subtle sweetness."
+                  },
+                  {
+                      "ingredient": "Semi-dry gravy",
+                      "swap": "Add 1/2 cup extra hot water + 2 tbsp cream",
+                      "impact": "Converts semi-dry kadai style into rich gravy for jeera rice."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "2–3 days refrigerated",
+              "freezerDays": "Not recommended (capsicum softens)",
+              "storageNotes": "Store in a sealed glass box; paneer absorbs moisture overnight so keep 2 tbsp water handy when warming.",
+              "reheatingSteps": [
+                  "Warm in a wide pan over medium-low heat with 2 tbsp water for 3–4 minutes.",
+                  "Finish with a small dot of butter and pinch of fresh kasuri methi."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Tawa Garlic Butter Naan",
+                      "why": "Soft blistered flatbreads scoop up chunky tomato-pepper masala effortlessly."
+                  },
+                  {
+                      "pairing": "Fluffy Jeera Rice & Boondi Raita",
+                      "why": "Cooling yogurt raita balances bold crushed pepper and chili heat."
+                  },
+                  {
+                      "pairing": "Pickled Onion Rings (Sirka Pyaz)",
+                      "why": "Crisp vinegar tang lifts rich butter flavors immediately."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Capsicum went mushy and brownish",
+                      "cause": "Simmered too long in covered pan",
+                      "fix": "Always sear separately uncovered and add in last 2 minutes."
+                  },
+                  {
+                      "problem": "Gravy tastes sour/raw",
+                      "cause": "Tomato puree not cooked until oil separated",
+                      "fix": "Simmer tomato base 3–4 more minutes with 1/4 tsp sugar to round acidity."
+                  },
+                  {
+                      "problem": "Lacks restaurant aroma",
+                      "cause": "Skipped whole roasted coriander or kasuri methi",
+                      "fix": "Crush 1 tsp roasted coriander + 1 tsp toasted kasuri methi over hot dish."
+                  },
+                  {
+                      "problem": "Paneer broke into crumbles",
+                      "cause": "Vigorous stirring on boil",
+                      "fix": "Fold paneer gently with a silicone spatula from bottom edges."
+                  },
+                  {
+                      "problem": "Too spicy for kids",
+                      "cause": "Hot red chilies ground with seeds",
+                      "fix": "Deseed Kashmiri chilies before roasting or swirl in 2 tbsp fresh cream."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "ताज़ा कढ़ाई मसाला, कुरकुरी शिमला मिर्च और नरम पनीर बनाने की आसान ट्रिक्स।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "सादा पिसा धनिया पाउडर डालना",
+                      "fix": "साबुत धनिया व लाल मिर्च भूनकर दरदरा कूटें, यही असली कढ़ाई स्वाद देता है।"
+                  },
+                  {
+                      "mistake": "शिमला मिर्च को टमाटर के साथ शुरू में पकाना",
+                      "fix": "शिमला मिर्च अलग तेज़ आंच पर भूनें और आखिरी 2 मिनट में ही मिलाएं।"
+                  },
+                  {
+                      "mistake": "पनीर को बहुत देर तक तलना",
+                      "fix": "सिर्फ 2 मिनट हल्का सुनहरा होने तक भूनें वरना पनीर रबर जैसा हो जाता है।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "पनीर",
+                      "swap": "फर्म टोफू",
+                      "impact": "वीगन और हाई-प्रोटीन विकल्प जो आसानी से सुनहरा भुनता है।"
+                  },
+                  {
+                      "ingredient": "हरी शिमला मिर्च",
+                      "swap": "लाल, पीली और हरी शिमला मिर्च",
+                      "impact": "डिश और रंगीन व रेस्टोरेंट जैसी बनती है।"
+                  },
+                  {
+                      "ingredient": "सेमी-ड्राई ग्रेवी",
+                      "swap": "1/2 कप गरम पानी + 2 चम्मच क्रीम",
+                      "impact": "चावल के साथ परोसने के लिए हल्की गाढ़ी ग्रेवी बन जाती है।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "फ्रिज में 2–3 दिन",
+              "freezerDays": "फ्रीज़ न करें (शिमला मिर्च नरम हो जाती है)",
+              "storageNotes": "एयरटाइट डिब्बे में रखें; रात भर में पनीर ग्रेवी सोख लेता है इसलिए गर्म करते वक्त थोड़ा पानी डालें।",
+              "reheatingSteps": [
+                  "पैन में 2 बड़े चम्मच पानी डालकर धीमी आंच पर 3–4 मिनट गर्म करें।",
+                  "ऊपर से थोड़ा मक्खन व कसूरी मेथी छिड़कें।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "तवा गार्लिक बटर नान",
+                      "why": "ताज़ा भुने मसाले वाली सेमी-ग्रेवी के साथ सबसे बेहतरीन जोड़ी।"
+                  },
+                  {
+                      "pairing": "जीरा राइस और बूंदी रायता",
+                      "why": "ठंडा रायता कढ़ाई मसाले के तीखेपन को संतुलित करता है।"
+                  },
+                  {
+                      "pairing": "सिरके वाला प्याज",
+                      "why": "होटल जैसा खट्टा-मीठा क्रंच हर बाइट में स्वाद बढ़ाता है।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "शिमला मिर्च गलकर नरम हो गई",
+                      "cause": "ढककर देर तक पकाया गया",
+                      "fix": "हमेशा तेज़ खुली आंच पर अलग भूनकर अंत में मिलाएं।"
+                  },
+                  {
+                      "problem": "ग्रेवी में खट्टापन लग रहा है",
+                      "cause": "टमाटर ठीक से नहीं भुने",
+                      "fix": "तेल छूटने तक 3–4 मिनट और भूनें और 1/4 चम्मच चीनी डालें।"
+                  },
+                  {
+                      "problem": "होटल जैसी खुशबू नहीं आ रही",
+                      "cause": "ताज़ा कुटा धनिया या कसूरी मेथी कम है",
+                      "fix": "अंत में भुनी कसूरी मेथी व ताज़ा कढ़ाई मसाला छिड़कें।"
+                  },
+                  {
+                      "problem": "पनीर के टुकड़े टूट गए",
+                      "cause": "बहुत तेज़ी से चम्मच चलाया गया",
+                      "fix": "किनारों से हल्के हाथ से पलटें।"
+                  },
+                  {
+                      "problem": "बच्चों के लिए तीखा ज़्यादा है",
+                      "cause": "तीखी लाल मिर्च के बीज साथ कुट गए",
+                      "fix": "बीज हटाकर कश्मीरी मिर्च लें या 2 चम्मच ताज़ी मलाई मिलाएं।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "indian-masala-chai-recipe": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Simple rules for copper color, zero curdling, and aromatic tapri froth in 12 minutes.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Boiling milk, water, ginger, and tea leaves all at once",
+                      "fix": "Boil spices in water first, brew leaves briefly, then simmer milk last for clean aroma and zero splitting."
+                  },
+                  {
+                      "mistake": "Adding too many whole spices (cloves/black pepper)",
+                      "fix": "Stick to 3 cardamoms, 2 cloves, and tiny cinnamon per 2 cups so spice heat stays soothing."
+                  },
+                  {
+                      "mistake": "Letting boiled tea sit or reheating later",
+                      "fix": "Strain and serve immediately; reheating turns tea bitter and dulls cardamom aroma."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Fresh ginger",
+                      "swap": "1/4 tsp dry ginger powder (sonth) + tulsi leaves",
+                      "impact": "Soothing throat-warming winter herbal note."
+                  },
+                  {
+                      "ingredient": "Whole dairy milk",
+                      "swap": "Oat barista milk or rich soy milk",
+                      "impact": "Add plant milk off high boil at end so it stays creamy without separating."
+                  },
+                  {
+                      "ingredient": "Refined white sugar",
+                      "swap": "Organic jaggery added off flame",
+                      "impact": "Gives earthy caramel sweetness without curdling hot milk."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Serving & Freshness Rules",
+              "fridgeDays": "Not recommended (always brew fresh)",
+              "freezerDays": "Store homemade dry chai spice mix 2 months",
+              "storageNotes": "Pre-toast cardamom, cloves, and cinnamon to grind a dry jar mix, then add fresh grated ginger daily.",
+              "reheatingSteps": [
+                  "Keep hot brewed chai inside an insulated steel thermos up to 2 hours.",
+                  "Avoid boiling leftover milk tea in a microwave or pan."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Aloo Pyaaz Pakora or Samosa",
+                      "why": "Classic monsoon & winter evening snack combo across India."
+                  },
+                  {
+                      "pairing": "Toasted Bun Maska / Khari Biscuits",
+                      "why": "Mumbai Irani cafe classic for dipping into frothy chai."
+                  },
+                  {
+                      "pairing": "Til Gud Ladoo or Mathri",
+                      "why": "Crisp savory or nutty-sweet contrast alongside hot spiced tea."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Milk curdled when ginger was added",
+                      "cause": "Raw ginger boiled directly in cold milk",
+                      "fix": "Always boil ginger in water 3 minutes BEFORE pouring milk."
+                  },
+                  {
+                      "problem": "Tea looks pale and watery",
+                      "cause": "Too much water or weak leaf-tea ratio",
+                      "fix": "Use 1:1 water-to-milk and simmer CTC leaves 90 sec before milk."
+                  },
+                  {
+                      "problem": "Bitter astringent taste",
+                      "cause": "Tea leaves boiled too long at high heat",
+                      "fix": "Reduce total tea-leaf boiling time to 4–5 minutes total."
+                  },
+                  {
+                      "problem": "Cannot taste spices",
+                      "cause": "Whole pods added uncrushed",
+                      "fix": "Split cardamom shells open and pound lightly so seeds infuse water."
+                  },
+                  {
+                      "problem": "Chai boiled over stove",
+                      "cause": "Milk foam ignored on high flame",
+                      "fix": "Drop flame to low as soon as foam rises and ladle-aerate calmly."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "बिना दूध फटे कड़क रंग और झागदार टपरी मसाला चाय बनाने का सटीक तरीका।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "पानी, दूध, पत्ती और अदरक सब एक साथ डाल देना",
+                      "fix": "पहले पानी में अदरक-मसाले उबालें, फिर पत्ती और सबसे अंत में दूध डालें।"
+                  },
+                  {
+                      "mistake": "लौंग या काली मिर्च ज़्यादा डाल देना",
+                      "fix": "2 कप में सिर्फ 2 लौंग और 3 इलायची काफी हैं वरना स्वाद कड़वा व तीखा लगेगा।"
+                  },
+                  {
+                      "mistake": "ठंडी चाय को बार-बार उबालकर पीना",
+                      "fix": "चाय हमेशा ताज़ी बनाएं; दोबारा उबालने से पत्ती कसैली हो जाती है।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "ताज़ा अदरक",
+                      "swap": "1/4 छोटा चम्मच सोंठ पाउडर व तुलसी पत्ता",
+                      "impact": "गले के लिए बेहद आरामदायक सर्दियों वाली चाय बनती है।"
+                  },
+                  {
+                      "ingredient": "फुल-क्रीम दूध",
+                      "swap": "गाढ़ा टोंड दूध या मिल्क पाउडर घोल",
+                      "impact": "टोंड दूध हो तो पानी थोड़ा कम (150 मिली) रखें ताकि गाढ़ापन बना रहे।"
+                  },
+                  {
+                      "ingredient": "सफेद चीनी",
+                      "swap": "गुड़ (आंच बंद करने के बाद)",
+                      "impact": "गुड़ से देसी मिठास मिलती है और दूध भी नहीं फटता।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "ताज़गी व रखरखाव",
+              "fridgeDays": "ताज़ी पिएं (स्टोर न करें)",
+              "freezerDays": "सूखा चाय मसाला 2 महीने डिब्बे में रखें",
+              "storageNotes": "अदरक रोज़ ताज़ा कूटकर डालें और सूखे मसालों का पाउडर एयरटाइट डिब्बे में रख सकते हैं।",
+              "reheatingSteps": [
+                  "गर्म रखने के लिए छानी हुई चाय को थर्मस फ्लास्क में 2 घंटे तक रख सकते हैं।",
+                  "बची हुई चाय को दोबारा गैस पर न खौलाएं।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "गरमा-गरम समोसा या आलू-प्याज पकौड़ा",
+                      "why": "बारिश व सर्दियों की शाम का सबसे प्रिय भारतीय नाश्ता।"
+                  },
+                  {
+                      "pairing": "बटर बन मस्का या खारी बिस्किट",
+                      "why": "झागदार चाय में डुबोकर खाने का ईरानी कैफे स्टाइल मज़ा।"
+                  },
+                  {
+                      "pairing": "खस्ता मठरी या तिल के लड्डू",
+                      "why": "हल्के नमकीन या गुड़ के स्वाद संग कड़क चाय बेहतरीन लगती है।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "चाय में दूध फट गया",
+                      "cause": "कच्चे दूध के साथ अदरक उबाला गया",
+                      "fix": "अदरक हमेशा पानी में 3 मिनट उबालने के बाद ही दूध डालें।"
+                  },
+                  {
+                      "problem": "चाय फीकी व पानी जैसी लगी",
+                      "cause": "पानी ज़्यादा या पत्ती कम थी",
+                      "fix": "दूध व पानी बराबर रखें और दूध से पहले पत्ती 2 मिनट पकाएं।"
+                  },
+                  {
+                      "problem": "चाय कड़वी लग रही है",
+                      "cause": "पत्ती बहुत ज़्यादा देर उबल गई",
+                      "fix": "दूध डालने के बाद धीमे सिर्फ 3 मिनट ही उबालें।"
+                  },
+                  {
+                      "problem": "इलायची-दालचीनी की महक नहीं आई",
+                      "cause": "साबुत दाने बिना कूटे डाले गए",
+                      "fix": "इलायची को छिलके सहित हल्का दरदरा कूटकर उबलते पानी में डालें।"
+                  },
+                  {
+                      "problem": "चाय उबलकर बाहर गिर गई",
+                      "cause": "तेज़ आंच पर ध्यान हट गया",
+                      "fix": "उफान आते ही आंच धीमी कर कड़छी से फेंटें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "garlic-butter-naan-tawa": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Fix sticking issues, achieve airy tandoor bubbles, and keep tawa naans soft on any gas stove.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using a non-stick coated tawa",
+                      "fix": "Switch to a plain cast-iron or aluminum skillet so water-dampened dough bonds firmly."
+                  },
+                  {
+                      "mistake": "Leaving dry dusting flour on underside",
+                      "fix": "Brush away extra flour with your hand before wetting thoroughly with water."
+                  },
+                  {
+                      "mistake": "Cooking on very low heat",
+                      "fix": "Keep flame medium-high so steam expands quickly inside dough to form pillowy bubbles."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "100% all-purpose maida",
+                      "swap": "50% maida + 50% whole-wheat atta",
+                      "impact": "Heartier nutty flavor and higher fiber with minimal chewiness."
+                  },
+                  {
+                      "ingredient": "Finely minced garlic",
+                      "swap": "Kalonji (nigella seeds) + sesame seeds",
+                      "impact": "Makes classic butter naan when cooking for garlic-free meals."
+                  },
+                  {
+                      "ingredient": "Gas burner inversion",
+                      "swap": "Broil 2 mins under hot oven grill",
+                      "impact": "Works cleanly on induction cooktops using an oven broiler."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "2 days wrapped airtight",
+              "freezerDays": "1 month stacked with parchment",
+              "storageNotes": "Brush lightly with melted butter before storing so surface never dries out.",
+              "reheatingSteps": [
+                  "Sprinkle 2 drops of water onto a hot pan and lay naan down.",
+                  "Cover tightly with a lid for 20 seconds until steam restores pillowy softness."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Kadai Paneer or Paneer Butter Masala",
+                      "why": "Smoky blistered garlic crust elevates rich spiced gravies."
+                  },
+                  {
+                      "pairing": "Creamy Dal Makhani",
+                      "why": "Classic North Indian dinner feast favorite."
+                  },
+                  {
+                      "pairing": "Butter Chicken & Pickled Onions",
+                      "why": "Restaurant-perfect pairing for weekend family dinners."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Naan fell off upside-down tawa",
+                      "cause": "Non-stick surface or dry underside",
+                      "fix": "Use iron tawa, remove dusting flour, wet underside generously."
+                  },
+                  {
+                      "problem": "Naan is stiff and chewy",
+                      "cause": "Dough kneaded stiff or baked too slowly",
+                      "fix": "Make dough softer with warm milk and cook quickly on medium-high flame."
+                  },
+                  {
+                      "problem": "Garlic burnt black before dough browned",
+                      "cause": "Garlic held too close to bare flame",
+                      "fix": "Hold inverted tawa 3–4 inches above flame and keep moving continuously."
+                  },
+                  {
+                      "problem": "No bubbles puffed up",
+                      "cause": "Old baking powder or zero resting time",
+                      "fix": "Check baking powder expiry and rest kneaded dough full 20–30 minutes."
+                  },
+                  {
+                      "problem": "Bottom stayed raw/doughy",
+                      "cause": "Tawa wasn’t hot enough before sticking",
+                      "fix": "Pre-heat iron tawa nicely and wait full 45 seconds before inverting."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "लोहे के तवे पर बिना गिरे नान चिपकाने और तंदूरी फूलापन पाने की पूरी विधि।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "नॉन-स्टिक तवे का इस्तेमाल करना",
+                      "fix": "हमेशा सादा लोहे का तवा लें, तभी गीला नान उल्टा करने पर चिपका रहेगा।"
+                  },
+                  {
+                      "mistake": "निचली सतह पर सूखा आटा छोड़े रखना",
+                      "fix": "पानी लगाने से पहले हाथ से अतिरिक्त सूखा आटा झाड़ लें।"
+                  },
+                  {
+                      "mistake": "बहुत धीमी आंच पर सेकना",
+                      "fix": "मध्यम-तेज़ आंच रखें ताकि भाप से नान तुरंत फूले और नरम रहे।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "100% मैदा",
+                      "swap": "आधा मैदा + आधा गेहूं आटा",
+                      "impact": "ज़्यादा पौष्टिक और घर के रोज़ाना खाने के लिए बढ़िया।"
+                  },
+                  {
+                      "ingredient": "लहसुन",
+                      "swap": "कलौंजी और सफेद तिल",
+                      "impact": "बिना लहसुन वाला क्लासिक बटर नान तैयार होता है।"
+                  },
+                  {
+                      "ingredient": "गैस फ्लेम",
+                      "swap": "ओवन ग्रिल मोड (इंडक्शन के लिए)",
+                      "impact": "अगर इंडक्शन है तो तवे के बाद ओवन में 2 मिनट ऊपर से सेक लें।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "फ्रिज में 2 दिन",
+              "freezerDays": "फ्रीज़र में 1 महीना",
+              "storageNotes": "हल्का मक्खन लगाकर एल्युमिनियम फॉयल या एयरटाइट बॉक्स में रखें।",
+              "reheatingSteps": [
+                  "गरम तवे पर 2 बूंद पानी छिड़ककर नान रखें।",
+                  "ढक्कन से 20 सेकंड ढक दें ताकि भाप से तुरंत ताज़ा नरम हो जाए।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "कढ़ाई पनीर या पनीर बटर मसाला",
+                      "why": "ताज़ा मक्खन-लहसुन वाला नान ग्रेवी का स्वाद कई गुना बढ़ाता है।"
+                  },
+                  {
+                      "pairing": "क्रीमी दाल मखनी",
+                      "why": "परिवार की वीकेंड दावत की सबसे पसंदीदा जोड़ी।"
+                  },
+                  {
+                      "pairing": "बटर चिकन और सिरका प्याज",
+                      "why": "रेस्टोरेंट जैसा पूरा उत्तर भारतीय कॉम्बो।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "नान तवे से फिसल कर गिर गया",
+                      "cause": "नॉन-स्टिक तवा या पानी कम था",
+                      "fix": "लोहे के तवे पर सूखा आटा हटाकर पूरा गीला करके चिपकाएं।"
+                  },
+                  {
+                      "problem": "नान ठंडा होते ही सख्त हो गया",
+                      "cause": "आटा कड़ा था या धीमे ज़्यादा सुखाया",
+                      "fix": "आटा नरम रखें और तेज़ आंच पर जल्दी सेकें।"
+                  },
+                  {
+                      "problem": "लहसुन काला जल गया",
+                      "cause": "आंच के बहुत करीब तवा रखा गया",
+                      "fix": "तवे को आंच से 3–4 इंच ऊपर रखकर लगातार घुमाते रहें।"
+                  },
+                  {
+                      "problem": "नान में बुलबुले नहीं उठे",
+                      "cause": "बेकिंग पाउडर पुराना या आराम कम मिला",
+                      "fix": "ताज़ा बेकिंग पाउडर लें और आटे को 25 मिनट ढककर रखें।"
+                  },
+                  {
+                      "problem": "नीचे से कच्चा रह गया",
+                      "cause": "तवा ठीक से गरम नहीं था",
+                      "fix": "पहले गरम तवे पर पूरा 45 सेकंड पकाएं, फिर ही उल्टा करें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "soft-idli-coconut-chutney": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Exact 4:1 ratio, cold-water grinding, winter fermentation hacks, and non-separating coconut chutney.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Stirring fermented batter hard before pouring",
+                      "fix": "Gently scoop from the top without beating out airy fermentation bubbles."
+                  },
+                  {
+                      "mistake": "Grinding rice too smooth like paste",
+                      "fix": "Leave rice slightly gritty like fine sooji so idlis rise tall and spongy rather than gummy."
+                  },
+                  {
+                      "mistake": "Steaming longer than 12 minutes",
+                      "fix": "Stick to 10 minutes on medium-high boil; over-steaming toughens exterior."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Parboiled idli rice",
+                      "swap": "2 cups idli rava + 1 cup urad dal",
+                      "impact": "Soak idli rava 30 mins, squeeze dry, and mix into frothy ground urad dal effortlessly."
+                  },
+                  {
+                      "ingredient": "Fresh grated coconut",
+                      "swap": "Thawed frozen coconut chunks",
+                      "impact": "Use lukewarm water for grinding so natural milk releases smoothly."
+                  },
+                  {
+                      "ingredient": "Natural 10-hour ferment",
+                      "swap": "Instant Rava Idli with curd + Eno",
+                      "impact": "Zero soaking needed when short on time."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "Batter: 4–5 days; Steamed idlis: 3 days",
+              "freezerDays": "Steamed idlis freeze well 1 month",
+              "storageNotes": "Store un-salted batter if keeping beyond 3 days to prevent over-souring.",
+              "reheatingSteps": [
+                  "Re-steam chilled idlis for 2 minutes in a covered steamer or pan with 2 tbsp boiling water.",
+                  "Or wrap in a damp paper towel and microwave 25 seconds until cloud-soft."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Homestyle Vegetable Sambar",
+                      "why": "Tangy tamarind-toor dal sambar turns breakfast into a complete South Indian tiffin meal."
+                  },
+                  {
+                      "pairing": "Spicy Kara (Tomato-Onion) Chutney",
+                      "why": "Savory heat contrasts soothing white coconut chutney like Udupi hotels."
+                  },
+                  {
+                      "pairing": "Gunpowder Podi & Ghee",
+                      "why": "Sprinkled over mini idlis drizzled with warm ghee."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Batter failed to rise overnight",
+                      "cause": "Cold kitchen or dead iodized salt inhibition",
+                      "fix": "Move to warm spot wrapped in blanket 4–6 hours; add 1/2 tsp baking soda only as last resort."
+                  },
+                  {
+                      "problem": "Idlis turned hard and rubbery",
+                      "cause": "Urad dal not whipped fluffy enough",
+                      "fix": "Ensure blender doesn’t overheat and pass water-float test next batch."
+                  },
+                  {
+                      "problem": "Idlis stuck to steel plates",
+                      "cause": "Unmoulded piping hot straight off stove",
+                      "fix": "Cool 2 minutes off heat and slide a water-dipped spoon edge underneath."
+                  },
+                  {
+                      "problem": "Batter smells overly sour",
+                      "cause": "Fermented too long in warm weather",
+                      "fix": "Turn sour batter into crispy Onion Uttapam or Masala Dosa."
+                  },
+                  {
+                      "problem": "Coconut chutney splits watery",
+                      "cause": "Missing roasted chana dal binder",
+                      "fix": "Blend 1–2 tbsp roasted dalia/chana dal directly into chutney."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "4:1 दाल-चावल अनुपात, ठंड में फर्मेंटेशन के आसान उपाय और होटल जैसी नारियल चटनी।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "फर्मेंट बैटर को तेज़ी से फेंटना",
+                      "fix": "ऊपर से हल्के हाथ से कड़छी भरें, हिलाने से झाग और हवा निकल जाती है।"
+                  },
+                  {
+                      "mistake": "चावल को बिल्कुल चिकना पेस्ट पीस देना",
+                      "fix": "चावल को हल्का सूजी जैसा दरदरा रखें तभी इडली स्पंजी व जालीदार बनती है।"
+                  },
+                  {
+                      "mistake": "15–20 मिनट तक भाप में छोड़े रखना",
+                      "fix": "सिर्फ 10 मिनट भाप दें वरना इडली कड़ी हो जाएगी।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "इडली चावल",
+                      "swap": "इडली रवा (सूजी)",
+                      "impact": "30 मिनट भिगोकर निचोड़ लें और पिसी उड़द दाल में मिलाकर फर्मेंट करें।"
+                  },
+                  {
+                      "ingredient": "ताज़ा नारियल",
+                      "swap": "फ्रोज़न नारियल के टुकड़े",
+                      "impact": "गुनगुने पानी संग पीसने से ताज़ा क्रीमी स्वाद मिलता है।"
+                  },
+                  {
+                      "ingredient": "रात भर का फर्मेंट",
+                      "swap": "इंस्टेंट रवा उत्तपम/इडली विधि",
+                      "impact": "जल्दबाजी में दही व ईनो से तुरंत भी बना सकते हैं।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "बैटर: 4–5 दिन; बनी इडली: 3 दिन",
+              "freezerDays": "पकी इडली 1 महीने तक फ्रीज़ करें",
+              "storageNotes": "अगर बैटर कई दिन रखना हो तो बिना नमक डाले फ्रिज में रखें ताकि खट्टापन कम रहे।",
+              "reheatingSteps": [
+                  "ठंडी इडली को 2 बड़े चम्मच पानी वाले स्टीमर या कढ़ाई में 2 मिनट दोबारा भाप दें।",
+                  "गीले सूती कपड़े या टिश्यू में लपेटकर 25 सेकंड माइक्रोवेव भी कर सकते हैं।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "गरमा-गरम वेजिटेबल सांभर",
+                      "why": "इडली को सांभर में डुबोकर खाने से पूरा दक्षिण भारतीय स्वाद मिलता है।"
+                  },
+                  {
+                      "pairing": "तीखी लाल टमाटर-प्याज चटनी",
+                      "why": "नारियल चटनी के साथ होटल जैसा दो-रंगी स्वाद।"
+                  },
+                  {
+                      "pairing": "घी और इडली पोडी (गनपाउडर)",
+                      "why": "गरम इडली पर देसी घी व मसाला पोडी टिफिन के लिए लाजवाब है।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "बैटर फूला नहीं",
+                      "cause": "ठंडा मौसम या बहुत कम समय",
+                      "fix": "गर्म तौलिए में लपेटकर 4–5 घंटे और रखें।"
+                  },
+                  {
+                      "problem": "इडली कड़ी व चपटी बनी",
+                      "cause": "उड़द दाल ठीक से झागदार नहीं पिसी",
+                      "fix": "ठंडे पानी संग पीसें व पानी में बूंद तैरने का टेस्ट ज़रूर करें।"
+                  },
+                  {
+                      "problem": "सांचे में इडली चिपक गई",
+                      "cause": "तुरंत खोलते ही निकाला गया",
+                      "fix": "गैस बंद करके 2 मिनट रुकें और गीले चम्मच से निकालें।"
+                  },
+                  {
+                      "problem": "बैटर ज़्यादा खट्टा हो गया",
+                      "cause": "गर्मी में अधिक देर फर्मेंट हुआ",
+                      "fix": "उसी बैटर से कुरकुरा दोसा या प्याज उत्तपम बना लें।"
+                  },
+                  {
+                      "problem": "नारियल चटनी से पानी अलग हुआ",
+                      "cause": "भुनी चना दाल (दलिया) नहीं डाली",
+                      "fix": "2 बड़े चम्मच भुनी चना दाल डालकर दोबारा चला लें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "tandoori-chicken-without-oven": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Master moisture-free hung curd, covered pan juiciness, and real gas-flame tandoor char without an oven.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using watery unstrained yogurt",
+                      "fix": "Hang curd in muslin cloth 2 hours so thick chakka holds spices cleanly on the chicken."
+                  },
+                  {
+                      "mistake": "Charring raw chicken on high flame first",
+                      "fix": "Always cook through covered on medium-low skillet first, then finish 60 sec over direct flame."
+                  },
+                  {
+                      "mistake": "Using chicken without deep slits",
+                      "fix": "Cut 3 deep bone-length slashes so ginger-garlic and chili flavor penetrate deep inside."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Gas flame char",
+                      "swap": "Air fryer 200°C 15 mins OR oven 220°C 22 mins",
+                      "impact": "Hands-free crisp edges for induction kitchens."
+                  },
+                  {
+                      "ingredient": "Mustard oil",
+                      "swap": "Smoked ghee or neutral oil + 1/4 tsp extra chili",
+                      "impact": "Milder aroma while still coating masala nicely."
+                  },
+                  {
+                      "ingredient": "Chicken leg quarters",
+                      "swap": "Bone-in thighs or boneless tikka cubes",
+                      "impact": "Reduce covered cook time to 8–10 mins for smaller pieces."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "3 days cooked; 24 hrs raw marinated",
+              "freezerDays": "Up to 2 months cooked or raw marinated",
+              "storageNotes": "Never refreeze thawed raw meat; marinate fresh for best tenderness.",
+              "reheatingSteps": [
+                  "Warm on a lightly buttered hot pan covered for 3–4 minutes over low flame.",
+                  "Never blast uncovered in microwave or edges dry out chewy."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Green Mint-Coriander Chutney",
+                      "why": "Bright yogurt-mint heat cuts through rich smoky spices."
+                  },
+                  {
+                      "pairing": "Lachedaar Masala Onion Rings & Lemon",
+                      "why": "Essential dhaba finish squeezing fresh lime over hot buttered legs."
+                  },
+                  {
+                      "pairing": "Garlic Butter Naan & Dal Makhani",
+                      "why": "Complete North Indian restaurant feast spread at home."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Meat still pinkish near bone",
+                      "cause": "Covered pan stage skipped or too short",
+                      "fix": "Cover skillet with 2 tbsp water and cook 5 more minutes on low heat."
+                  },
+                  {
+                      "problem": "Marinade pooled into watery soup",
+                      "cause": "Yogurt wasn’t hung/strained",
+                      "fix": "Add 1 tbsp roasted besan into marinade next time to absorb moisture."
+                  },
+                  {
+                      "problem": "Dry stringy meat",
+                      "cause": "Cooked uncovered at high heat too long",
+                      "fix": "Always roast covered first and baste generously with butter."
+                  },
+                  {
+                      "problem": "Pale color",
+                      "cause": "Regular spicy chili used instead of Kashmiri",
+                      "fix": "Whisk Kashmiri chili into mustard oil before mixing into curd."
+                  },
+                  {
+                      "problem": "Mild smoke missing",
+                      "cause": "Skipped direct flame or coal dhungar",
+                      "fix": "Hold pieces briefly over flame with tongs or apply 2-min charcoal dhungar."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "बिना पानी छोड़े गाढ़ा मैरिनेशन, अंदर तक जूसी सिकाई और तंदूरी स्मोकी चार पाने का तरीका।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "पानी वाला पतला दही इस्तेमाल करना",
+                      "fix": "दही को सूती कपड़े में 2 घंटे बांधकर हंग कर्ड बनाएं तभी मसाला चिपकेगा।"
+                  },
+                  {
+                      "mistake": "कच्चे चिकन को सीधे तेज़ आंच पर जलाना",
+                      "fix": "पहले ढककर तवे पर पूरा पकाएं, फिर अंत में 1 मिनट सीधी आंच पर चार करें।"
+                  },
+                  {
+                      "mistake": "चिकन में गहरे कट न लगाना",
+                      "fix": "हड्डी तक 3 गहरे कट लगाएं ताकि नमक-मसाला अंदर तक समा जाए।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "गैस तवा",
+                      "swap": "एयर फ्रायर (200°C पर 15–18 मिनट)",
+                      "impact": "इंडक्शन रसोई में बिना झंझट कुरकुरा तंदूरी चिकन बनता है।"
+                  },
+                  {
+                      "ingredient": "सरसों का तेल",
+                      "swap": "देसी घी या रिफाइंड + 1/4 चम्मच कश्मीरी मिर्च",
+                      "impact": "हल्का स्वाद पसंद करने वालों के लिए बढ़िया विकल्प।"
+                  },
+                  {
+                      "ingredient": "लेग पीस",
+                      "swap": "बोनलेस चिकन थाई पीस",
+                      "impact": "तवे पर ढककर सिर्फ 8–10 मिनट पकाएं।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "पका चिकन फ्रिज में 3 दिन",
+              "freezerDays": "फ्रीज़र में 2 महीने",
+              "storageNotes": "अधिक जूसी स्वाद के लिए मैरिनेट किया कच्चा चिकन 24 घंटे के भीतर पका लें।",
+              "reheatingSteps": [
+                  "हल्के मक्खन वाले पैन में ढककर धीमी आंच पर 3–4 मिनट गरम करें।",
+                  "माइक्रोवेव में बिना ढके गरम करने से चिकन सख्त हो जाता है।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "दही वाली हरी पुदीना चटनी",
+                      "why": "ताज़ी पुदीना चटनी और नींबू तंदूरी स्वाद को दोगुना निखारते हैं।"
+                  },
+                  {
+                      "pairing": "लच्छा प्याज व नींबू के टुकड़े",
+                      "why": "हर ढाबे की तरह परोसने से पहले चाट मसाला व नींबू छिड़कें।"
+                  },
+                  {
+                      "pairing": "गार्लिक बटर नान व दाल मखनी",
+                      "why": "मेहमानों के लिए शानदार पंजाबी डिनर थाली।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "हड्डी के पास से चिकन कच्चा है",
+                      "cause": "ढककर पकाने का समय कम था",
+                      "fix": "पैन में 2 चम्मच पानी डालकर ढककर 5 मिनट धीमे और पकाएं।"
+                  },
+                  {
+                      "problem": "तवे पर मसाला पानी बनकर बह गया",
+                      "cause": "दही पूरा निचोड़ा नहीं था",
+                      "fix": "मैरिनेशन में 1 बड़ा चम्मच भुना बेसन मिला लें।"
+                  },
+                  {
+                      "problem": "चिकन सूखा व रेशेदार लगा",
+                      "cause": "बिना ढके तेज़ आंच पर देर तक पकाया",
+                      "fix": "हमेशा ढककर पकाएं और बीच में मक्खन ब्रश करें।"
+                  },
+                  {
+                      "problem": "लाल तंदूरी रंग नहीं आया",
+                      "cause": "कश्मीरी मिर्च कम थी",
+                      "fix": "सरसों तेल में कश्मीरी लाल मिर्च पहले फेंटें।"
+                  },
+                  {
+                      "problem": "स्मोकी खुशबू नहीं आई",
+                      "cause": "अंत में आंच या कोयले का धुआं नहीं दिया",
+                      "fix": "चिमटे से गैस पर सेकें या 2 मिनट कोयले की धूंगार दें।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "chawal-ki-kheer-recipe": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Get foolproof rice-to-milk ratios, zero-scorch boiling, and chilled-or-hot serving perfection.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using too much rice (1/2+ cup per liter)",
+                      "fix": "Keep strictly 65–75 g rice per 1.25 liters milk so kheer stays creamy rather than pasty."
+                  },
+                  {
+                      "mistake": "Adding sugar before rice grains are completely soft",
+                      "fix": "Mash a grain between fingers first; sugar slows softening if added early."
+                  },
+                  {
+                      "mistake": "Pouring milk into a bone-dry hot pot",
+                      "fix": "Swirl 2 tbsp cold water inside the empty vessel first to stop milk proteins burning."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "White sugar",
+                      "swap": "Grated organic jaggery (gur) added off flame",
+                      "impact": "Makes Bengali Nolen Gur style winter kheer without curdling hot milk."
+                  },
+                  {
+                      "ingredient": "Short-grain rice",
+                      "swap": "Makhana or sago (sabudana)",
+                      "impact": "Delicious Navratri vrat-fasting variation using the same reduced saffron milk."
+                  },
+                  {
+                      "ingredient": "Regular whole milk",
+                      "swap": "1 L milk + 100 g condensed milk",
+                      "impact": "Shortcut festive creaminess; omit granulated sugar completely."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "3–4 days covered",
+              "freezerDays": "Not recommended (milk separates upon thawing)",
+              "storageNotes": "Cover cleanly in glass bowls once cool; kheer tastes richer on day 2 once cardamom and saffron infuse overnight.",
+              "reheatingSteps": [
+                  "Stir in 2–4 tbsp milk to loosen chilled kheer to pouring consistency.",
+                  "Warm gently on low flame 3 minutes without boiling furiously, or serve cold straight from fridge."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Hot Crisp Bedmi Poori & Aloo Sabzi",
+                      "why": "Classic North Indian festival brunch balance of savory spice and chilled kheer."
+                  },
+                  {
+                      "pairing": "Fresh Rose Petals & Silver Vark",
+                      "why": "Turns humble rice pudding into royal Diwali/Eid prasad presentation."
+                  },
+                  {
+                      "pairing": "Garam Mango Slices (Summer)",
+                      "why": "Chilled cardamom kheer with sweet Alphonso mango is a nostalgic summer treat."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Kheer turned solid/too thick overnight",
+                      "cause": "Rice soaked up residual liquid",
+                      "fix": "Whisk in 1/4 to 1/2 cup warm or cold milk smoothly before serving."
+                  },
+                  {
+                      "problem": "Rice grains still feel crunchy in center",
+                      "cause": "Sugar added early or simmered too short",
+                      "fix": "Add 1/2 cup hot water/milk and simmer 10 more minutes on low heat."
+                  },
+                  {
+                      "problem": "Milk burnt slightly at bottom",
+                      "cause": "High flame without stirring",
+                      "fix": "Stop stirring bottom; gently ladle unburnt kheer into a clean pot with 1 extra cardamom pod."
+                  },
+                  {
+                      "problem": "Looks thin and watery",
+                      "cause": "Uncrushed long rice or short simmer",
+                      "fix": "Mash 2 tbsp cooked rice against pot wall and simmer 8 mins uncovered."
+                  },
+                  {
+                      "problem": "Milk curdled when adding jaggery/raisins",
+                      "cause": "Sourness reacted at boiling temperature",
+                      "fix": "Always turn flame off and wait 3 mins before folding jaggery or sour raisins."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "बिना जले व बिना खोया के रबड़ी जैसी गाढ़ी चावल की खीर बनाने का पक्का फॉर्मूला।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "दूध की तुलना में बहुत ज़्यादा चावल डाल देना",
+                      "fix": "सवा लीटर दूध में सिर्फ 70–75 ग्राम चावल डालें तभी खीर मलाईदार बनेगी।"
+                  },
+                  {
+                      "mistake": "चावल गलने से पहले ही चीनी डाल देना",
+                      "fix": "चावल उंगली से मसलकर जांचें—पूरा गलने पर ही चीनी मिलाएं।"
+                  },
+                  {
+                      "mistake": "सूखे गरम पतीले में सीधा दूध डालना",
+                      "fix": "हमेशा पहले पतीले में 2 चम्मच ठंडा पानी घुमाएं ताकि दूध न लगे।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "चीनी",
+                      "swap": "कसा गुड़ (गैस बंद करके गुनगुने में)",
+                      "impact": "सर्दियों की खास गुड़ वाली खीर बनती है और दूध फटता नहीं।"
+                  },
+                  {
+                      "ingredient": "सादा दूध",
+                      "swap": "1 लीटर दूध + 1/2 कप कंडेंस्ड मिल्क",
+                      "impact": "जल्दबाज़ी में झटपट गाढ़ापन—तब अलग से चीनी न डालें।"
+                  },
+                  {
+                      "ingredient": "चावल",
+                      "swap": "भुने मखाने",
+                      "impact": "व्रत उपवास के लिए मखाना खीर तैयार हो जाती है।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "फ्रिज में 3–4 दिन",
+              "freezerDays": "फ्रीज़ न करें (दूध फट जाता है)",
+              "storageNotes": "ठंडी होकर ढक्कन लगाकर रखें; अगले दिन केसर और इलायची का स्वाद और निखरता है।",
+              "reheatingSteps": [
+                  "गर्म करते समय 2–4 बड़े चम्मच दूध मिलाकर गाढ़ापन सही करें।",
+                  "धीमी आंच पर 3 मिनट गर्म करें या फ्रिज से ठंडी ही परोसें।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "गरमा-गरम पूरी और आलू की सब्जी",
+                      "why": "त्योहारों और भंडारे की सबसे प्रसिद्ध पारंपरिक भारतीय थाली।"
+                  },
+                  {
+                      "pairing": "गुलाब की पंखुड़ियाँ व केसर",
+                      "why": "पूजा प्रसाद व मेहमानों के लिए शानदार सजावट।"
+                  },
+                  {
+                      "pairing": "मिट्टी के कुल्हड़ में ठंडी खीर",
+                      "why": "कुल्हड़ की सौंधी खुशबू खीर को शाही बनाती है।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "रखने के बाद खीर बहुत गाढ़ी जम गई",
+                      "cause": "चावल ने दूध सोख लिया",
+                      "fix": "परोसते समय 1/4 कप गुनगुना या ठंडा दूध मिला दें।"
+                  },
+                  {
+                      "problem": "चावल के दाने कड़े रह गए",
+                      "cause": "चीनी जल्दी डाल दी या कम उबला",
+                      "fix": "1/2 कप गरम दूध डालकर धीमी आंच पर 10 मिनट और पकाएं।"
+                  },
+                  {
+                      "problem": "नीचे तले में दूध हल्का चिपक गया",
+                      "cause": "तेज़ आंच और कम चलाना",
+                      "fix": "तला खुरचें नहीं, ऊपर की साफ खीर दूसरे बर्तन में पलट लें।"
+                  },
+                  {
+                      "problem": "खीर बहुत पतली पानी जैसी है",
+                      "cause": "चावल बिना मसले व कम देर पकी",
+                      "fix": "थोड़े पके चावल चम्मच से मसलें और 8 मिनट धीमे और उबालें।"
+                  },
+                  {
+                      "problem": "किशमिश/गुड़ से दूध फट गया",
+                      "cause": "उबलते दूध में डाला गया",
+                      "fix": "हमेशा गैस बंद कर 2 मिनट बाद ही गुड़ या किशमिश मिलाएं।"
+                  }
+              ]
+          }
+      }
+  },
+
+  "masala-moong-dal-khichdi": {
+      "en": {
+          "eyebrow": "Practical Kitchen Guide",
+          "intro": "Exact 1:1 dal-rice ratio, water measurements for flowing restaurant texture, and crisp garlic tadka timing.",
+          "commonMistakes": {
+              "heading": "3 Common Mistakes & Fixes",
+              "items": [
+                  {
+                      "mistake": "Using only 2 cups water like plain steamed rice",
+                      "fix": "Use 3.5–4 cups water per 1 cup dal+rice so khichdi stays flowing and creamy."
+                  },
+                  {
+                      "mistake": "Pouring cold water to thin leftover thick khichdi",
+                      "fix": "Always stir in boiling hot water so texture remains uniform without splitting."
+                  },
+                  {
+                      "mistake": "Burning Kashmiri chili inside sizzling tadka",
+                      "fix": "Remove tadka pan from flame before stirring red chili powder into hot ghee."
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "Smart Ingredient Swaps",
+              "items": [
+                  {
+                      "ingredient": "Yellow moong dal",
+                      "swap": "Split black urad dal (for Makar Sankranti) or toor dal",
+                      "impact": "Adds hearty earthy winter taste traditional to UP/Bihar."
+                  },
+                  {
+                      "ingredient": "White rice",
+                      "swap": "Broken wheat dalia or foxtail millet",
+                      "impact": "High-fiber diabetic-friendly one-pot meal option."
+                  },
+                  {
+                      "ingredient": "Pure desi ghee",
+                      "swap": "Cold-pressed groundnut oil + pinch of vegan butter",
+                      "impact": "Plant-based dairy-free comfort bowl."
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "Storage & Reheating",
+              "fridgeDays": "2 days refrigerated cleanly",
+              "freezerDays": "Up to 3 weeks",
+              "storageNotes": "Starch thickens rapidly as khichdi cools—always stir in hot water while reheating.",
+              "reheatingSteps": [
+                  "Place khichdi in a saucepan with 1/4 to 1/2 cup boiling water and stir smooth over low flame.",
+                  "Top with 1 tsp fresh desi ghee and serve with crisp papad."
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "Best Serving Pairings",
+              "items": [
+                  {
+                      "pairing": "Roasted Papad, Curd & Mango Pickle",
+                      "why": "The iconic four-partner Indian comfort plate (\"Khichdi ke chaar yaar\")."
+                  },
+                  {
+                      "pairing": "Kadhi Pakora (Gujarati/Punjabi)",
+                      "why": "Tangy yogurt kadhi poured alongside warm khichdi is unforgettable."
+                  },
+                  {
+                      "pairing": "Baingan Bhaja or Aloo Chokha",
+                      "why": "Crisp pan-fried eggplant or spiced mashed potato completes Eastern Indian feasts."
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "Quick Troubleshooting",
+              "columns": [
+                  "Problem",
+                  "Cause",
+                  "Fix"
+              ],
+              "rows": [
+                  {
+                      "problem": "Khichdi turned dry like pulao",
+                      "cause": "Less than 3x water used",
+                      "fix": "Stir 1/2 cup boiling water gently over low heat for 2 mins until creamy."
+                  },
+                  {
+                      "problem": "Dal grains remained firm",
+                      "cause": "Salt/tomato added or under-cooked",
+                      "fix": "Add 1/3 cup hot water and cook 1 more whistle."
+                  },
+                  {
+                      "problem": "Cooker spat starchy foam out",
+                      "cause": "Cooked on roaring high heat or overfilled",
+                      "fix": "Add 1 tsp ghee inside water and cook on steady medium flame."
+                  },
+                  {
+                      "problem": "Bland patient-food taste",
+                      "cause": "Missing garlic tadka and ginger-onion sauté",
+                      "fix": "Top with sizzling garlic, cumin, hing, and red chili in ghee."
+                  },
+                  {
+                      "problem": "Burnt bottom layer",
+                      "cause": "Water dried during 3rd whistle",
+                      "fix": "Spoon out unburnt upper layer and add hot water + fresh tadka."
+                  }
+              ]
+          }
+      },
+      "hi": {
+          "eyebrow": "रसोई की उपयोगी गाइड",
+          "intro": "होटल जैसी क्रीमी दाल खिचड़ी के लिए पानी का सटीक माप, 3 सीटी की टाइमिंग और सुनहरा घी तड़का।",
+          "commonMistakes": {
+              "heading": "3 आम गलतियाँ और सुधार",
+              "items": [
+                  {
+                      "mistake": "सादे चावल की तरह सिर्फ दोगुना पानी डालना",
+                      "fix": "1 कप दाल-चावल में 3.5 से 4 कप पानी डालें तभी मलाईदार खिचड़ी बनेगी।"
+                  },
+                  {
+                      "mistake": "गाढ़ी खिचड़ी में ठंडा पानी मिलाना",
+                      "fix": "हमेशा खौलता गरम पानी मिलाएं ताकि दाल और पानी एकसार घुल जाएं।"
+                  },
+                  {
+                      "mistake": "गर्म घी में गैस चालू रखकर मिर्च पाउडर डालना",
+                      "fix": "तड़का पैन को गैस से उतारकर लाल मिर्च डालें वरना रंग काला पड़ जाता है।"
+                  }
+              ]
+          },
+          "substitutions": {
+              "heading": "सामग्री के आसान विकल्प",
+              "items": [
+                  {
+                      "ingredient": "पीली मूंग दाल",
+                      "swap": "काली छिलका उड़द दाल (संक्रांति विशेष) या तूर दाल",
+                      "impact": "यूपी-बिहार की पारंपरिक मकर संक्रांति खिचड़ी तैयार होती है।"
+                  },
+                  {
+                      "ingredient": "सफेद चावल",
+                      "swap": "गेहूं का दलिया या मिलेट",
+                      "impact": "उच्च फाइबर और वज़न घटाने के लिए बढ़िया विकल्प।"
+                  },
+                  {
+                      "ingredient": "देसी घी",
+                      "swap": "मूंगफली या तिल का तेल",
+                      "impact": "वीगन व डेयरी-फ्री भोजन के लिए उपयुक्त।"
+                  }
+              ]
+          },
+          "storageAndReheating": {
+              "heading": "स्टोरेज व रीहीटिंग",
+              "fridgeDays": "फ्रिज में 2 दिन",
+              "freezerDays": "फ्रीज़र में 3 सप्ताह",
+              "storageNotes": "ठंडी होकर खिचड़ी बहुत गाढ़ी हो जाती है, इसलिए गरम करते वक्त पानी मिलाना आवश्यक है।",
+              "reheatingSteps": [
+                  "पैन में 1/3 कप उबलता गरम पानी डालकर धीमी आंच पर चलाते हुए मखमली करें।",
+                  "ऊपर 1 चम्मच ताज़ा घी डालकर पापड़ के साथ परोसें।"
+              ]
+          },
+          "servingSuggestions": {
+              "heading": "परोसने के बेहतरीन तरीके",
+              "items": [
+                  {
+                      "pairing": "दही, पापड़, घी और आम का अचार",
+                      "why": "मशहूर कहावत \"खिचड़ी के चार यार\" के साथ पूरा भारतीय स्वाद।"
+                  },
+                  {
+                      "pairing": "गरमा-गरम कढ़ी",
+                      "why": "गुजराती स्टाइल कढ़ी-खिचड़ी रात के खाने के लिए लाजवाब है।"
+                  },
+                  {
+                      "pairing": "आलू चोखा या बैंगन भाजा",
+                      "why": "सकराती दावत में कुरकुरा और मसालेदार साथ।"
+                  }
+              ]
+          },
+          "troubleshooting": {
+              "heading": "त्वरित समाधान तालिका",
+              "columns": [
+                  "समस्या",
+                  "कारण",
+                  "समाधान"
+              ],
+              "rows": [
+                  {
+                      "problem": "खिचड़ी पुलाव जैसी सूखी बन गई",
+                      "cause": "पानी कम डाला गया था",
+                      "fix": "आधा कप खौलता पानी मिलाकर धीमी आंच पर 2 मिनट घोंटें।"
+                  },
+                  {
+                      "problem": "दाल के दाने कड़े रह गए",
+                      "cause": "कम सीटी या बिना भिगोए पकाया",
+                      "fix": "1/3 कप गरम पानी डालकर 1 सीटी और लगवाएं।"
+                  },
+                  {
+                      "problem": "सीटी से पानी बाहर निकल आया",
+                      "cause": "तेज़ आंच या कुकर छोटा था",
+                      "fix": "पानी के साथ 1 छोटा चम्मच घी डालें और मध्यम आंच पर पकाएं।"
+                  },
+                  {
+                      "problem": "स्वाद फीका और मरीज़ों जैसा लगा",
+                      "cause": "लहसुन तड़का और मसाला भुनाई कम थी",
+                      "fix": "ऊपर से कटा लहसुन, हींग व जीरे का देसी घी तड़का लगाएं।"
+                  },
+                  {
+                      "problem": "नीचे से हल्की जल गई",
+                      "cause": "पानी सूख गया था",
+                      "fix": "ऊपर की साफ खिचड़ी अलग निकालकर थोड़ा गरम पानी व तड़का मिलाएं।"
+                  }
+              ]
+          }
+      }
   }
 };
 

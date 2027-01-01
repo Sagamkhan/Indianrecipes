@@ -52,7 +52,8 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
     slug.includes('upma') ||
     slug.includes('thepla') ||
     slug.includes('chutney') ||
-    slug.includes('sev-puri')
+    slug.includes('sev-puri') ||
+    slug.includes('chai')
   ) {
     return {
       slug: 'street-food-chaat',
@@ -85,7 +86,7 @@ export function getRecipeCategoryInfo(recipe, lang = 'en') {
   }
 
   // 4b. Mithai & Sweets topic cluster
-  if (slug.includes('barfi') || slug.includes('malai') || slug.includes('mysore') || slug.includes('jamun') || slug.includes('mathri') || slug.includes('khurma') || slug.includes('thandai') || slug.includes('modak')) {
+  if (slug.includes('halwa') || slug.includes('barfi') || slug.includes('malai') || slug.includes('mysore') || slug.includes('jamun') || slug.includes('mathri') || slug.includes('khurma') || slug.includes('thandai') || slug.includes('modak')) {
     return {
       slug: 'mithai-sweets-recipes',
       name: isHi ? 'मिठाई और स्वीट्स' : 'Mithai & Sweets',
@@ -195,7 +196,19 @@ const SIBLING_CLUSTER_MAP = {
   // Mithai & Sweets
   'kaju-katli': ['besan-ladoo', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'restaurant-style-jeera-rice-fluffy'],
   'besan-ladoo': ['kaju-katli', 'mawa-gujiya', 'sabudana-khichdi-navratri-vrat', 'halwai-style-crispy-khasta-moong-dal-kachori'],
-  'mawa-gujiya': ['kaju-katli', 'besan-ladoo', 'sabudana-khichdi-navratri-vrat', 'halwai-style-crispy-khasta-moong-dal-kachori']
+  'mawa-gujiya': ['kaju-katli', 'besan-ladoo', 'sabudana-khichdi-navratri-vrat', 'halwai-style-crispy-khasta-moong-dal-kachori'],
+
+  // Trending Winter, Festive & Comfort Clusters
+  'gajar-ka-halwa-recipe': ['chawal-ki-kheer-recipe', 'gulab-jamun', 'til-gud-ladoo-recipe', 'malai-barfi'],
+  'sarson-ka-saag-makki-roti': ['dhaba-style-yellow-dal-tadka-15-mins', 'punjabi-aloo-paratha', 'garlic-butter-naan-tawa', 'kadai-paneer-recipe'],
+  'til-gud-ladoo-recipe': ['besan-ladoo', 'gajar-ka-halwa-recipe', 'chawal-ki-kheer-recipe', 'kaju-katli'],
+  'kadai-paneer-recipe': ['paneer-butter-masala', 'matar-paneer', 'palak-paneer', 'garlic-butter-naan-tawa'],
+  'indian-masala-chai-recipe': ['crispy-samosa', 'indori-kanda-poha-10-min-breakfast', 'punjabi-aloo-paratha', 'til-gud-ladoo-recipe'],
+  'garlic-butter-naan-tawa': ['kadai-paneer-recipe', 'paneer-butter-masala', 'butter-chicken', 'restaurant-style-dal-makhani-cooker'],
+  'soft-idli-coconut-chutney': ['crispy-masala-dosa', 'homestyle-vegetable-sambar', 'homestyle-pepper-rasam', 'instant-suji-rava-uttapam-without-curd'],
+  'tandoori-chicken-without-oven': ['butter-chicken', 'garlic-butter-naan-tawa', 'hyderabadi-dum-biryani', 'bina-oven-tandoori-paneer-tikka-on-tawa'],
+  'chawal-ki-kheer-recipe': ['gajar-ka-halwa-recipe', 'kesari-phirni', 'seviyan-kheer', 'kerala-style-payasam'],
+  'masala-moong-dal-khichdi': ['dhaba-style-yellow-dal-tadka-15-mins', 'curd-rice', 'veg-pulao', 'sabudana-khichdi-navratri-vrat']
 };
 
 /**

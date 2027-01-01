@@ -729,6 +729,166 @@ const RECIPE_IMAGE_SPECS = {
       "texture": "खस्ता सुनहरे गुड़ के ठेकुआ",
       "pairing": "शाम की चाय"
     }
+  },
+  "gajar-ka-halwa-recipe": {
+      "en": {
+          "dish": "Gajar Ka Halwa",
+          "vessel": "a hammered copper kadhai",
+          "garnish": "roasted cashews, almonds, pistachios and mawa crumbs",
+          "texture": "glossy ruby-red carrot halwa",
+          "pairing": "warm rabri"
+      },
+      "hi": {
+          "dish": "गाजर का हलवा",
+          "vessel": "तांबे की कढ़ाई",
+          "garnish": "भुने काजू, बादाम और पिस्ता",
+          "texture": "चमकदार लाल दानेदार हलवा",
+          "pairing": "गरम रबड़ी"
+      }
+  },
+  "sarson-ka-saag-makki-roti": {
+      "en": {
+          "dish": "Punjabi Sarson Ka Saag and Makki Ki Roti",
+          "vessel": "a brass thali and clay handi",
+          "garnish": "white makhan and red chili garlic tadka",
+          "texture": "velvety green saag and crisp corn rotis",
+          "pairing": "sliced onions and jaggery"
+      },
+      "hi": {
+          "dish": "पंजाबी सरसों का साग और मक्की की रोटी",
+          "vessel": "मिट्टी की हांडी और पीतल की थाली",
+          "garnish": "सफेद मक्खन और लाल मिर्च का तड़का",
+          "texture": "मखमली हरा साग और सुनहरी मक्की की रोटी",
+          "pairing": "कटा प्याज और गुड़"
+      }
+  },
+  "til-gud-ladoo-recipe": {
+      "en": {
+          "dish": "Makar Sankranti Til Gud Ladoo",
+          "vessel": "an ornate brass platter",
+          "garnish": "toasted white sesame seeds and crushed peanuts",
+          "texture": "golden-brown round sesame jaggery ladoos",
+          "pairing": "masala chai"
+      },
+      "hi": {
+          "dish": "मकर संक्रांति तिल गुड़ के लड्डू",
+          "vessel": "सजी हुई पीतल की थाली",
+          "garnish": "भुने सफेद तिल और मूंगफली के दाने",
+          "texture": "सुनहरे गोल तिल-गुड़ के लड्डू",
+          "pairing": "मसाला चाय"
+      }
+  },
+  "kadai-paneer-recipe": {
+      "en": {
+          "dish": "restaurant-style Kadai Paneer",
+          "vessel": "a black iron kadhai",
+          "garnish": "fresh ginger juliennes and chopped coriander",
+          "texture": "seared paneer cubes with crisp bell peppers in rich masala",
+          "pairing": "garlic butter naan"
+      },
+      "hi": {
+          "dish": "रेस्टोरेंट स्टाइल कढ़ाई पनीर",
+          "vessel": "लोहे की कढ़ाई",
+          "garnish": "अदरक के लच्छे और हरा धनिया",
+          "texture": "भुने पनीर व कुरकुरी शिमला मिर्च की मसालेदार ग्रेवी",
+          "pairing": "गार्लिक बटर नान"
+      }
+  },
+  "indian-masala-chai-recipe": {
+      "en": {
+          "dish": "Indian Masala Chai",
+          "vessel": "terracotta kulhad cups",
+          "garnish": "subtle saffron strands and whole spices",
+          "texture": "frothy caramel-brown spiced milk tea",
+          "pairing": "crispy pakoras"
+      },
+      "hi": {
+          "dish": "भारतीय मसाला चाय",
+          "vessel": "मिट्टी के कुल्हड़",
+          "garnish": "केसर के रेशे, अदरक और साबुत इलायची",
+          "texture": "झागदार कड़क मसाला चाय",
+          "pairing": "गरम पकौड़े"
+      }
+  },
+  "garlic-butter-naan-tawa": {
+      "en": {
+          "dish": "tawa Garlic Butter Naan",
+          "vessel": "a rustic wooden board",
+          "garnish": "melted butter, minced garlic and fresh coriander",
+          "texture": "blistered, soft puffed flatbreads",
+          "pairing": "dal makhani"
+      },
+      "hi": {
+          "dish": "तवा गार्लिक बटर नान",
+          "vessel": "लकड़ी के बोर्ड",
+          "garnish": "पिघला मक्खन, कटा लहसुन और हरा धनिया",
+          "texture": "फूला हुआ तंदूरी चित्तीदार नान",
+          "pairing": "दाल मखनी"
+      }
+  },
+  "soft-idli-coconut-chutney": {
+      "en": {
+          "dish": "soft South Indian Idlis and Coconut Chutney",
+          "vessel": "a banana leaf lined steel thali",
+          "garnish": "mustard seeds and crisp curry leaves",
+          "texture": "cloud-soft snow-white steamed rice cakes",
+          "pairing": "steaming hot vegetable sambar"
+      },
+      "hi": {
+          "dish": "सॉफ्ट इडली और नारियल चटनी",
+          "vessel": "केले के पत्ते सजी स्टील की थाली",
+          "garnish": "राई और करी पत्ते का तड़का",
+          "texture": "रुई जैसी सफेद स्पंजी इडली",
+          "pairing": "गरम सांभर"
+      }
+  },
+  "tandoori-chicken-without-oven": {
+      "en": {
+          "dish": "smoky Tandoori Chicken without oven",
+          "vessel": "a sizzling cast-iron platter",
+          "garnish": "lemon wedges, pickled onion rings and fresh coriander",
+          "texture": "charred vibrant crimson roasted chicken legs",
+          "pairing": "green mint chutney"
+      },
+      "hi": {
+          "dish": "तवा तंदूरी चिकन",
+          "vessel": "सिज़लिंग कास्ट-आयरन प्लेट",
+          "garnish": "नींबू, प्याज के छल्ले और धनिया पत्ती",
+          "texture": "धुआंधार भुना हुआ लाल जूसी तंदूरी चिकन",
+          "pairing": "हरी पुदीना चटनी"
+      }
+  },
+  "chawal-ki-kheer-recipe": {
+      "en": {
+          "dish": "creamy saffron Chawal Ki Kheer",
+          "vessel": "an ornate silver bowl",
+          "garnish": "slivered pistachios, almonds, raisins and dried rose petals",
+          "texture": "rabri-thick Indian rice pudding",
+          "pairing": "warm poori and aloo sabzi"
+      },
+      "hi": {
+          "dish": "केसरिया चावल की खीर",
+          "vessel": "चांदी के कटोरे",
+          "garnish": "पिस्ता, बादाम, किशमिश और गुलाब की पंखुड़ियाँ",
+          "texture": "गाढ़ी रबड़ीदार खीर",
+          "pairing": "गरम पूरी और आलू की सब्जी"
+      }
+  },
+  "masala-moong-dal-khichdi": {
+      "en": {
+          "dish": "Masala Moong Dal Khichdi",
+          "vessel": "a brass-lined earthen bowl",
+          "garnish": "golden garlic ghee tadka, dried red chilies and coriander",
+          "texture": "creamy golden lentil rice khichdi",
+          "pairing": "roasted papad, yogurt and mango pickle"
+      },
+      "hi": {
+          "dish": "मसाला मूंग दाल खिचड़ी",
+          "vessel": "पीतल के मिट्टी वाले कटोरे",
+          "garnish": "लहसुन-जीरा घी तड़का, लाल मिर्च और हरा धनिया",
+          "texture": "मखमली सुनहरी दाल खिचड़ी",
+          "pairing": "भुना पापड़, दही और आम का अचार"
+      }
   }
 };
 

@@ -788,5 +788,85 @@ export const RECIPE_ARTICLES = {
     ingredientsGuide: "Use whole-wheat atta, grated dark or golden organic jaggery dissolved in a small splash of warm water and strained, pure melted ghee for the mohan, whole fennel seeds, dry coconut bits, and freshly powdered green cardamom.",
     techniqueSecrets: "Rub melted ghee into the flour until a handful holds its shape firmly when squeezed (the classic mutthi test). Add cooled jaggery water spoon by spoon just until the mixture clumps when pressed—never over-knead. Press onto a greased wooden saancha (or a fork) and fry slowly on low flame for 7 to 8 minutes. They feel soft straight out of the oil and turn biscuit-crisp as they cool.",
     servingAndStorage: "Cool the fried thekuas completely on a wire rack for 30 minutes before packing. Stored in an airtight tin at room temperature, Bihari Thekua stays fresh and crunchy for 3 to 4 weeks."
+  },
+
+  "gajar-ka-halwa-recipe": {
+      "story": "Every North Indian winter begins in earnest the moment juicy ruby-red carrots arrive in vegetable markets alongside fresh green peas and mustard greens. In homes across Delhi, Punjab, and Uttar Pradesh, a wide iron or copper kadhai slowly simmering Gajar Ka Halwa fills the entire house with warm cardamom, toasted ghee, and caramelized milk sweetness.",
+      "authenticity": "Classic halwai-style Gajar Ka Halwa needs zero shortcuts like condensed milk or artificial food coloring. When winter red carrots are sautéed patiently in pure desi ghee and reduced directly in full-cream milk, the milk proteins naturally granulate into tender mawa curds clinging to every strand.",
+      "ingredientsGuide": "Choose firm, bright-red seasonal carrots with thin yellow cores (peel and discard woody white centers if thick), full-fat buffalo or cow milk, pure desi ghee, white sugar, freshly crushed green cardamom seeds, and raw cashews, almonds, and raisins.",
+      "techniqueSecrets": "Sauté grated carrots in ghee first for 10 minutes so excess moisture evaporates and beta-carotene turns glossy. Next, reduce the milk uncovered while scraping malai back into the pot. Always wait until the milk has completely absorbed before adding sugar—sweetening too early firms up pectin and prevents soft, melt-in-the-mouth carrots.",
+      "servingAndStorage": "Serve steaming hot in bowls—or pair cold halwa alongside a scoop of vanilla ice cream at winter dinners. Refrigerated in glass containers, it keeps cleanly for 6 days and reheats gently with 1 tsp ghee or warm milk."
+  },
+
+  "sarson-ka-saag-makki-roti": {
+      "story": "Ask any Punjabi family what winter comfort tastes like and the immediate answer is a steaming earthen bowl of Sarson Ka Saag crowned with fresh white makhan and crispy Makki Ki Roti. Celebrated around Lohri and chilly January afternoons across Punjab and Haryana, this rustic farm meal tastes even richer on the second day.",
+      "authenticity": "True dhaba and village-style Sarson Ka Saag never leans on heavy cream or tomatoes to mask the greens. Instead, it balances three winter leaves—peppery mustard greens, silky spinach, and earthy bathua—bound together with roasted makki atta (aalan) and finished with sizzling onion, garlic, and whole red chilies in desi ghee.",
+      "ingredientsGuide": "Pick tender sarson stalks with bright green leaves, fresh palak, and bathua leaves, alongside fine yellow makki atta (cornmeal), fresh ginger juliennes, garlic, green chilies, red onions, pure desi ghee, and unsalted white butter.",
+      "techniqueSecrets": "Always peel outer woody fibers off thick sarson stems so the boiled mix turns silky when churned with a madhani. Stir a smooth slurry of makki atta into hot greens on low heat for 12 minutes so the cornmeal cooks thoroughly. For crack-free Makki Ki Roti, knead warm maize flour with boiling water and press flat between two sheets of oiled parchment.",
+      "servingAndStorage": "Serve piping hot topped with white makhan alongside golden Makki Ki Roti, crisp onion rings, green chilies, and a chunk of jaggery (gur). Store cooked saag refrigerated for 4 to 5 days and add fresh ghee tadka per serving."
+  },
+
+  "til-gud-ladoo-recipe": {
+      "story": "From Lohri bonfires in Punjab to Uttarayan rooftops in Gujarat and Sakraat feasts across UP, Bihar, and Maharashtra, Til Gud Ladoo marks the arrival of Makar Sankranti in mid-January. As the days lengthen, eating warming sesame seeds and iron-rich jaggery keeps winter joints supple and energy high.",
+      "authenticity": "Traditional homemade Til Gud Ladoo relies on just three pantry staples—sesame seeds, jaggery, and a touch of pure ghee—without refined sugar, glucose syrup, or condensed milk. Crushed roasted peanuts add satisfying crunch and balance the earthy sweetness of unrefined gur.",
+      "ingredientsGuide": "Choose clean, unpolished white sesame seeds (safed til), soft sticky golden jaggery (chikki/ladoo gur), dry-roasted peanuts roughly crushed, pure desi ghee, and fragrant green cardamom powder.",
+      "techniqueSecrets": "The entire secret of soft yet crisp Til Gud Ladoos lies in the 1-minute syrup window. Roast sesame seeds on very low heat until lightly puffed, then melt jaggery in ghee with 2 tsp water just until frothy. Stop cooking as soon as a drop forms a soft pliable ball in cold water, mix quickly off heat, and roll briskly with damp palms.",
+      "servingAndStorage": "Enjoy one Til Gud Ladoo on cold mornings or gift in festive jars during Makar Sankranti ('Til-gul ghya, god god bola'). Stored dry at room temperature, they stay delicious for up to 6 weeks."
+  },
+
+  "kadai-paneer-recipe": {
+      "story": "Walk into any bustling North Indian highway dhaba or fine-dining restaurant and Kadai Paneer is almost always on the table next to hot tandoori rotis or butter naan. Named after the heavy iron wok (kadhai) it is cooked in, its aroma of roasted coriander seeds and charred green bell peppers is instantly recognizable.",
+      "authenticity": "Unlike creamy shahi gravies, authentic Kadai Paneer never relies on cashew paste or excess sugar. Its unmistakable punch comes from dry-roasting whole coriander seeds, cumin, peppercorns, and dried Kashmiri red chilies, pounding them coarsely, and tossing them over high-flame-seared paneer and crisp veggies.",
+      "ingredientsGuide": "Use fresh soft paneer cubes, firm green bell peppers, diced red onions for crunch plus finely chopped onions and juicy ripe red tomatoes for the masala base, ginger-garlic paste, whole kadai spices, kasuri methi, and butter.",
+      "techniqueSecrets": "Cook in three fast stages: first toast and coarsely crush your kadai masala; second sear paneer and flash-toss diced capsicum and onions on high heat for crisp char; third reduce the tomato-onion bhuna base until glossy oil separates before tossing everything together for just 2 minutes.",
+      "servingAndStorage": "Garnish with fresh ginger juliennes and chopped coriander, and serve sizzling hot with garlic butter naan, laccha paratha, or tandoori roti. Keeps refrigerated 3 days and reheats gently with a splash of water."
+  },
+
+  "indian-masala-chai-recipe": {
+      "story": "In India, Masala Chai is far more than a morning beverage—it is how mornings begin, guests are welcomed, road trips pause, and winter chills melt away. Whether poured steaming into clay kulhads at a bustling railway stall or simmered quietly in a steel saucepan at home, nothing brings instant warmth like freshly pounded ginger and green cardamom.",
+      "authenticity": "Real tapri-style Masala Chai skips bottled flavor syrups and stale store-bought masala blends. It starts with crushing whole spices and fresh ginger root minutes before brewing, infusing them into boiling water first so every aromatic oil opens up, and then aerating whole milk and Assam CTC tea into rich copper-caramel froth.",
+      "ingredientsGuide": "You need brisk Assam CTC black tea leaves, fresh whole green cardamom pods, small pieces of cinnamon and cloves, juicy fresh ginger root, filtered water, rich whole milk, and sugar or jaggery.",
+      "techniqueSecrets": "Always follow the three-step sequence: spices into boiling water first (3 minutes), tea leaves and sugar next (2 minutes), and milk last (3 to 4 minutes with gentle ladle aeration). Never boil raw ginger directly with cold milk, and never leave tea simmering endlessly after milk foams up.",
+      "servingAndStorage": "Strain immediately into warm ceramic mugs or soaked clay kulhads for earthy petrichor aroma. Pair with hot Aloo Pyaaz Pakora, Samosa, Khari biscuits, or Bun Maska. Brew fresh per batch—never reheat leftover tea."
+  },
+
+  "garlic-butter-naan-tawa": {
+      "story": "Soft, blistered, butter-glazed Garlic Naan tearing cleanly into creamy Paneer Butter Masala or Dal Makhani is the highlight of eating out at an Indian restaurant. Yet with one humble iron tawa and yogurt in the fridge, anyone can recreate that exact smoky tandoor char in 40 minutes.",
+      "authenticity": "True home-style tawa naan replaces commercial yeast fermentation with fresh curd, a pinch of baking soda, and baking powder—producing an airy, pillowy crumb in just 20 minutes without bitter aftertaste. Inverted open-flame roasting gives authentic tandoor leopard spots.",
+      "ingredientsGuide": "Use fine maida (or half whole-wheat atta), fresh un-sour curd, baking powder and baking soda, sugar, salt, warm milk, freshly minced garlic cloves, chopped cilantro, and melted salted butter.",
+      "techniqueSecrets": "Never skip two key checks: first, knead until ultra-soft and wipe off all dry dusting flour before wetting the back of your rolled naan; second, always stick it onto a bare seasoned iron tawa (never Teflon non-stick) so it grips tightly while inverted over open flame.",
+      "servingAndStorage": "Brush generously with melted butter straight off the tawa and serve immediately with Kadai Paneer, Butter Chicken, or Dal Makhani. Reheat leftovers covered with 1 tsp sprinkled water for 20 seconds."
+  },
+
+  "soft-idli-coconut-chutney": {
+      "story": "In South Indian homes and iconic tiffin halls from Chennai to Bengaluru, breakfast begins with stacks of cloud-soft steaming white idlis paired alongside crisp mustard-tempered coconut chutney and piping hot vegetable sambar. Light on the stomach and naturally fermented, it is one of India's healthiest everyday meals.",
+      "authenticity": "True hotel-style soft idli relies purely on natural fermentation without Eno fruit salt or baking soda. The traditional 4:1 ratio of parboiled idli rice to whole white urad dal—boosted by a handful of thick poha and 1 tsp methi seeds—whips up light, airy, snow-white cakes.",
+      "ingredientsGuide": "Choose short-grain parboiled idli rice, whole unpolished white urad dal (gota), thick poha, fenugreek seeds, rock salt, fresh white coconut, roasted Bengal gram (dalia), green chilies, mustard seeds, and fresh curry leaves.",
+      "techniqueSecrets": "Grind urad dal first using chilled water until double in volume so a pinch floats cleanly in a bowl of water. Grind soaked rice and poha slightly gritty like fine semolina. Combine gently by clean hand—natural warmth encourages overnight fermentation—and ladle the top bubbly batter straight into oiled moulds without stirring.",
+      "servingAndStorage": "Enjoy piping hot idlis dunked in freshly tempered coconut chutney and vegetable sambar. Refrigerated fermented batter keeps cleanly 4 to 5 days; steam fresh idlis daily in just 10 minutes."
+  },
+
+  "tandoori-chicken-without-oven": {
+      "story": "For decades, smoky Tandoori Chicken felt strictly reserved for clay tandoors at highway dhabas or backyard charcoal grills. Yet with two kitchen staples—thick hung curd and a sturdy iron tawa—you can roast restaurant-caliber charred chicken leg quarters on a regular gas stove without an oven.",
+      "authenticity": "Real Punjabi Tandoori Chicken needs zero synthetic red dye or bottled tenderizers. Its vibrant crimson glaze comes from whisking bright Kashmiri red chili powder into pungent mustard oil, layered over a double marinade starting with fresh lemon juice, ginger-garlic, and salt.",
+      "ingredientsGuide": "Use bone-in skinless chicken leg quarters scored deeply down to the bone, thick strained yogurt (hung 2 hours in cheesecloth), Kashmiri red chili powder, pungent mustard oil, ginger-garlic paste, lemon juice, kasuri methi, garam masala, black salt, and melted butter.",
+      "techniqueSecrets": "First tenderize scored legs with lemon juice and salt for 20 minutes before applying the thick hung-curd paste. Roast covered on a skillet for 12–14 minutes so juices lock inside right up to the bone, then crisp over a wire jali over open gas flame brushed with melted butter for authentic charred edges.",
+      "servingAndStorage": "Dust generously with chaat masala and serve sizzling beside crisp onion rings, fresh lemon wedges, and cooling mint-coriander chutney. Leftovers shred wonderfully into Butter Chicken or Tandoori Rolls for up to 3 days."
+  },
+
+  "chawal-ki-kheer-recipe": {
+      "story": "From Sharad Purnima moonlit terraces and Diwali puja thalis to birthday mornings in North Indian homes, Chawal Ki Kheer is India's timeless celebration pudding. Slow-simmered until milk turns golden-ivory and naturally thick, every chilled or warm spoonful feels deeply nostalgic.",
+      "authenticity": "Classic halwai-style rice kheer never cheats with cornstarch, condensed milk, or custard powder. Its rich rabri body comes purely from keeping the rice-to-milk ratio modest (75 g per 1.25 liters) and letting low-flame reduction slowly caramelize milk sugars.",
+      "ingredientsGuide": "Choose fragrant short-grain rice or broken basmati tukda, full-cream whole milk, regular sugar, real Kashmiri saffron strands steeped in warm milk, freshly pounded green cardamom, pure desi ghee, and slivered almonds, pistachios, cashews, and raisins.",
+      "techniqueSecrets": "Rinse the steel pot with water first so milk never scorches, lightly crush the soaked rice to unlock starch, and simmer patiently on low flame while folding thickened malai off the pot rim back in. Always wait until rice melts cleanly between your fingers before sweetening.",
+      "servingAndStorage": "Enjoy steaming hot in winter or thoroughly chilled in earthen bowls during summer. Refrigerated covered, Chawal Ki Kheer keeps cleanly 3 to 4 days; thin with a splash of warm or cold milk before serving."
+  },
+
+  "masala-moong-dal-khichdi": {
+      "story": "In Indian households, Khichdi is both the soul's comfort food on tired evenings and a sacred harvest meal celebrated across UP, Bihar, Gujarat, and Punjab during Makar Sankranti. When upgraded with sautéed vegetables, warm spices, and sizzling garlic ghee tadka, simple moong dal khichdi turns into a restaurant favorite.",
+      "authenticity": "True dhaba and restaurant-style Dal Khichdi skips excess butter or cream and achieves its silky velvety texture purely through a 1:1 balance of split yellow moong dal and tender rice, slow-softened in spiced masala and finished with crackling cumin-garlic ghee.",
+      "ingredientsGuide": "Use equal weights of split yellow moong dal and short-grain sona masoori or basmati rice, sweet green peas, diced carrots, onions, tomatoes, ginger-garlic paste, pure desi ghee, garlic slices, cumin seeds, hing, and whole dried red chilies.",
+      "techniqueSecrets": "Always soak dal and rice 20 minutes first so they cook evenly in just 3 pressure-cooker whistles. Sauté the aromatics in ghee before adding 3.5x water, let pressure release naturally, and finish right at the table with a blazing-hot sliced-garlic and Kashmiri chili ghee tadka.",
+      "servingAndStorage": "Enjoy piping hot with roasted urad papad, chilled salted curd, and tangy mango pickle (traditional 'Khichdi ke chaar yaar: dahi, papad, ghee, achaar'). Keeps refrigerated 2 days; loosen with boiling water and a knob of ghee when warming."
   }
 };

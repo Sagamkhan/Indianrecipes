@@ -92,7 +92,17 @@ export const SLUG_TO_EN_TITLE = {
   'peri-peri-aloo-paratha': "Peri Peri Aloo Paratha Recipe (Spicy Fusion Stuffed Flatbread)",
   'makhan-mishri-recipe': "Makhan Mishri Recipe (Fresh Homemade White Butter Prasad)",
   'rajasthani-churma-ladoo': "Rajasthani Churma Ladoo Recipe (Atta Jaggery Ghee Ladoo)",
-  'bihari-thekua-recipe': "Bihari Thekua Recipe (Crispy Chhath Puja Jaggery Cookies)"
+  'bihari-thekua-recipe': "Bihari Thekua Recipe (Crispy Chhath Puja Jaggery Cookies)",
+  'gajar-ka-halwa-recipe': "Gajar Ka Halwa Recipe (Halwai Style, No Khoya Needed)",
+  'sarson-ka-saag-makki-roti': "Sarson Ka Saag & Makki Ki Roti (Authentic Punjabi Recipe)",
+  'til-gud-ladoo-recipe': "Til Gud Ladoo Recipe (Soft Makar Sankranti Sesame Ladoo)",
+  'kadai-paneer-recipe': "Kadai Paneer Recipe (Restaurant Style Fresh Kadai Masala)",
+  'indian-masala-chai-recipe': "Authentic Masala Chai Recipe (Tapri Style Adrak Elaichi Chai)",
+  'garlic-butter-naan-tawa': "Garlic Butter Naan on Tawa (No Oven, No Yeast Restaurant Style)",
+  'soft-idli-coconut-chutney': "Soft Idli & Coconut Chutney Recipe (Hotel Style Proportions)",
+  'tandoori-chicken-without-oven': "Tandoori Chicken Recipe Without Oven (Smoky Gas & Tawa)",
+  'chawal-ki-kheer-recipe': "Chawal Ki Kheer Recipe (Creamy Halwai Style Indian Rice Pudding)",
+  'masala-moong-dal-khichdi': "Masala Dal Khichdi Recipe (Restaurant Style Ghee Tadka in Cooker)",
 };
 
 export const SLUG_TO_HI_TITLE = {
@@ -175,7 +185,17 @@ export const SLUG_TO_HI_TITLE = {
   'peri-peri-aloo-paratha': "पेरी पेरी आलू पराठा रेसिपी (तीखा फ्यूज़न भरवां पराठा)",
   'makhan-mishri-recipe': "माखन मिश्री रेसिपी (जन्माष्टमी स्पेशल ताज़ा सफेद मक्खन भोग)",
   'rajasthani-churma-ladoo': "राजस्थानी चूरमा लड्डू रेसिपी (गुड़ और देसी घी के लड्डू)",
-  'bihari-thekua-recipe': "बिहारी ठेकुआ रेसिपी (छठ पूजा स्पेशल खस्ता गुड़ के ठेकुआ)"
+  'bihari-thekua-recipe': "बिहारी ठेकुआ रेसिपी (छठ पूजा स्पेशल खस्ता गुड़ के ठेकुआ)",
+  'gajar-ka-halwa-recipe': "गाजर का हलवा रेसिपी (हलवाई स्टाइल बिना खोया)",
+  'sarson-ka-saag-makki-roti': "सरसों का साग और मक्की की रोटी (असली पंजाबी रेसिपी)",
+  'til-gud-ladoo-recipe': "तिल गुड़ के लड्डू रेसिपी (मकर संक्रांति स्पेशल मुलायम लड्डू)",
+  'kadai-paneer-recipe': "कढ़ाई पनीर रेसिपी (रेस्टोरेंट स्टाइल ताज़ा कढ़ाई मसाला)",
+  'indian-masala-chai-recipe': "मसाला चाय रेसिपी (टपरी स्टाइल अदरक इलायची चाय)",
+  'garlic-butter-naan-tawa': "तवा गार्लिक बटर नान रेसिपी (बिना तंदूर और बिना यीस्ट)",
+  'soft-idli-coconut-chutney': "सॉफ्ट स्पंजी इडली और नारियल चटनी रेसिपी (होटल स्टाइल)",
+  'tandoori-chicken-without-oven': "तंदूरी चिकन रेसिपी बिना ओवन (गैस और तवे पर स्मोकी विधि)",
+  'chawal-ki-kheer-recipe': "चावल की खीर रेसिपी (गाढ़ी रबड़ीदार हलवाई स्टाइल खीर)",
+  'masala-moong-dal-khichdi': "मसाला दाल खिचड़ी रेसिपी (कुकर में होटल स्टाइल घी तड़का)",
 };
 
 export const RECIPE_HI_DESCRIPTIONS = {
@@ -258,7 +278,17 @@ export const RECIPE_HI_DESCRIPTIONS = {
   'peri-peri-aloo-paratha': "गेहूं के आटे से बना कुरकुरा पेरी पेरी आलू पराठा, जिसमें भरी है चटपटे पेरी-पेरी मसाले, भुने जीरे, अमचूर और ताज़े हरे धनिये वाली आलू की स्टफिंग। तवे पर मक्खन या घी के साथ सुनहरा सेंककर दही व अचार के साथ परोसें।",
   'makhan-mishri-recipe': "मथुरा-वृंदावन और जन्माष्टमी का पारंपरिक माखन मिश्री भोग—ठंडी मलाई या क्रीम को बर्फ के टुकड़ों के साथ 10 मिनट फेंटकर निकाले गए रुई जैसे सफेद मक्खन में धागे वाली मिश्री, केसर, पिस्ता और तुलसी दल का दिव्य प्रसाद।",
   'rajasthani-churma-ladoo': "असली राजस्थानी चूरमा लड्डू—दरदरे गेहूं के आटे और सूजी की मुठिया को शुद्ध देसी घी में सुनहरा तलकर दरदरा पीसा जाता है, फिर पिघले गुड़, इलायची, जायफल और सफेद खसखस के साथ गोल लड्डू बांधे जाते हैं।",
-  'bihari-thekua-recipe': "छठ पूजा का पारंपरिक बिहारी ठेकुआ—बाहर से खस्ता और अंदर से बिस्किट जैसा मुलायम। गेहूं के आटे, शुद्ध गुड़, सौंफ, सूखे नारियल, इलायची और देसी घी के मोयन से बना यह प्रसाद सफर के लिए भी महीनों ताज़ा रहता है।"
+  'bihari-thekua-recipe': "छठ पूजा का पारंपरिक बिहारी ठेकुआ—बाहर से खस्ता और अंदर से बिस्किट जैसा मुलायम। गेहूं के आटे, शुद्ध गुड़, सौंफ, सूखे नारियल, इलायची और देसी घी के मोयन से बना यह प्रसाद सफर के लिए भी महीनों ताज़ा रहता है।",
+  'gajar-ka-halwa-recipe': "सर्दियों की लाल गाजर को फुल-क्रीम दूध, देसी घी और इलायची के साथ धीमी आंच पर पकाकर बिना खोया के बनाएं रसीला, दानेदार गाजर का हलवा।",
+  'sarson-ka-saag-makki-roti': "सर्दियों की खास पंजाबी थाली—सरसों, पालक व बथुआ को घोंटकर लगाया देसी घी-लहसुन का तड़का और साथ में गरमा-गरम मक्की की रोटी।",
+  'til-gud-ladoo-recipe': "भुने सफेद तिल, दरदरी मूंगफली, घी और इलायची के साथ नरम गुड़ में 20 मिनट में बनने वाले मकर संक्रांति के मुलायम तिल गुड़ के लड्डू।",
+  'kadai-paneer-recipe': "ताज़े भूनकर कुटे कढ़ाई मसाले, कुरकुरी शिमला मिर्च, प्याज की कलियों और भुने पनीर से बनी चटपटी रेस्टोरेंट स्टाइल कढ़ाई पनीर रेसिपी।",
+  'indian-masala-chai-recipe': "ताज़ा कुटे अदरक, हरी इलायची, लौंग और दालचीनी को असम चाय पत्ती व फुल-क्रीम दूध संग पकाकर 12 मिनट में बनाएं झागदार टपरी मसाला चाय।",
+  'garlic-butter-naan-tawa': "दही और बेकिंग पाउडर से बिना यीस्ट का नरम आटा गूंथकर लोहे के तवे पर सेकें होटल जैसा फूला हुआ, मक्खन-लहसुन से महकता गार्लिक बटर नान।",
+  'soft-idli-coconut-chutney': "बिना ईनो या सोडा के 4:1 चावल-दाल और पोहा के सही माप से बनाएं होटल जैसी नरम, स्पंजी इडली व तड़केदार नारियल चटनी।",
+  'tandoori-chicken-without-oven': "बिना ओवन व फूड कलर के गाढ़े हंग कर्ड और कश्मीरी मिर्च में मैरिनेट करके तवे व सीधी आंच पर बनाएं रेस्टोरेंट जैसा स्मोकी तंदूरी चिकन।",
+  'chawal-ki-kheer-recipe': "भीगे चावल, सवा लीटर फुल-क्रीम दूध, केसर, इलायची और घी में भुने काजू-पिस्ता से धीमी आंच पर बनी रबड़ी जैसी गाढ़ी चावल की खीर।",
+  'masala-moong-dal-khichdi': "1:1 मूंग दाल व चावल को सब्ज़ियों संग कुकर में मखमली पकाकर ऊपर से सुनहरे लहसुन व देसी घी का तड़का लगाकर बनी होटल स्टाइल मसाला दाल खिचड़ी।",
 };
 
 export function getCleanRecipeTitle(recipe, lang = 'en') {

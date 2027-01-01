@@ -458,6 +458,106 @@ export const RECIPE_SENSORY_GUIDES = {
     "visual_hi": "लकड़ी के सांचे की पत्ती व फूल की छाप वाले गहरे सुनहरे खस्ता ठेकुआ",
     "doneness": "Rich golden-brown in oil; turns crisp and snappy after 30 minutes of cooling",
     "doneness_hi": "धीमी आंच पर गहरा सुनहरा तला जाए और 30 मिनट ठंडा होने पर कुरकुरा हो जाए"
+  },
+  "gajar-ka-halwa-recipe": {
+      "aroma": "Sweet caramelized milk curds, warm green cardamom & toasted desi ghee",
+      "aroma_hi": "धीमी आंच पर भुने दूध, हरी इलायची और शुद्ध देसी घी की मीठी महक",
+      "texture": "Moist, plump shredded carrots studded with rich milky khoya granules and crisp nuts",
+      "texture_hi": "रसीले गाजर के लच्छे, दानेदार मावा और कुरकुरे भुने मेवे",
+      "visual": "Deep ruby-crimson glossy halwa glistening with ghee droplets and golden cashews",
+      "visual_hi": "चमकदार गहरा लाल हलवा जिसके ऊपर घी की चमक और सुनहरे काजू सजे हों",
+      "doneness": "No pooling liquid at base when pressed with spatula; clean ghee sheen forms along edges",
+      "doneness_hi": "कड़छी से दबाने पर पानी न निकले और किनारों पर घी की चमक दिखाई दे"
+  },
+  "sarson-ka-saag-makki-roti": {
+      "aroma": "Earthy winter mustard greens, slow-browned garlic, roasted red chilies & pure desi ghee",
+      "aroma_hi": "सरसों-बथुआ की सोंधी महक, घी में भुना लहसुन और सूखी लाल मिर्च का तड़का",
+      "texture": "Velvety, softly grained lush saag paired with crisp, tender-centered corn flatbreads",
+      "texture_hi": "मखमली हल्का दानेदार साग और बाहर से कुरकुरी व अंदर से नरम मक्की की रोटी",
+      "visual": "Deep emerald-forest green saag crowned with melting ivory makhan beside golden spotted rotis",
+      "visual_hi": "गहरे हरे रंग के साग पर पिघलता सफेद मक्खन और सुनहरी चित्तीदार मक्की की रोटियाँ",
+      "doneness": "Saag coats spoon thickly without weeping water; Makki Roti puffs slightly with golden-brown blisters",
+      "doneness_hi": "साग बिना पानी छोड़े चम्मच पर गाढ़ा टिके और मक्की की रोटी सुनहरी चित्ती आने तक सिक जाए"
+  },
+  "til-gud-ladoo-recipe": {
+      "aroma": "Warm toasted white sesame seeds, earthy caramelized jaggery & sweet cardamom",
+      "aroma_hi": "धीमे भुने सफेद तिल, पिघले गुड़ और हरी इलायची की सोंधी खुशबू",
+      "texture": "Crisp toasted sesame crunch bound softly in melt-in-mouth jaggery without sticking to teeth",
+      "texture_hi": "दांतों में न चिपकने वाले नरम गुड़ में लिपटे कुरकुरे तिल और मूंगफली",
+      "visual": "Glossy golden-amber round ladoos speckled evenly with toasted sesame and crushed peanuts",
+      "visual_hi": "भुने सफेद तिल और मूंगफली के दानों से सजे सुनहरे-भूरे चमकदार गोल लड्डू",
+      "doneness": "Jaggery drop forms a soft pliable ball in water; ladoos hold spherical shape cleanly once cool",
+      "doneness_hi": "पानी में गुड़ की नरम गोली बने और ठंडा होने पर लड्डू गोल आकार में टिकें"
+  },
+  "kadai-paneer-recipe": {
+      "aroma": "Toasted coarse coriander seeds, charred bell peppers, kasuri methi & butter",
+      "aroma_hi": "भुने साबुत धनिया, कश्मीरी मिर्च, कसूरी मेथी और मक्खन की धुआंधार खुशबू",
+      "texture": "Plump golden-edged paneer cubes with crisp-tender peppers in thick glossy masala",
+      "texture_hi": "नरम सुनहरे पनीर के टुकड़े, कुरकुरी शिमला मिर्च और गाढ़ा मसाला",
+      "visual": "Deep crimson-rust spiced masala studded with vibrant green capsicum, purple onions & ginger slivers",
+      "visual_hi": "गहरे लाल-नारंगी मसाले में हरी शिमला मिर्च, प्याज और अदरक के लच्छों की चमक",
+      "doneness": "Oil separates cleanly along iron kadhai edges while capsicum stays crisp and bright green",
+      "doneness_hi": "कढ़ाई के किनारों पर तेल चमकने लगे और शिमला मिर्च हरी व कुरकुरी बनी रहे"
+  },
+  "indian-masala-chai-recipe": {
+      "aroma": "Pungent crushed ginger, sweet floral green cardamom, warm cinnamon & malty Assam tea",
+      "aroma_hi": "ताज़ा कुटे अदरक, हरी इलायची, दालचीनी और असम चाय की तरोताजा करने वाली सुगंध",
+      "texture": "Velvety, frothy, lightly creamy copper brew with clean mouthfeel",
+      "texture_hi": "मखमली, झागदार और बिना किसी कसैलेपन वाली गाढ़ी कड़क चाय",
+      "visual": "Rich terracotta-caramel hue topped with fine aerated milk foam in earthen kulhads",
+      "visual_hi": "कुल्हड़ में तांबे जैसा गहरा बादामी रंग और ऊपर हल्का मखमली झाग",
+      "doneness": "Tea reaches glossy caramel-tan color with frothy bubbles and rich spiced aroma without raw milk taste",
+      "doneness_hi": "दूध का कच्चापन खत्म होकर चाय गहरा बादामी रंग व झाग पकड़ ले"
+  },
+  "garlic-butter-naan-tawa": {
+      "aroma": "Toasted golden garlic, melting salted butter, fresh cilantro & smoky tandoor crust",
+      "aroma_hi": "भुने लहसुन, पिघलते मक्खन, ताज़ा हरा धनिया और तंदूरी चकत्तों की महक",
+      "texture": "Airy, pillowy-soft interior with crisp blistered spots and tender chew",
+      "texture_hi": "अंदर से रुई जैसा मुलायम और बाहर से कुरकुरा तंदूरी चित्तीदार टेक्सचर",
+      "visual": "Tear-drop flatbread dotted with golden-brown blisters, garlic flecks, cilantro & butter sheen",
+      "visual_hi": "सुनहरे फफोलेदार चकत्तों, कटे लहसुन, धनिये और पिघले मक्खन से चमकता नान",
+      "doneness": "Top puffs cleanly in large bubbles on tawa and develops amber-char blisters over direct flame",
+      "doneness_hi": "ऊपर बड़े बुलबुले उठें और आंच पर उल्टा सेकने पर सुनहरे-काले तंदूरी चकत्ते दिखें"
+  },
+  "soft-idli-coconut-chutney": {
+      "aroma": "Mild tangy fermented rice, fresh sweet coconut, roasted mustard seeds & crispy curry leaves",
+      "aroma_hi": "हल्की फर्मेंटेड चावल-दाल की सौंधी खुशबू, ताज़ा नारियल और राई-करी पत्ते का तड़का",
+      "texture": "Feather-light, pillowy spongy idli domes paired with creamy, crisp-tempered coconut chutney",
+      "texture_hi": "बादल जैसी हल्की स्पंजी इडली और क्रीमी गाढ़ी नारियल चटनी",
+      "visual": "Snow-white rounded domes arranged on emerald banana leaf beside snowy chutney with curry leaf garnish",
+      "visual_hi": "हरे केले के पत्ते पर दूध जैसी सफेद गोल इडली और तड़केदार सफेद नारियल चटनी",
+      "doneness": "Inserted toothpick emerges spotless after 10 mins steam; idli springs back when gently pressed",
+      "doneness_hi": "10 मिनट बाद टूथपिक बिल्कुल साफ निकले और दबाने पर इडली स्पंज की तरह वापस उठे"
+  },
+  "tandoori-chicken-without-oven": {
+      "aroma": "Smoky charred spices, warm Kashmiri chili, mustard oil, kasuri methi & sizzling butter",
+      "aroma_hi": "तंदूरी धुएं, भुनी कश्मीरी मिर्च, कसूरी मेथी और पिघलते मक्खन की महक",
+      "texture": "Char-blistered spiced crust yielding to tender, juicy bone-moist chicken inside",
+      "texture_hi": "बाहर से भुने मसाले की परत और अंदर से बेहद नरम व जूसी चिकन",
+      "visual": "Vibrant crimson-mahogany chicken legs marked with dark smoky blisters and bright chaat-masala gloss",
+      "visual_hi": "गहरे लाल-भूरे तंदूरी रंग पर भुने काले-सुनहरे चकत्ते और मक्खन की चमक",
+      "doneness": "Clear juices run cleanly when pricked near bone (74°C) and edges carry smoky blisters",
+      "doneness_hi": "हड्डी के पास चाकू चुभाने पर साफ रस निकले और किनारों पर तंदूरी चकत्ते दिखें"
+  },
+  "chawal-ki-kheer-recipe": {
+      "aroma": "Blooming saffron threads, crushed green cardamom, sweet simmered milk & toasted ghee nuts",
+      "aroma_hi": "केसर, हरी इलायची, धीमी आंच पर पके दूध और घी में भुने मेवों की दिव्य खुशबू",
+      "texture": "Silky, rabri-thick pudding with melt-in-mouth tender rice grains and crunchy almonds",
+      "texture_hi": "रेशमी रबड़ी जैसी गाढ़ी खीर, मुंह में घुलते चावल और कुरकुरे बादाम-पिस्ता",
+      "visual": "Ivory-saffron creamy pool topped with emerald pistachios, golden raisins & crimson rose petals",
+      "visual_hi": "हल्का केसरिया क्रीमी रंग, ऊपर हरे पिस्ता, सुनहरी किशमिश और गुलाब की पंखुड़ियाँ",
+      "doneness": "Milk reduces by a third and coats spoon cleanly while rice mashes effortlessly without chalky core",
+      "doneness_hi": "दूध गाढ़ा होकर चम्मच पर टिकने लगे और चावल दबाते ही मक्खन जैसा मसल जाए"
+  },
+  "masala-moong-dal-khichdi": {
+      "aroma": "Nutty toasted moong dal, sizzling golden garlic, roasted cumin, hing & pure desi ghee",
+      "aroma_hi": "भुनी मूंग दाल, सुनहरे लहसुन, जीरा, हींग और शुद्ध देसी घी की तड़केदार महक",
+      "texture": "Silky, flowing spoon-velvet rice & lentils punctuated by sweet green peas and crisp garlic",
+      "texture_hi": "मखमली मलाईदार घी वाली खिचड़ी और ऊपर कुरकुरा भुना लहसुन",
+      "visual": "Warm turmeric-gold khichdi gleaming with pooled melted ghee, toasted garlic chips, red chilies & cilantro",
+      "visual_hi": "हल्दी के सुनहरे रंग की खिचड़ी पर चमकता घी, तली लाल मिर्च और हरा धनिया",
+      "doneness": "Dal and rice melt cleanly into unified creamy flow with zero crunchy grains",
+      "doneness_hi": "दाल और चावल एकसार मखमली घुल जाएं और कोई भी दाना कच्चा न रहे"
   }
 };
 
